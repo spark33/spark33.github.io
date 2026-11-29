@@ -275,24 +275,22 @@ for (const w of [1200, 1440]) {
   ok('Escape closes the card', !(await p.evaluate(() => document.querySelector('#card').classList.contains('on'))));
   // keyboard on living titles: focusing a row opens it; Enter opens the piece
   const f = await p.evaluate(() => { const a = document.querySelector('.livel a'); a.focus(); return true; }); await sleep(400);
-  ok('keyboard: focused row opens', await p.evaluate(() => document.querySelector('.livel li').classList.contains('on')));
+  ok('keyboard: focused row performs', await p.evaluate(() => document.querySelector('.livel li').classList.contains('on')));
   await p.keyboard.press('Enter'); await sleep(1000);
   ok('keyboard: Enter on a row opens the piece', /\/writing\//.test(p.url()), p.url());
   await p.close();
 }
 
-// ── 7. touch: first tap opens the row, second opens the piece; no hover card on touch
+// ── 7. touch: one tap opens the piece; no hover card on touch
 { phase = 'touch';
   const p = await mk({ w: 390, h: 844, mobile: true });
   await p.goto(B + '/', { waitUntil: 'networkidle0' });
   await p.evaluate(() => document.querySelector('.livel').scrollIntoView({ behavior: 'instant' })); await sleep(300);
+  ok('touch: every row shows its dek', await p.evaluate(() => [...document.querySelectorAll('.livel .dk')].every((d) => d.getBoundingClientRect().height > 20)));
   const box = await (await p.$('.livel li:nth-child(2) a')).boundingBox();
-  await p.touchscreen.tap(box.x + 30, box.y + 20); await sleep(600);
-  ok('touch: first tap opens the row', (await p.evaluate(() => document.querySelector('.livel li:nth-child(2)').classList.contains('on'))) && new URL(p.url()).pathname === '/', p.url());
+  await p.touchscreen.tap(box.x + 30, box.y + 20); await sleep(1000);
+  ok('touch: one tap opens the piece', /\/writing\//.test(p.url()), p.url());
   ok('touch: no hover card', !(await p.evaluate(() => document.querySelector('#card')?.classList.contains('on'))));
-  const box2 = await (await p.$('.livel li:nth-child(2) a')).boundingBox();
-  await p.touchscreen.tap(box2.x + 30, box2.y + 20); await sleep(1000);
-  ok('touch: second tap opens the piece', /\/writing\//.test(p.url()), p.url());
   // the sparkle specimen on a phone
   await p.goto(B + '/writing/sparkle/', { waitUntil: 'networkidle0' });
   await p.evaluate(() => document.querySelector('.doors').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
@@ -594,7 +592,7 @@ for (const w of [1200, 1440]) {
     for (const L of ['', '/ko']) {
       const p = await mk({ w, h: hgt, mobile, theme }); phase = `show the work ${w} ${L || 'en'}`;
       await p.goto(B + L + '/', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
-      for (const s of SHOW) {
+      for (const s of mobile ? [] : SHOW) { // phones: one tap opens the piece, which performs on arrival (below)
         const sel = `.livel li[data-s="${s}"]`;
         await p.evaluate((sel) => document.querySelector(sel).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(400);
         const before = await p.evaluate(probe, sel);
@@ -626,6 +624,48 @@ for (const w of [1200, 1440]) {
   await r.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(900);
   ok('reduced motion: the sheet shows on main', await r.evaluate(() => /on main/.test(document.querySelector('.ptitle .cv').textContent) && document.querySelector('.ptitle').classList.contains('drawn')));
   await r.close();
+}
+
+// ── the Writing list never moves: every row's box (and the home pane's) is the same before and while you point at or
+// focus any row, at 1440 and 1024, on the home (pane) and in a piece's Keep reading (deks always on). The home pane
+// always shows one piece: the first on load with no row marked, then the last one pointed at, kept after leaving
+{
+  // rows: their place on the page and size. The pane is sticky, so only its size counts
+  const rects = () => [...[...document.querySelectorAll('.livel>li')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height]; }),
+    ...[...document.querySelectorAll('.livew .lpane')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.width, r.height]; })].map((x) => x.map((v) => Math.round(v * 2) / 2));
+  const diff = (a, b) => a.length !== b.length ? 99 : Math.max(0, ...a.flatMap((r, i) => r.map((v, k) => Math.abs(v - b[i][k]))));
+  for (const [w, hgt] of [[1440, 900], [1024, 768]]) {
+    for (const path of ['/', '/ko/', '/writing/palette/', '/ko/writing/palette/']) {
+      const p = await mk({ w, h: hgt }); phase = `list shift ${w} ${path}`;
+      await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+      const home = !path.includes('writing');
+      await p.evaluate(() => document.querySelector('.livel').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(400);
+      if (home && w === 1440) ok(`${path}: the pane shows the first piece on load, no row marked`, await p.evaluate(() => {
+        const on = [...document.querySelectorAll('.lpane .pi')].filter((x) => +getComputedStyle(x).opacity > .5), ls = [...document.querySelectorAll('.livel>li')];
+        const same = (f) => new Set(ls.map(f)).size === 1;
+        return on.length === 1 && on[0].dataset.s === ls[0].dataset.s && same((l) => getComputedStyle(l).borderBottomColor) && same((l) => getComputedStyle(l.querySelector('.lt')).color);
+      }));
+      const base = await p.evaluate(rects); let pt = 0, kb = 0, panes = true;
+      const n = await p.$$eval('.livel>li', (l) => l.length);
+      for (let i = 0; i < n; i++) {
+        const lt = (await p.$$('.livel>li .lt'))[i], bb = await lt.boundingBox();
+        if (bb.y < 0 || bb.y + bb.height > hgt) { await lt.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200); }
+        const b2 = await lt.boundingBox(); await p.mouse.move(b2.x + Math.min(30, b2.width / 2), b2.y + b2.height / 2, { steps: 3 }); await sleep(450);
+        pt = Math.max(pt, diff(base, await p.evaluate(rects)));
+        if (home) panes &&= await p.evaluate((i) => { const li = document.querySelectorAll('.livel>li')[i], on = [...document.querySelectorAll('.lpane .pi.on')]; return li.classList.contains('on') && on.length === 1 && on[0].dataset.s === li.dataset.s; }, i);
+      }
+      await p.mouse.move(2, 2); await sleep(500);
+      if (home) ok(`${w} ${path}: pane follows the pointer and keeps the last piece after leaving`, panes && await p.evaluate(() => { const ls = [...document.querySelectorAll('.livel>li')], last = ls[ls.length - 1]; return !last.classList.contains('on') && document.querySelector('.lpane .pi.on')?.dataset.s === last.dataset.s; }));
+      await p.evaluate(() => document.querySelector('.livel a').focus()); await sleep(450);
+      for (let i = 0; i < n; i++) {
+        if (i) { await p.keyboard.press('Tab'); await sleep(450); }
+        kb = Math.max(kb, diff(base, await p.evaluate(rects)));
+      }
+      ok(`${w} ${path}: no row moves on pointer or keyboard`, pt <= .5 && kb <= .5, `pointer ${pt}px, keyboard ${kb}px`);
+      if (home && w === 1440) await p.screenshot({ path: `../out/shots/pane-${path === '/' ? 'en' : 'ko'}-1440.png` });
+      await p.close();
+    }
+  }
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));

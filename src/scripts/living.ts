@@ -78,19 +78,19 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
     imgs.forEach((m) => { if (!m.getAttribute('src')) m.src = m.dataset.src!; }); // fetched the first time it performs
     let ww = 0, wi = 0; PAL.forEach((_, i) => { step(i); if (sw.offsetWidth > ww) { ww = sw.offsetWidth; wi = i; } });
     step(wi); lift(el, sw, xOf(el, el.querySelector('.tok'))); step(0); // placed for its widest name
-    // the screen goes where there's room without covering anything: beside the title on a piece; in the list, under the
-    // date in the meta column once the row has opened. Phones: no room, so the swatch and the words alone
+    // the screen goes where there's room without covering anything: beside the title on a piece; in Keep reading, under
+    // the date in the meta column if the row is tall enough. Home (dates in the pane) and phones: the swatch and the words alone
     const r = el.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(el.querySelector('.lt'));
     const ink = Math.max(...[...rg.getClientRects()].map((q) => q.right)) - r.left, m = el.querySelector(':scope .m') as HTMLElement | null;
     let w = 0, x = 0, y = 0;
     if (m) {
-      const mr = m.getBoundingClientRect(), xpi = el.querySelector('.xpi') as HTMLElement, open = r.height + (xpi ? xpi.scrollHeight : 0);
-      if (mr.left - r.left > ink + 24) { x = mr.left - r.left; y = mr.bottom - r.top + 12; w = Math.min(200, r.right - mr.left, (open - 8 - y) * 1.6); }
+      const mr = m.getBoundingClientRect();
+      if (mr.width && mr.left - r.left > ink + 24) { x = mr.left - r.left; y = mr.bottom - r.top + 12; w = Math.min(200, r.right - mr.left, (r.height - 8 - y) * 1.6); }
     } else {
       const from = Math.max(ink, sw.offsetLeft + sw.offsetWidth) + 24; w = Math.min(200, r.width - from, r.height * 1.6); x = r.width - w; y = (r.height - w / 1.6) / 2;
     }
     th.classList.toggle('sh', w >= 120);
-    if (w >= 120) { th.style.width = w + 'px'; th.style.left = x + 'px'; th.style.top = y + 'px'; after(el, m && !RM() ? T.move + 40 : 0, () => th.classList.add('ok')); }
+    if (w >= 120) { th.style.width = w + 'px'; th.style.left = x + 'px'; th.style.top = y + 'px'; th.classList.add('ok'); }
     if (RM()) return step(2);
     after(el, 700, () => step(1)); after(el, 1400, () => step(2));
   },
@@ -155,37 +155,31 @@ everyPage(() => {
   document.querySelectorAll('[data-moon]').forEach((m) => (m.innerHTML = `<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5"/><path d="${moonPath(p, 7.5, 9)}"/></svg>`));
 });
 
-let hold = 0; // see keep() below
-for (const ev of ['touchstart', 'wheel']) addEventListener(ev, () => hold++, { passive: true });
-// the list: one row performs at a time
+// the list: one row performs at a time, and nothing in it moves. Home: the pane always shows one piece. The first on
+// load, then whichever row you last pointed at or focused; leaving the list keeps it. Touch: one tap opens the piece
 everyPage(() => {
-  const list = document.querySelector('.livel') as HTMLElement;
+  const wrap = document.querySelector('.livew') as HTMLElement, list = wrap?.querySelector('.livel') as HTMLElement;
   if (!list) return;
+  const rows = [...list.querySelectorAll(':scope>li')] as any[], pane = [...wrap.querySelectorAll('.lpane>.pi')] as HTMLElement[];
+  const select = (li: any) => {
+    if (!pane.length) return;
+    rows.forEach((r) => r.classList.toggle('picked', r === li)); pane.forEach((p) => p.classList.toggle('on', p.dataset.s === li.dataset.s));
+    list.classList.add('met');
+  };
   let cur: any = null;
   const set = (li: any) => {
     if (cur === li) return;
     if (cur) perform(cur, false);
     cur = li; list.classList.toggle('has', !!li);
-    if (li) perform(li, true);
+    if (li) { perform(li, true); select(li); }
   };
-  // a tap: the row above may be closing, which would slide the tapped title up from under the finger (phones have no
-  // scroll anchoring to speak of), so the page follows it until the rows settle. A new touch or wheel lets go
-  const keep = (li: any) => {
-    const t = li.querySelector('.lt'), y0 = t.getBoundingClientRect().top, end = performance.now() + T.move + 160, id = ++hold;
-    const f = () => { if (id !== hold) return; const dy = t.getBoundingClientRect().top - y0; if (Math.abs(dy) >= .5) window.scrollBy({ top: dy, behavior: 'instant' }); if (performance.now() < end) requestAnimationFrame(f); };
-    requestAnimationFrame(f);
-  };
-  // while a row opens, the rows below slide: wait for it to settle, then take whatever is under the pointer
-  let lock = 0, px = 0, py = 0;
-  const under = () => { const li = document.elementFromPoint(px, py)?.closest('.livel>li'); if (li) set(li); };
-  const go = (li: any) => { if (performance.now() < lock) return; set(li); lock = performance.now() + T.move + 60; setTimeout(() => { if (list.matches(':hover')) under(); }, T.move + 80); };
-  (list.querySelectorAll(':scope>li') as NodeListOf<any>).forEach((li) => {
-    li.addEventListener('pointermove', (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!li.classList.contains('on')) go(li); });
+  rows.forEach((li) => {
+    li.addEventListener('pointermove', (e: PointerEvent) => { if (e.pointerType === 'mouse' && cur !== li) set(li); });
     li.addEventListener('pointerdown', (e: PointerEvent) => (li._pt = e.pointerType));
-    li.addEventListener('focusin', () => { if (!li._pt || li._pt === 'mouse') set(li); });
-    li.querySelector('a').addEventListener('click', (e: Event) => { const t = li._pt && li._pt !== 'mouse'; li._pt = null; if (t && !li.classList.contains('on')) { e.preventDefault(); keep(li); set(li); } });
+    li.addEventListener('focusin', () => { if (!li._pt || li._pt === 'mouse') set(li); li._pt = null; });
   });
-  list.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') set(null); });
+  list.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse' && !list.contains(document.activeElement)) set(null); });
+  list.addEventListener('focusout', (e) => { if (!list.contains((e as FocusEvent).relatedTarget as Node) && !list.matches(':hover')) set(null); });
   onLeave(() => set(null));
 });
 

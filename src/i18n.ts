@@ -72,7 +72,7 @@ export const UI = {
     disagree: (a: string) => `Disagree, or tried something like it? ${a}Write to me</a>. I read everything.`,
     re: 'Re: ', copyLink: 'Copy link', copyLinkFF: 'Copy a link to this piece', rssFF: 'The RSS feed, for new pieces',
     keep: ['Keep reading', 'The other pieces, starting with the next one.'],
-    readDraft: 'Read the draft',
+    secs: (n: number) => (n === 1 ? '1 section' : `${n} sections`),
     // 404
     nf: 'Nothing here tonight.', nfBack: 'Back to the work',
   },
@@ -123,7 +123,7 @@ export const UI = {
     disagree: (a: string) => `생각이 다르거나 비슷한 걸 해 보셨다면 ${a}메일 주세요</a>. 하나도 빠짐없이 읽어요.`,
     re: 'Re: ', copyLink: '링크 복사', copyLinkFF: '이 글의 링크 복사', rssFF: '새 글을 받아 보는 RSS 피드',
     keep: ['이어서 읽기', '다음 편부터 차례로.'],
-    readDraft: '초고 읽기',
+    secs: (n: number) => `섹션 ${n}개`,
     nf: '오늘 밤 여기엔 아무것도 없네요.', nfBack: '처음으로',
   },
 };
