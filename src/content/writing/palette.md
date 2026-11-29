@@ -8,6 +8,8 @@ updated: 2026-11-26
 project: baze
 keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens", "color as hierarchy"]
 tldr: "Hardening FactChat for dark mode and per-customer colors looked like overkill once we decided customers wouldn't get the colors. That work let us swap the whole brand for Baze in one place. The hierarchy didn't swap, because color had been doing its job."
+glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first system in 2024, almost single-handed; shipped theming; switched the app to Baze"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The rebrand took a few pull requests, not a rewrite. The hierarchy is still being fixed"]]
+links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co"]]
 ---
 
 How much should a design system build for a feature that might never ship? FactChat is a good test, because no customer ever used ours and it still paid for itself. In June we built a way for each university on FactChat to recolor the product in its own school color. When I shipped it in September, we decided customers wouldn't get custom colors after all.

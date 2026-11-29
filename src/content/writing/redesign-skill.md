@@ -7,6 +7,8 @@ stage: essay
 updated: 2026-11-26
 keywords: ["AI agent UI redesign", "Jakob's Law", "don't reinvent the wheel UX", "Claude agent skills", "research by information architecture", "red-teaming design variants"]
 tldr: "An agent asked for a redesign will happily reshuffle the same parts. People find familiar patterns easier, so I made mine research what already works, and why, before drawing anything. Pair that with a design system that has hard rules and it goes from an issue to merged code in an afternoon. Real users still decide how much of it you need."
+glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Wrote the brief, caught the steps it skipped, turned them into three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["First pass", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "7 pull requests merged in one afternoon; about half reworked within 48 hours"]]
+links: [["The skill on GitHub", "https://github.com/spark33/spark33.github.io/tree/main/skills/ui-redesign-variants"]]
 ---
 
 Ask an AI agent for a better layout and you'll have one in minutes, with the same parts moved around until something looks fresh. Fresh isn't what you want from a tool people work in. Jakob Nielsen wrote it down in 2000: users spend most of their time on other sites, so they expect yours to work the way those do. So once an agent can draw twenty layouts in twenty minutes, the work is getting it to find out what already works, and why, first.

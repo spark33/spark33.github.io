@@ -7,6 +7,7 @@ stage: essay
 updated: 2026-11-26
 keywords: ["designing with an engineering mindset", "use cases from an entity relationship diagram", "product design from the data model", "CRUD for product design", "object-oriented UX"]
 tldr: "Draw the product's entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Almost every feature lands in a cell. The loved ones are mostly on relationships, and the empty cells are where the next ones are."
+glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every box and line"], ["Tested on", "Spotify, where 16 of 20 features fit the grid as they are"], ["Used on", "An AI app builder I'm working on (details changed)"], ["Result", "Its wait screen shows your request as a checklist instead of a tool log"]]
 ---
 
 Where do the features people love come from? In early December, millions of people will post a screenshot of a database query. Spotify Wrapped is a year of your plays, grouped by song and artist and sorted by count. It's one read on one entity, and it's the best marketing Spotify does all year.
