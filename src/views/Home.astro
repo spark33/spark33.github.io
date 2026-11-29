@@ -28,6 +28,11 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       <p set:html={hi} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
       <p class="more" set:html={more1 + ' ' + more2} />
     </div>
+    {/* the first screen shows the work, not only words about it: real decks from Baze, linked to the case study */}
+    <figure class="shot lead">
+      <a href={loc('/work/baze/', lang)}><img src="/work/baze/decks.webp" width="1900" height="573" alt={t.shot.decks[1]} decoding="async" fetchpriority="high" /></a>
+      <figcaption>{t.shot.lead}</figcaption>
+    </figure>
   </section>
 
   <section class="takes" id="writing">

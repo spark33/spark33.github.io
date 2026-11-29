@@ -59,6 +59,7 @@ Sean: the home page "feels very text dense, and there doesn't seem to be a clean
 - **Names and what's said about them:** a company or project name takes 1–3, its text 4 up to the meta column.
 - Type: the hello is the one statement (32px regular; 27px on phones), the writing titles are a list (21–24px medium; 21px on phones). Keep them at least 1.25× apart so they never read as the same level.
 - Sections are 120px apart. Each heading sits 14px above a hairline, and the list starts under it.
+- **The work, under the hello (2026-11-29).** Sean: the first screen was "a bit bland", all text. A strip of real decks from Baze's presentation agent spans the 12 columns, 48px under the intro, with a caption and a link to the case study. It's the page's color, taken from the work (see Color).
 - New things on the home page go on these lines. If something doesn't fit them, change the grid here first.
 
 ## Tokens (2026-11-23)

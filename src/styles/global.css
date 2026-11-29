@@ -288,6 +288,10 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .fig.shot.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16)}
 .fig.shot.two figcaption{grid-column:1 / -1;margin-top:0}
 .proj .shot{display:block}
+/* home: the work, right under the hello. The whole 12 columns; the caption sits like a figure's */
+.shot.lead{margin-top:var(--s-48)}
+.shot.lead a{display:block}
+.shot.lead figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
 .cs .body figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
 .cs .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-lg)}
 .cs .tldr b{font-weight:500;margin-right:var(--s-8)}
@@ -580,8 +584,8 @@ html.intro .loader svg{animation:moonin var(--t-reveal) var(--ease-out)}
 .loader circle{fill:var(--inv-moon)}.loader path{fill:var(--bg)}
 .loader .fill{position:absolute;inset:0;background:var(--bg);clip-path:circle(0 at 50% 50%)}
 html.intro.landed .loader{display:none}
-html.intro :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,main>:not(.lede-wrap)){opacity:0;translate:0 6px;filter:blur(3px)}
-html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,main>:not(.lede-wrap)){opacity:1;translate:0 0;filter:blur(0);
+html.intro :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.shot.lead,main>:not(.lede-wrap)){opacity:0;translate:0 6px;filter:blur(3px)}
+html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.shot.lead,main>:not(.lede-wrap)){opacity:1;translate:0 0;filter:blur(0);
   transition:opacity var(--t-reveal) var(--ease-out),translate var(--t-reveal) var(--ease-out),filter var(--t-reveal) var(--ease-out);transition-delay:calc(var(--i,0) * 40ms)}
 
 /* ── the home grid (2026-11-22). Everything on the home page sits on 12 columns with 24px gutters, over main's width.
