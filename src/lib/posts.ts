@@ -34,9 +34,9 @@ export function readMins(p: Piece, lang: Lang): number {
 }
 
 /** The short label beside a piece: lens, "Note" for notes, then the month it came out (or "Draft · <month>" before that). */
-export function pieceMeta(d: Piece['data'], lang: Lang): string {
+export function pieceMeta(d: Piece['data'], lang: Lang, status = true): string {
   const t = UI[lang];
   const month = (x: Date) => x.toLocaleDateString(t.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
-  const when = d.published ? month(d.published) : d.updated ? `${d.status} · ${month(d.updated)}` : d.status;
+  const when = d.published ? month(d.published) : d.updated ? (status ? `${d.status} · ${month(d.updated)}` : month(d.updated)) : d.status;
   return [d.lens, d.stage === 'note' ? t.note : '', when].filter(Boolean).join(' · ');
 }

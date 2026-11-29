@@ -641,3 +641,28 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,main>:not(.l
   .lede>p:first-child{font-size:var(--t-2xl);line-height:var(--lh-heading)}.livel .lt{font-size:var(--t-xl)}
   .proj .head{flex-wrap:wrap;gap:var(--s-8) var(--s-24)}.proj .head p{order:3;flex-basis:100%;max-width:none}
 }
+
+/* ── prototype (2026-11-29): numbers up front, the writing preview as an overlay.
+   The four numbers: one per two columns under the hello and under the case study's dek. */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-20) var(--gap);margin-top:var(--s-32)}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:1px solid var(--fg);padding-top:var(--s-8)}
+.stats dd{font-size:var(--t-2xl);line-height:var(--lh-display);letter-spacing:-.012em}
+.stats dt{font-size:var(--t-sm);line-height:var(--lh-heading);color:var(--faint);margin-top:var(--s-4)}
+.cs .stats{margin:0 0 var(--s-32)}
+.cs .dek{margin-bottom:var(--s-32)}
+.summary{grid-template-columns:1.4fr 1.2fr 1fr 1.4fr 1fr;border-top-color:var(--rule)}
+.cs .body p.todo,.cs .tldr.todo{border:1px dashed var(--rule);border-radius:var(--r-sm);padding:var(--s-12) var(--s-16);font-size:var(--t-md);line-height:var(--lh-ui);color:var(--soft)}
+.cs .body p.todo::before,.cs .tldr.todo::before{content:attr(data-todo);display:block;font-size:var(--t-xs);letter-spacing:.04em;color:var(--faint);margin-bottom:2px}
+@media (min-width:901px){
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lede .stats{grid-column:1/9;margin-top:var(--s-48)}
+  .cs .stats{max-width:640px}
+}
+@media (max-width:900px){.summary{grid-template-columns:repeat(2,1fr)}}
+/* with a mouse the row's preview is a card in the meta column, under the row's date: the list holds still and
+   every title stays readable (it used to open in the row and push the rows below down) */
+@media (hover:hover) and (pointer:fine) and (min-width:901px){
+  .livel .xp{position:absolute;right:0;top:var(--s-48);z-index:5;width:calc((100% - 11 * var(--gap)) / 12 * (13 - var(--mc)) + (12 - var(--mc)) * var(--gap));pointer-events:none}
+  .livel .xbox{margin-top:0;padding:var(--s-12) var(--s-16) var(--s-16);background:linear-gradient(var(--acc-t),var(--acc-t)),var(--bg);box-shadow:0 var(--s-8) var(--s-24) rgba(var(--shade),.12)}
+  .livel .xd{font-size:var(--t-sm)}
+}

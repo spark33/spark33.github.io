@@ -138,7 +138,7 @@ for (const w of [1200, 1440]) {
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(1500);
   const cls = await p.evaluate(() => window.__cls);
   ok('home: layout shift on load is tiny (CLS < 0.02)', cls < 0.02, 'CLS=' + cls.toFixed(4));
-  ok('home: Seoul time filled', /\d/.test(await p.$eval('[data-seoul-now]', (e) => e.textContent)));
+  ok('home: Seoul time filled', /\d/.test(await p.$eval('#clock', (e) => e.textContent)));
   await p.close();
 }
 

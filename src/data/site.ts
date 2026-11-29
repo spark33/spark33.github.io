@@ -70,6 +70,8 @@ export const BAZE = {
   stack: 'Next.js · logician-ui',
   outcome: '750K users · 100+ universities',
   blurb: 'One account for 80+ AI models, plus agents for research, slides, images and video. We launched it for universities as FactChat in March 2025, then renamed it Baze in October 2026 and opened it to everyone from ₩5,900 a month.',
+  // The four numbers the home page and the case study lead with (all from `result` below).
+  stats: [['750K', 'people have used it'], ['100+', 'universities, up from 28 a year before'], ['600+', 'institutions in all'], ['48×', 'the tokens of a year earlier']],
   tldr: 'Placeholder: the product, your role and the result, in two lines.',
   bet: 'Placeholder: the bet. Why one account for every model, and why universities first?',
   call: 'Placeholder: the hardest call. The rename is a candidate: FactChat for institutions becoming Baze for everyone at ₩5,900 a month.',
@@ -102,6 +104,7 @@ const BAZE_KO = {
   timeline: '2025년 1월–현재',
   outcome: '사용자 75만 명 · 대학 100곳 이상',
   blurb: '계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요. 2025년 3월 대학용 FactChat으로 시작했고 2026년 10월 이름을 Baze로 바꾸면서 누구나 월 5,900원부터 쓸 수 있게 열었어요.',
+  stats: [['75만 명', '지금까지 쓴 사람'], ['100곳+', '대학, 1년 전에는 28곳'], ['600곳+', '전체 기관'], ['48배', '1년 전 대비 토큰 사용량']],
   tldr: '작성 예정: 제품, 내 역할, 결과를 두 줄로.',
   bet: '작성 예정: 무엇에 걸었나. 왜 모든 모델을 계정 하나로, 그리고 왜 대학부터였나?',
   call: '작성 예정: 가장 어려웠던 결정. 유력한 후보는 기관용 FactChat을 누구나 월 5,900원에 쓰는 Baze로 바꾼 리브랜딩.',

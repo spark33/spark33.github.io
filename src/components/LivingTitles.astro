@@ -8,6 +8,9 @@ import { UI, loc, type Lang } from '../i18n';
 interface Props { after?: string; lang?: Lang }
 const { after, lang = 'en' } = Astro.props;
 let posts = await getPosts(lang);
+// when every piece has the same status (all drafts), the status isn't shown in the row: it would say nothing
+const all = await getPosts(lang);
+const vary = new Set(all.map((p) => (p.data.published ? '' : p.data.status))).size > 1;
 if (after) { const i = posts.findIndex((p) => p.id === after); if (i >= 0) posts = [...posts.slice(i + 1), ...posts.slice(0, i)]; }
 ---
 <ul class="livel">
@@ -16,7 +19,7 @@ if (after) { const i = posts.findIndex((p) => p.id === after); if (i >= 0) posts
       <a href={loc(`/writing/${p.id}/`, lang)} aria-label={`${p.data.title}. ${pieceMeta(p.data, lang)}`}>
         <span class="sr-only">{p.data.title}</span>{/* the plain claim, for crawlers: the performance below splits or swaps its words */}
         <span class="lt" aria-hidden="true" lang={p.fallback ? 'en' : undefined} set:html={liveTitle(p.id, p.data.title, p.fallback ? 'en' : lang)} />
-        <span class="m num" aria-hidden="true">{pieceMeta(p.data, lang)}</span>
+        <span class="m num" aria-hidden="true">{pieceMeta(p.data, lang, vary)}</span>
         <span class="xp"><span class="xpi"><span class="xbox"><span class="xd">{p.data.dek}</span><span class="xr">{UI[lang].readDraft}</span></span></span></span>
       </a>
     </li>
