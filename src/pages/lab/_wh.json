@@ -1,0 +1,176 @@
+{
+ "the-sheet": {
+  "h": 2531,
+  "secs": [
+   [
+    "The board was a second job",
+    0.1452
+   ],
+   [
+    "Pave the path, obliterate the detour",
+    0.2621
+   ],
+   [
+    "The record falls out of the work",
+    0.5323
+   ],
+   [
+    "Meet only where the diamonds close",
+    0.7226
+   ]
+  ],
+  "figs": [
+   [
+    0,
+    960,
+    123,
+    "The statuses are the deploy pipeline. GitHub moves a task through the outlined ones by itself."
+   ],
+   [
+    1,
+    960,
+    430,
+    "AI works with each engineer where the diamonds open. People meet where they close."
+   ]
+  ]
+ },
+ "palette": {
+  "h": 3460,
+  "secs": [
+   [
+    "By 2026, blue did almost all the work",
+    0.0919
+   ],
+   [
+    "One layer for every color",
+    0.3754
+   ],
+   [
+    "Without blue, the screens lost their hierarchy",
+    0.4836
+   ],
+   [
+    "What I’d do earlier",
+    0.914
+   ]
+  ],
+  "figs": [
+   [
+    0,
+    960,
+    634,
+    "mindlogic.ai, November 2023, from the Wayback Machine."
+   ],
+   [
+    1,
+    960,
+    634,
+    "factchat.bot, April 2026, from the Wayback Machine. Blue does almost all the work."
+   ],
+   [
+    2,
+    960,
+    633,
+    "baze.co, October 2026. Cream, ink, and coral used once, behind a single word."
+   ],
+   [
+    3,
+    960,
+    378,
+    "The credit-purchase dialog, October 2026: logo tiles out, one collage in."
+   ],
+   [
+    4,
+    960,
+    567,
+    "app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox are September's tokens, still in production."
+   ]
+  ]
+ },
+ "redesign-skill": {
+  "h": 2720,
+  "secs": [
+   [
+    "Every variant names what it copies",
+    0.1458
+   ],
+   [
+    "Red-teaming against the user stories",
+    0.3454
+   ],
+   [
+    "Each rule is a step it skipped once",
+    0.4718
+   ],
+   [
+    "Built in an afternoon, cut back in two days",
+    0.7552
+   ]
+  ],
+  "figs": [
+   [
+    0,
+    960,
+    406,
+    "Where the calendar starts on a 900px screen. The rule from the agent's principles file: everything above the main module fits in 104px."
+   ],
+   [
+    1,
+    960,
+    400,
+    "The training admin, 48 hours after the redesign merged."
+   ]
+  ]
+ },
+ "data-model": {
+  "h": 2816,
+  "secs": [
+   [
+    "Five questions for every box and line",
+    0.125
+   ],
+   [
+    "On Spotify, the loved features are on the lines",
+    0.3248
+   ],
+   [
+    "The next feature is in an empty cell",
+    0.6618
+   ],
+   [
+    "Then let the user’s problem change the data",
+    0.7296
+   ],
+   [
+    "Where it breaks",
+    0.8924
+   ]
+  ],
+  "figs": [
+   [
+    0,
+    960,
+    673,
+    "My model of Spotify, run through CRRUD. A dot is a cell with nothing in it. The question mark is the one I'd build next."
+   ]
+  ]
+ },
+ "sola": {
+  "h": 1765,
+  "secs": [
+   [
+    "Reminders merge. Work doesn’t.",
+    0.3354
+   ],
+   [
+    "Every mistake becomes a rule, then code, then a test",
+    0.5504
+   ],
+   [
+    "What’s still open",
+    0.8669
+   ]
+  ],
+  "figs": []
+ }
+}
