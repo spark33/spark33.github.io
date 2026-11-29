@@ -83,8 +83,24 @@ for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024
   const wd = await p.$eval('.post .dek', (e) => Math.round(e.getBoundingClientRect().width));
   ok('1024: post text column is readable', wd >= 480, 'width=' + wd);
   await sleep(800);
-  const op = await p.evaluate(() => [...document.querySelectorAll('#where .w')].map((w) => getComputedStyle(w).opacity + ' ' + w.className));
-  ok('rail section line settles fully visible', op.length === 1 && op[0].startsWith('1 '), JSON.stringify(op));
+  ok('post: the rail starts empty (the breadcrumb is in the page)', await p.$eval('#where', (e) => e.textContent.trim()) === '');
+  ok('post: breadcrumb Sean Park / Writing above the title', await p.$eval('.crumbs', (e) => e.textContent.replace(/\s+/g, ' ').trim()) === 'Sean Park/Writing');
+  ok('post: no TL;DR on the page (the dek says it)', !(await p.$('.post .tldr')));
+  await p.evaluate(() => document.querySelector('.post .prose h2').scrollIntoView({ behavior: 'instant' })); await sleep(900);
+  const op = await p.evaluate(() => [...document.querySelectorAll('#where .w')].map((w) => getComputedStyle(w).opacity + ' ' + w.className + ' ' + w.textContent));
+  ok('rail: the piece title rolls in once you are reading, fully visible', op.length === 1 && op[0].startsWith('1 ') && !/min read|Piece/.test(op[0]), JSON.stringify(op));
+  await p.close();
+}
+
+// ── 2b2. wide screens: the facts and the margin notes use the right-hand column
+for (const w of [1200, 1440]) {
+  const p = await mk({ w, h: 900 });
+  await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+  const g = await p.evaluate(() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const d = r('.post .dek'), m = r('.post .meta'), f = r('.prose figure.dd'), main = document.querySelector('main').getBoundingClientRect();
+    return { dekR: Math.round(d.right), metaL: Math.round(m.left), metaR: Math.round(m.right), metaTop: Math.round(m.top - d.top), mainR: Math.round(main.right) }; });
+  ok(`${w}: the piece's facts sit in the margin beside the dek`, g.metaL >= g.dekR && g.metaR <= g.mainR && g.metaTop < 40, JSON.stringify(g));
+  const sn = await p.evaluate(() => { const n = document.querySelector('.sn'), pr = document.querySelector('.post .prose').getBoundingClientRect(); if (!n) return null; const r = n.getBoundingClientRect(); return { l: Math.round(r.left), w: Math.round(r.width), pr: Math.round(pr.right), vis: getComputedStyle(n).display }; });
+  ok(`${w}: margin notes sit in the margin`, !!sn && (sn.vis !== 'none' && sn.l >= sn.pr && sn.w >= 180), JSON.stringify(sn));
   await p.close();
 }
 

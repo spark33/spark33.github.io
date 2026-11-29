@@ -74,3 +74,13 @@ Sean asked whether the site runs on a strict system. It didn't: there were 27 fo
 | Radius | `--r-sm` 3 (screens, boxes) · `md` 6 (windows) · `lg` 10 (bubbles) · `pill`; 50% for circles |
 
 Allowed raw values: em (sup, code, list markers scale with their text), 0, 1–3px optical nudges in spacing, pt in print. A new size or step means adding a token here first, never a one-off.
+
+## A piece of writing (2026-11-29)
+
+Sean: the rail's "Writing · Piece 1 of 5 · 8 min read" didn't read as a breadcrumb, the page was text-heavy, and the right side was dead.
+
+- **The breadcrumb is in the page**, above the title: Sean Park / Writing, both links. The rail on a post starts with the contents. The piece's title rolls in above them once you're reading. No piece count in the rail.
+- **One summary, not three.** The dek is the summary. The TL;DR isn't shown on the page (it still goes to llms.txt and the JSON-LD abstract), because the dek, the TL;DR and the first paragraph said the same thing three times.
+- **The margin column** (from 1200px wide): 640px of text, then 48px, then the margin (240px at 1200, 288 from 1248). It holds the piece's facts beside the dek (lens, stage, date, reading time, one per line, then "Where I tried this"), and the margin notes. Under 1200 the facts are one line under the dek and notes open in place.
+- **Asides go in the margin.** Sources, credits and side examples are footnotes (`[^1]`), which render as margin notes, so the text column carries only the argument. The-sheet is the first piece written this way.
+- Figures, screenshots and the CRUD table span the text and the margin.

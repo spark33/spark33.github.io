@@ -1,6 +1,7 @@
 ---
 // A piece of writing, in either language. The claim is the title, and it performs (Living titles) as you arrive.
-// The rail says where you are (Writing, then the piece's title once you're reading) and holds the contents.
+// The page opens with a breadcrumb back to the list. The rail holds the contents, and the piece's title once you're reading.
+// No TL;DR on the page: the dek already says it (the TL;DR still goes to llms.txt and the JSON-LD abstract).
 // Footnotes sit in the margin (src/lib/sidenotes.mjs); the live specimen, if any, comes right after the opening.
 // At the end: a way to write back, then the other pieces as Living titles.
 import Base from '../layouts/Base.astro';
@@ -11,12 +12,12 @@ import SiteSystem from '../components/SiteSystem.astro';
 import { render } from 'astro:content';
 import { postLd, postOg, isPublished } from '../lib/seo';
 import { liveTitle } from '../lib/living';
-import { EMAIL, isPh } from '../data/site';
+import { EMAIL } from '../data/site';
 import { pieceMeta, type Piece } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
 
-interface Props { lang: Lang; post: Piece; n: number; of: number }
-const { lang, post, n, of } = Astro.props;
+interface Props { lang: Lang; post: Piece }
+const { lang, post } = Astro.props;
 const t = UI[lang];
 const { Content } = await render(post.entry as any);
 const d = post.data, body = post.entry.body ?? '';
@@ -34,15 +35,17 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
   image={{ url: postOg(post.id, lang, post.fallback), alt: `${d.title}: ${d.dek}` }}
   hangul={lang === 'en' || post.fallback ? (body.match(/[\u3000-\u303f\uac00-\ud7a3]/g) ?? []).join('') : ''}>
   <article class="post">
-    <header class="phead" data-where={t.writing[0]} data-desc={t.piece(n, of, mins)}>
-      <a class="back" href={loc('/#writing', lang)} data-back data-ff={t.backWFF}>{t.backW}</a>
+    <header class="phead">
+      <nav class="crumbs" aria-label={t.crumbs}><a href={loc('/', lang)} data-ff={t.homeFF}>{t.name}</a><i aria-hidden="true">/</i><a class="back" href={loc('/#writing', lang)} data-back data-ff={t.backWFF}>{t.backW}</a></nav>
       <h1 class="ptitle lhost" data-s={post.id} lang={textLang}><span class="sr-only">{d.title}</span><span class="lt" aria-hidden="true" set:html={liveTitle(post.id, d.title, post.fallback ? 'en' : lang)} /></h1>
       <p class="dek" lang={textLang}>{d.dek}</p>
-      <p class="meta num">{d.published ? <>{d.lens}{d.stage === 'note' && <> · {t.note}</>} · <time datetime={iso(d.published)}>{date(d.published)}</time></> : pieceMeta(d, lang)} · {t.mins(mins)}{d.updated && d.published && +d.updated !== +d.published && <> · <time datetime={iso(d.updated)}>{t.updated(date(d.updated))}</time></>}</p>
+      {/* the facts about the piece sit in the margin beside the dek on wide screens, one per line; on narrow ones they're one line under it */}
+      <div class="meta num">
+        <p>{d.published ? <>{d.lens}{d.stage === 'note' && <><i> · </i>{t.note}</>}<i> · </i><time datetime={iso(d.published)}>{date(d.published)}</time></> : pieceMeta(d, lang).split(' · ').map((x, i) => <>{i > 0 && <i> · </i>}<span>{x}</span></>)}<i> · </i><span>{t.mins(mins)}</span>{d.updated && d.published && +d.updated !== +d.published && <><i> · </i><time datetime={iso(d.updated)}>{t.updated(date(d.updated))}</time></>}</p>
+        {d.project === 'baze' && <p class="tried">{t.tried} <a href={loc('/work/baze/', lang)} data-card="case">Baze</a>.</p>}
+      </div>
       <p class="sr-only">{t.by} <a href={loc('/', lang)} rel="author">{t.name}</a></p>
-      {d.project === 'baze' && <aside class="sn tried">{t.tried} <a href={loc('/work/baze/', lang)} data-card="case">Baze</a>.</aside>}
     </header>
-    {d.tldr && <p class="tldr" lang={textLang}><b>TL;DR</b><span class={isPh(d.tldr) ? 'ph' : ''}>{d.tldr}</span></p>}
     {Spec && <div class="wide"><Spec lang={lang} /></div>}
     <div class="prose" data-where={d.title} lang={textLang}><Content /></div>
     <footer class="pend">

@@ -293,14 +293,29 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 @media (hover:hover) and (pointer:fine){.nextp:hover svg{translate:4px 0}}
 
 /* ── POST: one reading column, a margin beside it for notes, and wide things (titles, specimens, images) span both ── */
-.post{max-width:640px;padding:var(--top) 0 0;--margin:288px}
-.post .back{display:block;width:max-content;font-size:var(--t-sm);color:var(--faint);text-decoration:none;margin-bottom:var(--s-32);transition:color var(--t-press) var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.post .back:hover{color:var(--fg)}}
+.post{max-width:640px;padding:var(--top) 0 0;--margin:min(288px,calc(100vw - 960px))} /* the margin column: 240px at 1200 wide, 288 from 1248 */
+/* the breadcrumb: Sean Park / Writing, above the title */
+.crumbs{display:flex;align-items:baseline;gap:var(--s-8);font-size:var(--t-sm);color:var(--faint);margin-bottom:var(--s-32)}
+.crumbs a{color:var(--faint);text-decoration:none;transition:color var(--t-press) var(--ease-out)}
+.crumbs i{font-style:normal;opacity:.6}
+@media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--fg)}}
 .phead{margin-bottom:var(--s-48)}
 .ptitle{font-size:var(--t-3xl);line-height:var(--lh-display);font-weight:500;letter-spacing:-.015em;width:calc(100% + var(--margin));max-width:calc(100vw - var(--rail) - 48px);cursor:default}
 .ptitle .lt{display:block;width:fit-content;max-width:100%;text-wrap:balance}
 .post .dek{color:var(--soft);font-size:var(--t-xl);line-height:var(--lh-ui);margin-top:var(--s-20);max-width:32em;text-wrap:pretty}
-.post .meta{color:var(--faint);font-size:var(--t-sm);margin-top:var(--s-16)}
+.post .meta{color:var(--faint);font-size:var(--t-sm);line-height:var(--lh-ui);margin-top:var(--s-16)}
+.post .meta i{font-style:normal}
+.post .tried{color:var(--soft);margin-top:var(--s-8)}
+/* wide screens: the title runs across, the dek takes the text column and the facts sit beside it in the margin, one per line */
+@media (min-width:1200px){
+  .phead{display:grid;grid-template-columns:640px var(--margin);width:calc(100% + var(--margin))}
+  .phead>:not(.dek,.meta){grid-column:1/-1}
+  .phead .ptitle{width:auto;max-width:none} /* the grid already spans the margin */
+  .post .dek{grid-column:1}
+  .post .meta{grid-column:2;grid-row:3;align-self:start;margin-top:calc(var(--s-20) + .6em);padding-left:var(--s-48)}
+  .post .meta i{display:none}.post .meta :is(span,time){display:block}
+  .post .tried{margin-top:var(--s-16)}
+}
 .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-md);line-height:var(--lh-ui)}
 .tldr b{font-weight:500;margin-right:var(--s-8)}
 .post .wide{width:calc(100% + var(--margin));margin:0 0 var(--s-48)}
@@ -309,7 +324,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose{font-size:var(--t-lg);line-height:var(--lh-read)}
 .prose>*+*{margin-top:1.1em}
 .prose p{text-wrap:pretty}
-.prose h2{font-size:var(--t-xl);line-height:var(--lh-heading);font-weight:500;margin:2.3em 0 0;position:relative;scroll-margin-top:var(--top);text-wrap:balance}
+.prose h2{font-size:var(--t-xl);line-height:var(--lh-heading);font-weight:500;margin:2.8em 0 0;position:relative;scroll-margin-top:var(--top);text-wrap:balance}
 .prose h2+*{margin-top:.55em}
 .prose h3{font-size:var(--t-lg);font-weight:500;margin:1.8em 0 0}
 .prose h3+*{margin-top:.35em}
@@ -370,7 +385,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose .sw{display:inline-flex;align-items:center;gap:var(--s-8)}
 .prose .sw::before{content:"";width:20px;height:20px;border-radius:var(--r-sm);background:var(--c);box-shadow:inset 0 0 0 1px var(--rule)}
 /* data-model: the CRRUD grid; row heads are entities and relationships, a dot is an empty cell, .gap is the one to build */
-.prose figure.crrud{width:100%;overflow-x:auto}
+.prose figure.crrud{width:calc(100% + var(--margin));overflow-x:auto}
 .prose .crrud table{font-size:var(--t-sm);min-width:640px}
 .prose .crrud tbody th{text-align:left;font-weight:400;color:var(--fg);padding:var(--s-8) var(--s-16) var(--s-8) 0;border-bottom:1px solid var(--rule);white-space:nowrap}
 .prose .crrud tr.grp th{color:var(--faint);font-size:var(--t-xs);letter-spacing:.04em;padding-top:var(--s-20)}
@@ -406,9 +421,8 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .snref sup{padding:0 .1em;transition:color var(--t-press) var(--ease-out)}
 .sn sup{margin-right:.25em}
 .sntoggle{display:none}
-.sn{display:block;float:right;clear:right;width:240px;margin:.3em calc(-1 * var(--margin)) .6em 0;font-size:var(--t-sm);line-height:var(--lh-ui);font-style:normal;color:var(--soft);transition:color var(--t-press) var(--ease-out)}
+.sn{display:block;float:right;clear:right;width:calc(var(--margin) - 48px);margin:.3em calc(-1 * var(--margin)) .6em 0;font-size:var(--t-sm);line-height:var(--lh-ui);font-style:normal;color:var(--soft);transition:color var(--t-press) var(--ease-out)}
 .snref.hl sup,.sn.hl,.sn.hl sup{color:var(--fg)}
-.post .tried{color:var(--soft)}
 /* the end: tonight's moon closes the last line, then a way to write back */
 .endmark{display:inline-block;width:.6em;height:.6em;margin-left:.4em;vertical-align:-.02em}
 .endmark circle,#dmoon circle{fill:var(--moon-dark);stroke:var(--faint);stroke-width:.7}.endmark path,#dmoon path{fill:var(--moon-lit)}
@@ -425,13 +439,12 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .outline a[aria-current]{color:var(--fg)}
 .outline .tick{position:absolute;left:-14px;top:0;width:1px;height:0;background:var(--fg);opacity:0;transition:translate var(--t-move) var(--ease-out),height var(--t-move) var(--ease-out),opacity var(--t-press) var(--ease-out)}
 .outline .tick.on{opacity:1}
-[data-page=post] .rail .where{height:8em}
-@media (max-width:1280px){
+[data-page=post] .rail .where{height:5.5em} /* room for a three-line title, which rolls in once you're reading */
+@media (max-width:1199px){
   .post{--margin:0px}
   .snref{cursor:pointer}.snref sup{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.15em}
   .sn{display:none;float:none;width:auto;margin:.5em 0 .7em;padding-left:var(--s-12);border-left:1px solid var(--rule)}
   .sntoggle:checked+.sn{display:block}
-  .post .tried{display:block;float:none;width:auto;margin:var(--s-12) 0 0;font-size:var(--t-sm)}
 }
 
 /* specimen: a post shows the interaction working, not a screenshot of it */

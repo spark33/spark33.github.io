@@ -26,9 +26,9 @@ Nobody was being lazy. The team planned in one tool and reported in another, and
 
 The W3C's [HTML design principles](https://www.w3.org/TR/html-design-principles/#pave-the-cowpaths) include one called "pave the cowpaths": "When a practice is already widespread among authors, consider adopting it rather than forbidding it or inventing something new." Our team's widespread practice was a spreadsheet.
 
-The famous objection is older. In 1990 Michael Hammer wrote "Reengineering Work: Don't Automate, Obliterate" for the Harvard Business Review, with the line "It is time to stop paving the cow paths." Put software over an old process and you get the old process, faster. He's right, but the grid wasn't what was broken. People planned in it every day. The broken part was the second system next to it.
+The famous objection is older: "It is time to stop paving the cow paths."[^1] Put software over an old process and you get the old process, faster. He's right, but the grid wasn't what was broken. People planned in it every day. The broken part was the second system next to it.
 
-I started by moving over the parts of the sheet and Jira that already worked: the timeline, and the side drawer where you read a task's details. Then I fixed the parts that hurt: dragging work from one release to the next, going back and forth between Jira and the timeline to update a release date, and editing the FE and BE halves of a feature as two separate things. The first version took me a week and a half, and a teammate helped me move it from a standalone app to behind Cloudflare Access.
+I started by moving over the parts of the sheet and Jira that already worked: the timeline, and the side drawer where you read a task's details. Then I fixed the parts that hurt: dragging work from one release to the next, going back and forth between Jira and the timeline to update a release date, and editing the FE and BE halves of a feature as two separate things. The first version took me a week and a half.[^2]
 
 Underneath, every block on the grid became a task with an owner, a status and a release. On top of the grid I only added what the sheet couldn't do:
 
@@ -63,7 +63,7 @@ None of the integrations needed a rulebook about what to write where, because th
 
 The agent reads the same screen, in the same words, as everyone else, so there was very little to explain to it. I think this carries over to any team: an agent is one more user, and it needs the same short distance between the tool's words and the team's words that people do. If your data model needs a long prompt to explain it to the agent, it'll need a training doc for the humans too.
 
-The same wiring is how the rough first version kept growing. Once I agreed a feature was needed, anyone on the team could add it or change it, with the agent's help. One backend engineer wanted a status filter on "My tasks," so they opened a pull request and added it.
+The same wiring is how the rough first version kept growing. Once I agreed a feature was needed, anyone on the team could add it or change it, with the agent's help.[^3]
 
 The plan also used to be readable only by the people who kept it. Someone in sales who wanted to know when a feature was going out had to check a spreadsheet and a Jira they'd never learned. Now anyone in the company can open the releases page or ask the agent, and the answer is current, because nobody had to type it in.
 
@@ -101,3 +101,7 @@ This is a team of about ten that planned in a spreadsheet. A big org with compli
 The project itself was never that important. What I'd bring anywhere is the habit behind it: find where the team's process chokes (for us, a board that couldn't see the work) and build the fix together with the team, agent included. I still haven't written the "how we use the tool" page.
 
 *Drafted with my agent from my own draft and an interview; edited by me.*
+
+[^1]: Michael Hammer, "Reengineering Work: Don't Automate, Obliterate," *Harvard Business Review*, 1990.
+[^2]: A teammate helped me move it from a standalone app to behind Cloudflare Access.
+[^3]: One backend engineer wanted a status filter on "My tasks," so they opened a pull request and added it.
