@@ -1,0 +1,120 @@
+---
+// Workbench, not part of the site: every popover laid out open at once, light and dark side by side, so they
+// can be reworked together. The cards come from the real builder (cardContent in src/scripts/site.ts), and the
+// triggers above each one are live: point at them to see the card open in place. Gated and noindex like
+// everything else, and not in the sitemap or any list.
+import Base from '../../layouts/Base.astro';
+import SparkleDoors from '../../components/SparkleDoors.astro';
+import BazeMock from '../../components/BazeMock.astro';
+import { EMAIL, LINKS, EXPERIENCE } from '../../data/site';
+import { liveTitle } from '../../lib/living';
+import { UI } from '../../i18n';
+const t = UI.en;
+const job = (k: string) => EXPERIENCE.find((e) => e.card === k)!;
+const ext = 'target="_blank" rel="noopener"';
+// [what it is, where it's used, the trigger as it appears on the site]
+const RICH: [string, string, string][] = [
+  ['Baze', 'Home, first paragraph', `<a href="${LINKS.baze}" ${ext} data-card="baze">Baze</a>`],
+  ['Baze case study', 'Home project row, Mindlogic row, “I tried this at Baze” notes', `<a href="/work/baze/" data-card="case">The case study</a>`],
+  ['Mindlogic', 'Home hello, experience table', `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">Mindlogic</a>`],
+  ['MongoDB', 'Experience table', `<a href="${job('mongodb').url}" ${ext} data-card="mongodb">MongoDB</a>`],
+  ['Deloitte Digital', 'Experience table', `<a href="${job('deloitte').url}" ${ext} data-card="deloitte">Deloitte Digital</a>`],
+  ['Email', 'Rail, end of every piece', `<button class="copy" data-copy="${EMAIL}" data-card="email">${EMAIL}</button>`],
+  ['Start there', 'Home, “start there” link to Writing', `<a href="#writing" data-card="writing">start there</a>`],
+  ['A piece of writing', 'Any link to /writing/…', `<a href="/writing/the-sheet/">The spreadsheet was the spec</a>`],
+  ['Where I’ve worked', 'Not used on any page right now', `<a href="#work" data-card="work">where I’ve worked</a>`],
+];
+const SHORT: [string, string, string][] = [
+  ['Theme', 'The moon in the rail', '#moon'],
+  ['Copy', 'Copy buttons without a card', `<button class="copy" data-copy="${EMAIL}">${EMAIL}</button>`],
+  ['New tab', 'Any outside link', `<a href="https://github.com/spark33" ${ext}>GitHub</a>`],
+  ['Jump', '# links on the same page', `<a href="#short">Short notes</a>`],
+  ['Says what it does', 'Buttons with data-ff (back, replay, reset…)', `<a href="/" data-ff="${t.backFF}">${t.back}</a>`],
+  ['Label', 'Buttons with only an aria-label', `<button aria-label="${t.theme}">◐</button>`],
+];
+---
+<Base page="lab" title="Popovers · Lab" description="Every popover on the site, open at once." noindex>
+  <article class="lab">
+    <h1>Popovers</h1>
+    <p class="soft">Every popover on the site, open at once. Left is light, right is dark. Point at a trigger to see the real thing open.</p>
+
+    <h2 id="rich" data-where="Lab" data-desc="Hover cards">Hover cards</h2>
+    <p class="soft">One shared card, filled per trigger. Opens after 350 ms of hover, or on keyboard focus.</p>
+    {RICH.map(([name, where, html]) => (
+      <section class="spec">
+        <div class="meta"><b>{name}</b><span class="faint">{where}</span><span class="trig" set:html={html} /></div>
+        <div class="pair"><div class="pane" data-theme="light"><div class="slot" /></div><div class="pane" data-theme="dark"><div class="slot" /></div></div>
+      </section>
+    ))}
+
+    <h2 id="short" data-where="Lab" data-desc="Short notes">Short notes</h2>
+    <p class="soft">The same card, one line, for controls that only need to say what a click does.</p>
+    {SHORT.map(([name, where, html]) => (
+      <section class="spec">
+        <div class="meta"><b>{name}</b><span class="faint">{where}</span>{html === '#moon' ? <span class="trig faint">(the moon, top of the rail)</span> : <span class="trig" set:html={html} />}</div>
+        <div class="pair"><div class="pane" data-theme="light"><div class="slot" data-for={html === '#moon' ? 'moon' : undefined} /></div><div class="pane" data-theme="dark"><div class="slot" data-for={html === '#moon' ? 'moon' : undefined} /></div></div>
+      </section>
+    ))}
+
+    <h2 data-where="Lab" data-desc="In the titles">In the titles</h2>
+    <p class="soft">Living titles: what floats above the title while it performs (sola’s reminder, the sparkle’s guesses, “has many”).</p>
+    {['sola', 'sparkle', 'data-model'].map((s) => (
+      <section class="spec">
+        <div class="pair">
+          {['light', 'dark'].map((th) => <div class="pane tall" data-theme={th}><span class="lhost ltitle" data-s={s} set:html={liveTitle(s, '', 'en')} /></div>)}
+        </div>
+      </section>
+    ))}
+
+    <h2 data-where="Lab" data-desc="In the figures">In the figures</h2>
+    <p class="soft">The sparkle’s “Ask AI anything” popover (opened here), and the Baze model menu (opens itself after the rename; Replay runs it again).</p>
+    <SparkleDoors />
+    <BazeMock />
+  </article>
+</Base>
+
+<style is:global>
+  .lab{padding:var(--top) 0 var(--s-120)}
+  .lab h1{font-size:var(--t-3xl);line-height:var(--lh-display);font-weight:400;margin-bottom:var(--s-12)}
+  .lab h2{font-size:var(--t-xl);line-height:var(--lh-heading);font-weight:400;margin:var(--s-72) 0 var(--s-8)}
+  .lab>p{font-size:var(--t-md);line-height:var(--lh-ui);max-width:640px}
+  .lab .spec{display:flex;flex-direction:column;gap:var(--s-12);margin-top:var(--s-32)}
+  .lab .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-4) var(--s-16);font-size:var(--t-sm)}
+  .lab .meta b{font-weight:500}
+  .lab .trig{margin-left:auto}
+  .lab .trig a,.lab .trig button{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em}
+  .lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-12)}
+  .lab .pane{background:var(--bg);color:var(--fg);border:1px solid var(--rule);border-radius:var(--r-md);padding:var(--s-24);display:flex;align-items:flex-start;justify-content:center;min-height:120px}
+  .lab .pane.tall{align-items:flex-end;justify-content:flex-start;padding-top:var(--s-72);font-size:var(--t-lg);line-height:var(--lh-heading)}
+  .lab .slot .card{position:relative;opacity:1;scale:1;pointer-events:auto;box-shadow:0 6px 24px rgba(var(--shade),.12)}
+  .lab .doors,.lab .mock{margin-top:var(--s-32)}
+  @media (max-width:900px){.lab .pair{grid-template-columns:1fr}}
+</style>
+
+<script>
+  import { cardContent, everyPage, onLeave, RM, T } from '../../scripts/site';
+  import { perform } from '../../scripts/living';
+  everyPage(() => {
+    const lab = document.querySelector('.lab'); if (!lab) return;
+    // each spec's static cards, built from its own trigger
+    lab.querySelectorAll<HTMLElement>('.spec').forEach((spec) => {
+      const trig = spec.querySelector<HTMLElement>('.trig a,.trig button');
+      spec.querySelectorAll<HTMLElement>('.slot').forEach((slot) => {
+        const el = slot.dataset.for === 'moon' ? document.getElementById('moon') : trig;
+        const c = el && cardContent(el); if (!c) return;
+        slot.innerHTML = `<div class="card${c.rich ? ' rich' : ''} on">${c.html}</div>`;
+      });
+    });
+    // titles hold their performance
+    lab.querySelectorAll<HTMLElement>('.ltitle').forEach((h) => requestAnimationFrame(() => perform(h, true)));
+    // the sparkle popover, open
+    setTimeout(() => lab.querySelector<HTMLElement>('.doors .spk[aria-expanded=false]')?.click(), 50); // after the figure's own script has wired it
+    // the Baze card's model name keeps cycling, as it does on hover
+    const M = ['GPT-6 Astra', 'Claude Opus 5', 'Gemini 3.1 Pro', 'Grok 4.6', 'DeepSeek V4 Pro', 'Kling 3.0']; let i = 0;
+    const loop = RM() ? 0 : window.setInterval(() => {
+      const ms = [...lab.querySelectorAll<HTMLElement>('.slot .mdl')]; ms.forEach((m) => m.classList.add('out')); i = (i + 1) % M.length;
+      setTimeout(() => ms.forEach((m) => { m.textContent = M[i]; m.classList.remove('out'); }), T.press);
+    }, 1100);
+    onLeave(() => clearInterval(loop));
+  });
+</script>

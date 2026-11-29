@@ -11,7 +11,7 @@ import { getPosts, pieceMeta } from '../lib/posts';
 import { UI, loc, strip, other, type Lang } from '../i18n';
 
 interface Props {
-  title?: string; description?: string; page?: 'home' | 'case' | 'post' | '404';
+  title?: string; description?: string; page?: 'home' | 'case' | 'post' | '404' | 'lab';
   type?: 'website' | 'profile' | 'article'; noindex?: boolean; jsonLd?: object;
   published?: Date; updated?: Date; section?: string; keywords?: string[]; lang?: Lang;
   image?: { url: string; alt: string }; // the share card; the site-wide one unless a page has its own (posts do)

@@ -205,11 +205,9 @@ function initLang() {
   return { update: () => { const a = link(); if (a) a.href = target(); } };
 }
 
-// ── hover cards. Rich ones for the things worth explaining; a short note for everything else.
-function initCards() {
+// what the card says for a trigger: { rich, html }, or null for no card. /lab/popovers/ lays them all out with this.
+export function cardContent(el: HTMLElement) {
   const D = data(), L = client(), C = L.card;
-  const card = document.createElement('div'); card.className = 'card'; card.id = 'card'; card.setAttribute('role', 'tooltip');
-  let owner: HTMLElement | null = null, openT = 0, closeT = 0, warm = 0, loop = 0;
   const ext = (label: string, href: string) => `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>`;
   const job = (k: string, host: string) => { const j = D.jobs.find((x: any) => x.card === k); return j ? `<p><b>${j.company}</b>, ${j.where}. ${j.role}, ${j.years}.</p><p>${j.line}</p><p class="acts">${ext(host, j.url)}</p>` : ''; };
   const bz = `<div class="cv cv-baze" aria-hidden="true"><span class="bz">Baze</span><span class="pill">${C.talking} <span class="mdl">GPT-6 Astra</span></span></div>`;
@@ -239,6 +237,13 @@ function initCards() {
     const m = el instanceof HTMLAnchorElement && el.pathname.match(/^(?:\/ko)?\/writing\/([^/]+)\/?$/); if (m) return { rich: true, html: postCard(m[1]) };
     const t = note(el); return t ? { rich: false, html: t } : null;
   };
+  return content(el);
+}
+
+// ── hover cards. Rich ones for the things worth explaining; a short note for everything else.
+function initCards() {
+  const card = document.createElement('div'); card.className = 'card'; card.id = 'card'; card.setAttribute('role', 'tooltip');
+  let owner: HTMLElement | null = null, openT = 0, closeT = 0, warm = 0, loop = 0;
   const place = (el: HTMLElement) => {
     const r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, below = r.bottom + 10 + h < innerHeight;
     card.style.left = Math.min(innerWidth - 12 - w, Math.max(12, r.left + r.width / 2 - w / 2)) + 'px';
@@ -251,9 +256,10 @@ function initCards() {
     loop = window.setInterval(() => { mdl.classList.add('out'); setTimeout(() => { mdl.textContent = M[i = (i + 1) % M.length]; mdl.classList.remove('out'); }, T.press); }, 1100);
   };
   const open = (el: HTMLElement) => {
-    const c = content(el); if (!c) return;
+    const c = cardContent(el); if (!c) return;
     owner = el; card.className = 'card' + (c.rich ? ' rich' : ''); card.innerHTML = c.html; place(el);
-    requestAnimationFrame(() => { if (owner === el) card.classList.add('on'); }); // a scroll can close it before this frame (tabbing to a link below the fold) el.setAttribute('aria-describedby', 'card'); animate();
+    requestAnimationFrame(() => { if (owner === el) card.classList.add('on'); }); // a scroll can close it before this frame (tabbing to a link below the fold)
+    el.setAttribute('aria-describedby', 'card'); animate();
   };
   const close = () => { clearTimeout(openT); clearTimeout(closeT); clearInterval(loop); if (owner) { owner.removeAttribute('aria-describedby'); warm = performance.now() + 300; } owner = null; card.classList.remove('on'); };
   const skip = (el: HTMLElement | null) => !el || !!el.closest('.livel,.card,.mmenu,[data-nocard]');
