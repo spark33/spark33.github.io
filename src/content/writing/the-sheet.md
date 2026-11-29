@@ -18,11 +18,17 @@ Waterfall kept the plan in a document someone wrote up front. Agile moved it ont
 
 ## The board was a second job
 
-Our plan lived in one Google Sheet. Each person had a row and each week a column, and a task was a merged cell stretched across the weeks it took. Two rows at the top held the week's key dates and the release stage. You could see who was doing what, and when, at a glance.
+Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
-What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. The frontend and backend halves of one feature sat in two people's rows, and Jira's timeline had no subtasks, so when one half slipped the other didn't know. Moving a feature to the next release meant fixing it in both places. In the end neither one knew what had shipped.
+[Screenshot: The planning Google Sheet for one release. A row per person, a column per week, each task a merged cell across the weeks it took, and the two top rows with the week's key dates and the release stage. Blur names if needed.]
+
+What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. In the end neither one knew what had shipped.
+
+[Diagram: One feature in three places: the frontend engineer's row and the backend engineer's row in the sheet, and its Jira ticket. The only link is a ticket key pasted into a cell. Mark where it broke: one half slips and the other doesn't know, and moving the feature to the next release means editing both tools.]
 
 Nobody was being lazy. The team planned in one tool and reported in another, and keeping them in sync was a second job on top of the real one. Moving to Linear or Monday would have kept that second job and added a new board to learn. So I built the grid.
+
+[Screenshot: The tool's timeline for the same weeks as the sheet above. Same rows and columns; each block is now a task with an owner, a status and a release.]
 
 ## Pave the path, obliterate the detour
 
@@ -30,13 +36,13 @@ The W3C's [HTML design principles](https://www.w3.org/TR/html-design-principles/
 
 The famous objection is older: "It is time to stop paving the cow paths."[^1] Put software over an old process and you get the old process, faster. He's right, but the grid wasn't what was broken. People planned in it every day. The broken part was the second system next to it.
 
-I started by moving over the parts of the sheet and Jira that already worked: the timeline, and the side drawer where you read a task's details. Then I fixed the parts that hurt: dragging work from one release to the next, going back and forth between Jira and the timeline to update a release date, and editing the FE and BE halves of a feature as two separate things. The first version took me a week and a half.[^2]
+I moved over the parts of the sheet and Jira that already worked, then fixed the parts that hurt. The first version took me a week and a half.[^2]
 
-Underneath, every block on the grid became a task with an owner, a status and a release. On top of the grid I only added what the sheet couldn't do:
+[Video: Screen recording, about 30 seconds. Drag a task from one release to the next, open the side drawer on a task, then edit the FE and BE halves of one feature together.]
 
-- One spec for both halves of a feature. Requirements and decisions live in one place, and the FE and BE parts keep their own owner, dates and status, side by side.
-- Status names taken from our deploy pipeline, in the words we already used, half Korean and half English.
-- A release view that lists every feature's BE and FE together and warns when the plan doesn't add up: backend finishing after frontend, a date past the release, work scheduled on someone's day off.
+On top of the grid I only added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and a release view that warns when the plan doesn't add up.
+
+[Screenshot: One feature's spec. Requirements and decisions in one place, the FE and BE parts side by side, each with its own owner, dates and status.]
 
 <figure class="flow">
 <ol>
@@ -51,23 +57,25 @@ Underneath, every block on the grid became a task with an owner, a status and a 
 <figcaption>The statuses are the deploy pipeline. GitHub moves a task through the outlined ones by itself.</figcaption>
 </figure>
 
-Nobody needed onboarding. The rows and columns were the sheet everyone had looked at every day, and the status and release names were the words we already said in meetings. There was no training session, and there's still no "how we use the tool" page.
+[Screenshot: The release view. Every feature's BE and FE listed together, with the warnings showing: backend finishing after frontend, a date past the release, work scheduled on someone's day off.]
 
-The first version was rough, though. It needed a lot more to feel truly intuitive, starting with hotkeys and notifications.
+Nobody needed onboarding. The rows and columns were the sheet everyone had looked at every day, and the status and release names were the words we already said in meetings. There was no training session, and there's still no "how we use the tool" page.
 
 ## The record falls out of the work
 
 None of the integrations needed a rulebook about what to write where, because the tool uses the words the work already produces.
 
-- GitHub. The task key goes in the branch name (`feat/<task-key>`). Opening the PR moves the task to 진행 중, merging to dev moves it to dev 머지, reaching main moves it to 완료, and the PR link sticks to the task.
-- The calendar. Leave and public holidays come in every morning and show up on the timeline, so work scheduled on someone's day off gets a warning.
-- Slack, through our company agent. Anyone can ask it in a thread to turn the thread into tasks, and it makes them with their FE and BE parts. Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment.
+[Video: Screen recording. A PR opens on a feat/TASK-KEY branch and the task moves to 진행 중. It merges to dev and the task moves to dev 머지. It reaches main and the task moves to 완료, with the PR link on the task.]
+
+[Screenshot: A Slack thread where someone asks the company agent to turn the thread into tasks, and the agent's reply listing the tasks it made with their FE and BE parts.]
+
+Every weekday evening the agent reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment.
 
 The agent reads the same screen, in the same words, as everyone else, so there was very little to explain to it. I think this carries over to any team: an agent is one more user, and it needs the same short distance between the tool's words and the team's words that people do. If your data model needs a long prompt to explain it to the agent, it'll need a training doc for the humans too.
 
 The same wiring is how the rough first version kept growing. Once I agreed a feature was needed, anyone on the team could add it or change it, with the agent's help.[^3]
 
-The plan also used to be readable only by the people who kept it. Someone in sales who wanted to know when a feature was going out had to check a spreadsheet and a Jira they'd never learned. Now anyone in the company can open the releases page or ask the agent, and the answer is current, because nobody had to type it in.
+Anyone in the company can open the releases page or ask the agent, and the answer is current, because nobody had to type it in.
 
 ## Meet only where the diamonds close
 
@@ -75,11 +83,9 @@ Once the board kept itself, the way we build features changed with it. We run ea
 
 In the opening halves, each engineer works on their own with the AI. By the time a feature reaches its first meeting, the Slack discussion and the business reasons behind it are already in the task, because the agent put them there. The engineer has had a day with the problem to think about how it should be solved.
 
-So we only meet where the diamonds close. I proposed these meetings and I run them:
+[Screenshot: A task as it arrives at its first meeting, with the Slack discussion and the business reasons already on it, added by the agent.]
 
-- Full-stack coordination, where the frontend and backend pieces have to meet.
-- Whether the architecture scales from a business standpoint.
-- Internal user testing, before anything goes out.
+So we only meet where the diamonds close. I proposed these meetings and I run them.
 
 Our feature meetings used to open with the business context and why we needed the feature at all. Now everyone walks in on the same page, so we go straight to the ERD and the wireframes or prototype and ask whether what we've architected solves the business problem.
 

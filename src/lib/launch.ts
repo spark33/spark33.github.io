@@ -6,7 +6,7 @@ import { UNDER_CONSTRUCTION, forLang, isPh } from '../data/site';
 import { listed } from './posts';
 import { UI } from '../i18n';
 
-const GAP = /\[Sean:|Placeholder:|작성 예정/;
+const GAP = /\[Sean:|\[(?:Diagram|Screenshot|Video|Photo|Chart):|Placeholder:|작성 예정/;
 
 export async function contentLeft(): Promise<string[]> {
   const left: string[] = [];

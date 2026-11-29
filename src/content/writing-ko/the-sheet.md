@@ -14,11 +14,17 @@ links: [["Baze 케이스 스터디", "/work/baze/"], ["baze.co", "https://baze.c
 
 ## 보드 관리는 또 하나의 일이었다
 
-계획은 구글 시트 한 장에 있었다. 사람마다 줄이 하나, 주마다 열이 하나 있었고 작업 하나는 걸리는 주만큼 병합한 칸이었다. 맨 위 두 줄에는 그 주의 주요 날짜와 릴리스 단계를 적었다. 누가 언제 무엇을 하는지 한눈에 보였다.
+계획은 구글 시트 한 장에 있었다. 누가 언제 무엇을 하는지 한눈에 보였다.
 
-시트에 못 담는 건 상태였다. 작업이 진행 중인지 스테이징에 올라갔는지는 Jira에만 있었고 둘을 잇는 건 누군가 칸에 붙여 넣은 티켓 번호뿐이었다. 한 기능의 프론트엔드와 백엔드는 서로 다른 사람의 줄에 따로 있었다. Jira 타임라인에는 하위 작업도 없어서 한쪽이 밀려도 다른 쪽은 몰랐다. 기능 하나를 다음 릴리스로 옮기려면 두 곳을 다 고쳐야 했다. 결국 무엇이 나갔는지는 어느 쪽도 알지 못했다.
+[Screenshot: The planning Google Sheet for one release. A row per person, a column per week, each task a merged cell across the weeks it took, and the two top rows with the week's key dates and the release stage. Blur names if needed.]
+
+시트에 못 담는 건 상태였다. 작업이 진행 중인지 스테이징에 올라갔는지는 Jira에만 있었고 둘을 잇는 건 누군가 칸에 붙여 넣은 티켓 번호뿐이었다. 결국 무엇이 나갔는지는 어느 쪽도 알지 못했다.
+
+[Diagram: One feature in three places: the frontend engineer's row and the backend engineer's row in the sheet, and its Jira ticket. The only link is a ticket key pasted into a cell. Mark where it broke: one half slips and the other doesn't know, and moving the feature to the next release means editing both tools.]
 
 누가 게을러서가 아니었다. 계획은 한 도구에서 세우고 보고는 다른 도구에 하니, 둘을 맞추는 일이 본업 위에 하나 더 얹혀 있었다. Linear나 Monday로 옮겨 봐야 그 일은 그대로 남고 새 보드 사용법만 늘었을 것이다. 그래서 격자를 직접 만들었다.
+
+[Screenshot: The tool's timeline for the same weeks as the sheet above. Same rows and columns; each block is now a task with an owner, a status and a release.]
 
 ## 다니는 길은 포장하고 돌아가는 길은 없앤다
 
@@ -26,13 +32,13 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 
 유명한 반론은 더 오래됐다. 「이제 소가 다니는 길을 포장하는 일은 그만둘 때다.」[^1] 낡은 프로세스 위에 소프트웨어를 얹으면 낡은 프로세스가 더 빨리 돌 뿐이라는 얘기다. 맞는 말이다. 다만 우리 격자는 멀쩡했다. 다들 매일 그 안에서 계획을 짰고, 망가진 건 그 옆에 붙은 두 번째 시스템이었다.
 
-먼저 시트와 Jira에서 이미 잘 돌던 부분을 옮겼다. 타임라인, 그리고 작업 세부 내용을 보는 사이드 서랍이다. 그다음엔 작업을 이 릴리스에서 저 릴리스로 옮기는 일, 릴리스 일정을 고치려고 Jira와 타임라인을 오가는 일, 한 기능의 FE와 BE를 따로따로 고치는 일처럼 아프던 부분을 고쳤다. 첫 버전을 만드는 데 일주일 반이 걸렸다.[^2]
+먼저 시트와 Jira에서 이미 잘 돌던 부분을 옮기고, 그다음 아프던 부분을 고쳤다. 첫 버전을 만드는 데 일주일 반이 걸렸다.[^2]
 
-겉은 시트 그대로지만 격자 위 블록 하나하나는 담당자와 상태와 릴리스를 가진 작업이 됐다. 그 위에 더한 건 시트가 못 하던 것뿐이다.
+[Video: Screen recording, about 30 seconds. Drag a task from one release to the next, open the side drawer on a task, then edit the FE and BE halves of one feature together.]
 
-- 한 기능의 FE와 BE를 묶는 공통 스펙. 요구 사항과 결정은 한곳에 있고 FE와 BE는 각자 담당자와 일정과 상태를 나란히 가진다.
-- 배포 흐름에서 그대로 따온 상태 이름. 우리가 원래 쓰던 반은 한국어, 반은 영어인 말 그대로다.
-- 릴리스 화면. 기능마다 BE와 FE를 같이 보여 주고 계획이 안 맞으면 경고를 띄운다. 백엔드가 프론트엔드보다 늦게 끝나거나, 날짜가 릴리스를 넘기거나, 누군가 쉬는 날에 일이 잡혀 있을 때다.
+격자 위에 더한 건 시트가 못 하던 것뿐이다. 한 기능의 FE와 BE를 묶는 공통 스펙, 배포 흐름에서 그대로 따온 상태 이름, 계획이 안 맞으면 경고를 띄우는 릴리스 화면.
+
+[Screenshot: One feature's spec. Requirements and decisions in one place, the FE and BE parts side by side, each with its own owner, dates and status.]
 
 <figure class="flow">
 <ol>
@@ -47,23 +53,25 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 <figcaption>상태가 곧 배포 단계다. 테두리가 진한 단계는 GitHub가 알아서 옮긴다.</figcaption>
 </figure>
 
-온보딩은 필요 없었다. 행과 열은 다들 매일 보던 시트 그대로였고 상태 이름과 릴리스 이름은 회의에서 늘 하던 말이었다. 사용법 교육도 없었고 「도구 쓰는 법」 문서는 지금도 없다.
+[Screenshot: The release view. Every feature's BE and FE listed together, with the warnings showing: backend finishing after frontend, a date past the release, work scheduled on someone's day off.]
 
-다만 첫 버전은 거칠었다. 정말 쓰기 편하다고 느끼려면 단축키와 알림부터 해서 더 많은 게 필요했다.
+온보딩은 필요 없었다. 행과 열은 다들 매일 보던 시트 그대로였고 상태 이름과 릴리스 이름은 회의에서 늘 하던 말이었다. 사용법 교육도 없었고 「도구 쓰는 법」 문서는 지금도 없다.
 
 ## 기록은 일에서 저절로 나온다
 
 무엇을 어디에 적으라는 규칙집이 필요한 연동은 하나도 없었다. 도구가 일하면서 원래 생기는 말을 그대로 쓰기 때문이다.
 
-- GitHub. 작업 키를 브랜치 이름에 넣는다(`feat/<task-key>`). PR을 열면 작업이 진행 중으로, dev에 머지하면 dev 머지로, main에 들어가면 완료로 옮겨지고 PR 링크가 작업에 붙는다.
-- 캘린더. 연차와 공휴일이 매일 아침 들어와 타임라인에 표시된다. 그래서 누군가 쉬는 날에 잡힌 일에는 경고가 뜬다.
-- 슬랙, 사내 에이전트를 통해서. 누구든 스레드에서 이 대화를 작업으로 만들어 달라고 하면 에이전트가 FE와 BE까지 나눠서 만든다. 평일 저녁마다 그날의 팀 채널과 회의록을 읽고 확실히 정해진 것(결정, 바뀐 릴리스, 머지된 PR)은 바로 반영하고 판단이 필요한 건 담당자에게 묻는다.
+[Video: Screen recording. A PR opens on a feat/TASK-KEY branch and the task moves to 진행 중. It merges to dev and the task moves to dev 머지. It reaches main and the task moves to 완료, with the PR link on the task.]
+
+[Screenshot: A Slack thread where someone asks the company agent to turn the thread into tasks, and the agent's reply listing the tasks it made with their FE and BE parts.]
+
+에이전트는 평일 저녁마다 그날의 팀 채널과 회의록을 읽고 확실히 정해진 것(결정, 바뀐 릴리스, 머지된 PR)은 바로 반영하고 판단이 필요한 건 담당자에게 묻는다.
 
 에이전트는 다른 사람들과 같은 화면을 같은 말로 읽는다. 그래서 따로 설명할 게 거의 없었다. 이건 어느 팀에나 통한다고 본다. 에이전트도 사용자 한 명이고 사람처럼 도구의 말과 팀의 말 사이 거리가 짧아야 한다. 데이터 모델을 에이전트에게 설명하는 데 긴 프롬프트가 필요하다면 사람에게도 교육 문서가 필요할 것이다.
 
 거칠던 첫 버전이 계속 자란 것도 같은 연결 덕이다. 필요한 기능이라고 내가 동의하면 팀의 누구든 에이전트와 함께 그 기능을 넣거나 고칠 수 있었다.[^3]
 
-예전 계획은 그걸 관리하는 사람만 읽을 수 있었다. 영업팀은 어떤 기능이 언제 나가는지 알려면 익숙하지도 않은 시트와 Jira를 뒤져야 했다. 지금은 회사 누구든 릴리스 페이지를 열거나 에이전트에게 물으면 된다. 아무도 손으로 입력하지 않았으니 답은 늘 최신이다.
+지금은 회사 누구든 릴리스 페이지를 열거나 에이전트에게 물으면 된다. 아무도 손으로 입력하지 않았으니 답은 늘 최신이다.
 
 ## 회의는 다이아몬드가 좁혀지는 곳에서만 한다
 
@@ -71,11 +79,9 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 
 AI는 펼치는 쪽에서 엔지니어 한 명 한 명과 일한다. 기능이 첫 회의에 올라올 때쯤이면 슬랙에서 오간 이야기와 비즈니스 배경이 이미 작업 안에 들어 있다. 에이전트가 넣어 둔 것이다. 엔지니어는 그 문제를 하루 동안 붙잡고 어떻게 풀지 생각해 둔 상태다.
 
-그래서 회의는 다이아몬드가 좁혀지는 지점에서만 한다. 이 회의들은 내가 제안했고 내가 진행한다.
+[Screenshot: A task as it arrives at its first meeting, with the Slack discussion and the business reasons already on it, added by the agent.]
 
-- 풀스택 조율. 프론트엔드와 백엔드가 맞물려야 하는 곳.
-- 아키텍처가 비즈니스 관점에서 확장될 수 있는지.
-- 내보내기 전에 하는 사내 사용자 테스트.
+그래서 회의는 다이아몬드가 좁혀지는 지점에서만 한다. 이 회의들은 내가 제안했고 내가 진행한다.
 
 예전 기능 회의는 비즈니스 맥락과 이 기능이 왜 필요한지부터 이야기했다. 지금은 다들 같은 이해를 갖고 들어오니 곧장 ERD와 와이어프레임이나 프로토타입을 펴 놓고 우리가 설계한 구조가 이 비즈니스 문제를 푸는지만 따진다.
 
