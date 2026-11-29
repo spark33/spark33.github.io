@@ -17,10 +17,10 @@
   --lh-solid:1;--lh-display:1.15;--lh-heading:1.3;--lh-ui:1.5;--lh-read:1.65}
 @media (max-width:900px){:root{--t-xl:21px;--t-2xl:27px;--t-3xl:36px}}
 :lang(ko){--lh-display:1.25;--lh-heading:1.4;--lh-ui:1.6;--lh-read:1.8}
-/* Color (2026-11-29): paper and ink stay neutral; one accent, 쪽빛 indigo, plus a gold moon. The accent marks only what
+/* Color (2026-11-29): paper and ink stay neutral; one accent, 인주 seal red. The accent marks only what
    you can follow or what's open: links in running text, section labels, the open row, the language you're in. */
-[data-theme=light]{--vid:none;--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#f2d27c;--acc:#2d4a7f;--acc-u:rgba(45,74,127,.38);--acc-t:rgba(45,74,127,.07);--inv:#12110f;--inv-moon:#2b2925;--shade:27,26,23;--blend:multiply;--grain-filter:invert(1);--tint:rgba(27,26,23,.04);--flash:rgba(27,26,23,.1)}
-[data-theme=dark]{--vid:brightness(.86);--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#f0d48a;--acc:#a9bce4;--acc-u:rgba(169,188,228,.38);--acc-t:rgba(169,188,228,.08);--inv:#eeeadf;--inv-moon:#d4cebf;--shade:0,0,0;--blend:screen;--grain-filter:none;--tint:rgba(233,227,212,.04);--flash:rgba(233,227,212,.1)}
+[data-theme=light]{--vid:none;--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#faf7f0;--acc:#a63a24;--acc-u:rgba(166,58,36,.38);--acc-t:rgba(166,58,36,.06);--inv:#12110f;--inv-moon:#2b2925;--shade:27,26,23;--blend:multiply;--grain-filter:invert(1);--tint:rgba(27,26,23,.04);--flash:rgba(27,26,23,.1)}
+[data-theme=dark]{--vid:brightness(.86);--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#e9e3d4;--acc:#ec9a82;--acc-u:rgba(236,154,130,.38);--acc-t:rgba(236,154,130,.07);--inv:#eeeadf;--inv-moon:#d4cebf;--shade:0,0,0;--blend:screen;--grain-filter:none;--tint:rgba(233,227,212,.04);--flash:rgba(233,227,212,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--fg);font:400 var(--t-md)/var(--lh-ui) var(--font);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;scrollbar-color:var(--faint) var(--bg);caret-color:var(--fg)}
 ::selection{background:var(--acc);color:var(--bg)}
