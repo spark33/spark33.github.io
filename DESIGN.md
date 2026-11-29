@@ -75,6 +75,14 @@ Sean asked whether the site runs on a strict system. It didn't: there were 27 fo
 
 Allowed raw values: em (sup, code, list markers scale with their text), 0, 1–3px optical nudges in spacing, pt in print. A new size or step means adding a token here first, never a one-off.
 
+## Color (2026-11-29)
+
+Sean found the site "a bit too black and white": every element was ink in three greys on one paper. Paper and ink stay neutral. One accent, 쪽빛 indigo (`--acc` #2d4a7f light / #a9bce4 dark), and the moon's lit side turns gold (`--moon-lit` #f2d27c / #f0d48a).
+
+- The accent marks only what you can follow or what's open: links in running text (the hello, prose, the jobs table, case studies), every link's underline (`--acc-u`), section labels, the breadcrumb, the open writing row and its panel (`--acc-t`), the language you're in, selection and focus.
+- Titles, body text, meta and the rail's name stay ink. No second accent. Red was tried and dropped: it fights Baze's coral in the screenshots.
+- More color should come from the work itself (real screenshots and footage), not from more tokens.
+
 ## A piece of writing (2026-11-29)
 
 Sean: the rail's "Writing · Piece 1 of 5 · 8 min read" didn't read as a breadcrumb, the page was text-heavy, and the right side was dead.
