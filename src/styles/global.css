@@ -288,74 +288,6 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .fig.shot.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16)}
 .fig.shot.two figcaption{grid-column:1 / -1;margin-top:0}
 .proj .shot{display:block}
-/* home hero: one screen, two readers (TwoReaders.astro). Two layers of the same layout: .hu is what a person sees,
-   .ag is what the agent reads, in the other theme's paper, shown through a round lens at --x/--y. Colors inside the
-   screen are Baze's own (coral, sage, blue); nothing else on the site uses them. */
-.hero{margin-top:var(--s-48)}
-.hero figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
-.tr{--x:40%;--y:54%;--lens:152px;--bz1:#d8604f;--bz2:#8fb5a3;--bz3:#4f86b5;position:relative;aspect-ratio:21/9;border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
-.trl{position:absolute;inset:0;display:grid;grid-template-columns:200px minmax(0,1fr);font-size:var(--t-sm);line-height:var(--lh-solid);white-space:nowrap}
-.trl.hu{background:var(--frame);color:var(--fg)}
-.trl.ag{background:var(--inv);color:var(--ifg);font:400 var(--t-xs)/var(--lh-solid) ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;clip-path:circle(calc(var(--lens) * var(--k,1)) at var(--x) var(--y))}
-[data-theme=light] .trl.ag{--ifg:#e9e3d4;--isoft:#8f897c;--iacc:#ec9a82;--irule:rgba(233,227,212,.22)}
-[data-theme=dark] .trl.ag{--ifg:#1b1a17;--isoft:#6b665c;--iacc:#a63a24;--irule:rgba(27,26,23,.2)}
-.trl em{font-style:normal;color:var(--iacc)}
-.trl span{overflow:hidden;text-overflow:ellipsis}
-.trs{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-20) var(--s-12);border-right:1px solid var(--rule);min-width:0}
-.ag .trs,.ag .trtop{border-color:var(--irule)}
-.trs>span{height:30px;display:flex;align-items:center;gap:var(--s-8);padding:0 var(--s-8);border-radius:var(--r-sm);flex-shrink:0}
-.trs>span>em{flex-shrink:0}
-.trlogo{font-weight:600;letter-spacing:.04em;margin-bottom:var(--s-8)}
-.ag .trlogo{font-weight:400;letter-spacing:0}
-.hu .it.cur{background:var(--tint);box-shadow:inset 0 0 0 1px var(--rule)}
-.ag .it.cur{box-shadow:inset 0 0 0 1px var(--irule)}
-.trs .grp{color:var(--faint);font-size:var(--t-xs);margin-top:var(--s-8)}
-.ag .trs .grp{color:var(--ifg)}
-.dia{width:9px;height:9px;background:currentColor;rotate:45deg;flex-shrink:0;display:inline-block}
-.trm{display:grid;grid-template-rows:48px 44px minmax(0,1fr) 44px;gap:var(--s-16);padding:0 var(--s-24) var(--s-20);min-width:0}
-.trtop{display:flex;align-items:center;justify-content:space-between;gap:var(--s-16);border-bottom:1px solid var(--rule);margin:0 calc(var(--s-24) * -1);padding:0 var(--s-24)}
-.hu .mdl{font-weight:500;font-size:var(--t-md)}.mdl small{color:var(--faint)}
-.acc{display:flex;align-items:center;gap:var(--s-8);color:var(--soft);flex-shrink:0}
-.ag .acc{color:var(--ifg)}
-.trask{display:flex;justify-content:flex-end;min-width:0}
-.trask span{display:flex;align-items:center;gap:var(--s-8);padding:0 var(--s-16);border-radius:var(--r-lg);max-width:100%}
-.hu .trask span{background:var(--bg);border:1px solid var(--rule)}
-.ag .trask span{box-shadow:inset 0 0 0 1px var(--irule)}
-.trsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-16);min-height:0}
-.st{display:flex;flex-direction:column;gap:var(--s-12);padding:var(--s-12) var(--s-16);border-radius:var(--r-lg);min-width:0;min-height:0;overflow:hidden}
-.hu .st{background:var(--bg);border:1px solid var(--rule)}
-.ag .st{border:1px solid var(--irule)}
-.st .hd{display:flex;align-items:center;gap:var(--s-8);height:22px;flex-shrink:0}
-.hu .st .hd{font-weight:500}
-.st .hd b{margin-left:auto;font:500 var(--t-xs)/var(--lh-solid) var(--font);color:var(--soft);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-4) var(--s-8)}
-.st .ic{width:14px;height:14px;border-radius:50%;background:var(--bz3);flex-shrink:0}
-.st.s1 .ic{background:var(--bz1);border-radius:var(--r-sm)}.st.s2 .ic{background:var(--bz2);border-radius:0;rotate:45deg;scale:.8}
-.st .bd{display:flex;flex-direction:column;gap:var(--s-8);flex:1;min-height:0}
-.hu .bd i{height:8px;border-radius:var(--r-pill);background:var(--rule);width:82%}.hu .bd i:nth-child(2){width:58%}.hu .bd i:nth-child(3){width:70%}
-/* the video is a frame with a play mark, the deck is a slide: each step shows its result in its own colour */
-.hu .s1 .bd,.hu .s2 .bd{border-radius:var(--r-sm);background:var(--bz1);position:relative;opacity:.9}
-.hu .s2 .bd{background:var(--bz2)}
-.hu .s1 .bd i,.hu .s2 .bd i{display:none}
-.hu .s1 .bd::after{content:"";position:absolute;left:50%;top:50%;translate:-35% -50%;border-left:14px solid var(--bg);border-top:9px solid transparent;border-bottom:9px solid transparent}
-.hu .s2 .bd::after{content:"";position:absolute;left:12%;top:22%;width:46%;height:8px;border-radius:var(--r-pill);background:var(--bg);box-shadow:0 18px 0 -1px var(--bg)}
-.ag .bd{gap:var(--s-12)}
-.trin{display:flex;align-items:center;justify-content:space-between;gap:var(--s-16);padding:0 var(--s-8) 0 var(--s-16);border-radius:var(--r-lg);min-width:0}
-.hu .trin{background:var(--bg);border:1px solid var(--rule);color:var(--faint)}
-.ag .trin{border:1px solid var(--irule)}
-.hu .snd{width:28px;height:28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;flex-shrink:0}
-.ag .snd{flex-shrink:0;padding-right:var(--s-8)}
-[data-theme=dark] .trl.hu :is(.ic,.s1 .bd,.s2 .bd){filter:brightness(.86)}
-/* the performance: .pre is the empty screen; the request, each step (.on) and its result (.done) arrive in turn */
-.tr.pre{--k:0}
-.trask span,.st,.st .hd b,.st .bd{transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
-.tr.pre :is(.trask span,.st):not(.on){opacity:0;translate:0 6px}
-.tr.pre .st:not(.done) :is(.hd b,.bd){opacity:0}
-.trin .typing{color:var(--fg)}
-.trin .typing::after{content:"";display:inline-block;width:1px;height:1em;background:var(--fg);vertical-align:-.12em;margin-left:1px;animation:blink 1s steps(1) infinite}
-.trre{color:var(--soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em;margin-left:var(--s-8)}
-@media (prefers-reduced-motion:reduce){.trre{display:none}}
-@media (max-width:900px){.tr{aspect-ratio:1/1;--lens:104px}.trl{grid-template-columns:minmax(0,1fr)}.trs{display:none}.trm{padding:0 var(--s-16) var(--s-16);gap:var(--s-12)}.trtop{margin:0 calc(var(--s-16) * -1);padding:0 var(--s-16)}
-  .trsteps{grid-template-columns:minmax(0,1fr);gap:var(--s-8)}.st{flex-direction:row;align-items:center;padding:0 var(--s-16)}.st .hd{flex:1;min-width:0}.hu .st .bd{display:none}.ag .st .hd{flex:none}.ag .st .bd{flex:1;min-width:0;flex-direction:row}.ag .st .bd span:first-child{display:none}}
 .cs .body figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
 .cs .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-lg)}
 .cs .tldr b{font-weight:500;margin-right:var(--s-8)}
@@ -648,8 +580,8 @@ html.intro .loader svg{animation:moonin var(--t-reveal) var(--ease-out)}
 .loader circle{fill:var(--inv-moon)}.loader path{fill:var(--bg)}
 .loader .fill{position:absolute;inset:0;background:var(--bg);clip-path:circle(0 at 50% 50%)}
 html.intro.landed .loader{display:none}
-html.intro :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.hero,main>:not(.lede-wrap)){opacity:0;translate:0 6px;filter:blur(3px)}
-html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.hero,main>:not(.lede-wrap)){opacity:1;translate:0 0;filter:blur(0);
+html.intro :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,main>:not(.lede-wrap)){opacity:0;translate:0 6px;filter:blur(3px)}
+html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,main>:not(.lede-wrap)){opacity:1;translate:0 0;filter:blur(0);
   transition:opacity var(--t-reveal) var(--ease-out),translate var(--t-reveal) var(--ease-out),filter var(--t-reveal) var(--ease-out);transition-delay:calc(var(--i,0) * 40ms)}
 
 /* ── the home grid (2026-11-22). Everything on the home page sits on 12 columns with 24px gutters, over main's width.
