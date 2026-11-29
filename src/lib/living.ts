@@ -34,7 +34,7 @@ const LIVE: Record<Lang, Record<string, string>> = {
     'the-sheet': `<span class="jira">Jira</span>를 걷어 내고 알아서 갱신되는 <span class="cell">보드</span>를 만들었다${cellTag}`,
     palette: `<span class="fc">팩트챗</span>이 <span class="bz">베이즈</span>가 되기까지: <span class="tok">색</span>은 한곳에서, 위계는 화면마다${palFloats}`,
     'redesign-skill': `AI 에이전트가 <span class="rd">리디자인</span> 전에 먼저 <span class="rs">조사</span>하게 만들기${agent(['구글 캘린더', '노션 캘린더', 'Float'])}`,
-    'data-model': `<span class="ent" data-e="b">데이터 모델</span>에서 <span class="ent" data-e="a">유스케이스</span> 찾기: 스포티파이로 따라가 보기`,
+    'data-model': `<span class="ent" data-e="b">데이터 모델</span>에서 <span class="ent" data-e="a">유스케이스</span> 찾기: 스포티파이를 예로`,
     chemistry: `팀 ${chem('케미스트리')}도 설계할 수 있다`,
     sola: `<span class="once">하루 한 번</span>만 알리는 AI 비서 만들기${day(['다가오는 결제일', '2주 뒤 생일', '묵어 가는 할 일'], '친구 둘이 오늘 귀국해요…', ['07:46 · 메일함', '44통 보관했어요'])}`,
     // no o's to fill in Korean: tonight's moon follows 달 instead
