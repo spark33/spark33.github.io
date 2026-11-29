@@ -37,15 +37,18 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
       <nav class="crumbs" aria-label={t.crumbs}><a href={loc('/', lang)} data-ff={t.homeFF}>{t.name}</a><i aria-hidden="true">/</i><a class="back" href={loc('/#writing', lang)} data-back data-ff={t.backWFF}>{t.backW}</a></nav>
       <h1 class="ptitle lhost" data-s={post.id} lang={textLang}><span class="sr-only">{d.title}</span><span class="lt" aria-hidden="true" set:html={liveTitle(post.id, d.title, post.fallback ? 'en' : lang)} /></h1>
       <p class="dek" lang={textLang}>{d.dek}</p>
-      {/* the facts about the piece sit in the margin beside the dek on wide screens, one per line; on narrow ones they're one line under it */}
+      {/* lens, date and reading time sit in the margin beside the dek on wide screens, one per line; on narrow ones they're one line under it */}
       <div class="meta num">
         <p>{d.published ? <>{d.lens}{d.stage === 'note' && <><i> · </i>{t.note}</>}<i> · </i><time datetime={iso(d.published)}>{date(d.published)}</time></> : pieceMeta(d, lang).split(' · ').map((x, i) => <>{i > 0 && <i> · </i>}<span>{x}</span></>)}<i> · </i><span>{t.mins(mins)}</span>{d.updated && d.published && +d.updated !== +d.published && <><i> · </i><time datetime={iso(d.updated)}>{t.updated(date(d.updated))}</time></>}</p>
+        {d.project === 'baze' && !d.links && <p class="tried">{t.tried} <a href={loc('/work/baze/', lang)} data-card="case">Baze</a>.</p>}
+      </div>
+      {/* at a glance: part of the piece's header, in the text column right under the dek at every width */}
+      {(d.glance || d.links) && <div class="atg num">
         {d.glance && <dl class="glance">{d.glance.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         {d.links && <p class="keyl">{d.links.map(([label, href], i) => <>{i > 0 && <i> · </i>}{/^https?:/.test(href)
           ? <a href={href} target="_blank" rel="noopener">{label}&nbsp;↗</a>
           : <a href={loc(href, lang)} data-card={href.startsWith('/work/') ? 'case' : undefined}>{label}</a>}</>)}</p>}
-        {d.project === 'baze' && !d.links && <p class="tried">{t.tried} <a href={loc('/work/baze/', lang)} data-card="case">Baze</a>.</p>}
-      </div>
+      </div>}
       <p class="sr-only">{t.by} <a href={loc('/', lang)} rel="author">{t.name}</a></p>
     </header>
     {Spec && <div class="wide"><Spec lang={lang} /></div>}
