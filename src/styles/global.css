@@ -464,6 +464,33 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose .dd ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--s-12);margin-top:var(--s-12);font-size:var(--t-sm);line-height:var(--lh-heading)}
 .prose .dd li{padding:0;margin:0}.prose .dd li::before{content:none}
 .prose .dd small{display:block;font-size:var(--t-xs);color:var(--faint);margin-top:2px}
+/* the-sheet: one build loop in two lanes, my calls (solid) above the agent's work (dashed); under 1200px the lanes step left and right */
+.prose .lanes .key{display:flex;gap:var(--s-24);font-size:var(--t-sm);color:var(--soft);margin:0 0 var(--s-12)}
+.prose .lanes .key span::before{content:"";display:inline-block;width:11px;height:11px;border:1px solid var(--fg);border-radius:var(--r-sm);margin-right:var(--s-8)}
+.prose .lanes .key .ag::before{border-style:dashed;border-color:var(--faint)}
+.prose .lanes ol{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--s-8);font-size:var(--t-sm);line-height:var(--lh-heading)}
+.prose .lanes li{margin:0;padding:var(--s-8);border:1px solid var(--fg);border-radius:var(--r-sm);grid-row:1}
+.prose .lanes li.ag{border:1px dashed var(--faint);color:var(--soft);grid-row:2}
+.prose .lanes li::before{position:static;display:block;font-size:var(--t-xs);color:var(--faint);margin-bottom:var(--s-4)}
+.prose .lanes li:nth-child(2){grid-column:2}.prose .lanes li:nth-child(3){grid-column:3}.prose .lanes li:nth-child(4){grid-column:4}.prose .lanes li:nth-child(5){grid-column:5}
+.prose .lanes li:nth-child(6){grid-column:6}.prose .lanes li:nth-child(7){grid-column:7}.prose .lanes li:nth-child(8){grid-column:8}
+@media (max-width:1199px){
+  .prose .lanes ol{display:flex;flex-direction:column;gap:var(--s-8)}
+  .prose .lanes li{width:62%}.prose .lanes li.ag{align-self:flex-end}
+  .prose .lanes li::before{display:inline;margin:0 var(--s-8) 0 0}
+}
+/* the-sheet: what I typed to the agent, and the standing rule it became */
+.prose .rules li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:var(--s-4) var(--s-24);margin:0;padding:var(--s-12) 0;border-top:1px solid var(--rule);font-size:var(--t-md);line-height:var(--lh-ui)}
+.prose .rules li:last-child{border-bottom:1px solid var(--rule)}
+.prose .rules li::before{content:none}
+.prose .rules time{font-size:var(--t-xs);color:var(--faint);padding-top:3px;font-variant-numeric:tabular-nums lining-nums}
+.prose .rules q{color:var(--soft);font-style:italic}
+.prose .rules span::before{content:"→";color:var(--faint);margin-right:var(--s-8)}
+@media (max-width:640px){.prose .rules li{grid-template-columns:1fr}.prose .rules time{padding:0}}
+/* the-sheet: a card as it was beside the prototype option; the columns follow each image's shape so their tops and bottoms line up */
+.prose figure.ba{display:grid;grid-template-columns:1143fr 1460fr;gap:var(--s-12);align-items:start}
+.prose figure.ba figcaption{grid-column:1 / -1;margin-top:0}
+@media (max-width:640px){.prose figure.ba{grid-template-columns:1fr}}
 .prose .split .bar{display:flex;gap:2px;height:22px}
 .prose .split i{flex:0 0 calc(var(--w) - 2px);background:var(--fg);border-radius:var(--r-sm)}
 .prose .split i:nth-child(2){opacity:.45}.prose .split i:nth-child(3){opacity:.2}
