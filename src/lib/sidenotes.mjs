@@ -1,7 +1,7 @@
 // Markdown → the page, for writing. Two jobs, done at build time so the HTML is already right:
 // 1. Footnotes ([^1] in markdown) become margin notes beside the line that cites them. On narrow
 //    screens the number is a toggle that opens the note in place (no script). The list at the bottom goes.
-// 2. Links that leave the site open in a new tab, so their hover card can say so.
+// 2. Links that leave the site open in a new tab; their hover card names the site.
 const SITE = 'seanpark.page';
 const el = (tagName, properties = {}, children = []) => ({ type: 'element', tagName, properties, children });
 const text = (value) => ({ type: 'text', value });
