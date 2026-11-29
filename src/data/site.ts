@@ -39,6 +39,7 @@ export const SITE_DESCRIPTION = 'Sean Park leads product for Baze at Mindlogic i
 export const LINKS = {
   mindlogic: 'https://mindlogic.ai',
   baze: 'https://baze.co',
+  bazeVideo: 'https://youtu.be/xNquzQ307wQ', // the full product walkthrough (3:34); the home hero is cut from it
 };
 
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is the short version for the hover card.

@@ -52,6 +52,7 @@ export const UI = {
     bet: 'The bet', call: 'The call', result: 'The result',
     moreIn: (links: string) => `More in ${links}.`, and: ' and ',
     figcap: 'The rename, performed: FactChat becomes Baze.',
+    hero: ['Baze, from its product walkthrough.', 'Watch the full video (3:34)', 'A silent loop of Baze in use: the row of AI models, the model picker, Super Agent planning a trip and building its slides, a budget dashboard made by describing it, an astronaut image turned into video, a presentation, and an agent workflow.'],
     // real screens, from baze.co (public/work/baze/)
     shot: {
       picker: ['One account, every major model: the model picker in Baze.', 'Baze’s model picker: Super Agent at the top, then every model grouped by provider: OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek and more.'],
@@ -104,6 +105,7 @@ export const UI = {
     bet: '무엇에 걸었나', call: '가장 어려웠던 결정', result: '결과',
     moreIn: (links: string) => `관련 글: ${links}.`, and: ', ',
     figcap: 'FactChat이 Baze로 바뀌는 과정을 다시 그려 봤어요.',
+    hero: ['Baze 제품 소개 영상에서 가져왔어요.', '전체 영상 보기 (3:34)', '소리 없이 반복되는 Baze 사용 장면: AI 모델 목록, 모델 선택 메뉴, 여행을 계획하고 슬라이드를 만드는 Super Agent, 말로 만든 예산 대시보드, 우주비행사 이미지와 영상, 프레젠테이션, 에이전트 워크플로우.'],
     shot: {
       picker: ['계정 하나에 주요 모델이 다 있어요. Baze의 모델 선택 메뉴예요.', 'Baze 모델 선택 메뉴. 맨 위에 Super Agent가 있고, 그 아래로 OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek 등 회사별 모델이 모여 있어요.'],
       agent: ['Super Agent는 요청 네 번을 한 번으로 줄여요. 검색하고 영상과 PPT를 만들면서 단계마다 맞는 모델을 알아서 골라요.'],
