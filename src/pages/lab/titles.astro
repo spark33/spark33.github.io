@@ -34,16 +34,21 @@ const PIECES: { s: string; opts: Opt[] }[] = [
 // Show the work: one option per still title, each acting out its own claim with the piece's real facts
 // (the-sheet and palette from the piece's figures and glance, redesign-skill from its glance), plus data-model and sola
 // as they are on the site.
-const SW: { s: string; o?: string; desc: string; html: string; tall?: boolean }[] = [
+const SW: { s: string; o?: string; desc: string; html: string; cls?: string }[] = [
   { s: 'the-sheet', o: 'sw-sheet', desc: 'Jira struck; the board is a spreadsheet cell, and GitHub changes its value as the code ships.',
     html: 'We replaced <span class="jira">Jira</span> with <span class="cell">a board</span> that updates itself' },
-  { s: 'palette', o: 'sw-pal', desc: 'One swatch through the palette’s real history: 2023 mint, FactChat blue, Baze coral. Every tinted word follows it.',
+  { s: 'palette', o: 'sw-pal', cls: 'pal', desc: 'One swatch through the palette’s real history, with the real screen from each step: mindlogic.ai in 2023 mint, factchat.bot in blue, baze.co in coral.',
     html: 'Rebranding <span class="fc">FactChat</span> as <span class="bz">Baze</span>: <span class="tok">colors</span> in one place, hierarchy screen by screen' },
-  { s: 'redesign-skill', o: 'sw-rs', tall: true, desc: 'What the agent studied first, then what it made: 20 variants across 7 pages in about 35 minutes.',
+  { s: 'redesign-skill', o: 'sw-rs', cls: 'tall', desc: 'The agent at work: it reads the three calendars first, then draws 20 variants across 7 pages, in about 35 minutes for $22.',
     html: 'Teaching an AI agent to <span class="rs">research</span> before it <span class="rd">redesigns a UI</span>' },
   { s: 'data-model', desc: 'As on the site: the two entities outlined and joined by “has many”.', html: liveTitle('data-model', '', 'en') },
-  { s: 'sola', desc: 'As on the site: when the next 09:17 reminder arrives.', html: liveTitle('sola', '', 'en') },
+  { s: 'sola', o: 'sw-sola', cls: 'tall2', desc: 'Separate morning pings stack up, then merge into the one 09:17 message. The inbox receipt keeps its own slot: work doesn’t merge.',
+    html: 'Building an AI chief-of-staff that sends <span class="once">one reminder a day</span>' },
 ];
+const PALIMG = ['/writing/palette/mindlogic-2023.jpg', '/writing/palette/factchat-2026.jpg', '/writing/palette/baze-co.jpg'];
+// the separate pushes the post names (sola.md, "Reminders merge. Work doesn't."), the real Nov 20 morning message and
+// inbox receipt (SOLA_DAY in src/data/site.ts)
+const PINGS = ['a bill coming up', 'a birthday in two weeks', 'a to-do going stale'];
 const plain: Record<string, string> = {
   'the-sheet': 'We replaced Jira with a board that updates itself', palette: 'Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen',
   'redesign-skill': 'Teaching an AI agent to research before it redesigns a UI', 'data-model': 'Finding use cases in the data model: a walkthrough with Spotify',
@@ -60,14 +65,20 @@ const plain: Record<string, string> = {
       <h2 class="big" data-where="Lab" data-desc="Titles · Show the work">Show the work</h2>
       <p class="soft intro">Each title keeps its own kind of performance, and each one now says what the work was.</p>
       {SW.map((e) => (
-        <div class={`op stw${e.tall ? ' tall' : ''}`}>
+        <div class={`op stw${e.cls ? ' ' + e.cls : ''}`}>
           <p class="lbl"><b>{e.s}</b><span>{e.desc}</span></p>
-          <div class="lhost tl" tabindex="0" role="button" aria-pressed="false" aria-label={plain[e.s]} data-s={e.s} data-o={e.o}>
+          <div class="lhost tl" tabindex="0" role="button" aria-pressed="false" aria-label={plain[e.s]} data-s={e.o ? e.s + '-lab' : e.s} data-o={e.o}>
             <span class="lt" aria-hidden="true" set:html={e.html} />
             {e.o === 'sw-sheet' && <span class="bub cv" aria-hidden="true"><span class="st">PR opened</span> <span class="gh">GitHub</span></span>}
             {e.o === 'sw-pal' && <span class="fl swt hist" aria-hidden="true"><i /><span class="hex num">#45EC88</span><span class="nm">2023 mint</span></span>}
             {e.o === 'sw-rs' && <span class="fl cites" aria-hidden="true"><span>Google Calendar</span><span>Notion Calendar</span><span>Float</span></span>}
-            {e.o === 'sw-rs' && <span class="fl out" aria-hidden="true">20 variants, 7 pages, ~35 min</span>}
+            {e.o === 'sw-pal' && <span class="fl thumb" aria-hidden="true">{PALIMG.map((src) => <img data-src={src} alt="" width="1440" height="900" decoding="async" />)}</span>}
+            {e.o === 'sw-rs' && <span class="fl pill stat num" aria-hidden="true"><span class="st" /></span>}
+            {e.o === 'sw-sola' && <span class="fl stk" aria-hidden="true">
+              {PINGS.map((t) => <span class="pill pg"><span class="who">sola</span> {t}</span>)}
+              <span class="pill pg mg"><span class="who">sola · 09:17</span> <span class="tx">Two friends fly home today…</span></span>
+            </span>}
+            {e.o === 'sw-sola' && <span class="fl pill rcp" aria-hidden="true"><span class="who">07:46 · inbox</span> Archived 44 promos…</span>}
           </div>
         </div>
       ))}
@@ -122,7 +133,13 @@ const plain: Record<string, string> = {
   .ttl .pc.stw .intro{font-size:var(--t-md);line-height:var(--lh-ui);max-width:640px;margin-bottom:var(--s-24)}
   .ttl h2.big+.pc{margin-top:var(--s-32)}
 
-  @media (max-width:900px){.ttl .op.stw.tall .tl{margin-top:var(--s-72)}}
+  @media (max-width:900px){.ttl .op.stw.tall .tl{margin-top:var(--s-72)}.ttl .op.stw.tall2 .tl{margin-top:var(--s-120)}.ttl .op.stw.pal .tl{margin-top:calc(var(--s-160) + var(--s-8))}}
+  @media (min-width:901px){.ttl .op.stw.tall2{padding-top:calc(var(--s-72) + var(--s-24))}}
+  /* the pills these performances use: the sola bubble's look */
+  .ttl .pill{bottom:calc(100% + 2px);font:400 var(--t-sm)/var(--lh-solid) var(--font);color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-8) var(--s-12);white-space:nowrap;overflow:hidden;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
+  .ttl .pill.in{opacity:1;scale:1}
+  .ttl .pill .who{color:var(--faint)}
+  .ttl .pill .st,.ttl .pill .tx{display:inline-block}
 
   /* the-sheet: the cell's value, as a sheet shows who last changed it */
   .ttl [data-o=sw-sheet] .cv{left:0;border-radius:var(--r-sm);overflow:hidden;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
@@ -145,9 +162,19 @@ const plain: Record<string, string> = {
   .ttl .lhost.on[data-o=sw-pal][data-c=coral] .fc{color:var(--faint)}
   .ttl .lhost.on[data-o=sw-pal][data-c=coral] .bz{color:#DA483E}
 
-  /* redesign-skill: the sources, then what came out */
-  .ttl .out{color:var(--faint);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
-  .ttl .out.in{opacity:1;translate:0 0}
+  /* palette: the real screen from each step, crossfading with the swatch */
+  .ttl .thumb{width:200px;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;background:var(--frame);opacity:0;transition:opacity var(--t-move) var(--ease-out)}
+  .ttl .lhost.on .thumb.ok{opacity:1}
+  .ttl .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity var(--t-reveal) var(--ease-out)}
+  .ttl .thumb img.cur{opacity:1}
+
+  /* sola: pings stack (newest in front), then fold into the one message; the receipt stays apart */
+  .ttl .stk .pg{position:absolute;left:0;bottom:0;translate:0 8px}
+  .ttl .stk .pg.d0{opacity:1;scale:1;translate:0 0}
+  .ttl .stk .pg.d1{opacity:.8;scale:.96;translate:0 -7px}
+  .ttl .stk .pg.d2{opacity:.55;scale:.92;translate:0 -14px}
+  .ttl .stk .pg.gone{opacity:0;scale:.96;translate:0 0}
+  .ttl .rcp{border-radius:var(--r-sm)}
 
   /* floats sit above the title's first line, at their word's x (set by the script), as the sola bubble does on a piece */
   .ttl .once{position:static}
@@ -206,6 +233,7 @@ const plain: Record<string, string> = {
 <script>
   import { everyPage, onLeave, RM, T, EASE } from '../../scripts/site';
   import { perform } from '../../scripts/living';
+  import { client } from '../../i18n';
 
   type H = HTMLElement & { _t?: number[] };
   const later = (h: H, ms: number, f: () => void) => { (h._t ||= []).push(window.setTimeout(f, ms)); };
@@ -224,6 +252,11 @@ const plain: Record<string, string> = {
   const fadeIn = (el: HTMLElement) => { if (!RM()) el.animate([{ opacity: 0, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], { duration: T.move, easing: EASE }); };
 
   const STEPS = ['PR opened', 'merged to dev', 'on main'];
+  // when the next 09:17 KST message goes out (the same as nextSola in src/scripts/living.ts, which isn't exported)
+  const nextSola = () => {
+    const k = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })), n = new Date(k); n.setHours(9, 17, 0, 0); if (n <= k) n.setDate(n.getDate() + 1);
+    const m = Math.round((+n - +k) / 6e4); return client().sola(Math.floor(m / 60), m % 60);
+  };
   const PAL: [string, string, string][] = [['mint', '#45EC88', '2023 mint'], ['blue', '#1751D0', 'FactChat blue'], ['coral', '#DA483E', 'Baze coral']];
   const OPT: Record<string, (h: H, on: boolean) => void> = {
     // the-sheet: Jira struck, the board is a cell, and the cell's value changes itself (GitHub as the last editor)
@@ -243,20 +276,66 @@ const plain: Record<string, string> = {
     // palette: one swatch through mint, blue, coral; the tinted words change with it
     'sw-pal'(h, on) {
       const sw = h.querySelector<HTMLElement>('.swt')!, hex = sw.querySelector<HTMLElement>('.hex')!, nm = sw.querySelector<HTMLElement>('.nm')!;
-      const step = (i: number) => { const [c, x, n] = PAL[i]; h.dataset.c = c; hex.textContent = x; nm.textContent = n; };
-      if (!on) return; step(0);
-      place(h, h.querySelector<HTMLElement>('.tok')!, (step(1), sw), true); step(0); // placed for its widest label
+      const th = h.querySelector<HTMLElement>('.thumb')!, imgs = [...th.querySelectorAll<HTMLImageElement>('img')];
+      const step = (i: number) => { const [c, x, n] = PAL[i]; h.dataset.c = c; hex.textContent = x; nm.textContent = n; imgs.forEach((m, k) => m.classList.toggle('cur', k === i)); };
+      if (!on) return; imgs.forEach((m) => { if (!m.getAttribute('src')) m.src = m.dataset.src!; }); // fetched the first time it performs
+      step(0); place(h, h.querySelector<HTMLElement>('.tok')!, (step(1), sw), true); step(0); // placed for its widest label
+      // the screen: beside the title, before the label (wide), or above the swatch in the row's reserved space (phones)
+      const r = h.getBoundingClientRect(), o = h.closest('.op')!.getBoundingClientRect(), lb = h.closest('.op')!.querySelector('.lbl')!.getBoundingClientRect();
+      th.classList.remove('ok'); th.style.cssText = '';
+      if (lb.left > r.right && lb.top < r.bottom) {
+        const rg = document.createRange(); rg.selectNodeContents(h.querySelector('.lt')!); const ink = Math.max(...[...rg.getClientRects()].map((q) => q.right)) - r.left; // where the text ends, not its box
+        const right = lb.left - 24 - r.left, from = Math.max(ink, sw.offsetLeft + sw.offsetWidth) + 24, top = o.top + 8 - r.top;
+        const w = Math.min(200, right - from, (o.bottom - 8 - r.top - top) * 1.6);
+        if (w >= 140) { th.style.width = w + 'px'; th.style.left = right - w + 'px'; th.style.top = top + 'px'; th.style.bottom = 'auto'; th.classList.add('ok'); }
+      } else { th.style.bottom = `calc(100% + ${sw.offsetHeight + 12}px)`; th.style.left = '0px'; th.classList.add('ok'); }
       if (RM()) return step(2);
       later(h, 700, () => step(1)); later(h, 1400, () => step(2));
     },
-    // redesign-skill: the sources first, then the redesign inks in with what it made above it
+    // redesign-skill: the agent at work. One status line reads each source (its chip settles in), then counts the
+    // variants and pages it draws while "redesigns a UI" inks in, and ends on what the first pass took
     'sw-rs'(h, on) {
-      const out = h.querySelector<HTMLElement>('.out')!; out.classList.remove('in'); OPT['rs-a'](h, on); if (!on) return;
-      const ci = h.querySelector<HTMLElement>('.cites')!, x = place(h, h.querySelector<HTMLElement>('.rs')!, ci, true), cw = ci.offsetWidth;
-      const ox = place(h, h.querySelector<HTMLElement>('.rd')!, out, true), clash = ox < x + cw + 12 && ox + out.offsetWidth > x - 12;
-      out.style.bottom = clash ? `calc(100% + ${ci.offsetHeight + 8}px)` : ''; // above the chips if they'd touch
-      if (RM()) return void out.classList.add('in');
-      later(h, 120 + 3 * 320 + 200, () => out.classList.add('in'));
+      const ci = h.querySelector<HTMLElement>('.cites')!, cs = [...ci.querySelectorAll<HTMLElement>('span')], st = h.querySelector<HTMLElement>('.stat')!, tx = st.querySelector<HTMLElement>('.st')!;
+      cs.forEach((c) => c.classList.remove('in')); st.classList.remove('in'); h.classList.remove('wait'); if (!on) return;
+      const say = (s: string, anim: boolean) => {
+        const from = st.offsetWidth; st.style.width = ''; tx.textContent = s; const to = st.offsetWidth;
+        if (anim && !RM()) { st.style.width = from + 'px'; void st.offsetWidth; fadeIn(tx); }
+        st.style.width = to + 'px';
+      };
+      const rs = h.querySelector<HTMLElement>('.rs')!, END = '20 variants, 7 pages, ~35 min, $22', WIDE = 'drawing variant 20 of 20 · page 7 of 7';
+      place(h, rs, ci, true); st.style.bottom = `calc(100% + ${4 + ci.offsetHeight + 6}px)`; // the status line sits on the chips
+      say(WIDE, false); place(h, rs, st, true);
+      if (RM()) { cs.forEach((c) => c.classList.add('in')); say(END, false); return void st.classList.add('in'); }
+      const SRC = ['Google Calendar', 'Notion Calendar', 'Float'], count = (n: number) => `drawing variant ${n} of 20 · page ${Math.ceil((n * 7) / 20)} of 7`;
+      h.classList.add('wait'); say(`reading ${SRC[0]}…`, false); st.classList.add('in');
+      SRC.forEach((s, i) => { if (i) later(h, i * 420, () => say(`reading ${s}…`, true)); later(h, i * 420 + 280, () => cs[i].classList.add('in')); });
+      const t1 = 1250; later(h, t1, () => { say(WIDE, true); tx.textContent = count(1); }); later(h, t1 + 150, () => h.classList.remove('wait'));
+      for (let n = 2; n <= 20; n++) later(h, t1 + 200 + (n - 2) * 35, () => (tx.textContent = count(n)));
+      later(h, t1 + 200 + 18 * 35 + 170, () => say(END, true));
+    },
+    // sola: the separate pings stack up, fold into the one 09:17 message, which then says when the next one is.
+    // The 07:46 inbox receipt keeps its own slot
+    'sw-sola'(h, on) {
+      const stk = h.querySelector<HTMLElement>('.stk')!, pgs = [...stk.querySelectorAll<HTMLElement>('.pg:not(.mg)')], mg = stk.querySelector<HTMLElement>('.mg')!, tx = mg.querySelector<HTMLElement>('.tx')!, rc = h.querySelector<HTMLElement>('.rcp')!;
+      [...pgs, mg].forEach((p) => p.classList.remove('d0', 'd1', 'd2', 'gone')); rc.classList.remove('in'); if (!on) return;
+      const MORN = 'Two friends fly home today…', live = nextSola().replace(/^sola · 09:17 · /, '');
+      const say = (s: string, anim: boolean) => {
+        const from = mg.offsetWidth; mg.style.width = ''; tx.textContent = s; const to = mg.offsetWidth;
+        if (anim && !RM()) { mg.style.width = from + 'px'; void mg.offsetWidth; fadeIn(tx); }
+        mg.style.width = to + 'px';
+      };
+      pgs.forEach((p) => (p.style.width = '')); const pw = Math.max(...pgs.map((p) => p.offsetWidth)); pgs.forEach((p) => (p.style.width = pw + 'px')); // one card size, so the stack's edges line up
+      say(live, false); const wl = mg.offsetWidth; say(MORN, false);
+      stk.style.width = Math.max(wl, mg.offsetWidth, ...pgs.map((p) => p.offsetWidth)) + 'px'; stk.style.height = mg.offsetHeight + 'px';
+      const once = h.querySelector<HTMLElement>('.once')!, x = place(h, once, stk, true), ph = mg.offsetHeight;
+      stk.style.bottom = 'calc(100% + 2px)';
+      if (x >= rc.offsetWidth + 16) { rc.style.left = '0px'; rc.style.bottom = 'calc(100% + 2px)'; } // beside: earlier in the day, to the left
+      else { place(h, once, rc, true); rc.style.bottom = `calc(100% + ${2 + ph + 14 + 8}px)`; } // or above the stack
+      if (RM()) { rc.classList.add('in'); say(live, false); return void mg.classList.add('d0'); }
+      later(h, 0, () => rc.classList.add('in'));
+      pgs.forEach((p, i) => later(h, 200 + i * 250, () => pgs.slice(0, i + 1).forEach((q, k) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('d' + (i - k)); })));
+      later(h, 1300, () => { pgs.forEach((q) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('gone'); }); mg.classList.add('d0'); });
+      later(h, 2100, () => say(live, true));
     },
     // the-sheet A: GitHub moves the task, ~700 ms a step, then it holds
     'sheet-a'(h, on) {
