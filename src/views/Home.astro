@@ -71,8 +71,8 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       {PHOTO.src && <figure class="portrait"><img src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={t.name} loading="lazy" decoding="async" /></figure>}
       <div>
         {!isPh(t.aboutPh) && <p>{t.aboutPh}</p>}
-        {!isPh(t.journey[0]) && t.journey.map((p) => <p set:html={p} />)}
-        <p>{EDUCATION}</p>
+        {/* the story covers Carnegie Mellon, so the education line stands in only until it's written */}
+        {isPh(t.journey[0]) ? <p>{EDUCATION}</p> : t.journey.map((p) => <p set:html={p} />)}
         <p>{t.songs}</p>
       </div>
     </div>
