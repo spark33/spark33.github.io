@@ -236,7 +236,7 @@ export function cardContent(el: HTMLElement) {
   const readLine = (p: any) => { const f = read[p.s] || 0; return `<p class="rd">${moonIcon(f)}<span>${f >= .99 ? L.readDone : f > 0 ? L.readPart(Math.round(f * 100), Math.max(1, Math.round(p.m * (1 - f)))) : L.mins(p.m)}</span></p>`; };
   const RICH: Record<string, () => string> = {
     baze: () => vid('baze-80') + C.baze(D),
-    case: () => vid('baze-make') + C.caseText,
+    case: () => vid('baze-agent', true) + C.caseText,
     mindlogic: () => vid('informe-call') + C.mindlogic(D),
     mongodb: () => vid('mongodb-chat', true) + job('mongodb', 'mongodb.com', `<p class="faint">${C.mongodbClip}</p>`),
     deloitte: () => job('deloitte', 'deloittedigital.com'),
