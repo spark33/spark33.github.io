@@ -49,7 +49,7 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       {EXPERIENCE.map((e) => (
         <tr>
           <td><a href={e.url} target="_blank" rel="noopener" data-card={e.card}>{e.company}</a> <span class="faint">{e.where}</span><span class={isPh(e.role) ? 'role ph' : 'role'}>{e.role}</span></td>
-          <td class="outcome" set:html={e.did} />
+          <td class="outcome"><Fragment set:html={e.did} />{'art' in e && e.art && <p class="art">{e.art.map(([label, url], i) => <>{i > 0 && ' · '}<a href={url} target="_blank" rel="noopener">{label} ↗</a></>)}</p>}</td>
           <td class={isPh(e.years) ? 'ph' : ''}>{e.years}</td>
         </tr>
       ))}

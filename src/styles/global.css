@@ -116,6 +116,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .index td:first-child{color:var(--fg)}
 .index td.outcome{color:var(--fg)}
 .index td.outcome a{text-decoration:underline;text-decoration-color:var(--rule)}
+.index td.outcome .art{margin-top:var(--s-4);font-size:var(--t-sm);color:var(--faint)}
 .index a{text-decoration:none}
 .index tr{transition:background-color var(--t-press) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.index tbody tr:hover{background:var(--tint)}}
