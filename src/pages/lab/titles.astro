@@ -1,0 +1,266 @@
+---
+// Workbench, not part of the site: each listed title acting out its own argument (Living titles), with two options
+// for each of the three that stay still today. data-model and sola use the real markup (liveTitle) and the real
+// perform(), so they behave as they do on the site. The options here are lab-only: nothing in src/lib/living.ts,
+// src/scripts/living.ts or global.css changes until one is picked. Gated and noindex, not in the sitemap or any list.
+import Base from '../../layouts/Base.astro';
+import { liveTitle } from '../../lib/living';
+
+type Opt = { k: string; o?: string; name: string; desc: string; html: string };
+const W = (t: string) => t.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+const PIECES: { s: string; opts: Opt[] }[] = [
+  { s: 'the-sheet', opts: [
+    { k: 'now', name: 'Now (still)', desc: 'What ships today: the title doesn’t move.', html: 'We replaced Jira with a board that updates itself' },
+    { k: 'a', o: 'sheet-a', name: 'A · Moves itself', desc: 'GitHub moves the task across the board while you watch: PR opened, merged to dev, on main.',
+      html: 'We replaced Jira with a board that <span class="once">updates itself<span class="bub"><span class="gh">GitHub ·</span> <span class="st">PR opened</span></span></span>' },
+    { k: 'b', o: 'sheet-b', name: 'B · Crossed out', desc: 'Jira is struck through, and the board is selected like a spreadsheet cell.',
+      html: 'We replaced <span class="jira">Jira</span> with <span class="cell">a board</span> that updates itself' },
+  ] },
+  { s: 'palette', opts: [
+    { k: 'now', name: 'Now (still)', desc: 'What ships today: the title doesn’t move.', html: 'Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen' },
+    { k: 'a', o: 'pal-a', name: 'A · One token', desc: 'One color changes once and every place follows: FactChat blue becomes Baze coral.',
+      html: 'Rebranding <span class="fc">FactChat</span> as <span class="bz">Baze</span>: <span class="tok">colors</span> in one place, hierarchy screen by screen' },
+    { k: 'b', o: 'pal-b', name: 'B · Screen by screen', desc: 'Without the blue the title goes flat, then the hierarchy comes back word by word.',
+      html: W('Rebranding FactChat as') + ' <span class="w bz">Baze</span><span class="w">:</span> ' + W('colors in one place,') + ' ' + W('hierarchy screen by screen').replace(/class="w"/g, 'class="w hi"') },
+  ] },
+  { s: 'redesign-skill', opts: [
+    { k: 'now', name: 'Now (still)', desc: 'What ships today: the title doesn’t move.', html: 'Teaching an AI agent to research before it redesigns a UI' },
+    { k: 'a', o: 'rs-a', name: 'A · Sources first', desc: 'The products the agent’s calendar variants were modelled on appear first. Only then does it redesign.',
+      html: 'Teaching an AI agent to <span class="rs">research</span> before it <span class="rd">redesigns a UI</span>' },
+    { k: 'b', o: 'rs-b', name: 'B · Shuffle, then settle', desc: 'The agent moves the same parts around until the research is done, then they settle.',
+      html: 'Teaching an AI agent to <span class="ul">research before</span> it <span class="sh"><span class="sw">redesigns</span> <span class="sw">a</span> <span class="sw">UI</span></span>' },
+  ] },
+  { s: 'data-model', opts: [
+    { k: 'now', name: 'Now', desc: 'The two entities are outlined and a “has many” arc joins them.', html: liveTitle('data-model', '', 'en') },
+  ] },
+  { s: 'sola', opts: [
+    { k: 'now', name: 'Now', desc: 'A bubble says when the next 09:17 reminder arrives.', html: liveTitle('sola', '', 'en') },
+  ] },
+];
+const plain: Record<string, string> = {
+  'the-sheet': 'We replaced Jira with a board that updates itself', palette: 'Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen',
+  'redesign-skill': 'Teaching an AI agent to research before it redesigns a UI', 'data-model': 'Finding use cases in the data model: a walkthrough with Spotify',
+  sola: 'Building an AI chief-of-staff that sends one reminder a day',
+};
+---
+<Base page="lab" title="Titles · Lab" description="Each listed title acting out what it says." noindex>
+  <article class="lab ttl">
+    <h1>Titles, on hover</h1>
+    <p class="soft">Two titles already act out what they say; the other three get two options each. Point at a title, tab to it or tap it.</p>
+    <p class="ctl"><button type="button" class="play" aria-pressed="false">Play all</button><span class="faint">Each title once, in order.</span></p>
+
+    {PIECES.map(({ s, opts }) => (
+      <section class="pc">
+        <h2 data-where="Lab" data-desc={`Titles · ${s}`}>{s}</h2>
+        {opts.map((op) => (
+          <div class="op">
+            <p class="lbl"><b>{op.name}</b><span>{op.desc}</span></p>
+            <div class="lhost tl" tabindex="0" role="button" aria-pressed="false" aria-label={`${plain[s]}. ${op.name}`} data-s={s} data-o={op.o}>
+              <span class="lt" aria-hidden="true" set:html={op.html} />
+              {op.o === 'pal-a' && <span class="fl swt" aria-hidden="true"><i /><span class="hex num">#1751D0</span></span>}
+              {op.o === 'rs-a' && <span class="fl cites" aria-hidden="true"><span>Google Calendar</span><span>Notion Calendar</span><span>Float</span></span>}
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+  </article>
+</Base>
+
+<style is:global>
+  .ttl{padding:var(--top) 0 var(--s-120)}
+  .ttl h1{font-size:var(--t-3xl);line-height:var(--lh-display);font-weight:400;margin-bottom:var(--s-12)}
+  .ttl>p{font-size:var(--t-md);line-height:var(--lh-ui);max-width:640px}
+  .ttl .ctl{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-4) var(--s-12);margin-top:var(--s-24);font-size:var(--t-sm)}
+  .ttl .play{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em}
+  .ttl .play[aria-pressed=true]{text-decoration-color:var(--fg)}
+  .ttl .pc{margin-top:var(--s-72)}
+  .ttl .pc h2{font-size:var(--t-md);line-height:var(--lh-ui);font-weight:500;margin-bottom:var(--s-16)}
+  .ttl .pc .op:last-child{border-bottom:1px solid var(--rule)}
+
+  /* each option is a list row: the title where the list puts it, its label where the list puts the meta.
+     The padding above a title is where its floats go, so nothing that appears covers another line */
+  .ttl .op{border-top:1px solid var(--rule);padding:var(--s-20) 0 var(--s-20);display:flex;flex-direction:column}
+  .ttl .lbl{display:flex;flex-direction:column;gap:2px;font-size:var(--t-sm);line-height:var(--lh-heading);color:var(--faint);max-width:30em}
+  .ttl .lbl b{font-weight:500;color:var(--soft)}
+  .ttl .tl{margin-top:var(--s-48);width:fit-content;max-width:100%;cursor:default;-webkit-tap-highlight-color:transparent;border-radius:var(--r-sm)}
+  .ttl .tl .lt{display:block;width:fit-content;max-width:100%;font-size:var(--t-xl);line-height:var(--lh-display);text-wrap:balance}
+  @media (min-width:901px){
+    .ttl .op{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:baseline;padding:var(--s-48) 0 var(--s-20)}
+    .ttl .tl{grid-column:1/9;grid-row:1;margin-top:0;justify-self:start}
+    .ttl .tl .lt{line-height:var(--lh-heading)}
+    .ttl .lbl{grid-column:var(--mc)/13;grid-row:1}
+  }
+
+  /* floats sit above the title's first line, at their word's x (set by the script), as the sola bubble does on a piece */
+  .ttl .once{position:static}
+  .ttl .bub{bottom:calc(100% + 2px);translate:0 0}
+  .ttl .fl{position:absolute;left:0;bottom:calc(100% + var(--s-4));white-space:nowrap;pointer-events:none;font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0}
+
+  /* the-sheet A: the pill GitHub moves the task through */
+  .ttl [data-o=sheet-a] .bub{overflow:hidden;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
+  .ttl [data-o=sheet-a] .gh{color:var(--faint)}
+  .ttl [data-o=sheet-a] .st{display:inline-block}
+
+  /* the-sheet B: a struck-out Jira, a selected cell */
+  .ttl .strike{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+  .ttl .strike path{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset var(--t-reveal) var(--ease-out)}
+  .ttl .lhost.drawn .strike path{stroke-dashoffset:0}
+  .ttl .cell{position:relative;white-space:nowrap}
+  .ttl .cell::before,.ttl .cell::after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-press) var(--ease-out)}
+  .ttl .cell::before{top:-2px;bottom:0;left:-2px;right:-2px;border:1.5px solid var(--fg)}
+  .ttl .cell::after{right:-6px;bottom:-3px;width:7px;height:7px;background:var(--fg);box-shadow:0 0 0 1.5px var(--bg)}
+  .ttl .lhost.sel .cell::before,.ttl .lhost.sel .cell::after{opacity:1}
+
+  /* palette A: one swatch, one change. Blue text fails 3:1 on the dark paper (2.8), so there it's an underline */
+  .ttl .swt{display:flex;align-items:center;gap:var(--s-8);color:var(--faint);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
+  .ttl .swt i{width:12px;height:12px;border-radius:50%;background:#1751D0;transition:background-color var(--t-move) var(--ease-out)}
+  .ttl .lhost.on .swt{opacity:1;translate:0 0}
+  .ttl [data-o=pal-a] :is(.fc,.bz){text-decoration:underline 2px transparent;text-underline-offset:.18em;transition:color var(--t-move) var(--ease-out),text-decoration-color var(--t-move) var(--ease-out)}
+  [data-theme=light] .ttl .lhost.on[data-o=pal-a] .fc{color:#1751D0}
+  [data-theme=dark] .ttl .lhost.on[data-o=pal-a] .fc{text-decoration-color:#1751D0}
+  .ttl .lhost.on.baze .swt i{background:#DA483E}
+  .ttl .lhost.on.baze[data-o=pal-a] .fc{color:var(--faint);text-decoration-color:transparent}
+  .ttl .lhost.on.baze[data-o=pal-a] .bz{color:#DA483E}
+
+  /* palette B: flat, then hierarchy word by word. Newsreader loads 400 and 500 only, so "heavier" is a hairline
+     stroke (no reflow), not weight 600 */
+  .ttl [data-o=pal-b] .w{-webkit-text-stroke:.6px transparent;transition:color var(--t-move) var(--ease-out),-webkit-text-stroke-color var(--t-move) var(--ease-out)}
+  .ttl [data-o=pal-b].flat .w{color:var(--faint)}
+  .ttl [data-o=pal-b].flat .w.ink{color:var(--fg)}
+  .ttl [data-o=pal-b] .w.heavy{-webkit-text-stroke-color:currentColor}
+
+  /* redesign A: the sources, one after another, then the redesign inks in */
+  .ttl .cites{display:flex;gap:var(--s-4)}
+  .ttl .cites span{color:var(--soft);border:1px solid var(--rule);border-radius:var(--r-sm);padding:var(--s-4) var(--s-8);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
+  .ttl .cites span.in{opacity:1;translate:0 0}
+  .ttl .rd{transition:color var(--t-press) var(--ease-out)}
+  .ttl .lhost.wait .rd{color:var(--faint)}
+
+  /* redesign B: the same parts shuffled while the research underline fills, then they settle */
+  .ttl .ul{position:relative;white-space:nowrap}
+  .ttl .ul::after{content:'';position:absolute;left:0;right:0;bottom:.04em;height:1.5px;background:var(--fg);transform:scaleX(var(--k,0));transform-origin:left;transition:transform var(--t-move) var(--ease-out)}
+  .ttl .sh{white-space:nowrap}
+  .ttl .sw{display:inline-block;transition:translate var(--t-move) var(--ease-out),opacity var(--t-move) var(--ease-out)}
+  .ttl .sw.loose{opacity:.45}
+  .ttl .sw.snap{transition-duration:var(--t-press)}
+</style>
+
+<script>
+  import { everyPage, onLeave, RM, T, EASE } from '../../scripts/site';
+  import { perform } from '../../scripts/living';
+
+  type H = HTMLElement & { _t?: number[] };
+  const later = (h: H, ms: number, f: () => void) => { (h._t ||= []).push(window.setTimeout(f, ms)); };
+  const clear = (h: H) => { (h._t || []).forEach(clearTimeout); h._t = []; };
+  // a float goes above the title's first line at its word's x, kept inside the title (so it never covers a line when
+  // the word wraps, and never leaves the viewport)
+  const place = (h: HTMLElement, word: HTMLElement, el: HTMLElement) => {
+    const r = h.getBoundingClientRect(), w = word.getClientRects()[0];
+    el.style.left = Math.max(0, Math.min(w.left - r.left, r.width - el.offsetWidth)) + 'px';
+  };
+  const fadeIn = (el: HTMLElement) => { if (!RM()) el.animate([{ opacity: 0, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], { duration: T.move, easing: EASE }); };
+
+  const STEPS = ['PR opened', 'merged to dev', 'on main'];
+  const OPT: Record<string, (h: H, on: boolean) => void> = {
+    // the-sheet A: GitHub moves the task, ~700 ms a step, then it holds
+    'sheet-a'(h, on) {
+      if (!on) return;
+      const b = h.querySelector<HTMLElement>('.bub')!, st = b.querySelector<HTMLElement>('.st')!, word = h.querySelector<HTMLElement>('.once')!;
+      const set = (s: string, anim: boolean) => {
+        const from = b.offsetWidth; b.style.width = ''; st.textContent = s; const to = b.offsetWidth;
+        if (anim && !RM()) { b.style.width = from + 'px'; void b.offsetWidth; fadeIn(st); }
+        b.style.width = to + 'px';
+      };
+      set('merged to dev', false); place(h, word, b); // placed for its widest step
+      if (RM()) return set(STEPS[2], false);
+      set(STEPS[0], false); later(h, 700, () => set(STEPS[1], true)); later(h, 1400, () => set(STEPS[2], true));
+    },
+    // the-sheet B: the strike draws across Jira, then the board is selected
+    'sheet-b'(h, on) {
+      h.querySelector(':scope>.strike')?.remove(); h.classList.remove('drawn', 'sel'); if (!on) return;
+      const r = h.getBoundingClientRect(), j = h.querySelector('.jira')!.getClientRects()[0];
+      const x0 = j.left - r.left - 1, x1 = j.right - r.left + 1, y = j.top - r.top + j.height * .56, w = x1 - x0;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'strike'); svg.setAttribute('width', String(r.width)); svg.setAttribute('height', String(r.height)); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = `<path d="M${x0} ${y + 1.6}C${x0 + w * .3} ${y - .4},${x0 + w * .62} ${y + 1.2},${x1} ${y - 1.8}"/>`; h.append(svg);
+      const p = svg.querySelector('path')!; p.style.setProperty('--len', String(p.getTotalLength())); void svg.getBoundingClientRect();
+      if (RM()) return void h.classList.add('drawn', 'sel');
+      later(h, 60, () => h.classList.add('drawn')); later(h, 60 + T.reveal + 80, () => h.classList.add('sel'));
+    },
+    // palette A: blue, then one change everywhere at once
+    'pal-a'(h, on) {
+      const hex = h.querySelector<HTMLElement>('.hex')!; h.classList.remove('baze'); hex.textContent = '#1751D0'; if (!on) return;
+      place(h, h.querySelector<HTMLElement>('.tok')!, h.querySelector<HTMLElement>('.swt')!);
+      const go = () => { h.classList.add('baze'); hex.textContent = '#DA483E'; };
+      if (RM()) go(); else later(h, 600, go);
+    },
+    // palette B: one flat gray, then the hierarchy returns word by word, Baze last and a touch heavier
+    'pal-b'(h, on) {
+      const ws = [...h.querySelectorAll<HTMLElement>('.w.hi')], bz = h.querySelector<HTMLElement>('.w.bz')!;
+      h.classList.remove('flat'); [...ws, bz].forEach((w) => w.classList.remove('ink', 'heavy')); if (!on) return;
+      h.classList.add('flat');
+      const end = () => bz.classList.add('ink', 'heavy');
+      if (RM()) { ws.forEach((w) => w.classList.add('ink')); return end(); }
+      ws.forEach((w, i) => later(h, 600 + i * 180, () => w.classList.add('ink'))); later(h, 600 + ws.length * 180, end);
+    },
+    // redesign A: sources first, one after another, then the redesign inks in
+    'rs-a'(h, on) {
+      const cs = [...h.querySelectorAll<HTMLElement>('.cites span')]; cs.forEach((c) => c.classList.remove('in')); h.classList.remove('wait'); if (!on) return;
+      place(h, h.querySelector<HTMLElement>('.rs')!, h.querySelector<HTMLElement>('.cites')!);
+      if (RM()) return cs.forEach((c) => c.classList.add('in'));
+      h.classList.add('wait'); cs.forEach((c, i) => later(h, 120 + i * 320, () => c.classList.add('in'))); later(h, 120 + cs.length * 320 + 200, () => h.classList.remove('wait'));
+    },
+    // redesign B: shuffled while the underline fills in three steps; when it's full they snap back
+    'rs-b'(h, on) {
+      const ul = h.querySelector<HTMLElement>('.ul')!, ws = [...h.querySelectorAll<HTMLElement>('.sw')];
+      ws.forEach((w) => { w.classList.remove('snap', 'loose'); w.style.translate = ''; }); ul.style.setProperty('--k', '0'); if (!on) return;
+      if (RM()) return ul.style.setProperty('--k', '1');
+      const L = ws.map((w) => w.offsetLeft), Wd = ws.map((w) => w.offsetWidth), gap = L[1] - L[0] - Wd[0];
+      const order = (p: number[]) => { let x = L[0]; p.forEach((k) => { ws[k].style.translate = `${x - L[k]}px 0`; x += Wd[k] + gap; }); };
+      [[2, 0, 1], [1, 2, 0], [0, 2, 1]].forEach((p, i) => later(h, i * 300, () => { ws.forEach((w) => w.classList.add('loose')); order(p); ul.style.setProperty('--k', String((i + 1) / 3)); }));
+      later(h, 900, () => ws.forEach((w) => { w.classList.remove('loose'); w.classList.add('snap'); w.style.translate = '0 0'; }));
+    },
+  };
+
+  everyPage(() => {
+    const lab = document.querySelector<HTMLElement>('.ttl'); if (!lab) return;
+    const hosts = [...lab.querySelectorAll<H>('.tl')];
+    const run = (h: H, on: boolean) => {
+      clear(h); perform(h, on); h.setAttribute('aria-pressed', String(on));
+      const o = h.dataset.o; if (o) requestAnimationFrame(() => h.classList.contains('on') === on && OPT[o](h, on));
+    };
+    let tapped: H | null = null;
+    hosts.forEach((h) => {
+      let pt = '';
+      h.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') run(h, true); });
+      h.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') run(h, false); });
+      h.addEventListener('pointerdown', (e) => (pt = e.pointerType));
+      h.addEventListener('focus', () => { if (h.matches(':focus-visible')) run(h, true); });
+      h.addEventListener('blur', () => { if (!h.matches(':hover')) run(h, false); });
+      h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(h, false); requestAnimationFrame(() => run(h, true)); } });
+      h.addEventListener('click', () => {
+        if (pt === 'mouse' || !pt) return; pt = '';
+        const on = !h.classList.contains('on'); if (on && tapped && tapped !== h) run(tapped, false);
+        run(h, on); tapped = on ? h : null;
+      });
+    });
+
+    // Play all: every title once, ~2.6 s each, in order
+    const btn = lab.querySelector<HTMLButtonElement>('.play')!;
+    let playing = 0;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const stop = () => { playing++; btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Play all'; hosts.forEach((h) => h.classList.contains('on') && run(h, false)); };
+    btn.addEventListener('click', async () => {
+      if (btn.getAttribute('aria-pressed') === 'true') return stop();
+      const me = ++playing; btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop';
+      for (const h of hosts) {
+        if (me !== playing) return;
+        h.scrollIntoView({ block: 'center', behavior: RM() ? 'instant' : 'smooth' }); await wait(RM() ? 50 : 450);
+        if (me !== playing) return; run(h, true); await wait(2600);
+        if (me !== playing) return; run(h, false); await wait(240);
+      }
+      if (me === playing) stop();
+    });
+    onLeave(stop);
+  });
+</script>
