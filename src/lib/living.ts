@@ -31,7 +31,7 @@ const LIVE: Record<Lang, Record<string, string>> = {
   ko: {
     attention: words('이제 병목은 사람의 주의력이다'),
     sparkle: `${spark} 아이콘은 사실 ‘글쎄요’였다`,
-    'the-sheet': `<span class="jira">Jira</span>를 걷어 내고 저절로 업데이트되는 <span class="cell">보드</span>를 만들었다${cellTag}`,
+    'the-sheet': `<span class="jira">Jira</span>를 걷어 내고 알아서 갱신되는 <span class="cell">보드</span>를 만들었다${cellTag}`,
     palette: `<span class="fc">팩트챗</span>에서 <span class="bz">Baze</span>로 리브랜딩: <span class="tok">색</span>은 한곳에서, 위계는 화면마다${palFloats}`,
     'redesign-skill': `AI 에이전트가 <span class="rd">리디자인</span> 전에 먼저 <span class="rs">조사</span>하게 만들기${agent(['구글 캘린더', '노션 캘린더', 'Float'])}`,
     'data-model': `<span class="ent" data-e="b">데이터 모델</span>에서 <span class="ent" data-e="a">유스케이스</span> 찾기: 스포티파이로 따라가 보기`,
