@@ -283,8 +283,9 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .cs .body .fig{grid-column:1 / -1;margin:var(--s-48) 0}
 .cs .body .fig.narrow{grid-column:1}
 /* real screens from baze.co (public/work/baze/) */
-.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r-md)}
-[data-theme=dark] .shot img{filter:brightness(.86)}
+.shot img,.shot video{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r-md)}
+.shot video{aspect-ratio:16/9;background:var(--frame)}
+[data-theme=dark] .shot img,[data-theme=dark] .shot video{filter:brightness(.86)}
 .fig.shot.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16)}
 .fig.shot.two figcaption{grid-column:1 / -1;margin-top:0}
 .proj .shot{display:block}

@@ -533,7 +533,9 @@ for (const w of [1200, 1440]) {
       const L = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
       return { n: imgs.length, loaded: imgs.every((i) => i.complete && i.naturalWidth > 0), srcs: imgs.map((i) => i.getAttribute('src')), h1: L('.cs h1'), dek: L('.cs .dek'), tldr: L('.cs .tldr'), h2: L('.cs .body h2'), p: L('.cs .body p:not(.tldr)'), fig: L('.cs .body .fig') };
     });
-    ok(`screens ${lang || '/'}: the case study has 4 real screens, all loaded, in its language`, cs.n === 4 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
+    const film = await p.evaluate(async () => { const v = document.querySelector('.cs video.film'); v.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 1800)); return { t: +v.currentTime.toFixed(2), paused: v.paused, label: (v.getAttribute('aria-label') || '').length, w: v.videoWidth }; });
+    ok(`screens ${lang || '/'}: the case study opens with Baze's film, playing while on screen`, film.t > .3 && !film.paused && film.label > 40 && film.w === 1280, JSON.stringify(film));
+    ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study body lines up with the title`, [cs.dek, cs.tldr, cs.h2, cs.p, cs.fig].filter((x) => x !== null).every((x) => Math.abs(x - cs.h1) <= 2), JSON.stringify(cs));
     await p.close();
   }
