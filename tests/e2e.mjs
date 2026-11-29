@@ -509,7 +509,7 @@ for (const w of [1200, 1440]) {
     await p.goto(B + lang + '/', { waitUntil: 'networkidle0' });
     await p.evaluate(() => document.querySelector('.proj .shot img').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(700);
     const home = await p.evaluate(() => { const i = document.querySelector('.proj .shot img'); return { w: i.naturalWidth, alt: i.alt.length, href: i.closest('a').pathname, mock: !!document.querySelector('.proj .mock') }; });
-    ok(`screens ${lang || '/'}: home shows a real Baze screen under Now, linked to the case study`, home.w > 1000 && home.alt > 20 && home.href.endsWith('/work/baze/') && !home.mock, JSON.stringify(home));
+    ok(`screens ${lang || '/'}: home shows the real model picker, linked to the case study`, home.w > 1000 && home.alt > 20 && home.href.endsWith('/work/baze/') && !home.mock, JSON.stringify(home));
     // no photo yet: no empty frame, no placeholder line (both come back once they're real)
     const ab = await p.evaluate(() => ({ frame: !!document.querySelector('.about .portrait'), ph: !!document.querySelector('.about .ph'), text: Math.round(document.querySelector('.about .aboutin > div').getBoundingClientRect().left - document.querySelector('.about h2').getBoundingClientRect().left) }));
     ok(`screens ${lang || '/'}: About shows no empty photo frame or placeholder, words line up with the heading`, !ab.frame && !ab.ph && Math.abs(ab.text) <= 2, JSON.stringify(ab));

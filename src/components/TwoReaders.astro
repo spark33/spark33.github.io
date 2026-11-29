@@ -1,0 +1,66 @@
+---
+// The hero: one screen, two readers. The same Baze screen is drawn twice, once as a person sees it and once as
+// the agent working for them reads it (roles, names, tool calls). A lens follows the pointer and shows the
+// agent's reading underneath. A schematic, not a screenshot; decorative for assistive tech (one label).
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const W = {
+  en: { aria: 'A schematic of a Baze chat, drawn twice: as a person sees it, and as an AI agent reads it, as roles, names and tool calls.',
+    nav: ['New chat', 'Homebase', 'Studio', 'Projects'], agents: 'Agents', tools: ['Images', 'Video', 'Slides'], user: 'username', account: 'Account', model: 'Model', opts: '80+ options',
+    ask: 'Look up a trip to Sydney and make a short video and a slide deck.', done: 'Done', input: 'Ask anything', send: 'Send',
+    steps: [['Web search', 'web_search', '6 sources'], ['Video', 'make_video', 'sydney.mp4 · 0:12'], ['Slides', 'make_slides', 'sydney.pptx · 8 slides']] },
+  ko: { aria: 'Baze 대화 화면 도식. 사람이 보는 화면과, AI 에이전트가 읽는 역할·이름·도구 호출을 겹쳐 그렸어요.',
+    nav: ['새 채팅', 'Homebase', '스튜디오', '프로젝트'], agents: '에이전트', tools: ['이미지 생성', '비디오 생성', '프레젠테이션'], user: 'username', account: '계정', model: '모델', opts: '80여 개',
+    ask: '시드니 여행을 알아보고 짧은 영상과 슬라이드를 만들어 줘.', done: '완료', input: '무엇이든 물어보세요', send: '보내기',
+    steps: [['웹 검색', 'web_search', '출처 6개'], ['비디오', 'make_video', 'sydney.mp4 · 0:12'], ['PPT', 'make_slides', 'sydney.pptx · 8장']] },
+}[lang];
+const q = (s: string) => `"${s}"`;
+---
+<div class="tr" role="img" aria-label={W.aria}>
+  {(['hu', 'ag'] as const).map((k) => { const h = k === 'hu'; return (
+    <div class={`trl ${k}`} aria-hidden="true">
+      <div class="trs">
+        <span class="trlogo">{h ? <><i class="dia" />BAZE</> : <><em>navigation</em> {q('Baze')}</>}</span>
+        {W.nav.map((n, i) => <span class={i === 0 ? 'it cur' : 'it'}>{h ? n : <><em>link</em> {q(n)}{i === 0 && <em> current</em>}</>}</span>)}
+        <span class="grp">{h ? W.agents : <><em>group</em> {q(W.agents)}</>}</span>
+        {W.tools.map((n) => <span class="it">{h ? n : <><em>link</em> {q(n)}</>}</span>)}
+      </div>
+      <div class="trm">
+        <div class="trtop">
+          <span class="mdl">{h ? <>Claude Sonnet 5 <small>▾</small></> : <><em>combobox</em> {q(W.model)} <em>= claude-sonnet-5 · {W.opts}</em></>}</span>
+          <span class="acc">{h ? <><i class="dia" />{W.user}</> : <><em>button</em> {q(W.account)}</>}</span>
+        </div>
+        <div class="trask"><span>{h ? W.ask : <><em>user:</em> {q(W.ask)}</>}</span></div>
+        <div class="trsteps">
+          {W.steps.map(([name, tool, out], i) => (
+            <div class={`st s${i}`}>
+              <span class="hd">{h ? <><i class="ic" />{name}<b>{W.done}</b></> : <><em>tool</em> {tool}</>}</span>
+              {h ? <span class="bd"><i /><i /><i /></span> : <span class="bd"><span><em>status</em> done</span><span><em>→</em> {out}</span></span>}
+            </div>
+          ))}
+        </div>
+        <div class="trin"><span>{h ? W.input : <><em>textbox</em> {q(W.input)}</>}</span><span class="snd">{h ? '↑' : <><em>button</em> {q(W.send)}</>}</span></div>
+      </div>
+    </div>
+  ); })}
+</div>
+
+<script>
+  import { RM, everyPage, onLeave } from '../scripts/site';
+  // The lens rests on the first step, follows the pointer while it's over the screen, and goes back when it leaves.
+  everyPage(() => document.querySelectorAll<HTMLElement>('.tr').forEach((el) => {
+    const REST = [.4, .54]; let cur = [...REST], to = [...REST], raf = 0;
+    const put = () => { el.style.setProperty('--x', (cur[0] * 100).toFixed(2) + '%'); el.style.setProperty('--y', (cur[1] * 100).toFixed(2) + '%'); };
+    const step = () => {
+      const k = RM() ? 1 : .2; cur = cur.map((c, i) => c + (to[i] - c) * k);
+      put(); raf = Math.abs(cur[0] - to[0]) + Math.abs(cur[1] - to[1]) > .001 ? requestAnimationFrame(step) : 0;
+    };
+    const go = (x: number, y: number) => { to = [x, y]; raf ||= requestAnimationFrame(step); };
+    const move = (e: PointerEvent) => { const r = el.getBoundingClientRect(); go((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+    const rest = () => go(REST[0], REST[1]);
+    el.addEventListener('pointermove', move); el.addEventListener('pointerdown', move);
+    el.addEventListener('pointerleave', rest); el.addEventListener('pointercancel', rest);
+    onLeave(() => cancelAnimationFrame(raf));
+  }));
+</script>

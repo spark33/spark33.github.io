@@ -4,6 +4,7 @@
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
 import Base from '../layouts/Base.astro';
 import LivingTitles from '../components/LivingTitles.astro';
+import TwoReaders from '../components/TwoReaders.astro';
 import { LINKS, PHOTO, forLang, isPh } from '../data/site';
 import { homeLd } from '../lib/seo';
 import { getPosts } from '../lib/posts';
@@ -28,10 +29,10 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       <p set:html={hi} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
       <p class="more" set:html={more1 + ' ' + more2} />
     </div>
-    {/* the first screen shows the work, not only words about it: the Baze app itself (the model picker, the sentence above it made visible), linked to the case study */}
-    <figure class="shot lead">
-      <a href={loc('/work/baze/', lang)}><img src="/work/baze/picker.webp" width="1658" height="960" alt={t.shot.picker[1]} decoding="async" fetchpriority="high" /></a>
-      <figcaption>{t.shot.picker[0]}</figcaption>
+    {/* the hero: the intro's last sentence, drawn. One screen, read by a person and by the agent working for them */}
+    <figure class="hero">
+      <TwoReaders lang={lang} />
+      <figcaption>{t.hero}</figcaption>
     </figure>
   </section>
 
@@ -59,7 +60,7 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
   <div class="work">
     <article class="proj">
       <div class="head"><b><a href={loc('/work/baze/', lang)} data-card="case">{BAZE.title}</a></b><p>{BAZE.blurb}</p><a href={loc('/work/baze/', lang)} data-card="case">{t.caseStudy}</a></div>
-      <a class="shot" href={loc('/work/baze/', lang)} data-card="case"><img src={'/work/baze/one-ask-' + lang + '.webp'} width="1056" height="740" alt={t.shot.oneAsk} loading="lazy" decoding="async" /></a>
+      <a class="shot" href={loc('/work/baze/', lang)} data-card="case"><img src="/work/baze/picker.webp" width="1658" height="960" alt={t.shot.picker[1]} loading="lazy" decoding="async" /></a>
     </article>
   </div>
 
