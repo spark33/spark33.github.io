@@ -18,6 +18,7 @@ To publish: set `UNDER_CONSTRUCTION = false`.
 - `src/data/site.ts`: email, links, experience table, the Baze case-study copy, sola's sample day
 - `src/content/writing/*.md`: the writing. Frontmatter: title (the claim), dek, lens, status, order, tldr, project, specimen
 - `src/components/LivingTitles.astro` + `src/scripts/living.ts`: titles that act out their key words
+- `src/components/WorkReel.astro`: the home hero, real Baze screens shuffling beside the numbers (stills in `public/work/baze/reel/`)
 - `src/components/BazeMock.astro`: the Baze schematic (the rename, performed)
 - `src/components/{SparkleDoors,AgentDay,SiteSystem}.astro`: live demos inside pieces
 - `src/scripts/site.ts`: theme, the moon, the rail's section line, hover cards

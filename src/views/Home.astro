@@ -4,6 +4,7 @@
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
 import Base from '../layouts/Base.astro';
 import LivingTitles from '../components/LivingTitles.astro';
+import WorkReel from '../components/WorkReel.astro';
 import { LINKS, PHOTO, forLang, isPh } from '../data/site';
 import { homeLd } from '../lib/seo';
 import { getPosts } from '../lib/posts';
@@ -28,12 +29,10 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       <p set:html={hi} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
       <p class="more" set:html={more1 + ' ' + more2} />
     </div>
-    {/* the hero: real footage of Baze, cut from its product walkthrough (the Korean captions are cropped off the bottom).
-        Silent, looping; with reduced motion it waits for the play button */}
+    {/* the hero: an animated visual made of real Baze screens and facts already on the site (WorkReel.astro) */}
     <figure class="hero">
-      <video autoplay muted loop playsinline preload="metadata" poster="/work/baze/hero-poster.jpg" width="1440" height="618" aria-label={t.hero[2]}><source src="/work/baze/hero.mp4" type="video/mp4" /></video>
-      <script is:inline>(function(){var v=document.currentScript.previousElementSibling;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}})()</script>
-      <figcaption>{t.hero[0]} <a href={LINKS.bazeVideo} target="_blank" rel="noopener">{t.hero[1]}</a></figcaption>
+      <WorkReel lang={lang} />
+      <figcaption>{t.hero[0]} <a href={loc('/work/baze/', lang)}>{t.hero[1]}</a>{t.hero[2] ?? '.'}</figcaption>
     </figure>
   </section>
 
