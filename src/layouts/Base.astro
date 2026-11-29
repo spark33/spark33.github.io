@@ -9,6 +9,7 @@ import { UNDER_CONSTRUCTION, PREVIEW_HASH, EMAIL, LINKS, PERSON, SITE_DESCRIPTIO
 import { OG_IMAGE } from '../lib/seo';
 import { getPosts, pieceMeta, readMins } from '../lib/posts';
 import { UI, loc, strip, other, type Lang } from '../i18n';
+import { CHANGES } from '../lib/colophon';
 
 interface Props {
   title?: string; description?: string; page?: 'home' | 'case' | 'post' | '404' | 'lab';
@@ -31,6 +32,7 @@ const altOf = (l: Lang) => new URL(loc(path, l), Astro.site).href;
 const robots = UNDER_CONSTRUCTION || noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 const posts = (await getPosts(lang)).map((p) => ({ s: p.id, t: p.data.title, x: p.data.dek, l: pieceMeta(p.data, lang), m: readMins(p, lang), st: '' }));
 const { EXPERIENCE: JOBS } = forLang(lang);
+const time = (d: string) => `<time class="num" datetime="${d}">${d.replaceAll('-', '.')}</time>`;
 const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
 ---
 <!doctype html>
@@ -151,12 +153,16 @@ const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).forma
   <main>
     <slot />
     <footer class="colophon">
-      <p set:html={t.built(`<time class="num" datetime="${built}">${built.replaceAll('-', '.')}</time>`)} />
-      <div class="dm num"><span id="dmoon"></span><span id="clock"></span></div>
+      {/* the colophon: what it's set in, and the latest change from git; beside it tonight's moon and the time in each city I've worked in */}
+      <div class="col">
+        <p set:html={t.setIn} />
+        <p set:html={CHANGES ? t.changes(CHANGES.count, time(CHANGES.date), CHANGES.subject) : t.built(time(built))} />
+      </div>
+      <div class="dm num"><span id="dmoon"></span><div id="clock"></div></div>
     </footer>
   </main>
 
-  <script type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) })} />
+  <script type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, tz, role, years, url, card, line }) => ({ company, where, tz, role, years, url, card, line })) })} />
   <script>
     import { initSite } from '../scripts/site';
     initSite();

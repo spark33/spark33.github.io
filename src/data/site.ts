@@ -43,12 +43,12 @@ export const LINKS = {
 
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is the short version for the hover card.
 export const EXPERIENCE = [
-  { company: 'Mindlogic', url: LINKS.mindlogic, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',
+  { company: 'Mindlogic', url: LINKS.mindlogic, card: 'mindlogic', where: 'Seoul', tz: 'Asia/Seoul', role: 'Product & Frontend Lead', years: '2024–now',
     did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span>: UX, direction, architecture, frontend. Grew with it from 28 to 100+ universities and 750K users; 2,500+ PRs.' },
-  { company: 'MongoDB', url: 'https://www.mongodb.com', card: 'mongodb', where: 'New York', role: 'UI Engineer', years: '2022–2024',
+  { company: 'MongoDB', url: 'https://www.mongodb.com', card: 'mongodb', where: 'New York', tz: 'America/New_York', role: 'UI Engineer', years: '2022–2024',
     did: 'Led the architecture of MongoDB’s first reusable AI chatbot UI library, and of the Next.js docs site (Okta SSO, two CMS migrations).',
     line: 'Led the architecture of lg-chat, MongoDB’s first reusable AI chatbot UI library, and worked on LeafyGreen, its design system.' },
-  { company: 'Deloitte Digital', url: 'https://www.deloittedigital.com', card: 'deloitte', where: 'Chicago', role: 'Frontend Engineer', years: '2019–2022',
+  { company: 'Deloitte Digital', url: 'https://www.deloittedigital.com', card: 'deloitte', where: 'Chicago', tz: 'America/Chicago', role: 'Frontend Engineer', years: '2019–2022',
     did: 'Front-end architect and lead developer on client builds for a telecom and a training platform. Mentored six developers in React, TypeScript and Next.js.',
     line: 'Front-end architect and lead developer on client builds. Mentored six developers.' },
 ];

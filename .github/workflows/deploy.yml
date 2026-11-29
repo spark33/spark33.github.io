@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the footer counts the site's changes from git (src/lib/colophon.ts)
       - name: Configure Pages
         # enablement:true makes the workflow's own GITHUB_TOKEN (pages:write)
         # turn ON Pages and set it to "GitHub Actions" (workflow) build mode —

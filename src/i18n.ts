@@ -7,8 +7,6 @@ export type Lang = 'en' | 'ko';
 export const LANGS: Lang[] = ['en', 'ko'];
 export const other = (l: Lang): Lang => (l === 'ko' ? 'en' : 'ko');
 /** Which language a path is in. */
-// keeps each city's time on one line, so the footer clock wraps only at the dot
-const nb = (x: string) => x.replace(/ /g, '\u00a0');
 export const langOf = (path: string): Lang => (/^\/ko(\/|$)/.test(path) ? 'ko' : 'en');
 /** The path without its language prefix: /ko/work/baze/ → /work/baze/ */
 export const strip = (path: string) => path.replace(/^\/ko(?=\/|$)/, '') || '/';
@@ -29,6 +27,9 @@ export const UI = {
     toTop: 'Back to the top', theme: 'Switch theme', langNav: 'Language',
     switchTo: 'Read in English', // feedforward on the EN link (shown on Korean pages)
     built: (d: string) => `Built by hand in Seoul. Last updated ${d}.`,
+    // the colophon: what the site is set in, and its latest change (from git, src/lib/colophon.ts)
+    setIn: 'Set in Newsreader and Noto Serif KR. The paper is the colour of <span lang="ko">한지</span>, and the one red is <span lang="ko">인주</span>, the ink for a name seal.',
+    changes: (n: number, d: string, s: string) => `Built by hand in Seoul with Astro: ${n} changes since October 2026. The latest, on ${d}: “${s}.”`,
     // home
     hi: '{greet} I lead product at {ml} in Seoul, where it\'s {now}.',
     // Greeting POC: the first sentence follows where the visit came from (Base.astro). {name} is from ?for=.
@@ -86,6 +87,8 @@ export const UI = {
     toTop: '맨 위로', theme: '테마 바꾸기', langNav: '언어',
     switchTo: '한국어로 보기', // feedforward on the 한 link (shown on English pages)
     built: (d: string) => `서울에서 손수 만들었어요. 마지막 수정 ${d}.`,
+    setIn: '글꼴은 Newsreader와 Noto Serif KR이에요. 종이는 한지 색이고, 하나뿐인 빨강은 도장 찍을 때 쓰는 인주 색이에요.',
+    changes: (n: number, d: string, s: string) => `서울에서 Astro로 손수 만들었어요. 2026년 10월부터 ${n}번 고쳤고, 가장 최근은 ${d}이에요: <span lang="en">“${s}.”</span>`,
     hi: '{greet} 서울 {ml}에서 프로덕트 리드로 일해요. 여기는 지금 {now}예요.',
     greet: { default: '안녕하세요, 박상현이에요.', for: '{name} 팀 여러분, 안녕하세요. 박상현이에요.', linkedin: '안녕하세요, 링크드인 보고 오셨군요. 박상현이에요.',
       hiring: '이력서만 보지 않고 여기까지 와 주셔서 고마워요. 박상현이에요.', github: '안녕하세요, 깃허브 보고 오셨군요. 박상현이에요.' },
@@ -139,7 +142,6 @@ export const CLIENT = {
     locale: 'en-US',
     phases: ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'],
     read: (n: number) => `${n}% read`, finished: 'Finished',
-    clock: (s: string, ny: string) => nb(`Seoul ${s}`) + ' · ' + nb(`New York ${ny}`),
     copied: 'Copied', pressC: 'Press ⌘C', copy: 'Copy', copyCode: 'Copy the code',
     copySection: 'Copy a link to this section', copySectionAria: (t: string) => `Copy a link to “${t}”`,
     themeTo: (dark: boolean) => `Switch to ${dark ? 'dark' : 'light'} mode`,
@@ -166,7 +168,6 @@ export const CLIENT = {
     locale: 'ko-KR',
     phases: ['삭', '초승달', '상현달', '차오르는 달', '보름달', '기우는 달', '하현달', '그믐달'],
     read: (n: number) => `${n}% 읽음`, finished: '다 읽음',
-    clock: (s: string, ny: string) => nb(`서울 ${s}`) + ' · ' + nb(`뉴욕 ${ny}`),
     copied: '복사됨', pressC: '⌘C를 누르세요', copy: '복사', copyCode: '코드 복사',
     copySection: '이 섹션의 링크 복사', copySectionAria: (t: string) => `“${t}” 섹션의 링크 복사`,
     themeTo: (dark: boolean) => `${dark ? '다크' : '라이트'} 모드로 바꾸기`,
