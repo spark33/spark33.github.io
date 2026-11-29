@@ -62,7 +62,7 @@ export const PHOTO = { src: '', width: 600, height: 750 };
 
 // Education: the last row of the jobs table, below the jobs (Sean, 2026-11-30: About is for the personal story, not the degree).
 export const EDUCATION = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems + HCI', years: '2015–2019',
-  did: 'TA’d two programming courses, 15-112 and 67-272.' };
+  did: 'TA’d two programming courses, <span style="white-space:nowrap">15-112</span> and <span style="white-space:nowrap">67-272</span>.' };
 
 // The one project shown in depth.
 export const BAZE = {
@@ -101,7 +101,7 @@ const EXPERIENCE_KO = [
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
 ];
 const EDUCATION_KO = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: 'BS, 정보시스템 + HCI',
-  did: '프로그래밍 수업 두 개(15-112, 67-272)에서 조교를 했어요.' };
+  did: '프로그래밍 수업 두 개(<span style="white-space:nowrap">15-112</span>, <span style="white-space:nowrap">67-272</span>)에서 조교를 했어요.' };
 const BAZE_KO = {
   ...BAZE,
   aka: '구 FactChat',
