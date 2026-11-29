@@ -100,7 +100,34 @@ for (const w of [1200, 1440]) {
     return { dekR: Math.round(d.right), metaL: Math.round(m.left), metaR: Math.round(m.right), metaTop: Math.round(m.top - d.top), mainR: Math.round(main.right) }; });
   ok(`${w}: the piece's facts sit in the margin beside the dek`, g.metaL >= g.dekR && g.metaR <= g.mainR && g.metaTop < 40, JSON.stringify(g));
   const sn = await p.evaluate(() => { const n = document.querySelector('.sn'), pr = document.querySelector('.post .prose').getBoundingClientRect(); if (!n) return null; const r = n.getBoundingClientRect(); return { l: Math.round(r.left), w: Math.round(r.width), pr: Math.round(pr.right), vis: getComputedStyle(n).display }; });
+  const gl = await p.evaluate(() => { const g = document.querySelector('.post .glance'), d = document.querySelector('.post .dek'); if (!g) return null; return { l: Math.round(g.getBoundingClientRect().left), dekR: Math.round(d.getBoundingClientRect().right), rows: g.querySelectorAll('dt').length, links: document.querySelectorAll('.post .keyl a').length }; });
+  ok(`${w}: at a glance sits in the margin, with its links`, !!gl && gl.l >= gl.dekR && gl.rows >= 3 && gl.links >= 1, JSON.stringify(gl));
   ok(`${w}: margin notes sit in the margin`, !!sn && (sn.vis !== 'none' && sn.l >= sn.pr && sn.w >= 180), JSON.stringify(sn));
+  await p.close();
+}
+
+// ── 2b2b. the facts block hangs into the margin: it must clear the first margin note and not push the text down
+{
+  const p = await mk({ w: 1440, h: 900 });
+  for (const path of ['/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/sola/', '/writing/data-model/', '/ko/writing/the-sheet/', '/ko/writing/palette/']) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const g = await p.evaluate(() => { const m = document.querySelector('.post .meta'), last = [...m.children].at(-1).getBoundingClientRect(), d = document.querySelector('.post .dek').getBoundingClientRect(), nx = document.querySelector('.post .phead').nextElementSibling, pr = nx.getBoundingClientRect(), sn = document.querySelector('.sn');
+      return { metaB: Math.round(last.bottom), snT: sn ? Math.round(sn.getBoundingClientRect().top) : null, gap: Math.round(pr.top - d.bottom), wide: nx.matches('.wide'), nextT: Math.round(pr.top) }; });
+    ok(`1440 ${path}: facts clear the first margin note`, g.snT === null || g.snT > g.metaB + 16, JSON.stringify(g));
+    ok(`1440 ${path}: what follows starts right under the dek`, g.gap < 120, JSON.stringify(g));
+    ok(`1440 ${path}: facts never run into a full-width demo`, !g.wide || g.metaB < g.nextT, JSON.stringify(g));
+  }
+  await p.close();
+}
+
+// ── 2b3. big screens: posts widen the margin, the text column stays 640 and the block stays centred
+{
+  const p = await mk({ w: 1920, h: 1080 });
+  await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+  const g = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const rail = r('.rail'), pr = r('.post .prose > p'), m = r('.post .meta'), f = r('.prose figure.flow');
+    return { railL: Math.round(rail.left), textW: Math.round(pr.width), metaW: Math.round(m.width), figR: Math.round(f.right), sw: document.documentElement.scrollWidth }; });
+  ok('1920: text column stays 640, margin grows, figures span it', g.textW === 640 && g.metaW >= 380 && g.figR - g.railL > 1300 && g.sw === 1920, JSON.stringify(g));
+  ok('1920: the block stays centred', Math.abs(g.railL - (1920 - (g.figR + 48)) ) < 140, JSON.stringify(g));
   await p.close();
 }
 

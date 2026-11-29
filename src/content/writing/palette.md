@@ -25,7 +25,7 @@ The codebase that became Baze started as a console for building chatbots, and it
 
 The mint didn't last. In mid-2024 I reorganized the console's components the way MongoDB's LeafyGreen is organized, a system I'd worked on. I built that first version almost single-handedly: a 15-step gray, a blue ramp anchored on `#1751D0`, four corner radii and Pretendard. Other teammates helped out after that. That blue became FactChat's color when the chat product arrived in January 2025.
 
-In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them. Moving FactChat onto it took its component folders from 78 to 18 and deleted 12,892 lines. In December I made a new palette with Claude, the Golden Ratio palette: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA. A teammate built it into the library along with a Chakra UI v3 migration and wrote a migration guide good enough that another engineer moved a second product onto it in four days. At our April retro, the team said FactChat finally felt consistent.
+In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette with Claude, the Golden Ratio palette: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2] At our April retro, the team said FactChat finally felt consistent.
 
 <div class="sws">
 <span class="sw" style="--c:#45EC88">#45EC88 · 2023 mint</span>
@@ -41,7 +41,7 @@ In August 2025 we pulled FactChat's components out into their own library, logic
 
 ## One layer for every color
 
-Dark mode came in June 2026. It went in as a semantic layer: every color in the library became a role, like a background, a foreground or a border, with a light value and a dark value. We checked it by pixel-diffing all 353 Storybook stories in both modes before FactChat shipped it.
+Dark mode came in June 2026. It went in as a semantic layer: every color in the library became a role, like a background, a foreground or a border, with a light value and a dark value.[^3]
 
 Per-customer colors came straight after. The pitch, at our June retro, was that a university should be able to look like itself. The first version overrode three CSS variables. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first. A resolver at runtime catches hardcoded hex values in d3 maps and canvas drawings. A lint rule bans the raw brand blue, and an allowlist keeps customers to tokens that exist.
 
@@ -83,7 +83,7 @@ Since late September we've been moving the app over screen by screen. We flatten
 <figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox are September's tokens, still in production.</figcaption>
 </figure>
 
-The next major version of logician-ui, in alpha now, builds the whole system on Baze's palette: warm black, a sandy brown, coral for actions and twelve system hues. A CI test checks contrast on 72 color pairs in four modes. The first preview was too stark, almost black and white, with no way to make one button read as the main action. So the library got a coral accent button, and blue got a single job: links and data. The theming system has still had exactly one customer. It was us.
+The next major version of logician-ui, in alpha now, builds the whole system on Baze's palette: warm black, a sandy brown, coral for actions and twelve system hues.[^4] The first preview was too stark, almost black and white, with no way to make one button read as the main action. So the library got a coral accent button, and blue got a single job: links and data. The theming system has still had exactly one customer. It was us.
 
 ## What I'd do earlier
 
@@ -92,3 +92,8 @@ Take the color out and look. Set the primary to gray and open your ten most-used
 And build the seam even when the feature is doubtful. Our single color layer is why the color swap cost a few pull requests instead of a rewrite. A feature built on a guess can go unused. Work that makes the product easier to change gets used by a change you didn't plan, and that change shows you what your old values were holding up.
 
 [Sean: thank-yous. Credit the teammates who helped after your first version (Jaewon and Namkyung, if they're happy to be named; say who did the logician-ui adoption, the Chakra v3 migration and the migration guide), the engineers on the build and release pipeline, and the brand team. Optional fact: since the Claude Sonnet 4 models, Claude Code has probably written all of your design-system commits.]
+
+[^1]: Moving FactChat onto it took its component folders from 78 to 18 and deleted 12,892 lines.
+[^2]: A teammate built it into the library along with a Chakra UI v3 migration and wrote a migration guide good enough that another engineer moved a second product onto it in four days.
+[^3]: We checked it by pixel-diffing all 353 Storybook stories in both modes before FactChat shipped it.
+[^4]: A CI test checks contrast on 72 color pairs in four modes.

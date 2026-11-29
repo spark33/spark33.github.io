@@ -12,7 +12,7 @@ tldr: "Giving an agent my inbox was a config problem. The product was when it ma
 
 An assistant that reads your mail and calendar always has something to tell you, and most of it is true. The question for anyone building one is when it gets to speak, because a stream of correct pings is one more inbox to clear.
 
-I've been testing that on myself with sola, a Slack bot I built for my own life on Claude Code. It reads my calendar and Gmail, writes email drafts but never sends them, keeps the expense sheet I share with my partner, and remembers things in a git repo of markdown files. I started it on July 4, 2026, and it has about 490 commits. Giving it my inbox was a config problem. The work came after: when it speaks, what it says, and what it may do without asking.
+I've been testing that on myself with sola, a Slack bot I built for my own life on Claude Code. It reads my calendar and Gmail, writes email drafts but never sends them, keeps the expense sheet I share with my partner, and remembers things in a git repo of markdown files.[^1] Giving it my inbox was a config problem. The work came after: when it speaks, what it says, and what it may do without asking.
 
 ## Reminders merge. Work doesn't.
 
@@ -24,7 +24,7 @@ The first version of that rule broke my mail sorting. When I folded everything i
 
 So the rule got a second half: a routine that does real work keeps its own slot, and its message is a receipt for what it did. The 7:43 inbox message says "archived 44 promos, newsletters and notices" and lists the two or three emails that need me.
 
-Now each message has to answer one question: is it asking me to do something, or telling me what it did? Asks get rationed, and receipts stay short. The morning message costs about 40 cents in model time, and the evening nudge to call my parents costs 29.
+Now each message has to answer one question: is it asking me to do something, or telling me what it did? Asks get rationed, and receipts stay short.[^2]
 
 ## Every mistake becomes a rule, then code, then a test
 
@@ -41,7 +41,7 @@ Rules ran out on November 16, when sola got my mail wrong three times. It flagge
 
 Another rule wouldn't have helped, because it had read the rules. Its tools let it guess: email search came back without saying whether a message was sent, a draft or received. So the fix went into code. The Gmail tool now labels each message's state and notices when a later email already fixed a bounce, and the inbox digest checks each item against Gmail before it posts.
 
-Then every mistake I'd caught became a replay: the same situation, run again on a fresh agent, with a second agent grading it. There are nine so far. In the last run seven passed and two were partial. Both partials failed the same way, with a confident sentence and nothing behind it, and one made up a quote from an email that doesn't say that. That's the bug I'm still chasing.
+Then every mistake I'd caught became a replay: the same situation, run again on a fresh agent, with a second agent grading it. There are nine so far. In the last run seven passed and two were partial. Both partials failed the same way, with a confident sentence and nothing behind it.[^3] That's the bug I'm still chasing.
 
 ## What's still open
 
@@ -50,3 +50,7 @@ sola can't make me do the thing. A few appointments I keep meaning to book have 
 An agent that can see someone's day will be right far more often than it's welcome. Sort what it knows before it speaks: asks come rarely and together, finished work comes back as a receipt, and an ask that keeps getting ignored is a task to shrink until the agent can carry it.
 
 *Drafted by sola from its own logs and my notes to it; edited by me.*
+
+[^1]: I started it on July 4, 2026, and it has about 490 commits.
+[^2]: The morning message costs about 40 cents in model time, and the evening nudge to call my parents costs 29.
+[^3]: One made up a quote from an email that doesn't say that.

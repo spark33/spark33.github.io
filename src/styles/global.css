@@ -306,15 +306,32 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .post .meta{color:var(--faint);font-size:var(--t-sm);line-height:var(--lh-ui);margin-top:var(--s-16)}
 .post .meta i{font-style:normal}
 .post .tried{color:var(--soft);margin-top:var(--s-8)}
+/* at a glance: the facts behind the piece (what I built, my part, team, time) and its key links */
+.glance{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s-4) var(--s-16);margin-top:var(--s-16);padding-top:var(--s-12);border-top:1px solid var(--rule);max-width:640px}
+.glance div{display:contents}
+.glance dt{color:var(--faint)}
+.glance dd{color:var(--soft)}
+.keyl{margin-top:var(--s-12);color:var(--faint)}
+.keyl a{color:var(--soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em}
 /* wide screens: the title runs across, the dek takes the text column and the facts sit beside it in the margin, one per line */
 @media (min-width:1200px){
   .phead{display:grid;grid-template-columns:640px var(--margin);width:calc(100% + var(--margin))}
   .phead>:not(.dek,.meta){grid-column:1/-1}
   .phead .ptitle{width:auto;max-width:none} /* the grid already spans the margin */
   .post .dek{grid-column:1}
-  .post .meta{grid-column:2;grid-row:3;align-self:start;margin-top:calc(var(--s-20) + .6em);padding-left:var(--s-48)}
+  /* height 0: the block hangs down into the margin beside the opening paragraphs instead of pushing them down */
+  .post .meta{grid-column:2;grid-row:3;align-self:start;height:0;overflow:visible;margin-top:calc(var(--s-20) + .6em);padding-left:var(--s-48)}
   .post .meta i{display:none}.post .meta :is(span,time){display:block}
   .post .tried{margin-top:var(--s-16)}
+  .glance{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--s-20)}
+  .glance dd{margin-bottom:var(--s-8)}
+  .post .meta .keyl i{display:inline}
+}
+/* big screens: posts get a wider block, so the margin column and the figures grow; the text column stays 640 */
+@media (min-width:1600px){
+  [data-page=post]{--gut:max(0px,(100vw - 1392px) / 2)}
+  [data-page=post] main{max-width:1120px}
+  .post{--margin:432px}
 }
 .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-md);line-height:var(--lh-ui)}
 .tldr b{font-weight:500;margin-right:var(--s-8)}

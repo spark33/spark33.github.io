@@ -17,7 +17,7 @@ Most of my use cases come from the same place. Before I write a user story, I dr
 
 The drawing has no columns, types or foreign keys. An entity is a thing the product is about, in the words people use for it: a song, a playlist, a person. A relationship is a line between two things, and I write on the line what it is: likes, follows, edits.
 
-Engineers will recognize an ER diagram with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/), Sophia Prater's method from 2015. I found it while writing this post. It's close to what I do, and I wish I'd known it sooner. Where I'd differ: OOUX hangs the actions on objects and uses relationships mostly to decide what appears inside what. I put the verbs on the relationships themselves, because that's where the Spotify grid below finds the interesting features. OOUX also starts from the nouns in users' heads, found through research. I start from what the system records, including data nobody looks at, like an agent's tool-call logs, and check it against users afterwards.
+Engineers will recognize an ER diagram with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/).[^1] It's close to what I do, and I wish I'd known it sooner. Where I'd differ: OOUX hangs the actions on objects and uses relationships mostly to decide what appears inside what. I put the verbs on the relationships themselves, because that's where the Spotify grid below finds the interesting features. OOUX also starts from the nouns in users' heads, found through research. I start from what the system records, including data nobody looks at, like an agent's tool-call logs, and check it against users afterwards.
 
 For every entity and relationship, I ask CRRUD:
 
@@ -27,7 +27,7 @@ For every entity and relationship, I ask CRRUD:
 - Update: can they change it?
 - Delete: can they get rid of it?
 
-CRRUD is CRUD with the read split in two. I came up with the split myself. (Some people call a version of it CRUDL.) A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Engineers already split it this way: in Rails routes it's `index` and `show`. The design side mostly doesn't.
+CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Engineers already split it this way: in Rails routes it's `index` and `show`. The design side mostly doesn't.
 
 Every cell in that grid is a possible use case. Most will be boring or impossible, and some will already exist. A few will be things nobody has built. Information engineering has an older grid, the [CRUD matrix](https://condor.depaul.edu/jbernste/is315_CRUDmatrix.htm), which crosses entities with business processes. It's used as a completeness check: every entity should be created, read, updated and deleted somewhere. I use the same grid to find the gaps on purpose.
 
@@ -65,7 +65,7 @@ Then the lines. A user *likes* a track. A user *follows* an artist, and another 
 
 Three things jump out.
 
-First, almost every feature you can name is in a cell: of 20 Spotify features run through it, 16 fit as they are. Downloads are a relationship between a device and a track, and Jam is one between a person and a session. Wrapped is a read list on plays, cut by year. daylist cuts the same plays by time of day and fills in with tracks like them. Blend mixes a few people's listening into one shared playlist.
+First, almost every feature you can name is in a cell.[^3] Downloads are a relationship between a device and a track, and Jam is one between a person and a session. Wrapped is a read list on plays, cut by year. daylist cuts the same plays by time of day and fills in with tracks like them. Blend mixes a few people's listening into one shared playlist.
 
 Second, look at where the features people talk about live. Liked Songs, Friend Activity, collaborative playlists, Jam, Blend, Family Mix: all on the relationship rows. Wrapped and daylist sit on plays, and a play is a relationship too, a person and a song at a moment in time. The entity rows are mostly the furniture: make a playlist, open a playlist, delete a playlist.
 
@@ -81,7 +81,7 @@ Take *User likes Track*, Read details. Spotify knows when I first played a song,
 
 ## Then let the user's problem change the data
 
-Using the data model to find use cases is an engineering habit applied to design. It works better when it runs the other way too. My example is a feature I'm working on, an AI app builder. It isn't out yet, so I've changed the details.
+Using the data model to find use cases is an engineering habit applied to design. It works better when it runs the other way too. My example is a feature I'm working on, an AI app builder.[^4]
 
 You describe an app, and the agent writes it. Before you see a preview, there's a wait of a minute or two, and the question was what to show in it. The first version filled it with a spinner and a scrolling log: `write_file`, `install`, `run`, `write_file`. It was accurate, and it meant nothing to anyone who doesn't write code. People got frustrated, and some of them refreshed and lost the run.
 
@@ -102,3 +102,8 @@ And the grid doesn't have taste. It hands you fifty candidates and can't tell yo
 The rule I'd keep works on any product: if a feature someone asks for won't fit in any cell, don't force it. Look for the entity you haven't drawn yet. In the app builder, that was the person's request, split into parts like "the sign-up page." What's the empty cell in your product?
 
 *Drafted with my agent from an interview; edited by me.*
+
+[^1]: Sophia Prater's method from 2015. I found it while writing this post.
+[^2]: Some people call a version of it CRUDL.
+[^3]: Of 20 Spotify features run through the grid, 16 fit as they are.
+[^4]: It isn't out yet, so I've changed the details.

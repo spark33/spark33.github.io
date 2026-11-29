@@ -6,6 +6,8 @@ import { glob } from 'astro/loaders';
 // published: set it (YYYY-MM-DD) when the piece is out. Until then it's a draft: listed on the
 // home page, but noindex and left out of the sitemap, feed and llms.txt. updated: last real edit.
 // keywords: a few search phrases the piece answers (JSON-LD + meta).
+// glance: [label, fact] pairs for the margin beside the dek (what I built, my part, team, time); links: [label, href]
+// pairs shown under them. Facts only, taken from the piece; never a summary of it.
 // stage: essay (a full piece) or note (a short one, 150-300 words) are listed; idea (no body yet) builds
 // its page for the preview but is left off every list until it's written.
 const writing = defineCollection({
@@ -23,6 +25,8 @@ const writing = defineCollection({
     published: z.coerce.date().optional(),
     updated: z.coerce.date().optional(),
     keywords: z.array(z.string()).default([]),
+    glance: z.array(z.tuple([z.string(), z.string()])).optional(),
+    links: z.array(z.tuple([z.string(), z.string()])).optional(),
   }),
 });
 
@@ -37,6 +41,8 @@ const writingKo = defineCollection({
     status: z.string().default('초고'),
     tldr: z.string().optional(),
     keywords: z.array(z.string()).default([]),
+    glance: z.array(z.tuple([z.string(), z.string()])).optional(),
+    links: z.array(z.tuple([z.string(), z.string()])).optional(),
   }),
 });
 

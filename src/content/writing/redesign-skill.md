@@ -44,9 +44,9 @@ It pulled five personas from the product's planning docs, walked each variant th
 - Billing happens per training and per month, but the tables were per organisation, so you had to open each one to find the work.
 - The shared sidebar had dropped logout, theme and font size. Nobody notices those until they're gone.
 
-It built a fourth variant where a page needed one, mostly from the best parts of the others, then gave one recommendation per page. Both passes took about 35 minutes and $22.
+It built a fourth variant where a page needed one, mostly from the best parts of the others, then gave one recommendation per page.[^1]
 
-That evening I asked it to keep the approach as a skill, `ui-redesign-variants`: a markdown file with a name, a trigger and a procedure, which loads into any session that matches.
+That evening I asked it to keep the approach as a skill, `ui-redesign-variants`.[^2]
 
 ## Each rule is a step it skipped once
 
@@ -70,7 +70,7 @@ I asked it to harden the skill. It now opens with three rules, each written beca
 2. Every step runs, even for one component. Scale the counts down, never the steps. If a step is skipped, the first line of the reply says so.
 3. References come from research, not memory. Describe the IA in one line, find six to eight products with the same IA, including ones outside your domain, and include one counter-example. Every variant points back at that list.
 
-Each rule carries its date and the reason, so nobody "simplifies" it away later. The third is Jakob's Law, made into a step an agent can't skip. It's also how we've built most of what we ship: a learning platform like Duolingo, a store like the App Store, a studio like ChatGPT, vibe coding like Lovable, and admin screens like other cloud platforms' dashboards.
+Each rule carries its date and the reason, so nobody "simplifies" it away later. The third is Jakob's Law, made into a step an agent can't skip.[^3]
 
 The skill is public, rewritten without anything specific to our tools. It works with Claude Code, Codex, Cursor and the other agents the `skills` CLI supports:
 
@@ -86,7 +86,7 @@ The research decides what a page should be. The design system decides what it's 
 
 Ours has components, plus rules an agent can check. The theme fixes the sizes: a 56px header, 32px controls, a 220px sidebar, a type scale of 12, 13, 14, 16 and 20, and corner radii of 6 and 8. The admin also has a short skill that says what was asked for and how to check it.
 
-On that first Tuesday, once the redesign was picked, little was left to decide. A teammate built the chosen variants with the agent that afternoon. Seven pull requests, the first opened at 13:43, all merged by 18:25. Plus 11.4k lines, minus 3.0k. The prototypes used the same tokens as the code, so most of the build was translation. One gap: the spacing steps and the 44px row height were deferred in the first pull request and never made it into the theme.
+On that first Tuesday, once the redesign was picked, little was left to decide. A teammate built the chosen variants with the agent that afternoon. Seven pull requests, the first opened at 13:43, all merged by 18:25. Plus 11.4k lines, minus 3.0k. The prototypes used the same tokens as the code, so most of the build was translation.[^4]
 
 Then people started using it, and about half of it changed within 48 hours.
 
@@ -115,3 +115,8 @@ The red team had five personas, but personas don't push back. The research told 
 Once drawing is cheap, taste stops being a good enough reason for a layout. What's left is the looking: the products your users already know (Jakob's Law), how those handle the same states, and what the people on the page need. An agent skips that unless it's a written step, so write it down and make it say when it didn't.
 
 *Drafted with my agent from my own draft and an interview; edited by me.*
+
+[^1]: Both passes took about 35 minutes and $22.
+[^2]: A skill is a markdown file with a name, a trigger and a procedure, which loads into any session that matches.
+[^3]: It's also how we've built most of what we ship: a learning platform like Duolingo, a store like the App Store, a studio like ChatGPT, vibe coding like Lovable, and admin screens like other cloud platforms' dashboards.
+[^4]: One gap: the spacing steps and the 44px row height were deferred in the first pull request and never made it into the theme.
