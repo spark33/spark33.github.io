@@ -111,12 +111,12 @@ export function initSite() {
   everyPage(() => {
     page = document.body.dataset.page || ''; intro = document.body.dataset.intro || ''; marks = $$('[data-where]');
     pct.textContent = ''; lastY = 0; cards.attach(); lang.update();
-    // footer: tonight's moon, and the time in each city I've worked in, with the years I was there
+    // footer: tonight's moon, and the time in the places I've lived, one row per time zone
     const p = Math.min(Math.max(phaseNow(), .001), .999);
     const L = client();
     $('#dmoon')!.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--moon-dark)" stroke="var(--rule)"/><path fill="var(--moon-lit)" d="${moonPath(p, 6, 7)}"/></svg>${L.phases[Math.floor(phaseNow() * 8 + .5) % 8]}`;
     const fmt = (tz: string) => new Intl.DateTimeFormat(L.locale, { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date());
-    const clocks = [() => ($('#clock')!.innerHTML = data().jobs.map((j: any) => `<div><b>${j.where}</b><span>${fmt(j.tz)}</span><i>${j.years.replace(/–20(\d\d)/, '–$1')}</i></div>`).join('')),
+    const clocks = [() => ($('#clock')!.innerHTML = data().lived.map((l: any) => `<div><b>${l.where}</b><span>${fmt(l.tz)}</span></div>`).join('')),
       ...$$('[data-seoul-now]').map((el) => () => (el.textContent = L.locale === 'en-US' ? fmt('Asia/Seoul').toLowerCase() : fmt('Asia/Seoul')))];
     clocks.forEach((f) => f()); const iv = setInterval(() => clocks.forEach((f) => f()), 30000);
     onLeave(() => { clearInterval(iv); cards.close(); });
