@@ -89,18 +89,18 @@ export const SOLA_DAY = [
 
 // ── 한국어 (/ko/). The same facts, said in Korean. Names of roles and products stay as they are.
 const EXPERIENCE_KO = [
-  { ...EXPERIENCE[0], where: '서울', years: '2024–현재',
-    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(구 FactChat)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. PR 2,500개 이상.',
-    art: [['mindlogic.ai', LINKS.mindlogic], ['Baze 문서', 'https://docs.mindlogic.ai']] },
+  { ...EXPERIENCE[0], company: '마인드로직', where: '서울', years: '2024–현재',
+    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. PR 2,500개 이상.',
+    art: [['mindlogic.ai', LINKS.mindlogic], ['베이즈 문서', 'https://docs.mindlogic.ai']] },
   { ...EXPERIENCE[1], where: '뉴욕',
-    did: 'MongoDB의 첫 재사용 AI 챗봇 UI 라이브러리를 설계부터 이끌었어요. Next.js 문서 사이트(Okta SSO, CMS 마이그레이션 두 번)의 아키텍처도 맡았어요.',
-    line: 'MongoDB의 첫 재사용 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고, 디자인 시스템 LeafyGreen 작업도 했어요.',
+    did: 'MongoDB 최초의 재사용 가능한 AI 챗봇 UI 라이브러리를 설계부터 이끌었어요. Next.js 문서 사이트(Okta SSO, CMS 마이그레이션 두 번)의 아키텍처도 맡았어요.',
+    line: 'MongoDB 최초의 재사용 가능한 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고 디자인 시스템 LeafyGreen 작업도 했어요.',
     art: [['lg-chat', 'https://github.com/mongodb/leafygreen-ui/tree/main/chat'], ['디자인 시스템 LeafyGreen', 'https://www.mongodb.design']] },
   { ...EXPERIENCE[2], where: '시카고',
     did: '통신사와 교육 플랫폼 클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일했어요. 개발자 여섯 명에게 React, TypeScript, Next.js를 멘토링했어요.',
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
 ];
-const EDUCATION_KO = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: 'BS, 정보시스템 + HCI',
+const EDUCATION_KO = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: '정보시스템·HCI 학사',
   did: '프로그래밍 수업 두 개(<span style="white-space:nowrap">15-112</span>, <span style="white-space:nowrap">67-272</span>)에서 조교를 했어요.' };
 const BAZE_KO = {
   ...BAZE,
@@ -115,8 +115,8 @@ const BAZE_KO = {
   result: '2025년 10월 28곳이던 대학이 1년 만에 100곳을 넘었어요. 기관 전체로는 600곳이 넘어요. 지금까지 75만 명이 썼어요. 2026년 9월 토큰 사용량은 1년 전의 약 48배였고 캠퍼스 전체에 도입한 대학은 한 곳도 빠짐없이 재계약했어요.',
 };
 const SOLA_DAY_KO = [
-  { t: '07:46', who: 'sola · 메일함', m: '프로모션, 뉴스레터, 공지 44통 보관했어요. 예전 사이드 프로젝트 DB가 아직 아무나 읽을 수 있게 열려 있다는 알림이 또 왔어요. 잠근 규칙을 초안으로 써 둘 테니 검토해 주세요.' },
-  { t: '09:17', who: 'sola · 아침', m: '친구 둘이 오늘 귀국해요. 같이 잡힌 일정은 없어요. 밀린 일: 수요일 예약 블록. 끝났어요, 아니면 토요일 9시 30분으로 옮길까요? 내일 오후 3시 할머니 생신 점심, 장소는 아직 미정이에요. 캘린더에 어디로 적을까요?' },
+  { t: '07:46', who: 'sola · 메일함', m: '프로모션, 뉴스레터, 공지 44통 보관했어요. 예전 사이드 프로젝트 DB가 아직 아무나 읽을 수 있게 열려 있다는 알림이 또 왔어요. 접근을 막는 규칙 초안을 써 둘 수 있어요. 검토만 해 주시면 돼요.' },
+  { t: '09:17', who: 'sola · 아침', m: '친구 둘이 오늘 귀국해요. 같이 잡힌 일정은 없어요. 밀린 일: 수요일 예약 블록. 끝내셨어요, 아니면 토요일 9시 30분으로 옮길까요? 내일 오후 3시 할머니 생신 점심, 장소는 아직 미정이에요. 캘린더 어디에 넣어 둘까요?' },
   { t: '20:43', who: 'sola · 가족', m: '금요일 밤이니 제주 부모님께 잠깐 전화해 보면 좋겠어요. 짧아도 괜찮아요. 내일 할머니 생신 점심 얘기를 꺼내면 자연스러울 거예요.' },
 ];
 
