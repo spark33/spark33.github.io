@@ -1,7 +1,7 @@
 ---
 // The home hero: an animated visual, not a video and not an advert. Real interfaces only (stills from the Baze product
 // walkthrough, Nov 2026, and MongoDB's docs-chatbot demo, 2023; public/work/baze/reel/) sit on a tilted wall that drifts slowly and leans a little toward
-// the pointer. No numbers and no slogans; nothing here is drawn or made up.
+// the pointer, and one or two screens at a time play a short clip of themselves at half speed. No numbers and no slogans; nothing here is drawn or made up.
 import type { Lang } from '../i18n';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -40,7 +40,7 @@ const ROWS: K[][] = [
     {ROWS.map((row, r) => (
       <div class={`rrow r${r}`}>
         {/* each row holds its screens twice, so the drift loops without a seam */}
-        {[0, 1].map((copy) => row.map((k) => <img src={`/work/baze/reel/${k}.webp`} width="1080" height="720" alt={copy === 0 && r === 0 ? ALT.s[k] : ''} decoding="async" />))}
+        {[0, 1].map((copy) => row.map((k) => <span class="rc" data-k={k}><img src={`/work/baze/reel/${k}.webp`} width="1080" height="720" alt={copy === 0 && r === 0 ? ALT.s[k] : ''} decoding="async" /></span>))}
       </div>
     ))}
   </div>
@@ -58,6 +58,22 @@ const ROWS: K[][] = [
     const go = (x: number, y: number) => { if (RM()) return; to = [x, y]; raf ||= requestAnimationFrame(step); };
     el.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); go((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
     el.addEventListener('pointerleave', () => go(0, 0));
-    onLeave(() => cancelAnimationFrame(raf));
+    // Each screen is the first frame of a short clip of itself (reel/<name>.mp4). One or two screens in view play at a
+    // time, at half speed, then settle back to the still; the rest stay still, so the wall never gets busy.
+    const cards = [...el.querySelectorAll<HTMLElement>('.rc')], live = new Set<string>(), recent: string[] = []; let seen = false;
+    const inView = (c: HTMLElement) => { const r = c.getBoundingClientRect(), s = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x > s.left + s.width * .05 && x < s.right - s.width * .05 && y > s.top && y < s.bottom; };
+    const playOne = () => {
+      if (RM() || !seen || document.hidden || live.size >= 2) return;
+      const pool = cards.filter((c) => !live.has(c.dataset.k!) && !recent.includes(c.dataset.k!) && inView(c)); if (!pool.length) return;
+      const c = pool[Math.floor(Math.random() * pool.length)], k = c.dataset.k!, v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = `/work/baze/reel/${k}.mp4`; v.setAttribute('aria-hidden', 'true');
+      let over = false; const done = () => { if (over) return; over = true; live.delete(k); v.classList.remove('on'); setTimeout(() => v.remove(), 600); };
+      live.add(k); recent.push(k); if (recent.length > 2) recent.shift(); c.append(v);
+      v.addEventListener('canplay', () => { v.playbackRate = .5; v.play().then(() => v.classList.add('on'), done); }, { once: true });
+      v.addEventListener('ended', done); v.addEventListener('error', done); setTimeout(done, 14000);
+    };
+    const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: .3 }); io.observe(el);
+    const first = window.setTimeout(playOne, 1200), timer = window.setInterval(playOne, 4200);
+    onLeave(() => { cancelAnimationFrame(raf); clearTimeout(first); clearInterval(timer); io.disconnect(); });
   }));
 </script>
