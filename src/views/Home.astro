@@ -46,9 +46,9 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
     <colgroup><col class="c1" /><col class="c2" /><col /></colgroup>
     <thead><tr><th>{t.th[0]}</th><th>{t.th[2]}</th><th>{t.th[3]}</th></tr></thead>
     <tbody>
-      {EXPERIENCE.map((e) => (
+      {[...EXPERIENCE, EDUCATION].map((e) => (
         <tr>
-          <td><a href={e.url} target="_blank" rel="noopener" data-card={e.card}>{e.company}</a> <span class="faint">{e.where}</span><span class={isPh(e.role) ? 'role ph' : 'role'}>{e.role}</span></td>
+          <td><a href={e.url} target="_blank" rel="noopener" data-card={'card' in e ? e.card : undefined}>{e.company}</a> <span class="faint">{e.where}</span><span class={isPh(e.role) ? 'role ph' : 'role'}>{e.role}</span></td>
           <td class="outcome"><Fragment set:html={e.did} />{'art' in e && e.art && <p class="art">{e.art.map(([label, url], i) => <>{i > 0 && ' · '}<a href={url} target="_blank" rel="noopener">{label} ↗</a></>)}</p>}</td>
           <td class={isPh(e.years) ? 'ph' : ''}>{e.years}</td>
         </tr>
@@ -63,7 +63,6 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       {PHOTO.src && <figure class="portrait"><img src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={t.name} loading="lazy" decoding="async" /></figure>}
       <div>
         {!isPh(t.aboutPh) && <p>{t.aboutPh}</p>}
-        <p>{EDUCATION}</p>
         <p>{t.songs}</p>
       </div>
     </div>

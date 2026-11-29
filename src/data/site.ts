@@ -60,8 +60,9 @@ export const EXPERIENCE = [
 // until then About shows an empty frame where it goes.
 export const PHOTO = { src: '', width: 600, height: 750 };
 
-// Education, for the About section.
-export const EDUCATION = 'I studied Information Systems and Human-Computer Interaction at Carnegie Mellon (2019), and TA’d programming courses there.';
+// Education: the last row of the jobs table, below the jobs (Sean, 2026-11-30: About is for the personal story, not the degree).
+export const EDUCATION = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems + HCI', years: '2015–2019',
+  did: 'TA’d two programming courses, 15-112 and 67-272.' };
 
 // The one project shown in depth.
 export const BAZE = {
@@ -99,7 +100,8 @@ const EXPERIENCE_KO = [
     did: '통신사와 교육 플랫폼 클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일했어요. 개발자 여섯 명에게 React, TypeScript, Next.js를 멘토링했어요.',
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
 ];
-const EDUCATION_KO = '카네기멜런대학교에서 정보시스템과 HCI(인간-컴퓨터 상호작용)를 공부했어요(2019년 졸업). 재학 중에는 프로그래밍 수업 조교도 했어요.';
+const EDUCATION_KO = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: 'BS, 정보시스템 + HCI',
+  did: '프로그래밍 수업 두 개(15-112, 67-272)에서 조교를 했어요.' };
 const BAZE_KO = {
   ...BAZE,
   aka: '구 FactChat',
