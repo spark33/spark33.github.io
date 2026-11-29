@@ -111,13 +111,12 @@ export function initSite() {
   everyPage(() => {
     page = document.body.dataset.page || ''; intro = document.body.dataset.intro || ''; marks = $$('[data-where]');
     pct.textContent = ''; lastY = 0; cards.attach(); lang.update();
-    // footer: tonight's moon, and the time in the places I've lived, one row per time zone
+    // footer: tonight's moon
     const p = Math.min(Math.max(phaseNow(), .001), .999);
     const L = client();
     $('#dmoon')!.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--moon-dark)" stroke="var(--rule)"/><path fill="var(--moon-lit)" d="${moonPath(p, 6, 7)}"/></svg>${L.phases[Math.floor(phaseNow() * 8 + .5) % 8]}`;
     const fmt = (tz: string) => new Intl.DateTimeFormat(L.locale, { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date());
-    const clocks = [() => ($('#clock')!.innerHTML = data().lived.map((l: any) => `<div><b>${l.where}</b><span>${fmt(l.tz)}</span></div>`).join('')),
-      ...$$('[data-seoul-now]').map((el) => () => (el.textContent = L.locale === 'en-US' ? fmt('Asia/Seoul').toLowerCase() : fmt('Asia/Seoul')))];
+    const clocks = [...$$('[data-seoul-now]').map((el) => () => (el.textContent = L.locale === 'en-US' ? fmt('Asia/Seoul').toLowerCase() : fmt('Asia/Seoul')))];
     clocks.forEach((f) => f()); const iv = setInterval(() => clocks.forEach((f) => f()), 30000);
     onLeave(() => { clearInterval(iv); cards.close(); });
     tick();
@@ -241,6 +240,7 @@ export function cardContent(el: HTMLElement) {
     mongodb: () => vid('mongodb-chat', true) + job('mongodb', 'mongodb.com', `<p class="faint">${C.mongodbClip}</p>`),
     deloitte: () => job('deloitte', 'deloittedigital.com'),
     email: () => C.email(D, seoulNow(L)),
+    moon: () => `<p>${C.moon}</p>`,
     writing: () => C.writing(D.posts.length) + `<ul class="cl wl">${D.posts.map((p: any) => `<li><a href="${D.base}/writing/${p.s}/">${moonIcon(read[p.s] || 0)}<span>${p.t}</span></a></li>`).join('')}</ul>`,
   };
   const postCard = (slug: string) => { const p = D.posts.find((x: any) => x.s === slug); return p ? `<p><b>${p.t}</b></p><p>${p.x}</p>${readLine(p)}<p class="faint">${p.l}</p>` : ''; };
@@ -300,6 +300,8 @@ function initCards() {
   });
   document.addEventListener('focusin', (e) => { const el = (e.target as HTMLElement).closest('a[href],button') as HTMLElement | null; if (!skip(el) && el!.matches(':focus-visible')) { close(); open(el!); } });
   document.addEventListener('focusout', (e) => { if (!card.contains(e.relatedTarget as Node)) close(); });
+  // the footer's question has no other way to its answer, so a tap opens it too (hover and focus already do)
+  document.addEventListener('click', (e) => { const el = (e.target as HTMLElement).closest('button[data-card="moon"]') as HTMLElement | null; if (el && owner !== el) open(el); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && owner) { const o = owner; close(); o.focus(); } });
   document.addEventListener('pointerdown', (e) => { if (!(e.target as HTMLElement).closest('.card')) close(); }, true);
   addEventListener('scroll', () => { if (owner && !card.matches(':hover')) close(); }, { passive: true });

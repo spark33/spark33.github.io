@@ -71,6 +71,7 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       {PHOTO.src && <figure class="portrait"><img src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={t.name} loading="lazy" decoding="async" /></figure>}
       <div>
         {!isPh(t.aboutPh) && <p>{t.aboutPh}</p>}
+        {!isPh(t.journey[0]) && t.journey.map((p) => <p set:html={p} />)}
         <p>{EDUCATION}</p>
         <p>{t.songs}</p>
       </div>

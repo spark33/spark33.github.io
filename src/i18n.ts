@@ -41,6 +41,10 @@ export const UI = {
     caseStudy: 'Case study',
     about: ['About', 'How I work, and the rest of me.'],
     aboutPh: 'Placeholder: how I work, in my own words.',
+    // About's story, in Sean's words: Jeju, Singapore, Pittsburgh, Chicago, New York, why Seoul now, and what's next (open-ended). One string per paragraph.
+    journey: ['Placeholder: the cities in order and what took me to each, why I’m in Seoul now, and what I want next.'],
+    // the footer's question; its answer is the hover card (CLIENT.card.moon)
+    moonQ: 'Why a moon?',
     songs: 'I also write songs.',
     // case study
     back: '← Back', backFF: 'Back to where you were',
@@ -96,6 +100,8 @@ export const UI = {
     caseStudy: '케이스 스터디',
     about: ['소개', '일하는 방식, 그리고 일 말고 다른 이야기.'],
     aboutPh: '작성 예정: 제가 어떻게 일하는지, 직접 쓴 글로.',
+    journey: ['작성 예정: 살았던 도시들을 순서대로, 각 도시로 간 이유, 지금 서울에 있는 이유, 앞으로 바라는 것.'],
+    moonQ: '왜 달인가요?',
     songs: '노래도 만들어요.',
     back: '← 돌아가기', backFF: '보던 곳으로',
     caseTitle: 'Baze (구 FactChat): 케이스 스터디 · 박상현',
@@ -156,6 +162,7 @@ export const CLIENT = {
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
       writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now. The moon fills as you read.</p>`,
+      moon: 'Placeholder: why the site is a moon, in Sean’s words.',
       mongodbClip: 'Above: MongoDB’s docs chatbot in 2023, built on lg-chat.',
     },
   },
@@ -182,6 +189,7 @@ export const CLIENT = {
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
       writing: (n: number) => `<p><b>글.</b> 모두 ${n}편, 아직은 전부 초고예요. 읽을수록 달이 차요.</p>`,
+      moon: '작성 예정: 이 사이트가 왜 달인지, 직접 쓴 글로.',
       mongodbClip: '위 영상: lg-chat으로 만든 2023년 MongoDB 문서 챗봇.',
     },
   },

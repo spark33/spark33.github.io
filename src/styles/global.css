@@ -225,9 +225,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .colophon p{max-width:40em}
 .colophon .dm{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s-4);text-align:right}
 .colophon .dm>span{display:flex;align-items:center;gap:var(--s-8);white-space:nowrap}
-/* one row per time zone: the places I've lived there, and the time now */
-.colophon #clock{display:grid;grid-template-columns:auto auto;justify-content:start;gap:var(--s-4) var(--s-8);white-space:nowrap;text-align:left}
-.colophon #clock div{display:contents}.colophon #clock b{font-weight:400}
+.colophon .why{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-align:left;text-decoration:underline;text-decoration-color:var(--acc-u);text-underline-offset:.22em}
 
 
 /* ── Baze, performed: a schematic of the product that renames itself ── */
@@ -651,7 +649,7 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.hero,main>:
   .colophon p{grid-column:1/9}
   .colophon .dm{grid-column:var(--mc)/13;align-items:flex-start;text-align:left}
 }
-@media (min-width:901px) and (max-width:1271px){.index .c1{width:25.8%}.index .c2{width:43%}.colophon #clock b{white-space:normal}}
+@media (min-width:901px) and (max-width:1271px){.index .c1{width:25.8%}.index .c2{width:43%}}
 /* phones: each job is one block (name and role with the years beside them, what I did below), and the Baze
    blurb goes under its name instead of squeezing between the name and the link */
 @media (max-width:900px){

@@ -459,7 +459,6 @@ for (const w of [1200, 1440]) {
   await p.mouse.move(2, 2); await sleep(300); await p.hover('.lede a[data-card="writing"]'); await sleep(700);
   const card = await p.evaluate(() => ({ t: document.querySelector('#card').textContent, links: [...document.querySelectorAll('#card a')].map((a) => a.pathname) }));
   ok('ko: hover card is Korean and links stay in Korean', /[가-힣]/.test(card.t) && card.links.length > 0 && card.links.every((l) => l.startsWith('/ko/')), JSON.stringify(card));
-  ok('ko: footer clock in Korean', /서울/.test(await p.$eval('#clock', (e) => e.textContent)));
   await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }), p.click('.rail .lang a')]);
   ok('EN switches back to English', new URL(p.url()).pathname === '/' && (await p.evaluate(() => document.documentElement.lang)) === 'en', p.url());
   // phones: the switch sits in the top bar and is tappable

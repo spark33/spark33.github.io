@@ -53,14 +53,6 @@ export const EXPERIENCE = [
     line: 'Front-end architect and lead developer on client builds. Mentored six developers.' },
 ];
 
-// Where I've lived (Sean, 2026-11-29), for the footer clocks: one row per time zone, east to west. Not in the order I lived there.
-export const LIVED = [
-  { tz: 'Asia/Seoul', en: 'Seoul, Jeju', ko: '서울, 제주' },
-  { tz: 'Asia/Singapore', en: 'Singapore', ko: '싱가포르' },
-  { tz: 'America/New_York', en: 'New York, Pittsburgh', ko: '뉴욕, 피츠버그' },
-  { tz: 'America/Chicago', en: 'Chicago', ko: '시카고' },
-];
-
 // The photo in About. Drop the file in public/ (e.g. public/sean.jpg, ~4:5, at least 600px wide) and set src;
 // until then About shows an empty frame where it goes.
 export const PHOTO = { src: '', width: 600, height: 750 };
