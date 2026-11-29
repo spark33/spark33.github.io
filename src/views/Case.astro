@@ -18,7 +18,7 @@ const relatedHtml = related.map((p) => '<a href="' + loc('/writing/' + p.id + '/
 <Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}>
   <article class="cs">
     <nav class="csnav num"><a href={loc('/#work', lang)} data-back data-ff={t.backFF}>{t.back}</a></nav>
-    <h1 style="view-transition-name:baze-title" data-where="Baze" data-desc={t.caseStudy}>{BAZE.title}</h1>
+    <h1 style="view-transition-name:baze-title" data-where={BAZE.title} data-desc={t.caseStudy}>{BAZE.title}</h1>
     <p class="dek"><span class="soft">{t.formerly}</span> {BAZE.blurb}</p>
     <dl class="summary num">
       <div><dt>{t.dl[0]}</dt><dd>{BAZE.role}</dd></div>
