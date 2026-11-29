@@ -25,7 +25,9 @@ The codebase that became Baze started as a console for building chatbots, and it
 <figcaption>mindlogic.ai, November 2023, from the Wayback Machine.</figcaption>
 </figure>
 
-The mint didn't last. In mid-2024 I reorganized the console's components the way MongoDB's LeafyGreen is organized, a system I'd worked on. I built that first version almost single-handedly: a 15-step gray, a blue ramp anchored on `#1751D0`, four corner radii and Pretendard. Other teammates helped out after that. That blue became FactChat's color when the chat product arrived in January 2025.
+The mint didn't last. In mid-2024 I reorganized the console's components the way MongoDB's LeafyGreen is organized, a system I'd worked on. I built that first version almost single-handedly. Other teammates helped out after that. Its blue became FactChat's color when the chat product arrived in January 2025.
+
+[Screenshot: The console after the 2024 reorganisation: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
 
 In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette with Claude, the Golden Ratio palette: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2] At our April retro, the team said FactChat finally felt consistent.
 
@@ -45,19 +47,29 @@ In August 2025 we pulled FactChat's components out into their own library, logic
 
 Dark mode came in June 2026. It went in as a semantic layer: every color in the library became a role, like a background, a foreground or a border, with a light value and a dark value.[^3]
 
-Per-customer colors came straight after. The pitch, at our June retro, was that a university should be able to look like itself. The first version overrode three CSS variables. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first. A resolver at runtime catches hardcoded hex values in d3 maps and canvas drawings. A lint rule bans the raw brand blue, and an allowlist keeps customers to tokens that exist.
+[Screenshot: One color as a role, in Storybook: a single token (a background, say) with its light value and its dark value, and a component reading it in both modes.]
+
+Per-customer colors came straight after. The pitch, at our June retro, was that a university should be able to look like itself. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first.
+
+[Video: Screen recording of the tenant theming: set one university's color and the whole product retints, with no blue flash on load.]
 
 That's a lot of machinery for a feature nobody ended up using. The usual objection is YAGNI, "you aren't gonna need it." Martin Fowler, who wrote the standard explanation of it, draws the line where I would: "Yagni only applies to capabilities built into the software to support a presumptive feature, it does not apply to effort to make the software easier to modify." Customer colors were the capability. Being able to recolor everything from one place without breaking anything was the second kind of effort. Michael Feathers calls that a seam: "a place where you can alter behavior in your program without editing in that place." We needed the seam within two months.
 
 ## Without blue, the screens lost their hierarchy
 
-In July Mindlogic decided on a new consumer brand for FactChat, Baze. In August our designer delivered its logo, four rounded diamonds. On August 29 I tried Baze as a tenant skin, using the machinery no customer would get. Two days later I made it the default for the whole app. The palette changed in one place: primary to an azure teal, secondary back to mint, a coral accent, neutrals to tan.
+In July Mindlogic decided on a new consumer brand for FactChat, Baze. On August 29 I tried Baze as a tenant skin, using the machinery no customer would get. Two days later I made it the default for the whole app. The palette changed in one place.
 
 Then the screens fell apart. Pages built on the old blue-to-violet ramp lost their structure, because color had been doing the work of hierarchy. Blue had been how a screen said "look here first," and some of that was mine: the violet secondary came from my Golden Ratio palette. Because the seam made the swap instant, we saw the real cost within days.
 
+[Screenshot: The same app screen before and after the swap at the end of August: the blue-to-violet version beside the Baze skin, where the structure is gone.]
+
 What says "look here first" without blue? We tried coral as the primary color on September 1 and dropped it the same day. It was too close to our error red. My note in the team channel that day was "돌고 돌아 다시 파란색을 primary로," roughly, "after all that, back to blue for primary." A mock with no primary color at all looked like grayscale.
 
-The October brand guide settled it and went further than we had in September: warm cream and black only, with no teal, mint or gradients on app screens. Coral comes in two steps: `#FF8680` means "do it," and `#DA483E` is for large text and the logo. Links are a muted blue, `#48607A`. A white send arrow on coral is 2.34:1, below the 3:1 that WCAG asks of icons. An ink one, `#252525`, is 6.55:1. The guide says white, and that's still an open question.
+[Screenshot: The September 1 tries side by side: coral as the primary color, and the mock with no primary color at all.]
+
+The October brand guide settled it and went further than we had in September: warm cream and black only, with no teal, mint or gradients on app screens. Coral comes in two steps, and links are a muted blue. A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide says white, and that's still an open question.
+
+[Screenshot: The send button on coral, two ways, with the ratios: white arrow 2.34:1, ink arrow 6.55:1.]
 
 <div class="sws">
 <span class="sw" style="--c:#F5EDE0">#F5EDE0 · cream</span>

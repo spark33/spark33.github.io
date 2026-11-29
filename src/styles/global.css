@@ -454,6 +454,10 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose p.todo{border:1px dashed var(--rule);border-radius:var(--r-sm);padding:var(--s-12) var(--s-16);font-size:var(--t-md);color:var(--soft)}
 .prose p.todo::before{content:"To write";display:block;font-size:var(--t-xs);letter-spacing:.04em;color:var(--faint);margin-bottom:2px}
 :lang(ko) .prose p.todo::before{content:"쓸 것"}
+/* "[Screenshot: …]" and the like in a draft: a visual still to make, an empty frame the size the real one will be (src/lib/todo.mjs) */
+.prose p.slot{width:calc(100% + var(--margin));aspect-ratio:16/9;margin:2em 0;border:1px dashed var(--faint);border-radius:var(--r-sm);padding:var(--s-24) max(var(--s-24),12%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:var(--t-md);line-height:var(--lh-ui);color:var(--soft)}
+.prose p.slot::before{content:attr(data-kind);font-size:var(--t-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:var(--s-8)}
+@media (max-width:640px){.prose p.slot{aspect-ratio:4/3;padding:var(--s-16);font-size:var(--t-sm)}}
 /* section links: a # beside the heading copies a link to it */
 .prose h2 .anc{position:absolute;left:-26px;top:.05em;color:var(--faint);opacity:0;font-weight:400;transition:opacity var(--t-press) var(--ease-out),color var(--t-press) var(--ease-out)}
 .prose h2:hover .anc,.prose h2 .anc:focus-visible{opacity:1}
