@@ -70,7 +70,7 @@ export const BAZE = {
   stack: 'Next.js · logician-ui',
   outcome: '750K users · 100+ universities',
   blurb: 'One account for 80+ AI models, plus agents for research, slides, images and video. We launched it for universities as FactChat in March 2025, then renamed it Baze in October 2026 and opened it to everyone from ₩5,900 a month.',
-  // The four numbers the home page and the case study lead with (all from `result` below).
+  // The four numbers the case study leads with (all from `result` below).
   stats: [['750K', 'people have used it'], ['100+', 'universities, up from 28 a year before'], ['600+', 'institutions in all'], ['48×', 'the tokens of a year earlier']],
   tldr: 'Placeholder: the product, your role and the result, in two lines.',
   bet: 'Placeholder: the bet. Why one account for every model, and why universities first?',

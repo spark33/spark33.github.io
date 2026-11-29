@@ -1,5 +1,5 @@
 ---
-// Home: a short hello with Baze's numbers, what I'm working on now, the writing, where I've worked, about.
+// Home: a short hello, what I'm working on now, the writing, where I've worked, about.
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
 import Base from '../layouts/Base.astro';
@@ -27,7 +27,6 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
     <div class="lede">
       <p set:html={hi} />
       <p class="more" set:html={more1 + ' ' + more2} />
-      <dl class="stats num">{BAZE.stats.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
     </div>
   </section>
 

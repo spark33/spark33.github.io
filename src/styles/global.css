@@ -643,7 +643,7 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,main>:not(.l
 }
 
 /* ── prototype (2026-11-29): numbers up front, the writing preview as an overlay.
-   The four numbers: one per two columns under the hello and under the case study's dek. */
+   The four numbers under the case study's dek. */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-20) var(--gap);margin-top:var(--s-32)}
 .stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:1px solid var(--fg);padding-top:var(--s-8)}
 .stats dd{font-size:var(--t-2xl);line-height:var(--lh-display);letter-spacing:-.012em}
@@ -655,7 +655,6 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,main>:not(.l
 .cs .body p.todo::before,.cs .tldr.todo::before{content:attr(data-todo);display:block;font-size:var(--t-xs);letter-spacing:.04em;color:var(--faint);margin-bottom:2px}
 @media (min-width:901px){
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .lede .stats{grid-column:1/9;margin-top:var(--s-48)}
   .cs .stats{max-width:640px}
 }
 @media (max-width:900px){.summary{grid-template-columns:repeat(2,1fr)}}
