@@ -17,8 +17,8 @@
   --lh-solid:1;--lh-display:1.15;--lh-heading:1.3;--lh-ui:1.5;--lh-read:1.65}
 @media (max-width:900px){:root{--t-xl:21px;--t-2xl:27px;--t-3xl:36px}}
 :lang(ko){--lh-display:1.25;--lh-heading:1.4;--lh-ui:1.6;--lh-read:1.8}
-[data-theme=light]{--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#faf7f0;--inv:#12110f;--inv-moon:#2b2925;--shade:27,26,23;--blend:multiply;--grain-filter:invert(1);--tint:rgba(27,26,23,.04);--flash:rgba(27,26,23,.1)}
-[data-theme=dark]{--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#e9e3d4;--inv:#eeeadf;--inv-moon:#d4cebf;--shade:0,0,0;--blend:screen;--grain-filter:none;--tint:rgba(233,227,212,.04);--flash:rgba(233,227,212,.1)}
+[data-theme=light]{--vid:none;--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#faf7f0;--inv:#12110f;--inv-moon:#2b2925;--shade:27,26,23;--blend:multiply;--grain-filter:invert(1);--tint:rgba(27,26,23,.04);--flash:rgba(27,26,23,.1)}
+[data-theme=dark]{--vid:brightness(.86);--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#e9e3d4;--inv:#eeeadf;--inv-moon:#d4cebf;--shade:0,0,0;--blend:screen;--grain-filter:none;--tint:rgba(233,227,212,.04);--flash:rgba(233,227,212,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--fg);font:400 var(--t-md)/var(--lh-ui) var(--font);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;scrollbar-color:var(--faint) var(--bg);caret-color:var(--fg)}
 ::selection{background:var(--fg);color:var(--bg)}
@@ -532,20 +532,9 @@ html.gated body{visibility:hidden}
 .card .cl{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:var(--t-sm)}
 .card .cl a{color:var(--fg);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.card .cl a:hover{text-decoration:underline;text-decoration-color:var(--rule)}}
-.cv{height:82px;border-radius:var(--r-md);background:var(--frame);display:flex;align-items:center;justify-content:center;gap:var(--s-12);overflow:hidden}
-.cv-baze{flex-direction:column;gap:var(--s-8)}
-.cv-baze .bz{font-weight:500;font-size:var(--t-lg);color:var(--fg)}
-.cv-baze .pill{font-size:var(--t-xs);border:1px solid var(--rule);background:var(--bg);border-radius:var(--r-pill);padding:2px var(--s-12);color:var(--faint)}
-.cv-baze .mdl{display:inline-block;color:var(--fg);transition:opacity var(--t-press) var(--ease-out),translate var(--t-press) var(--ease-out)}
-.cv-baze .mdl.out{opacity:0;translate:0 -4px}
-.cv-chat{flex-direction:column;align-items:stretch;padding:var(--s-12) var(--s-16);gap:var(--s-8)}
-.cv-chat .bb{font-size:var(--t-xs);padding:var(--s-4) var(--s-12);border-radius:var(--r-lg);max-width:75%}
-.cv-chat .u{align-self:flex-end;background:var(--bg);color:var(--fg);animation:chatin 3s var(--ease-out) infinite}
-.cv-chat .a{align-self:flex-start;border:1px solid var(--rule);display:flex;gap:var(--s-4);padding:var(--s-8) var(--s-12);animation:chatin 3s var(--ease-out) .5s infinite both}
-.cv-chat .a i{width:5px;height:5px;border-radius:50%;background:var(--faint);animation:dot 1s ease-in-out infinite}
-.cv-chat .a i:nth-child(2){animation-delay:.15s}.cv-chat .a i:nth-child(3){animation-delay:.3s}
-@keyframes chatin{0%{opacity:0;translate:0 4px}12%,85%{opacity:1;translate:0 0}100%{opacity:0}}
-@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
+/* rich cards lead with real footage: a short muted loop, edge to edge at the top. Plays while the card is open; the poster stands in under reduced motion */
+.card .vid{display:block;width:calc(100% + 2 * var(--s-16));max-width:none;aspect-ratio:4/3;object-fit:cover;margin:calc(-1 * var(--s-12)) calc(-1 * var(--s-16)) var(--s-4);border-radius:var(--r-md) var(--r-md) 0 0;background:var(--frame)}
+.card .vid{filter:var(--vid)} /* footage is light UI: dimmed a little on dark paper */
 .mo svg{width:100%;height:100%;display:block}
 html{scroll-padding-top:24px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

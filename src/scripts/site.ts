@@ -210,11 +210,12 @@ export function cardContent(el: HTMLElement) {
   const D = data(), L = client(), C = L.card;
   const ext = (label: string, href: string) => `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>`;
   const job = (k: string, host: string) => { const j = D.jobs.find((x: any) => x.card === k); return j ? `<p><b>${j.company}</b>, ${j.where}. ${j.role}, ${j.years}.</p><p>${j.line}</p><p class="acts">${ext(host, j.url)}</p>` : ''; };
-  const bz = `<div class="cv cv-baze" aria-hidden="true"><span class="bz">Baze</span><span class="pill">${C.talking} <span class="mdl">GPT-6 Astra</span></span></div>`;
+  // real screen recordings (mindlogic.ai's own), 600x450, in public/v/
+  const vid = (n: string) => `<video class="vid" src="/v/${n}.mp4" poster="/v/${n}.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>`;
   const RICH: Record<string, () => string> = {
-    baze: () => bz + C.baze(D),
-    case: () => bz + C.caseText,
-    mindlogic: () => `<div class="cv cv-chat" aria-hidden="true"><span class="bb u">${C.chatQ}</span><span class="bb a"><i></i><i></i><i></i></span></div>` + C.mindlogic(D),
+    baze: () => vid('baze-pick') + C.baze(D),
+    case: () => vid('baze-make') + C.caseText,
+    mindlogic: () => vid('informe-call') + C.mindlogic(D),
     mongodb: () => job('mongodb', 'mongodb.com'),
     deloitte: () => job('deloitte', 'deloittedigital.com'),
     email: () => C.email(D),
@@ -243,25 +244,22 @@ export function cardContent(el: HTMLElement) {
 // ── hover cards. Rich ones for the things worth explaining; a short note for everything else.
 function initCards() {
   const card = document.createElement('div'); card.className = 'card'; card.id = 'card'; card.setAttribute('role', 'tooltip');
-  let owner: HTMLElement | null = null, openT = 0, closeT = 0, warm = 0, loop = 0;
+  let owner: HTMLElement | null = null, openT = 0, closeT = 0, warm = 0;
   const place = (el: HTMLElement) => {
     const r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, below = r.bottom + 10 + h < innerHeight;
     card.style.left = Math.min(innerWidth - 12 - w, Math.max(12, r.left + r.width / 2 - w / 2)) + 'px';
     card.style.top = (below ? r.bottom + 10 : Math.max(12, r.top - h - 10)) + 'px';
     card.style.transformOrigin = below ? 'top center' : 'bottom center';
   };
-  const animate = () => { // little loops inside the rich cards
-    clearInterval(loop); const mdl = $('.mdl', card); if (!mdl || RM()) return;
-    const M = ['GPT-6 Astra', 'Claude Opus 5', 'Gemini 3.1 Pro', 'Grok 4.6', 'DeepSeek V4 Pro', 'Kling 3.0']; let i = 0;
-    loop = window.setInterval(() => { mdl.classList.add('out'); setTimeout(() => { mdl.textContent = M[i = (i + 1) % M.length]; mdl.classList.remove('out'); }, T.press); }, 1100);
-  };
+  // the footage plays only while its card is open (and not at all under reduced motion or Save-Data)
+  const play = () => { const v = card.querySelector('video'); if (v && !RM() && !(navigator as any).connection?.saveData) v.play().catch(() => {}); };
   const open = (el: HTMLElement) => {
     const c = cardContent(el); if (!c) return;
     owner = el; card.className = 'card' + (c.rich ? ' rich' : ''); card.innerHTML = c.html; place(el);
     requestAnimationFrame(() => { if (owner === el) card.classList.add('on'); }); // a scroll can close it before this frame (tabbing to a link below the fold)
-    el.setAttribute('aria-describedby', 'card'); animate();
+    el.setAttribute('aria-describedby', 'card'); play();
   };
-  const close = () => { clearTimeout(openT); clearTimeout(closeT); clearInterval(loop); if (owner) { owner.removeAttribute('aria-describedby'); warm = performance.now() + 300; } owner = null; card.classList.remove('on'); };
+  const close = () => { clearTimeout(openT); clearTimeout(closeT); card.querySelector('video')?.pause(); if (owner) { owner.removeAttribute('aria-describedby'); warm = performance.now() + 300; } owner = null; card.classList.remove('on'); };
   const skip = (el: HTMLElement | null) => !el || !!el.closest('.livel,.card,.mmenu,[data-nocard]');
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse') return;

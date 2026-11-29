@@ -92,7 +92,7 @@ const SHORT: [string, string, string][] = [
 </style>
 
 <script>
-  import { cardContent, everyPage, onLeave, RM, T } from '../../scripts/site';
+  import { cardContent, everyPage, RM } from '../../scripts/site';
   import { perform } from '../../scripts/living';
   everyPage(() => {
     const lab = document.querySelector('.lab'); if (!lab) return;
@@ -109,12 +109,7 @@ const SHORT: [string, string, string][] = [
     lab.querySelectorAll<HTMLElement>('.ltitle').forEach((h) => requestAnimationFrame(() => perform(h, true)));
     // the sparkle popover, open
     setTimeout(() => lab.querySelector<HTMLElement>('.doors .spk[aria-expanded=false]')?.click(), 50); // after the figure's own script has wired it
-    // the Baze card's model name keeps cycling, as it does on hover
-    const M = ['GPT-6 Astra', 'Claude Opus 5', 'Gemini 3.1 Pro', 'Grok 4.6', 'DeepSeek V4 Pro', 'Kling 3.0']; let i = 0;
-    const loop = RM() ? 0 : window.setInterval(() => {
-      const ms = [...lab.querySelectorAll<HTMLElement>('.slot .mdl')]; ms.forEach((m) => m.classList.add('out')); i = (i + 1) % M.length;
-      setTimeout(() => ms.forEach((m) => { m.textContent = M[i]; m.classList.remove('out'); }), T.press);
-    }, 1100);
-    onLeave(() => clearInterval(loop));
+    // the footage plays, as it does while a card is open
+    if (!RM()) lab.querySelectorAll<HTMLVideoElement>('.slot video').forEach((v) => { v.preload = 'auto'; v.play().catch(() => {}); });
   });
 </script>

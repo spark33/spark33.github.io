@@ -143,11 +143,9 @@ export const CLIENT = {
     sola: (h: number, m: number) => `sola · 09:17 · next one in ${h}h ${m}m`,
     hasMany: 'has many',
     card: {
-      talking: 'talking to',
       baze: (D: any) => `<p><b>Baze</b>, formerly FactChat. One account for 80+ AI models (GPT, Claude, Gemini, Grok, DeepSeek, Sora, Kling) plus agents for research, slides, images and video. Built for universities, open to everyone since October 2026 from ₩5,900 a month.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">The case study →</a></p>`,
       caseText: '<p><b>The Baze case study.</b> The bet, the hardest call, and the result.</p>',
-      chatQ: 'Can you explain this?',
       mindlogic: (D: any) => `<p><b>Mindlogic</b>. An AI company in Seoul, founded in 2019. It makes Baze, used by 100+ universities and 750K people, and Informe, an AI agent for customer service. I lead product there.</p>
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any) => `<p><b>${D.email}</b></p><p>Email me, or copy the address.</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
@@ -170,11 +168,9 @@ export const CLIENT = {
     sola: (h: number, m: number) => `sola · 09:17 · 다음 메시지까지 ${h}시간 ${m}분`,
     hasMany: '1 : N',
     card: {
-      talking: '지금 모델',
       baze: (D: any) => `<p><b>Baze</b>(구 FactChat). 계정 하나로 AI 모델 80여 개(GPT, Claude, Gemini, Grok, DeepSeek, Sora, Kling)와 리서치·슬라이드·이미지·영상 에이전트를 써요. 처음엔 대학용으로 만들었는데 2026년 10월부터는 누구나 월 5,900원에 쓸 수 있어요.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">케이스 스터디 →</a></p>`,
       caseText: '<p><b>Baze 케이스 스터디.</b> 무엇에 걸었는지, 가장 어려웠던 결정, 그리고 결과.</p>',
-      chatQ: '이거 설명해 줄래?',
       mindlogic: (D: any) => `<p><b>마인드로직</b>. 2019년 서울에서 시작한 AI 회사예요. 대학 100곳 이상에서 75만 명이 쓰는 Baze, 그리고 고객 상담 AI 에이전트 Informe를 만들어요. 저는 여기서 프로덕트 리드로 일해요.</p>
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any) => `<p><b>${D.email}</b></p><p>메일을 바로 쓰거나 주소를 복사해 가세요.</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
