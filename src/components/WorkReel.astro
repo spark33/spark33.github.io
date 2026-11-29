@@ -8,19 +8,29 @@ const { lang = 'en' } = Astro.props;
 const ALT = {
   en: { aria: 'Screens from Baze, drifting past', s: {
     picker: 'Baze’s model picker: Super Agent, then models grouped by provider.',
-    'super-agent': 'Super Agent’s answer to a trip request, with its steps listed and marked done.',
+    'super-agent': 'Super Agent’s trip report, with a safari image it generated for it.',
+    presentation: 'The presentation agent: a chat beside the deck it made, opened on its title slide.',
+    image: 'Image generation: a prompt form beside two generated images of an astronaut.',
+    'vibe-prompt': 'Vibe coding: a request for a budget dashboard, with the model menu open under it.',
     slides: 'A slide deck Super Agent made for a Kilimanjaro trip.',
     'vibe-coding': 'A budget dashboard built by describing it, beside the chat that made it.',
     workflow: 'The agent workflow builder: a node list beside a canvas of connected nodes.' } },
   ko: { aria: '천천히 흘러가는 Baze 화면들', s: {
     picker: 'Baze 모델 선택 메뉴. Super Agent 아래로 회사별 모델이 모여 있어요.',
-    'super-agent': '여행 요청에 대한 Super Agent의 답. 단계마다 완료로 표시돼요.',
+    'super-agent': 'Super Agent의 여행 보고서와, 거기에 넣으려고 생성한 사파리 이미지.',
+    presentation: '프레젠테이션 에이전트. 대화 옆에 완성된 슬라이드의 표지가 열려 있어요.',
+    image: '이미지 생성 화면. 프롬프트 입력란 옆에 생성된 우주비행사 이미지 두 장이 보여요.',
+    'vibe-prompt': '바이브 코딩. 예산 대시보드를 만들어 달라는 요청 아래로 모델 메뉴가 열려 있어요.',
     slides: 'Super Agent가 만든 킬리만자로 여행 슬라이드.',
     'vibe-coding': '말로 설명해서 만든 예산 대시보드와, 그걸 만든 대화.',
     workflow: '에이전트 워크플로우 화면. 노드 목록과 연결된 노드들이 보여요.' } },
 }[lang];
 type K = keyof typeof ALT.s;
-const ROWS: K[][] = [['picker', 'slides', 'vibe-coding', 'super-agent', 'workflow'], ['vibe-coding', 'workflow', 'picker', 'slides', 'super-agent'], ['super-agent', 'picker', 'workflow', 'vibe-coding', 'slides']];
+const ROWS: K[][] = [
+  ['picker', 'super-agent', 'vibe-coding', 'presentation', 'workflow', 'image'],
+  ['slides', 'image', 'picker', 'vibe-prompt', 'super-agent', 'presentation'],
+  ['vibe-coding', 'workflow', 'slides', 'picker', 'vibe-prompt', 'super-agent'],
+];
 ---
 <div class="reel" role="img" aria-label={ALT.aria}>
   <div class="rwall">
