@@ -41,11 +41,11 @@ export const UI = {
     caseStudy: 'Case study',
     about: ['About', 'How I work, and the rest of me.'],
     aboutPh: 'Placeholder: how I work, in my own words.',
-    // About's story, in Sean's words: Jeju, Singapore, Pittsburgh, Chicago, New York, why Seoul now, and what's next (open-ended). One string per paragraph.
+    // About's story, from Sean's notes (2026-11-30): Singapore, Pittsburgh, Chicago, New York, why Seoul now, his parents in Jeju, and what's next (open-ended). One string per paragraph.
     journey: [
-      'I grew up in Singapore, where I went to an American school. After graduating I moved to Pittsburgh for Carnegie Mellon, where I studied Information Systems and Human-Computer Interaction (2019) and TA’d programming courses. My first job was in Chicago, and my second in New York.',
-      'I’m in Seoul now to complete my military service and to spend more time with my extended family. I’m blessed to say I visit my grandparents on both sides every month, and I spend more time with my parents than I ever have in my life.',
-      'Where I go next is open.',
+      'I grew up in Singapore and went to an American school there. After graduating I moved to Pittsburgh for Carnegie Mellon, where I studied Information Systems and Human-Computer Interaction (2019) and TA’d programming courses. My first job took me to Chicago, and my second to New York.',
+      'I’m in Seoul now to complete my military service and to spend more time with my extended family. I’m blessed to say I see my grandparents on both sides every month. My parents live in Jeju now: I visit them there, they visit me here, and I spend more time with them than I ever have in my life.',
+      'Where I go next is still open.',
     ],
     // the footer's question; its answer is the hover card (CLIENT.card.moon)
     moonQ: 'Why a moon?',
@@ -105,9 +105,9 @@ export const UI = {
     about: ['소개', '일하는 방식, 그리고 일 말고 다른 이야기.'],
     aboutPh: '작성 예정: 제가 어떻게 일하는지, 직접 쓴 글로.',
     journey: [
-      '싱가포르에서 자랐고 미국 학교를 다녔어요. 졸업한 뒤 카네기멜런대학교에 가려고 피츠버그로 옮겼고, 거기서 정보시스템과 HCI(인간-컴퓨터 상호작용)를 공부하면서(2019년 졸업) 프로그래밍 수업 조교도 했어요. 첫 직장은 시카고였고 두 번째는 뉴욕이었어요.',
-      '지금은 군 복무를 마치고 친척들과 더 많은 시간을 보내려고 서울에 있어요. 감사하게도 친가와 외가 조부모님을 매달 찾아뵙고 있고, 부모님과도 살면서 가장 많은 시간을 함께 보내고 있어요.',
-      '다음에 어디로 갈지는 열려 있어요.',
+      '싱가포르에서 자랐고 거기서 미국 학교를 다녔어요. 졸업한 뒤 카네기멜런대학교에 가려고 피츠버그로 옮겼고, 거기서 정보시스템과 HCI(인간-컴퓨터 상호작용)를 공부하면서(2019년 졸업) 프로그래밍 수업 조교도 했어요. 첫 직장을 따라 시카고로, 두 번째 직장을 따라 뉴욕으로 갔어요.',
+      '지금은 군 복무를 마치고 친척들과 더 많은 시간을 보내려고 서울에 있어요. 감사하게도 친가와 외가 조부모님을 매달 찾아뵙고 있어요. 부모님은 지금 제주에 사세요. 제가 제주로 가기도 하고 부모님이 서울로 오시기도 해서, 살면서 가장 많은 시간을 함께 보내고 있어요.',
+      '다음에 어디로 갈지는 아직 열려 있어요.',
     ],
     moonQ: '왜 달인가요?',
     songs: '노래도 만들어요.',
@@ -170,7 +170,7 @@ export const CLIENT = {
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
       writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now. The moon fills as you read.</p>`,
-      moon: 'My Korean name is <span lang="ko">상현</span> (Sanghyun), which sounds like <span lang="ko">상현달</span>, the Korean word for a half-moon. I’ve always tried to see both sides of every coin, and I’ve always felt my story is one where my Korean and American sides conflict or cooperate. So a moon felt like an apt symbol to be the background of my portfolio.',
+      moon: 'My Korean name is <span lang="ko">상현</span> (Sanghyun), and it sounds like <span lang="ko">상현달</span>, the Korean word for a half-moon. I’ve always tried to see both sides of every coin, and my story has always felt like one where my Korean and American sides sometimes clash and sometimes work together. So a moon felt like the right symbol to sit behind my portfolio.',
       mongodbClip: 'Above: MongoDB’s docs chatbot in 2023, built on lg-chat.',
     },
   },
@@ -197,7 +197,7 @@ export const CLIENT = {
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
       writing: (n: number) => `<p><b>글.</b> 모두 ${n}편, 아직은 전부 초고예요. 읽을수록 달이 차요.</p>`,
-      moon: '제 이름 상현이 반달을 가리키는 말 상현달과 소리가 같아요. 저는 늘 무엇이든 양쪽 면을 다 보려고 했고, 제 이야기는 제 안의 한국인과 미국인이 부딪히기도 하고 힘을 합치기도 하는 이야기라고 느껴 왔어요. 그래서 달이 포트폴리오의 배경으로 잘 맞는 상징 같았어요.',
+      moon: '제 이름 상현은 반달을 뜻하는 상현달과 소리가 같아요. 저는 늘 동전의 양면을 다 보려고 해 왔고, 제 이야기는 제 안의 한국인과 미국인이 때로는 부딪히고 때로는 힘을 합치는 이야기라고 느껴 왔어요. 그래서 달이 제 포트폴리오의 배경으로 잘 어울리는 상징 같았어요.',
       mongodbClip: '위 영상: lg-chat으로 만든 2023년 MongoDB 문서 챗봇.',
     },
   },
