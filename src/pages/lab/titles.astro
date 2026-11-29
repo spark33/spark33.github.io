@@ -1,6 +1,6 @@
 ---
-// Workbench, not part of the site: each listed title acting out its own argument (Living titles), with two options
-// for each of the three that stay still today. data-model and sola use the real markup (liveTitle) and the real
+// Workbench, not part of the site: each listed title acting out its own argument (Living titles). "Show the work" is
+// one option per still title that says what the work was; "Earlier options" keeps the first A/B round for the three. data-model and sola use the real markup (liveTitle) and the real
 // perform(), so they behave as they do on the site. The options here are lab-only: nothing in src/lib/living.ts,
 // src/scripts/living.ts or global.css changes until one is picked. Gated and noindex, not in the sitemap or any list.
 import Base from '../../layouts/Base.astro';
@@ -30,12 +30,19 @@ const PIECES: { s: string; opts: Opt[] }[] = [
     { k: 'b', o: 'rs-b', name: 'B · Shuffle, then settle', desc: 'The agent moves the same parts around until the research is done, then they settle.',
       html: 'Teaching an AI agent to <span class="ul">research before</span> it <span class="sh"><span class="sw">redesigns</span> <span class="sw">a</span> <span class="sw">UI</span></span>' },
   ] },
-  { s: 'data-model', opts: [
-    { k: 'now', name: 'Now', desc: 'The two entities are outlined and a “has many” arc joins them.', html: liveTitle('data-model', '', 'en') },
-  ] },
-  { s: 'sola', opts: [
-    { k: 'now', name: 'Now', desc: 'A bubble says when the next 09:17 reminder arrives.', html: liveTitle('sola', '', 'en') },
-  ] },
+];
+// Show the work: one option per still title, each acting out its own claim with the piece's real facts
+// (the-sheet and palette from the piece's figures and glance, redesign-skill from its glance), plus data-model and sola
+// as they are on the site.
+const SW: { s: string; o?: string; desc: string; html: string; tall?: boolean }[] = [
+  { s: 'the-sheet', o: 'sw-sheet', desc: 'Jira struck; the board is a spreadsheet cell, and GitHub changes its value as the code ships.',
+    html: 'We replaced <span class="jira">Jira</span> with <span class="cell">a board</span> that updates itself' },
+  { s: 'palette', o: 'sw-pal', desc: 'One swatch through the palette’s real history: 2023 mint, FactChat blue, Baze coral. Every tinted word follows it.',
+    html: 'Rebranding <span class="fc">FactChat</span> as <span class="bz">Baze</span>: <span class="tok">colors</span> in one place, hierarchy screen by screen' },
+  { s: 'redesign-skill', o: 'sw-rs', tall: true, desc: 'What the agent studied first, then what it made: 20 variants across 7 pages in about 35 minutes.',
+    html: 'Teaching an AI agent to <span class="rs">research</span> before it <span class="rd">redesigns a UI</span>' },
+  { s: 'data-model', desc: 'As on the site: the two entities outlined and joined by “has many”.', html: liveTitle('data-model', '', 'en') },
+  { s: 'sola', desc: 'As on the site: when the next 09:17 reminder arrives.', html: liveTitle('sola', '', 'en') },
 ];
 const plain: Record<string, string> = {
   'the-sheet': 'We replaced Jira with a board that updates itself', palette: 'Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen',
@@ -46,9 +53,27 @@ const plain: Record<string, string> = {
 <Base page="lab" title="Titles · Lab" description="Each listed title acting out what it says." noindex>
   <article class="lab ttl">
     <h1>Titles, on hover</h1>
-    <p class="soft">Two titles already act out what they say; the other three get two options each. Point at a title, tab to it or tap it.</p>
+    <p class="soft">Each title showing what the work was, then the earlier options. Point at a title, tab to it or tap it.</p>
     <p class="ctl"><button type="button" class="play" aria-pressed="false">Play all</button><span class="faint">Each title once, in order.</span></p>
 
+    <section class="pc stw">
+      <h2 class="big" data-where="Lab" data-desc="Titles · Show the work">Show the work</h2>
+      <p class="soft intro">Each title keeps its own kind of performance, and each one now says what the work was.</p>
+      {SW.map((e) => (
+        <div class={`op stw${e.tall ? ' tall' : ''}`}>
+          <p class="lbl"><b>{e.s}</b><span>{e.desc}</span></p>
+          <div class="lhost tl" tabindex="0" role="button" aria-pressed="false" aria-label={plain[e.s]} data-s={e.s} data-o={e.o}>
+            <span class="lt" aria-hidden="true" set:html={e.html} />
+            {e.o === 'sw-sheet' && <span class="bub cv" aria-hidden="true"><span class="st">PR opened</span> <span class="gh">GitHub</span></span>}
+            {e.o === 'sw-pal' && <span class="fl swt hist" aria-hidden="true"><i /><span class="hex num">#45EC88</span><span class="nm">2023 mint</span></span>}
+            {e.o === 'sw-rs' && <span class="fl cites" aria-hidden="true"><span>Google Calendar</span><span>Notion Calendar</span><span>Float</span></span>}
+            {e.o === 'sw-rs' && <span class="fl out" aria-hidden="true">20 variants, 7 pages, ~35 min</span>}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <h2 class="big" data-where="Lab" data-desc="Titles · Earlier options">Earlier options</h2>
     {PIECES.map(({ s, opts }) => (
       <section class="pc">
         <h2 data-where="Lab" data-desc={`Titles · ${s}`}>{s}</h2>
@@ -86,11 +111,43 @@ const plain: Record<string, string> = {
   .ttl .tl{margin-top:var(--s-48);width:fit-content;max-width:100%;cursor:default;-webkit-tap-highlight-color:transparent;border-radius:var(--r-sm)}
   .ttl .tl .lt{display:block;width:fit-content;max-width:100%;font-size:var(--t-xl);line-height:var(--lh-display);text-wrap:balance}
   @media (min-width:901px){
+    .ttl .op.stw.tall{padding-top:var(--s-72)}
     .ttl .op{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:baseline;padding:var(--s-48) 0 var(--s-20)}
     .ttl .tl{grid-column:1/9;grid-row:1;margin-top:0;justify-self:start}
     .ttl .tl .lt{line-height:var(--lh-heading)}
     .ttl .lbl{grid-column:var(--mc)/13;grid-row:1}
   }
+
+  .ttl h2.big{font-size:var(--t-xl);line-height:var(--lh-heading);font-weight:400;margin:var(--s-72) 0 var(--s-8)}
+  .ttl .pc.stw .intro{font-size:var(--t-md);line-height:var(--lh-ui);max-width:640px;margin-bottom:var(--s-24)}
+  .ttl h2.big+.pc{margin-top:var(--s-32)}
+
+  @media (max-width:900px){.ttl .op.stw.tall .tl{margin-top:var(--s-72)}}
+
+  /* the-sheet: the cell's value, as a sheet shows who last changed it */
+  .ttl [data-o=sw-sheet] .cv{left:0;border-radius:var(--r-sm);overflow:hidden;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
+  .ttl [data-o=sw-sheet] .cv .st{display:inline-block}
+  .ttl [data-o=sw-sheet] .cv .gh{color:var(--faint);margin-left:var(--s-4)}
+  .ttl .lhost.on[data-o=sw-sheet]:not(.val) .cv{opacity:0;scale:.92}
+
+  /* palette: one swatch through the real history; the tinted words follow it. Mint is 1.28:1 on the light paper and
+     blue 2.81:1 on the dark, so there they mark the word with an underline instead of its color */
+  .ttl .swt.hist .nm{color:var(--faint)}
+  .ttl [data-o=sw-pal] :is(.fc,.bz){text-decoration:underline 2px transparent;text-underline-offset:.18em;transition:color var(--t-move) var(--ease-out),text-decoration-color var(--t-move) var(--ease-out)}
+  .ttl [data-o=sw-pal][data-c=mint] .swt i{background:#45EC88}
+  [data-theme=light] .ttl [data-o=sw-pal][data-c=mint] .swt i{box-shadow:0 0 0 1px var(--rule)}
+  [data-theme=light] .ttl .lhost.on[data-o=sw-pal][data-c=mint] .fc{text-decoration-color:#45EC88}
+  [data-theme=dark] .ttl .lhost.on[data-o=sw-pal][data-c=mint] .fc{color:#45EC88}
+  .ttl [data-o=sw-pal][data-c=blue] .swt i{background:#1751D0}
+  [data-theme=light] .ttl .lhost.on[data-o=sw-pal][data-c=blue] .fc{color:#1751D0}
+  [data-theme=dark] .ttl .lhost.on[data-o=sw-pal][data-c=blue] .fc{text-decoration-color:#1751D0}
+  .ttl [data-o=sw-pal][data-c=coral] .swt i{background:#DA483E}
+  .ttl .lhost.on[data-o=sw-pal][data-c=coral] .fc{color:var(--faint)}
+  .ttl .lhost.on[data-o=sw-pal][data-c=coral] .bz{color:#DA483E}
+
+  /* redesign-skill: the sources, then what came out */
+  .ttl .out{color:var(--faint);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
+  .ttl .out.in{opacity:1;translate:0 0}
 
   /* floats sit above the title's first line, at their word's x (set by the script), as the sola bubble does on a piece */
   .ttl .once{position:static}
@@ -155,14 +212,52 @@ const plain: Record<string, string> = {
   const clear = (h: H) => { (h._t || []).forEach(clearTimeout); h._t = []; };
   // a float goes above the title's first line at its word's x, kept inside the title (so it never covers a line when
   // the word wraps, and never leaves the viewport)
-  const place = (h: HTMLElement, word: HTMLElement, el: HTMLElement) => {
-    const r = h.getBoundingClientRect(), w = word.getClientRects()[0];
-    el.style.left = Math.max(0, Math.min(w.left - r.left, r.width - el.offsetWidth)) + 'px';
+  // room to the right: up to the label beside the title (wide screens) or the row's edge (phones)
+  const room = (h: HTMLElement) => {
+    const r = h.getBoundingClientRect(), op = h.closest('.op')!, o = op.getBoundingClientRect(), lb = op.querySelector('.lbl')!.getBoundingClientRect();
+    return (lb.left > r.right && lb.top < r.bottom ? lb.left - 24 : o.right) - r.left;
+  };
+  const place = (h: HTMLElement, word: HTMLElement, el: HTMLElement, wide = false) => {
+    const r = h.getBoundingClientRect(), w = word.getClientRects()[0], x = Math.max(0, Math.min(w.left - r.left, (wide ? room(h) : r.width) - el.offsetWidth));
+    el.style.left = x + 'px'; return x;
   };
   const fadeIn = (el: HTMLElement) => { if (!RM()) el.animate([{ opacity: 0, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], { duration: T.move, easing: EASE }); };
 
   const STEPS = ['PR opened', 'merged to dev', 'on main'];
+  const PAL: [string, string, string][] = [['mint', '#45EC88', '2023 mint'], ['blue', '#1751D0', 'FactChat blue'], ['coral', '#DA483E', 'Baze coral']];
   const OPT: Record<string, (h: H, on: boolean) => void> = {
+    // the-sheet: Jira struck, the board is a cell, and the cell's value changes itself (GitHub as the last editor)
+    'sw-sheet'(h, on) {
+      h.classList.remove('val'); OPT['sheet-b'](h, on); if (!on) return;
+      const b = h.querySelector<HTMLElement>('.cv')!, st = b.querySelector<HTMLElement>('.st')!;
+      const set = (s: string, anim: boolean) => {
+        const from = b.offsetWidth; b.style.width = ''; st.textContent = s; const to = b.offsetWidth;
+        if (anim && !RM()) { b.style.width = from + 'px'; void b.offsetWidth; fadeIn(st); }
+        b.style.width = to + 'px';
+      };
+      set('merged to dev', false); place(h, h.querySelector<HTMLElement>('.cell')!, b, true); b.style.left = parseFloat(b.style.left) - 2 + 'px'; // on the cell's left edge
+      if (RM()) { set(STEPS[2], false); return void h.classList.add('val'); }
+      set(STEPS[0], false); const t = 60 + T.reveal + 80 + 200;
+      later(h, t, () => h.classList.add('val')); later(h, t + 700, () => set(STEPS[1], true)); later(h, t + 1400, () => set(STEPS[2], true));
+    },
+    // palette: one swatch through mint, blue, coral; the tinted words change with it
+    'sw-pal'(h, on) {
+      const sw = h.querySelector<HTMLElement>('.swt')!, hex = sw.querySelector<HTMLElement>('.hex')!, nm = sw.querySelector<HTMLElement>('.nm')!;
+      const step = (i: number) => { const [c, x, n] = PAL[i]; h.dataset.c = c; hex.textContent = x; nm.textContent = n; };
+      if (!on) return; step(0);
+      place(h, h.querySelector<HTMLElement>('.tok')!, (step(1), sw), true); step(0); // placed for its widest label
+      if (RM()) return step(2);
+      later(h, 700, () => step(1)); later(h, 1400, () => step(2));
+    },
+    // redesign-skill: the sources first, then the redesign inks in with what it made above it
+    'sw-rs'(h, on) {
+      const out = h.querySelector<HTMLElement>('.out')!; out.classList.remove('in'); OPT['rs-a'](h, on); if (!on) return;
+      const ci = h.querySelector<HTMLElement>('.cites')!, x = place(h, h.querySelector<HTMLElement>('.rs')!, ci, true), cw = ci.offsetWidth;
+      const ox = place(h, h.querySelector<HTMLElement>('.rd')!, out, true), clash = ox < x + cw + 12 && ox + out.offsetWidth > x - 12;
+      out.style.bottom = clash ? `calc(100% + ${ci.offsetHeight + 8}px)` : ''; // above the chips if they'd touch
+      if (RM()) return void out.classList.add('in');
+      later(h, 120 + 3 * 320 + 200, () => out.classList.add('in'));
+    },
     // the-sheet A: GitHub moves the task, ~700 ms a step, then it holds
     'sheet-a'(h, on) {
       if (!on) return;
