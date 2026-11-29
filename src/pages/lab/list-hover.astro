@@ -18,7 +18,7 @@ const DIRS: [string, string, string][] = [
   ['now', 'Now', 'What ships: the row opens to the dek and pushes the rows below it down. On touch, the first tap opens the row and the second opens the piece.'],
   ['always', 'Always on', 'The dek is always there, small and faint, under each title. Pointing colours the title and runs its performance. Phones show the same list, and one tap opens the piece.'],
   ['margin', 'Margin', 'Pointing swaps the date for the dek in the right column. Every row is as tall as the tallest one needs, set once when the page loads. Phones have no margin, so the dek sits under the title and one tap opens the piece.'],
-  ['pane', 'Pane', 'The right columns are one pane that shows the piece you point at: what it says, when, how long it takes to read and how many sections it has. Phones have no pane, so the dek sits under the title and one tap opens the piece.'],
+  ['pane', 'Pane', 'The right columns are one pane that always shows a piece: the first one when the page opens, then whichever you point at last. It shows what the piece says, when, how long it takes to read and how many sections it has. Phones have no pane, so the dek sits under the title and one tap opens the piece.'],
   ['card', 'Hover card', 'After a short pause the site’s own post card opens under the title and covers the row below. Moving to the next row moves the card with you. Phones show titles and dates, and one tap opens the piece.'],
 ];
 const FIRST = 'pane';
@@ -50,11 +50,10 @@ const FIRST = 'pane';
         ))}
       </ul>
       <div class="pane" aria-hidden="true">
-        <p class="pe faint on">Point at a title to see what the piece says.</p>
-        {posts.map((p) => {
+        {posts.map((p, i) => {
           const n = secs(p.entry.body);
           return (
-            <div class="pi" data-k={p.id}>
+            <div class={i === 0 ? 'pi on' : 'pi'} data-k={p.id}>
               <p class="pd">{p.data.dek}</p>
               <p class="pm faint num"><span>{pieceMeta(p.data, 'en')}</span><span>{t.mins(readMins(p, 'en'))}{n > 0 && ` · ${n} sections`}</span></p>
             </div>
@@ -105,7 +104,9 @@ const FIRST = 'pane';
     .lhv[data-mode=pane] .pane{display:grid;grid-column:9/13;position:sticky;top:var(--top);border-top:1px solid var(--rule);padding-top:var(--s-20)}
     .lhv .pane>*{grid-area:1/1;opacity:0;transition:opacity var(--t-move) var(--ease-out)}
     .lhv .pane>.on{opacity:1}
-    .lhv .pe{font-size:var(--t-sm);line-height:var(--lh-ui)}
+    /* on load only the pane says which piece it shows. Once you've pointed, the row you left keeps a faint accent rule */
+    .lhv[data-mode=pane] .lhl li{transition:border-color var(--t-move) var(--ease-out)}
+    .lhv[data-mode=pane] .lhl.met:not(.has) li.sel{border-bottom-color:var(--acc-u)}
     .lhv .pd{font-size:var(--t-md);line-height:var(--lh-ui);color:var(--fg)}
     .lhv .pm{display:flex;flex-direction:column;margin-top:var(--s-12);font-size:var(--t-sm);line-height:var(--lh-ui)}
   }
@@ -151,14 +152,18 @@ const FIRST = 'pane';
       if (owner || now || performance.now() < warm) show(li); else openT = window.setTimeout(() => show(li), 350);
     };
 
-    // one row is "on" at a time; nothing here changes a row's size or place
+    // one row is "on" (performing) at a time; nothing here changes a row's size or place.
+    // Pane: one piece is always selected. The first on load, then the last one pointed at or focused
+    const select = (li: HTMLElement) => {
+      rows.forEach((r) => r.classList.toggle('sel', r === li));
+      pane.forEach((p) => p.classList.toggle('on', p.dataset.k === li.dataset.k));
+    };
     let cur: HTMLElement | null = null;
     const set = (li: HTMLElement | null, now = false) => {
       if (cur !== li) {
         if (cur) perform(cur, false);
         cur = li; list.classList.toggle('has', !!li);
-        if (li) perform(li, true);
-        const k = li?.dataset.k; pane.forEach((p) => p.classList.toggle('on', k ? p.dataset.k === k : p.classList.contains('pe')));
+        if (li) { perform(li, true); select(li); list.classList.add('met'); }
       }
       cardFor(li, now);
     };
@@ -184,7 +189,7 @@ const FIRST = 'pane';
 
     // the switch (?d=margin opens a direction directly)
     const pick = (v: string) => {
-      set(null); hide(); lab.dataset.mode = v;
+      set(null); hide(); lab.dataset.mode = v; select(rows[0]); list.classList.remove('met');
       lab.querySelectorAll<HTMLButtonElement>('.dsw button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.m === v)));
       fit();
     };
