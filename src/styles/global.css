@@ -170,7 +170,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 /* titles that show the work. Floats sit inside .lt, absolutely placed against the host (src/scripts/living.ts puts
    them in one row above the title's first line), so they never take up room or move a word */
 .lt .fl{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0}
-.pill{font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-8) var(--s-12);white-space:nowrap;overflow:hidden;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
+.pill{font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-4) var(--s-12);white-space:nowrap;overflow:hidden;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
 .pill.in{opacity:1;scale:1}
 .pill .who{color:var(--faint)}
 .pill .tx{display:inline-block}
@@ -178,11 +178,11 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .strike{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .strike path{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset var(--t-reveal) var(--ease-out)}
 .lhost.drawn .strike path{stroke-dashoffset:0}
-.cell{position:relative;white-space:nowrap}
-.cell::before,.cell::after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-press) var(--ease-out)}
-.cell::before{top:-2px;bottom:0;left:-2px;right:-2px;border:1.5px solid var(--acc)}
-.cell::after{right:-6px;bottom:-3px;width:7px;height:7px;background:var(--acc);box-shadow:0 0 0 1.5px var(--bg)}
-.lhost.sel .cell::before,.lhost.sel .cell::after{opacity:1}
+.lt .cell{position:relative;white-space:nowrap} /* scoped: the this-site specimen has its own .cell boxes */
+.lt .cell::before,.lt .cell::after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-press) var(--ease-out)}
+.lt .cell::before{top:-2px;bottom:0;left:-2px;right:-2px;border:1.5px solid var(--acc)}
+.lt .cell::after{right:-6px;bottom:-3px;width:7px;height:7px;background:var(--acc);box-shadow:0 0 0 1.5px var(--bg)}
+.lhost.sel .lt .cell::before,.lhost.sel .lt .cell::after{opacity:1}
 .cv{border-radius:var(--r-sm)}.cv .who{margin-left:var(--s-4)}
 .lhost.val .cv{opacity:1;scale:1}
 /* palette: one swatch through the real history, the real screen from each step, the tinted words following. Mint is
@@ -190,6 +190,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .swt{display:flex;align-items:center;gap:var(--s-8);color:var(--faint);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
 .lhost.on .swt{opacity:1;translate:0 0}
 .swt i{width:12px;height:12px;border-radius:50%;transition:background-color var(--t-move) var(--ease-out)}
+.lt .thumb:not(.sh){display:none} /* no room for it (phones): no box at all, even unseen */
 .lt .thumb{width:200px;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;background:var(--frame);opacity:0;transition:opacity var(--t-move) var(--ease-out)}
 .lhost.on .thumb.ok{opacity:1}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity var(--t-reveal) var(--ease-out)}
@@ -205,7 +206,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .cites{display:flex;gap:var(--s-4)}.cites.no{display:none}
 .cites span{color:var(--soft);border:1px solid var(--rule);border-radius:var(--r-sm);padding:var(--s-4) var(--s-8);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
 .cites span.in{opacity:1;translate:0 0}
-.rd{transition:color var(--t-press) var(--ease-out)}
+.lt .rd{transition:color var(--t-press) var(--ease-out)}
 .lhost.wait .rd{color:var(--faint)}
 /* sola: pings fan out (newest in front), fold into the one message; the receipt keeps its own slot */
 .stk .pg{position:absolute;left:0;top:0}
@@ -217,7 +218,10 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 /* one claim per row */
 .livel{list-style:none}
 .livel li{border-bottom:1px solid var(--rule)}
-.livel a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-8) var(--s-24);align-items:baseline;padding:var(--s-24) 0 var(--s-16);text-decoration:none}
+/* --above: the room a performing title's floats take above its first line (25px pill and a 3px gap), kept at rest too,
+   so a float sits inside its own row, under the rule, and nothing has to move */
+.livel{--above:calc(var(--s-32) + 2px)}
+.livel a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-8) var(--s-24);align-items:baseline;padding:var(--above) 0 var(--s-16);text-decoration:none}
 .livel .lt{display:block;width:fit-content;font-size:var(--t-xl);line-height:var(--lh-display);text-wrap:balance}
 /* the row opens to show what the piece says */
 .livel .xp{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-move) var(--ease-out)}
@@ -355,6 +359,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .crumbs i{font-style:normal;opacity:.6}
 @media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--fg)}}
 .phead{margin-bottom:var(--s-48)}
+.phead:has(.ptitle .fl) .crumbs{margin-bottom:calc(var(--s-32) + var(--s-8))} /* room for the title's floats under the crumbs */
 .ptitle{font-size:var(--t-3xl);line-height:var(--lh-display);font-weight:500;letter-spacing:-.015em;width:calc(100% + var(--margin));max-width:calc(100vw - var(--rail) - 48px);cursor:default}
 .ptitle .lt{display:block;width:fit-content;max-width:100%;text-wrap:balance}
 .post .dek{color:var(--soft);font-size:var(--t-xl);line-height:var(--lh-ui);margin-top:var(--s-20);max-width:32em;text-wrap:pretty}
@@ -660,7 +665,7 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.hero,main>:
   .lede p.more{max-width:none;font-size:var(--t-md);margin-top:.9em}
   .takes,[data-page=home] #work,.about{margin-top:var(--s-120)}
   .takes{margin-bottom:0;padding:0}
-  .livel a{padding:var(--s-20) 0 var(--s-16);row-gap:0}
+  .livel a{padding:var(--above) 0 var(--s-16);row-gap:0}
   .livel .lt{grid-column:1/9;font-size:var(--t-xl);line-height:var(--lh-heading)}
   .livel .m{grid-column:var(--mc)/13;grid-row:1;justify-self:start}
   .livel .xp{grid-column:1/9}

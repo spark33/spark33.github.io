@@ -588,6 +588,8 @@ for (const w of [1200, 1440]) {
     });
     return { txt: JSON.stringify(txt), bad, on: h.classList.contains('on'), n: fl.length };
   };
+  // how far any word of the title moved between two probes (rects are rounded, and a phone scrolls in half pixels: 1px is still)
+  const shift = (a, b) => { const A = JSON.parse(a), B = JSON.parse(b); return A.length !== B.length ? 99 : Math.max(0, ...A.flatMap((r, i) => r.map((v, k) => Math.abs(v - B[i][k])))); };
   for (const [w, hgt, mobile, theme] of [[1440, 900, false, 'light'], [1440, 900, false, 'dark'], [390, 844, true, 'light']]) {
     for (const L of ['', '/ko']) {
       const p = await mk({ w, h: hgt, mobile, theme }); phase = `show the work ${w} ${L || 'en'}`;
@@ -600,7 +602,8 @@ for (const w of [1200, 1440]) {
         if (mobile) await p.touchscreen.tap(box.x + 20, box.y + box.height / 2); else await p.mouse.move(box.x + 20, box.y + box.height / 2);
         await sleep(2700);
         const a = await p.evaluate(probe, sel);
-        ok(`${w} ${theme} ${L || 'en'} list ${s}: performs, nothing moves, floats clear`, a.on && a.txt === before.txt && a.bad.length === 0 && (s === 'data-model' || a.n > 0), JSON.stringify({ on: a.on, moved: a.txt !== before.txt, bad: a.bad, n: a.n }));
+        const mv = shift(before.txt, a.txt);
+        ok(`${w} ${theme} ${L || 'en'} list ${s}: performs, nothing moves, floats clear`, a.on && mv <= 1 && a.bad.length === 0 && (s === 'data-model' || a.n > 0), JSON.stringify({ on: a.on, moved: mv, bad: a.bad, n: a.n }));
         if (!mobile) { await p.mouse.move(2, 2); await sleep(400); }
       }
       for (const s of SHOW) {
@@ -608,7 +611,8 @@ for (const w of [1200, 1440]) {
         const before = await p.evaluate(probe, '.ptitle');
         await sleep(1600);
         const a = await p.evaluate(probe, '.ptitle');
-        ok(`${w} ${theme} ${L || 'en'} piece ${s}: performs on arrival, nothing moves, floats clear`, a.on && a.txt === before.txt && a.bad.length === 0, JSON.stringify({ on: a.on, moved: a.txt !== before.txt, bad: a.bad }));
+        const mv = shift(before.txt, a.txt);
+        ok(`${w} ${theme} ${L || 'en'} piece ${s}: performs on arrival, nothing moves, floats clear`, a.on && mv <= 1 && a.bad.length === 0, JSON.stringify({ on: a.on, moved: mv, bad: a.bad }));
       }
       await p.close();
     }

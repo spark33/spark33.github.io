@@ -33,7 +33,7 @@ const fadeIn = (el: HTMLElement) => { if (!RM()) el.animate([{ opacity: 0, trans
 const lift = (h: HTMLElement, f: HTMLElement, x: number) => {
   const r = h.getBoundingClientRect(), top = h.querySelector('.lt')!.getBoundingClientRect().top - r.top;
   const l = Math.max(0, Math.min(x, r.width - f.offsetWidth));
-  f.style.left = l + 'px'; f.style.top = top - f.offsetHeight - 2 + 'px'; return l;
+  f.style.left = l + 'px'; f.style.top = top - f.offsetHeight - 3 + 'px'; return l;
 };
 const xOf = (h: HTMLElement, w: Element) => w.getClientRects()[0].left - h.getBoundingClientRect().left;
 // a pill whose text changes: the width eases to the new text instead of jumping
@@ -42,6 +42,8 @@ const say = (p: HTMLElement, s: string, anim = true) => {
   if (anim && !RM()) { p.style.width = from + 'px'; void p.offsetWidth; fadeIn(tx); }
   p.style.width = to + 'px';
 };
+// size a pill for the widest of the texts it will say, so where it's placed holds for all of them
+const widest = (p: HTMLElement, all: string[]) => { let w = 0, best = all[0]; for (const t of all) { say(p, t, false); if (p.offsetWidth > w) { w = p.offsetWidth; best = t; } } say(p, best, false); return best; };
 const strike = (h: HTMLElement, on: boolean) => { // a hand-drawn line through the word that was replaced
   h.querySelector(':scope>.strike')?.remove(); if (!on) return;
   const r = h.getBoundingClientRect(), j = h.querySelector('.jira')!.getClientRects()[0], x0 = j.left - r.left - 1, x1 = j.right - r.left + 1, y = j.top - r.top + j.height * .56, w = x1 - x0;
@@ -60,7 +62,7 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
   'the-sheet'(el, on) {
     halt(el); el.classList.remove('drawn', 'sel', 'val'); strike(el, on); if (!on) return;
     const tag = el.querySelector('.cv'), st = STEPS[isKo(el) ? 'ko' : 'en'];
-    say(tag, st[1], false); lift(el, tag, xOf(el, el.querySelector('.cell')) - 2); // placed for its widest status, on the cell's left edge
+    widest(tag, st); lift(el, tag, xOf(el, el.querySelector('.cell')) - 2); // placed for its widest status, on the cell's left edge
     void el.offsetWidth;
     if (RM()) { say(tag, st[2], false); return el.classList.add('drawn', 'sel', 'val'); }
     say(tag, st[0], false);
@@ -71,10 +73,11 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
   // each step beside it, and the tinted words change with it
   palette(el, on) {
     halt(el); const sw = el.querySelector('.swt'), th = el.querySelector('.thumb'), imgs = [...th.querySelectorAll('img')] as HTMLImageElement[], names = client().pal;
-    th.classList.remove('ok'); if (!on) return;
+    th.classList.remove('ok'); if (!on) return after(el, T.move + 40, () => th.classList.remove('sh'));
     const step = (i: number) => { el.dataset.c = PAL[i][0]; sw.querySelector('.hex').textContent = PAL[i][1]; sw.querySelector('.nm').textContent = names[i]; imgs.forEach((m, k) => m.classList.toggle('cur', k === i)); };
     imgs.forEach((m) => { if (!m.getAttribute('src')) m.src = m.dataset.src!; }); // fetched the first time it performs
-    step(1); lift(el, sw, xOf(el, el.querySelector('.tok'))); step(0); // placed for its widest name
+    let ww = 0, wi = 0; PAL.forEach((_, i) => { step(i); if (sw.offsetWidth > ww) { ww = sw.offsetWidth; wi = i; } });
+    step(wi); lift(el, sw, xOf(el, el.querySelector('.tok'))); step(0); // placed for its widest name
     // the screen goes where there's room without covering anything: beside the title on a piece; in the list, under the
     // date in the meta column once the row has opened. Phones: no room, so the swatch and the words alone
     const r = el.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(el.querySelector('.lt'));
@@ -86,6 +89,7 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
     } else {
       const from = Math.max(ink, sw.offsetLeft + sw.offsetWidth) + 24; w = Math.min(200, r.width - from, r.height * 1.6); x = r.width - w; y = (r.height - w / 1.6) / 2;
     }
+    th.classList.toggle('sh', w >= 120);
     if (w >= 120) { th.style.width = w + 'px'; th.style.left = x + 'px'; th.style.top = y + 'px'; after(el, m && !RM() ? T.move + 40 : 0, () => th.classList.add('ok')); }
     if (RM()) return step(2);
     after(el, 700, () => step(1)); after(el, 1400, () => step(2));
@@ -96,7 +100,8 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
     halt(el); const st = el.querySelector('.stat'), ci = el.querySelector('.cites'), cs = [...ci.querySelectorAll('span')], C = client();
     cs.forEach((c) => c.classList.remove('in')); st.classList.remove('in'); el.classList.remove('wait'); if (!on) return;
     const src = cs.map((c) => c.textContent!), wide = C.rsDraw(20, 7);
-    say(st, wide, false); const gw = st.offsetWidth + 8 + ci.offsetWidth, room = el.getBoundingClientRect().width;
+    widest(st, [wide, C.rsEnd, ...src.map(C.rsRead)]); ci.classList.remove('no'); // placed for the longest thing it says (in Korean, the ending)
+    const gw = st.offsetWidth + 8 + ci.offsetWidth, room = el.getBoundingClientRect().width;
     const x = lift(el, st, Math.min(xOf(el, el.querySelector('.rs')), room - (gw <= room ? gw : st.offsetWidth)));
     ci.classList.toggle('no', gw > room); if (gw <= room) { lift(el, ci, x + st.offsetWidth + 8); }
     if (RM()) { cs.forEach((c) => c.classList.add('in')); say(st, C.rsEnd, false); return st.classList.add('in'); }
@@ -130,8 +135,8 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
     pgs.forEach((p) => (p.style.width = '')); const pw = Math.max(...pgs.map((p) => p.offsetWidth)); pgs.forEach((p) => (p.style.width = pw + 'px')); // one card size
     say(mg, live, false); const lw = mg.offsetWidth; say(mg, morn, false);
     stk.style.width = Math.max(pw + 20, lw, mg.offsetWidth) + 'px'; stk.style.height = mg.offsetHeight + 'px';
+    rc.classList.remove('no'); // measured as shown, even if it had no room last time
     const x = lift(el, stk, xOf(el, el.querySelector('.once'))), room = el.getBoundingClientRect().width, sw = stk.offsetWidth, rw = rc.offsetWidth;
-    rc.classList.remove('no');
     if (x >= rw + 12) lift(el, rc, x - rw - 12); else if (x + sw + 12 + rw <= room) lift(el, rc, x + sw + 12); else rc.classList.add('no');
     if (RM()) { rc.classList.add('in'); say(mg, live, false); return mg.classList.add('d0'); }
     after(el, 0, () => rc.classList.add('in'));
@@ -150,6 +155,8 @@ everyPage(() => {
   document.querySelectorAll('[data-moon]').forEach((m) => (m.innerHTML = `<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5"/><path d="${moonPath(p, 7.5, 9)}"/></svg>`));
 });
 
+let hold = 0; // see keep() below
+for (const ev of ['touchstart', 'wheel']) addEventListener(ev, () => hold++, { passive: true });
 // the list: one row performs at a time
 everyPage(() => {
   const list = document.querySelector('.livel') as HTMLElement;
@@ -161,6 +168,13 @@ everyPage(() => {
     cur = li; list.classList.toggle('has', !!li);
     if (li) perform(li, true);
   };
+  // a tap: the row above may be closing, which would slide the tapped title up from under the finger (phones have no
+  // scroll anchoring to speak of), so the page follows it until the rows settle. A new touch or wheel lets go
+  const keep = (li: any) => {
+    const t = li.querySelector('.lt'), y0 = t.getBoundingClientRect().top, end = performance.now() + T.move + 160, id = ++hold;
+    const f = () => { if (id !== hold) return; const dy = t.getBoundingClientRect().top - y0; if (Math.abs(dy) >= .5) window.scrollBy({ top: dy, behavior: 'instant' }); if (performance.now() < end) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
   // while a row opens, the rows below slide: wait for it to settle, then take whatever is under the pointer
   let lock = 0, px = 0, py = 0;
   const under = () => { const li = document.elementFromPoint(px, py)?.closest('.livel>li'); if (li) set(li); };
@@ -169,7 +183,7 @@ everyPage(() => {
     li.addEventListener('pointermove', (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!li.classList.contains('on')) go(li); });
     li.addEventListener('pointerdown', (e: PointerEvent) => (li._pt = e.pointerType));
     li.addEventListener('focusin', () => { if (!li._pt || li._pt === 'mouse') set(li); });
-    li.querySelector('a').addEventListener('click', (e: Event) => { const t = li._pt && li._pt !== 'mouse'; li._pt = null; if (t && !li.classList.contains('on')) { e.preventDefault(); set(li); } });
+    li.querySelector('a').addEventListener('click', (e: Event) => { const t = li._pt && li._pt !== 'mouse'; li._pt = null; if (t && !li.classList.contains('on')) { e.preventDefault(); keep(li); set(li); } });
   });
   list.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') set(null); });
   onLeave(() => set(null));
