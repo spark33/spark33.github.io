@@ -126,6 +126,9 @@ export const UI = {
   },
 };
 
+// 으로 after a final consonant other than ㄹ, else 로 (Latin words take 로)
+const ro = (x: string) => { const j = /[가-힣]$/.test(x) ? (x.charCodeAt(x.length - 1) - 0xac00) % 28 : 0; return j && j !== 8 ? '으로' : '로'; };
+
 // What the browser scripts say: the rail, the footer, hover cards, copy buttons, living titles.
 export const CLIENT = {
   en: {
@@ -138,19 +141,21 @@ export const CLIENT = {
     themeTo: (dark: boolean) => `Switch to ${dark ? 'dark' : 'light'} mode`,
     copyX: (x: string) => `Copy ${x}`,
     newTab: (host: string) => `${host} ↗ opens in a new tab`,
-    jump: 'Jump to this section',
+    jump: 'Jump to this section', jumpTo: (x: string) => `Jump to ${x}`,
+    mins: (m: number) => `${m} min read`, readDone: 'You’ve read this', readPart: (pct: number, left: number) => `${pct}% read · ${left} min left`,
+    seoulNow: (t: string, st: string) => `It’s ${t} in Seoul, ${({ asleep: 'so I’m asleep. I’ll see it in the morning.', up: 'so I’m just up.', work: 'so I’m probably at work.', weekend: 'and it’s the weekend.', off: 'so I’m done with work.' } as Record<string, string>)[st]}`,
     guess: ['summarize?', 'translate?', 'rewrite?', 'explain?', '…anything?'],
     sola: (h: number, m: number) => `sola · 09:17 · next one in ${h}h ${m}m`,
     hasMany: 'has many',
     card: {
-      baze: (D: any) => `<p><b>Baze</b>, formerly FactChat. One account for 80+ AI models (GPT, Claude, Gemini, Grok, DeepSeek, Sora, Kling) plus agents for research, slides, images and video. Built for universities, open to everyone since October 2026 from ₩5,900 a month.</p>
+      baze: (D: any) => `<p><b>Baze</b>, formerly FactChat. 80+ AI models and agents in one account. Built for universities, and open to anyone since October 2026, from ₩5,900 a month.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">The case study →</a></p>`,
       caseText: '<p><b>The Baze case study.</b> The bet, the hardest call, and the result.</p>',
-      mindlogic: (D: any) => `<p><b>Mindlogic</b>. An AI company in Seoul, founded in 2019. It makes Baze, used by 100+ universities and 750K people, and Informe, an AI agent for customer service. I lead product there.</p>
+      mindlogic: (D: any) => `<p><b>Mindlogic</b>, Seoul, since 2019. It makes Baze, used by 750K people at 100+ universities, and Informe, the customer-service agent taking the call above. I lead product there.</p>
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
-      email: (D: any) => `<p><b>${D.email}</b></p><p>Email me, or copy the address.</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
-      writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now.</p>`,
-      work: '<p><b>Where I\'ve worked.</b> Newest first.</p>',
+      email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
+      writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now. The moon fills as you read.</p>`,
+      mongodbClip: 'Above: MongoDB’s docs chatbot in 2023, built on that library.',
     },
   },
   ko: {
@@ -163,19 +168,21 @@ export const CLIENT = {
     themeTo: (dark: boolean) => `${dark ? '다크' : '라이트'} 모드로 바꾸기`,
     copyX: (x: string) => `${x} 복사`,
     newTab: (host: string) => `${host} ↗ 새 탭에서 열려요`,
-    jump: '이 섹션으로 이동',
+    jump: '이 섹션으로 이동', jumpTo: (x: string) => `‘${x}’${ro(x)} 이동`,
+    mins: (m: number) => `${m}분 분량`, readDone: '다 읽은 글', readPart: (pct: number, left: number) => `${pct}% 읽음 · ${left}분 남음`,
+    seoulNow: (t: string, st: string) => `서울은 지금 ${t}, ${({ asleep: '자고 있을 시간이에요. 아침에 볼게요.', up: '막 일어났을 시간이에요.', work: '일하고 있을 시간이에요.', weekend: '주말이에요.', off: '퇴근했을 시간이에요.' } as Record<string, string>)[st]}`,
     guess: ['요약?', '번역?', '다듬기?', '설명?', '…뭐든지?'],
     sola: (h: number, m: number) => `sola · 09:17 · 다음 메시지까지 ${h}시간 ${m}분`,
     hasMany: '1 : N',
     card: {
-      baze: (D: any) => `<p><b>Baze</b>(구 FactChat). 계정 하나로 AI 모델 80여 개(GPT, Claude, Gemini, Grok, DeepSeek, Sora, Kling)와 리서치·슬라이드·이미지·영상 에이전트를 써요. 처음엔 대학용으로 만들었는데 2026년 10월부터는 누구나 월 5,900원에 쓸 수 있어요.</p>
+      baze: (D: any) => `<p><b>Baze</b>(구 FactChat). 계정 하나로 AI 모델 80여 개와 에이전트를 써요. 대학용으로 시작했고, 2026년 10월부터는 누구나 월 5,900원에 쓸 수 있어요.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">케이스 스터디 →</a></p>`,
       caseText: '<p><b>Baze 케이스 스터디.</b> 무엇에 걸었는지, 가장 어려웠던 결정, 그리고 결과.</p>',
-      mindlogic: (D: any) => `<p><b>마인드로직</b>. 2019년 서울에서 시작한 AI 회사예요. 대학 100곳 이상에서 75만 명이 쓰는 Baze, 그리고 고객 상담 AI 에이전트 Informe를 만들어요. 저는 여기서 프로덕트 리드로 일해요.</p>
+      mindlogic: (D: any) => `<p><b>마인드로직</b>. 2019년 서울에서 시작한 AI 회사예요. 대학 100곳 이상, 75만 명이 쓰는 Baze와 위 영상에서 전화를 받는 고객 상담 에이전트 Informe를 만들어요. 저는 여기서 프로덕트 리드로 일해요.</p>
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
-      email: (D: any) => `<p><b>${D.email}</b></p><p>메일을 바로 쓰거나 주소를 복사해 가세요.</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
-      writing: (n: number) => `<p><b>글.</b> 모두 ${n}편, 아직은 전부 초고예요.</p>`,
-      work: '<p><b>일해 온 곳.</b> 최근 순으로.</p>',
+      email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
+      writing: (n: number) => `<p><b>글.</b> 모두 ${n}편, 아직은 전부 초고예요. 읽을수록 달이 차요.</p>`,
+      mongodbClip: '위 영상: 이 라이브러리로 만든 2023년 MongoDB 문서 챗봇.',
     },
   },
 };

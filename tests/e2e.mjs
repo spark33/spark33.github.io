@@ -238,6 +238,18 @@ for (const w of [1200, 1440]) {
   ok('rich card stays open while you move into it', await p.evaluate(() => document.querySelector('#card').classList.contains('on')));
   await p.mouse.click(cr[0], cr[1]); await sleep(1000);
   ok('clicking a piece in the card opens it', /\/writing\//.test(p.url()), p.url());
+  // read part of it: back home, its card shows how far you got, as a moon
+  const slug = new URL(p.url()).pathname.split('/')[2];
+  await p.evaluate(() => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * .5, behavior: 'instant' })); await sleep(900);
+  await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
+  await p.mouse.move(2, 2); await p.hover('.lede a[data-card="writing"]'); await sleep(700);
+  const rd = await p.evaluate((s) => ({ saved: JSON.parse(localStorage.getItem('sp-read') || '{}')[s], lit: !!document.querySelector(`#card a[href$="/writing/${s}/"] .mi path`), unlit: [...document.querySelectorAll('#card .wl a')].filter((a) => !a.querySelector('.mi path')).length }), slug);
+  ok('cards: reading progress is kept and shown as a moon', rd.saved > .3 && rd.saved < .8 && rd.lit && rd.unlit >= 1, JSON.stringify(rd));
+  await p.mouse.move(2, 2); await sleep(400);
+  await p.evaluate(() => document.querySelector('.rail button.copy').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.hover('.rail button.copy'); await sleep(700);
+  const em = await p.evaluate(() => document.querySelector('#card').textContent);
+  ok('cards: the email card says what time it is in Seoul', /in Seoul, (so|and)/.test(em), em.slice(0, 120));
+  await p.mouse.move(2, 2); await sleep(400);
   // keyboard: tab order shows focus and the note card; Escape closes
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
   const seen = [];

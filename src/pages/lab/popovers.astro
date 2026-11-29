@@ -9,7 +9,10 @@ import BazeMock from '../../components/BazeMock.astro';
 import { EMAIL, LINKS, EXPERIENCE } from '../../data/site';
 import { liveTitle } from '../../lib/living';
 import { UI } from '../../i18n';
+import { getPosts } from '../../lib/posts';
 const t = UI.en;
+const posts = await getPosts('en');
+const title = (s: string) => posts.find((p) => p.id === s)!.data.title;
 const job = (k: string) => EXPERIENCE.find((e) => e.card === k)!;
 const ext = 'target="_blank" rel="noopener"';
 // [what it is, where it's used, the trigger as it appears on the site]
@@ -21,8 +24,7 @@ const RICH: [string, string, string][] = [
   ['Deloitte Digital', 'Experience table', `<a href="${job('deloitte').url}" ${ext} data-card="deloitte">Deloitte Digital</a>`],
   ['Email', 'Rail, end of every piece', `<button class="copy" data-copy="${EMAIL}" data-card="email">${EMAIL}</button>`],
   ['Start there', 'Home, “start there” link to Writing', `<a href="#writing" data-card="writing">start there</a>`],
-  ['A piece of writing', 'Any link to /writing/…', `<a href="/writing/the-sheet/">The spreadsheet was the spec</a>`],
-  ['Where I’ve worked', 'Not used on any page right now', `<a href="#work" data-card="work">where I’ve worked</a>`],
+  ['A piece of writing', 'Any link to /writing/…', `<a href="/writing/the-sheet/">${title('the-sheet')}</a>`],
 ];
 const SHORT: [string, string, string][] = [
   ['Theme', 'The moon in the rail', '#moon'],
@@ -39,7 +41,7 @@ const SHORT: [string, string, string][] = [
     <p class="soft">Every popover on the site, open at once. Left is light, right is dark. Point at a trigger to see the real thing open.</p>
 
     <h2 id="rich" data-where="Lab" data-desc="Hover cards">Hover cards</h2>
-    <p class="soft">One shared card, filled per trigger. Opens after 350 ms of hover, or on keyboard focus.</p>
+    <p class="soft">One shared card, filled per trigger. Opens after 350 ms of hover, or on keyboard focus. Writing cards show how much of each piece you’ve read in this browser: read one and come back to see its moon fill.</p>
     {RICH.map(([name, where, html]) => (
       <section class="spec">
         <div class="meta"><b>{name}</b><span class="faint">{where}</span><span class="trig" set:html={html} /></div>

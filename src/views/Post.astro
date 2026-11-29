@@ -13,7 +13,7 @@ import { render } from 'astro:content';
 import { postLd, postOg, isPublished } from '../lib/seo';
 import { liveTitle } from '../lib/living';
 import { EMAIL } from '../data/site';
-import { pieceMeta, type Piece } from '../lib/posts';
+import { pieceMeta, readMins, type Piece } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
 
 interface Props { lang: Lang; post: Piece }
@@ -21,9 +21,7 @@ const { lang, post } = Astro.props;
 const t = UI[lang];
 const { Content } = await render(post.entry as any);
 const d = post.data, body = post.entry.body ?? '';
-// reading time: ~230 words a minute in English; Korean has no word spaces to count, so ~500 characters a minute
-const words = body.split(/\s+/).filter(Boolean).length;
-const mins = Math.max(1, Math.round(lang === 'ko' && !post.fallback ? body.replace(/\s/g, '').length / 500 : words / 230));
+const words = body.split(/\s+/).filter(Boolean).length, mins = readMins(post, lang);
 const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: SiteSystem } as const;
 const Spec = d.specimen ? SPEC[d.specimen] : null;
 const date = (x: Date) => x.toLocaleDateString(t.locale, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

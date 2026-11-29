@@ -27,6 +27,12 @@ export async function getPosts(lang: Lang, { all = false } = {}): Promise<Piece[
   });
 }
 
+/** Reading time: ~230 words a minute in English; Korean has no word spaces to count, so ~500 characters a minute. */
+export function readMins(p: Piece, lang: Lang): number {
+  const body = p.entry.body ?? '', words = body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(lang === 'ko' && !p.fallback ? body.replace(/\s/g, '').length / 500 : words / 230));
+}
+
 /** The short label beside a piece: lens, "Note" for notes, then the month it came out (or "Draft · <month>" before that). */
 export function pieceMeta(d: Piece['data'], lang: Lang): string {
   const t = UI[lang];
