@@ -17,6 +17,7 @@ const bleed = (el: HTMLElement, on: boolean) => {
 const conn = (el: HTMLElement) => { // the "has many" line between the two entities
   el.querySelector(':scope>.conn')?.remove();
   const r = el.getBoundingClientRect(), a = el.querySelector('[data-e=a]')!.getBoundingClientRect(), b = el.querySelector('[data-e=b]')!.getBoundingClientRect();
+  if (Math.abs(a.top - b.top) > a.height / 2) return; // the two entities wrapped onto different lines: the outlines alone
   const ax = a.left + a.width / 2 - r.left, ay = a.top - r.top - 5, bx = b.left + b.width / 2 - r.left, by = b.top - r.top - 5, top = Math.min(ay, by) - 22;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'conn'); svg.setAttribute('width', String(r.width)); svg.setAttribute('height', String(r.height)); svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = `<path d="M${ax} ${ay}C${ax} ${top},${bx} ${top},${bx} ${by}"/><text x="${(ax + bx) / 2}" y="${top + 4}" text-anchor="middle">${client().hasMany}</text>`; el.append(svg);

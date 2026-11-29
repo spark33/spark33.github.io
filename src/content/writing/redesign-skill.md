@@ -1,5 +1,5 @@
 ---
-title: Left alone, our AI agent reinvented the wheel. So I made it look first.
+title: Teaching an AI agent to research before it redesigns a UI
 dek: Twenty prototypes in twenty minutes were the easy part. Making it study what already works, and why, took two days and three rules.
 lens: Building
 order: 3

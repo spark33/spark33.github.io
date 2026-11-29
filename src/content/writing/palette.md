@@ -1,6 +1,6 @@
 ---
-title: No customer used our theming system. Our rebrand did.
-dek: Two years of FactChat's design system, from a mint console to Baze's ink and coral. The colors changed in one place. We're still fixing the hierarchy, one screen at a time.
+title: "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
+dek: Two years of FactChat's design system, from a mint console to Baze's ink and coral, and the theming feature no customer ever used.
 lens: Design
 order: 2
 stage: essay

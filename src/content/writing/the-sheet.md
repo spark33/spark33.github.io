@@ -1,6 +1,6 @@
 ---
-title: Nobody updates the board anymore
-dek: I replaced our Jira with a tool shaped like the spreadsheet the team really planned in, then wired it to Slack, GitHub and our agent. The record comes out of the work now, and our meetings are only for the calls a person has to make.
+title: We replaced Jira with a board that updates itself
+dek: It's shaped like the spreadsheet the team really planned in, and wired to Slack, GitHub and our agent. The record comes out of the work now, and our meetings are only for the calls a person has to make.
 lens: Building
 order: 1
 stage: essay

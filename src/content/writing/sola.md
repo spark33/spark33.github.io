@@ -1,5 +1,5 @@
 ---
-title: My AI chief-of-staff gets one reminder a day
+title: Building an AI chief-of-staff that sends one reminder a day
 dek: sola reads my mail, my calendar and the expenses I share with my partner. Wiring that up was the easy part. The product is deciding when it gets to interrupt me.
 lens: Building
 order: 8

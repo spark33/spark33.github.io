@@ -1,5 +1,5 @@
 ---
-title: The use cases are in the data model
+title: "Finding use cases in the data model: a walkthrough with Spotify"
 dek: Before I write a single user story, I draw the nouns of a product and the lines between them, then ask five questions of every noun and every line. Most of the features people love turn up on the lines.
 lens: Design
 order: 6

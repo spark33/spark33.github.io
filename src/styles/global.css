@@ -162,7 +162,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 @keyframes shrug{0%,100%{rotate:0deg}20%{rotate:-16deg}45%{rotate:12deg}65%{rotate:-5deg}}
 .guess{position:absolute;left:50%;bottom:100%;translate:-50% -4px;font:400 var(--t-sm) var(--font);letter-spacing:0;color:var(--faint);white-space:nowrap;opacity:0;transition:opacity var(--t-press) var(--ease-out)}
 .lhost.on .guess{opacity:1}
-.ent{border-radius:var(--r-sm);outline:1px solid transparent;outline-offset:4px;transition:outline-color var(--t-move) var(--ease-out)}
+.ent{white-space:nowrap;border-radius:var(--r-sm);outline:1px solid transparent;outline-offset:4px;transition:outline-color var(--t-move) var(--ease-out)}
 .lhost.on .ent{outline-color:var(--fg)}
 .lhost{position:relative}
 .conn{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
@@ -174,6 +174,9 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .once{position:relative}
 .bub{position:absolute;left:0;bottom:100%;translate:0 -8px;font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-8) var(--s-12);white-space:nowrap;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out);pointer-events:none}
 .lhost.on .bub{opacity:1;scale:1}
+/* the bubble sits at the top of the title (on a piece) or the row (in the list), so it never covers a line when the phrase wraps */
+.ptitle .once{position:static}.ptitle .bub{bottom:calc(100% + 2px);translate:0 0}
+.livel .once{position:static}.livel .bub{top:auto;bottom:calc(100% - var(--s-20));translate:0 0}
 .mo{display:inline-block;width:.5em;height:.5em;vertical-align:.01em;margin:0 .015em}
 .mo circle{fill:currentColor;stroke:currentColor;stroke-width:1.6}.mo path{fill:var(--bg)}
 
@@ -511,12 +514,12 @@ html.theming::view-transition-old(root),html.theming::view-transition-new(root){
   main{margin:0;padding:0 var(--s-20)}
   .lede-wrap{padding:var(--s-48) 0 var(--s-48)}
   .cs .body>*,.cs .body .fig,.colophon .ann{grid-column:1}.outline,.prose h2 .anc{display:none}
-  [data-page=post] .rail .where{height:1.5em}.ptitle .once{position:static}.ptitle .bub{bottom:calc(100% + 2px);translate:0 0}.colophon{grid-template-columns:1fr}
+  [data-page=post] .rail .where{height:1.5em}.colophon{grid-template-columns:1fr}
   .post{padding-top:var(--s-48)}.ptitle{max-width:100%}.post .dek{font-size:var(--t-lg)}.prose{font-size:var(--t-md)}
   .colophon .dm{align-items:flex-start;text-align:left;margin-top:var(--s-12)}
   .summary{grid-template-columns:repeat(2,1fr)}
   .index .role{display:none}
-  .livel a{grid-template-columns:1fr}.livel .m{grid-column:1;grid-row:auto}.livel .once{position:static}.livel .bub{bottom:auto;top:-4px;translate:0 0}
+  .livel a{grid-template-columns:1fr}.livel .m{grid-column:1;grid-row:auto}
   .mock{padding:var(--s-12)}.mbody{grid-template-columns:1fr}.mside{display:none}.mmsg{max-width:92%}
   .specimen{padding:var(--s-12)}.specimen .in,.specimen.doors .in{grid-template-columns:1fr}.door{min-height:132px}
   .csnav .hint{display:none}
@@ -547,7 +550,7 @@ html.gated body{visibility:hidden}
 .card .acts{display:flex;gap:var(--s-16);flex-wrap:wrap;font-size:var(--t-sm);margin-top:2px}
 .card .acts a,.card .acts button{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em}
 .card .cl{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:var(--t-sm)}
-.card .cl a{color:var(--fg);text-decoration:none}
+.card .cl a{display:block;color:var(--fg);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.card .cl a:hover{text-decoration:underline;text-decoration-color:var(--rule)}}
 /* rich cards lead with real footage: a short muted loop, edge to edge at the top. Plays while the card is open; the poster stands in under reduced motion */
 .card .vid{display:block;width:calc(100% + 2 * var(--s-16));max-width:none;aspect-ratio:4/3;object-fit:cover;margin:calc(-1 * var(--s-12)) calc(-1 * var(--s-16)) var(--s-4);border-radius:var(--r-md) var(--r-md) 0 0;background:var(--frame)}

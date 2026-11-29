@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Writing. Each piece is a claim; the title is the claim.
+// Writing. The title says what the piece covers, so a reader knows what they'll get before opening it;
+// the dek adds the argument (and shouldn't repeat the title).
 // specimen: a live demo shown inside the piece (sparkle | agent | system).
 // published: set it (YYYY-MM-DD) when the piece is out. Until then it's a draft: listed on the
 // home page, but noindex and left out of the sitemap, feed and llms.txt. updated: last real edit.
