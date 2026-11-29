@@ -101,7 +101,7 @@ for (const w of [1200, 1440]) {
   ok(`${w}: the piece's facts sit in the margin beside the dek`, g.metaL >= g.dekR && g.metaR <= g.mainR && g.metaTop < 40, JSON.stringify(g));
   const sn = await p.evaluate(() => { const n = document.querySelector('.sn'), pr = document.querySelector('.post .prose').getBoundingClientRect(); if (!n) return null; const r = n.getBoundingClientRect(); return { l: Math.round(r.left), w: Math.round(r.width), pr: Math.round(pr.right), vis: getComputedStyle(n).display }; });
   const gl = await p.evaluate(() => { const g = document.querySelector('.post .glance'), d = document.querySelector('.post .dek'); if (!g) return null; const r = g.getBoundingClientRect(), dr = d.getBoundingClientRect(), a = document.querySelector('.post .atg').getBoundingClientRect(), nx = document.querySelector('.post .phead').nextElementSibling.getBoundingClientRect();
-    return { l: Math.round(r.left), r: Math.round(r.right), dekL: Math.round(dr.left), dekB: Math.round(dr.bottom), top: Math.round(r.top), atgB: Math.round(a.bottom), nextT: Math.round(nx.top), rows: g.querySelectorAll('dt').length, links: document.querySelectorAll('.post .keyl a').length }; });
+    return { l: Math.round(a.left), r: Math.round(a.right), dekL: Math.round(dr.left), dekB: Math.round(dr.bottom), top: Math.round(a.top), atgB: Math.round(a.bottom), nextT: Math.round(nx.top), rows: g.querySelectorAll('dt').length, links: document.querySelectorAll('.post .keyl a').length }; });
   ok(`${w}: at a glance sits in the text column right under the dek, with its links`, !!gl && Math.abs(gl.l - gl.dekL) <= 1 && gl.r <= gl.dekL + 641 && gl.top > gl.dekB && gl.atgB < gl.nextT && gl.rows >= 3 && gl.links >= 1, JSON.stringify(gl));
   ok(`${w}: margin notes sit in the margin`, !!sn && (sn.vis !== 'none' && sn.l >= sn.pr && sn.w >= 180), JSON.stringify(sn));
   await p.close();
@@ -119,6 +119,10 @@ for (const w of [1200, 1440]) {
     ok(`1440 ${path}: what follows starts right under the header`, g.gap < 120, JSON.stringify(g));
     ok(`1440 ${path}: facts never run into a full-width demo`, !g.wide || g.metaB < g.nextT, JSON.stringify(g));
     if (g.atg) ok(`1440 ${path}: at a glance is in the text column under the dek, above what follows, clear of the margin facts`, Math.abs(g.atg.l - g.atg.dekL) <= 1 && g.atg.r <= g.metaL && g.atg.t > g.atg.dekB && g.atg.b < g.nextT, JSON.stringify(g));
+    // the box is one object: its own (darker) paper under an ink rule, opening with the piece's figure, set larger than the facts
+    const c = await p.evaluate(() => { const a = document.querySelector('.post .atg'); if (!a) return null; const cs = getComputedStyle(a), f = a.querySelector('.fig b'), dd = a.querySelector('dd');
+      return { bg: cs.backgroundColor, page: getComputedStyle(document.documentElement).backgroundColor, rule: cs.borderTopWidth, fig: f ? parseFloat(getComputedStyle(f).fontSize) : 0, dd: parseFloat(getComputedStyle(dd).fontSize), ital: getComputedStyle(a.querySelector('dt')).fontStyle, lang: a.closest('[lang]').lang }; });
+    if (c) ok(`1440 ${path}: at a glance is a card of its own, led by the piece's figure`, c.bg !== c.page && !/rgba\(0, 0, 0, 0\)/.test(c.bg) && c.rule === '2px' && c.fig >= c.dd * 1.8 && (c.lang === 'ko' ? c.ital === 'normal' : c.ital === 'italic'), JSON.stringify(c));
   }
   await p.close();
 }

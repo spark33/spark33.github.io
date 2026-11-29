@@ -8,7 +8,8 @@ updated: 2026-11-26
 project: baze
 keywords: ["what comes after agile", "AI agent project management", "double diamond for engineering teams", "replacing Jira with an internal tool", "pave the cowpaths"]
 tldr: "Under agile, keeping the board true was a ritual people performed. Build the tool in the team's own shape and words, wire it to where the work already happens, and the board keeps itself. Then meetings can skip the status and the why, and go straight to the decisions."
-glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Built the first version; run the meetings where the diamonds close"], ["Team", "About ten people, shipping almost every week"], ["First version", "A week and a half"]]
+glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Built the first version; run the meetings where the diamonds close"], ["Team", "About ten people, shipping almost every week"]]
+figure: ["1½", "weeks to the first version"]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co"]]
 ---
 

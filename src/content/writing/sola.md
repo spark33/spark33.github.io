@@ -8,7 +8,8 @@ updated: 2026-11-26
 keywords: ["AI chief of staff", "personal AI agent in Slack", "one message a day", "designing when an AI agent interrupts you"]
 specimen: agent
 tldr: "Giving an agent my inbox was a config problem. The product was when it may speak: one reminder a day, a receipt for any real work, and every mistake turned into a rule, then a code fix, then a test."
-glance: [["Built", "A Slack assistant on Claude Code for my mail, calendar and shared expenses"], ["My part", "Built it myself, since July 4, 2026; about 490 commits"], ["Rules", "About fifteen, each from a note I gave it"], ["Checks", "9 replays of past mistakes: 7 pass, 2 partial"], ["Cost", "About 40 cents for the morning message"]]
+glance: [["Built", "A Slack assistant on Claude Code for my mail, calendar and shared expenses"], ["My part", "Built it myself"], ["Rules", "About fifteen, each from a note I gave it"], ["Checks", "9 replays of past mistakes: 7 pass, 2 partial"], ["Cost", "About 40 cents for the morning message"]]
+figure: ["490", "or so commits since July 4, 2026"]
 ---
 
 An assistant that reads your mail and calendar always has something to tell you, and most of it is true. The question for anyone building one is when it gets to speak, because a stream of correct pings is one more inbox to clear.
