@@ -291,6 +291,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 /* home: the work, right under the hello. The whole 12 columns; the caption sits like a figure's */
 .shot.lead{margin-top:var(--s-48)}
 .shot.lead a{display:block}
+.shot.lead img{aspect-ratio:21/9;object-fit:cover;object-position:top}
 .shot.lead figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
 .cs .body figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
 .cs .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-lg)}
