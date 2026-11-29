@@ -31,7 +31,8 @@ const relatedHtml = related.map((p) => '<a href="' + loc('/writing/' + p.id + '/
     <div class="body">
       {/* copy still to be written isn't shown (src/lib/launch.ts lists it) */}
       {!isPh(BAZE.tldr) && <p class="tldr"><b>TL;DR</b><span>{BAZE.tldr}</span></p>}
-      <figure class="fig shot"><img src="/work/baze/picker.webp" width="1658" height="960" alt={t.shot.picker[1]} decoding="async" /><figcaption>{t.shot.picker[0]}</figcaption></figure>
+      {/* cut from Baze's own product film (1080p), every shot cropped above its burned-in subtitles; plays while on screen */}
+      <figure class="fig shot"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" muted loop playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]}></video><figcaption>{t.shot.film[0]}</figcaption></figure>
       {!isPh(BAZE.bet) && <><h2 data-where={t.bet} data-desc={t.caseStudy}>{t.bet}</h2><p>{BAZE.bet}</p></>}
       {related.length > 0 && <p class="argued" set:html={t.moreIn(relatedHtml)} />}
       <figure class="fig shot two">
@@ -47,3 +48,12 @@ const relatedHtml = related.map((p) => '<a href="' + loc('/writing/' + p.id + '/
     </div>
   </article>
 </Base>
+
+<script>
+  import { RM, everyPage, onLeave } from '../scripts/site';
+  everyPage(() => document.querySelectorAll<HTMLVideoElement>('.cs video.film').forEach((v) => {
+    if (RM() || (navigator as any).connection?.saveData) return; // the poster stands in
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .25 });
+    io.observe(v); onLeave(() => io.disconnect());
+  }));
+</script>

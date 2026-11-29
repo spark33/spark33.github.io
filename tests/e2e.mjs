@@ -100,22 +100,35 @@ for (const w of [1200, 1440]) {
     return { dekR: Math.round(d.right), metaL: Math.round(m.left), metaR: Math.round(m.right), metaTop: Math.round(m.top - d.top), mainR: Math.round(main.right) }; });
   ok(`${w}: the piece's facts sit in the margin beside the dek`, g.metaL >= g.dekR && g.metaR <= g.mainR && g.metaTop < 40, JSON.stringify(g));
   const sn = await p.evaluate(() => { const n = document.querySelector('.sn'), pr = document.querySelector('.post .prose').getBoundingClientRect(); if (!n) return null; const r = n.getBoundingClientRect(); return { l: Math.round(r.left), w: Math.round(r.width), pr: Math.round(pr.right), vis: getComputedStyle(n).display }; });
-  const gl = await p.evaluate(() => { const g = document.querySelector('.post .glance'), d = document.querySelector('.post .dek'); if (!g) return null; return { l: Math.round(g.getBoundingClientRect().left), dekR: Math.round(d.getBoundingClientRect().right), rows: g.querySelectorAll('dt').length, links: document.querySelectorAll('.post .keyl a').length }; });
-  ok(`${w}: at a glance sits in the margin, with its links`, !!gl && gl.l >= gl.dekR && gl.rows >= 3 && gl.links >= 1, JSON.stringify(gl));
+  const gl = await p.evaluate(() => { const g = document.querySelector('.post .glance'), d = document.querySelector('.post .dek'); if (!g) return null; const r = g.getBoundingClientRect(), dr = d.getBoundingClientRect(), a = document.querySelector('.post .atg').getBoundingClientRect(), nx = document.querySelector('.post .phead').nextElementSibling.getBoundingClientRect();
+    return { l: Math.round(r.left), r: Math.round(r.right), dekL: Math.round(dr.left), dekB: Math.round(dr.bottom), top: Math.round(r.top), atgB: Math.round(a.bottom), nextT: Math.round(nx.top), rows: g.querySelectorAll('dt').length, links: document.querySelectorAll('.post .keyl a').length }; });
+  ok(`${w}: at a glance sits in the text column right under the dek, with its links`, !!gl && Math.abs(gl.l - gl.dekL) <= 1 && gl.r <= gl.dekL + 641 && gl.top > gl.dekB && gl.atgB < gl.nextT && gl.rows >= 3 && gl.links >= 1, JSON.stringify(gl));
   ok(`${w}: margin notes sit in the margin`, !!sn && (sn.vis !== 'none' && sn.l >= sn.pr && sn.w >= 180), JSON.stringify(sn));
   await p.close();
 }
 
-// ── 2b2b. the facts block hangs into the margin: it must clear the first margin note and not push the text down
+// ── 2b2b. the facts block (lens, date, reading time) hangs into the margin: it must clear the first margin note and not push the text down.
+// The at-a-glance box is part of the header, in the text column under the dek, above the first paragraph or demo
 {
   const p = await mk({ w: 1440, h: 900 });
-  for (const path of ['/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/sola/', '/writing/data-model/', '/ko/writing/the-sheet/', '/ko/writing/palette/']) {
+  for (const path of ['/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/sola/', '/writing/data-model/', '/ko/writing/the-sheet/', '/ko/writing/palette/', '/ko/writing/sola/']) {
     await p.goto(B + path, { waitUntil: 'networkidle0' });
-    const g = await p.evaluate(() => { const m = document.querySelector('.post .meta'), last = [...m.children].at(-1).getBoundingClientRect(), d = document.querySelector('.post .dek').getBoundingClientRect(), nx = document.querySelector('.post .phead').nextElementSibling, pr = nx.getBoundingClientRect(), sn = document.querySelector('.sn');
-      return { metaB: Math.round(last.bottom), snT: sn ? Math.round(sn.getBoundingClientRect().top) : null, gap: Math.round(pr.top - d.bottom), wide: nx.matches('.wide'), nextT: Math.round(pr.top) }; });
+    const g = await p.evaluate(() => { const m = document.querySelector('.post .meta'), last = [...m.children].at(-1).getBoundingClientRect(), d = document.querySelector('.post .dek').getBoundingClientRect(), nx = document.querySelector('.post .phead').nextElementSibling, pr = nx.getBoundingClientRect(), sn = document.querySelector('.sn'), a = document.querySelector('.post .atg')?.getBoundingClientRect(), hb = a ? a.bottom : d.bottom;
+      return { metaB: Math.round(last.bottom), metaL: Math.round(m.getBoundingClientRect().left), snT: sn ? Math.round(sn.getBoundingClientRect().top) : null, gap: Math.round(pr.top - hb), wide: nx.matches('.wide'), nextT: Math.round(pr.top), atg: a ? { l: Math.round(a.left), r: Math.round(a.right), t: Math.round(a.top), b: Math.round(a.bottom), dekL: Math.round(d.left), dekB: Math.round(d.bottom) } : null }; });
     ok(`1440 ${path}: facts clear the first margin note`, g.snT === null || g.snT > g.metaB + 16, JSON.stringify(g));
-    ok(`1440 ${path}: what follows starts right under the dek`, g.gap < 120, JSON.stringify(g));
+    ok(`1440 ${path}: what follows starts right under the header`, g.gap < 120, JSON.stringify(g));
     ok(`1440 ${path}: facts never run into a full-width demo`, !g.wide || g.metaB < g.nextT, JSON.stringify(g));
+    if (g.atg) ok(`1440 ${path}: at a glance is in the text column under the dek, above what follows, clear of the margin facts`, Math.abs(g.atg.l - g.atg.dekL) <= 1 && g.atg.r <= g.metaL && g.atg.t > g.atg.dekB && g.atg.b < g.nextT, JSON.stringify(g));
+  }
+  await p.close();
+}
+{
+  const p = await mk({ w: 390, h: 844 });
+  for (const path of ['/writing/sola/', '/writing/the-sheet/']) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const g = await p.evaluate(() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(), d = r('.post .dek'), m = r('.post .meta'), a = r('.post .atg'), nx = document.querySelector('.post .phead').nextElementSibling.getBoundingClientRect(), g = document.querySelector('.post .glance');
+      return a ? { l: Math.round(a.left), dekL: Math.round(d.left), t: Math.round(a.top), metaB: Math.round(m.bottom), b: Math.round(a.bottom), nextT: Math.round(nx.top), rows: g ? g.querySelectorAll('dt').length : 0, sw: document.documentElement.scrollWidth } : null; });
+    ok(`390 ${path}: at a glance stacks under the dek and the facts, above what follows`, !!g && Math.abs(g.l - g.dekL) <= 1 && g.t > g.metaB && g.b < g.nextT && g.rows >= 3 && g.sw <= 390, JSON.stringify(g));
   }
   await p.close();
 }
@@ -520,7 +533,9 @@ for (const w of [1200, 1440]) {
       const L = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
       return { n: imgs.length, loaded: imgs.every((i) => i.complete && i.naturalWidth > 0), srcs: imgs.map((i) => i.getAttribute('src')), h1: L('.cs h1'), dek: L('.cs .dek'), tldr: L('.cs .tldr'), h2: L('.cs .body h2'), p: L('.cs .body p:not(.tldr)'), fig: L('.cs .body .fig') };
     });
-    ok(`screens ${lang || '/'}: the case study has 4 real screens, all loaded, in its language`, cs.n === 4 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
+    const film = await p.evaluate(async () => { const v = document.querySelector('.cs video.film'); v.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 1800)); return { t: +v.currentTime.toFixed(2), paused: v.paused, label: (v.getAttribute('aria-label') || '').length, w: v.videoWidth }; });
+    ok(`screens ${lang || '/'}: the case study opens with Baze's film, playing while on screen`, film.t > .3 && !film.paused && film.label > 40 && film.w === 1280, JSON.stringify(film));
+    ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study body lines up with the title`, [cs.dek, cs.tldr, cs.h2, cs.p, cs.fig].filter((x) => x !== null).every((x) => Math.abs(x - cs.h1) <= 2), JSON.stringify(cs));
     await p.close();
   }

@@ -230,13 +230,13 @@ export function cardContent(el: HTMLElement) {
   const D = data(), L = client(), C = L.card;
   const ext = (label: string, href: string) => `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>`;
   const job = (k: string, host: string, extra = '') => { const j = D.jobs.find((x: any) => x.card === k); return j ? `<p><b>${j.company}</b>, ${j.where} · ${j.years}</p><p>${j.role}. ${j.line}</p>${extra}<p class="acts">${ext(host, j.url)}</p>` : ''; };
-  // real screen recordings (mindlogic.ai's own), 600x450, in public/v/
+  // real footage, 600x450 (or 16:9 when wide), in public/v/: Baze's own promo film, mindlogic.ai's recordings, MongoDB's chatbot demo
   const vid = (n: string, wide = false) => `<video class="vid${wide ? ' wide' : ''}" src="/v/${n}.mp4" poster="/v/${n}.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>`;
   const read = readAll();
   const readLine = (p: any) => { const f = read[p.s] || 0; return `<p class="rd">${moonIcon(f)}<span>${f >= .99 ? L.readDone : f > 0 ? L.readPart(Math.round(f * 100), Math.max(1, Math.round(p.m * (1 - f)))) : L.mins(p.m)}</span></p>`; };
   const RICH: Record<string, () => string> = {
-    baze: () => vid('baze-pick') + C.baze(D),
-    case: () => vid('baze-make') + C.caseText,
+    baze: () => vid('baze-80') + C.baze(D),
+    case: () => vid('baze-agent', true) + C.caseText,
     mindlogic: () => vid('informe-call') + C.mindlogic(D),
     mongodb: () => vid('mongodb-chat', true) + job('mongodb', 'mongodb.com', `<p class="faint">${C.mongodbClip}</p>`),
     deloitte: () => job('deloitte', 'deloittedigital.com'),

@@ -283,8 +283,9 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .cs .body .fig{grid-column:1 / -1;margin:var(--s-48) 0}
 .cs .body .fig.narrow{grid-column:1}
 /* real screens from baze.co (public/work/baze/) */
-.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r-md)}
-[data-theme=dark] .shot img{filter:brightness(.86)}
+.shot img,.shot video{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r-md)}
+.shot video{aspect-ratio:16/9;background:var(--frame)}
+[data-theme=dark] .shot img,[data-theme=dark] .shot video{filter:brightness(.86)}
 .fig.shot.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16)}
 .fig.shot.two figcaption{grid-column:1 / -1;margin-top:0}
 .proj .shot{display:block}
@@ -327,26 +328,27 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .post .meta{color:var(--faint);font-size:var(--t-sm);line-height:var(--lh-ui);margin-top:var(--s-16)}
 .post .meta i{font-style:normal}
 .post .tried{color:var(--soft);margin-top:var(--s-8)}
-/* at a glance: the facts behind the piece (what I built, my part, team, time) and its key links */
-.glance{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s-4) var(--s-16);margin-top:var(--s-16);padding-top:var(--s-12);border-top:1px solid var(--rule);max-width:640px}
+/* at a glance: the facts behind the piece (what I built, my part, team, time) and its key links.
+   Part of the header: in the text column right under the dek at every width, label faint, fact soft */
+.atg{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint);margin-top:var(--s-24);max-width:640px}
+.atg i{font-style:normal}
+.glance{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s-4) var(--s-16);padding-top:var(--s-12);border-top:1px solid var(--rule)}
 .glance div{display:contents}
 .glance dt{color:var(--faint)}
 .glance dd{color:var(--soft)}
 .keyl{margin-top:var(--s-12);color:var(--faint)}
 .keyl a{color:var(--soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em}
-/* wide screens: the title runs across, the dek takes the text column and the facts sit beside it in the margin, one per line */
+/* wide screens: the title runs across, the dek and the at-a-glance box take the text column, and lens/date/reading time sit beside the dek in the margin, one per line */
 @media (min-width:1200px){
   .phead{display:grid;grid-template-columns:640px var(--margin);width:calc(100% + var(--margin))}
-  .phead>:not(.dek,.meta){grid-column:1/-1}
+  .phead>:not(.dek,.meta,.atg){grid-column:1/-1}
   .phead .ptitle{width:auto;max-width:none} /* the grid already spans the margin */
   .post .dek{grid-column:1}
+  .atg{grid-column:1;margin-top:var(--s-32)}
   /* height 0: the block hangs down into the margin beside the opening paragraphs instead of pushing them down */
   .post .meta{grid-column:2;grid-row:3;align-self:start;height:0;overflow:visible;margin-top:calc(var(--s-20) + .6em);padding-left:var(--s-48)}
   .post .meta i{display:none}.post .meta :is(span,time){display:block}
   .post .tried{margin-top:var(--s-16)}
-  .glance{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--s-20)}
-  .glance dd{margin-bottom:var(--s-8)}
-  .post .meta .keyl i{display:inline}
 }
 /* big screens: posts get a wider block, so the margin column and the figures grow; the text column stays 640 */
 @media (min-width:1600px){

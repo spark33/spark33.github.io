@@ -55,6 +55,7 @@ export const UI = {
     hero: ['Interfaces I’ve worked on: Baze, and MongoDB’s docs chatbot.', 'Baze case study'],
     // real screens, from baze.co (public/work/baze/)
     shot: {
+      film: ['From Baze’s product film: pick any model, or hand Super Agent the whole job, from a trip plan to an app, a video or a deck.', 'Clips from Baze’s product film: the model picker; Super Agent turning one request into a Kilimanjaro trip plan; vibe coding building a budget dashboard, then recolouring it; an image becoming a video; slides made from an uploaded file.'],
       picker: ['One account, every major model: the model picker in Baze.', 'Baze’s model picker: Super Agent at the top, then every model grouped by provider: OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek and more.'],
       agent: ['Super Agent: one request instead of four. It searches, makes the video and the deck, and picks the model for each step.'],
       oneRequest: 'Four separate requests (search, image, compare, PPT) beside one request that runs them all, for fewer credits.',
@@ -107,6 +108,7 @@ export const UI = {
     figcap: 'FactChat이 Baze로 바뀌는 과정을 다시 그려 봤어요.',
     hero: ['제가 만든 인터페이스예요. Baze와 MongoDB 문서 챗봇.', 'Baze 케이스 스터디'],
     shot: {
+      film: ['Baze 소개 영상에서 가져왔어요. 모델을 골라 쓰거나, 여행 계획부터 앱, 영상, 슬라이드까지 Super Agent에게 통째로 맡길 수 있어요.', 'Baze 소개 영상의 장면들. 모델 선택 메뉴, 요청 한 번으로 킬리만자로 여행 계획을 짜는 Super Agent, 예산 대시보드를 만들고 색을 바꾸는 바이브 코딩, 영상이 되는 이미지, 올린 파일로 만든 슬라이드.'],
       picker: ['계정 하나에 주요 모델이 다 있어요. Baze의 모델 선택 메뉴예요.', 'Baze 모델 선택 메뉴. 맨 위에 Super Agent가 있고, 그 아래로 OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek 등 회사별 모델이 모여 있어요.'],
       agent: ['Super Agent는 요청 네 번을 한 번으로 줄여요. 검색하고 영상과 PPT를 만들면서 단계마다 맞는 모델을 알아서 골라요.'],
       oneRequest: '검색, 이미지, 비교, PPT를 네 번 따로 요청할 때와 한 번에 요청할 때를 나란히 놓은 화면. 한 번에 하면 크레딧도 덜 들어요.',
@@ -142,7 +144,7 @@ export const CLIENT = {
     copySection: 'Copy a link to this section', copySectionAria: (t: string) => `Copy a link to “${t}”`,
     themeTo: (dark: boolean) => `Switch to ${dark ? 'dark' : 'light'} mode`,
     copyX: (x: string) => `Copy ${x}`,
-    newTab: (host: string) => `${host} ↗ opens in a new tab`,
+    newTab: (host: string) => `${host} ↗`,
     jump: 'Jump to this section', jumpTo: (x: string) => `Jump to ${x}`,
     mins: (m: number) => `${m} min read`, readDone: 'You’ve read this', readPart: (pct: number, left: number) => `${pct}% read · ${left} min left`,
     seoulNow: (t: string, st: string) => `It’s ${t} in Seoul, ${({ asleep: 'so I’m asleep. I’ll see it in the morning.', up: 'so I’m just up.', work: 'so I’m probably at work.', weekend: 'and it’s the weekend.', off: 'so I’m done with work.' } as Record<string, string>)[st]}`,
@@ -157,7 +159,7 @@ export const CLIENT = {
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
       writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now. The moon fills as you read.</p>`,
-      mongodbClip: 'Above: MongoDB’s docs chatbot in 2023, built on that library.',
+      mongodbClip: 'Above: MongoDB’s docs chatbot in 2023, built on lg-chat.',
     },
   },
   ko: {
@@ -169,7 +171,7 @@ export const CLIENT = {
     copySection: '이 섹션의 링크 복사', copySectionAria: (t: string) => `“${t}” 섹션의 링크 복사`,
     themeTo: (dark: boolean) => `${dark ? '다크' : '라이트'} 모드로 바꾸기`,
     copyX: (x: string) => `${x} 복사`,
-    newTab: (host: string) => `${host} ↗ 새 탭에서 열려요`,
+    newTab: (host: string) => `${host} ↗`,
     jump: '이 섹션으로 이동', jumpTo: (x: string) => `‘${x}’${ro(x)} 이동`,
     mins: (m: number) => `${m}분 분량`, readDone: '다 읽은 글', readPart: (pct: number, left: number) => `${pct}% 읽음 · ${left}분 남음`,
     seoulNow: (t: string, st: string) => `서울은 지금 ${t}, ${({ asleep: '자고 있을 시간이에요. 아침에 볼게요.', up: '막 일어났을 시간이에요.', work: '일하고 있을 시간이에요.', weekend: '주말이에요.', off: '퇴근했을 시간이에요.' } as Record<string, string>)[st]}`,
@@ -184,7 +186,7 @@ export const CLIENT = {
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
       writing: (n: number) => `<p><b>글.</b> 모두 ${n}편, 아직은 전부 초고예요. 읽을수록 달이 차요.</p>`,
-      mongodbClip: '위 영상: 이 라이브러리로 만든 2023년 MongoDB 문서 챗봇.',
+      mongodbClip: '위 영상: lg-chat으로 만든 2023년 MongoDB 문서 챗봇.',
     },
   },
 };
