@@ -52,7 +52,7 @@ export const UI = {
     bet: 'The bet', call: 'The call', result: 'The result',
     moreIn: (links: string) => `More in ${links}.`, and: ' and ',
     figcap: 'The rename, performed: FactChat becomes Baze.',
-    hero: ['Baze, the product I lead.', 'Case study'],
+    hero: ['Interfaces I’ve worked on: Baze, and MongoDB’s docs chatbot.', 'Baze case study'],
     // real screens, from baze.co (public/work/baze/)
     shot: {
       picker: ['One account, every major model: the model picker in Baze.', 'Baze’s model picker: Super Agent at the top, then every model grouped by provider: OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek and more.'],
@@ -105,7 +105,7 @@ export const UI = {
     bet: '무엇에 걸었나', call: '가장 어려웠던 결정', result: '결과',
     moreIn: (links: string) => `관련 글: ${links}.`, and: ', ',
     figcap: 'FactChat이 Baze로 바뀌는 과정을 다시 그려 봤어요.',
-    hero: ['제가 이끄는 제품, Baze예요.', '케이스 스터디'],
+    hero: ['제가 만든 인터페이스예요. Baze와 MongoDB 문서 챗봇.', 'Baze 케이스 스터디'],
     shot: {
       picker: ['계정 하나에 주요 모델이 다 있어요. Baze의 모델 선택 메뉴예요.', 'Baze 모델 선택 메뉴. 맨 위에 Super Agent가 있고, 그 아래로 OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek 등 회사별 모델이 모여 있어요.'],
       agent: ['Super Agent는 요청 네 번을 한 번으로 줄여요. 검색하고 영상과 PPT를 만들면서 단계마다 맞는 모델을 알아서 골라요.'],
