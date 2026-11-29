@@ -1,5 +1,5 @@
 ---
-// Home: a short hello, the writing (the main thing), where I've worked, what I'm working on now, about.
+// Home: a short hello, the hero wall, the writing (the main thing), where I've worked, about.
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
 import Base from '../layouts/Base.astro';
@@ -12,7 +12,7 @@ import { assertReady } from '../lib/launch';
 import { UI, loc, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang], { EXPERIENCE, EDUCATION, BAZE } = forLang(lang);
+const t = UI[lang], { EXPERIENCE, EDUCATION } = forLang(lang);
 const posts = await getPosts(lang);
 await assertReady(); // going live fails while anything shown is still a placeholder
 const ext = 'target="_blank" rel="noopener"';
@@ -55,14 +55,6 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       ))}
     </tbody>
   </table>
-
-  <h2 class="sec" id="now" data-where={t.now[0]} data-desc={t.now[1]}>{t.now[0]}</h2>
-  <div class="work">
-    <article class="proj">
-      <div class="head"><b><a href={loc('/work/baze/', lang)} data-card="case">{BAZE.title}</a></b><p>{BAZE.blurb}</p><a href={loc('/work/baze/', lang)} data-card="case">{t.caseStudy}</a></div>
-      <a class="shot" href={loc('/work/baze/', lang)} data-card="case"><img src="/work/baze/picker.webp" width="1658" height="960" alt={t.shot.picker[1]} loading="lazy" decoding="async" /></a>
-    </article>
-  </div>
 
   <section class="about" id="about">
     <h2 class="sec" data-where={t.about[0]} data-desc={t.about[1]}>{t.about[0]}</h2>
