@@ -35,6 +35,9 @@ export const PERSON = {
   email: EMAIL_IS_REAL ? EMAIL : undefined,
 };
 export const SITE_DESCRIPTION = 'Sean Park leads product for Baze at Mindlogic in Seoul, and writes about building AI products: attention, trust, data models and teams.';
+// The same, for /ko/ (meta and og/twitter descriptions, the home page's JSON-LD). Korean search and KakaoTalk previews show this.
+export const SITE_DESCRIPTION_KO = '서울 마인드로직에서 베이즈 프로덕트를 이끄는 박상현의 사이트예요. AI 제품을 만들며 생각한 주의력, 신뢰, 데이터 모델, 팀 이야기를 써요.';
+export const siteDescription = (lang: 'en' | 'ko' = 'en') => (lang === 'ko' ? SITE_DESCRIPTION_KO : SITE_DESCRIPTION);
 
 export const LINKS = {
   mindlogic: 'https://mindlogic.ai',

@@ -5,8 +5,8 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Analytics from '../components/Analytics.astro';
-import { UNDER_CONSTRUCTION, PREVIEW_HASH, EMAIL, LINKS, PERSON, SITE_DESCRIPTION, forLang, isPh } from '../data/site';
-import { OG_IMAGE } from '../lib/seo';
+import { UNDER_CONSTRUCTION, PREVIEW_HASH, EMAIL, LINKS, PERSON, siteDescription, forLang, isPh } from '../data/site';
+import { ogImage } from '../lib/seo';
 import { getPosts, pieceMeta, readMins } from '../lib/posts';
 import { UI, CLIENT, loc, strip, other, type Lang } from '../i18n';
 
@@ -19,10 +19,10 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const t = UI[lang];
-const { title = t.title, description = SITE_DESCRIPTION, page = 'home',
+const { title = t.title, description = siteDescription(lang), page = 'home',
   type = 'website', noindex = false, jsonLd, published, updated, section, keywords = [], hangul = '' } = Astro.props;
 const hanText = encodeURIComponent([...new Set('한지' + hangul)].join(''));
-const og = { ...OG_IMAGE, ...Astro.props.image };
+const og = { ...ogImage(lang), ...Astro.props.image };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // the same page in each language (hreflang), and the 한/EN switch in the rail
 const path = strip(Astro.url.pathname), alt = loc(path, other(lang));

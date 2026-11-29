@@ -41,4 +41,10 @@ for (const [lang, L] of Object.entries(LANGS)) {
     console.log(out.replace(root + '/', ''), d.title);
   }
 }
+// The site card for /ko/ pages (public/og.png's Korean twin), from a static page.
+await page.goto('file://' + path.join(root, 'scripts/og-ko.html'), { waitUntil: 'load', timeout: 60000 });
+await page.evaluate(async () => { await document.fonts.ready; });
+await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+await page.screenshot({ path: path.join(root, 'public/og-ko.png'), type: 'png' });
+console.log('public/og-ko.png');
 await browser.close();

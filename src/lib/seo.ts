@@ -2,13 +2,17 @@
 // One entity graph with stable @ids (#sean, #website, #mindlogic, #baze) so Google, Bing and
 // AI crawlers resolve every page to the same Sean Park.
 import type { CollectionEntry } from 'astro:content';
-import { UNDER_CONSTRUCTION, PERSON, SITE_DESCRIPTION, LINKS, BAZE, forLang } from '../data/site';
+import { UNDER_CONSTRUCTION, PERSON, SITE_DESCRIPTION, LINKS, BAZE, forLang, siteDescription } from '../data/site';
 import type { Piece } from './posts';
 import { UI, loc, type Lang } from '../i18n';
 
 export const SITE = 'https://seanpark.page';
 export const abs = (path: string) => new URL(path, SITE).href;
 export const OG_IMAGE = { url: abs('/og.png'), width: 1200, height: 630, alt: 'Sean Park: product lead at Mindlogic, Seoul. Writing about building AI products.' };
+/** The site card in a language: /ko/ pages share public/og-ko.png (scripts/og-ko.html, rendered by scripts/og.mjs). */
+export const ogImage = (lang: Lang = 'en') => (lang === 'ko'
+  ? { ...OG_IMAGE, url: abs('/og-ko.png'), alt: '박상현: 서울 마인드로직 프로덕트 리드. AI 제품을 만드는 일에 관해 써요.' }
+  : OG_IMAGE);
 /** Each piece's own share image (public/og/, made by scripts/og.mjs): its title on the site's paper. A piece not
  *  translated yet uses the English card on /ko/ too. */
 export const postOg = (id: string, lang: Lang, fallback = false) => abs(`/og/${lang === 'ko' && !fallback ? 'ko/' : ''}${id}.jpg`);
@@ -52,7 +56,7 @@ const graph = (...nodes: object[]) => ({ '@context': 'https://schema.org', '@gra
 
 // Each page's node is in its own language (Korean pages live under /ko/); the people and companies are shared.
 export const homeLd = (posts: Piece[], lang: Lang = 'en') => graph({
-  '@type': 'ProfilePage', '@id': abs(loc('/#page', lang)), url: abs(loc('/', lang)), name: UI[lang].name, description: SITE_DESCRIPTION,
+  '@type': 'ProfilePage', '@id': abs(loc('/#page', lang)), url: abs(loc('/', lang)), name: UI[lang].name, description: siteDescription(lang),
   inLanguage: lang, isPartOf: { '@id': ID.site }, mainEntity: { '@id': ID.sean }, about: { '@id': ID.sean },
   hasPart: posts.filter((p) => isPublished(p.en)).map((p) => ({ '@id': abs(loc(`/writing/${p.id}/#article`, lang)) })),
 }, baze);
@@ -60,7 +64,7 @@ export const homeLd = (posts: Piece[], lang: Lang = 'en') => graph({
 export const caseLd = (lang: Lang = 'en') => graph(baze, {
   '@type': 'Article', '@id': abs(loc('/work/baze/#article', lang)), url: abs(loc('/work/baze/', lang)), mainEntityOfPage: abs(loc('/work/baze/', lang)),
   headline: `Baze: ${UI[lang].caseStudy}`, description: forLang(lang).BAZE.blurb, about: { '@id': ID.baze },
-  author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: OG_IMAGE.url, inLanguage: lang,
+  author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: ogImage(lang).url, inLanguage: lang,
 }, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].worked[0], loc('/#work', lang)], ['Baze', loc('/work/baze/', lang)]]));
 
 export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en') => {

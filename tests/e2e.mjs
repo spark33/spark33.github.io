@@ -403,7 +403,7 @@ for (const w of [1200, 1440]) {
   ok('every internal link resolves (incl. #anchors)', bad.length === 0, bad.join(', '));
   const ext = [...hrefs].filter((h) => !h.startsWith(B) && !h.startsWith('mailto:'));
   console.log('external links: ' + ext.join(' '));
-  for (const ep of ['/robots.txt', '/sitemap.xml', '/rss.xml', '/llms.txt', '/llms-full.txt', '/og.png', '/favicon.svg']) {
+  for (const ep of ['/robots.txt', '/sitemap.xml', '/rss.xml', '/llms.txt', '/llms-full.txt', '/og.png', '/og-ko.png', '/favicon.svg']) {
     const r = await fetch(B + ep); ok(`endpoint ${ep}`, r.status === 200, String(r.status));
   }
   for (const ep of ['/sitemap.xml', '/rss.xml']) {
@@ -558,6 +558,13 @@ for (const w of [1200, 1440]) {
   }
   await p.goto(B + '/', { waitUntil: 'networkidle0' });
   ok('share card: home keeps the site card', (await p.evaluate(() => document.querySelector('meta[property="og:image"]').content)).endsWith('/og.png'));
+  // /ko/ pages describe themselves in Korean to search and link previews (meta, og, twitter, JSON-LD) and share the Korean card
+  for (const path of ['/ko/', '/ko/work/baze/']) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const k = await p.evaluate(() => { const c = (s) => document.querySelector(s)?.content || ''; const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find((n) => /ProfilePage|Article/.test(n['@type'])); return { d: c('meta[name=description]'), og: c('meta[property="og:description"]'), tw: c('meta[name="twitter:description"]'), alt: c('meta[property="og:image:alt"]'), twAlt: c('meta[name="twitter:image:alt"]'), img: c('meta[property="og:image"]'), ld: ld?.description || '' }; });
+    const ko = (s) => /[가-힣]/.test(s);
+    ok(`ko meta ${path}: description, og, twitter, image alt and JSON-LD are Korean; Korean site card`, [k.d, k.og, k.tw, k.alt, k.twAlt, k.ld].every(ko) && k.img.endsWith('/og-ko.png'), JSON.stringify(k));
+  }
   await p.close();
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
     const s = await mk({ w, h, mobile });
