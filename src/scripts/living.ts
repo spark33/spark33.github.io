@@ -1,6 +1,6 @@
 // Living titles: see components/LivingTitles.astro (the list) and the piece's own title (pages/writing/[slug].astro).
 // A host (.lhost, data-s = slug) gets .on while it performs; ENACT runs the slug's performance.
-import { T, RM, phaseNow, moonPath, everyPage, onLeave } from './site';
+import { T, EASE, RM, phaseNow, moonPath, everyPage, onLeave } from './site';
 import { client } from '../i18n';
 
 const nextSola = () => {
@@ -23,7 +23,95 @@ const conn = (el: HTMLElement) => { // the "has many" line between the two entit
   svg.innerHTML = `<path d="M${ax} ${ay}C${ax} ${top},${bx} ${top},${bx} ${by}"/><text x="${(ax + bx) / 2}" y="${top + 4}" text-anchor="middle">${client().hasMany}</text>`; el.append(svg);
   const path = svg.querySelector('path')!; path.style.setProperty('--len', String(path.getTotalLength()));
 };
+
+// ── titles that show the work. Their floats live inside .lt and are placed against the host (the list row or the
+// piece's h1): one row of them above the title's first line, at their word's x, never wider than the host.
+const after = (el: any, ms: number, f: () => void) => (el._tt ||= []).push(window.setTimeout(f, ms));
+const halt = (el: any) => { (el._tt || []).forEach(clearTimeout); el._tt = []; };
+const fadeIn = (el: HTMLElement) => { if (!RM()) el.animate([{ opacity: 0, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], { duration: T.move, easing: EASE }); };
+// put a float above the first line of the title, left edge at x (kept inside the host); returns the x it got
+const lift = (h: HTMLElement, f: HTMLElement, x: number) => {
+  const r = h.getBoundingClientRect(), top = h.querySelector('.lt')!.getBoundingClientRect().top - r.top;
+  const l = Math.max(0, Math.min(x, r.width - f.offsetWidth));
+  f.style.left = l + 'px'; f.style.top = top - f.offsetHeight - 3 + 'px'; return l;
+};
+const xOf = (h: HTMLElement, w: Element) => w.getClientRects()[0].left - h.getBoundingClientRect().left;
+// a pill whose text changes: the width eases to the new text instead of jumping
+const say = (p: HTMLElement, s: string, anim = true) => {
+  const tx = p.querySelector<HTMLElement>('.tx')!, from = p.offsetWidth; p.style.width = ''; tx.textContent = s; const to = p.offsetWidth;
+  if (anim && !RM()) { p.style.width = from + 'px'; void p.offsetWidth; fadeIn(tx); }
+  p.style.width = to + 'px';
+};
+// size a pill for the widest of the texts it will say, so where it's placed holds for all of them
+const widest = (p: HTMLElement, all: string[]) => { let w = 0, best = all[0]; for (const t of all) { say(p, t, false); if (p.offsetWidth > w) { w = p.offsetWidth; best = t; } } say(p, best, false); return best; };
+const strike = (h: HTMLElement, on: boolean) => { // a hand-drawn line through the word that was replaced
+  h.querySelector(':scope>.strike')?.remove(); if (!on) return;
+  const r = h.getBoundingClientRect(), j = h.querySelector('.jira')!.getClientRects()[0], x0 = j.left - r.left - 1, x1 = j.right - r.left + 1, y = j.top - r.top + j.height * .56, w = x1 - x0;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'strike'); svg.setAttribute('width', String(r.width)); svg.setAttribute('height', String(r.height)); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = `<path d="M${x0} ${y + 1.6}C${x0 + w * .3} ${y - .4},${x0 + w * .62} ${y + 1.2},${x1} ${y - 1.8}"/>`; h.append(svg);
+  const p = svg.querySelector('path')!; p.style.setProperty('--len', String(Math.ceil(p.getTotalLength()) + 1));
+};
+const STEPS = { en: ['PR opened', 'merged to dev', 'on main'], ko: ['진행 중', 'dev 머지', '완료'] }; // the statuses GitHub moves a task through (the piece's flow figure)
+const PAL = [['mint', '#45EC88'], ['blue', '#1751D0'], ['coral', '#DA483E']];
+// a Korean page can still show an English title (a piece not translated yet): its floats stay English too
+const isKo = (h: HTMLElement) => document.documentElement.lang === 'ko' && !h.closest('[lang=en]') && !h.querySelector('.lt[lang=en]');
+const nextIn = () => nextSola().replace(/^sola · 09:17 · /, '');
+
 const ENACT: Record<string, (el: any, on: boolean) => void> = {
+  // the-sheet: Jira is struck, the board is a spreadsheet cell, and the cell's value changes itself, GitHub as its editor
+  'the-sheet'(el, on) {
+    halt(el); el.classList.remove('drawn', 'sel', 'val'); strike(el, on); if (!on) return;
+    const tag = el.querySelector('.cv'), st = STEPS[isKo(el) ? 'ko' : 'en'];
+    widest(tag, st); lift(el, tag, xOf(el, el.querySelector('.cell')) - 2); // placed for its widest status, on the cell's left edge
+    void el.offsetWidth;
+    if (RM()) { say(tag, st[2], false); return el.classList.add('drawn', 'sel', 'val'); }
+    say(tag, st[0], false);
+    after(el, 40, () => el.classList.add('drawn')); after(el, 40 + T.reveal + 60, () => el.classList.add('sel'));
+    const t = 40 + T.reveal + 260; after(el, t, () => el.classList.add('val')); after(el, t + 700, () => say(tag, st[1])); after(el, t + 1400, () => say(tag, st[2]));
+  },
+  // palette: one swatch through the palette's real history (2023 mint, FactChat blue, Baze coral), the real screen from
+  // each step beside it, and the tinted words change with it
+  palette(el, on) {
+    halt(el); const sw = el.querySelector('.swt'), th = el.querySelector('.thumb'), imgs = [...th.querySelectorAll('img')] as HTMLImageElement[], names = client().pal;
+    th.classList.remove('ok'); if (!on) return after(el, T.move + 40, () => th.classList.remove('sh'));
+    const step = (i: number) => { el.dataset.c = PAL[i][0]; sw.querySelector('.hex').textContent = PAL[i][1]; sw.querySelector('.nm').textContent = names[i]; imgs.forEach((m, k) => m.classList.toggle('cur', k === i)); };
+    imgs.forEach((m) => { if (!m.getAttribute('src')) m.src = m.dataset.src!; }); // fetched the first time it performs
+    let ww = 0, wi = 0; PAL.forEach((_, i) => { step(i); if (sw.offsetWidth > ww) { ww = sw.offsetWidth; wi = i; } });
+    step(wi); lift(el, sw, xOf(el, el.querySelector('.tok'))); step(0); // placed for its widest name
+    // the screen goes where there's room without covering anything: beside the title on a piece; in Keep reading, under
+    // the date in the meta column if the row is tall enough. Home (dates in the pane) and phones: the swatch and the words alone
+    const r = el.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(el.querySelector('.lt'));
+    const ink = Math.max(...[...rg.getClientRects()].map((q) => q.right)) - r.left, m = el.querySelector(':scope .m') as HTMLElement | null;
+    let w = 0, x = 0, y = 0;
+    if (m) {
+      const mr = m.getBoundingClientRect();
+      if (mr.width && mr.left - r.left > ink + 24) { x = mr.left - r.left; y = mr.bottom - r.top + 12; w = Math.min(200, r.right - mr.left, (r.height - 8 - y) * 1.6); }
+    } else {
+      const from = Math.max(ink, sw.offsetLeft + sw.offsetWidth) + 24; w = Math.min(200, r.width - from, r.height * 1.6); x = r.width - w; y = (r.height - w / 1.6) / 2;
+    }
+    th.classList.toggle('sh', w >= 120);
+    if (w >= 120) { th.style.width = w + 'px'; th.style.left = x + 'px'; th.style.top = y + 'px'; th.classList.add('ok'); }
+    if (RM()) return step(2);
+    after(el, 700, () => step(1)); after(el, 1400, () => step(2));
+  },
+  // redesign-skill: the agent at work. One status line reads each source (its chip settles in beside it, where there's
+  // room), then counts the variants and pages it draws while "redesigns a UI" inks in, and ends on what the pass took
+  'redesign-skill'(el, on) {
+    halt(el); const st = el.querySelector('.stat'), ci = el.querySelector('.cites'), cs = [...ci.querySelectorAll('span')], C = client();
+    cs.forEach((c) => c.classList.remove('in')); st.classList.remove('in'); el.classList.remove('wait'); if (!on) return;
+    const src = cs.map((c) => c.textContent!), wide = C.rsDraw(20, 7);
+    widest(st, [wide, C.rsEnd, ...src.map(C.rsRead)]); ci.classList.remove('no'); // placed for the longest thing it says (in Korean, the ending)
+    const gw = st.offsetWidth + 8 + ci.offsetWidth, room = el.getBoundingClientRect().width;
+    const x = lift(el, st, Math.min(xOf(el, el.querySelector('.rs')), room - (gw <= room ? gw : st.offsetWidth)));
+    ci.classList.toggle('no', gw > room); if (gw <= room) { lift(el, ci, x + st.offsetWidth + 8); }
+    if (RM()) { cs.forEach((c) => c.classList.add('in')); say(st, C.rsEnd, false); return st.classList.add('in'); }
+    el.classList.add('wait'); say(st, C.rsRead(src[0]), false); st.classList.add('in');
+    src.forEach((s, i) => { if (i) after(el, i * 420, () => say(st, C.rsRead(s))); after(el, i * 420 + 280, () => cs[i].classList.add('in')); });
+    const t1 = 1250, tx = st.querySelector('.tx');
+    after(el, t1, () => { say(st, wide); tx.textContent = C.rsDraw(1, 1); }); after(el, t1 + 150, () => el.classList.remove('wait'));
+    for (let n = 2; n <= 20; n++) after(el, t1 + 200 + (n - 2) * 35, () => (tx.textContent = C.rsDraw(n, Math.ceil((n * 7) / 20))));
+    after(el, t1 + 200 + 18 * 35 + 170, () => say(st, C.rsEnd));
+  },
   attention(el, on) {
     const lt = el.querySelector('.lt'), ws = [...lt.querySelectorAll('.w')]; clearInterval(el._t); lt.classList.toggle('sweep', on && !RM()); ws.forEach((w) => w.classList.remove('lit'));
     if (!on || RM()) return; let i = 0; const tick = () => { ws.forEach((w, k) => w.classList.toggle('lit', k === i || k === i + 1)); i = (i + 1) % (ws.length + 1); }; tick(); el._t = setInterval(tick, 420);
@@ -38,7 +126,24 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
     cs.forEach((c) => { c.style.transition = 'none'; c.style.translate = `${(Math.random() - .5) * 1.1}em ${(Math.random() - .5) * 1.2}em`; c.style.opacity = '.35'; }); void el.offsetWidth;
     cs.forEach((c, i) => { c.style.transition = `translate var(--t-reveal) var(--ease-out) ${i * 40}ms,opacity var(--t-reveal) var(--ease-out) ${i * 40}ms`; c.style.translate = '0 0'; c.style.opacity = '1'; });
   },
-  sola(el, on) { if (on) el.querySelector('.bub').textContent = nextSola(); },
+  // sola: the separate morning pings stack up, fold into the one 09:17 message, which then says when the next one is.
+  // The inbox receipt keeps its own slot beside them (work doesn't merge), where there's room
+  sola(el, on) {
+    halt(el); const stk = el.querySelector('.stk'), pgs = [...stk.querySelectorAll('.pg:not(.mg)')] as HTMLElement[], mg = stk.querySelector('.mg'), rc = el.querySelector('.rcp');
+    [...pgs, mg].forEach((p) => p.classList.remove('d0', 'd1', 'd2', 'gone')); rc.classList.remove('in'); if (!on) return;
+    const morn = mg.dataset.m ||= mg.querySelector('.tx').textContent, live = nextIn();
+    pgs.forEach((p) => (p.style.width = '')); const pw = Math.max(...pgs.map((p) => p.offsetWidth)); pgs.forEach((p) => (p.style.width = pw + 'px')); // one card size
+    say(mg, live, false); const lw = mg.offsetWidth; say(mg, morn, false);
+    stk.style.width = Math.max(pw + 20, lw, mg.offsetWidth) + 'px'; stk.style.height = mg.offsetHeight + 'px';
+    rc.classList.remove('no'); // measured as shown, even if it had no room last time
+    const x = lift(el, stk, xOf(el, el.querySelector('.once'))), room = el.getBoundingClientRect().width, sw = stk.offsetWidth, rw = rc.offsetWidth;
+    if (x >= rw + 12) lift(el, rc, x - rw - 12); else if (x + sw + 12 + rw <= room) lift(el, rc, x + sw + 12); else rc.classList.add('no');
+    if (RM()) { rc.classList.add('in'); say(mg, live, false); return mg.classList.add('d0'); }
+    after(el, 0, () => rc.classList.add('in'));
+    pgs.forEach((p, i) => after(el, 200 + i * 250, () => pgs.slice(0, i + 1).forEach((q, k) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('d' + (i - k)); q.style.translate = `${k * 10}px 0`; })));
+    after(el, 1300, () => { pgs.forEach((q) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('gone'); q.style.translate = ''; }); mg.classList.add('d0'); });
+    after(el, 2100, () => say(mg, live));
+  },
   'this-site'(el, on) { bleed(el.querySelector('.lt'), on); },
 };
 
@@ -50,28 +155,31 @@ everyPage(() => {
   document.querySelectorAll('[data-moon]').forEach((m) => (m.innerHTML = `<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5"/><path d="${moonPath(p, 7.5, 9)}"/></svg>`));
 });
 
-// the list: one row performs at a time
+// the list: one row performs at a time, and nothing in it moves. Home: the pane always shows one piece. The first on
+// load, then whichever row you last pointed at or focused; leaving the list keeps it. Touch: one tap opens the piece
 everyPage(() => {
-  const list = document.querySelector('.livel') as HTMLElement;
+  const wrap = document.querySelector('.livew') as HTMLElement, list = wrap?.querySelector('.livel') as HTMLElement;
   if (!list) return;
+  const rows = [...list.querySelectorAll(':scope>li')] as any[], pane = [...wrap.querySelectorAll('.lpane>.pi')] as HTMLElement[];
+  const select = (li: any) => {
+    if (!pane.length) return;
+    rows.forEach((r) => r.classList.toggle('picked', r === li)); pane.forEach((p) => p.classList.toggle('on', p.dataset.s === li.dataset.s));
+    list.classList.add('met');
+  };
   let cur: any = null;
   const set = (li: any) => {
     if (cur === li) return;
     if (cur) perform(cur, false);
     cur = li; list.classList.toggle('has', !!li);
-    if (li) perform(li, true);
+    if (li) { perform(li, true); select(li); }
   };
-  // while a row opens, the rows below slide: wait for it to settle, then take whatever is under the pointer
-  let lock = 0, px = 0, py = 0;
-  const under = () => { const li = document.elementFromPoint(px, py)?.closest('.livel>li'); if (li) set(li); };
-  const go = (li: any) => { if (performance.now() < lock) return; set(li); lock = performance.now() + T.move + 60; setTimeout(() => { if (list.matches(':hover')) under(); }, T.move + 80); };
-  (list.querySelectorAll(':scope>li') as NodeListOf<any>).forEach((li) => {
-    li.addEventListener('pointermove', (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!li.classList.contains('on')) go(li); });
+  rows.forEach((li) => {
+    li.addEventListener('pointermove', (e: PointerEvent) => { if (e.pointerType === 'mouse' && cur !== li) set(li); });
     li.addEventListener('pointerdown', (e: PointerEvent) => (li._pt = e.pointerType));
-    li.addEventListener('focusin', () => { if (!li._pt || li._pt === 'mouse') set(li); });
-    li.querySelector('a').addEventListener('click', (e: Event) => { const t = li._pt && li._pt !== 'mouse'; li._pt = null; if (t && !li.classList.contains('on')) { e.preventDefault(); set(li); } });
+    li.addEventListener('focusin', () => { if (!li._pt || li._pt === 'mouse') set(li); li._pt = null; });
   });
-  list.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') set(null); });
+  list.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse' && !list.contains(document.activeElement)) set(null); });
+  list.addEventListener('focusout', (e) => { if (!list.contains((e as FocusEvent).relatedTarget as Node) && !list.matches(':hover')) set(null); });
   onLeave(() => set(null));
 });
 

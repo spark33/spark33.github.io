@@ -7,13 +7,16 @@ stage: essay
 updated: 2026-11-26
 keywords: ["AI agent UI redesign", "Jakob's Law", "don't reinvent the wheel UX", "Claude agent skills", "research by information architecture", "red-teaming design variants"]
 tldr: "An agent asked for a redesign will happily reshuffle the same parts. People find familiar patterns easier, so I made mine research what already works, and why, before drawing anything. Pair that with a design system that has hard rules and it goes from an issue to merged code in an afternoon. Real users still decide how much of it you need."
-glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Wrote the brief, caught the steps it skipped, turned them into three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["First pass", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "7 pull requests merged in one afternoon; about half reworked within 48 hours"]]
+glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Wrote the brief, caught the steps it skipped, turned them into three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["First pass", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "About half of them reworked within 48 hours"]]
+figure: ["7", "pull requests merged in one afternoon"]
 links: [["The skill on GitHub", "https://github.com/spark33/spark33.github.io/tree/main/skills/ui-redesign-variants"]]
 ---
 
 Ask an AI agent for a better layout and you'll have one in minutes, with the same parts moved around until something looks fresh. Fresh isn't what you want from a tool people work in. Jakob Nielsen wrote it down in 2000: users spend most of their time on other sites, so they expect yours to work the way those do. So once an agent can draw twenty layouts in twenty minutes, the work is getting it to find out what already works, and why, first.
 
-Our training admin was a fair test: nothing was broken, it just felt messy, and an agent answers that with taste. At 10:52 on a Tuesday in October, I posted in our frontend channel that its screens wasted space. The calendar spent 287 pixels on a title, a month picker and a legend before it showed a single day. Our team runs an internal Claude-based Slack agent that can read our repos, run a headless browser and publish pages. Getting it to look first took two days and three rules.
+Our training admin was a fair test: nothing was broken, it just felt messy, and an agent answers that with taste. At 10:52 on a Tuesday in October, I posted in our frontend channel that its screens wasted space. Our team runs an internal Claude-based Slack agent that can read our repos, run a headless browser and publish pages. Getting it to look first took two days and three rules.
+
+[Screenshot: The training admin calendar as it was, with the 287px above the first day marked: title, month picker, legend.]
 
 ## Every variant names what it copies
 
@@ -29,9 +32,13 @@ The agent captured the real app first and measured it: the calendar grid at 287p
 <figcaption>Where the calendar starts on a 900px screen. The rule from the agent's principles file: everything above the main module fits in 104px.</figcaption>
 </figure>
 
-Then it wrote a foundation before any variant: our existing tokens, a shell copying the real sidebar, mock data shaped like the real types, and a short principles file. One primary module per page. A 56px header and at most one 48px toolbar above it, so 104px in total. Fixed sizes only. One filled button. Colour only carries meaning.
+Then it wrote a foundation before any variant: our existing tokens, a shell copying the real sidebar, mock data shaped like the real types, and a short principles file.
 
-Only then did it fan out parallel sub-agents. Each variant had to name a real product, a concrete layout and the interactions that had to work. The calendar came back as Google Calendar, Notion Calendar with a side rail, and a timeline like Float. Twenty clickable variants across seven pages, each next to a screenshot of the page as it is.
+Only then did it fan out parallel sub-agents. Each variant had to name a real product, a concrete layout and the interactions that had to work.
+
+[Screenshot: The three calendar variants side by side, each labelled with the product it copies: Google Calendar, Notion Calendar with a side rail, a timeline like Float.]
+
+[Screenshot: The variants index the agent published: twenty clickable variants across seven pages, each next to a screenshot of the page as it is.]
 
 The foundation is why twenty prototypes from parallel agents looked like one design system and not twenty opinions. And 287 → 104 meant nobody had to argue about whether it "felt cleaner."
 
@@ -43,8 +50,8 @@ It pulled five personas from the product's planning docs, walked each variant th
 
 - No calendar showed which trainings still needed a lesson plan.
 - The QR code for the day was behind a hover-only icon. That fails on a touch screen at the venue.
-- Billing happens per training and per month, but the tables were per organisation, so you had to open each one to find the work.
-- The shared sidebar had dropped logout, theme and font size. Nobody notices those until they're gone.
+
+[Screenshot: The red-team report: five personas walked through each variant at 1280×800, with the ten gaps listed.]
 
 It built a fourth variant where a page needed one, mostly from the best parts of the others, then gave one recommendation per page.[^1]
 
@@ -54,6 +61,8 @@ That evening I asked it to keep the approach as a skill, `ui-redesign-variants`.
 
 The next day I used the skill on a list page with too many status colours. Three minutes later I had a pull request against the real frontend repo, with every status turned grey. Nobody had looked at alternatives yet.
 
+[Screenshot: The pull request it opened three minutes in, every status turned grey, before anyone had seen alternatives.]
+
 > I didn't want a PR yet. Close that. Show me your usual redesigned prototype designs.
 
 The new variants were fine, but the references felt familiar in the wrong way. They were the products an AI model would name first. So I asked:
@@ -62,7 +71,9 @@ The new variants were fine, but the references felt familiar in the wrong way. T
 
 It answered "only partly." It had picked the references from memory and skipped the red team.
 
-Then it did the research properly, and this is the step I care about most. It wrote the page's information architecture as one line, "a list of things you made, plus a visibility setting, a review status, and favorite and ⋯ menus," and searched for products with *that* IA, not products in the AI space. GitHub's repository list, where visibility is a grey "Public" badge and the only colour is the language dot. Hugging Face Spaces. App Store Connect, where yellow means a process is running and red means you need to act. YouTube Studio. And Shopify Polaris as the counter-example, because it does use coloured badges.
+Then it did the research properly, and this is the step I care about most. It wrote the page's information architecture as one line, "a list of things you made, plus a visibility setting, a review status, and favorite and ⋯ menus," and searched for products with *that* IA, not products in the AI space.
+
+[Screenshot: The reference board from the research, one crop per product showing how it marks visibility and status: GitHub's repository list, Hugging Face Spaces, App Store Connect, YouTube Studio, and Shopify Polaris as the counter-example.]
 
 That research turned up a real bug in our product. One state the owner needed to see wasn't shown to them at all, and every comparable product shows it. Reshuffling our own layout would never have found that. Reading how other products handle the same states did.
 
@@ -80,15 +91,13 @@ The skill is public, rewritten without anything specific to our tools. It works 
 npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 ```
 
-The source and the kit are [on GitHub](https://github.com/spark33/spark33.github.io/tree/main/skills/ui-redesign-variants).
-
 ## Built in an afternoon, cut back in two days
 
 The research decides what a page should be. The design system decides what it's made of.
 
-Ours has components, plus rules an agent can check. The theme fixes the sizes: a 56px header, 32px controls, a 220px sidebar, a type scale of 12, 13, 14, 16 and 20, and corner radii of 6 and 8. The admin also has a short skill that says what was asked for and how to check it.
-
 On that first Tuesday, once the redesign was picked, little was left to decide. A teammate built the chosen variants with the agent that afternoon. Seven pull requests, the first opened at 13:43, all merged by 18:25. Plus 11.4k lines, minus 3.0k. The prototypes used the same tokens as the code, so most of the build was translation.[^4]
+
+[Screenshot: GitHub's list of the seven pull requests, the first opened at 13:43, all merged by 18:25.]
 
 Then people started using it, and about half of it changed within 48 hours.
 
@@ -109,6 +118,8 @@ Then people started using it, and about half of it changed within 48 hours.
 </figure>
 
 Three of the four reworks cut things back. The foundation held; what changed was how much sat on top of it.
+
+[Screenshot: The calendar page before and after, in production, at the same window size.]
 
 The red team had five personas, but personas don't push back. The research told us how each page should work. Only the people using it could tell us how much of it they needed.
 

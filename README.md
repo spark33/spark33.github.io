@@ -17,6 +17,7 @@ To publish: set `UNDER_CONSTRUCTION = false`.
 - `DESIGN.md`: rules for what goes where (start with the rail)
 - `src/data/site.ts`: email, links, experience table, the Baze case-study copy, sola's sample day
 - `src/content/writing/*.md`: the writing. Frontmatter: title (the claim), dek, lens, status, order, tldr, project, specimen
+  A paragraph that starts with `[Screenshot:` (or `Video`, `Diagram`, `Photo`, `Chart`) is a visual still to supply, shown as an empty frame; see DESIGN.md
 - `src/components/LivingTitles.astro` + `src/scripts/living.ts`: titles that act out their key words
 - `src/components/WorkReel.astro`: the home hero, real Baze screens drifting on a tilted wall (stills in `public/work/baze/reel/`)
 - `src/components/BazeMock.astro`: the Baze schematic (the rename, performed)

@@ -101,7 +101,7 @@ for (const w of [1200, 1440]) {
   ok(`${w}: the piece's facts sit in the margin beside the dek`, g.metaL >= g.dekR && g.metaR <= g.mainR && g.metaTop < 40, JSON.stringify(g));
   const sn = await p.evaluate(() => { const n = document.querySelector('.sn'), pr = document.querySelector('.post .prose').getBoundingClientRect(); if (!n) return null; const r = n.getBoundingClientRect(); return { l: Math.round(r.left), w: Math.round(r.width), pr: Math.round(pr.right), vis: getComputedStyle(n).display }; });
   const gl = await p.evaluate(() => { const g = document.querySelector('.post .glance'), d = document.querySelector('.post .dek'); if (!g) return null; const r = g.getBoundingClientRect(), dr = d.getBoundingClientRect(), a = document.querySelector('.post .atg').getBoundingClientRect(), nx = document.querySelector('.post .phead').nextElementSibling.getBoundingClientRect();
-    return { l: Math.round(r.left), r: Math.round(r.right), dekL: Math.round(dr.left), dekB: Math.round(dr.bottom), top: Math.round(r.top), atgB: Math.round(a.bottom), nextT: Math.round(nx.top), rows: g.querySelectorAll('dt').length, links: document.querySelectorAll('.post .keyl a').length }; });
+    return { l: Math.round(a.left), r: Math.round(a.right), dekL: Math.round(dr.left), dekB: Math.round(dr.bottom), top: Math.round(a.top), atgB: Math.round(a.bottom), nextT: Math.round(nx.top), rows: g.querySelectorAll('dt').length, links: document.querySelectorAll('.post .keyl a').length }; });
   ok(`${w}: at a glance sits in the text column right under the dek, with its links`, !!gl && Math.abs(gl.l - gl.dekL) <= 1 && gl.r <= gl.dekL + 641 && gl.top > gl.dekB && gl.atgB < gl.nextT && gl.rows >= 3 && gl.links >= 1, JSON.stringify(gl));
   ok(`${w}: margin notes sit in the margin`, !!sn && (sn.vis !== 'none' && sn.l >= sn.pr && sn.w >= 180), JSON.stringify(sn));
   await p.close();
@@ -119,6 +119,10 @@ for (const w of [1200, 1440]) {
     ok(`1440 ${path}: what follows starts right under the header`, g.gap < 120, JSON.stringify(g));
     ok(`1440 ${path}: facts never run into a full-width demo`, !g.wide || g.metaB < g.nextT, JSON.stringify(g));
     if (g.atg) ok(`1440 ${path}: at a glance is in the text column under the dek, above what follows, clear of the margin facts`, Math.abs(g.atg.l - g.atg.dekL) <= 1 && g.atg.r <= g.metaL && g.atg.t > g.atg.dekB && g.atg.b < g.nextT, JSON.stringify(g));
+    // the box is one object: its own (darker) paper under an ink rule, opening with the piece's figure, set larger than the facts
+    const c = await p.evaluate(() => { const a = document.querySelector('.post .atg'); if (!a) return null; const cs = getComputedStyle(a), f = a.querySelector('.fig b'), dd = a.querySelector('dd');
+      return { bg: cs.backgroundColor, page: getComputedStyle(document.documentElement).backgroundColor, rule: cs.borderTopWidth, fig: f ? parseFloat(getComputedStyle(f).fontSize) : 0, dd: parseFloat(getComputedStyle(dd).fontSize), ital: getComputedStyle(a.querySelector('dt')).fontStyle, lang: a.closest('[lang]').lang }; });
+    if (c) ok(`1440 ${path}: at a glance is a card of its own, led by the piece's figure`, c.bg !== c.page && !/rgba\(0, 0, 0, 0\)/.test(c.bg) && c.rule === '2px' && c.fig >= c.dd * 1.8 && (c.lang === 'ko' ? c.ital === 'normal' : c.ital === 'italic'), JSON.stringify(c));
   }
   await p.close();
 }
@@ -275,24 +279,22 @@ for (const w of [1200, 1440]) {
   ok('Escape closes the card', !(await p.evaluate(() => document.querySelector('#card').classList.contains('on'))));
   // keyboard on living titles: focusing a row opens it; Enter opens the piece
   const f = await p.evaluate(() => { const a = document.querySelector('.livel a'); a.focus(); return true; }); await sleep(400);
-  ok('keyboard: focused row opens', await p.evaluate(() => document.querySelector('.livel li').classList.contains('on')));
+  ok('keyboard: focused row performs', await p.evaluate(() => document.querySelector('.livel li').classList.contains('on')));
   await p.keyboard.press('Enter'); await sleep(1000);
   ok('keyboard: Enter on a row opens the piece', /\/writing\//.test(p.url()), p.url());
   await p.close();
 }
 
-// ── 7. touch: first tap opens the row, second opens the piece; no hover card on touch
+// ── 7. touch: one tap opens the piece; no hover card on touch
 { phase = 'touch';
   const p = await mk({ w: 390, h: 844, mobile: true });
   await p.goto(B + '/', { waitUntil: 'networkidle0' });
   await p.evaluate(() => document.querySelector('.livel').scrollIntoView({ behavior: 'instant' })); await sleep(300);
+  ok('touch: every row shows its dek', await p.evaluate(() => [...document.querySelectorAll('.livel .dk')].every((d) => d.getBoundingClientRect().height > 20)));
   const box = await (await p.$('.livel li:nth-child(2) a')).boundingBox();
-  await p.touchscreen.tap(box.x + 30, box.y + 20); await sleep(600);
-  ok('touch: first tap opens the row', (await p.evaluate(() => document.querySelector('.livel li:nth-child(2)').classList.contains('on'))) && new URL(p.url()).pathname === '/', p.url());
+  await p.touchscreen.tap(box.x + 30, box.y + 20); await sleep(1000);
+  ok('touch: one tap opens the piece', /\/writing\//.test(p.url()), p.url());
   ok('touch: no hover card', !(await p.evaluate(() => document.querySelector('#card')?.classList.contains('on'))));
-  const box2 = await (await p.$('.livel li:nth-child(2) a')).boundingBox();
-  await p.touchscreen.tap(box2.x + 30, box2.y + 20); await sleep(1000);
-  ok('touch: second tap opens the piece', /\/writing\//.test(p.url()), p.url());
   // the sparkle specimen on a phone
   await p.goto(B + '/writing/sparkle/', { waitUntil: 'networkidle0' });
   await p.evaluate(() => document.querySelector('.doors').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
@@ -519,9 +521,8 @@ for (const w of [1200, 1440]) {
   for (const lang of ['', '/ko']) {
     const p = await mk();
     await p.goto(B + lang + '/', { waitUntil: 'networkidle0' });
-    await p.evaluate(() => document.querySelector('.proj .shot img').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(700);
-    const home = await p.evaluate(() => { const i = document.querySelector('.proj .shot img'); return { w: i.naturalWidth, alt: i.alt.length, href: i.closest('a').pathname, mock: !!document.querySelector('.proj .mock') }; });
-    ok(`screens ${lang || '/'}: home shows the real model picker, linked to the case study`, home.w > 1000 && home.alt > 20 && home.href.endsWith('/work/baze/') && !home.mock, JSON.stringify(home));
+    const home = await p.evaluate(() => { const i = document.querySelector('.reel .rc img'), a = document.querySelector('.hero figcaption a'); return { w: i.naturalWidth, alt: i.alt.length, href: a.pathname, now: !!document.querySelector('#now, .proj') }; });
+    ok(`screens ${lang || '/'}: home hero shows real screens, linked to the case study; no "working on now" section`, home.w > 1000 && home.alt > 20 && home.href.endsWith('/work/baze/') && !home.now, JSON.stringify(home));
     // no photo yet: no empty frame, no placeholder line (both come back once they're real)
     const ab = await p.evaluate(() => ({ frame: !!document.querySelector('.about .portrait'), ph: !!document.querySelector('.about .ph'), text: Math.round(document.querySelector('.about .aboutin > div').getBoundingClientRect().left - document.querySelector('.about h2').getBoundingClientRect().left) }));
     ok(`screens ${lang || '/'}: About shows no empty photo frame or placeholder, words line up with the heading`, !ab.frame && !ab.ph && Math.abs(ab.text) <= 2, JSON.stringify(ab));
@@ -564,6 +565,109 @@ for (const w of [1200, 1440]) {
     await s.evaluate(async () => { for (const i of document.querySelectorAll('.cs .shot img')) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 200)); } scrollTo(0, 0); }); await sleep(400);
     const a = await s.evaluate(audit); ok(`screens ${w}: case study has no overflow`, a.sw <= a.W + 1 && a.n === 0, a.over.join(' | '));
     await s.close();
+  }
+}
+
+// ── living titles that show the work: every listed title performs in the list and on its piece, in both languages,
+// without moving a word; what floats stays inside the viewport and covers no text (its own title, the row above, the crumbs)
+{
+  const SHOW = ['the-sheet', 'palette', 'redesign-skill', 'data-model', 'sola'];
+  const probe = (sel) => {
+    const h = document.querySelector(sel), lt = h.querySelector('.lt'), W = document.documentElement.clientWidth, txt = [], bad = [];
+    const tw = document.createTreeWalker(lt, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) { if (n.parentElement.closest('.fl')) continue; const r = document.createRange(); r.selectNodeContents(n); txt.push(...[...r.getClientRects()].map((b) => [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)])); }
+    const X = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    const others = []; const prev = h.previousElementSibling?.querySelector('.lt'); const crumbs = h.matches('.ptitle') ? document.querySelector('.crumbs') : null;
+    for (const o of [prev, crumbs]) if (o) { const r = document.createRange(); r.selectNodeContents(o); others.push(...r.getClientRects()); }
+    const fl = [...h.querySelectorAll('.fl, .fl .pg')].filter((f) => !f.matches('.stk,.cites') && +getComputedStyle(f).opacity > 0.05 && getComputedStyle(f).display !== 'none').map((f) => [f.className, f.getBoundingClientRect()]);
+    const own = txt.map(([l, t, w, hh]) => ({ left: l, top: t, right: l + w, bottom: t + hh }));
+    fl.forEach(([c, r], i) => {
+      if (r.left < -1 || r.right > W + 1) bad.push(`${c} leaves the viewport [${Math.round(r.left)},${Math.round(r.right)}]`);
+      if (own.some((t) => X(r, t))) bad.push(`${c} covers the title`);
+      if (others.some((t) => X(r, t))) bad.push(`${c} covers the line above`);
+      fl.forEach(([c2, r2], k) => { if (k > i && X(r, r2) && !(c.includes('pg') && c2.includes('pg'))) bad.push(`${c} and ${c2} collide`); });
+    });
+    return { txt: JSON.stringify(txt), bad, on: h.classList.contains('on'), n: fl.length };
+  };
+  // how far any word of the title moved between two probes (rects are rounded, and a phone scrolls in half pixels: 1px is still)
+  const shift = (a, b) => { const A = JSON.parse(a), B = JSON.parse(b); return A.length !== B.length ? 99 : Math.max(0, ...A.flatMap((r, i) => r.map((v, k) => Math.abs(v - B[i][k])))); };
+  for (const [w, hgt, mobile, theme] of [[1440, 900, false, 'light'], [1440, 900, false, 'dark'], [390, 844, true, 'light']]) {
+    for (const L of ['', '/ko']) {
+      const p = await mk({ w, h: hgt, mobile, theme }); phase = `show the work ${w} ${L || 'en'}`;
+      await p.goto(B + L + '/', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+      for (const s of mobile ? [] : SHOW) { // phones: one tap opens the piece, which performs on arrival (below)
+        const sel = `.livel li[data-s="${s}"]`;
+        await p.evaluate((sel) => document.querySelector(sel).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(400);
+        const before = await p.evaluate(probe, sel);
+        const box = await (await p.$(`${sel} .lt`)).boundingBox();
+        if (mobile) await p.touchscreen.tap(box.x + 20, box.y + box.height / 2); else await p.mouse.move(box.x + 20, box.y + box.height / 2);
+        await sleep(2700);
+        const a = await p.evaluate(probe, sel);
+        const mv = shift(before.txt, a.txt);
+        ok(`${w} ${theme} ${L || 'en'} list ${s}: performs, nothing moves, floats clear`, a.on && mv <= 1 && a.bad.length === 0 && (s === 'data-model' || a.n > 0), JSON.stringify({ on: a.on, moved: mv, bad: a.bad, n: a.n }));
+        if (!mobile) { await p.mouse.move(2, 2); await sleep(400); }
+      }
+      for (const s of SHOW) {
+        await p.goto(B + L + `/writing/${s}/`, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+        const before = await p.evaluate(probe, '.ptitle');
+        await sleep(1600);
+        const a = await p.evaluate(probe, '.ptitle');
+        const mv = shift(before.txt, a.txt);
+        ok(`${w} ${theme} ${L || 'en'} piece ${s}: performs on arrival, nothing moves, floats clear`, a.on && mv <= 1 && a.bad.length === 0, JSON.stringify({ on: a.on, moved: mv, bad: a.bad }));
+      }
+      await p.close();
+    }
+  }
+  // reduced motion: each performance shows its end state (the has-many arc included)
+  const r = await mk({ w: 1440, h: 900, reduced: true }); phase = 'show the work reduced';
+  await r.goto(B + '/writing/data-model/', { waitUntil: 'networkidle0' }); await sleep(900);
+  ok('reduced motion: the has-many arc shows', await r.evaluate(() => { const p = document.querySelector('.ptitle .conn path'), t = document.querySelector('.ptitle .conn text'); return !!p && getComputedStyle(p).strokeDashoffset.startsWith('0') && +getComputedStyle(t).opacity === 1; }));
+  await r.goto(B + '/writing/redesign-skill/', { waitUntil: 'networkidle0' }); await sleep(900);
+  ok('reduced motion: redesign-skill shows where it ended', await r.evaluate(() => /20 variants/.test(document.querySelector('.ptitle .stat').textContent) && +getComputedStyle(document.querySelector('.ptitle .stat')).opacity === 1));
+  await r.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(900);
+  ok('reduced motion: the sheet shows on main', await r.evaluate(() => /on main/.test(document.querySelector('.ptitle .cv').textContent) && document.querySelector('.ptitle').classList.contains('drawn')));
+  await r.close();
+}
+
+// ── the Writing list never moves: every row's box (and the home pane's) is the same before and while you point at or
+// focus any row, at 1440 and 1024, on the home (pane) and in a piece's Keep reading (deks always on). The home pane
+// always shows one piece: the first on load with no row marked, then the last one pointed at, kept after leaving
+{
+  // rows: their place on the page and size. The pane is sticky, so only its size counts
+  const rects = () => [...[...document.querySelectorAll('.livel>li')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height]; }),
+    ...[...document.querySelectorAll('.livew .lpane')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.width, r.height]; })].map((x) => x.map((v) => Math.round(v * 2) / 2));
+  const diff = (a, b) => a.length !== b.length ? 99 : Math.max(0, ...a.flatMap((r, i) => r.map((v, k) => Math.abs(v - b[i][k]))));
+  for (const [w, hgt] of [[1440, 900], [1024, 768]]) {
+    for (const path of ['/', '/ko/', '/writing/palette/', '/ko/writing/palette/']) {
+      const p = await mk({ w, h: hgt }); phase = `list shift ${w} ${path}`;
+      await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+      const home = !path.includes('writing');
+      await p.evaluate(() => document.querySelector('.livel').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(400);
+      if (home && w === 1440) ok(`${path}: the pane shows the first piece on load, no row marked`, await p.evaluate(() => {
+        const on = [...document.querySelectorAll('.lpane .pi')].filter((x) => +getComputedStyle(x).opacity > .5), ls = [...document.querySelectorAll('.livel>li')];
+        const same = (f) => new Set(ls.map(f)).size === 1;
+        return on.length === 1 && on[0].dataset.s === ls[0].dataset.s && same((l) => getComputedStyle(l).borderBottomColor) && same((l) => getComputedStyle(l.querySelector('.lt')).color);
+      }));
+      const base = await p.evaluate(rects); let pt = 0, kb = 0, panes = true;
+      const n = await p.$$eval('.livel>li', (l) => l.length);
+      for (let i = 0; i < n; i++) {
+        const lt = (await p.$$('.livel>li .lt'))[i], bb = await lt.boundingBox();
+        if (bb.y < 0 || bb.y + bb.height > hgt) { await lt.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200); }
+        const b2 = await lt.boundingBox(); await p.mouse.move(b2.x + Math.min(30, b2.width / 2), b2.y + b2.height / 2, { steps: 3 }); await sleep(450);
+        pt = Math.max(pt, diff(base, await p.evaluate(rects)));
+        if (home) panes &&= await p.evaluate((i) => { const li = document.querySelectorAll('.livel>li')[i], on = [...document.querySelectorAll('.lpane .pi.on')]; return li.classList.contains('on') && on.length === 1 && on[0].dataset.s === li.dataset.s; }, i);
+      }
+      await p.mouse.move(2, 2); await sleep(500);
+      if (home) ok(`${w} ${path}: pane follows the pointer and keeps the last piece after leaving`, panes && await p.evaluate(() => { const ls = [...document.querySelectorAll('.livel>li')], last = ls[ls.length - 1]; return !last.classList.contains('on') && document.querySelector('.lpane .pi.on')?.dataset.s === last.dataset.s; }));
+      await p.evaluate(() => document.querySelector('.livel a').focus()); await sleep(450);
+      for (let i = 0; i < n; i++) {
+        if (i) { await p.keyboard.press('Tab'); await sleep(450); }
+        kb = Math.max(kb, diff(base, await p.evaluate(rects)));
+      }
+      ok(`${w} ${path}: no row moves on pointer or keyboard`, pt <= .5 && kb <= .5, `pointer ${pt}px, keyboard ${kb}px`);
+      if (home && w === 1440) await p.screenshot({ path: `../out/shots/pane-${path === '/' ? 'en' : 'ko'}-1440.png` });
+      await p.close();
+    }
   }
 }
 

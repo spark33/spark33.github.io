@@ -35,15 +35,14 @@ export const UI = {
     more1: 'I work on {baze}: one account for 80+ AI models, used at more than 100 universities. I still write a lot of its frontend.',
     more2: (a: string) => `I think AI products now have two users, the person and the agent working for them, and ${a}I write about designing for both</a>.`,
     writing: ['Writing', 'What I keep noticing about building AI products. Six drafts so far.'],
-    worked: ['Where I\'ve worked', 'Newest first: Seoul, New York, Chicago.'],
+    worked: ['Where I\'ve worked', 'Newest first: Seoul, New York, Chicago, then school in Pittsburgh.'],
     th: ['Company', 'Role', 'What I did', 'Years'],
-    now: ['What I\'m working on now', 'Baze. The case study has the bet, the call and the result.'],
     caseStudy: 'Case study',
     about: ['About', 'How I work, and the rest of me.'],
     aboutPh: 'Placeholder: how I work, in my own words.',
     // About's story, from Sean's notes (2026-11-30): Singapore, Pittsburgh, Chicago, New York, why Seoul now, his parents in Jeju, and what's next (open-ended). One string per paragraph.
     journey: [
-      'I grew up in Singapore and went to an American school there. After graduating I moved to Pittsburgh for Carnegie Mellon, where I studied Information Systems and Human-Computer Interaction (2019) and TA’d programming courses. My first job took me to Chicago, and my second to New York.',
+      'I grew up in Singapore and went to an American school there. After graduating I moved to Pittsburgh for Carnegie Mellon. My first job took me to Chicago, and my second to New York.',
       'I’m in Seoul now to complete my military service and to spend more time with my extended family. I’m blessed to say I see my grandparents on both sides every month. My parents live in Jeju now: I visit them there, they visit me here, and I spend more time with them than I ever have in my life.',
       'Where I go next is still open.',
     ],
@@ -79,7 +78,7 @@ export const UI = {
     disagree: (a: string) => `Disagree, or tried something like it? ${a}Write to me</a>. I read everything.`,
     re: 'Re: ', copyLink: 'Copy link', copyLinkFF: 'Copy a link to this piece', rssFF: 'The RSS feed, for new pieces',
     keep: ['Keep reading', 'The other pieces, starting with the next one.'],
-    readDraft: 'Read the draft',
+    secs: (n: number) => (n === 1 ? '1 section' : `${n} sections`),
     // 404
     nf: 'Nothing here tonight.', nfBack: 'Back to the work',
   },
@@ -98,14 +97,13 @@ export const UI = {
     more1: '{baze}를 만들어요. 계정 하나로 AI 모델 80여 개를 쓰는 서비스인데 100곳 넘는 대학에서 써요. 프론트엔드 코드도 아직 많이 직접 짜요.',
     more2: (a: string) => `요즘 AI 제품에는 사용자가 둘이라고 생각해요. 사람, 그리고 그 사람을 대신해 일하는 에이전트요. ${a}둘 다를 위한 설계에 대해 글을 써요</a>.`,
     writing: ['글', 'AI 제품을 만들면서 눈에 걸린 것들. 아직은 초고 여섯 편.'],
-    worked: ['일해 온 곳', '최근 순. 서울, 뉴욕, 시카고.'],
+    worked: ['일해 온 곳', '최근 순. 서울, 뉴욕, 시카고, 그리고 피츠버그의 대학.'],
     th: ['회사', '역할', '한 일', '기간'],
-    now: ['지금 하는 일', 'Baze. 어디에 걸었고 무엇을 결정했고 결과가 어땠는지는 케이스 스터디에 있어요.'],
     caseStudy: '케이스 스터디',
     about: ['소개', '일하는 방식, 그리고 일 말고 다른 이야기.'],
     aboutPh: '작성 예정: 제가 어떻게 일하는지, 직접 쓴 글로.',
     journey: [
-      '싱가포르에서 자랐고 거기서 미국 학교를 다녔어요. 졸업한 뒤 카네기멜런대학교에 가려고 피츠버그로 옮겼고, 거기서 정보시스템과 HCI(인간-컴퓨터 상호작용)를 공부하면서(2019년 졸업) 프로그래밍 수업 조교도 했어요. 첫 직장을 따라 시카고로, 두 번째 직장을 따라 뉴욕으로 갔어요.',
+      '싱가포르에서 자랐고 거기서 미국 학교를 다녔어요. 졸업한 뒤 카네기멜런대학교에 가려고 피츠버그로 옮겼어요. 첫 직장을 따라 시카고로, 두 번째 직장을 따라 뉴욕으로 갔어요.',
       '지금은 군 복무를 마치고 친척들과 더 많은 시간을 보내려고 서울에 있어요. 감사하게도 친가와 외가 조부모님을 매달 찾아뵙고 있어요. 부모님은 지금 제주에 사세요. 제가 제주로 가기도 하고 부모님이 서울로 오시기도 해서, 살면서 가장 많은 시간을 함께 보내고 있어요.',
       '다음에 어디로 갈지는 아직 열려 있어요.',
     ],
@@ -137,7 +135,7 @@ export const UI = {
     disagree: (a: string) => `생각이 다르거나 비슷한 걸 해 보셨다면 ${a}메일 주세요</a>. 하나도 빠짐없이 읽어요.`,
     re: 'Re: ', copyLink: '링크 복사', copyLinkFF: '이 글의 링크 복사', rssFF: '새 글을 받아 보는 RSS 피드',
     keep: ['이어서 읽기', '다음 편부터 차례로.'],
-    readDraft: '초고 읽기',
+    secs: (n: number) => `섹션 ${n}개`,
     nf: '오늘 밤 여기엔 아무것도 없네요.', nfBack: '처음으로',
   },
 };
@@ -162,6 +160,11 @@ export const CLIENT = {
     guess: ['summarize?', 'translate?', 'rewrite?', 'explain?', '…anything?'],
     sola: (h: number, m: number) => `sola · 09:17 · next one in ${h}h ${m}m`,
     hasMany: 'has many',
+    // living titles that show the work (src/lib/living.ts has the words that sit in the markup)
+    pal: ['2023 mint', 'FactChat blue', 'Baze coral'],
+    rsRead: (src: string) => `reading ${src}…`,
+    rsDraw: (n: number, p: number) => `drawing variant ${n} of 20 · page ${p} of 7`,
+    rsEnd: '20 variants, 7 pages, ~35 min, $22',
     card: {
       baze: (D: any) => `<p><b>Baze</b>, formerly FactChat. 80+ AI models and agents in one account. Built for universities, and open to anyone since October 2026, from ₩5,900 a month.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">The case study →</a></p>`,
@@ -189,6 +192,10 @@ export const CLIENT = {
     guess: ['요약?', '번역?', '다듬기?', '설명?', '…뭐든지?'],
     sola: (h: number, m: number) => `sola · 09:17 · 다음 메시지까지 ${h}시간 ${m}분`,
     hasMany: '1 : N',
+    pal: ['2023년 민트', '팩트챗 파랑', '진한 코랄'],
+    rsRead: (src: string) => `${src} 읽는 중…`,
+    rsDraw: (n: number, p: number) => `시안 ${n}/20 그리는 중 · 페이지 ${p}/7`,
+    rsEnd: '7개 페이지에 시안 20개, 약 35분, 22달러',
     card: {
       baze: (D: any) => `<p><b>Baze</b>(구 FactChat). 계정 하나로 AI 모델 80여 개와 에이전트를 써요. 대학용으로 시작했고, 2026년 10월부터는 누구나 월 5,900원에 쓸 수 있어요.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">케이스 스터디 →</a></p>`,

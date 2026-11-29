@@ -42,12 +42,15 @@ export const LINKS = {
 };
 
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is the short version for the hover card.
+// `art` = public things you can open from that job, [label, url]; only where one exists (Deloitte was client work, so none).
 export const EXPERIENCE = [
   { company: 'Mindlogic', url: LINKS.mindlogic, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',
-    did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span>: UX, direction, architecture, frontend. Grew with it from 28 to 100+ universities and 750K users; 2,500+ PRs.' },
+    did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span>: UX, direction, architecture, frontend. Grew with it from 28 to 100+ universities and 750K users; 2,500+ PRs.',
+    art: [['mindlogic.ai', LINKS.mindlogic], ['Baze docs', 'https://docs.mindlogic.ai']] },
   { company: 'MongoDB', url: 'https://www.mongodb.com', card: 'mongodb', where: 'New York', role: 'UI Engineer', years: '2022–2024',
     did: 'Led the architecture of MongoDB’s first reusable AI chatbot UI library, and of the Next.js docs site (Okta SSO, two CMS migrations).',
-    line: 'Led the architecture of lg-chat, MongoDB’s first reusable AI chatbot UI library, and worked on LeafyGreen, its design system.' },
+    line: 'Led the architecture of lg-chat, MongoDB’s first reusable AI chatbot UI library, and worked on LeafyGreen, its design system.',
+    art: [['lg-chat', 'https://github.com/mongodb/leafygreen-ui/tree/main/chat'], ['LeafyGreen design system', 'https://www.mongodb.design']] },
   { company: 'Deloitte Digital', url: 'https://www.deloittedigital.com', card: 'deloitte', where: 'Chicago', role: 'Frontend Engineer', years: '2019–2022',
     did: 'Front-end architect and lead developer on client builds for a telecom and a training platform. Mentored six developers in React, TypeScript and Next.js.',
     line: 'Front-end architect and lead developer on client builds. Mentored six developers.' },
@@ -57,8 +60,9 @@ export const EXPERIENCE = [
 // until then About shows an empty frame where it goes.
 export const PHOTO = { src: '', width: 600, height: 750 };
 
-// Education, for the About section.
-export const EDUCATION = 'I studied Information Systems and Human-Computer Interaction at Carnegie Mellon (2019), and TA’d programming courses there.';
+// Education: the last row of the jobs table, below the jobs (Sean, 2026-11-30: About is for the personal story, not the degree).
+export const EDUCATION = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems + HCI', years: '2015–2019',
+  did: 'TA’d two programming courses, <span style="white-space:nowrap">15-112</span> and <span style="white-space:nowrap">67-272</span>.' };
 
 // The one project shown in depth.
 export const BAZE = {
@@ -86,15 +90,18 @@ export const SOLA_DAY = [
 // ── 한국어 (/ko/). The same facts, said in Korean. Names of roles and products stay as they are.
 const EXPERIENCE_KO = [
   { ...EXPERIENCE[0], where: '서울', years: '2024–현재',
-    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(구 FactChat)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. PR 2,500개 이상.' },
+    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(구 FactChat)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. PR 2,500개 이상.',
+    art: [['mindlogic.ai', LINKS.mindlogic], ['Baze 문서', 'https://docs.mindlogic.ai']] },
   { ...EXPERIENCE[1], where: '뉴욕',
     did: 'MongoDB의 첫 재사용 AI 챗봇 UI 라이브러리를 설계부터 이끌었어요. Next.js 문서 사이트(Okta SSO, CMS 마이그레이션 두 번)의 아키텍처도 맡았어요.',
-    line: 'MongoDB의 첫 재사용 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고, 디자인 시스템 LeafyGreen 작업도 했어요.' },
+    line: 'MongoDB의 첫 재사용 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고, 디자인 시스템 LeafyGreen 작업도 했어요.',
+    art: [['lg-chat', 'https://github.com/mongodb/leafygreen-ui/tree/main/chat'], ['디자인 시스템 LeafyGreen', 'https://www.mongodb.design']] },
   { ...EXPERIENCE[2], where: '시카고',
     did: '통신사와 교육 플랫폼 클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일했어요. 개발자 여섯 명에게 React, TypeScript, Next.js를 멘토링했어요.',
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
 ];
-const EDUCATION_KO = '카네기멜런대학교에서 정보시스템과 HCI(인간-컴퓨터 상호작용)를 공부했어요(2019년 졸업). 재학 중에는 프로그래밍 수업 조교도 했어요.';
+const EDUCATION_KO = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: 'BS, 정보시스템 + HCI',
+  did: '프로그래밍 수업 두 개(<span style="white-space:nowrap">15-112</span>, <span style="white-space:nowrap">67-272</span>)에서 조교를 했어요.' };
 const BAZE_KO = {
   ...BAZE,
   aka: '구 FactChat',

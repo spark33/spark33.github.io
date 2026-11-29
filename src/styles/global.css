@@ -18,9 +18,10 @@
 @media (max-width:900px){:root{--t-xl:21px;--t-2xl:27px;--t-3xl:36px}}
 :lang(ko){--lh-display:1.25;--lh-heading:1.4;--lh-ui:1.6;--lh-read:1.8}
 /* Color (2026-11-29): paper and ink stay neutral; one accent, 인주 seal red. The accent marks only what
-   you can follow or what's open: links in running text, section labels, the open row, the language you're in. */
-[data-theme=light]{--vid:none;--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#faf7f0;--acc:#a63a24;--acc-u:rgba(166,58,36,.38);--acc-t:rgba(166,58,36,.06);--inv:#12110f;--inv-moon:#2b2925;--shade:27,26,23;--blend:multiply;--grain-filter:invert(1);--tint:rgba(27,26,23,.04);--flash:rgba(27,26,23,.1)}
-[data-theme=dark]{--vid:brightness(.86);--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#e9e3d4;--acc:#ec9a82;--acc-u:rgba(236,154,130,.38);--acc-t:rgba(236,154,130,.07);--inv:#eeeadf;--inv-moon:#d4cebf;--shade:0,0,0;--blend:screen;--grain-filter:none;--tint:rgba(233,227,212,.04);--flash:rgba(233,227,212,.1)}
+   you can follow or what's open: links in running text, section labels, the open row, the language you're in.
+   --card / --card-rule: the at-a-glance card's darker paper and its top rule (in dark the rule steps down from full ink). */
+[data-theme=light]{--card:#e4dfd2;--card-rule:#1b1a17;--vid:none;--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#faf7f0;--acc:#a63a24;--acc-u:rgba(166,58,36,.38);--acc-t:rgba(166,58,36,.06);--inv:#12110f;--inv-moon:#2b2925;--shade:27,26,23;--blend:multiply;--grain-filter:invert(1);--tint:rgba(27,26,23,.04);--flash:rgba(27,26,23,.1)}
+[data-theme=dark]{--card:#1f1e1b;--card-rule:#a8a295;--vid:brightness(.86);--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#e9e3d4;--acc:#ec9a82;--acc-u:rgba(236,154,130,.38);--acc-t:rgba(236,154,130,.07);--inv:#eeeadf;--inv-moon:#d4cebf;--shade:0,0,0;--blend:screen;--grain-filter:none;--tint:rgba(233,227,212,.04);--flash:rgba(233,227,212,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--fg);font:400 var(--t-md)/var(--lh-ui) var(--font);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;scrollbar-color:var(--faint) var(--bg);caret-color:var(--fg)}
 ::selection{background:var(--acc);color:var(--bg)}
@@ -116,20 +117,14 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .index td:first-child{color:var(--fg)}
 .index td.outcome{color:var(--fg)}
 .index td.outcome a{text-decoration:underline;text-decoration-color:var(--rule)}
+.index td.outcome .art{margin-top:var(--s-12);font-size:var(--t-xs);color:var(--faint)}
+.index td.outcome .art a{color:var(--faint)}
+@media (hover:hover) and (pointer:fine){.index td.outcome .art a:hover{color:var(--acc);text-decoration-color:var(--acc-u)}}
 .index a{text-decoration:none}
 .index tr{transition:background-color var(--t-press) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.index tbody tr:hover{background:var(--tint)}}
 .index td:last-child,.index th:last-child{text-align:right;padding-right:0;white-space:nowrap}
 
-.work{position:relative}
-.proj{position:sticky;background:var(--bg);padding:var(--s-20) 0 var(--s-48);border-top:1px solid var(--rule)}
-.proj .shade{position:absolute;inset:0;background:rgb(var(--shade));opacity:0;pointer-events:none;z-index:2}
-.proj .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s-20);gap:var(--s-24)}
-.proj .head b{font-weight:500;font-size:var(--t-lg);min-width:0;overflow-wrap:anywhere}
-.proj .head b a{text-decoration:none}
-.proj .head p{color:var(--soft);flex:1;min-width:0;max-width:28em;overflow-wrap:anywhere}
-.proj .head a{flex-shrink:0;white-space:nowrap}
-.proj.hl::after{content:"";position:absolute;inset:0;background:var(--tint);pointer-events:none;z-index:1}
 
 @media (hover:hover) and (pointer:fine){.wl a:hover{text-decoration:underline;text-decoration-color:var(--rule)}}
 .about p+p{margin-top:.9em}
@@ -152,7 +147,6 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 @media (hover:hover) and (pointer:fine){.tl li a:hover{background:var(--tint)}}
 .sec{font-size:var(--t-md);font-weight:500;color:var(--acc);margin-bottom:var(--s-12);scroll-margin-top:var(--top)} /* headings you jump to land where a page starts */
 .takes .sec{margin-bottom:0}
-#now{margin-top:var(--s-120)} /* same gap as Writing → Where I've worked (the table keeps its own 24px) */
 /* ── writing: Living titles. Each claim acts out its own argument when you point at it ── */
 /* the performances (.on = performing) */
 .lt{font-weight:500;letter-spacing:-.015em;transition:color var(--t-move) var(--ease-out)}
@@ -174,30 +168,70 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 @keyframes connect{to{stroke-dashoffset:0}}
 @keyframes labelin{from{opacity:0;translate:0 3px}to{opacity:1}}
 .ch{display:inline-block}
-.once{position:relative}
-.bub{position:absolute;left:0;bottom:100%;translate:0 -8px;font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-8) var(--s-12);white-space:nowrap;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out);pointer-events:none}
-.lhost.on .bub{opacity:1;scale:1}
-/* the bubble sits at the top of the title (on a piece) or the row (in the list), so it never covers a line when the phrase wraps */
-.ptitle .once{position:static}.ptitle .bub{bottom:calc(100% + 2px);translate:0 0}
-.livel .once{position:static}.livel .bub{top:auto;bottom:calc(100% - var(--s-20));translate:0 0}
+/* titles that show the work. Floats sit inside .lt, absolutely placed against the host (src/scripts/living.ts puts
+   them in one row above the title's first line), so they never take up room or move a word */
+.lt .fl{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0}
+.pill{font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-4) var(--s-12);white-space:nowrap;overflow:hidden;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
+.pill.in{opacity:1;scale:1}
+.pill .who{color:var(--faint)}
+.pill .tx{display:inline-block}
+/* the-sheet: Jira struck, the board selected like a spreadsheet cell, and the cell's value with who last changed it */
+.strike{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.strike path{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset var(--t-reveal) var(--ease-out)}
+.lhost.drawn .strike path{stroke-dashoffset:0}
+.lt .cell{position:relative;white-space:nowrap} /* scoped: the this-site specimen has its own .cell boxes */
+.lt .cell::before,.lt .cell::after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-press) var(--ease-out)}
+.lt .cell::before{top:-2px;bottom:0;left:-2px;right:-2px;border:1.5px solid var(--acc)}
+.lt .cell::after{right:-6px;bottom:-3px;width:7px;height:7px;background:var(--acc);box-shadow:0 0 0 1.5px var(--bg)}
+.lhost.sel .lt .cell::before,.lhost.sel .lt .cell::after{opacity:1}
+.cv{border-radius:var(--r-sm)}.cv .who{margin-left:var(--s-4)}
+.lhost.val .cv{opacity:1;scale:1}
+/* palette: one swatch through the real history, the real screen from each step, the tinted words following. Mint is
+   1.28:1 on the light paper and blue 2.81:1 on the dark, so there they mark the word with an underline, not its color */
+.swt{display:flex;align-items:center;gap:var(--s-8);color:var(--faint);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
+.lhost.on .swt{opacity:1;translate:0 0}
+.swt i{width:12px;height:12px;border-radius:50%;transition:background-color var(--t-move) var(--ease-out)}
+.lt .thumb:not(.sh){display:none} /* no room for it (phones): no box at all, even unseen */
+.lt .thumb{width:200px;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;background:var(--frame);opacity:0;transition:opacity var(--t-move) var(--ease-out)}
+.lhost.on .thumb.ok{opacity:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity var(--t-reveal) var(--ease-out)}
+.thumb img.cur{opacity:1}
+.lhost :is(.fc,.bz){text-decoration:underline 2px transparent;text-underline-offset:.18em;transition:color var(--t-move) var(--ease-out),text-decoration-color var(--t-move) var(--ease-out)}
+[data-c=mint] .swt i{background:#45EC88}[data-theme=light] [data-c=mint] .swt i{box-shadow:0 0 0 1px var(--rule)}
+[data-theme=light] .lhost.on[data-c=mint] .fc{text-decoration-color:#45EC88}[data-theme=dark] .lhost.on[data-c=mint] .fc{color:#45EC88}
+[data-c=blue] .swt i{background:#1751D0}
+[data-theme=light] .lhost.on[data-c=blue] .fc{color:#1751D0}[data-theme=dark] .lhost.on[data-c=blue] .fc{text-decoration-color:#1751D0}
+[data-c=coral] .swt i{background:#DA483E}
+.lhost.on[data-c=coral] .fc{color:var(--faint)}.lhost.on[data-c=coral] .bz{color:#DA483E}
+/* redesign-skill: the status line, and the sources as chips beside it */
+.cites{display:flex;gap:var(--s-4)}.cites.no{display:none}
+.cites span{color:var(--soft);border:1px solid var(--rule);border-radius:var(--r-sm);padding:var(--s-4) var(--s-8);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
+.cites span.in{opacity:1;translate:0 0}
+.lt .rd{transition:color var(--t-press) var(--ease-out)}
+.lhost.wait .rd{color:var(--faint)}
+/* sola: pings fan out (newest in front), fold into the one message; the receipt keeps its own slot */
+.stk .pg{position:absolute;left:0;top:0}
+.stk .pg.d0{opacity:1;scale:1}.stk .pg.d1{opacity:.8;scale:1}.stk .pg.d2{opacity:.55;scale:1}.stk .pg.gone{opacity:0;scale:.96}
+.rcp{border-radius:var(--r-sm)}.rcp.no{display:none}
 .mo{display:inline-block;width:.5em;height:.5em;vertical-align:.01em;margin:0 .015em}
 .mo circle{fill:currentColor;stroke:currentColor;stroke-width:1.6}.mo path{fill:var(--bg)}
 
 /* one claim per row */
 .livel{list-style:none}
 .livel li{border-bottom:1px solid var(--rule)}
-.livel a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-8) var(--s-24);align-items:baseline;padding:var(--s-24) 0 var(--s-16);text-decoration:none}
+/* --above: the room a performing title's floats take above its first line (25px pill and a 3px gap), kept at rest too,
+   so a float sits inside its own row, under the rule, and nothing has to move */
+.livel,.livew{--above:calc(var(--s-32) + 2px)}
+.livel a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-8) var(--s-24);align-items:baseline;padding:var(--above) 0 var(--s-16);text-decoration:none}
 .livel .lt{display:block;width:fit-content;font-size:var(--t-xl);line-height:var(--lh-display);text-wrap:balance}
-/* the row opens to show what the piece says */
-.livel .xp{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-move) var(--ease-out)}
-.livel .xpi{overflow:hidden;min-height:0}
-.livel li.on .xp{grid-template-rows:1fr}
-.xbox{display:flex;flex-direction:column;gap:var(--s-8);margin-top:var(--s-16);padding:var(--s-16) var(--s-16);background:var(--acc-t);border-radius:var(--r-sm);opacity:0;translate:0 -4px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
-.livel li.on .xbox{opacity:1;translate:0 0}
+/* nothing in the list ever changes size or place: pointing only colours the title and runs its performance */
 .livel li.on .lt{color:var(--acc);transition:color var(--t-move) var(--ease-out)}
-.xd{font-size:var(--t-md);line-height:var(--lh-ui);color:var(--soft);max-width:38em}
-.xr{font-size:var(--t-sm);color:var(--acc);text-decoration:underline;text-decoration-color:var(--acc-u);text-underline-offset:.22em;width:max-content}
 .livel .m{grid-column:2;grid-row:1;font-size:var(--t-sm);color:var(--faint);white-space:nowrap}
+/* the dek: always under the title in Keep reading and on phones; on the home it lives in the pane */
+.livel .dk{grid-column:1/-1;font-size:var(--t-md);line-height:var(--lh-ui);color:var(--soft);max-width:38em}
+.livew.pane .lpane{display:none}
+.lpane .pd{font-size:var(--t-md);line-height:var(--lh-ui);color:var(--fg)}
+.lpane .pm{display:flex;flex-direction:column;margin-top:var(--s-12);font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint)}
 
 .cs .body p.argued{font-size:var(--t-md);line-height:var(--lh-ui);color:var(--soft);margin-top:-.4em}
 .specimen.doors .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-16) var(--s-20)}
@@ -288,7 +322,6 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 [data-theme=dark] .shot img,[data-theme=dark] .shot video{filter:brightness(.86)}
 .fig.shot.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16)}
 .fig.shot.two figcaption{grid-column:1 / -1;margin-top:0}
-.proj .shot{display:block}
 /* home hero (WorkReel.astro): real Baze screens on a tilted wall. Three rows drift, the middle one the other way (each row
    holds its screens twice and moves by half its width, so the loop has no seam); --px/--py lean it toward the pointer */
 .hero{margin-top:var(--s-48)}
@@ -325,22 +358,36 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .crumbs i{font-style:normal;opacity:.6}
 @media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--fg)}}
 .phead{margin-bottom:var(--s-48)}
+.phead:has(.ptitle .fl) .crumbs{margin-bottom:calc(var(--s-32) + var(--s-8))} /* room for the title's floats under the crumbs */
+.phead:has(+ .wide){margin-bottom:var(--s-72)} /* the card and a framed demo under it need air between them */
 .ptitle{font-size:var(--t-3xl);line-height:var(--lh-display);font-weight:500;letter-spacing:-.015em;width:calc(100% + var(--margin));max-width:calc(100vw - var(--rail) - 48px);cursor:default}
 .ptitle .lt{display:block;width:fit-content;max-width:100%;text-wrap:balance}
 .post .dek{color:var(--soft);font-size:var(--t-xl);line-height:var(--lh-ui);margin-top:var(--s-20);max-width:32em;text-wrap:pretty}
 .post .meta{color:var(--faint);font-size:var(--t-sm);line-height:var(--lh-ui);margin-top:var(--s-16)}
 .post .meta i{font-style:normal}
 .post .tried{color:var(--soft);margin-top:var(--s-8)}
-/* at a glance: the facts behind the piece (what I built, my part, team, time) and its key links.
-   Part of the header: in the text column right under the dek at every width, label faint, fact soft */
-.atg{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint);margin-top:var(--s-24);max-width:640px}
-.atg i{font-style:normal}
-.glance{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s-4) var(--s-16);padding-top:var(--s-12);border-top:1px solid var(--rule)}
-.glance div{display:contents}
-.glance dt{color:var(--faint)}
-.glance dd{color:var(--soft)}
-.keyl{margin-top:var(--s-12);color:var(--faint)}
-.keyl a{color:var(--soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em}
+/* at a glance (src/components/Glance.astro): the facts behind the piece (what I built, my part, team, result) and its key
+   links, as one object in the text column right under the dek. Card: a sheet of darker paper under a heavy ink rule, like a
+   catalog card. It opens with the piece's one number set big, then the facts in cells, label in italic over the fact. */
+.gl{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint);container:gl/inline-size}
+.gl i{font-style:normal}
+.gl dt{font-style:italic}
+.gl:lang(ko) dt,.gl:lang(ko) .fig span{font-style:normal} /* Hangul has no italic; the browser would slant it */
+.gl .keyl a{color:var(--acc)}
+.atg{margin-top:var(--s-24);max-width:640px}
+.gl-card{background:var(--card);border-top:2px solid var(--card-rule);border-radius:0 0 var(--r-sm) var(--r-sm);padding:var(--s-20) var(--s-24) var(--s-24)}
+.gl-card dt{color:var(--soft)} /* faint is under 4.5:1 on the darker paper */
+.gl-card .fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s-12);padding-bottom:var(--s-12);margin-bottom:var(--s-16);border-bottom:1px solid var(--rule)}
+.gl-card .fig b{font-weight:400;font-size:var(--t-2xl);line-height:var(--lh-solid);letter-spacing:-.02em;color:var(--fg)}
+.gl-card .fig span{font-style:italic;font-size:var(--t-md);color:var(--soft)}
+.gl-card .glance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-16) var(--s-24)}
+.gl-card .glance div{display:flex;flex-direction:column;gap:2px}
+.gl-card .glance div:first-child,.gl-card .glance div:last-child:nth-child(even){grid-column:1/-1}
+.gl-card dd{color:var(--fg);text-wrap:pretty}
+.gl-card .keyl{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-20);margin-top:var(--s-16);padding-top:var(--s-12);border-top:1px solid var(--rule)}
+.gl-card .keyl i{display:none}
+/* narrow: each fact runs in after its label, so the card stays short on a phone */
+@container gl (max-width:400px){.gl-card .glance{display:flex;flex-direction:column;gap:var(--s-8)}.gl-card .glance div{display:block}.gl-card dt{display:inline;margin-right:var(--s-8)}.gl-card dd{display:inline}}
 /* wide screens: the title runs across, the dek and the at-a-glance box take the text column, and lens/date/reading time sit beside the dek in the margin, one per line */
 @media (min-width:1200px){
   .phead{display:grid;grid-template-columns:640px var(--margin);width:calc(100% + var(--margin))}
@@ -454,6 +501,10 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose p.todo{border:1px dashed var(--rule);border-radius:var(--r-sm);padding:var(--s-12) var(--s-16);font-size:var(--t-md);color:var(--soft)}
 .prose p.todo::before{content:"To write";display:block;font-size:var(--t-xs);letter-spacing:.04em;color:var(--faint);margin-bottom:2px}
 :lang(ko) .prose p.todo::before{content:"쓸 것"}
+/* "[Screenshot: …]" and the like in a draft: a visual still to make, an empty frame the size the real one will be (src/lib/todo.mjs) */
+.prose p.slot{width:calc(100% + var(--margin));aspect-ratio:16/9;margin:2em 0;border:1px dashed var(--faint);border-radius:var(--r-sm);padding:var(--s-24) max(var(--s-24),12%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:var(--t-md);line-height:var(--lh-ui);color:var(--soft)}
+.prose p.slot::before{content:attr(data-kind);font-size:var(--t-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:var(--s-8)}
+@media (max-width:640px){.prose p.slot{aspect-ratio:4/3;padding:var(--s-16);font-size:var(--t-sm)}}
 /* section links: a # beside the heading copies a link to it */
 .prose h2 .anc{position:absolute;left:-26px;top:.05em;color:var(--faint);opacity:0;font-weight:400;transition:opacity var(--t-press) var(--ease-out),color var(--t-press) var(--ease-out)}
 .prose h2:hover .anc,.prose h2 .anc:focus-visible{opacity:1}
@@ -524,7 +575,6 @@ html.theming::view-transition-old(root),html.theming::view-transition-new(root){
   .view:not(.on){display:none!important}
   .cs .body,.writing,.about,.lede-wrap{display:block}
   .post{max-width:none;--margin:0px}.post .sn{display:block!important;float:none;width:auto;font-size:9pt;color:#444;border-left:1px solid #999;padding-left:var(--s-8);margin:.4em 0 .8em}
-  .proj{position:static;break-inside:avoid}.proj .shade{display:none}
   .colophon{display:block;margin-top:2em;color:#555}
   a{text-decoration:none}
 }
@@ -542,7 +592,7 @@ html.theming::view-transition-old(root),html.theming::view-transition-new(root){
   .colophon .dm{align-items:flex-start;text-align:left;margin-top:var(--s-12)}
   .summary{grid-template-columns:repeat(2,1fr)}
   .index .role{display:none}
-  .livel a{grid-template-columns:1fr}.livel .m{grid-column:1;grid-row:auto}
+  .livel a{grid-template-columns:1fr}.livel .dk{grid-row:2}.livel .m{grid-column:1;grid-row:3}
   .mock{padding:var(--s-12)}.mbody{grid-template-columns:1fr}.mside{display:none}.mmsg{max-width:92%}
   .specimen{padding:var(--s-12)}.specimen .in,.specimen.doors .in{grid-template-columns:1fr}.door{min-height:132px}
   .csnav .hint{display:none}
@@ -559,6 +609,7 @@ html.theming::view-transition-old(root),html.theming::view-transition-new(root){
 [lang=en] :is(.lt,.ptitle){letter-spacing:-.015em}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important;animation:none!important}
+  .conn path{stroke-dashoffset:0}.conn text{opacity:1} /* with no animation, the has-many arc and its label show as they end */
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* the preview gate: the page stays hidden until the gate script lets it through */
 html.gated body{visibility:hidden}
@@ -618,29 +669,37 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.hero,main>:
 .livel{border-top:1px solid var(--rule)}
 [data-page=home] .sec,.takes .sec{margin-bottom:var(--s-16)}
 @media (min-width:901px){
-  .lede,.livel a,.proj .head,.aboutin,.aboutin.nophoto,.colophon{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap)}
+  .lede,.livel a,.aboutin,.aboutin.nophoto,.colophon{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap)}
   .lede-wrap{max-width:none;padding-bottom:0}
   .lede>p{grid-column:1/9}
   /* the hello is the one statement on the page and the titles are a list: 32 vs 24 (1.33x), so they never read as the same level */
   .lede>p:first-child{font-size:var(--t-2xl);line-height:var(--lh-heading);letter-spacing:-.008em}
   .lede p.more{max-width:none;font-size:var(--t-md);margin-top:.9em}
-  .takes,[data-page=home] #work,[data-page=home] #now,.about{margin-top:var(--s-120)}
+  .takes,[data-page=home] #work,.about{margin-top:var(--s-120)}
   .takes{margin-bottom:0;padding:0}
-  .livel a{padding:var(--s-20) 0 var(--s-16);row-gap:0}
+  .livel a{padding:var(--above) 0 var(--s-16);row-gap:0}
   .livel .lt{grid-column:1/9;font-size:var(--t-xl);line-height:var(--lh-heading)}
   .livel .m{grid-column:var(--mc)/13;grid-row:1;justify-self:start}
-  .livel .xp{grid-column:1/9}
+  .livel .dk{grid-column:1/9;margin-top:var(--s-4)}
+  /* home: titles in columns 1-8, the pane in 9-12. Every pane entry sits in one cell (the pane's height never changes), only
+     the selected one is opaque. On load only the pane says which piece it shows; once you've pointed, the row you left
+     keeps a faint accent rule */
+  .livew.pane{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:start}
+  .livew.pane .livel{grid-column:1/9}
+  .livew.pane .livel a{grid-template-columns:minmax(0,1fr)}
+  .livew.pane .lt{grid-column:1/-1}
+  .livew.pane .m,.livew.pane .dk{display:none}
+  .livew.pane .livel li{transition:border-color var(--t-move) var(--ease-out)}
+  .livew.pane .livel.met:not(.has) li.picked{border-bottom-color:var(--acc-u)}
+  .livew.pane .lpane{display:grid;grid-column:9/13;position:sticky;top:var(--top);border-top:1px solid var(--rule);padding-top:var(--above)}
+  .lpane>.pi{grid-area:1/1;opacity:0;transition:opacity var(--t-move) var(--ease-out)}
+  .lpane>.pi.on{opacity:1}
   .index{table-layout:fixed;margin-bottom:0}
   .index td{padding:var(--s-12) var(--gap) var(--s-12) 0}
   /* names in columns 1–3, what I did up to the meta column, years in it. Each cell carries its gutter as right padding,
      so n columns = n/12 of (width + one gutter): 25.63% and 51.26% at 952px, 25.8% and 43% at 744px */
   .index .c1{width:25.63%}.index .c2{width:51.26%}
   .index td:last-child{text-align:left;padding-right:0}
-  .proj{padding:var(--s-20) 0 0}
-  .proj .head{margin-bottom:var(--s-20)}
-  .proj .head b{grid-column:1/4}
-  .proj .head p{grid-column:4/var(--mc);max-width:none}
-  .proj .head>a{grid-column:var(--mc)/13;justify-self:start}
   .about{max-width:none}
   .aboutin>div{grid-column:1/9}
   .aboutin .portrait{grid-column:1/3}.aboutin:not(.nophoto)>div{grid-column:4/10}
@@ -660,5 +719,4 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.hero,main>:
   .index td:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:var(--s-8)}
   .index td:last-child{grid-column:2;grid-row:1}
   .lede>p:first-child{font-size:var(--t-2xl);line-height:var(--lh-heading)}.livel .lt{font-size:var(--t-xl)}
-  .proj .head{flex-wrap:wrap;gap:var(--s-8) var(--s-24)}.proj .head p{order:3;flex-basis:100%;max-width:none}
 }

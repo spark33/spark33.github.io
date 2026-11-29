@@ -7,10 +7,13 @@ stage: essay
 updated: 2026-11-26
 keywords: ["designing with an engineering mindset", "use cases from an entity relationship diagram", "product design from the data model", "CRUD for product design", "object-oriented UX"]
 tldr: "Draw the product's entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Almost every feature lands in a cell. The loved ones are mostly on relationships, and the empty cells are where the next ones are."
-glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every box and line"], ["Tested on", "Spotify, where 16 of 20 features fit the grid as they are"], ["Used on", "An AI app builder I'm working on (details changed)"], ["Result", "Its wait screen shows your request as a checklist instead of a tool log"]]
+glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every box and line"], ["Tested on", "Spotify, feature by feature"], ["Used on", "An AI app builder I'm working on (details changed)"], ["Result", "Its wait screen shows your request as a checklist instead of a tool log"]]
+figure: ["16 of 20", "Spotify features fit the grid as they are"]
 ---
 
 Where do the features people love come from? In early December, millions of people will post a screenshot of a database query. Spotify Wrapped is a year of your plays, grouped by song and artist and sorted by count. It's one read on one entity, and it's the best marketing Spotify does all year.
+
+[Screenshot: A Spotify Wrapped share card, the kind people post in December: top songs or top artists for the year. Your own is fine.]
 
 Most of my use cases come from the same place. Before I write a user story, I draw the product's nouns and the lines between them, then ask what someone could do with each box and each line. Spotify makes a good test, because everyone knows it and you can check the drawing against what it has already shipped, like Wrapped.
 
@@ -18,29 +21,23 @@ Most of my use cases come from the same place. Before I write a user story, I dr
 
 The drawing has no columns, types or foreign keys. An entity is a thing the product is about, in the words people use for it: a song, a playlist, a person. A relationship is a line between two things, and I write on the line what it is: likes, follows, edits.
 
-Engineers will recognize an ER diagram with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/).[^1] It's close to what I do, and I wish I'd known it sooner. Where I'd differ: OOUX hangs the actions on objects and uses relationships mostly to decide what appears inside what. I put the verbs on the relationships themselves, because that's where the Spotify grid below finds the interesting features. OOUX also starts from the nouns in users' heads, found through research. I start from what the system records, including data nobody looks at, like an agent's tool-call logs, and check it against users afterwards.
+Engineers will recognize an ER diagram with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/).[^1] Where I'd differ: I put the verbs on the relationships themselves, because that's where the Spotify grid below finds the interesting features.
 
-For every entity and relationship, I ask CRRUD:
+For every entity and relationship, I ask CRRUD: create, read list, read details, update, delete.
 
-- Create: can someone make one?
-- Read list: can they see many of them?
-- Read details: can they look closely at one?
-- Update: can they change it?
-- Delete: can they get rid of it?
+[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labelled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
 CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Engineers already split it this way: in Rails routes it's `index` and `show`. The design side mostly doesn't.
 
-Every cell in that grid is a possible use case. Most will be boring or impossible, and some will already exist. A few will be things nobody has built. Information engineering has an older grid, the [CRUD matrix](https://condor.depaul.edu/jbernste/is315_CRUDmatrix.htm), which crosses entities with business processes. It's used as a completeness check: every entity should be created, read, updated and deleted somewhere. I use the same grid to find the gaps on purpose.
+Every cell in that grid is a possible use case. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
 
 ## On Spotify, the loved features are on the lines
 
 Spotify's schema isn't public, so this is my model of the product, not their database.
 
-I start with two lenses. The business lens asks what pays. That's Premium plans (Individual, Duo, Family, Student), ads on the free tier, and artists and labels on the other side of the market. The user lens asks what people come to do: listen, find something new, share it.
+[Diagram: The drawing itself, before any grid. Spotify's nouns as boxes (User, Artist, Album, Track, Playlist, Device, Plan, Play) and the lines between them with the verb written on each: likes, follows, edits, has downloaded, is in, covers. No columns, types or keys. Your own drawing; hand-drawn is fine.]
 
-Then the nouns. User, Artist, Album, Track, Playlist, Device, Plan. And one that's easy to miss, the Play. A play is a user, a track and a moment. Every press of the play button makes one, and it ends up the most valuable thing in the model.
-
-Then the lines. A user *likes* a track. A user *follows* an artist, and another user. A user *edits* a playlist they don't own. A device *has downloaded* a track. A user *is in* a listening session. A plan *covers* several users.
+The noun that's easy to miss is the Play. A play is a user, a track and a moment. Every press of the play button makes one, and it ends up the most valuable thing in the model.
 
 <figure class="crrud">
 <table>
@@ -66,9 +63,11 @@ Then the lines. A user *likes* a track. A user *follows* an artist, and another 
 
 Three things jump out.
 
-First, almost every feature you can name is in a cell.[^3] Downloads are a relationship between a device and a track, and Jam is one between a person and a session. Wrapped is a read list on plays, cut by year. daylist cuts the same plays by time of day and fills in with tracks like them. Blend mixes a few people's listening into one shared playlist.
+First, almost every feature you can name is in a cell.[^3]
 
-Second, look at where the features people talk about live. Liked Songs, Friend Activity, collaborative playlists, Jam, Blend, Family Mix: all on the relationship rows. Wrapped and daylist sit on plays, and a play is a relationship too, a person and a song at a moment in time. The entity rows are mostly the furniture: make a playlist, open a playlist, delete a playlist.
+Second, the features people talk about are all on the relationship rows. Wrapped and daylist sit on plays, and a play is a relationship too, a person and a song at a moment in time. The entity rows are mostly the furniture: make a playlist, open a playlist, delete a playlist.
+
+[Screenshot: The features on the relationship rows, as real Spotify screens side by side: Liked Songs, Friend Activity, a collaborative playlist, Jam, Blend.]
 
 The features people love are verbs on a relationship, and that's the main reason I draw lines and not just boxes. A list of objects gives you the screens. The lines give you the reasons to open them.
 
@@ -80,17 +79,25 @@ The grid is most useful where it's blank. Every dot is a question: is this empty
 
 Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year it was my most-played. Wrapped and the weekly listening stats only show rankings: my top songs for the year or the week. I haven't found a screen that shows it for any one song, any day: when this song came into my life and what it was doing there. That's a feature, and I found it by looking at an empty box on a line.
 
+[Diagram: Your sketch of the missing screen for one liked song: the day you first played it, how many times since, the year it was your most-played.]
+
 ## Then let the user's problem change the data
 
 Using the data model to find use cases is an engineering habit applied to design. It works better when it runs the other way too. My example is a feature I'm working on, an AI app builder.[^4]
 
-You describe an app, and the agent writes it. Before you see a preview, there's a wait of a minute or two, and the question was what to show in it. The first version filled it with a spinner and a scrolling log: `write_file`, `install`, `run`, `write_file`. It was accurate, and it meant nothing to anyone who doesn't write code. People got frustrated, and some of them refreshed and lost the run.
+You describe an app, and the agent writes it. Before you see a preview, there's a wait of a minute or two, and the question was what to show in it. The first version was accurate, and it meant nothing to anyone who doesn't write code. People got frustrated, and some of them refreshed and lost the run.
 
-Our first fix started from the data, the engineering-to-design direction. We pulled the tool calls from a set of real runs and sorted them into entities: pages, files, packages, commands, errors, and the preview itself. Then we drew the relationships. A page is made of files. A file needs packages. A command builds files, and an error belongs to a file. With CRRUD on those, the log turned into something you could look at: pages appearing one by one with their files filling in under them, and an error shown on the page it broke, not as a red line in a stream.
+[Screenshot: The app builder's first wait screen: a spinner over a scrolling tool log (write_file, install, run). Redrawn with the details changed if it can't be shown as is.]
+
+Our first fix started from the data, the engineering-to-design direction. We pulled the tool calls from a set of real runs, sorted them into entities and drew the relationships. With CRRUD on those, the log turned into something you could look at.
+
+[Diagram: The tool calls sorted into entities (pages, files, packages, commands, errors, the preview) with the relationships drawn: a page is made of files, a file needs packages, a command builds files, an error belongs to a file.]
 
 That made the wait legible, but it didn't make it shorter or calmer. So we went the other way, from design back to data, and asked what people want to know while they wait. It came down to two questions: "is it building what I asked for?" and "is it almost done?" The tool calls didn't carry that information, so we added it. Each tool call now says which part of the person's request it serves ("the sign-up page," "the booking form"), and the agent sends its plan at the start.
 
 The wait screen now shows your own request as a checklist, ticking off in your words, with the files underneath if you want them.
+
+[Video: The wait screen now, one full run: the request as a checklist ticking off in the person's own words, with the files underneath.]
 
 ## Where it breaks
 

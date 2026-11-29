@@ -13,7 +13,7 @@ export const facts = () => [
   `- Works on: ${BAZE.title} (${LINKS.baze}), ${BAZE.aka}. ${BAZE.blurb}`,
   `- Owns: UX, product direction, much of the architecture, and the frontend for key features`,
   `- Before: ${EXPERIENCE.slice(1).map((e) => `${e.company} (${e.where}${ph(e.role) ? '' : ', ' + e.role}${ph(e.years) ? '' : ', ' + e.years})`).join('; ')}`,
-  `- Studied: ${text(EDUCATION).replace(/^I studied /, '')}`,
+  `- Studied: Information Systems and Human-Computer Interaction (BS) at Carnegie Mellon University, ${EDUCATION.where}, ${EDUCATION.years}`,
   `- Writes about: building AI products, from product and design: attention, trust in AI features, data models, teams`,
   ...PERSON.sameAs.map((u) => `- Elsewhere: ${u}`),
   ...(PERSON.email ? [`- Contact: ${PERSON.email}`] : []),

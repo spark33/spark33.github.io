@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import LivingTitles from '../components/LivingTitles.astro';
 import SparkleDoors from '../components/SparkleDoors.astro';
 import AgentDay from '../components/AgentDay.astro';
+import Glance from '../components/Glance.astro';
 import SiteSystem from '../components/SiteSystem.astro';
 import { render } from 'astro:content';
 import { postLd, postOg, isPublished } from '../lib/seo';
@@ -43,12 +44,7 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
         {d.project === 'baze' && !d.links && <p class="tried">{t.tried} <a href={loc('/work/baze/', lang)} data-card="case">Baze</a>.</p>}
       </div>
       {/* at a glance: part of the piece's header, in the text column right under the dek at every width */}
-      {(d.glance || d.links) && <div class="atg num">
-        {d.glance && <dl class="glance">{d.glance.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-        {d.links && <p class="keyl">{d.links.map(([label, href], i) => <>{i > 0 && <i> · </i>}{/^https?:/.test(href)
-          ? <a href={href} target="_blank" rel="noopener">{label}&nbsp;↗</a>
-          : <a href={loc(href, lang)} data-card={href.startsWith('/work/') ? 'case' : undefined}>{label}</a>}</>)}</p>}
-      </div>}
+      <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} cls="atg" />
       <p class="sr-only">{t.by} <a href={loc('/', lang)} rel="author">{t.name}</a></p>
     </header>
     {Spec && <div class="wide"><Spec lang={lang} /></div>}

@@ -177,7 +177,7 @@ function moonrise() {
 // (on a 404 it goes to the other home). Switching reloads the page (the rail and every label change), and you land
 // on the same spot: the block at the top of the screen is found again by its position among the page's blocks,
 // which line up one to one between the two languages.
-const BLOCKS = 'main :is(h1,h2,h3,p,li,tr,figure,pre,blockquote,dl,.proj)';
+const BLOCKS = 'main :is(h1,h2,h3,p,li,tr,figure,pre,blockquote,dl)';
 function initLang() {
   const KEY = 'sp-lang-spot';
   const link = () => $('.rail .lang a[data-lang]') as HTMLAnchorElement | null;
