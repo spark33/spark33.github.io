@@ -81,7 +81,7 @@ Allowed raw values: em (sup, code, list markers scale with their text), 0, 1–3
 
 Sean found the site "a bit too black and white": every element was ink in three greys on one paper. Paper and ink stay neutral. One accent, 인주 seal red (`--acc` #a63a24 light / #ec9a82 dark; 5.4:1 and 8.6:1 on the paper). The moon stays paper-white.
 
-- The accent marks only what you can follow or what's open: links in running text (the hello, prose, the jobs table, case studies), every link's underline (`--acc-u`), section labels, the breadcrumb, the open writing row and its panel (`--acc-t`), the language you're in, selection and focus.
+- The accent marks only what you can follow or what's open: links in running text (the hello, prose, the jobs table, case studies), every link's underline (`--acc-u`), section labels, the breadcrumb, the open writing row and its panel (`--acc-t`), the language you're in, selection and focus. One exception: the artifact links under each job (`.art`) stay faint at `--t-xs` and only take the accent on hover, so they're there for whoever looks without competing with the row (Sean, 2026-11-30).
 - Titles, body text, meta and the rail's name stay ink. No second accent. Indigo with a gold moon was tried first; Sean chose the red.
 - More color should come from the work itself (real screenshots and footage), not from more tokens.
 
