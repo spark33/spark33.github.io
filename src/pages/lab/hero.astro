@@ -1,0 +1,119 @@
+---
+// Workbench, not part of the site: options for the home hero, behind a switch. Every option is made only of real
+// material: Baze screens from the product walkthrough (public/work/baze/reel/), the site's own moon, or the hello itself.
+// No numbers and no slogans (Sean: "I don't want it to feel like some kind of advert"). Gated and noindex.
+import Base from '../../layouts/Base.astro';
+import WorkReel from '../../components/WorkReel.astro';
+const SCREENS = ['picker', 'slides', 'vibe-coding', 'super-agent', 'workflow'];
+const OPTS = [
+  ['wall', 'Wall', 'Baze screens on a tilted wall. Three rows drift, the middle one the other way, and the wall leans toward the pointer. This is what the home page shows now.'],
+  ['stack', 'Stack', 'One screen at a time comes to the front of a stack, every few seconds. Slower and more legible than the wall.'],
+  ['pan', 'Slow pan', 'A single screen fills the banner and moves slowly, then cross-fades to the next. The calmest of the screen options.'],
+  ['moon', 'Moon', 'Nothing about Baze: tonight’s real moon, large, waxing from new to its phase when you arrive. Move across it to turn the light.'],
+  ['type', 'Headline', 'No graphic. The hello itself arrives word by word. Replay runs it again.'],
+];
+const HI = 'Hi, I’m Sean. I lead product at Mindlogic in Seoul.';
+---
+<Base page="lab" title="Hero · Lab" description="Options for the home hero." noindex>
+  <article class="lab hl" data-mode="wall">
+    <h1>Hero options</h1>
+    <p class="soft">Five animated heroes for the home page, all made from real material. None of them carries numbers or copy.</p>
+    <div class="sw" role="group" aria-label="Option">
+      {OPTS.map(([k, l]) => <button type="button" data-m={k} aria-pressed={k === 'wall' ? 'true' : 'false'}>{l}</button>)}
+      <button type="button" class="re gap">Replay</button>
+    </div>
+    {OPTS.map(([k, , how]) => <p class="soft how" data-for={k}>{how}</p>)}
+
+    <p class="hi" aria-hidden="true">{HI.split(' ').map((w, i) => <span style={`--i:${i}`}>{w} </span>)}</p>
+
+    <div class="opt" data-for="wall"><WorkReel /></div>
+
+    <div class="opt" data-for="stack"><div class="stage hstack">
+      {SCREENS.map((k, i) => <img src={`/work/baze/reel/${k}.webp`} width="1080" height="720" alt="" data-pos={i} loading="lazy" decoding="async" />)}
+    </div></div>
+
+    <div class="opt" data-for="pan"><div class="stage hpan">
+      {SCREENS.map((k, i) => <img src={`/work/baze/reel/${k}.webp`} width="1080" height="720" alt="" class={i === 0 ? 'on' : undefined} loading="lazy" decoding="async" />)}
+    </div></div>
+
+    <div class="opt" data-for="moon"><div class="stage hmoon">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" /><path /></svg>
+    </div></div>
+
+    <div class="opt" data-for="type" />
+  </article>
+</Base>
+
+<style is:global>
+  .hl{padding:var(--top) 0 var(--s-120)}
+  .hl h1{font-size:var(--t-3xl);line-height:var(--lh-display);font-weight:400;margin-bottom:var(--s-12)}
+  .hl>p.soft{font-size:var(--t-md);line-height:var(--lh-ui);max-width:640px}
+  .hl .sw{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-4) var(--s-16);margin-top:var(--s-32);font-size:var(--t-sm)}
+  .hl .sw .gap{margin-left:var(--s-24)}
+  .hl .sw button{color:var(--soft);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.22em}
+  .hl .sw button[aria-pressed=true]{color:var(--fg);text-decoration-color:var(--fg)}
+  .hl .sw .re{text-decoration-color:var(--rule)}
+  .hl .how{display:none;margin-top:var(--s-8);font-size:var(--t-sm)!important;min-height:3em}
+  .hl .opt{display:none;margin-top:var(--s-48)}
+  .hl[data-mode=wall] [data-for=wall],.hl[data-mode=stack] [data-for=stack],.hl[data-mode=pan] [data-for=pan],.hl[data-mode=moon] [data-for=moon],.hl[data-mode=type] [data-for=type]{display:block}
+  .hl .hi{font-size:var(--t-2xl);line-height:var(--lh-heading);letter-spacing:-.008em;max-width:20em;margin-top:var(--s-72)}
+  .hl .stage{position:relative;aspect-ratio:21/9;background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden}
+  .hl .stage img{border:1px solid var(--rule);border-radius:var(--r-md);background:var(--bg);filter:var(--vid)}
+
+  /* Stack */
+  .hstack img{position:absolute;left:24%;top:12%;width:46%;height:auto;box-shadow:0 12px 32px rgba(var(--shade),.12);transform-origin:top left;opacity:0;translate:18% -10%;scale:.84;z-index:1;transition:translate var(--t-reveal) var(--ease-out),scale var(--t-reveal) var(--ease-out),opacity var(--t-reveal) var(--ease-out)}
+  .hstack img[data-pos="0"]{opacity:1;translate:0 0;scale:1;z-index:5}
+  .hstack img[data-pos="1"]{opacity:1;translate:9% -5%;scale:.92;z-index:4}
+  .hstack img[data-pos="2"]{opacity:1;translate:18% -10%;scale:.84;z-index:3}
+  .hstack img.out{opacity:0;translate:-12% 6%;scale:1.02;z-index:6}
+
+  /* Slow pan */
+  .hl .hpan img{position:absolute;left:0;top:0;width:100%;height:auto;border:0;border-radius:0;opacity:0;transition:opacity 1.2s var(--ease-out)}
+  .hpan img.on{opacity:1;animation:hpan 14s linear both}
+  @keyframes hpan{from{translate:0 0;scale:1.04}to{translate:0 -24%;scale:1.12}}
+
+  /* Moon: the other theme's paper, like the page's moonrise */
+  .hmoon{background:var(--inv)!important;display:grid;place-items:center;cursor:ew-resize}
+  .hmoon svg{height:78%;width:auto}
+  .hmoon circle{fill:var(--inv-moon)}
+  .hmoon path{fill:var(--bg)}
+
+  /* Headline: the hello arrives word by word */
+  .hl .hi span{display:inline-block;white-space:pre}
+  .hl[data-mode=type] .hi.go span{animation:hword var(--t-reveal) var(--ease-out) both;animation-delay:calc(var(--i) * 70ms)}
+  @keyframes hword{from{opacity:0;translate:0 10px;filter:blur(4px)}}
+  @media (max-width:900px){.hl .stage{aspect-ratio:4/3}.hstack img{left:8%;width:70%}.hl .hpan img{width:160%}}
+</style>
+
+<script>
+  import { everyPage, onLeave, RM, phaseNow, moonPath } from '../../scripts/site';
+  everyPage(() => {
+    const lab = document.querySelector<HTMLElement>('.hl'); if (!lab) return;
+    const hi = lab.querySelector<HTMLElement>('.hi')!, timers: number[] = [];
+    // Stack: the front screen leaves and the next comes forward
+    const st = [...lab.querySelectorAll<HTMLElement>('.hstack img')]; let sc = 0;
+    const stack = () => { const n = st.length, prev = sc; sc = (sc + 1) % n; st.forEach((im, i) => { im.dataset.pos = String((i - sc + n) % n); im.classList.toggle('out', i === prev); }); };
+    // Slow pan: one screen, then the next
+    const pn = [...lab.querySelectorAll<HTMLElement>('.hpan img')]; let pc = 0;
+    const pan = () => { pc = (pc + 1) % pn.length; pn.forEach((im, i) => im.classList.toggle('on', i === pc)); };
+    // Moon: waxes from new to tonight's phase; the pointer turns the light across a full cycle
+    const mp = lab.querySelector<SVGPathElement>('.hmoon path')!, mst = lab.querySelector<HTMLElement>('.hmoon')!;
+    const draw = (p: number) => mp.setAttribute('d', moonPath(Math.min(Math.max((p % 1 + 1) % 1, .001), .999), 120, 150));
+    const tonight = phaseNow(); let raf = 0;
+    const rise = () => { cancelAnimationFrame(raf); if (RM()) return draw(tonight); const t0 = performance.now(), go = (t: number) => { const k = Math.min((t - t0) / 1800, 1), e = 1 - Math.pow(1 - k, 3); draw(tonight * e); if (k < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); };
+    mst.addEventListener('pointermove', (e) => { cancelAnimationFrame(raf); const r = mst.getBoundingClientRect(); draw((e.clientX - r.left) / r.width); });
+    mst.addEventListener('pointerleave', () => draw(tonight));
+    const play = () => {
+      const m = lab.dataset.mode; hi.classList.remove('go');
+      if (m === 'moon') rise();
+      if (m === 'type') { void hi.offsetWidth; hi.classList.add('go'); }
+    };
+    lab.querySelectorAll<HTMLButtonElement>('.sw [data-m]').forEach((b) => b.addEventListener('click', () => {
+      lab.querySelectorAll('.sw [data-m]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); lab.dataset.mode = b.dataset.m!; play();
+    }));
+    lab.querySelector<HTMLElement>('.re')!.onclick = play;
+    if (!RM()) timers.push(window.setInterval(() => lab.dataset.mode === 'stack' && stack(), 3200), window.setInterval(() => lab.dataset.mode === 'pan' && pan(), 7000));
+    draw(tonight); const q = new URLSearchParams(location.search).get('o'); if (q) lab.querySelector<HTMLElement>(`.sw [data-m="${q}"]`)?.click();
+    onLeave(() => { timers.forEach(clearInterval); cancelAnimationFrame(raf); });
+  });
+</script>

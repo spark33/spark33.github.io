@@ -1,65 +1,50 @@
 ---
-// The home hero: an animated visual, not a video. Real Baze screens (stills from the product walkthrough, Nov 2026,
-// public/work/baze/reel/) shuffle as a stack, and each one comes with a fact already stated on this site
-// (src/data/site.ts: EXPERIENCE and BAZE). Nothing here is drawn or made up; a new beat needs a real screen and a real number.
+// The home hero: an animated visual, not a video and not an advert. Real Baze screens (stills from the product
+// walkthrough, Nov 2026, public/work/baze/reel/) sit on a tilted wall that drifts slowly and leans a little toward
+// the pointer. No numbers and no slogans; nothing here is drawn or made up.
 import type { Lang } from '../i18n';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const W = {
-  en: { aria: 'Baze in five screens, each with a number', role: 'Product & Frontend Lead', did: 'UX, direction, architecture, frontend', show: 'Show',
-    beats: [
-      ['picker', 'Model picker', '80+', 'AI models in one account', 'Baze’s model picker: Super Agent, then models grouped by provider, with a card of details for the one under the pointer.'],
-      ['super-agent', 'Super Agent', '750K', 'people have used Baze', 'Super Agent’s answer to a trip request, with its steps listed: web searches, image generation and page reads, each marked done.'],
-      ['slides', 'Slides by Super Agent', '100+', 'universities, up from 28 a year earlier', 'A slide deck Super Agent made for a Kilimanjaro trip, with its slide list beside the open slide.'],
-      ['vibe-coding', 'Vibe coding', '2,500+', 'pull requests of my own', 'A budget dashboard built by describing it, beside the chat that made it.'],
-      ['workflow', 'Workflow builder', '600+', 'institutions in all', 'The agent workflow builder: a node list beside a canvas with Start, Classify and Agent nodes.'],
-    ] },
-  ko: { aria: 'Baze 화면 다섯 개와 숫자', role: 'Product & Frontend Lead', did: 'UX, 제품 방향, 아키텍처, 프론트엔드', show: '보기',
-    beats: [
-      ['picker', '모델 선택', '80+', '계정 하나로 쓰는 AI 모델', 'Baze 모델 선택 메뉴. Super Agent 아래로 회사별 모델이 모여 있고, 가리킨 모델의 정보 카드가 옆에 떠요.'],
-      ['super-agent', 'Super Agent', '75만', '명이 Baze를 썼어요', '여행 요청에 대한 Super Agent의 답. 웹 검색, 이미지 생성, 페이지 읽기 단계가 모두 완료로 표시돼요.'],
-      ['slides', 'Super Agent가 만든 슬라이드', '100+', '대학. 1년 전에는 28곳이었어요', 'Super Agent가 만든 킬리만자로 여행 슬라이드. 슬라이드 목록과 열린 슬라이드가 나란히 보여요.'],
-      ['vibe-coding', '바이브 코딩', '2,500+', '제가 올린 PR', '말로 설명해서 만든 예산 대시보드와, 그걸 만든 대화.'],
-      ['workflow', '워크플로우', '600+', '전체 도입 기관', '에이전트 워크플로우 화면. 노드 목록 옆 캔버스에 Start, Classify, Agent 노드가 놓여 있어요.'],
-    ] },
+const ALT = {
+  en: { aria: 'Screens from Baze, drifting past', s: {
+    picker: 'Baze’s model picker: Super Agent, then models grouped by provider.',
+    'super-agent': 'Super Agent’s answer to a trip request, with its steps listed and marked done.',
+    slides: 'A slide deck Super Agent made for a Kilimanjaro trip.',
+    'vibe-coding': 'A budget dashboard built by describing it, beside the chat that made it.',
+    workflow: 'The agent workflow builder: a node list beside a canvas of connected nodes.' } },
+  ko: { aria: '천천히 흘러가는 Baze 화면들', s: {
+    picker: 'Baze 모델 선택 메뉴. Super Agent 아래로 회사별 모델이 모여 있어요.',
+    'super-agent': '여행 요청에 대한 Super Agent의 답. 단계마다 완료로 표시돼요.',
+    slides: 'Super Agent가 만든 킬리만자로 여행 슬라이드.',
+    'vibe-coding': '말로 설명해서 만든 예산 대시보드와, 그걸 만든 대화.',
+    workflow: '에이전트 워크플로우 화면. 노드 목록과 연결된 노드들이 보여요.' } },
 }[lang];
-const n = W.beats.length;
+type K = keyof typeof ALT.s;
+const ROWS: K[][] = [['picker', 'slides', 'vibe-coding', 'super-agent', 'workflow'], ['vibe-coding', 'workflow', 'picker', 'slides', 'super-agent'], ['super-agent', 'picker', 'workflow', 'vibe-coding', 'slides']];
 ---
-<div class="reel" data-n={n} role="group" aria-label={W.aria}>
-  <div class="rtx">
-    <ol class="rbeats">
-      {W.beats.map(([, label, num, unit], i) => (
-        <li class={i === 0 ? 'on' : undefined}><span class="rl">Baze · {label}</span><b class="rn num">{num}</b><span class="ru">{unit}</span></li>
-      ))}
-    </ol>
-    <div class="rft">
-      <p><b>{W.role}</b><span>{W.did}</span></p>
-      <div class="rdots">{W.beats.map(([, label], i) => <button type="button" aria-label={`${W.show}: ${label}`} aria-current={i === 0 ? 'true' : undefined} />)}</div>
-    </div>
-  </div>
-  <div class="rstack">
-    {W.beats.map(([k, , , , alt], i) => <img src={`/work/baze/reel/${k}.webp`} width="1080" height="720" alt={alt} data-pos={i} decoding="async" fetchpriority={i === 0 ? 'high' : undefined} />)}
+<div class="reel" role="img" aria-label={ALT.aria}>
+  <div class="rwall">
+    {ROWS.map((row, r) => (
+      <div class={`rrow r${r}`}>
+        {/* each row holds its screens twice, so the drift loops without a seam */}
+        {[0, 1].map((copy) => row.map((k) => <img src={`/work/baze/reel/${k}.webp`} width="1080" height="720" alt={copy === 0 && r === 0 ? ALT.s[k] : ''} decoding="async" />))}
+      </div>
+    ))}
   </div>
 </div>
 
 <script>
   import { RM, everyPage, onLeave } from '../scripts/site';
-  // One beat every 3.6s: the front screen leaves, the next comes forward, and its number takes the text's place.
-  // It waits while you point at it, while it's off screen or the tab is hidden, and never auto-plays with reduced motion.
+  // The wall leans a few degrees toward the pointer and eases back when it leaves.
   everyPage(() => document.querySelectorAll<HTMLElement>('.reel').forEach((el) => {
-    const n = +el.dataset.n!, beats = [...el.querySelectorAll('.rbeats li')], imgs = [...el.querySelectorAll<HTMLElement>('.rstack img')], dots = [...el.querySelectorAll<HTMLElement>('.rdots button')];
-    let cur = 0, timer = 0, over = false, seen = true;
-    const show = (k: number) => {
-      const prev = cur; cur = (k + n) % n;
-      beats.forEach((b, i) => b.classList.toggle('on', i === cur));
-      dots.forEach((d, i) => (i === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
-      imgs.forEach((im, i) => { im.dataset.pos = String((i - cur + n) % n); im.classList.toggle('out', i === prev && prev !== cur); });
+    let cur = [0, 0], to = [0, 0], raf = 0;
+    const step = () => {
+      cur = cur.map((c, i) => c + (to[i] - c) * .08); el.style.setProperty('--px', cur[0].toFixed(3)); el.style.setProperty('--py', cur[1].toFixed(3));
+      raf = Math.abs(cur[0] - to[0]) + Math.abs(cur[1] - to[1]) > .002 ? requestAnimationFrame(step) : 0;
     };
-    const tick = () => { if (!over && seen && !document.hidden && !RM()) show(cur + 1); };
-    const start = () => { clearInterval(timer); timer = window.setInterval(tick, 3600); };
-    dots.forEach((d, i) => (d.onclick = () => { show(i); start(); }));
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; }); el.addEventListener('pointerleave', () => { over = false; });
-    const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: .3 }); io.observe(el);
-    start(); onLeave(() => { clearInterval(timer); io.disconnect(); });
+    const go = (x: number, y: number) => { if (RM()) return; to = [x, y]; raf ||= requestAnimationFrame(step); };
+    el.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); go((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
+    el.addEventListener('pointerleave', () => go(0, 0));
+    onLeave(() => cancelAnimationFrame(raf));
   }));
 </script>
