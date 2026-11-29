@@ -567,6 +567,63 @@ for (const w of [1200, 1440]) {
   }
 }
 
+// ── living titles that show the work: every listed title performs in the list and on its piece, in both languages,
+// without moving a word; what floats stays inside the viewport and covers no text (its own title, the row above, the crumbs)
+{
+  const SHOW = ['the-sheet', 'palette', 'redesign-skill', 'data-model', 'sola'];
+  const probe = (sel) => {
+    const h = document.querySelector(sel), lt = h.querySelector('.lt'), W = document.documentElement.clientWidth, txt = [], bad = [];
+    const tw = document.createTreeWalker(lt, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) { if (n.parentElement.closest('.fl')) continue; const r = document.createRange(); r.selectNodeContents(n); txt.push(...[...r.getClientRects()].map((b) => [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)])); }
+    const X = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    const others = []; const prev = h.previousElementSibling?.querySelector('.lt'); const crumbs = h.matches('.ptitle') ? document.querySelector('.crumbs') : null;
+    for (const o of [prev, crumbs]) if (o) { const r = document.createRange(); r.selectNodeContents(o); others.push(...r.getClientRects()); }
+    const fl = [...h.querySelectorAll('.fl, .fl .pg')].filter((f) => !f.matches('.stk,.cites') && +getComputedStyle(f).opacity > 0.05 && getComputedStyle(f).display !== 'none').map((f) => [f.className, f.getBoundingClientRect()]);
+    const own = txt.map(([l, t, w, hh]) => ({ left: l, top: t, right: l + w, bottom: t + hh }));
+    fl.forEach(([c, r], i) => {
+      if (r.left < -1 || r.right > W + 1) bad.push(`${c} leaves the viewport [${Math.round(r.left)},${Math.round(r.right)}]`);
+      if (own.some((t) => X(r, t))) bad.push(`${c} covers the title`);
+      if (others.some((t) => X(r, t))) bad.push(`${c} covers the line above`);
+      fl.forEach(([c2, r2], k) => { if (k > i && X(r, r2) && !(c.includes('pg') && c2.includes('pg'))) bad.push(`${c} and ${c2} collide`); });
+    });
+    return { txt: JSON.stringify(txt), bad, on: h.classList.contains('on'), n: fl.length };
+  };
+  for (const [w, hgt, mobile, theme] of [[1440, 900, false, 'light'], [1440, 900, false, 'dark'], [390, 844, true, 'light']]) {
+    for (const L of ['', '/ko']) {
+      const p = await mk({ w, h: hgt, mobile, theme }); phase = `show the work ${w} ${L || 'en'}`;
+      await p.goto(B + L + '/', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+      for (const s of SHOW) {
+        const sel = `.livel li[data-s="${s}"]`;
+        await p.evaluate((sel) => document.querySelector(sel).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(400);
+        const before = await p.evaluate(probe, sel);
+        const box = await (await p.$(`${sel} .lt`)).boundingBox();
+        if (mobile) await p.touchscreen.tap(box.x + 20, box.y + box.height / 2); else await p.mouse.move(box.x + 20, box.y + box.height / 2);
+        await sleep(2700);
+        const a = await p.evaluate(probe, sel);
+        ok(`${w} ${theme} ${L || 'en'} list ${s}: performs, nothing moves, floats clear`, a.on && a.txt === before.txt && a.bad.length === 0 && (s === 'data-model' || a.n > 0), JSON.stringify({ on: a.on, moved: a.txt !== before.txt, bad: a.bad, n: a.n }));
+        if (!mobile) { await p.mouse.move(2, 2); await sleep(400); }
+      }
+      for (const s of SHOW) {
+        await p.goto(B + L + `/writing/${s}/`, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+        const before = await p.evaluate(probe, '.ptitle');
+        await sleep(1600);
+        const a = await p.evaluate(probe, '.ptitle');
+        ok(`${w} ${theme} ${L || 'en'} piece ${s}: performs on arrival, nothing moves, floats clear`, a.on && a.txt === before.txt && a.bad.length === 0, JSON.stringify({ on: a.on, moved: a.txt !== before.txt, bad: a.bad }));
+      }
+      await p.close();
+    }
+  }
+  // reduced motion: each performance shows its end state (the has-many arc included)
+  const r = await mk({ w: 1440, h: 900, reduced: true }); phase = 'show the work reduced';
+  await r.goto(B + '/writing/data-model/', { waitUntil: 'networkidle0' }); await sleep(900);
+  ok('reduced motion: the has-many arc shows', await r.evaluate(() => { const p = document.querySelector('.ptitle .conn path'), t = document.querySelector('.ptitle .conn text'); return !!p && getComputedStyle(p).strokeDashoffset.startsWith('0') && +getComputedStyle(t).opacity === 1; }));
+  await r.goto(B + '/writing/redesign-skill/', { waitUntil: 'networkidle0' }); await sleep(900);
+  ok('reduced motion: redesign-skill shows where it ended', await r.evaluate(() => /20 variants/.test(document.querySelector('.ptitle .stat').textContent) && +getComputedStyle(document.querySelector('.ptitle .stat')).opacity === 1));
+  await r.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(900);
+  ok('reduced motion: the sheet shows on main', await r.evaluate(() => /on main/.test(document.querySelector('.ptitle .cv').textContent) && document.querySelector('.ptitle').classList.contains('drawn')));
+  await r.close();
+}
+
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
 console.log(`\n${fails} failing`);
 await browser.close();

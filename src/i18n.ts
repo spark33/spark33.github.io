@@ -149,6 +149,11 @@ export const CLIENT = {
     guess: ['summarize?', 'translate?', 'rewrite?', 'explain?', '…anything?'],
     sola: (h: number, m: number) => `sola · 09:17 · next one in ${h}h ${m}m`,
     hasMany: 'has many',
+    // living titles that show the work (src/lib/living.ts has the words that sit in the markup)
+    pal: ['2023 mint', 'FactChat blue', 'Baze coral'],
+    rsRead: (src: string) => `reading ${src}…`,
+    rsDraw: (n: number, p: number) => `drawing variant ${n} of 20 · page ${p} of 7`,
+    rsEnd: '20 variants, 7 pages, ~35 min, $22',
     card: {
       baze: (D: any) => `<p><b>Baze</b>, formerly FactChat. 80+ AI models and agents in one account. Built for universities, and open to anyone since October 2026, from ₩5,900 a month.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">The case study →</a></p>`,
@@ -176,6 +181,10 @@ export const CLIENT = {
     guess: ['요약?', '번역?', '다듬기?', '설명?', '…뭐든지?'],
     sola: (h: number, m: number) => `sola · 09:17 · 다음 메시지까지 ${h}시간 ${m}분`,
     hasMany: '1 : N',
+    pal: ['2023년 민트', '팩트챗 파랑', '진한 코랄'],
+    rsRead: (src: string) => `${src} 읽는 중…`,
+    rsDraw: (n: number, p: number) => `시안 ${n}/20 그리는 중 · 페이지 ${p}/7`,
+    rsEnd: '7개 페이지에 시안 20개, 약 35분, 22달러',
     card: {
       baze: (D: any) => `<p><b>Baze</b>(구 FactChat). 계정 하나로 AI 모델 80여 개와 에이전트를 써요. 대학용으로 시작했고, 2026년 10월부터는 누구나 월 5,900원에 쓸 수 있어요.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">케이스 스터디 →</a></p>`,

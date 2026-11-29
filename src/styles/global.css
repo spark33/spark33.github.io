@@ -167,12 +167,50 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 @keyframes connect{to{stroke-dashoffset:0}}
 @keyframes labelin{from{opacity:0;translate:0 3px}to{opacity:1}}
 .ch{display:inline-block}
-.once{position:relative}
-.bub{position:absolute;left:0;bottom:100%;translate:0 -8px;font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-8) var(--s-12);white-space:nowrap;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out);pointer-events:none}
-.lhost.on .bub{opacity:1;scale:1}
-/* the bubble sits at the top of the title (on a piece) or the row (in the list), so it never covers a line when the phrase wraps */
-.ptitle .once{position:static}.ptitle .bub{bottom:calc(100% + 2px);translate:0 0}
-.livel .once{position:static}.livel .bub{top:auto;bottom:calc(100% - var(--s-20));translate:0 0}
+/* titles that show the work. Floats sit inside .lt, absolutely placed against the host (src/scripts/living.ts puts
+   them in one row above the title's first line), so they never take up room or move a word */
+.lt .fl{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0}
+.pill{font:400 var(--t-sm)/var(--lh-solid) var(--font);letter-spacing:0;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-8) var(--s-12);white-space:nowrap;overflow:hidden;opacity:0;scale:.92;transform-origin:bottom left;transition:opacity var(--t-move) var(--ease-out),scale var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out),width var(--t-move) var(--ease-out)}
+.pill.in{opacity:1;scale:1}
+.pill .who{color:var(--faint)}
+.pill .tx{display:inline-block}
+/* the-sheet: Jira struck, the board selected like a spreadsheet cell, and the cell's value with who last changed it */
+.strike{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.strike path{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset var(--t-reveal) var(--ease-out)}
+.lhost.drawn .strike path{stroke-dashoffset:0}
+.cell{position:relative;white-space:nowrap}
+.cell::before,.cell::after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-press) var(--ease-out)}
+.cell::before{top:-2px;bottom:0;left:-2px;right:-2px;border:1.5px solid var(--acc)}
+.cell::after{right:-6px;bottom:-3px;width:7px;height:7px;background:var(--acc);box-shadow:0 0 0 1.5px var(--bg)}
+.lhost.sel .cell::before,.lhost.sel .cell::after{opacity:1}
+.cv{border-radius:var(--r-sm)}.cv .who{margin-left:var(--s-4)}
+.lhost.val .cv{opacity:1;scale:1}
+/* palette: one swatch through the real history, the real screen from each step, the tinted words following. Mint is
+   1.28:1 on the light paper and blue 2.81:1 on the dark, so there they mark the word with an underline, not its color */
+.swt{display:flex;align-items:center;gap:var(--s-8);color:var(--faint);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
+.lhost.on .swt{opacity:1;translate:0 0}
+.swt i{width:12px;height:12px;border-radius:50%;transition:background-color var(--t-move) var(--ease-out)}
+.lt .thumb{width:200px;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;background:var(--frame);opacity:0;transition:opacity var(--t-move) var(--ease-out)}
+.lhost.on .thumb.ok{opacity:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity var(--t-reveal) var(--ease-out)}
+.thumb img.cur{opacity:1}
+.lhost :is(.fc,.bz){text-decoration:underline 2px transparent;text-underline-offset:.18em;transition:color var(--t-move) var(--ease-out),text-decoration-color var(--t-move) var(--ease-out)}
+[data-c=mint] .swt i{background:#45EC88}[data-theme=light] [data-c=mint] .swt i{box-shadow:0 0 0 1px var(--rule)}
+[data-theme=light] .lhost.on[data-c=mint] .fc{text-decoration-color:#45EC88}[data-theme=dark] .lhost.on[data-c=mint] .fc{color:#45EC88}
+[data-c=blue] .swt i{background:#1751D0}
+[data-theme=light] .lhost.on[data-c=blue] .fc{color:#1751D0}[data-theme=dark] .lhost.on[data-c=blue] .fc{text-decoration-color:#1751D0}
+[data-c=coral] .swt i{background:#DA483E}
+.lhost.on[data-c=coral] .fc{color:var(--faint)}.lhost.on[data-c=coral] .bz{color:#DA483E}
+/* redesign-skill: the status line, and the sources as chips beside it */
+.cites{display:flex;gap:var(--s-4)}.cites.no{display:none}
+.cites span{color:var(--soft);border:1px solid var(--rule);border-radius:var(--r-sm);padding:var(--s-4) var(--s-8);opacity:0;translate:0 3px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
+.cites span.in{opacity:1;translate:0 0}
+.rd{transition:color var(--t-press) var(--ease-out)}
+.lhost.wait .rd{color:var(--faint)}
+/* sola: pings fan out (newest in front), fold into the one message; the receipt keeps its own slot */
+.stk .pg{position:absolute;left:0;top:0}
+.stk .pg.d0{opacity:1;scale:1}.stk .pg.d1{opacity:.8;scale:1}.stk .pg.d2{opacity:.55;scale:1}.stk .pg.gone{opacity:0;scale:.96}
+.rcp{border-radius:var(--r-sm)}.rcp.no{display:none}
 .mo{display:inline-block;width:.5em;height:.5em;vertical-align:.01em;margin:0 .015em}
 .mo circle{fill:currentColor;stroke:currentColor;stroke-width:1.6}.mo path{fill:var(--bg)}
 
@@ -554,6 +592,7 @@ html.theming::view-transition-old(root),html.theming::view-transition-new(root){
 [lang=en] :is(.lt,.ptitle){letter-spacing:-.015em}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important;animation:none!important}
+  .conn path{stroke-dashoffset:0}.conn text{opacity:1} /* with no animation, the has-many arc and its label show as they end */
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* the preview gate: the page stays hidden until the gate script lets it through */
 html.gated body{visibility:hidden}
