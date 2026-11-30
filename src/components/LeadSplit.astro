@@ -1,0 +1,14 @@
+---
+// /lab/writing-layout/ (B+C): the piece's prose, with its lead visual lifted out to open the page. The lead is the figure
+// whose markup contains `lead` (an image path, e.g. from the frontmatter), or the first figure. It moves rather than
+// repeats, so the piece shows each picture once. The "facts" slot sits between the lead and the prose.
+interface Props { lead?: string; where: string; lang?: string }
+const { lead, where, lang } = Astro.props;
+let html = await Astro.slots.render('default');
+const m = [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => !lead || f[0].includes(lead));
+let fig = '';
+if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
+---
+{fig && <div class="lead" set:html={fig} />}
+<slot name="facts" />
+<div class="prose" data-where={where} lang={lang} set:html={html} />

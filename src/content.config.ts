@@ -30,6 +30,7 @@ const writing = defineCollection({
     glance: z.array(z.tuple([z.string(), z.string()])).optional(),
     links: z.array(z.tuple([z.string(), z.string()])).optional(),
     figure: z.tuple([z.string(), z.string()]).optional(),
+    lead: z.string().optional(), // the figure that opens the page in the lab's lead-with-the-work layout (an image path); else the first
   }),
 });
 

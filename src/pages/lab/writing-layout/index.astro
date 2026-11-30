@@ -1,0 +1,38 @@
+---
+// Workbench, not part of the site: the candidate layouts for a piece of writing, each on two real pieces.
+// Gated and noindex like everything else, and not in the sitemap or any list.
+import Base from '../../../layouts/Base.astro';
+const V: [string, string, string][] = [
+  ['now', 'Now', 'The page as it is: a 640 text column, a 240 margin beside it, the at-a-glance card under the dek.'],
+  ['a', 'A · One column', 'No margin. The text column is centred beside the rail, every figure breaks out to the same width on both sides, notes open in place, and the facts are one line under the dek.'],
+  ['b', 'B · The margin works', 'Text and margin share one grid, centred beside the rail. Captions, the facts and the notes all sit in the margin, and everything ends on the text edge or the margin edge.'],
+  ['bc', 'B+C · Lead with the work', 'B, with a short header: the dek, its key figure in the margin, then a picture of the work across the page. The rest of the facts sit beside the opening paragraphs.'],
+];
+const P: [string, string][] = [['the-sheet', 'We replaced Jira with a board…'], ['palette', 'Rebranding FactChat as Baze…']];
+---
+<Base page="lab" title="Writing layout · Lab" description="Candidate layouts for a piece of writing." noindex>
+  <article class="wll">
+    <h1 data-where="Lab" data-desc="Writing layout">Writing layout</h1>
+    <p class="soft">The same two pieces in four layouts. On a piece, the switcher at the bottom right flips between layouts and keeps your place. The rail is tidied in A, B and B+C: contents under the name, then % read, email and 한 / EN together.</p>
+    <ol>
+      {V.map(([v, name, line]) => (
+        <li>
+          <b>{name}</b>
+          <span class="soft">{line}</span>
+          <span class="go">{P.map(([s, title]) => <a href={`/lab/writing-layout/${v}/${s}/`} data-astro-reload>{title}</a>)}</span>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Base>
+
+<style is:global>
+  .wll{padding:var(--top) 0 var(--s-120);max-width:640px}
+  .wll h1{font-size:var(--t-3xl);line-height:var(--lh-display);font-weight:400;margin-bottom:var(--s-12)}
+  .wll>p{font-size:var(--t-md);line-height:var(--lh-ui)}
+  .wll ol{list-style:none;margin-top:var(--s-48);border-top:1px solid var(--rule)}
+  .wll li{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-16) 0;border-bottom:1px solid var(--rule);font-size:var(--t-md);line-height:var(--lh-ui)}
+  .wll li b{font-weight:500}
+  .wll .go{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-24);margin-top:var(--s-4)}
+  .wll .go a{color:var(--acc)}
+</style>
