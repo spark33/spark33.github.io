@@ -1,0 +1,712 @@
+PASS layout 1440 light /: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /: page visible with key
+PASS layout 1440 light /work/baze/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /work/baze/: page visible with key
+PASS layout 1440 light /writing/the-sheet/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/the-sheet/: page visible with key
+PASS layout 1440 light /writing/palette/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/palette/: page visible with key
+PASS layout 1440 light /writing/redesign-skill/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/redesign-skill/: page visible with key
+PASS layout 1440 light /writing/attention/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/attention/: page visible with key
+PASS layout 1440 light /writing/sparkle/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/sparkle/: page visible with key
+PASS layout 1440 light /writing/data-model/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/data-model/: page visible with key
+PASS layout 1440 light /writing/chemistry/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/chemistry/: page visible with key
+PASS layout 1440 light /writing/sola/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/sola/: page visible with key
+PASS layout 1440 light /writing/this-site/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /writing/this-site/: page visible with key
+PASS layout 1440 light /ko/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/: page visible with key
+PASS layout 1440 light /ko/work/baze/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/work/baze/: page visible with key
+PASS layout 1440 light /ko/writing/the-sheet/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/the-sheet/: page visible with key
+PASS layout 1440 light /ko/writing/palette/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/palette/: page visible with key
+PASS layout 1440 light /ko/writing/redesign-skill/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/redesign-skill/: page visible with key
+PASS layout 1440 light /ko/writing/attention/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/attention/: page visible with key
+PASS layout 1440 light /ko/writing/sparkle/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/sparkle/: page visible with key
+PASS layout 1440 light /ko/writing/data-model/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/data-model/: page visible with key
+PASS layout 1440 light /ko/writing/chemistry/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/chemistry/: page visible with key
+PASS layout 1440 light /ko/writing/sola/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/sola/: page visible with key
+PASS layout 1440 light /ko/writing/this-site/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /ko/writing/this-site/: page visible with key
+PASS layout 1440 light /404.html: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 light /404.html: page visible with key
+PASS layout 1440 dark /: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /: page visible with key
+PASS layout 1440 dark /work/baze/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /work/baze/: page visible with key
+PASS layout 1440 dark /writing/the-sheet/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/the-sheet/: page visible with key
+PASS layout 1440 dark /writing/palette/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/palette/: page visible with key
+PASS layout 1440 dark /writing/redesign-skill/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/redesign-skill/: page visible with key
+PASS layout 1440 dark /writing/attention/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/attention/: page visible with key
+PASS layout 1440 dark /writing/sparkle/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/sparkle/: page visible with key
+PASS layout 1440 dark /writing/data-model/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/data-model/: page visible with key
+PASS layout 1440 dark /writing/chemistry/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/chemistry/: page visible with key
+PASS layout 1440 dark /writing/sola/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/sola/: page visible with key
+PASS layout 1440 dark /writing/this-site/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /writing/this-site/: page visible with key
+PASS layout 1440 dark /ko/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/: page visible with key
+PASS layout 1440 dark /ko/work/baze/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/work/baze/: page visible with key
+PASS layout 1440 dark /ko/writing/the-sheet/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/the-sheet/: page visible with key
+PASS layout 1440 dark /ko/writing/palette/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/palette/: page visible with key
+PASS layout 1440 dark /ko/writing/redesign-skill/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/redesign-skill/: page visible with key
+PASS layout 1440 dark /ko/writing/attention/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/attention/: page visible with key
+PASS layout 1440 dark /ko/writing/sparkle/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/sparkle/: page visible with key
+PASS layout 1440 dark /ko/writing/data-model/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/data-model/: page visible with key
+PASS layout 1440 dark /ko/writing/chemistry/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/chemistry/: page visible with key
+PASS layout 1440 dark /ko/writing/sola/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/sola/: page visible with key
+PASS layout 1440 dark /ko/writing/this-site/: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /ko/writing/this-site/: page visible with key
+PASS layout 1440 dark /404.html: no horizontal overflow  sw=1440 W=1440 
+PASS gate 1440 dark /404.html: page visible with key
+PASS layout 1024 light /: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /: page visible with key
+PASS layout 1024 light /work/baze/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /work/baze/: page visible with key
+PASS layout 1024 light /writing/the-sheet/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/the-sheet/: page visible with key
+PASS layout 1024 light /writing/palette/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/palette/: page visible with key
+PASS layout 1024 light /writing/redesign-skill/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/redesign-skill/: page visible with key
+PASS layout 1024 light /writing/attention/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/attention/: page visible with key
+PASS layout 1024 light /writing/sparkle/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/sparkle/: page visible with key
+PASS layout 1024 light /writing/data-model/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/data-model/: page visible with key
+PASS layout 1024 light /writing/chemistry/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/chemistry/: page visible with key
+PASS layout 1024 light /writing/sola/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/sola/: page visible with key
+PASS layout 1024 light /writing/this-site/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /writing/this-site/: page visible with key
+PASS layout 1024 light /ko/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/: page visible with key
+PASS layout 1024 light /ko/work/baze/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/work/baze/: page visible with key
+PASS layout 1024 light /ko/writing/the-sheet/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/the-sheet/: page visible with key
+PASS layout 1024 light /ko/writing/palette/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/palette/: page visible with key
+PASS layout 1024 light /ko/writing/redesign-skill/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/redesign-skill/: page visible with key
+PASS layout 1024 light /ko/writing/attention/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/attention/: page visible with key
+PASS layout 1024 light /ko/writing/sparkle/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/sparkle/: page visible with key
+PASS layout 1024 light /ko/writing/data-model/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/data-model/: page visible with key
+PASS layout 1024 light /ko/writing/chemistry/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/chemistry/: page visible with key
+PASS layout 1024 light /ko/writing/sola/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/sola/: page visible with key
+PASS layout 1024 light /ko/writing/this-site/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /ko/writing/this-site/: page visible with key
+PASS layout 1024 light /404.html: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 light /404.html: page visible with key
+PASS layout 1024 dark /: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /: page visible with key
+PASS layout 1024 dark /work/baze/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /work/baze/: page visible with key
+PASS layout 1024 dark /writing/the-sheet/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/the-sheet/: page visible with key
+PASS layout 1024 dark /writing/palette/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/palette/: page visible with key
+PASS layout 1024 dark /writing/redesign-skill/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/redesign-skill/: page visible with key
+PASS layout 1024 dark /writing/attention/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/attention/: page visible with key
+PASS layout 1024 dark /writing/sparkle/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/sparkle/: page visible with key
+PASS layout 1024 dark /writing/data-model/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/data-model/: page visible with key
+PASS layout 1024 dark /writing/chemistry/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/chemistry/: page visible with key
+PASS layout 1024 dark /writing/sola/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/sola/: page visible with key
+PASS layout 1024 dark /writing/this-site/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /writing/this-site/: page visible with key
+PASS layout 1024 dark /ko/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/: page visible with key
+PASS layout 1024 dark /ko/work/baze/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/work/baze/: page visible with key
+PASS layout 1024 dark /ko/writing/the-sheet/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/the-sheet/: page visible with key
+PASS layout 1024 dark /ko/writing/palette/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/palette/: page visible with key
+PASS layout 1024 dark /ko/writing/redesign-skill/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/redesign-skill/: page visible with key
+PASS layout 1024 dark /ko/writing/attention/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/attention/: page visible with key
+PASS layout 1024 dark /ko/writing/sparkle/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/sparkle/: page visible with key
+PASS layout 1024 dark /ko/writing/data-model/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/data-model/: page visible with key
+PASS layout 1024 dark /ko/writing/chemistry/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/chemistry/: page visible with key
+PASS layout 1024 dark /ko/writing/sola/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/sola/: page visible with key
+PASS layout 1024 dark /ko/writing/this-site/: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /ko/writing/this-site/: page visible with key
+PASS layout 1024 dark /404.html: no horizontal overflow  sw=1024 W=1024 
+PASS gate 1024 dark /404.html: page visible with key
+PASS layout 768 light /: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /: page visible with key
+PASS layout 768 light /work/baze/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /work/baze/: page visible with key
+PASS layout 768 light /writing/the-sheet/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/the-sheet/: page visible with key
+PASS layout 768 light /writing/palette/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/palette/: page visible with key
+PASS layout 768 light /writing/redesign-skill/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/redesign-skill/: page visible with key
+PASS layout 768 light /writing/attention/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/attention/: page visible with key
+PASS layout 768 light /writing/sparkle/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/sparkle/: page visible with key
+PASS layout 768 light /writing/data-model/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/data-model/: page visible with key
+PASS layout 768 light /writing/chemistry/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/chemistry/: page visible with key
+PASS layout 768 light /writing/sola/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/sola/: page visible with key
+PASS layout 768 light /writing/this-site/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /writing/this-site/: page visible with key
+PASS layout 768 light /ko/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/: page visible with key
+PASS layout 768 light /ko/work/baze/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/work/baze/: page visible with key
+PASS layout 768 light /ko/writing/the-sheet/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/the-sheet/: page visible with key
+PASS layout 768 light /ko/writing/palette/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/palette/: page visible with key
+PASS layout 768 light /ko/writing/redesign-skill/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/redesign-skill/: page visible with key
+PASS layout 768 light /ko/writing/attention/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/attention/: page visible with key
+PASS layout 768 light /ko/writing/sparkle/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/sparkle/: page visible with key
+PASS layout 768 light /ko/writing/data-model/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/data-model/: page visible with key
+PASS layout 768 light /ko/writing/chemistry/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/chemistry/: page visible with key
+PASS layout 768 light /ko/writing/sola/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/sola/: page visible with key
+PASS layout 768 light /ko/writing/this-site/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /ko/writing/this-site/: page visible with key
+PASS layout 768 light /404.html: no horizontal overflow  sw=768 W=768 
+PASS gate 768 light /404.html: page visible with key
+PASS layout 768 dark /: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /: page visible with key
+PASS layout 768 dark /work/baze/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /work/baze/: page visible with key
+PASS layout 768 dark /writing/the-sheet/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/the-sheet/: page visible with key
+PASS layout 768 dark /writing/palette/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/palette/: page visible with key
+PASS layout 768 dark /writing/redesign-skill/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/redesign-skill/: page visible with key
+PASS layout 768 dark /writing/attention/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/attention/: page visible with key
+PASS layout 768 dark /writing/sparkle/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/sparkle/: page visible with key
+PASS layout 768 dark /writing/data-model/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/data-model/: page visible with key
+PASS layout 768 dark /writing/chemistry/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/chemistry/: page visible with key
+PASS layout 768 dark /writing/sola/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/sola/: page visible with key
+PASS layout 768 dark /writing/this-site/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /writing/this-site/: page visible with key
+PASS layout 768 dark /ko/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/: page visible with key
+PASS layout 768 dark /ko/work/baze/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/work/baze/: page visible with key
+PASS layout 768 dark /ko/writing/the-sheet/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/the-sheet/: page visible with key
+PASS layout 768 dark /ko/writing/palette/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/palette/: page visible with key
+PASS layout 768 dark /ko/writing/redesign-skill/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/redesign-skill/: page visible with key
+PASS layout 768 dark /ko/writing/attention/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/attention/: page visible with key
+PASS layout 768 dark /ko/writing/sparkle/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/sparkle/: page visible with key
+PASS layout 768 dark /ko/writing/data-model/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/data-model/: page visible with key
+PASS layout 768 dark /ko/writing/chemistry/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/chemistry/: page visible with key
+PASS layout 768 dark /ko/writing/sola/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/sola/: page visible with key
+PASS layout 768 dark /ko/writing/this-site/: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /ko/writing/this-site/: page visible with key
+PASS layout 768 dark /404.html: no horizontal overflow  sw=768 W=768 
+PASS gate 768 dark /404.html: page visible with key
+PASS layout 390 light /: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /: page visible with key
+PASS layout 390 light /work/baze/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /work/baze/: page visible with key
+PASS layout 390 light /writing/the-sheet/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/the-sheet/: page visible with key
+PASS layout 390 light /writing/palette/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/palette/: page visible with key
+PASS layout 390 light /writing/redesign-skill/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/redesign-skill/: page visible with key
+PASS layout 390 light /writing/attention/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/attention/: page visible with key
+PASS layout 390 light /writing/sparkle/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/sparkle/: page visible with key
+PASS layout 390 light /writing/data-model/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/data-model/: page visible with key
+PASS layout 390 light /writing/chemistry/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/chemistry/: page visible with key
+PASS layout 390 light /writing/sola/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/sola/: page visible with key
+PASS layout 390 light /writing/this-site/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /writing/this-site/: page visible with key
+PASS layout 390 light /ko/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/: page visible with key
+PASS layout 390 light /ko/work/baze/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/work/baze/: page visible with key
+PASS layout 390 light /ko/writing/the-sheet/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/the-sheet/: page visible with key
+PASS layout 390 light /ko/writing/palette/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/palette/: page visible with key
+PASS layout 390 light /ko/writing/redesign-skill/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/redesign-skill/: page visible with key
+PASS layout 390 light /ko/writing/attention/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/attention/: page visible with key
+PASS layout 390 light /ko/writing/sparkle/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/sparkle/: page visible with key
+PASS layout 390 light /ko/writing/data-model/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/data-model/: page visible with key
+PASS layout 390 light /ko/writing/chemistry/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/chemistry/: page visible with key
+PASS layout 390 light /ko/writing/sola/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/sola/: page visible with key
+PASS layout 390 light /ko/writing/this-site/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /ko/writing/this-site/: page visible with key
+PASS layout 390 light /404.html: no horizontal overflow  sw=390 W=390 
+PASS gate 390 light /404.html: page visible with key
+PASS layout 390 dark /: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /: page visible with key
+PASS layout 390 dark /work/baze/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /work/baze/: page visible with key
+PASS layout 390 dark /writing/the-sheet/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/the-sheet/: page visible with key
+PASS layout 390 dark /writing/palette/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/palette/: page visible with key
+PASS layout 390 dark /writing/redesign-skill/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/redesign-skill/: page visible with key
+PASS layout 390 dark /writing/attention/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/attention/: page visible with key
+PASS layout 390 dark /writing/sparkle/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/sparkle/: page visible with key
+PASS layout 390 dark /writing/data-model/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/data-model/: page visible with key
+PASS layout 390 dark /writing/chemistry/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/chemistry/: page visible with key
+PASS layout 390 dark /writing/sola/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/sola/: page visible with key
+PASS layout 390 dark /writing/this-site/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /writing/this-site/: page visible with key
+PASS layout 390 dark /ko/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/: page visible with key
+PASS layout 390 dark /ko/work/baze/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/work/baze/: page visible with key
+PASS layout 390 dark /ko/writing/the-sheet/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/the-sheet/: page visible with key
+PASS layout 390 dark /ko/writing/palette/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/palette/: page visible with key
+PASS layout 390 dark /ko/writing/redesign-skill/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/redesign-skill/: page visible with key
+PASS layout 390 dark /ko/writing/attention/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/attention/: page visible with key
+PASS layout 390 dark /ko/writing/sparkle/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/sparkle/: page visible with key
+PASS layout 390 dark /ko/writing/data-model/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/data-model/: page visible with key
+PASS layout 390 dark /ko/writing/chemistry/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/chemistry/: page visible with key
+PASS layout 390 dark /ko/writing/sola/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/sola/: page visible with key
+PASS layout 390 dark /ko/writing/this-site/: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /ko/writing/this-site/: page visible with key
+PASS layout 390 dark /404.html: no horizontal overflow  sw=390 W=390 
+PASS gate 390 dark /404.html: page visible with key
+PASS phone /writing/attention/ .post .dek uses the width  width=350
+PASS phone /writing/attention/ .post h1 uses the width  width=350
+PASS phone /work/baze/ .cs .body p uses the width  width=350
+PASS phone /writing/attention/ .more .livel uses the width  width=350
+PASS phone / .colophon p uses the width  width=350
+PASS phone / .colophon .dm uses the width  width=350
+PASS phone /work/baze/ .summary uses the width  width=350
+PASS phone: rail bar sticks to the top  {"top":0,"h":63,"txt":"Where I've workedNewest first: Seoul, New York, Chicago, then school in Pittsburgh."}
+PASS phone: rail bar shows the section  Where I've workedNewest first: Seoul, New York, Chicago, then school in Pittsburgh.
+PASS phone: #work heading not hidden under the bar  heading top=96 bar=63
+PASS 1024: post text column is readable  width=640
+PASS post: the rail starts empty (the breadcrumb is in the page)
+PASS post: breadcrumb Sean Park / Writing above the title
+PASS post: no TL;DR on the page (the dek says it)
+PASS rail: the piece title rolls in once you are reading, fully visible  ["1 w Building an AI chief-of-staff that sends one reminder a day"]
+PASS rail 1440 /writing/palette/: the piece's title fits in three lines, clear of the contents  {"lines":3,"gap":19}
+PASS rail 1440 /ko/writing/palette/: the piece's title fits in three lines, clear of the contents  {"lines":3,"gap":14}
+PASS rail 1920 /writing/palette/: the piece's title fits in three lines, clear of the contents  {"lines":3,"gap":19}
+PASS rail 1920 /ko/writing/palette/: the piece's title fits in three lines, clear of the contents  {"lines":3,"gap":14}
+PASS 1200: the piece's facts sit in the margin beside the dek  {"dekR":912,"metaL":912,"metaR":1152,"metaTop":9,"mainR":1200}
+PASS 1200: at a glance sits in the text column right under the dek, with its links  {"l":272,"r":912,"dekL":272,"dekB":409,"top":441,"atgB":733,"nextT":781,"rows":3,"links":3}
+PASS 1200: margin notes sit in the margin  {"l":960,"w":192,"pr":912,"vis":"block"}
+PASS 1440: the piece's facts sit in the margin beside the dek  {"dekR":996,"metaL":996,"metaR":1284,"metaTop":9,"mainR":1356}
+PASS 1440: at a glance sits in the text column right under the dek, with its links  {"l":356,"r":996,"dekL":356,"dekB":409,"top":441,"atgB":733,"nextT":781,"rows":3,"links":3}
+PASS 1440: margin notes sit in the margin  {"l":1044,"w":240,"pr":996,"vis":"block"}
+PASS 1440 /writing/the-sheet/: facts clear the first margin note  {"metaB":364,"metaL":996,"snT":3073,"gap":48,"wide":false,"nextT":781,"atg":{"l":356,"r":996,"t":441,"b":733,"dekL":356,"dekB":409}}
+PASS 1440 /writing/the-sheet/: what follows starts right under the header  {"metaB":364,"metaL":996,"snT":3073,"gap":48,"wide":false,"nextT":781,"atg":{"l":356,"r":996,"t":441,"b":733,"dekL":356,"dekB":409}}
+PASS 1440 /writing/the-sheet/: facts never run into a full-width demo  {"metaB":364,"metaL":996,"snT":3073,"gap":48,"wide":false,"nextT":781,"atg":{"l":356,"r":996,"t":441,"b":733,"dekL":356,"dekB":409}}
+PASS 1440 /writing/the-sheet/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":364,"metaL":996,"snT":3073,"gap":48,"wide":false,"nextT":781,"atg":{"l":356,"r":996,"t":441,"b":733,"dekL":356,"dekB":409}}
+PASS 1440 /writing/the-sheet/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"italic","lang":"en"}
+PASS 1440 /writing/palette/: facts clear the first margin note  {"metaB":364,"metaL":996,"snT":2714,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/palette/: what follows starts right under the header  {"metaB":364,"metaL":996,"snT":2714,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/palette/: facts never run into a full-width demo  {"metaB":364,"metaL":996,"snT":2714,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/palette/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":364,"metaL":996,"snT":2714,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/palette/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"italic","lang":"en"}
+PASS 1440 /writing/redesign-skill/: facts clear the first margin note  {"metaB":364,"metaL":996,"snT":4806,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/redesign-skill/: what follows starts right under the header  {"metaB":364,"metaL":996,"snT":4806,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/redesign-skill/: facts never run into a full-width demo  {"metaB":364,"metaL":996,"snT":4806,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/redesign-skill/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":364,"metaL":996,"snT":4806,"gap":48,"wide":false,"nextT":831,"atg":{"l":356,"r":996,"t":405,"b":783,"dekL":356,"dekB":373}}
+PASS 1440 /writing/redesign-skill/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"italic","lang":"en"}
+PASS 1440 /writing/sola/: facts clear the first margin note  {"metaB":364,"metaL":996,"snT":1487,"gap":72,"wide":true,"nextT":758,"atg":{"l":356,"r":996,"t":405,"b":686,"dekL":356,"dekB":373}}
+PASS 1440 /writing/sola/: what follows starts right under the header  {"metaB":364,"metaL":996,"snT":1487,"gap":72,"wide":true,"nextT":758,"atg":{"l":356,"r":996,"t":405,"b":686,"dekL":356,"dekB":373}}
+PASS 1440 /writing/sola/: facts never run into a full-width demo  {"metaB":364,"metaL":996,"snT":1487,"gap":72,"wide":true,"nextT":758,"atg":{"l":356,"r":996,"t":405,"b":686,"dekL":356,"dekB":373}}
+PASS 1440 /writing/sola/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":364,"metaL":996,"snT":1487,"gap":72,"wide":true,"nextT":758,"atg":{"l":356,"r":996,"t":405,"b":686,"dekL":356,"dekB":373}}
+PASS 1440 /writing/sola/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"italic","lang":"en"}
+PASS 1440 /writing/data-model/: facts clear the first margin note  {"metaB":356,"metaL":996,"snT":1917,"gap":48,"wide":false,"nextT":785,"atg":{"l":356,"r":996,"t":433,"b":737,"dekL":356,"dekB":401}}
+PASS 1440 /writing/data-model/: what follows starts right under the header  {"metaB":356,"metaL":996,"snT":1917,"gap":48,"wide":false,"nextT":785,"atg":{"l":356,"r":996,"t":433,"b":737,"dekL":356,"dekB":401}}
+PASS 1440 /writing/data-model/: facts never run into a full-width demo  {"metaB":356,"metaL":996,"snT":1917,"gap":48,"wide":false,"nextT":785,"atg":{"l":356,"r":996,"t":433,"b":737,"dekL":356,"dekB":401}}
+PASS 1440 /writing/data-model/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":356,"metaL":996,"snT":1917,"gap":48,"wide":false,"nextT":785,"atg":{"l":356,"r":996,"t":433,"b":737,"dekL":356,"dekB":401}}
+PASS 1440 /writing/data-model/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"italic","lang":"en"}
+PASS 1440 /ko/writing/the-sheet/: facts clear the first margin note  {"metaB":381,"metaL":996,"snT":3160,"gap":48,"wide":false,"nextT":812,"atg":{"l":356,"r":996,"t":462,"b":764,"dekL":356,"dekB":430}}
+PASS 1440 /ko/writing/the-sheet/: what follows starts right under the header  {"metaB":381,"metaL":996,"snT":3160,"gap":48,"wide":false,"nextT":812,"atg":{"l":356,"r":996,"t":462,"b":764,"dekL":356,"dekB":430}}
+PASS 1440 /ko/writing/the-sheet/: facts never run into a full-width demo  {"metaB":381,"metaL":996,"snT":3160,"gap":48,"wide":false,"nextT":812,"atg":{"l":356,"r":996,"t":462,"b":764,"dekL":356,"dekB":430}}
+PASS 1440 /ko/writing/the-sheet/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":381,"metaL":996,"snT":3160,"gap":48,"wide":false,"nextT":812,"atg":{"l":356,"r":996,"t":462,"b":764,"dekL":356,"dekB":430}}
+PASS 1440 /ko/writing/the-sheet/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"normal","lang":"ko"}
+PASS 1440 /ko/writing/palette/: facts clear the first margin note  {"metaB":381,"metaL":996,"snT":2770,"gap":48,"wide":false,"nextT":839,"atg":{"l":356,"r":996,"t":423,"b":791,"dekL":356,"dekB":391}}
+PASS 1440 /ko/writing/palette/: what follows starts right under the header  {"metaB":381,"metaL":996,"snT":2770,"gap":48,"wide":false,"nextT":839,"atg":{"l":356,"r":996,"t":423,"b":791,"dekL":356,"dekB":391}}
+PASS 1440 /ko/writing/palette/: facts never run into a full-width demo  {"metaB":381,"metaL":996,"snT":2770,"gap":48,"wide":false,"nextT":839,"atg":{"l":356,"r":996,"t":423,"b":791,"dekL":356,"dekB":391}}
+PASS 1440 /ko/writing/palette/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":381,"metaL":996,"snT":2770,"gap":48,"wide":false,"nextT":839,"atg":{"l":356,"r":996,"t":423,"b":791,"dekL":356,"dekB":391}}
+PASS 1440 /ko/writing/palette/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"normal","lang":"ko"}
+PASS 1440 /ko/writing/sola/: facts clear the first margin note  {"metaB":321,"metaL":996,"snT":1515,"gap":72,"wide":true,"nextT":774,"atg":{"l":356,"r":996,"t":363,"b":702,"dekL":356,"dekB":331}}
+PASS 1440 /ko/writing/sola/: what follows starts right under the header  {"metaB":321,"metaL":996,"snT":1515,"gap":72,"wide":true,"nextT":774,"atg":{"l":356,"r":996,"t":363,"b":702,"dekL":356,"dekB":331}}
+PASS 1440 /ko/writing/sola/: facts never run into a full-width demo  {"metaB":321,"metaL":996,"snT":1515,"gap":72,"wide":true,"nextT":774,"atg":{"l":356,"r":996,"t":363,"b":702,"dekL":356,"dekB":331}}
+PASS 1440 /ko/writing/sola/: at a glance is in the text column under the dek, above what follows, clear of the margin facts  {"metaB":321,"metaL":996,"snT":1515,"gap":72,"wide":true,"nextT":774,"atg":{"l":356,"r":996,"t":363,"b":702,"dekL":356,"dekB":331}}
+PASS 1440 /ko/writing/sola/: at a glance is a card of its own, led by the piece's figure  {"bg":"rgb(31, 30, 27)","page":"rgb(18, 17, 15)","rule":"2px","fig":32,"dd":15,"ital":"normal","lang":"ko"}
+PASS 390 /writing/sola/: at a glance stacks under the dek and the facts, above what follows  {"l":20,"dekL":20,"t":494,"metaB":470,"b":788,"nextT":860,"rows":5,"sw":390}
+PASS 390 /writing/the-sheet/: at a glance stacks under the dek and the facts, above what follows  {"l":20,"dekL":20,"t":551,"metaB":527,"b":911,"nextT":959,"rows":3,"sw":390}
+PASS 1920: text column stays 640, margin grows, figures span it  {"railL":264,"textW":640,"metaW":432,"figR":1608,"sw":1920}
+PASS 1920: the block stays centred  {"railL":264,"textW":640,"metaW":432,"figR":1608,"sw":1920}
+PASS home: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS home: Seoul time filled
+PASS specimen frame (.medium) is styled  24px
+PASS nav home→case
+PASS browser Back → home, content matches
+PASS browser Forward → case, content matches
+PASS case → linked piece
+PASS "← Writing" after post→post goes to /#writing  http://localhost:4321/writing/palette/ → http://localhost:4321/#writing
+PASS "← Writing" after home→post restores scroll  y0=480 y1=480
+PASS toc link scrolls to its heading  top=96
+PASS toc highlights the section you clicked
+PASS contents: nothing marked before the first section
+PASS contents: scrolling to a section marks it (only it)
+PASS no full reloads during all of the above  loads=0
+PASS theme toggles to dark
+PASS browser bar colour follows the theme  ["#12110f","#12110f"]
+PASS theme + bar colour survive navigation  {"t":"dark","bar":["#12110f","#12110f"]}
+PASS theme survives a reload
+PASS copy: label comes back after a double click  seanpark1107@gmail.com
+PASS card on .lede a[data-card="mindlogic"]  {"on":true,"t":"Mindlogic, Seoul, since 2019. It makes Baze, used ","inView":true}
+PASS card on .lede a[data-card="baze"]  {"on":true,"t":"Baze, formerly FactChat. 80+ AI models and agents ","inView":true}
+PASS card on .lede a[data-card="writing"]  {"on":true,"t":"Writing. 5 pieces, all drafts for now. The moon fi","inView":true}
+PASS card on table.index a[data-card="mongodb"]  {"on":true,"t":"MongoDB, New York · 2022–2024UI Engineer. Led the ","inView":true}
+PASS card on table.index a[data-card="deloitte"]  {"on":true,"t":"Deloitte Digital, Chicago · 2019–2022Frontend Engi","inView":true}
+PASS card on .rail .me  {"on":true,"t":"Back to the top","inView":true}
+PASS card on #moon  {"on":true,"t":"Switch to light mode","inView":true}
+PASS card closes when the pointer leaves
+PASS rich card stays open while you move into it
+PASS clicking a piece in the card opens it  http://localhost:4321/writing/the-sheet/
+PASS cards: reading progress is kept and shown as a moon  {"saved":0.5,"lit":true,"unlit":2}
+PASS cards: the email card says what time it is in Seoul  seanpark1107@gmail.comIt’s 12:12 am in Seoul, so I’m done with work.Write an emailCopy address
+PASS keyboard: every stop shows a focus ring  BUTTON#moon::ring > A:Sean Park:ring > A:Mindlogic:ring > BUTTON:seanpark1107@g:ring > A:한:ring > A:Mindlogic:ring > A:Baze:ring > A:I write about :ring > A:What I’m build:ring > A:We replaced Ji:ring > A:Rebranding Fac:ring > A:Teaching an AI:ring > A:Finding use ca:ring > A:Building an AI:ring
+PASS Escape closes the card
+PASS keyboard: focused row performs
+PASS keyboard: Enter on a row opens the piece  http://localhost:4321/writing/the-sheet/
+PASS touch: every row shows its dek
+PASS touch: one tap opens the piece  http://localhost:4321/writing/palette/
+PASS touch: no hover card
+PASS touch: sparkle opens its popover + hint
+PASS mock: model menu opens by hand
+PASS mock: picking a model updates the button + reply and closes  {"btn":"Claude Sonnet 5 ▾","who":"Claude Sonnet 5","open":false}
+PASS mock: Escape closes the model menu
+PASS mock: clicking outside closes the model menu
+PASS mock: double Replay ends cleanly on Baze  "Baze"
+PASS mock: page did not scroll by itself
+PASS sola day plays to the end  3/3
+PASS sola replay restarts
+PASS system: Run moves the dots
+PASS sparkle: Reset mid-typing really resets
+PASS reduced motion: no moonrise
+PASS reduced motion: navigation works
+PASS reduced motion: Baze mock jumps to the end state
+PASS moonrise runs on a first visit
+PASS moonrise finishes: page + rail moon visible  {"cls":"","vis":"1","moon":"1"}
+PASS moonrise only once per visit
+PASS moonrise: a click skips straight to the page  {"cls":"","vis":"1","url":"http://localhost:4321/","y":0}
+PASS moonrise: the skipping click does not also press the invisible link under it  {"cls":"","vis":"1","url":"http://localhost:4321/","y":0}
+PASS gate: no key → under construction  http://localhost:4321/under-construction/
+PASS gate: wrong key → under construction  http://localhost:4321/under-construction/
+PASS gate: right key opens the page and cleans the URL  http://localhost:4321/work/baze/#x
+PASS gate: Back to the first page (after the key) still swaps the content  http://localhost:4321/work/baze/#x
+PASS gate: key remembered
+PASS gate: ?preview=off forgets
+PASS every internal link resolves (incl. #anchors)
+external links: https://mindlogic.ai/ https://baze.co/ https://docs.mindlogic.ai/ https://www.mongodb.com/ https://github.com/mongodb/leafygreen-ui/tree/main/chat https://www.mongodb.design/ https://www.deloittedigital.com/ https://www.cmu.edu/ https://www.w3.org/TR/html-design-principles/#pave-the-cowpaths https://www.designcouncil.org.uk/our-resources/the-double-diamond/ https://danmall.com/posts/hot-potato-process https://github.com/spark33/spark33.github.io/tree/main/skills/ui-redesign-variants https://alistapart.com/article/ooux-a-foundation-for-interaction-design/
+PASS endpoint /robots.txt  200
+PASS endpoint /sitemap.xml  200
+PASS endpoint /rss.xml  200
+PASS endpoint /llms.txt  200
+PASS endpoint /llms-full.txt  200
+PASS endpoint /og.png  200
+PASS endpoint /og-ko.png  200
+PASS endpoint /favicon.svg  200
+PASS /sitemap.xml is well-formed XML
+PASS /rss.xml is well-formed XML
+PASS meta /: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Sean Park · Product lead at Mindlogic, Seoul","d":"Sean Park leads product for Baze at Mindlogic in Seoul, and writes about building AI products: attention, trust, data models and teams.","c":"https://seanpark.page/","h1":1,"ld":true,"ids":[]}
+PASS meta /work/baze/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Baze (formerly FactChat): case study · Sean Park","d":"One account for 80+ AI models, plus agents for research, slides, images and video. We launched it for universities as FactChat in March 2025, then renamed it Baze in October 2026 and opened it to everyone from ₩5,900 a month.","c":"https://seanpark.page/work/baze/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/the-sheet/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"We replaced Jira with a board that updates itself · Sean Park","d":"It's shaped like the spreadsheet the team really planned in, and I built it through our company agent, where every correction I make becomes a standing rule. The record now comes out of the work, so our meetings are only for the calls a person has to make.","c":"https://seanpark.page/writing/the-sheet/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/palette/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen · Sean Park","d":"Two years of FactChat's design system, from a mint console to Baze's ink and coral, and the theming feature no customer ever used.","c":"https://seanpark.page/writing/palette/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/redesign-skill/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Teaching an AI agent to research before it redesigns a UI · Sean Park","d":"Twenty prototypes in twenty minutes were the easy part. Making it study what already works, and why, took two days and three rules.","c":"https://seanpark.page/writing/redesign-skill/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/attention/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Attention is the new bottleneck · Sean Park","d":"AI made the work fast. Now the slow part is how much a person can review and decide in a day.","c":"https://seanpark.page/writing/attention/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/sparkle/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"The sparkle icon was a shrug · Sean Park","d":"Nobody could say what AI features did, so we gave them a sparkle. The ones that survived either did everything, or just said what they did.","c":"https://seanpark.page/writing/sparkle/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/data-model/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Finding use cases in the data model: a walkthrough with Spotify · Sean Park","d":"Before I write a single user story, I draw the nouns of a product and the lines between them, then ask five questions of every noun and every line. Most of the features people love turn up on the lines.","c":"https://seanpark.page/writing/data-model/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/chemistry/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Team chemistry is something you can design · Sean Park","d":"Deloitte's Business Chemistry, and how the mix came together on the team I lead.","c":"https://seanpark.page/writing/chemistry/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/sola/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Building an AI chief-of-staff that sends one reminder a day · Sean Park","d":"sola reads my mail, my calendar and the expenses I share with my partner. Wiring that up was the easy part. The product is deciding when it gets to interrupt me.","c":"https://seanpark.page/writing/sola/","h1":1,"ld":true,"ids":[]}
+PASS meta /writing/this-site/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Paper, grain and a moon · Sean Park","d":"How this site was made, and why it looks like 한지.","c":"https://seanpark.page/writing/this-site/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"박상현 · 서울 마인드로직 프로덕트 리드","d":"서울 마인드로직에서 베이즈 프로덕트를 이끄는 박상현의 사이트예요. AI 제품을 만들며 생각한 주의력, 신뢰, 데이터 모델, 팀 이야기를 써요.","c":"https://seanpark.page/ko/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/work/baze/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"베이즈(구 팩트챗): 케이스 스터디 · 박상현","d":"계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요. 2025년 3월 대학용 팩트챗으로 시작했고 2026년 10월 이름을 베이즈로 바꾸면서 누구나 월 5,900원부터 쓸 수 있게 열었어요.","c":"https://seanpark.page/ko/work/baze/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/the-sheet/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다 · 박상현","d":"팀이 실제로 계획을 짜던 스프레드시트 모양 그대로, 사내 에이전트와 함께 만든 도구다. 에이전트가 틀릴 때마다 내 지적은 규칙으로 남는다. 이제 기록은 일하면서 저절로 쌓이고 회의는 사람이 내려야 하는 결정에만 쓴다.","c":"https://seanpark.page/ko/writing/the-sheet/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/palette/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다 · 박상현","d":"민트색 콘솔에서 베이즈의 잉크와 코랄까지, 팩트챗 디자인 시스템의 2년. 그리고 끝내 어떤 고객도 쓰지 않은 테마 기능 이야기.","c":"https://seanpark.page/ko/writing/palette/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/redesign-skill/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"AI 에이전트가 리디자인 전에 먼저 조사하게 만들기 · 박상현","d":"20분 만에 시안 20개를 뽑는 건 쉬웠다. 이미 잘 돌아가는 걸 찾아보고 그게 왜 되는지 따지게 만드는 데는 이틀과 규칙 세 개가 들었다.","c":"https://seanpark.page/ko/writing/redesign-skill/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/attention/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"이제 병목은 사람의 주의력이다 · 박상현","d":"AI 덕분에 일은 빨라졌다. 이제 느린 건 한 사람이 하루에 검토하고 결정할 수 있는 양이다.","c":"https://seanpark.page/ko/writing/attention/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/sparkle/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"반짝이 아이콘은 사실 ‘글쎄요’였다 · 박상현","d":"AI 기능이 뭘 하는지 아무도 설명하지 못해서 반짝이를 붙였다. 살아남은 건 정말로 뭐든 하는 기능이거나 하는 일을 글자로 그냥 말해 주는 기능이었다.","c":"https://seanpark.page/ko/writing/sparkle/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/data-model/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"데이터 모델에서 유스케이스 찾기: 스포티파이를 예로 · 박상현","d":"사용자 스토리를 쓰기 전에 제품의 명사와 그 사이의 선부터 그린다. 그리고 명사 하나, 선 하나마다 다섯 가지를 묻는다. 사람들이 아끼는 기능은 대개 선 위에서 나온다.","c":"https://seanpark.page/ko/writing/data-model/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/chemistry/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"팀 케미스트리도 설계할 수 있다 · 박상현","d":"딜로이트의 Business Chemistry 이야기, 그리고 내가 이끄는 팀이 그 조합을 맞춰 간 과정.","c":"https://seanpark.page/ko/writing/chemistry/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/sola/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"하루 한 번만 알리는 AI 비서 만들기 · 박상현","d":"sola는 내 메일과 캘린더, 그리고 연인과 나눠 쓰는 생활비를 챙긴다. 연결하는 건 쉬웠다. 제품의 핵심은 언제 내게 말을 걸어도 되는지 정하는 데 있었다.","c":"https://seanpark.page/ko/writing/sola/","h1":1,"ld":true,"ids":[]}
+PASS meta /ko/writing/this-site/: title, description, canonical, one h1, valid JSON-LD, unique ids  {"t":"한지, 결, 그리고 달 · 박상현","d":"이 사이트를 어떻게 만들었고 왜 한지처럼 보이는지.","c":"https://seanpark.page/ko/writing/this-site/","h1":1,"ld":true,"ids":[]}
+PASS soft nav swaps title/canonical/JSON-LD  {"t":"We replaced Jira with a board that updates itself · Sean Park","c":"https://seanpark.page/writing/the-sheet/","ld":1,"desc":"It's shaped like the spreadsheet the team really planned in, and I built it through our company agent, where every correction I make becomes a standing rule. The record now comes out of the work, so our meetings are only for the calls a person has to make."}
+PASS ko /ko/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /","ko /ko/","x-default /"],"hangul":true,"leak":[],"sw":"/","font":true}
+PASS ko /ko/: every internal link stays in Korean
+PASS ko /ko/: EN goes to the same page in English  /
+PASS ko /ko/: Korean serif font loaded
+PASS ko /ko/work/baze/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /work/baze/","ko /ko/work/baze/","x-default /work/baze/"],"hangul":true,"leak":[],"sw":"/work/baze/","font":true}
+PASS ko /ko/work/baze/: every internal link stays in Korean
+PASS ko /ko/work/baze/: EN goes to the same page in English  /work/baze/
+PASS ko /ko/work/baze/: Korean serif font loaded
+PASS ko /ko/writing/the-sheet/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/the-sheet/","ko /ko/writing/the-sheet/","x-default /writing/the-sheet/"],"hangul":true,"leak":[],"sw":"/writing/the-sheet/","font":true}
+PASS ko /ko/writing/the-sheet/: every internal link stays in Korean
+PASS ko /ko/writing/the-sheet/: EN goes to the same page in English  /writing/the-sheet/
+PASS ko /ko/writing/the-sheet/: Korean serif font loaded
+PASS ko /ko/writing/palette/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/palette/","ko /ko/writing/palette/","x-default /writing/palette/"],"hangul":true,"leak":[],"sw":"/writing/palette/","font":true}
+PASS ko /ko/writing/palette/: every internal link stays in Korean
+PASS ko /ko/writing/palette/: EN goes to the same page in English  /writing/palette/
+PASS ko /ko/writing/palette/: Korean serif font loaded
+PASS ko /ko/writing/redesign-skill/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/redesign-skill/","ko /ko/writing/redesign-skill/","x-default /writing/redesign-skill/"],"hangul":true,"leak":[],"sw":"/writing/redesign-skill/","font":true}
+PASS ko /ko/writing/redesign-skill/: every internal link stays in Korean
+PASS ko /ko/writing/redesign-skill/: EN goes to the same page in English  /writing/redesign-skill/
+PASS ko /ko/writing/redesign-skill/: Korean serif font loaded
+PASS ko /ko/writing/attention/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/attention/","ko /ko/writing/attention/","x-default /writing/attention/"],"hangul":true,"leak":[],"sw":"/writing/attention/","font":true}
+PASS ko /ko/writing/attention/: every internal link stays in Korean
+PASS ko /ko/writing/attention/: EN goes to the same page in English  /writing/attention/
+PASS ko /ko/writing/attention/: Korean serif font loaded
+PASS ko /ko/writing/sparkle/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/sparkle/","ko /ko/writing/sparkle/","x-default /writing/sparkle/"],"hangul":true,"leak":[],"sw":"/writing/sparkle/","font":true}
+PASS ko /ko/writing/sparkle/: every internal link stays in Korean
+PASS ko /ko/writing/sparkle/: EN goes to the same page in English  /writing/sparkle/
+PASS ko /ko/writing/sparkle/: Korean serif font loaded
+PASS ko /ko/writing/data-model/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/data-model/","ko /ko/writing/data-model/","x-default /writing/data-model/"],"hangul":true,"leak":[],"sw":"/writing/data-model/","font":true}
+PASS ko /ko/writing/data-model/: every internal link stays in Korean
+PASS ko /ko/writing/data-model/: EN goes to the same page in English  /writing/data-model/
+PASS ko /ko/writing/data-model/: Korean serif font loaded
+PASS ko /ko/writing/chemistry/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/chemistry/","ko /ko/writing/chemistry/","x-default /writing/chemistry/"],"hangul":true,"leak":[],"sw":"/writing/chemistry/","font":true}
+PASS ko /ko/writing/chemistry/: every internal link stays in Korean
+PASS ko /ko/writing/chemistry/: EN goes to the same page in English  /writing/chemistry/
+PASS ko /ko/writing/chemistry/: Korean serif font loaded
+PASS ko /ko/writing/sola/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/sola/","ko /ko/writing/sola/","x-default /writing/sola/"],"hangul":true,"leak":[],"sw":"/writing/sola/","font":true}
+PASS ko /ko/writing/sola/: every internal link stays in Korean
+PASS ko /ko/writing/sola/: EN goes to the same page in English  /writing/sola/
+PASS ko /ko/writing/sola/: Korean serif font loaded
+PASS ko /ko/writing/this-site/: lang=ko, Korean text, hreflang en+ko  {"lang":"ko","alt":["en /writing/this-site/","ko /ko/writing/this-site/","x-default /writing/this-site/"],"hangul":true,"leak":[],"sw":"/writing/this-site/","font":true}
+PASS ko /ko/writing/this-site/: every internal link stays in Korean
+PASS ko /ko/writing/this-site/: EN goes to the same page in English  /writing/this-site/
+PASS ko /ko/writing/this-site/: Korean serif font loaded
+PASS en home: 한 → /ko/
+PASS after soft nav, 한 → the Korean twin of this page
+PASS 한 switches to /ko/ (lang ko, no moonrise)  {"path":"/ko/writing/the-sheet/","lang":"ko","top":23,"intro":false}
+PASS switching keeps your place on the page  before=24 after=23
+PASS ko: ← 글 goes to /ko/#writing  http://localhost:4321/ko/#writing
+PASS ko: hover card is Korean and links stay in Korean  {"t":"글. 모두 5편, 아직은 전부 초고예요. 읽을수록 달이 차요.Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다AI 에이전트가 리디자인 전에 먼저 조사하게 만들기데이터 모델에서 유스케이스 찾기: 스포티파이를 예로하루 한 번만 알리는 AI 비서 만들기","links":["/ko/writing/the-sheet/","/ko/writing/palette/","/ko/writing/redesign-skill/","/ko/writing/data-model/","/ko/writing/sola/"]}
+PASS EN switches back to English  http://localhost:4321/#writing
+PASS phone: 한/EN visible in the bar  {"x":310.734375,"r":370,"y":23.5,"h":15}
+PASS greeting /   {"g":"Hi, I'm Sean.","url":"/","tag":false}
+PASS greeting /?for=stripe   {"g":"Hi, Stripe team. I'm Sean.","url":"/","tag":false}
+PASS greeting /?for=open-ai   {"g":"Hi, Open Ai team. I'm Sean.","url":"/","tag":false}
+PASS greeting /?for=McKinsey%20%26%20Co   {"g":"Hi, McKinsey & Co team. I'm Sean.","url":"/","tag":false}
+PASS greeting /?for=%3Cb%3Ex%3C%2Fb%3E   {"g":"Hi, Bxb team. I'm Sean.","url":"/","tag":false}
+PASS greeting /?src=github   {"g":"Hi, and welcome over from GitHub. I'm Sean.","url":"/","tag":false}
+PASS greeting /?src=bogus   {"g":"Hi, I'm Sean.","url":"/","tag":false}
+PASS greeting / http://www.linkedin.com/  {"g":"Hi, and welcome over from LinkedIn. I'm Sean.","url":"/","tag":false}
+PASS greeting / http://app.greenhouse.io/people/1  {"g":"Hi, thanks for reading past the résumé. I'm Sean.","url":"/","tag":false}
+PASS greeting / http://www.google.com/  {"g":"Hi, I'm Sean.","url":"/","tag":false}
+PASS greeting /ko/?for=토스   {"g":"토스 팀 여러분, 안녕하세요. 박상현이에요.","url":"/ko/","tag":false}
+PASS greeting /ko/   {"g":"안녕하세요, 박상현이에요.","url":"/ko/","tag":false}
+PASS greeting: other params and hash survive
+PASS greeting: kept for the session  {"g":"Hi, Stripe team. I'm Sean.","url":"/","tag":false}
+PASS greeting: survives soft nav back home  Hi, Stripe team. I'm Sean.
+PASS greeting: a ?for= on a post page carries to home  Hi, Figma team. I'm Sean.
+PASS greeting: a new ?for= replaces the old one  {"g":"Hi, Notion team. I'm Sean.","url":"/","tag":false}
+PASS greeting 390: long company name, no overflow
+PASS screens /: home hero shows real screens, with a line above it linked to the case study; no "working on now" section  {"w":1080,"alt":66,"href":"/work/baze/","now":false}
+PASS screens /: About shows no empty photo frame or placeholder, words line up with the heading  {"frame":false,"ph":false,"text":0}
+PASS screens /: clicking the hero wall opens the case study  http://localhost:4321/work/baze/
+PASS screens /: the case study opens with Baze's film, playing while on screen  {"t":2.38,"paused":false,"label":235,"w":1280}
+PASS screens /: the case study has 3 real screens, all loaded, in its language  {"n":3,"loaded":true,"srcs":["/work/baze/one-request-en.webp","/work/baze/one-ask-en.webp","/work/baze/decks.webp"],"h1":356,"dek":356,"tldr":null,"h2":356,"p":356,"fig":356}
+PASS screens /: case study body lines up with the title  {"n":3,"loaded":true,"srcs":["/work/baze/one-request-en.webp","/work/baze/one-ask-en.webp","/work/baze/decks.webp"],"h1":356,"dek":356,"tldr":null,"h2":356,"p":356,"fig":356}
+PASS screens /ko: home hero shows real screens, with a line above it linked to the case study; no "working on now" section  {"w":1080,"alt":45,"href":"/ko/work/baze/","now":false}
+PASS screens /ko: About shows no empty photo frame or placeholder, words line up with the heading  {"frame":false,"ph":false,"text":0}
+PASS screens /ko: clicking the hero wall opens the case study  http://localhost:4321/ko/work/baze/
+PASS screens /ko: the case study opens with Baze's film, playing while on screen  {"t":2.38,"paused":false,"label":119,"w":1280}
+PASS screens /ko: the case study has 3 real screens, all loaded, in its language  {"n":3,"loaded":true,"srcs":["/work/baze/one-request-ko.webp","/work/baze/one-ask-ko.webp","/work/baze/decks.webp"],"h1":356,"dek":356,"tldr":null,"h2":356,"p":356,"fig":356}
+PASS screens /ko: case study body lines up with the title  {"n":3,"loaded":true,"srcs":["/work/baze/one-request-ko.webp","/work/baze/one-ask-ko.webp","/work/baze/decks.webp"],"h1":356,"dek":356,"tldr":null,"h2":356,"p":356,"fig":356}
+PASS moon light: footer moon's lit side is brighter than its dark side  {"lit":"rgb(250, 247, 240)","dark":"rgb(212, 206, 191)","brighter":true}
+PASS moon dark: footer moon's lit side is brighter than its dark side  {"lit":"rgb(233, 227, 212)","dark":"rgb(43, 41, 37)","brighter":true}
+PASS share card /writing/the-sheet/: its own image, file present  {"img":"https://seanpark.page/og/the-sheet.jpg","tw":"https://seanpark.page/og/the-sheet.jpg","alt":"We replaced Jira with a board that updates itself: It's shaped like the spreadsheet the team really planned in, and I built it through our company agent, where every correction I make becomes a standing rule. The record now comes out of the work, so our meetings are only for the calls a person has to make.","ld":"https://seanpark.page/og/the-sheet.jpg","status":200,"bytes":84510}
+PASS share card /writing/palette/: its own image, file present  {"img":"https://seanpark.page/og/palette.jpg","tw":"https://seanpark.page/og/palette.jpg","alt":"Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen: Two years of FactChat's design system, from a mint console to Baze's ink and coral, and the theming feature no customer ever used.","ld":"https://seanpark.page/og/palette.jpg","status":200,"bytes":90658}
+PASS share card /writing/redesign-skill/: its own image, file present  {"img":"https://seanpark.page/og/redesign-skill.jpg","tw":"https://seanpark.page/og/redesign-skill.jpg","alt":"Teaching an AI agent to research before it redesigns a UI: Twenty prototypes in twenty minutes were the easy part. Making it study what already works, and why, took two days and three rules.","ld":"https://seanpark.page/og/redesign-skill.jpg","status":200,"bytes":80977}
+PASS share card /writing/attention/: its own image, file present  {"img":"https://seanpark.page/og/attention.jpg","tw":"https://seanpark.page/og/attention.jpg","alt":"Attention is the new bottleneck: AI made the work fast. Now the slow part is how much a person can review and decide in a day.","ld":"https://seanpark.page/og/attention.jpg","status":200,"bytes":65356}
+PASS share card /writing/sparkle/: its own image, file present  {"img":"https://seanpark.page/og/sparkle.jpg","tw":"https://seanpark.page/og/sparkle.jpg","alt":"The sparkle icon was a shrug: Nobody could say what AI features did, so we gave them a sparkle. The ones that survived either did everything, or just said what they did.","ld":"https://seanpark.page/og/sparkle.jpg","status":200,"bytes":70644}
+PASS share card /writing/data-model/: its own image, file present  {"img":"https://seanpark.page/og/data-model.jpg","tw":"https://seanpark.page/og/data-model.jpg","alt":"Finding use cases in the data model: a walkthrough with Spotify: Before I write a single user story, I draw the nouns of a product and the lines between them, then ask five questions of every noun and every line. Most of the features people love turn up on the lines.","ld":"https://seanpark.page/og/data-model.jpg","status":200,"bytes":86024}
+PASS share card /writing/chemistry/: its own image, file present  {"img":"https://seanpark.page/og/chemistry.jpg","tw":"https://seanpark.page/og/chemistry.jpg","alt":"Team chemistry is something you can design: Deloitte's Business Chemistry, and how the mix came together on the team I lead.","ld":"https://seanpark.page/og/chemistry.jpg","status":200,"bytes":73055}
+PASS share card /writing/sola/: its own image, file present  {"img":"https://seanpark.page/og/sola.jpg","tw":"https://seanpark.page/og/sola.jpg","alt":"Building an AI chief-of-staff that sends one reminder a day: sola reads my mail, my calendar and the expenses I share with my partner. Wiring that up was the easy part. The product is deciding when it gets to interrupt me.","ld":"https://seanpark.page/og/sola.jpg","status":200,"bytes":85363}
+PASS share card /writing/this-site/: its own image, file present  {"img":"https://seanpark.page/og/this-site.jpg","tw":"https://seanpark.page/og/this-site.jpg","alt":"Paper, grain and a moon: How this site was made, and why it looks like 한지.","ld":"https://seanpark.page/og/this-site.jpg","status":200,"bytes":54539}
+PASS share card /ko/writing/the-sheet/: its own image, file present  {"img":"https://seanpark.page/og/ko/the-sheet.jpg","tw":"https://seanpark.page/og/ko/the-sheet.jpg","alt":"Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다: 팀이 실제로 계획을 짜던 스프레드시트 모양 그대로, 사내 에이전트와 함께 만든 도구다. 에이전트가 틀릴 때마다 내 지적은 규칙으로 남는다. 이제 기록은 일하면서 저절로 쌓이고 회의는 사람이 내려야 하는 결정에만 쓴다.","ld":"https://seanpark.page/og/ko/the-sheet.jpg","status":200,"bytes":78232}
+PASS share card /ko/writing/palette/: its own image, file present  {"img":"https://seanpark.page/og/ko/palette.jpg","tw":"https://seanpark.page/og/ko/palette.jpg","alt":"팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다: 민트색 콘솔에서 베이즈의 잉크와 코랄까지, 팩트챗 디자인 시스템의 2년. 그리고 끝내 어떤 고객도 쓰지 않은 테마 기능 이야기.","ld":"https://seanpark.page/og/ko/palette.jpg","status":200,"bytes":79321}
+PASS share card /ko/writing/redesign-skill/: its own image, file present  {"img":"https://seanpark.page/og/ko/redesign-skill.jpg","tw":"https://seanpark.page/og/ko/redesign-skill.jpg","alt":"AI 에이전트가 리디자인 전에 먼저 조사하게 만들기: 20분 만에 시안 20개를 뽑는 건 쉬웠다. 이미 잘 돌아가는 걸 찾아보고 그게 왜 되는지 따지게 만드는 데는 이틀과 규칙 세 개가 들었다.","ld":"https://seanpark.page/og/ko/redesign-skill.jpg","status":200,"bytes":78295}
+PASS share card /ko/writing/attention/: its own image, file present  {"img":"https://seanpark.page/og/ko/attention.jpg","tw":"https://seanpark.page/og/ko/attention.jpg","alt":"이제 병목은 사람의 주의력이다: AI 덕분에 일은 빨라졌다. 이제 느린 건 한 사람이 하루에 검토하고 결정할 수 있는 양이다.","ld":"https://seanpark.page/og/ko/attention.jpg","status":200,"bytes":61467}
+PASS share card /ko/writing/sparkle/: its own image, file present  {"img":"https://seanpark.page/og/ko/sparkle.jpg","tw":"https://seanpark.page/og/ko/sparkle.jpg","alt":"반짝이 아이콘은 사실 ‘글쎄요’였다: AI 기능이 뭘 하는지 아무도 설명하지 못해서 반짝이를 붙였다. 살아남은 건 정말로 뭐든 하는 기능이거나 하는 일을 글자로 그냥 말해 주는 기능이었다.","ld":"https://seanpark.page/og/ko/sparkle.jpg","status":200,"bytes":70241}
+PASS share card /ko/writing/data-model/: its own image, file present  {"img":"https://seanpark.page/og/ko/data-model.jpg","tw":"https://seanpark.page/og/ko/data-model.jpg","alt":"데이터 모델에서 유스케이스 찾기: 스포티파이를 예로: 사용자 스토리를 쓰기 전에 제품의 명사와 그 사이의 선부터 그린다. 그리고 명사 하나, 선 하나마다 다섯 가지를 묻는다. 사람들이 아끼는 기능은 대개 선 위에서 나온다.","ld":"https://seanpark.page/og/ko/data-model.jpg","status":200,"bytes":79033}
+PASS share card /ko/writing/chemistry/: its own image, file present  {"img":"https://seanpark.page/og/ko/chemistry.jpg","tw":"https://seanpark.page/og/ko/chemistry.jpg","alt":"팀 케미스트리도 설계할 수 있다: 딜로이트의 Business Chemistry 이야기, 그리고 내가 이끄는 팀이 그 조합을 맞춰 간 과정.","ld":"https://seanpark.page/og/ko/chemistry.jpg","status":200,"bytes":59515}
+PASS share card /ko/writing/sola/: its own image, file present  {"img":"https://seanpark.page/og/ko/sola.jpg","tw":"https://seanpark.page/og/ko/sola.jpg","alt":"하루 한 번만 알리는 AI 비서 만들기: sola는 내 메일과 캘린더, 그리고 연인과 나눠 쓰는 생활비를 챙긴다. 연결하는 건 쉬웠다. 제품의 핵심은 언제 내게 말을 걸어도 되는지 정하는 데 있었다.","ld":"https://seanpark.page/og/ko/sola.jpg","status":200,"bytes":69902}
+PASS share card /ko/writing/this-site/: its own image, file present  {"img":"https://seanpark.page/og/ko/this-site.jpg","tw":"https://seanpark.page/og/ko/this-site.jpg","alt":"한지, 결, 그리고 달: 이 사이트를 어떻게 만들었고 왜 한지처럼 보이는지.","ld":"https://seanpark.page/og/ko/this-site.jpg","status":200,"bytes":48107}
+PASS share card: home keeps the site card
+PASS ko meta /ko/: description, og, twitter, image alt and JSON-LD are Korean; Korean site card  {"d":"서울 마인드로직에서 베이즈 프로덕트를 이끄는 박상현의 사이트예요. AI 제품을 만들며 생각한 주의력, 신뢰, 데이터 모델, 팀 이야기를 써요.","og":"서울 마인드로직에서 베이즈 프로덕트를 이끄는 박상현의 사이트예요. AI 제품을 만들며 생각한 주의력, 신뢰, 데이터 모델, 팀 이야기를 써요.","tw":"서울 마인드로직에서 베이즈 프로덕트를 이끄는 박상현의 사이트예요. AI 제품을 만들며 생각한 주의력, 신뢰, 데이터 모델, 팀 이야기를 써요.","alt":"박상현: 서울 마인드로직 프로덕트 리드. AI 제품을 만드는 일에 관해 써요.","twAlt":"박상현: 서울 마인드로직 프로덕트 리드. AI 제품을 만드는 일에 관해 써요.","img":"https://seanpark.page/og-ko.png","ld":"서울 마인드로직에서 베이즈 프로덕트를 이끄는 박상현의 사이트예요. AI 제품을 만들며 생각한 주의력, 신뢰, 데이터 모델, 팀 이야기를 써요."}
+PASS ko meta /ko/work/baze/: description, og, twitter, image alt and JSON-LD are Korean; Korean site card  {"d":"계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요. 2025년 3월 대학용 팩트챗으로 시작했고 2026년 10월 이름을 베이즈로 바꾸면서 누구나 월 5,900원부터 쓸 수 있게 열었어요.","og":"계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요. 2025년 3월 대학용 팩트챗으로 시작했고 2026년 10월 이름을 베이즈로 바꾸면서 누구나 월 5,900원부터 쓸 수 있게 열었어요.","tw":"계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요. 2025년 3월 대학용 팩트챗으로 시작했고 2026년 10월 이름을 베이즈로 바꾸면서 누구나 월 5,900원부터 쓸 수 있게 열었어요.","alt":"박상현: 서울 마인드로직 프로덕트 리드. AI 제품을 만드는 일에 관해 써요.","twAlt":"박상현: 서울 마인드로직 프로덕트 리드. AI 제품을 만드는 일에 관해 써요.","img":"https://seanpark.page/og-ko.png","ld":"계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요. 2025년 3월 대학용 팩트챗으로 시작했고 2026년 10월 이름을 베이즈로 바꾸면서 누구나 월 5,900원부터 쓸 수 있게 열었어요."}
+PASS screens 1440: case study has no overflow
+PASS screens 390: case study has no overflow
+PASS 1440 light en list the-sheet: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 light en list palette: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 light en list redesign-skill: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 light en list data-model: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":0}
+PASS 1440 light en list sola: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":2}
+PASS 1440 light en piece the-sheet: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light en piece palette: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light en piece redesign-skill: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light en piece data-model: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light en piece sola: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light /ko list the-sheet: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 light /ko list palette: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 light /ko list redesign-skill: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 light /ko list data-model: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":0}
+PASS 1440 light /ko list sola: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":2}
+PASS 1440 light /ko piece the-sheet: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light /ko piece palette: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light /ko piece redesign-skill: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light /ko piece data-model: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 light /ko piece sola: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark en list the-sheet: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 dark en list palette: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 dark en list redesign-skill: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 dark en list data-model: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":0}
+PASS 1440 dark en list sola: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":2}
+PASS 1440 dark en piece the-sheet: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark en piece palette: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark en piece redesign-skill: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark en piece data-model: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark en piece sola: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark /ko list the-sheet: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 dark /ko list palette: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 dark /ko list redesign-skill: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":1}
+PASS 1440 dark /ko list data-model: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":0}
+PASS 1440 dark /ko list sola: performs, nothing moves, floats clear  {"on":true,"moved":0,"bad":[],"n":2}
+PASS 1440 dark /ko piece the-sheet: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark /ko piece palette: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark /ko piece redesign-skill: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark /ko piece data-model: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 1440 dark /ko piece sola: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light en piece the-sheet: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light en piece palette: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light en piece redesign-skill: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light en piece data-model: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light en piece sola: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light /ko piece the-sheet: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light /ko piece palette: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light /ko piece redesign-skill: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light /ko piece data-model: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS 390 light /ko piece sola: performs on arrival, nothing moves, floats clear  {"on":true,"moved":0,"bad":[]}
+PASS reduced motion: the has-many arc shows
+PASS reduced motion: redesign-skill shows where it ended
+PASS reduced motion: the sheet shows on main
+PASS /: the pane shows the first piece on load, no row marked
+PASS 1440 /: pane follows the pointer and keeps the last piece after leaving
+PASS 1440 /: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS /ko/: the pane shows the first piece on load, no row marked
+PASS 1440 /ko/: pane follows the pointer and keeps the last piece after leaving
+PASS 1440 /ko/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1440 /writing/palette/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1440 /ko/writing/palette/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1024 /: pane follows the pointer and keeps the last piece after leaving
+PASS 1024 /: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1024 /ko/: pane follows the pointer and keeps the last piece after leaving
+PASS 1024 /ko/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1024 /writing/palette/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1024 /ko/writing/palette/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS no JS errors anywhere
+
+0 failing
