@@ -177,7 +177,10 @@ for (const w of [1440, 1920]) {
       const side = document.querySelector('.pside'), meta = side.querySelector('.meta p'), out = { d: r1(d), meta: r1(base(chars(meta)[0]) - base(chars(dek)[0])), metaPast: Math.round(side.getBoundingClientRect().bottom - dek.getBoundingClientRect().bottom), notes: [], caps: [], wide: [] };
       document.querySelectorAll('.prose .sn').forEach((sn) => {
         const ref = sn.previousElementSibling?.previousElementSibling, blk = sn.parentElement, before = chars(blk).filter(([n]) => ref.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_PRECEDING).pop(), first = chars(sn).find(([n]) => !n.parentElement.closest('sup'));
-        out.notes.push([r1(base(first) - base(before)), Math.round(sn.getBoundingClientRect().bottom - blk.getBoundingClientRect().bottom)]);
+        // a note can't start while the note above it in the same paragraph is still there: then it waits for the next line
+        const prev = [...blk.querySelectorAll(':scope>.sn')].filter((x) => x !== sn && x.compareDocumentPosition(sn) & Node.DOCUMENT_POSITION_FOLLOWING).pop(), lh = parseFloat(getComputedStyle(blk).lineHeight);
+        const o = base(first) - base(before), pushed = !!prev && prev.getBoundingClientRect().bottom > box(before).top + 4 && Math.abs(o - Math.round(o / lh) * lh) <= 2;
+        out.notes.push([r1(pushed ? 0 : o), Math.round(sn.getBoundingClientRect().bottom - blk.getBoundingClientRect().bottom), pushed]);
       });
       const tl = document.querySelector('.prose').getBoundingClientRect().left;
       document.querySelectorAll('.prose figure, .lead figure').forEach((f) => {
