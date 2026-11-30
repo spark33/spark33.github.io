@@ -1,0 +1,29 @@
++ mkdir -p out/shots
+++ printf testkey
+++ sha256sum
+++ cut '-d ' -f1
++ TESTHASH=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ sed -i 's/PREVIEW_HASH = '\''[0-9a-f]*'\''/PREVIEW_HASH = '\''98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489'\''/' site/src/data/site.ts
++ cd site
++ npm install --no-audit --no-fund
++ npx astro build
++ echo build=0
++ node tests/tokens.mjs
++ echo tokens=0
++ npm i -D --no-audit --no-fund @astrojs/check typescript
++ npx astro check
++ true
++ cd ..
++ cd site/dist
++ python3 -m http.server 4321
++ mkdir -p t
++ cd t
++ npm init -y
++ npm install --no-audit --no-fund puppeteer-core@23
++ cp ../site/tests/e2e.mjs test.mjs
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ node test.mjs
++ echo test=0
++ cat
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ node shots.mjs

@@ -1,0 +1,24 @@
+[2m15:56:16[22m [34m[vite][39m Re-optimizing dependencies because lockfile has changed
+[2m15:56:16[22m [34m[content][39m Syncing content
+[2m15:56:16[22m [34m[content][39m Synced content
+[2m15:56:16[22m [34m[types][39m Generated [2m482ms[22m
+[2m15:56:16[22m [34m[check][39m Getting diagnostics for Astro files in /home/runner/work/spark33.github.io/spark33.github.io/job/site...
+[96msrc/components/AgentDay.astro[0m:[93m18[0m:[93m41[0m - [91merror[0m[90m ts(2339): [0mProperty 'me' does not exist on type '{ t: string; who: string; m: string; }'.
+
+[7m18[0m       {SOLA_DAY.map((l) => <li class={l.me ? 'me' : ''}><time class="num">{l.t}</time><div><span class="who">{l.who}</span><p class="msg">{l.m}</p></div></li>)}
+[7m  [0m [91m                                        ~~[0m
+
+[96msrc/views/Home.astro[0m:[93m54[0m:[93m106[0m - [91merror[0m[90m ts(2339): [0mProperty 'map' does not exist on type 'unknown'.
+
+[7m54[0m           <td class="outcome"><Fragment set:html={e.did} />{'art' in e && e.art && <p class="art">{e.art.map(([label, url], i) => <>{i > 0 && ' · '}<a href={url} target="_blank" rel="noopener">{label} ↗</a></>)}</p>}</td>
+[7m  [0m [91m                                                                                                         ~~~[0m
+[96msrc/views/Home.astro[0m:[93m54[0m:[93m125[0m - [93mwarning[0m[90m ts(7044): [0mParameter 'i' implicitly has an 'any' type, but a better type may be inferred from usage.
+
+[7m54[0m           <td class="outcome"><Fragment set:html={e.did} />{'art' in e && e.art && <p class="art">{e.art.map(([label, url], i) => <>{i > 0 && ' · '}<a href={url} target="_blank" rel="noopener">{label} ↗</a></>)}</p>}</td>
+[7m  [0m [93m                                                                                                                            ~[0m
+
+Result (26 files): 
+- 2 errors
+- 0 warnings
+- 1 hint
+
