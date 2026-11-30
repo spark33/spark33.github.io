@@ -322,7 +322,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 [data-theme=dark] .shot img,[data-theme=dark] .shot video{filter:brightness(.86)}
 .fig.shot.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16)}
 .fig.shot.two figcaption{grid-column:1 / -1;margin-top:0}
-/* home hero (WorkReel.astro): real Baze screens on a tilted wall. Three rows drift, the middle one the other way (each row
+/* home hero (WorkReel.astro): real Baze screens on a tilted wall. Rows drift (two big ones on desktop, three on phones), the middle one the other way (each row
    holds its screens twice and moves by half its width, so the loop has no seam); --px/--py lean it toward the pointer */
 .hero{margin-top:var(--s-48)}
 .hero figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
@@ -331,7 +331,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .hlead span{display:inline-block;transition:translate var(--t-press) var(--ease-out)}
 .hero:has(.reel) .reel{cursor:pointer}
 @media (hover:hover) and (pointer:fine){.hero:has(.reel:hover) .hlead{text-decoration-color:currentColor}.hlead:hover span,.hero:has(.reel:hover) .hlead span{translate:3px 0}}
-.reel{--px:0;--py:0;position:relative;aspect-ratio:21/9;background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;perspective:1400px}
+.reel{--px:0;--py:0;position:relative;aspect-ratio:16/9;background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;perspective:1400px}
 /* the wall starts left of the stage and each row is far wider than it, so a drifting row never shows its end.
    Sharpness: browsers paint a 3D-transformed layer at its layout size and then resample it, which blurred the screens.
    So the wall is laid out at twice its size and scaled by half inside the transform: it's painted with twice the
@@ -339,12 +339,14 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .rwall{position:absolute;left:-800px;top:50%;display:flex;flex-direction:column;gap:var(--s-48);translate:0 -50%;transform-origin:640px 50%;transform:rotateX(calc(24deg - var(--py) * 5deg)) rotateY(calc(var(--px) * 6deg)) rotateZ(-7deg) scale(.5);transform-style:preserve-3d}
 .rrow{display:flex;gap:var(--s-48);width:max-content;padding-right:var(--s-48);animation:drift 90s linear infinite}
 .rrow.r1{animation-direction:reverse;animation-duration:110s}.rrow.r2{animation-duration:130s}
-.rc{position:relative;width:800px;flex-shrink:0;border:2px solid var(--rule);border-radius:var(--r-lg);background:var(--bg);box-shadow:0 20px 56px rgba(var(--shade),.12);filter:var(--vid);overflow:hidden}
+.rc{position:relative;width:1100px;flex-shrink:0;border:2px solid var(--rule);border-radius:var(--r-lg);background:var(--bg);box-shadow:0 20px 56px rgba(var(--shade),.12);filter:var(--vid);overflow:hidden}
 .rc img{display:block;width:100%;height:auto}
 /* a screen's clip fades in over its still while it plays, and out again when it ends */
 .rc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--t-reveal) var(--ease-out)}
 .rc video.on{opacity:1}
 @keyframes drift{to{translate:-50% 0}}
+/* desktop: two rows of big screens, so one can be read (Sean picked it, 2026-12-01); phones keep all three rows, small */
+@media (min-width:901px){.rrow.r2{display:none}}
 @media (max-width:900px){.reel{aspect-ratio:4/3}.rc{width:520px}.rwall,.rrow{gap:var(--s-32)}.rrow{padding-right:var(--s-32)}}
 .cs .body figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
 .cs .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-lg)}
