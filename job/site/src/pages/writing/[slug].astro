@@ -1,0 +1,10 @@
+---
+import Post from '../../views/Post.astro';
+import { getPosts } from '../../lib/posts';
+export async function getStaticPaths() {
+  // every piece gets a page (ideas too, for the preview)
+  const posts = await getPosts('en', { all: true });
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+---
+<Post lang="en" {...(Astro.props as any)} />

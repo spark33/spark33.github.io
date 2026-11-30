@@ -1,0 +1,15 @@
+---
+// At a glance: the facts behind a piece (what I built, my part, team, result) and its key links, as one object under
+// the dek. `v` picks the look (the shipped one on posts; /lab/glance/ shows every direction side by side).
+// figure: the one number from the piece that heads the box; without it the box opens with its first fact.
+import { loc, type Lang } from '../i18n';
+interface Props { lang: Lang; glance?: [string, string][]; links?: [string, string][]; figure?: [string, string]; v?: string; cls?: string }
+const { lang, glance, links, figure, v = 'card', cls = '' } = Astro.props;
+---
+{(glance || links) && <div class={`gl gl-${v} num ${cls}`.trim()}>
+  {figure && <p class="fig"><b>{figure[0]}</b> <span>{figure[1]}</span></p>}
+  {glance && <dl class="glance">{glance.map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
+  {links && <p class="keyl">{links.map(([label, href], i) => <>{i > 0 && <i> · </i>}{/^https?:/.test(href)
+    ? <a href={href} target="_blank" rel="noopener">{label}&nbsp;↗</a>
+    : <a href={loc(href, lang)} data-card={href.startsWith('/work/') ? 'case' : undefined}>{label}</a>}</>)}</p>}
+</div>}

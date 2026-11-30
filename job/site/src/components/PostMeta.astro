@@ -1,0 +1,15 @@
+---
+// A piece's facts line: lens (and "Note"), date, reading time, last update, and "Where I tried this" for Baze pieces
+// without links. Beside the dek in the margin on wide screens (one per line), one line under it on narrow ones.
+import { pieceMeta, type Piece } from '../lib/posts';
+import { UI, loc, type Lang } from '../i18n';
+interface Props { lang: Lang; d: Piece['data']; mins: number }
+const { lang, d, mins } = Astro.props;
+const t = UI[lang];
+const date = (x: Date) => x.toLocaleDateString(t.locale, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+---
+<div class="meta num">
+  <p>{d.published ? <>{d.lens}{d.stage === 'note' && <><i> · </i>{t.note}</>}<i> · </i><time datetime={iso(d.published)}>{date(d.published)}</time></> : pieceMeta(d, lang).split(' · ').map((x, i) => <>{i > 0 && <i> · </i>}<span>{x}</span></>)}<i> · </i><span>{t.mins(mins)}</span>{d.updated && d.published && +d.updated !== +d.published && <><i> · </i><time datetime={iso(d.updated)}>{t.updated(date(d.updated))}</time></>}</p>
+  {d.project === 'baze' && !d.links && <p class="tried">{t.tried} <a href={loc('/work/baze/', lang)} data-card="case">Baze</a>.</p>}
+</div>

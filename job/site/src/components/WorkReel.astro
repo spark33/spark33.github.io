@@ -1,0 +1,82 @@
+---
+// The home hero: an animated visual, not a video and not an advert. Real interfaces only (stills from the Baze product
+// walkthrough, Nov 2026, and MongoDB's docs-chatbot demo, 2023; public/work/baze/reel/) sit on a tilted wall that drifts slowly and leans a little toward
+// the pointer, and one or two screens at a time play a short clip of themselves at half speed. No numbers and no slogans; nothing here is drawn or made up.
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const ALT = {
+  en: { aria: 'Interfaces Sean has worked on, drifting past', s: {
+    picker: 'Baze’s model picker: Super Agent, then models grouped by provider.',
+    'vibe-prompt': 'Vibe coding in Baze: a request for a budget dashboard, with the model menu open under it.',
+    'vibe-coding': 'Vibe coding in Baze: the chat on the left, the dashboard it built previewed on the right.',
+    workflow: 'Baze’s agent workflow builder: a node list beside a canvas of connected nodes.',
+    studio: 'Baze Studio: the form for building a chatbot, with a live preview of it beside the form.',
+    connectors: 'Baze’s connector picker: a searchable grid of outside data sources to add to a chatbot.',
+    store: 'The Baze store: a ranked list of popular chatbots with categories and ratings.',
+    api: 'Baze’s API Gateway docs: code samples for the OpenAI SDK, with a table of contents.',
+    'mongodb-chat': 'MongoDB’s docs chatbot (2023) answering how to deploy a free Atlas cluster.' } },
+  ko: { aria: '박상현이 작업한 인터페이스가 천천히 흘러가요', s: {
+    picker: '베이즈 모델 선택 메뉴. Super Agent 아래로 회사별 모델이 모여 있어요.',
+    'vibe-prompt': '베이즈 바이브 코딩. 예산 대시보드를 만들어 달라는 요청 아래로 모델 메뉴가 열려 있어요.',
+    'vibe-coding': '베이즈 바이브 코딩. 왼쪽은 대화, 오른쪽은 그 대화로 만든 대시보드 미리보기.',
+    workflow: '베이즈 에이전트 워크플로 화면. 노드 목록과 서로 이어진 노드가 보여요.',
+    studio: '베이즈 스튜디오. 챗봇을 만드는 입력 폼과 그 옆의 미리보기.',
+    connectors: '베이즈 외부 데이터 연동 창. 챗봇에 붙일 서비스를 검색해서 고를 수 있어요.',
+    store: '베이즈 스토어. 인기 챗봇 순위와 분야, 별점이 보여요.',
+    api: '베이즈 API Gateway 문서. OpenAI SDK 예제 코드와 목차가 보여요.',
+    'mongodb-chat': 'MongoDB 문서 챗봇(2023). 무료 Atlas 클러스터를 배포하는 방법을 묻는 질문에 답하고 있어요.' } },
+}[lang];
+type K = keyof typeof ALT.s;
+// interface only: no generated images, no decks (Sean, 2026-11-29). Each row mixes product, builder and developer screens.
+const ROWS: K[][] = [
+  ['picker', 'studio', 'vibe-coding', 'api', 'store', 'mongodb-chat'],
+  ['workflow', 'vibe-prompt', 'connectors', 'picker', 'api', 'studio'],
+  ['store', 'mongodb-chat', 'workflow', 'vibe-coding', 'connectors', 'vibe-prompt'],
+];
+---
+<div class="reel" role="img" aria-label={ALT.aria}>
+  <div class="rwall">
+    {ROWS.map((row, r) => (
+      <div class={`rrow r${r}`}>
+        {/* each row holds its screens twice, so the drift loops without a seam */}
+        {[0, 1].map((copy) => row.map((k) => <span class="rc" data-k={k}><img src={`/work/baze/reel/${k}.webp`} width="1080" height="720" alt={copy === 0 && r === 0 ? ALT.s[k] : ''} decoding="async" /></span>))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { RM, everyPage, onLeave } from '../scripts/site';
+  // The wall leans a few degrees toward the pointer and eases back when it leaves.
+  everyPage(() => document.querySelectorAll<HTMLElement>('.reel').forEach((el) => {
+    let cur = [0, 0], to = [0, 0], raf = 0;
+    const step = () => {
+      cur = cur.map((c, i) => c + (to[i] - c) * .08); el.style.setProperty('--px', cur[0].toFixed(3)); el.style.setProperty('--py', cur[1].toFixed(3));
+      raf = Math.abs(cur[0] - to[0]) + Math.abs(cur[1] - to[1]) > .002 ? requestAnimationFrame(step) : 0;
+    };
+    const go = (x: number, y: number) => { if (RM()) return; to = [x, y]; raf ||= requestAnimationFrame(step); };
+    el.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); go((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
+    el.addEventListener('pointerleave', () => go(0, 0));
+    // On the home page the wall opens the case study, like the line above it (keyboard and screen readers use that link).
+    const lead = el.closest('.hero')?.querySelector<HTMLAnchorElement>('a.hlead');
+    if (lead) el.addEventListener('click', () => lead.click());
+    // Each screen is the first frame of a short clip of itself (reel/<name>.mp4). One or two screens in view play at a
+    // time, at half speed, then settle back to the still; the rest stay still, so the wall never gets busy.
+    const cards = [...el.querySelectorAll<HTMLElement>('.rc')], live = new Set<string>(), recent: string[] = []; let seen = false;
+    const inView = (c: HTMLElement) => { const r = c.getBoundingClientRect(), s = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x > s.left + s.width * .05 && x < s.right - s.width * .05 && y > s.top && y < s.bottom; };
+    const playOne = () => {
+      if (RM() || !seen || document.hidden || live.size >= 2) return;
+      const pool = cards.filter((c) => !live.has(c.dataset.k!) && !recent.includes(c.dataset.k!) && inView(c)); if (!pool.length) return;
+      const c = pool[Math.floor(Math.random() * pool.length)], k = c.dataset.k!, v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = `/work/baze/reel/${k}.mp4`; v.setAttribute('aria-hidden', 'true');
+      let over = false; const done = () => { if (over) return; over = true; live.delete(k); v.classList.remove('on'); setTimeout(() => v.remove(), 600); };
+      live.add(k); recent.push(k); if (recent.length > 2) recent.shift(); c.append(v);
+      v.addEventListener('canplay', () => { v.playbackRate = .5; v.play().then(() => v.classList.add('on'), done); }, { once: true });
+      v.addEventListener('ended', done); v.addEventListener('error', done); setTimeout(done, 14000);
+    };
+    const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: .3 }); io.observe(el);
+    const first = window.setTimeout(playOne, 1200), timer = window.setInterval(playOne, 4200);
+    onLeave(() => { cancelAnimationFrame(raf); clearTimeout(first); clearInterval(timer); io.disconnect(); });
+  }));
+</script>

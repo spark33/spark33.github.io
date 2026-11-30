@@ -1,0 +1,49 @@
+---
+// Living titles: each title acts out its own argument while you point at it or focus it. Nothing in the list moves.
+// Home: the titles sit in columns 1-8 and a pane in 9-12 always shows one piece (the first on load, then the last one
+// you pointed at or focused): its dek, then date · reading time · sections. Every pane entry shares one grid cell, so the
+// pane keeps its height and only crossfades.
+// `after` (a piece's Keep reading): the others, starting with the one after it, each with its dek under the title and
+// its date in the right column. No pane: the reader is choosing what's next, so every dek is there to compare.
+// Phones (≤900px): no pane anywhere; the dek sits under every title, and one tap opens the piece.
+import { liveTitle } from '../lib/living';
+import { getPosts, pieceMeta, readMins, sections } from '../lib/posts';
+import { UI, loc, type Lang } from '../i18n';
+interface Props { after?: string; lang?: Lang }
+const { after, lang = 'en' } = Astro.props;
+const t = UI[lang];
+let posts = await getPosts(lang);
+if (after) { const i = posts.findIndex((p) => p.id === after); if (i >= 0) posts = [...posts.slice(i + 1), ...posts.slice(0, i)]; }
+const pane = !after;
+---
+<div class={pane ? 'livew pane' : 'livew'}>
+  <ul class="livel">
+    {posts.map((p, i) => (
+      <li class={pane && i === 0 ? 'cl lhost picked' : 'cl lhost'} data-s={p.id}>
+        <a href={loc(`/writing/${p.id}/`, lang)} aria-label={`${p.data.title}. ${pieceMeta(p.data, lang)}`} aria-describedby={`dk-${p.id}`}>
+          <span class="sr-only">{p.data.title}</span>{/* the plain claim, for crawlers: the performance below splits or swaps its words */}
+          <span class="lt" aria-hidden="true" lang={p.fallback ? 'en' : undefined} set:html={liveTitle(p.id, p.data.title, p.fallback ? 'en' : lang)} />
+          <span class="m num" aria-hidden="true">{pieceMeta(p.data, lang)}</span>
+          <span class="dk" id={`dk-${p.id}`} lang={p.fallback ? 'en' : undefined}>{p.data.dek}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {pane && (
+    <div class="lpane" aria-hidden="true">
+      {posts.map((p, i) => {
+        const n = sections(p);
+        return (
+          <div class={i === 0 ? 'pi on' : 'pi'} data-s={p.id}>
+            <p class="pd" lang={p.fallback ? 'en' : undefined}>{p.data.dek}</p>
+            <p class="pm num"><span>{pieceMeta(p.data, lang)}</span><span>{t.mins(readMins(p, lang))}{n > 0 && ` · ${t.secs(n)}`}</span></p>
+          </div>
+        );
+      })}
+    </div>
+  )}
+</div>
+
+<script>
+  import '../scripts/living';
+</script>
