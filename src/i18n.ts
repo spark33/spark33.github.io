@@ -57,7 +57,8 @@ export const UI = {
     bet: 'The bet', call: 'The call', result: 'The result',
     moreIn: (links: string) => `More in ${links}.`, and: ' and ',
     figcap: 'The rename, performed: FactChat becomes Baze.',
-    hero: ['Interfaces I’ve worked on: Baze, and MongoDB’s docs chatbot.', 'Baze case study'],
+    // the line above the wall, linked to the case study, and the caption under it
+    hero: ['Interfaces I’ve worked on: Baze, and MongoDB’s docs chatbot.', 'What I’m building now, and how it’s going'],
     // real screens, from baze.co (public/work/baze/)
     shot: {
       film: ['From Baze’s product film: pick any model, or hand Super Agent the whole job, from a trip plan to an app, a video or a deck.', 'Clips from Baze’s product film: the model picker; Super Agent turning one request into a Kilimanjaro trip plan; vibe coding building a budget dashboard, then recolouring it; an image becoming a video; slides made from an uploaded file.'],
@@ -116,7 +117,7 @@ export const UI = {
     bet: '무엇에 걸었나', call: '가장 어려웠던 결정', result: '결과',
     moreIn: (links: string) => `관련 글: ${links}.`, and: ', ',
     figcap: '팩트챗이 베이즈로 바뀌는 과정을 다시 그려 봤어요.',
-    hero: ['제가 작업한 인터페이스예요. 베이즈, 그리고 MongoDB 문서 챗봇.', '베이즈 케이스 스터디'],
+    hero: ['제가 작업한 인터페이스예요. 베이즈, 그리고 MongoDB 문서 챗봇.', '지금 만들고 있는 베이즈 이야기'],
     shot: {
       film: ['베이즈 소개 영상에서 가져왔어요. 모델을 골라 쓰거나, 여행 계획부터 앱, 영상, 슬라이드까지 Super Agent에게 통째로 맡길 수 있어요.', '베이즈 소개 영상의 장면들. 모델 선택 메뉴, 요청 한 번으로 킬리만자로 여행 계획을 짜는 Super Agent, 예산 대시보드를 만들고 색을 바꾸는 바이브 코딩, 영상이 되는 이미지, 올린 파일로 만든 슬라이드.'],
       picker: ['계정 하나에 주요 모델이 다 있어요. 베이즈의 모델 선택 메뉴예요.', '베이즈 모델 선택 메뉴. 맨 위에 Super Agent가 있고, 그 아래로 OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek 등 회사별 모델이 모여 있어요.'],

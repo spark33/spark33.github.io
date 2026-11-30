@@ -521,11 +521,16 @@ for (const w of [1200, 1440]) {
   for (const lang of ['', '/ko']) {
     const p = await mk();
     await p.goto(B + lang + '/', { waitUntil: 'networkidle0' });
-    const home = await p.evaluate(() => { const i = document.querySelector('.reel .rc img'), a = document.querySelector('.hero figcaption a'); return { w: i.naturalWidth, alt: i.alt.length, href: a.pathname, now: !!document.querySelector('#now, .proj') }; });
-    ok(`screens ${lang || '/'}: home hero shows real screens, linked to the case study; no "working on now" section`, home.w > 1000 && home.alt > 20 && home.href.endsWith('/work/baze/') && !home.now, JSON.stringify(home));
+    const home = await p.evaluate(() => { const i = document.querySelector('.reel .rc img'), a = document.querySelector('.hero .hlead'); return { w: i.naturalWidth, alt: i.alt.length, href: a.pathname, now: !!document.querySelector('#now, .proj') }; });
+    ok(`screens ${lang || '/'}: home hero shows real screens, with a line above it linked to the case study; no "working on now" section`, home.w > 1000 && home.alt > 20 && home.href.endsWith('/work/baze/') && !home.now, JSON.stringify(home));
+    if (!lang) await p.screenshot({ path: '../out/shots/hero-lead-1440.png', clip: await p.evaluate(() => { const r = document.querySelector('.lede-wrap').getBoundingClientRect(); return { x: 0, y: r.top + scrollY, width: 1440, height: r.height + 80 }; }) });
     // no photo yet: no empty frame, no placeholder line (both come back once they're real)
     const ab = await p.evaluate(() => ({ frame: !!document.querySelector('.about .portrait'), ph: !!document.querySelector('.about .ph'), text: Math.round(document.querySelector('.about .aboutin > div').getBoundingClientRect().left - document.querySelector('.about h2').getBoundingClientRect().left) }));
     ok(`screens ${lang || '/'}: About shows no empty photo frame or placeholder, words line up with the heading`, !ab.frame && !ab.ph && Math.abs(ab.text) <= 2, JSON.stringify(ab));
+    // clicking the wall follows the same link
+    await p.evaluate(() => document.querySelector('.reel').scrollIntoView({ block: 'center' })); await sleep(300);
+    await p.click('.reel'); await sleep(1500);
+    ok(`screens ${lang || '/'}: clicking the hero wall opens the case study`, new URL(p.url()).pathname.endsWith('/work/baze/'), p.url());
     await p.goto(B + lang + '/work/baze/', { waitUntil: 'networkidle0' });
     const cs = await p.evaluate(async () => {
       const imgs = [...document.querySelectorAll('.cs .shot img')];

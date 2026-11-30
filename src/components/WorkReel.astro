@@ -58,6 +58,9 @@ const ROWS: K[][] = [
     const go = (x: number, y: number) => { if (RM()) return; to = [x, y]; raf ||= requestAnimationFrame(step); };
     el.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); go((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
     el.addEventListener('pointerleave', () => go(0, 0));
+    // On the home page the wall opens the case study, like the line above it (keyboard and screen readers use that link).
+    const lead = el.closest('.hero')?.querySelector<HTMLAnchorElement>('a.hlead');
+    if (lead) el.addEventListener('click', () => lead.click());
     // Each screen is the first frame of a short clip of itself (reel/<name>.mp4). One or two screens in view play at a
     // time, at half speed, then settle back to the still; the rest stay still, so the wall never gets busy.
     const cards = [...el.querySelectorAll<HTMLElement>('.rc')], live = new Set<string>(), recent: string[] = []; let seen = false;

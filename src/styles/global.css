@@ -326,6 +326,11 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
    holds its screens twice and moves by half its width, so the loop has no seam); --px/--py lean it toward the pointer */
 .hero{margin-top:var(--s-48)}
 .hero figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
+/* the way in: one line above the wall. Pointing at the wall underlines it too, since a click there follows it */
+.hlead{display:inline-block;font-size:var(--t-lg);color:var(--acc);margin-bottom:var(--s-12)}
+.hlead span{display:inline-block;transition:translate var(--t-press) var(--ease-out)}
+.hero:has(.reel) .reel{cursor:pointer}
+@media (hover:hover) and (pointer:fine){.hero:has(.reel:hover) .hlead{text-decoration-color:currentColor}.hlead:hover span,.hero:has(.reel:hover) .hlead span{translate:3px 0}}
 .reel{--px:0;--py:0;position:relative;aspect-ratio:21/9;background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;perspective:1400px}
 /* the wall starts left of the stage and each row is far wider than it, so a drifting row never shows its end.
    Sharpness: browsers paint a 3D-transformed layer at its layout size and then resample it, which blurred the screens.

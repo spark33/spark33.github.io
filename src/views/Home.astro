@@ -29,10 +29,12 @@ const more2 = t.more2('<a href="#writing" data-card="writing">');
       <p set:html={hi} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
       <p class="more" set:html={more1 + ' ' + more2} />
     </div>
-    {/* the hero: an animated visual made of real Baze screens and facts already on the site (WorkReel.astro) */}
+    {/* the hero: an animated visual made of real Baze screens and facts already on the site (WorkReel.astro).
+        The line above it is the way in to the case study; clicking the wall follows the same link. */}
     <figure class="hero">
+      <a class="hlead" href={loc('/work/baze/', lang)}>{t.hero[1]}<span aria-hidden="true"> →</span></a>
       <WorkReel lang={lang} />
-      <figcaption>{t.hero[0]} <a href={loc('/work/baze/', lang)}>{t.hero[1]}</a></figcaption>
+      <figcaption>{t.hero[0]}</figcaption>
     </figure>
   </section>
 
