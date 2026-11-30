@@ -103,6 +103,17 @@ for (const w of [1440, 1920]) for (const path of ['/writing/palette/', '/ko/writ
   await p.close();
 }
 
+// ── 2b1b. the rail on a piece (2026-12-01, Sean): no "% read", and the email and 한 / EN sit at the foot of the screen, real pages and the lab
+for (const path of ['/writing/the-sheet/', '/ko/writing/palette/', '/lab/writing-layout/bc/the-sheet/', '/lab/writing-layout/a/palette/']) {
+  const p = await mk({ w: 1440, h: 900 });
+  await p.goto(B + path, { waitUntil: 'networkidle0' });
+  await p.evaluate(() => document.querySelector('.post .prose h2').scrollIntoView({ behavior: 'instant' })); await sleep(900);
+  const r = await p.evaluate(() => { const b = document.querySelector('.rail .bottom').getBoundingClientRect(), rail = document.querySelector('.rail').getBoundingClientRect();
+    return { pct: !!document.querySelector('#pct'), read: /% read|% 읽음/.test(document.querySelector('.rail').textContent), railH: Math.round(rail.height), foot: Math.round(innerHeight - b.bottom) }; });
+  ok(`rail ${path}: no % read, full height, email and 한 / EN at the foot`, !r.pct && !r.read && r.railH === 900 && r.foot === 32, JSON.stringify(r));
+  await p.close();
+}
+
 // ── 2b2. wide screens: the facts and the margin notes use the right-hand column
 for (const w of [1200, 1440]) {
   const p = await mk({ w, h: 900 });

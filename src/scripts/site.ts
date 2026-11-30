@@ -38,7 +38,7 @@ document.addEventListener('astro:before-swap', (e: any) => {
 let started = false;
 export function initSite() {
   if (started) return; started = true;
-  const where = $('#where')!, pct = $('#pct')!; // in the rail, which stays put across pages
+  const where = $('#where')!; // in the rail, which stays put across pages
   let page = '', intro = '', marks: HTMLElement[] = [];
 
   // ── the rail: which section you're in, and a line about it (elements carry data-where / data-desc)
@@ -59,7 +59,7 @@ export function initSite() {
     setWhere(label, desc); lastY = scrollY;
   };
 
-  // ── the moon: a spring-smoothed phase that fills as you scroll; % read on pieces; click = theme
+  // ── the moon: a spring-smoothed phase that fills as you scroll; click = theme
   const mp = $('#mp')!; let target = .06, pos = .06, vel = 0, raf = 0;
   const spring = () => {
     const f = -170 * (pos - target) - 26 * vel; vel += f / 60; pos += vel / 60;
@@ -69,7 +69,7 @@ export function initSite() {
   const tick = () => {
     const max = document.documentElement.scrollHeight - innerHeight, s = max > 0 ? Math.min(1, scrollY / max) : 0;
     target = .06 + s * (.4999 - .06);
-    if (page === 'post') { const done = s >= .995; if (done) target = .5; pct.textContent = done ? client().finished : client().read(Math.round(s * 100)); saveRead(done ? 1 : s); }
+    if (page === 'post') { const done = s >= .995; if (done) target = .5; saveRead(done ? 1 : s); }
     if (!raf) raf = requestAnimationFrame(spring);
     tickWhere();
   };
@@ -110,7 +110,7 @@ export function initSite() {
   // ── per page
   everyPage(() => {
     page = document.body.dataset.page || ''; intro = document.body.dataset.intro || ''; marks = $$('[data-where]');
-    pct.textContent = ''; lastY = 0; cards.attach(); lang.update();
+    lastY = 0; cards.attach(); lang.update();
     // footer: tonight's moon
     const p = Math.min(Math.max(phaseNow(), .001), .999);
     const L = client();

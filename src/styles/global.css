@@ -42,7 +42,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rail{position:fixed;left:var(--gut);top:0;bottom:0;width:var(--rail);padding:calc(var(--top) + 1px) 0 var(--s-32) var(--s-32);display:flex;flex-direction:column;z-index:50;font-size:var(--t-md)}
 .mast{display:flex;align-items:center;gap:var(--s-8);margin-left:calc(var(--s-8) * -1)}
 .rail .me{font-weight:500;font-size:var(--t-md);text-decoration:none}
-.pct{color:var(--faint);font-size:var(--t-sm)}
 .rail .bottom{margin-top:auto;display:flex;flex-direction:column;gap:var(--s-20);align-items:flex-start}
 .moonrow{display:flex;align-items:center;gap:var(--s-12);color:var(--faint);font-size:var(--t-sm)}
 .moon{width:30px;height:30px;margin-left:calc(var(--s-8) * -1);display:grid;place-items:center;border-radius:50%;transition:scale var(--t-press) var(--ease-out)}

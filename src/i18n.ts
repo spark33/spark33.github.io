@@ -149,7 +149,6 @@ export const CLIENT = {
   en: {
     locale: 'en-US',
     phases: ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'],
-    read: (n: number) => `${n}% read`, finished: 'Finished',
     copied: 'Copied', pressC: 'Press ⌘C', copy: 'Copy', copyCode: 'Copy the code',
     copySection: 'Copy a link to this section', copySectionAria: (t: string) => `Copy a link to “${t}”`,
     themeTo: (dark: boolean) => `Switch to ${dark ? 'dark' : 'light'} mode`,
@@ -181,7 +180,6 @@ export const CLIENT = {
   ko: {
     locale: 'ko-KR',
     phases: ['삭', '초승달', '상현달', '차오르는 달', '보름달', '기우는 달', '하현달', '그믐달'],
-    read: (n: number) => `${n}% 읽음`, finished: '다 읽음',
     copied: '복사됨', pressC: '⌘C를 누르세요', copy: '복사', copyCode: '코드 복사',
     copySection: '이 섹션의 링크 복사', copySectionAria: (t: string) => `“${t}” 섹션의 링크 복사`,
     themeTo: (dark: boolean) => `${dark ? '다크' : '라이트'} 모드로 바꾸기`,

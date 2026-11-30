@@ -12,12 +12,11 @@
 .labsw a[aria-current]{color:var(--acc)}
 @media (hover:hover) and (pointer:fine){.labsw a:hover{color:var(--fg)}}
 
-/* ── the rail, tidied (A, B, B+C): the contents sit right under the name until the title rolls in above them, and
-   % read, email and 한 / EN follow the contents as one group instead of waiting at the foot of the screen */
+/* ── the rail, tidied (A, B, B+C): the contents sit right under the name until the title rolls in above them; email and
+   한 / EN stay at the foot of the screen, as on every page */
 @media (min-width:901px){
   :is([data-v=a],[data-v=b],[data-v=bc]) .rail .where{transition:height var(--t-move) var(--ease-out)}
   :is([data-v=a],[data-v=b],[data-v=bc]) .rail .where:not(:has(.w)){height:0}
-  :is([data-v=a],[data-v=b],[data-v=bc]) .rail .bottom{margin-top:var(--s-48)}
   /* the page is centred in the space beside the rail (the rail is fixed, so that's the space you read in) */
   :is([data-v=a],[data-v=b],[data-v=bc]){--avail:calc(100vw - var(--gut) - var(--rail))}
   :is([data-v=a],[data-v=b],[data-v=bc]) main{max-width:none;padding-right:0}
