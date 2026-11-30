@@ -4,7 +4,7 @@ dek: Twenty prototypes in twenty minutes were the easy part. Making it study wha
 lens: Building
 order: 3
 stage: essay
-updated: 2026-11-26
+updated: 2026-11-30
 keywords: ["AI agent UI redesign", "Jakob's Law", "don't reinvent the wheel UX", "Claude agent skills", "research by information architecture", "red-teaming design variants"]
 tldr: "An agent asked for a redesign will happily reshuffle the same parts. People find familiar patterns easier, so I made mine research what already works, and why, before drawing anything. Pair that with a design system that has hard rules and it goes from an issue to merged code in an afternoon. Real users still decide how much of it you need."
 glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Wrote the brief, caught the steps it skipped, turned them into three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["First pass", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "About half of them reworked within 48 hours"]]
@@ -124,6 +124,18 @@ Three of the four reworks cut things back. The foundation held; what changed was
 The red team had five personas, but personas don't push back. The research told us how each page should work. Only the people using it could tell us how much of it they needed.
 
 [Sean: what you'd do differently next time, now that you know half of it got cut back.]
+
+## The same loop, once the screens move
+
+The agent works on motion and video the same way. For animation it loads Emil Kowalski's motion skills, so the taste it borrows has a name. The same skills give existing motion a strict review and can audit the animation across a whole codebase.
+
+For a demo video, it rebuilds our UI as components instead of recording the screen, so every frame can be edited. You mark a region on a review page and paste back a timestamp, the area and a comment, and each round is one re-render. Camera moves follow written rules, like eased curves and a zoom that changes on a log scale, so a push-in doesn't kink or stutter.
+
+When a release video is finished, a model watches it and answers ship, fix or reshoot. It flags narration that drifts out of sync with the picture, and personal data such as an email address left in a sidebar. A release video costs about $0.05–0.10.
+
+[Sean: one video or animation you made this way, and what the review caught.]
+
+The agent's notes admit that a demo made from rebuilt UI looks like marketing, not proof. None of the product ran in it. To show that a feature works, the agent logs into the real product, runs the flow in a headless browser and records it.
 
 Once drawing is cheap, taste stops being a good enough reason for a layout. What's left is the looking: the products your users already know (Jakob's Law), how those handle the same states, and what the people on the page need. An agent skips that unless it's a written step, so write it down and make it say when it didn't.
 
