@@ -159,6 +159,55 @@ for (const w of [1200, 1440]) {
   await p.close();
 }
 
+// ── 2b2c. the margin lines up with the text (2026-11-30): the facts line's first baseline on the dek's, each note's first
+// baseline on its reference line's, a diagram's caption ending on the diagram's bottom edge, and nothing in the margin running
+// past the block it belongs to. A figure that spans text and margin has its caption under it, on the text edge. Baselines come
+// from glyph boxes (a glyph's box ends d·font-size under its baseline; d is measured on the dek with a zero-size probe).
+for (const w of [1440, 1920]) {
+  const p = await mk({ w, h: 900 });
+  for (const path of ['/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/sola/', '/writing/data-model/', '/ko/writing/the-sheet/', '/ko/writing/palette/', '/ko/writing/redesign-skill/']) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const a = await p.evaluate(() => {
+      const chars = (root) => { const t = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), out = []; let n; while ((n = t.nextNode())) for (let i = 0; i < n.data.length; i++) if (n.data[i].trim()) out.push([n, i]); return out; };
+      const box = ([n, i]) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect(); };
+      const fs = ([n]) => parseFloat(getComputedStyle(n.parentElement).fontSize);
+      const dek = document.querySelector('.post .dek'), pr = document.createElement('span'); pr.style.cssText = 'display:inline-block;width:0;height:0'; dek.prepend(pr);
+      const c0 = chars(dek)[0], d = (box(c0).bottom - pr.getBoundingClientRect().bottom) / fs(c0); pr.remove();
+      const base = (c) => box(c).bottom - d * fs(c), r1 = (x) => Math.round(x * 10) / 10;
+      const side = document.querySelector('.pside'), meta = side.querySelector('.meta p'), out = { d: r1(d), meta: r1(base(chars(meta)[0]) - base(chars(dek)[0])), metaPast: Math.round(side.getBoundingClientRect().bottom - dek.getBoundingClientRect().bottom), notes: [], caps: [], wide: [] };
+      document.querySelectorAll('.prose .sn').forEach((sn) => {
+        const ref = sn.previousElementSibling?.previousElementSibling, blk = sn.parentElement, before = chars(blk).filter(([n]) => ref.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_PRECEDING).pop(), first = chars(sn).find(([n]) => !n.parentElement.closest('sup'));
+        out.notes.push([r1(base(first) - base(before)), Math.round(sn.getBoundingClientRect().bottom - blk.getBoundingClientRect().bottom)]);
+      });
+      const tl = document.querySelector('.prose').getBoundingClientRect().left;
+      document.querySelectorAll('.prose figure, .lead figure').forEach((f) => {
+        const c = f.querySelector(':scope>figcaption'); if (!c) return; const fr = f.getBoundingClientRect(), cr = c.getBoundingClientRect();
+        if (cr.left >= fr.right - 1) out.caps.push([r1(base(chars(c).pop()) - fr.bottom), cr.top >= fr.top - 1]);
+        else out.wide.push(r1(cr.left - tl));
+      });
+      return out;
+    });
+    const bad = (xs) => xs.filter((x) => Math.abs(x) > 2);
+    ok(`margin ${w} ${path}: the facts line sits on the dek's first line, and ends beside the dek`, Math.abs(a.meta) <= 2 && a.metaPast <= 0, JSON.stringify(a));
+    ok(`margin ${w} ${path}: each note sits on its reference line and ends within its paragraph`, a.notes.every(([o, past]) => Math.abs(o) <= 2 && past <= 0), JSON.stringify(a.notes));
+    ok(`margin ${w} ${path}: a diagram's caption ends on its bottom edge, and starts below its top`, a.caps.every(([o, inside]) => Math.abs(o) <= 2 && inside), JSON.stringify(a.caps));
+    ok(`margin ${w} ${path}: a full-width figure's caption is under it, on the text edge`, bad(a.wide).length === 0, JSON.stringify(a.wide));
+  }
+  await p.close();
+}
+// ── 2b2d. the lead picture: the frontmatter's lead (or the first picture) opens the page, and isn't repeated in the body;
+// a piece without a picture (or one that opens with its live demo) has none
+{
+  const p = await mk({ w: 1440, h: 900 });
+  for (const [path, src] of [['/writing/the-sheet/', 'timeline.jpg'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', null], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const l = await p.evaluate((src) => { const lead = document.querySelector('.post .lead'), card = document.querySelector('.post .atg'), pr = document.querySelector('.post .prose');
+      return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && !!pr.querySelector(`img[src*="${src}"]`), order: lead ? !!(card.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
+    ok(`lead ${path}: ${src ? 'opens with ' + src + ' across the page, after the card, not repeated' : 'no lead picture'}`, src ? l.has && !l.dup && l.order && l.w > 900 : !l.lead, JSON.stringify(l));
+  }
+  await p.close();
+}
+
 // ── 2b3. big screens: posts widen the margin, the text column stays 640 and the block stays centred
 {
   const p = await mk({ w: 1920, h: 1080 });
@@ -166,7 +215,8 @@ for (const w of [1200, 1440]) {
   const g = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const rail = r('.rail'), pr = r('.post .prose > p'), m = r('.post .meta'), f = r('.prose figure.flow');
     return { railL: Math.round(rail.left), textW: Math.round(pr.width), metaW: Math.round(m.width), figR: Math.round(f.right), sw: document.documentElement.scrollWidth }; });
   ok('1920: text column stays 640, margin grows, figures span it', g.textW === 640 && g.metaW >= 380 && g.figR - g.railL > 1300 && g.sw === 1920, JSON.stringify(g));
-  ok('1920: the block stays centred', Math.abs(g.railL - (1920 - (g.figR + 48)) ) < 140, JSON.stringify(g));
+  const c = await p.evaluate(() => ({ railR: Math.round(document.querySelector('.rail').getBoundingClientRect().right), postL: Math.round(document.querySelector('.post').getBoundingClientRect().left), figR: Math.round(document.querySelector('.prose figure.flow').getBoundingClientRect().right) }));
+  ok('1920: the block stays centred in the space beside the rail', Math.abs((c.postL - c.railR) - (1920 - c.figR)) < 20, JSON.stringify(c));
   await p.close();
 }
 

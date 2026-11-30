@@ -11,6 +11,7 @@ tldr: "Under agile, keeping the board true was a ritual people performed. I buil
 glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Built it with our company agent; run the meetings where the diamonds close"], ["Team", "About ten people, shipping almost every week"]]
 figure: ["1½", "weeks to the first version"]
 links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co"]]
+lead: /writing/the-sheet/timeline.jpg
 ---
 
 Nobody on our team updates the board anymore. It updates itself from the work, and that changed what our meetings are for.

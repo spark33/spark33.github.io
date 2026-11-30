@@ -11,6 +11,7 @@ tldr: "Hardening FactChat for dark mode and per-customer colors looked like over
 glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first system in 2024, almost single-handed; shipped theming; switched the app to Baze"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The rebrand took a few pull requests, not a rewrite. The hierarchy is still being fixed"]]
 figure: ["2024–26", "one design system, from FactChat to Baze"]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co"]]
+lead: /writing/palette/baze-co.jpg
 ---
 
 How much should a design system build for a feature that might never ship? FactChat is a good test, because no customer ever used ours and it still paid for itself. In June we built a way for each university on FactChat to recolor the product in its own school color. When I shipped it in September, we decided customers wouldn't get custom colors after all.

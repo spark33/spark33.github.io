@@ -16,12 +16,11 @@ interface Props {
   published?: Date; updated?: Date; section?: string; keywords?: string[]; lang?: Lang;
   image?: { url: string; alt: string }; // the share card; the site-wide one unless a page has its own (posts do)
   hangul?: string; // Hangul an English page shows besides 한지 (a post quoting Korean), so its glyphs load too
-  variant?: string; // /lab/writing-layout/ only: which layout a piece is shown in (data-v on body scopes its CSS)
 }
 const { lang = 'en' } = Astro.props;
 const t = UI[lang];
 const { title = t.title, description = siteDescription(lang), page = 'home',
-  type = 'website', noindex = false, jsonLd, published, updated, section, keywords = [], hangul = '', variant } = Astro.props;
+  type = 'website', noindex = false, jsonLd, published, updated, section, keywords = [], hangul = '' } = Astro.props;
 const hanText = encodeURIComponent([...new Set('한지' + hangul)].join(''));
 const og = { ...ogImage(lang), ...Astro.props.image };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -126,7 +125,7 @@ const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).forma
       Hangul a post quotes. */}
   <link href={lang === 'ko' ? 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap' : `https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&text=${hanText}&display=swap`} rel="stylesheet" />
 </head>
-<body data-page={page} data-v={variant} data-intro={page === 'home' ? t.intro(`<a href="${LINKS.mindlogic}" target="_blank" rel="noopener" data-card="mindlogic">${t.mindlogic}</a>`) : ''}>
+<body data-page={page} data-intro={page === 'home' ? t.intro(`<a href="${LINKS.mindlogic}" target="_blank" rel="noopener" data-card="mindlogic">${t.mindlogic}</a>`) : ''}>
   <svg class="grain" aria-hidden="true"><filter id="hanji"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.14" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.2 1"/></filter><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.5 1"/></filter><rect width="100%" height="100%" filter="url(#hanji)"/><rect width="100%" height="100%" filter="url(#fine)" opacity=".5"/></svg>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bleed" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0" id="bleedD" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 

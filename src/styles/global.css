@@ -356,7 +356,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .nextp svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.25;vertical-align:-2px;margin-left:var(--s-8);transition:translate var(--t-move) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.nextp:hover svg{translate:4px 0}}
 
-/* ── POST: one reading column, a margin beside it for notes, and wide things (titles, specimens, images) span both ── */
+/* ── POST: one reading column and a margin beside it on one grid; wide things (titles, specimens, images) span both ── */
 .post{max-width:640px;padding:var(--top) 0 0;--margin:min(288px,calc(100vw - 960px))} /* the margin column: 240px at 1200 wide, 288 from 1248 */
 /* the breadcrumb: Sean Park / Writing, above the title */
 .crumbs{display:flex;align-items:baseline;gap:var(--s-8);font-size:var(--t-sm);color:var(--faint);margin-bottom:var(--s-32)}
@@ -394,24 +394,50 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .gl-card .keyl i{display:none}
 /* narrow: each fact runs in after its label, so the card stays short on a phone */
 @container gl (max-width:400px){.gl-card .glance{display:flex;flex-direction:column;gap:var(--s-8)}.gl-card .glance div{display:block}.gl-card dt{display:inline;margin-right:var(--s-8)}.gl-card dd{display:inline}}
-/* wide screens: the title runs across, the dek and the at-a-glance box take the text column, and lens/date/reading time sit beside the dek in the margin, one per line */
+/* The page (2026-11-30, Sean picked B+C from the writing-layout lab): text (640) and margin share one grid, centred in the
+   space beside the rail. Every margin item sits on a line of the text beside it and never runs past the block it belongs to:
+   the facts line on the dek's first baseline, a note on its reference line's baseline, a diagram's caption with its last
+   baseline on the diagram's bottom edge. A figure that spans text and margin has its caption under it, on the text edge.
+   Header: breadcrumb, title, dek (facts line beside it), the at-a-glance card, then the lead picture across the page. */
+[data-page=post] main{--margin:0px}
+@media (min-width:901px){
+  [data-page=post]{--avail:calc(100vw - var(--gut) - var(--rail))}
+  [data-page=post] main{max-width:none;padding-right:0}
+  [data-page=post] :is(.post,.more,.colophon){--blk:calc(640px + var(--margin));margin-left:max(0px,(var(--avail) - var(--blk)) / 2)}
+  [data-page=post] :is(.more,.colophon){max-width:var(--blk)}
+}
 @media (min-width:1200px){
-  .phead{display:grid;grid-template-columns:640px var(--margin);width:calc(100% + var(--margin))}
-  .phead>:not(.dek,.meta,.atg){grid-column:1/-1}
-  .phead .ptitle{width:auto;max-width:none} /* the grid already spans the margin */
-  .post .dek{grid-column:1}
-  .atg{grid-column:1;margin-top:var(--s-32)}
-  /* height 0: the block hangs down into the margin beside the opening paragraphs instead of pushing them down */
-  .post .meta{grid-column:2;grid-row:3;align-self:start;height:0;overflow:visible;margin-top:calc(var(--s-20) + .6em);padding-left:var(--s-48)}
-  .post .meta i{display:none}.post .meta :is(span,time){display:block}
+  [data-page=post] main{--margin:min(288px,100vw - 960px)}
+  /* the facts line: a float in the margin, its first baseline on the dek's first (lens · stage, then date · reading time) */
+  .pside{float:right;clear:right;width:calc(var(--margin) - var(--s-48));margin:calc(var(--s-20) + .6em) calc(-1 * var(--margin)) var(--s-24) 0}
+  .post .pside .meta{margin-top:0}
+  .pside .meta p>i:nth-of-type(2){display:block;height:0;overflow:hidden}
+  .atg{margin-top:var(--s-32)}
   .post .tried{margin-top:var(--s-16)}
+  /* a paragraph holds its own notes, so a note never runs on beside the next block */
+  .prose :is(p,li):has(>.sn){display:flow-root}
+  /* diagrams keep the text column; their caption sits in the margin, its last baseline on the diagram's bottom edge
+     (9.5px of the caption's 15px line sits under its baseline: .633em) */
+  .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules){width:100%;position:relative}
+  .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules)>figcaption{position:absolute;bottom:-.633em;left:calc(100% + var(--s-48));width:calc(var(--margin) - var(--s-48));max-width:none;margin:0}
+}
+@media (max-width:1199px){
+  /* one column: the facts line under the dek, then the card */
+  .phead{display:flex;flex-direction:column}
+  .phead>:is(.crumbs,.ptitle,.dek){order:-1}
 }
 /* big screens: posts get a wider block, so the margin column and the figures grow; the text column stays 640 */
 @media (min-width:1600px){
   [data-page=post]{--gut:max(0px,(100vw - 1392px) / 2)}
-  [data-page=post] main{max-width:1120px}
+  [data-page=post] main{--margin:432px}
   .post{--margin:432px}
 }
+/* the lead picture: the piece's first picture (or the frontmatter's lead), lifted out of the body to open the page */
+.lead{margin:var(--s-48) 0}
+.lead figure{width:calc(100% + var(--margin))}
+.lead :is(img,video){display:block;width:100%;height:auto;border-radius:var(--r-sm);background:var(--frame)}
+.lead video{aspect-ratio:16/9}
+.lead figcaption{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint);margin-top:var(--s-8);max-width:640px}
 .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-md);line-height:var(--lh-ui)}
 .tldr b{font-weight:500;margin-right:var(--s-8)}
 .post .wide{width:calc(100% + var(--margin));margin:0 0 var(--s-48)}
@@ -550,7 +576,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .snref sup{padding:0 .1em;transition:color var(--t-press) var(--ease-out)}
 .sn sup{margin-right:.25em}
 .sntoggle{display:none}
-.sn{display:block;float:right;clear:right;width:calc(var(--margin) - 48px);margin:.3em calc(-1 * var(--margin)) .6em 0;font-size:var(--t-sm);line-height:var(--lh-ui);font-style:normal;color:var(--soft);transition:color var(--t-press) var(--ease-out)}
+.sn{display:block;float:right;clear:right;width:calc(var(--margin) - 48px);margin:calc(.3em + 1.5px) calc(-1 * var(--margin)) 0 0;font-size:var(--t-sm);line-height:var(--lh-ui);font-style:normal;color:var(--soft);transition:color var(--t-press) var(--ease-out)}
 /* a note that runs past the end of its paragraph would sit on top of a figure that spans the margin, so those start below it */
 @media (min-width:1200px){.prose :is(figure:not(.split,.dd,.pxs,.kept),p.slot,p:has(>img:only-child)){clear:right}}
 .snref.hl sup,.sn.hl,.sn.hl sup{color:var(--fg)}

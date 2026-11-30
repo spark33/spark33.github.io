@@ -1,11 +1,12 @@
 ---
-// /lab/writing-layout/ (B+C): the piece's prose, with its lead visual lifted out to open the page. The lead is the figure
-// whose markup contains `lead` (an image path, e.g. from the frontmatter), or the first figure. It moves rather than
-// repeats, so the piece shows each picture once.
-interface Props { lead?: string; where: string; lang?: string }
+// A piece's prose, with its lead picture lifted out to open the page (DESIGN.md, "A piece of writing"). The lead is the figure
+// whose markup contains `lead` (an image path from the frontmatter), else the first figure with a picture in it (an image or
+// a video; diagrams and tables don't open a piece). It moves rather than repeats, so each picture shows once.
+// lead === false: no lead picture (a piece that opens with its live demo).
+interface Props { lead?: string | false; where: string; lang?: string }
 const { lead, where, lang } = Astro.props;
 let html = await Astro.slots.render('default');
-const m = [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => !lead || f[0].includes(lead));
+const m = lead === false ? undefined : [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => (lead ? f[0].includes(lead) : /<(img|video)\b/.test(f[0])));
 let fig = '';
 if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
 ---
