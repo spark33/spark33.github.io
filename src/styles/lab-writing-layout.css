@@ -82,13 +82,14 @@
      line on the figure's bottom edge */
   :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules){width:100%;position:relative;clear:right}
   :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules)>figcaption{position:absolute;top:0;left:calc(100% + var(--s-48));width:calc(var(--margin) - var(--s-48));max-width:none;margin:0}
-  [data-v=bc] .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules)>figcaption{top:auto;bottom:var(--cap-drop,0)}
+  [data-v=bc] .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules)>figcaption{top:auto;bottom:-.633em} /* the last line's baseline on the figure's bottom edge (9.5px of the 15px line sits under the baseline) */
   /* B+C: the facts line is two lines (lens · stage, then date · reading time), so it never runs past a short dek */
   [data-v=bc] .pside .meta i{display:inline}
   [data-v=bc] .pside .meta p>:is(span,time){display:inline}
   [data-v=bc] .pside .meta p>i:nth-of-type(2){display:block;height:0;overflow:hidden}
   /* B+C: a paragraph holds its own notes, so a note never runs on beside the next block */
   [data-v=bc] .prose p:has(>.sn){display:flow-root}
+  [data-v=bc] .sn{margin-top:calc(.3em + 1.5px)} /* the note's first baseline on its reference line's */
 }
 @media (min-width:1600px){:is([data-v=b],[data-v=bc]) main{--margin:432px}}
 
