@@ -487,6 +487,8 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose .rules q{color:var(--soft);font-style:italic}
 .prose .rules span::before{content:"→";color:var(--faint);margin-right:var(--s-8)}
 @media (max-width:640px){.prose .rules li{grid-template-columns:1fr}.prose .rules time{padding:0}}
+/* a screen recording in a piece: shaped like a screenshot, never autoplays */
+.prose figure video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-sm);background:var(--frame)}
 /* the-sheet: a card as it was beside the prototype option; the columns follow each image's shape so their tops and bottoms line up */
 .prose figure.ba{display:grid;grid-template-columns:1143fr 1460fr;gap:var(--s-12);align-items:start}
 .prose figure.ba figcaption{grid-column:1 / -1;margin-top:0}

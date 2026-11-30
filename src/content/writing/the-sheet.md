@@ -21,11 +21,19 @@ Waterfall kept the plan in a document someone wrote up front. Agile moved it ont
 
 Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
-[Screenshot: The planning Google Sheet for one release. A row per person, a column per week, each task a merged cell across the weeks it took, and the two top rows with the week's key dates and the release stage. Blur names if needed.]
+<figure>
+<img src="/writing/the-sheet/old-sheet.jpg" alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week's key dates and a row for the release stage, such as 'R21 Dev + QA; R22 Dev' and 'R22 배포'. Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824">
+<figcaption>The old sheet, September 2026: a block of rows per person, the weeks across the top, and each task's cell stretched over the days it took. The top rows hold the week's key dates and release stage. Every Jira key was typed in by hand. Names blurred.</figcaption>
+</figure>
 
 What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. In the end neither one knew what had shipped.
 
 Nobody was being lazy. The team planned in one tool and reported in another, and keeping them in sync was a second job on top of the real one. Moving to Linear or Monday would have kept that second job and added a new board to learn. So I built the grid.
+
+<figure>
+<img src="/writing/the-sheet/timeline.jpg" alt="The tool's timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person's row below holds task cards that stretch across their days, each labeled with its release and ship date, like 'R32 · 12/15 출시'" loading="lazy" width="1600" height="730">
+<figcaption>The same grid in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names and avatars blurred.</figcaption>
+</figure>
 
 ## Pave the path, obliterate the detour
 
@@ -35,9 +43,12 @@ The famous objection is older: "It is time to stop paving the cow paths."[^1] Pu
 
 So I first moved over what already worked, the timeline and the side drawer with a task's details. Then I fixed what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
 
-[Video: Screen recording, about 30 seconds. Drag a task from one release to the next, open the side drawer on a task, then edit the FE and BE halves of one feature together.]
+<figure>
+<video controls muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
+<figcaption>The project board, with throwaway test data. A feature moves from R32 to R33 with one drag. Then its side drawer opens, the spec its FE and BE tasks share gets one edit, and each half's status changes. Names blurred.</figcaption>
+</figure>
 
-On top of the grid I only added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and a release view that warns when the plan doesn't add up.
+On top of the grid I only added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and warnings on the cards and in a task's details when the plan doesn't add up.
 
 <figure class="flow">
 <ol>
@@ -52,7 +63,10 @@ On top of the grid I only added what the sheet couldn't do: one spec for both ha
 <figcaption>The statuses are the deploy pipeline. GitHub moves a task through the outlined ones by itself.</figcaption>
 </figure>
 
-[Screenshot: The release view. Every feature's BE and FE listed together, with the warnings showing: backend finishing after frontend, a date past the release, work scheduled on someone's day off.]
+<figure>
+<img src="/writing/the-sheet/warnings.jpg" alt="The timeline with a task's detail panel open. A card for a newsletter feature in R32 has a warning triangle, and in the panel the BE tab and the backend assignee row carry the same triangle, beside the spec and its open questions" loading="lazy" width="1600" height="1139">
+<figcaption>A plan check on the timeline. The backend half of a newsletter feature in R32 is scheduled to finish after its frontend, so its card and the BE tab in its details both carry a warning. Names blurred.</figcaption>
+</figure>
 
 Nobody needed onboarding. The rows and columns were the sheet everyone had looked at every day, and the status and release names were the words we already said in meetings. There's still no "how we use the tool" page.
 
@@ -102,9 +116,12 @@ The first version needed a lot more to feel intuitive, like hotkeys and notifica
 
 ## The record falls out of the work
 
-None of the integrations needed a rulebook about what to write where, because the tool uses the words the work already produces. A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, with their FE and BE parts. Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment.
+None of the integrations needed a rulebook about what to write where, because the tool uses the words the work already produces. A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment.
 
-[Screenshot: A Slack thread where someone asks the company agent to turn the thread into tasks, and the agent's reply listing the tasks it made with their FE and BE parts.]
+<figure>
+<img src="/writing/the-sheet/merged-task.jpg" alt="The detail panel of a task in R28 titled 메일 반송 페이지 기능 개선, mail-bounce page improvements. Its spec opens by saying three improvements were bundled into one task and why, then begins the first section, on hiding old bounce rows for people who have since signed up" loading="lazy" width="1274" height="547">
+<figcaption>A teammate suggested three fixes to the mail-bounce page in Slack. I replied “do it. R28”, and the agent made three tasks, each split into FE and BE. I asked for one, since it was one screen's work. This is the merged task, with the three fixes as sections of its spec.</figcaption>
+</figure>
 
 The agent reads the same screen, in the same words, as everyone else, so there was very little to explain to it. An agent is one more user, and it needs the same short distance between the tool's words and the team's words that people do. If your data model needs a long prompt to explain it to the agent, it'll need a training doc for the humans too.
 

@@ -17,11 +17,19 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["에이전트가 리�
 
 계획은 구글 시트 한 장에 있었다. 누가 언제 무엇을 하는지 한눈에 보였다.
 
-[Screenshot: The planning Google Sheet for one release. A row per person, a column per week, each task a merged cell across the weeks it took, and the two top rows with the week's key dates and the release stage. Blur names if needed.]
+<figure>
+<img src="/writing/the-sheet/old-sheet.jpg" alt="예전 계획 시트의 2026년 9월 탭. 위쪽에 9/1부터 9/18까지 주가 이어지고, 그 아래 주요 날짜 줄과 ‘R21 Dev + QA; R22 Dev’, ‘R22 배포’ 같은 릴리스 단계 줄이 있다. 그 밑으로 사람마다 색이 다른 몇 줄이 있고, 작업은 합친 칸 하나씩이며 제목 아래에 FTC-2055 같은 Jira 키가 적혀 있다" loading="lazy" width="1310" height="824">
+<figcaption>예전 시트, 2026년 9월. 사람마다 몇 줄씩 쓰고 위에는 주를 늘어놓았다. 작업 칸은 걸린 날짜만큼 합쳤다. 맨 위 줄에는 그 주의 주요 날짜와 릴리스 단계를 적었고, Jira 키는 전부 손으로 적어 넣었다. 이름은 가렸다.</figcaption>
+</figure>
 
 시트에 못 담는 건 상태였다. 작업이 진행 중인지 스테이징에 올라갔는지는 Jira에만 있었고 둘을 잇는 건 누군가 칸에 붙여 넣은 티켓 번호뿐이었다. 결국 무엇이 나갔는지는 어느 쪽도 알지 못했다.
 
 누가 게을러서가 아니었다. 계획은 한 도구에서 세우고 보고는 다른 도구에 하니, 둘을 맞추는 일이 본업 위에 하나 더 얹혀 있었다. Linear나 Monday로 옮겨 봐야 그 일은 그대로 남고 새 보드 사용법만 늘었을 것이다. 그래서 시트의 격자를 그대로 살린 도구를 직접 만들었다.
+
+<figure>
+<img src="/writing/the-sheet/timeline.jpg" alt="11월 23일부터 3주를 보여 주는 도구의 타임라인. 위쪽에 날짜가 이어지고, 릴리스 줄에 R30 QA, R31 QA, 12월 7일 R31 출시가 표시돼 있다. 그 아래 한 사람의 줄에 작업 카드가 걸린 날짜만큼 늘어서 있고, 카드마다 ‘R32 · 12/15 출시’처럼 릴리스와 출시일이 붙어 있다" loading="lazy" width="1600" height="730">
+<figcaption>도구로 옮긴 같은 격자, 2026년 11월 말. 사람마다 한 줄이고 위에는 여전히 주가 이어진다. 릴리스는 따로 한 줄을 차지하고, 작업은 걸린 날짜만큼 카드로 이어진다. 이름과 프로필 사진은 가렸다.</figcaption>
+</figure>
 
 ## 다니는 길은 포장하고 돌아가는 길은 없앤다
 
@@ -31,9 +39,12 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 
 그래서 먼저 잘 돌던 부분을 옮겼다. 타임라인과, 작업 상세를 여는 사이드 드로어다. 그다음 불편하던 부분을 고쳤다. 작업을 이번 릴리스에서 다음 릴리스로 옮기는 일, 릴리스 일정을 바꿀 때마다 Jira와 타임라인을 오가던 일, Jira 타임라인에는 하위 작업이 없어서 한 기능의 FE 작업과 BE 작업을 따로따로 고치던 일이다.[^2]
 
-[Video: Screen recording, about 30 seconds. Drag a task from one release to the next, open the side drawer on a task, then edit the FE and BE halves of one feature together.]
+<figure>
+<video controls muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="프로젝트 보드 녹화. 기능 카드를 R32에서 R33으로 끌어 옮기고, 사이드 드로어를 열어 공통 스펙을 고친 뒤 FE와 BE 상태를 바꾼다"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
+<figcaption>녹화용 임시 데이터로 찍은 프로젝트 보드. 기능 하나를 끌어서 R32에서 R33으로 옮긴다. 이어서 사이드 드로어를 열어 FE와 BE가 같이 쓰는 스펙을 한 번 고치고, 두 작업의 상태를 차례로 바꾼다. 이름은 가렸다.</figcaption>
+</figure>
 
-격자 위에 더한 건 시트가 못 하던 것뿐이다. 한 기능의 FE와 BE를 묶는 공통 스펙, 배포 흐름에서 그대로 따온 상태 이름, 계획이 안 맞으면 경고를 띄우는 릴리스 화면.
+격자 위에 더한 건 시트가 못 하던 것뿐이다. 한 기능의 FE와 BE를 묶는 공통 스펙, 배포 흐름에서 그대로 따온 상태 이름, 계획이 안 맞으면 카드와 작업 상세에 뜨는 경고.
 
 <figure class="flow">
 <ol>
@@ -48,7 +59,10 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 <figcaption>상태가 곧 배포 단계다. 테두리가 진한 단계는 GitHub이 알아서 옮긴다.</figcaption>
 </figure>
 
-[Screenshot: The release view. Every feature's BE and FE listed together, with the warnings showing: backend finishing after frontend, a date past the release, work scheduled on someone's day off.]
+<figure>
+<img src="/writing/the-sheet/warnings.jpg" alt="작업 상세 패널을 연 타임라인. R32의 뉴스레터 기능 카드에 경고 삼각형이 있고, 패널에서도 BE 탭과 BE 담당자 줄에 같은 삼각형이 붙어 있다. 옆에는 스펙과 미결 질문이 보인다" loading="lazy" width="1600" height="1139">
+<figcaption>타임라인의 계획 점검. R32 뉴스레터 기능의 BE가 FE보다 늦게 끝나게 잡혀 있어서 카드와 상세의 BE 탭에 경고가 붙었다. 이름은 가렸다.</figcaption>
+</figure>
 
 온보딩은 필요 없었다. 행과 열은 다들 매일 보던 시트 그대로였고 상태 이름과 릴리스 이름은 회의에서 늘 하던 말이었다. ‘도구 쓰는 법’ 문서는 지금도 없다.
 
@@ -98,9 +112,12 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 
 ## 기록은 일에서 저절로 나온다
 
-어느 연동에도 무엇을 어디에 적으라는 규칙집은 필요 없었다. 일하면서 원래 생기는 말을 도구가 그대로 쓰기 때문이다. 작업 키를 이름에 단 브랜치에서 PR이 열리고 머지되면 작업이 위의 상태를 따라 저절로 옮겨 간다. 슬랙 스레드에서 에이전트에게 부탁하면 스레드를 FE와 BE로 나뉜 작업으로 바꿔 준다. 에이전트는 평일 저녁마다 그날의 팀 채널과 회의록을 읽고 확실히 정해진 것(결정, 바뀐 릴리스, 머지된 PR)은 바로 반영하고 판단이 필요한 건 담당자에게 묻는다.
+어느 연동에도 무엇을 어디에 적으라는 규칙집은 필요 없었다. 일하면서 원래 생기는 말을 도구가 그대로 쓰기 때문이다. 작업 키를 이름에 단 브랜치에서 PR이 열리고 머지되면 작업이 위의 상태를 따라 저절로 옮겨 간다. 슬랙 스레드에서 에이전트에게 부탁하면 스레드를 FE와 BE로 나뉜 작업으로 바꿔 준다. 작업마다 에이전트가 검토한 내용이 들어가고, 출처로 그 스레드가 붙는다. 에이전트는 평일 저녁마다 그날의 팀 채널과 회의록을 읽고 확실히 정해진 것(결정, 바뀐 릴리스, 머지된 PR)은 바로 반영하고 판단이 필요한 건 담당자에게 묻는다.
 
-[Screenshot: A Slack thread where someone asks the company agent to turn the thread into tasks, and the agent's reply listing the tasks it made with their FE and BE parts.]
+<figure>
+<img src="/writing/the-sheet/merged-task.jpg" alt="R28에 있는 ‘메일 반송 페이지 기능 개선’ 작업의 상세 패널. 요구사항은 개선 세 가지를 한 작업으로 묶었다는 말과 그 배경으로 시작하고, 이어서 가입을 마친 사람의 예전 반송 줄을 숨기는 첫 번째 절이 나온다" loading="lazy" width="1274" height="547">
+<figcaption>팀원이 슬랙에 메일 반송 페이지 개선안 세 가지를 올렸다. 내가 “do it. R28”이라고 답하자 에이전트가 FE와 BE로 나뉜 작업 세 개를 만들었다. 한 화면의 일이라 하나로 합치라고 했고, 그렇게 합친 작업이 이것이다. 개선안 세 가지는 스펙 안의 절이 됐다.</figcaption>
+</figure>
 
 에이전트는 다른 사람들과 같은 화면을 같은 말로 읽는다. 그래서 따로 설명할 게 거의 없었다. 에이전트도 사용자 한 명이다. 사람에게 그렇듯 에이전트에게도 도구의 말과 팀의 말이 가까워야 한다. 데이터 모델을 에이전트에게 설명하는 데 긴 프롬프트가 필요하다면 사람에게도 교육 문서가 필요할 것이다.
 
