@@ -550,6 +550,8 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .sn sup{margin-right:.25em}
 .sntoggle{display:none}
 .sn{display:block;float:right;clear:right;width:calc(var(--margin) - 48px);margin:.3em calc(-1 * var(--margin)) .6em 0;font-size:var(--t-sm);line-height:var(--lh-ui);font-style:normal;color:var(--soft);transition:color var(--t-press) var(--ease-out)}
+/* a note that runs past the end of its paragraph would sit on top of a figure that spans the margin, so those start below it */
+@media (min-width:1200px){.prose :is(figure:not(.split,.dd,.pxs,.kept),p.slot,p:has(>img:only-child)){clear:right}}
 .snref.hl sup,.sn.hl,.sn.hl sup{color:var(--fg)}
 /* the end: tonight's moon closes the last line, then a way to write back */
 .endmark{display:inline-block;width:.6em;height:.6em;margin-left:.4em;vertical-align:-.02em}

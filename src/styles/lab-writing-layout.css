@@ -64,18 +64,18 @@
   :is([data-v=b],[data-v=bc]) .pside{margin-top:calc(var(--s-20) + .6em)}
   :is([data-v=b],[data-v=bc]) .pside .meta{height:auto;margin-top:0;padding-left:0}
   /* wide figures: caption in the margin column, under the figure */
-  :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.flow,.rules){clear:right}
-  :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.flow,.rules)>figcaption{float:right;clear:right;width:calc(var(--margin) - var(--s-48));max-width:none;margin-top:var(--s-8)}
+  :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.rules),:is([data-v=b],[data-v=bc]) .prose :is(p.slot,p:has(>img:only-child)){clear:right}
+  :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.rules)>figcaption{float:right;clear:right;width:calc(var(--margin) - var(--s-48));max-width:none;margin:var(--s-8) 0 var(--s-24)}
   /* the two-up figures flow as one line of pictures, so their caption can hang like the others */
-  :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two){display:block;font-size:0em}
+  :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two){display:block;font-size:0em;margin-block:calc(2 * var(--t-lg))} /* 0em kills the gap between the pictures; the margin is the prose's 2em */
   :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two) img{display:inline-block;vertical-align:top}
   :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two) img+img{margin-left:var(--s-12)}
   :is([data-v=b],[data-v=bc]) .prose figure.ba img:first-of-type{width:calc((100% - var(--s-12)) * 1143 / 2603)}
   :is([data-v=b],[data-v=bc]) .prose figure.ba img:last-of-type{width:calc((100% - var(--s-12)) * 1460 / 2603)}
   :is([data-v=b],[data-v=bc]) .prose figure.two img{width:calc((100% - var(--s-12)) / 2)}
   /* diagrams: the text column, caption beside them in the margin (Tufte) */
-  :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.flow,figure.rules){width:100%;position:relative;clear:right}
-  :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.flow,figure.rules)>figcaption{position:absolute;top:0;left:calc(100% + var(--s-48));width:calc(var(--margin) - var(--s-48));max-width:none;margin:0}
+  :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules){width:100%;position:relative;clear:right}
+  :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules)>figcaption{position:absolute;top:0;left:calc(100% + var(--s-48));width:calc(var(--margin) - var(--s-48));max-width:none;margin:0}
 }
 @media (min-width:1600px){:is([data-v=b],[data-v=bc]) main{--margin:432px}}
 
