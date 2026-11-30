@@ -1,0 +1,131 @@
+---
+// A piece of writing, in either language. The claim is the title, and it performs (Living titles) as you arrive.
+// The page opens with a breadcrumb back to the list. The rail holds the contents, and the piece's title once you're reading.
+// No TL;DR on the page: the dek already says it (the TL;DR still goes to llms.txt and the JSON-LD abstract).
+// Footnotes sit in the margin (src/lib/sidenotes.mjs); the live specimen, if any, comes right after the opening.
+// At the end: a way to write back, then the other pieces as Living titles.
+import Base from '../layouts/Base.astro';
+import LivingTitles from '../components/LivingTitles.astro';
+import SparkleDoors from '../components/SparkleDoors.astro';
+import AgentDay from '../components/AgentDay.astro';
+import Glance from '../components/Glance.astro';
+import SiteSystem from '../components/SiteSystem.astro';
+import PostMeta from '../components/PostMeta.astro';
+import LeadSplit from '../components/LeadSplit.astro';
+import { render } from 'astro:content';
+import { postLd, postOg, isPublished } from '../lib/seo';
+import { liveTitle } from '../lib/living';
+import { EMAIL } from '../data/site';
+import { readMins, type Piece } from '../lib/posts';
+import { UI, loc, type Lang } from '../i18n';
+
+// variant: /lab/writing-layout/ only (now | a | b | bc). It shows the same piece in a candidate layout, scoped by data-v on
+// body (src/styles/lab-writing-layout.css), noindex and without structured data. Real pages never pass it.
+// lead: which figure opens the page in B+C (an image path; else the frontmatter's lead, else the first figure).
+interface Props { lang: Lang; post: Piece; variant?: 'now' | 'a' | 'b' | 'bc'; lead?: string }
+const { lang, post, variant, lead } = Astro.props;
+const t = UI[lang];
+const { Content } = await render(post.entry as any);
+const d = post.data, body = post.entry.body ?? '';
+const words = body.split(/\s+/).filter(Boolean).length, mins = readMins(post, lang);
+const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: SiteSystem } as const;
+const Spec = d.specimen ? SPEC[d.specimen] : null;
+const side = variant === 'b' || variant === 'bc'; // the facts go in the margin, beside the dek
+const LAB = { v: [['now', 'Now'], ['a', 'A'], ['b', 'B'], ['bc', 'B+C']], p: [['the-sheet', 'Sheet'], ['palette', 'Palette']] };
+const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet stays English, and says so
+---
+<Base lang={lang} page="post" type="article" title={`${d.title} · ${variant ? 'Lab' : t.name}`} description={d.dek} section={d.lens} keywords={d.keywords}
+  published={d.published} updated={d.updated} noindex={!!variant || !isPublished(post.en)} jsonLd={variant ? undefined : postLd(post, words, mins, lang)} variant={variant}
+  image={{ url: postOg(post.id, lang, post.fallback), alt: `${d.title}: ${d.dek}` }}
+  hangul={lang === 'en' || post.fallback ? (body.match(/[\u3000-\u303f\uac00-\ud7a3]/g) ?? []).join('') : ''}>
+  <article class="post">
+    <header class="phead">
+      <nav class="crumbs" aria-label={t.crumbs}><a href={loc('/', lang)} data-ff={t.homeFF}>{t.name}</a><i aria-hidden="true">/</i><a class="back" href={loc('/#writing', lang)} data-back data-ff={t.backWFF}>{t.backW}</a></nav>
+      <h1 class="ptitle lhost" data-s={post.id} lang={textLang}><span class="sr-only">{d.title}</span><span class="lt" aria-hidden="true" set:html={liveTitle(post.id, d.title, post.fallback ? 'en' : lang)} /></h1>
+      {side && <aside class="pside">
+        <PostMeta lang={lang} d={d} mins={mins} />
+        {variant === 'b' ? <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} v="side" />
+          : d.figure && <div class="gl gl-side num"><p class="fig"><b>{d.figure[0]}</b> <span>{d.figure[1]}</span></p></div>}
+      </aside>}
+      <p class="dek" lang={textLang}>{d.dek}</p>
+      {/* lens, date and reading time sit in the margin beside the dek on wide screens, one per line; on narrow ones they're one line under it */}
+      {!side && <PostMeta lang={lang} d={d} mins={mins} />}
+      {/* at a glance: part of the piece's header, in the text column right under the dek at every width */}
+      {!side && <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} cls="atg" />}
+      <p class="sr-only">{t.by} <a href={loc('/', lang)} rel="author">{t.name}</a></p>
+    </header>
+    {Spec && <div class="wide"><Spec lang={lang} /></div>}
+    {variant === 'bc'
+      ? <LeadSplit lead={lead ?? d.lead} where={d.title} lang={textLang}><Content /><aside slot="facts" class="pfacts"><Glance lang={lang} glance={d.glance} links={d.links} v="side" /></aside></LeadSplit>
+      : <div class="prose" data-where={d.title} lang={textLang}><Content /></div>}
+    <footer class="pend">
+      <p set:html={t.disagree(`<a href="mailto:${EMAIL}?subject=${encodeURIComponent(t.re + d.title)}" data-card="email">`)} />
+      <p class="acts"><button class="copy" data-copylink data-ff={t.copyLinkFF}>{t.copyLink}</button><a href="/rss.xml" data-ff={t.rssFF}>RSS</a></p>
+    </footer>
+  </article>
+  <section class="more" aria-labelledby="more-h">
+    <h2 class="sec" id="more-h" data-where={t.keep[0]} data-desc={t.keep[1]}>{t.keep[0]}</h2>
+    <LivingTitles lang={lang} after={post.id} />
+  </section>
+  {variant && <nav class="labsw" aria-label="Layouts">
+    <span>{LAB.v.map(([v, label]) => <a href={`/lab/writing-layout/${v}/${post.id}/`} aria-current={v === variant ? 'true' : undefined} data-astro-reload>{label}</a>)}</span>
+    <span>{LAB.p.map(([s, label]) => <a href={`/lab/writing-layout/${variant}/${s}/`} aria-current={s === post.id ? 'true' : undefined} data-astro-reload>{label}</a>)}</span>
+  </nav>}
+</Base>
+
+<script>
+  import { phaseNow, moonPath, everyPage, onLeave } from '../scripts/site';
+  import { client } from '../i18n';
+  everyPage(() => {
+    const prose = document.querySelector<HTMLElement>('.post .prose'); if (!prose) return;
+    const L = client();
+    const url = () => location.origin + location.pathname;
+    // the # buttons say "Copied" beside themselves (CSS); the others swap their label for a moment
+    const copied = (el: HTMLElement, ok: boolean) => {
+      const o = (el.dataset.label ??= el.textContent || ''); // the real label, even if clicked again while it says "Copied"
+      el.dataset.done = ok ? L.copied : L.pressC; if (!el.matches('.anc')) el.textContent = el.dataset.done;
+      clearTimeout((el as any)._t); (el as any)._t = setTimeout(() => { delete el.dataset.done; if (!el.matches('.anc')) el.textContent = o; }, 1400);
+    };
+    const copy = (el: HTMLElement, text: string) => navigator.clipboard ? navigator.clipboard.writeText(text).then(() => copied(el, true), () => copied(el, false)) : copied(el, false);
+
+    // contents, in the rail: the section you're reading is marked, and the mark slides between them
+    const outline = document.getElementById('outline')!, hs = [...prose.querySelectorAll<HTMLElement>('h2[id]')];
+    outline.innerHTML = hs.length > 1 ? `<i class="tick" aria-hidden="true"></i><ol>${hs.map((h) => `<li><a href="#${h.id}">${h.textContent}</a></li>`).join('')}</ol>` : '';
+    const links = [...outline.querySelectorAll<HTMLAnchorElement>('a')], tick = outline.querySelector<HTMLElement>('.tick');
+    const mark = (id: string) => {
+      const a = links.find((l) => l.hash === '#' + id); links.forEach((l) => (l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+      if (tick) { tick.classList.toggle('on', !!a); if (a) tick.style.translate = `0 ${a.offsetTop}px`, tick.style.height = a.offsetHeight + 'px'; }
+    };
+    // the section you're in = the last heading that has reached the top (an IntersectionObserver picked whichever
+    // heading entered last, wrong when several short sections fit on one screen). A contents click marks its own
+    // section while the page scrolls there.
+    let raf = 0, pin = 0;
+    const where = () => { raf = 0; if (performance.now() < pin) return; let cur = ''; for (const h of hs) if (h.getBoundingClientRect().top < 120) cur = h.id; mark(cur); };
+    const top = () => { if (!raf) raf = requestAnimationFrame(where); };
+    addEventListener('scroll', top, { passive: true }); where();
+    links.forEach((a) => a.addEventListener('click', () => { mark(decodeURIComponent(a.hash.slice(1))); pin = performance.now() + 1000; }));
+
+    // every section heading carries a link to itself
+    hs.forEach((h) => {
+      const b = document.createElement('button'); b.className = 'anc'; b.textContent = '#'; b.dataset.ff = L.copySection; b.setAttribute('aria-label', L.copySectionAria(h.textContent || ''));
+      b.onclick = () => { history.replaceState(history.state, '', '#' + h.id); copy(b, url() + '#' + h.id); }; h.append(b);
+    });
+    // code blocks get a copy button
+    prose.querySelectorAll('pre').forEach((pre) => {
+      const b = document.createElement('button'); b.className = 'cp'; b.textContent = L.copy; b.dataset.ff = L.copyCode;
+      b.onclick = () => copy(b, pre.querySelector('code')?.textContent || ''); pre.append(b);
+    });
+    // margin notes: pointing at a number lights its note, and the other way round
+    prose.querySelectorAll<HTMLLabelElement>('.snref').forEach((r) => {
+      const n = document.getElementById(r.htmlFor)?.nextElementSibling as HTMLElement | null; if (!n) return;
+      const on = (v: boolean) => { r.classList.toggle('hl', v); n.classList.toggle('hl', v); };
+      [r, n].forEach((el) => { el.onpointerenter = () => on(true); el.onpointerleave = () => on(false); });
+    });
+    // the end mark: tonight's moon, after the last line
+    const last = [...prose.children].reverse().find((el) => el.matches('p'));
+    if (last) last.insertAdjacentHTML('beforeend', `<svg class="endmark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="${moonPath(Math.min(Math.max(phaseNow(), .001), .999), 7.5, 9)}"/></svg>`);
+    const cl = document.querySelector<HTMLElement>('[data-copylink]'); if (cl) cl.onclick = () => copy(cl, url());
+
+    onLeave(() => { cancelAnimationFrame(raf); removeEventListener('scroll', top); outline.innerHTML = ''; });
+  });
+</script>

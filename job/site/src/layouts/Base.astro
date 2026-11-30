@@ -1,0 +1,167 @@
+---
+// The frame every page shares: head, the preview gate, the rail (moon + name + where you are),
+// the footer, and the site-wide behaviour (theme, moon, rail label, hover cards).
+// What may go in the rail: see DESIGN.md.
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Analytics from '../components/Analytics.astro';
+import { UNDER_CONSTRUCTION, PREVIEW_HASH, EMAIL, LINKS, PERSON, siteDescription, forLang, isPh } from '../data/site';
+import { ogImage } from '../lib/seo';
+import { getPosts, pieceMeta, readMins } from '../lib/posts';
+import { UI, CLIENT, loc, strip, other, type Lang } from '../i18n';
+
+interface Props {
+  title?: string; description?: string; page?: 'home' | 'case' | 'post' | '404' | 'lab';
+  type?: 'website' | 'profile' | 'article'; noindex?: boolean; jsonLd?: object;
+  published?: Date; updated?: Date; section?: string; keywords?: string[]; lang?: Lang;
+  image?: { url: string; alt: string }; // the share card; the site-wide one unless a page has its own (posts do)
+  hangul?: string; // Hangul an English page shows besides 한지 (a post quoting Korean), so its glyphs load too
+  variant?: string; // /lab/writing-layout/ only: which layout a piece is shown in (data-v on body scopes its CSS)
+}
+const { lang = 'en' } = Astro.props;
+const t = UI[lang];
+const { title = t.title, description = siteDescription(lang), page = 'home',
+  type = 'website', noindex = false, jsonLd, published, updated, section, keywords = [], hangul = '', variant } = Astro.props;
+const hanText = encodeURIComponent([...new Set('한지' + hangul)].join(''));
+const og = { ...ogImage(lang), ...Astro.props.image };
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// the same page in each language (hreflang), and the 한/EN switch in the rail
+const path = strip(Astro.url.pathname), alt = loc(path, other(lang));
+const altOf = (l: Lang) => new URL(loc(path, l), Astro.site).href;
+// Gated pages and drafts stay out of search; everything else invites crawlers to show rich snippets.
+const robots = UNDER_CONSTRUCTION || noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+const posts = (await getPosts(lang)).map((p) => ({ s: p.id, t: p.data.title, x: p.data.dek, l: pieceMeta(p.data, lang), m: readMins(p, lang), st: '' }));
+const { EXPERIENCE: JOBS } = forLang(lang);
+const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+---
+<!doctype html>
+<html lang={lang} transition:animate="initial">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {page !== '404' && <link rel="canonical" href={canonical} />}
+  {page !== '404' && <><link rel="alternate" hreflang="en" href={altOf('en')} /><link rel="alternate" hreflang="ko" href={altOf('ko')} /><link rel="alternate" hreflang="x-default" href={altOf('en')} /></>}
+  <meta name="robots" content={robots} />
+  <meta name="author" content={PERSON.name} />
+  {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Sean Park · Writing" href="/rss.xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <meta name="theme-color" content="#eeeadf" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+  <meta property="og:site_name" content={t.name} />
+  <meta property="og:locale" content={t.ogLocale} />
+  <meta property="og:locale:alternate" content={UI[other(lang)].ogLocale} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={type} />
+  {page !== '404' && <meta property="og:url" content={canonical} />}
+  <meta property="og:image" content={og.url} />
+  <meta property="og:image:width" content={String(og.width)} />
+  <meta property="og:image:height" content={String(og.height)} />
+  <meta property="og:image:alt" content={og.alt} />
+  {type === 'profile' && <><meta property="profile:first_name" content="Sean" /><meta property="profile:last_name" content="Park" /></>}
+  {type === 'article' && <meta property="article:author" content={new URL(loc('/', lang), Astro.site).href} />}
+  {type === 'article' && section && <meta property="article:section" content={section} />}
+  {type === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+  {type === 'article' && (updated || published) && <meta property="article:modified_time" content={(updated || published)!.toISOString()} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og.url} />
+  <meta name="twitter:image:alt" content={og.alt} />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <script is:inline>(function(){var s=localStorage.getItem('theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
+  {/* Moonrise: the first page of a visit opens in the other theme's paper, with a moon waxing to tonight's phase in
+      your theme's colour; the moon grows until it fills the page, and the page inks in. Once per session; ?intro=1 replays it, ?intro=0 skips it.
+      If the site script never runs, the 3 s fallback shows the page anyway. */}
+  <script is:inline>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('intro');
+    if(q==='0'||matchMedia('(prefers-reduced-motion: reduce)').matches||(q!=='1'&&sessionStorage.getItem('sp-intro')))return;
+    d.classList.add('intro');setTimeout(function(){if(!d.classList.contains('inked'))d.classList.remove('intro')},3000)})();</script>
+  {/* Greeting POC (UI.*.greet in i18n.ts): note where the visit came from (?for=, ?src=, the referrer) on each full load,
+      keep it for the session, drop the params from the address bar, and fill [data-greet] before paint and on every swap.
+      ?src=linkedin|hiring|github fakes a source for testing. Runs before the gate, which strips the query too. */}
+  <script is:inline define:vars={{ G: { en: UI.en.greet, ko: UI.ko.greet } }}>
+    (function(){var K='sp-src',u=new URL(location.href),q=u.searchParams,s=null,f=q.get('for'),t=q.get('src'),r='';
+      if(f){f=f.replace(/[-_]+/g,' ').replace(/[^\p{L}\p{N} &.']/gu,'').replace(/\s+/g,' ').trim().slice(0,32);
+        if(f&&f===f.toLowerCase())f=f.replace(/(^|\s)\S/g,function(c){return c.toUpperCase()});if(f)s={k:'for',name:f}}
+      else if(t&&G.en[t]&&t!=='default'&&t!=='for')s={k:t};
+      else{try{r=new URL(document.referrer).hostname}catch(e){}
+        if(/(^|\.)(linkedin\.com|lnkd\.in)$/.test(r)||/LinkedInApp/.test(navigator.userAgent))s={k:'linkedin'};
+        else if(/(^|\.)(greenhouse\.io|lever\.co|myworkdayjobs\.com|workday\.com|ashbyhq\.com|smartrecruiters\.com)$/.test(r))s={k:'hiring'};
+        else if(/(^|\.)github\.com$/.test(r))s={k:'github'}}
+      try{if(s)sessionStorage.setItem(K,JSON.stringify(s))}catch(e){}
+      if(q.has('for')||q.has('src')){q.delete('for');q.delete('src');history.replaceState(history.state,'',u.pathname+(q.size?'?'+q:'')+u.hash)}
+      window.spGreet=function(){var v,g=G[document.documentElement.lang]||G.en;try{v=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+        if(v&&g[v.k])document.querySelectorAll('[data-greet]').forEach(function(e){e.textContent=g[v.k].replace('{name}',v.name||'')})};
+      document.addEventListener('astro:page-load',spGreet)})();
+  </script>
+  {UNDER_CONSTRUCTION && (
+    <>
+      {/* Preview gate: without Sean's key, every page sends you to /under-construction/. */}
+      <script is:inline define:vars={{ H: PREVIEW_HASH }}>
+        (function(){var K='sp-preview',d=document.documentElement,q=new URLSearchParams(location.search).get('preview');
+          d.classList.add('gated');
+          function go(){location.replace('/under-construction/')}
+          function ok(){d.classList.remove('gated')}
+          if(q==='off'){localStorage.removeItem(K);return go()}
+          if(!q)return localStorage.getItem(K)===H?ok():go();
+          crypto.subtle.digest('SHA-256',new TextEncoder().encode(q)).then(function(b){
+            var h=Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('');
+            if(h!==H)return go();localStorage.setItem(K,H);history.replaceState(history.state,'',location.pathname+location.hash);ok()}).catch(go)})();
+      </script>
+      <noscript><meta http-equiv="refresh" content="0; url=/under-construction/" /></noscript>
+    </>
+  )}
+  <Analytics />
+  {/* Pages swap in place with a crossfade (no reloads); the rail stays put. Timing lives in global.css. */}
+  <ClientRouter />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  {/* Hangul: Noto Serif KR beside Newsreader. Korean pages load all of it (Google serves it in slices, so only the
+      characters on the page download); English pages only need the 한 of the switch, the 한지 in the site piece, and any
+      Hangul a post quotes. */}
+  <link href={lang === 'ko' ? 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap' : `https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&text=${hanText}&display=swap`} rel="stylesheet" />
+</head>
+<body data-page={page} data-v={variant} data-intro={page === 'home' ? t.intro(`<a href="${LINKS.mindlogic}" target="_blank" rel="noopener" data-card="mindlogic">${t.mindlogic}</a>`) : ''}>
+  <svg class="grain" aria-hidden="true"><filter id="hanji"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.14" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.2 1"/></filter><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.5 1"/></filter><rect width="100%" height="100%" filter="url(#hanji)"/><rect width="100%" height="100%" filter="url(#fine)" opacity=".5"/></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bleed" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0" id="bleedD" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+  <div class="loader" id="loader" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5"/><path/></svg><i class="fill"></i></div>
+
+  <aside class="rail" transition:persist="rail">
+    <div class="mast"><button class="moon" id="moon" aria-label={t.theme}><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5"/><path id="mp"/></svg></button><a class="me" href={loc('/', lang)} data-ff={t.toTop}>{t.name}</a></div>
+    <div class="where" id="where" aria-live="off"></div>
+    <nav class="outline" id="outline" aria-label={t.toc}></nav>
+    <div class="bottom">
+      <span id="pct" class="num pct"></span>
+      <button class="copy" data-copy={EMAIL} data-card="email">{EMAIL}</button>
+      {/* the language switch: a site-wide setting, like the theme. The other language's link follows you from page
+          to page (site.ts keeps its href current, since the rail persists) and lands you on the same spot. */}
+      <nav class="lang" aria-label={t.langNav}>
+        {lang === 'ko' ? <span aria-current="true">한</span> : <a href={alt} hreflang="ko" lang="ko" data-lang="ko" data-astro-reload data-ff={UI.ko.switchTo}>한</a>}
+        <i aria-hidden="true">/</i>
+        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={alt} hreflang="en" lang="en" data-lang="en" data-astro-reload data-ff={UI.en.switchTo}>EN</a>}
+      </nav>
+    </div>
+  </aside>
+
+  <main>
+    <slot />
+    <footer class="colophon">
+      <p set:html={t.built(`<time class="num" datetime="${built}">${built.replaceAll('-', '.')}</time>`)} />
+      {/* tonight's moon, and the question the site raises; the answer is its hover card, shown once it's written */}
+      <div class="dm num"><span id="dmoon"></span>{!isPh(CLIENT[lang].card.moon) && <button class="why" data-card="moon">{t.moonQ}</button>}</div>
+    </footer>
+  </main>
+
+  <script type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) })} />
+  <script>
+    import { initSite } from '../scripts/site';
+    initSite();
+  </script>
+</body>
+</html>

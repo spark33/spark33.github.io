@@ -1,0 +1,42 @@
+---
+// Workbench, not part of the site: two real pieces in each candidate layout for a piece of writing, so Sean can compare
+// them at the same scroll spot (the switcher bottom right). The post is the real one (src/views/Post.astro, same content);
+// `variant` only adds data-v to body, which scopes src/styles/lab-writing-layout.css. Gated and noindex like every page,
+// and not in the sitemap, the feed or llms.txt (those list pieces, never lab pages).
+import Post from '../../../../views/Post.astro';
+import { getPosts } from '../../../../lib/posts';
+import '../../../../styles/lab-writing-layout.css';
+// B+C opens with a picture of the work: the tool itself for the-sheet, the rebranded site for palette
+const LEAD: Record<string, string> = { 'the-sheet': '/writing/the-sheet/timeline.jpg', palette: '/writing/palette/baze-co.jpg' };
+export async function getStaticPaths() {
+  const posts = (await getPosts('en', { all: true })).filter((p) => ['the-sheet', 'palette'].includes(p.id));
+  return ['now', 'a', 'b', 'bc'].flatMap((v) => posts.map((post) => ({ params: { v, slug: post.id }, props: { post, v } })));
+}
+const { post, v } = Astro.props as any;
+---
+<Post lang="en" post={post} variant={v} lead={LEAD[post.id]} />
+
+<script>
+  // the switcher keeps your place: the block at the top of the screen is found again in the next layout, at the same height
+  const KEY = 'sp-lab-spot';
+  const blocks = () => [...document.querySelectorAll<HTMLElement>('.phead, .lead figure, .prose > *, .pend, .more')].filter((e) => e.offsetHeight > 0);
+  const keyOf = (e: HTMLElement) => {
+    if (e.matches('figure')) { const m = e.querySelector('img, video'); return 'f' + (m?.getAttribute('src') || m?.getAttribute('poster') || ''); }
+    return e.tagName + (e.textContent || '').trim().slice(0, 48);
+  };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.labsw a'); if (!a) return;
+    const b = blocks().find((x) => x.getBoundingClientRect().bottom > 8);
+    sessionStorage.setItem(KEY, JSON.stringify({ to: a.pathname, k: b && scrollY > 40 ? keyOf(b) : '', dy: b ? b.getBoundingClientRect().top : 0 }));
+  }, true);
+  let spot: any = null; try { spot = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  sessionStorage.removeItem(KEY);
+  if (spot && spot.k && spot.to === location.pathname) {
+    const go = () => {
+      const b = blocks().find((x) => keyOf(x) === spot.k); if (!b) return;
+      document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, Math.max(0, scrollY + b.getBoundingClientRect().top - spot.dy)); document.documentElement.style.scrollBehavior = '';
+    };
+    if (history.scrollRestoration) history.scrollRestoration = 'manual';
+    go(); requestAnimationFrame(go); document.fonts.ready.then(go); addEventListener('load', go, { once: true });
+  }
+</script>
