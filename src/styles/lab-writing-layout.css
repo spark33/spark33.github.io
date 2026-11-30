@@ -66,6 +66,11 @@
   /* wide figures: caption in the margin column, under the figure */
   :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.rules),:is([data-v=b],[data-v=bc]) .prose :is(p.slot,p:has(>img:only-child)){clear:right}
   :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.rules)>figcaption{float:right;clear:right;width:calc(var(--margin) - var(--s-48));max-width:none;margin:var(--s-8) 0 var(--s-24)}
+  /* the status flow: its caption sits beside the note under the steps, in the margin column */
+  :is([data-v=b],[data-v=bc]) .prose figure.flow{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--margin) - var(--s-48));column-gap:var(--s-48);align-items:start}
+  :is([data-v=b],[data-v=bc]) .prose figure.flow>:not(.loop,figcaption){grid-column:1 / -1}
+  :is([data-v=b],[data-v=bc]) .prose figure.flow>.loop{grid-column:1}
+  :is([data-v=b],[data-v=bc]) .prose figure.flow>figcaption{grid-column:2;grid-row:2;margin:var(--s-12) 0 0}
   /* the two-up figures flow as one line of pictures, so their caption can hang like the others */
   :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two){display:block;font-size:0em;margin-block:calc(2 * var(--t-lg))} /* 0em kills the gap between the pictures; the margin is the prose's 2em */
   :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two) img{display:inline-block;vertical-align:top}
