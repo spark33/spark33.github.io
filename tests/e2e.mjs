@@ -92,6 +92,17 @@ for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024
   await p.close();
 }
 
+// ── 2b1. the piece's title in the rail (2026-11-30): at most three lines, clear of the contents under it, EN + KO
+for (const w of [1440, 1920]) for (const path of ['/writing/palette/', '/ko/writing/palette/']) {
+  const p = await mk({ w, h: 900 });
+  await p.goto(B + path, { waitUntil: 'networkidle0' });
+  await p.evaluate(() => document.querySelector('.post .prose h2').scrollIntoView({ behavior: 'instant' })); await sleep(900);
+  const r = await p.evaluate(() => { const b = document.querySelector('#where .w b'), li = document.querySelector('#outline li'); if (!b || !li) return null;
+    const br = b.getBoundingClientRect(), lr = li.getBoundingClientRect(); return { lines: Math.round(br.height / parseFloat(getComputedStyle(b).lineHeight)), gap: Math.round(lr.top - br.bottom) }; });
+  ok(`rail ${w} ${path}: the piece's title fits in three lines, clear of the contents`, !!r && r.lines <= 3 && r.gap >= 4, JSON.stringify(r));
+  await p.close();
+}
+
 // ── 2b2. wide screens: the facts and the margin notes use the right-hand column
 for (const w of [1200, 1440]) {
   const p = await mk({ w, h: 900 });

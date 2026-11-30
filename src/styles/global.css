@@ -568,6 +568,12 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .outline .tick{position:absolute;left:-14px;top:0;width:1px;height:0;background:var(--fg);opacity:0;transition:translate var(--t-move) var(--ease-out),height var(--t-move) var(--ease-out),opacity var(--t-press) var(--ease-out)}
 .outline .tick.on{opacity:1}
 [data-page=post] .rail .where{height:5.5em} /* room for a three-line title, which rolls in once you're reading */
+/* the piece's title gets the rail's full measure (the section line's 168px wrapped palette's title to four lines, into the
+   contents), and never more than three lines: a longer one ends in an ellipsis instead of running into the contents */
+@media (min-width:901px){
+  [data-page=post] .rail .where .w{right:var(--s-32)}
+  [data-page=post] .rail .where b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+}
 @media (max-width:1199px){
   .post{--margin:0px}
   .snref{cursor:pointer}.snref sup{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.15em}
