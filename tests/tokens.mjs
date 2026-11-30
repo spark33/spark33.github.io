@@ -4,7 +4,7 @@
 // 50% radius for circles, pt inside @media print, and the token definitions themselves.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-// every stylesheet in src/styles (global.css, and the lab's, e.g. lab-writing-layout.css)
+// every stylesheet in src/styles
 let css = readdirSync('src/styles').filter((f) => f.endsWith('.css')).map((f) => readFileSync(join('src/styles', f), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 css = css.replace(/@media print\{[\s\S]*?\n\}/, ''); // print sizes stay in pt
 const bad = [];

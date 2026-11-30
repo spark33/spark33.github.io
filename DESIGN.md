@@ -26,7 +26,7 @@ What's in it today, and which question each item answers:
 | --- | --- |
 | Moon + "Sean Park" (the moon also switches the theme) | Whose site is this? |
 | Section title + one-liner | Where am I? |
-| Contents (posts), % read | Where am I, in more detail |
+| Contents (posts) | Where am I, in more detail |
 | Email | How do I reach Sean? |
 | 한 / EN | Whose site is this? (a site-wide setting, like the theme; it lands you on the same page and spot) |
 
@@ -91,7 +91,7 @@ Sean found the site "a bit too black and white": every element was ink in three 
 
 Sean: the rail's "Writing · Piece 1 of 5 · 8 min read" didn't read as a breadcrumb, the page was text-heavy, and the right side was dead.
 
-- **The breadcrumb is in the page**, above the title: Sean Park / Writing, both links. The rail on a post starts with the contents, right under the name, with % read, email and 한 / EN right under them. The piece's title rolls in above them once you're reading. No piece count in the rail.
+- **The breadcrumb is in the page**, above the title: Sean Park / Writing, both links. The rail on a post starts with the contents, right under the name; email and 한 / EN stay at the foot of the screen. The piece's title rolls in above them once you're reading. No piece count in the rail.
 - **Titles say what you'll read.** Sean, 2026-11-29: the claim titles ("Nobody updates the board anymore") were too abstract for someone deciding whether to open a piece. A title names the subject and what you get from it ("We replaced Jira with a board that updates itself"); the dek adds the argument and doesn't repeat the title. A living title keeps the words its performance hangs on (src/lib/living.ts), and the share cards (scripts/og.mjs) are re-rendered whenever a title or dek changes.
 - **One summary, not three.** The dek is the summary. The TL;DR isn't shown on the page (it still goes to llms.txt and the JSON-LD abstract), because the dek, the TL;DR and the first paragraph said the same thing three times.
 - **One grid (2026-11-30).** Sean picked B+C from a layout lab (Now / one column / the margin works / lead with the work): the text column (640px) and the margin (240px at 1200, 288 from 1248, 432 from 1600, after a 48px gap) are one block, centred in the space beside the rail. Everything ends on one of two lines, the text edge or the margin edge. Under 1200 there's no margin: one column, the facts one line under the dek, notes open in place.

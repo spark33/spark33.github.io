@@ -597,12 +597,11 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .outline .tick{position:absolute;left:-14px;top:0;width:1px;height:0;background:var(--fg);opacity:0;transition:translate var(--t-move) var(--ease-out),height var(--t-move) var(--ease-out),opacity var(--t-press) var(--ease-out)}
 .outline .tick.on{opacity:1}
 [data-page=post] .rail .where{height:5.5em} /* room for a three-line title, which rolls in once you're reading */
-/* on a piece the rail is one group: the contents sit right under the name until the title rolls in above them, then
-   % read, email and 한 / EN right under the contents (they used to wait at the foot of the screen, with a void between) */
+/* on a piece the contents sit right under the name until the title rolls in above them; email and 한 / EN stay at the
+   foot of the screen, as on every page (Sean, 2026-12-01) */
 @media (min-width:901px){
   [data-page=post] .rail .where{transition:height var(--t-move) var(--ease-out)}
   [data-page=post] .rail .where:not(:has(.w)){height:0}
-  [data-page=post] .rail .bottom{margin-top:var(--s-48)}
 }
 /* the piece's title gets the rail's full measure (the section line's 168px wrapped palette's title to four lines, into the
    contents), and never more than three lines: a longer one ends in an ellipsis instead of running into the contents */
