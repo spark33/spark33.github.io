@@ -113,6 +113,7 @@
   .gl-side dd{display:inline}
   .gl-side .keyl{flex-direction:row;flex-wrap:wrap;gap:var(--s-4) var(--s-20);margin-top:var(--s-12)}
   [data-v=bc] .phead>:is(.crumbs,.ptitle,.dek){order:-1} /* B+C: the facts line right under the dek, then the card */
+  [data-v=bc] .pside{order:0}
 }
 
 /* ── B+C: lead with the work. The dek with its facts line beside it, the at-a-glance card under it (as on the real page),
