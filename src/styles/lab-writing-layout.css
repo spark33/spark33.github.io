@@ -1,6 +1,7 @@
 /* /lab/writing-layout/ only (imported by src/pages/lab/writing-layout/[v]/[slug].astro, so it never loads on a real page).
    Candidate layouts for a piece of writing, scoped by data-v on body: now (the page as it is), a (one centred column),
-   b (text and margin on one grid, the margin carries the captions, the facts and the notes), bc (b, opening with the work).
+   b (text and margin on one grid, the margin carries the captions, the facts and the notes), bc (b's grid with the card
+   kept, opening with the work; every margin item sits on a line of the text beside it).
    Tokens only, like global.css (tests/tokens.mjs checks this file too). */
 
 /* ── the switcher: layouts, then pieces. The one you're on takes the accent, like the language you're in */
@@ -59,28 +60,29 @@
   :is([data-v=b],[data-v=bc]) main{--margin:min(288px,100vw - 960px)}
   :is([data-v=b],[data-v=bc]) .phead{display:block;width:auto}
   :is([data-v=b],[data-v=bc]) .phead .ptitle{width:calc(100% + var(--margin));max-width:none}
-  /* the facts: a float in the margin, beside the dek; it hangs down beside the opening lines, and notes and figures clear it */
-  :is([data-v=b],[data-v=bc]) :is(.pside,.pfacts){float:right;clear:right;width:calc(var(--margin) - var(--s-48));margin:0 calc(-1 * var(--margin)) var(--s-24) 0}
-  :is([data-v=b],[data-v=bc]) .pside{margin-top:calc(var(--s-20) + .6em)}
+  /* the facts: a float in the margin, beside the dek; in B it hangs down beside the opening lines, and notes and figures clear it */
+  :is([data-v=b],[data-v=bc]) .pside{float:right;clear:right;width:calc(var(--margin) - var(--s-48));margin:calc(var(--s-20) + .6em) calc(-1 * var(--margin)) var(--s-24) 0}
   :is([data-v=b],[data-v=bc]) .pside .meta{height:auto;margin-top:0;padding-left:0}
-  /* wide figures: caption in the margin column, under the figure */
   :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.rules),:is([data-v=b],[data-v=bc]) .prose :is(p.slot,p:has(>img:only-child)){clear:right}
-  :is([data-v=b],[data-v=bc]) :is(.prose,.lead) figure:not(.dd,.split,.pxs,.kept,.rules)>figcaption{float:right;clear:right;width:calc(var(--margin) - var(--s-48));max-width:none;margin:var(--s-8) 0 var(--s-24)}
-  /* the status flow: its caption sits beside the note under the steps, in the margin column */
-  :is([data-v=b],[data-v=bc]) .prose figure.flow{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--margin) - var(--s-48));column-gap:var(--s-48);align-items:start}
-  :is([data-v=b],[data-v=bc]) .prose figure.flow>:not(.loop,figcaption){grid-column:1 / -1}
-  :is([data-v=b],[data-v=bc]) .prose figure.flow>.loop{grid-column:1}
-  :is([data-v=b],[data-v=bc]) .prose figure.flow>figcaption{grid-column:2;grid-row:2;margin:var(--s-12) 0 0}
-  /* the two-up figures flow as one line of pictures, so their caption can hang like the others */
-  :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two){display:block;font-size:0em;margin-block:calc(2 * var(--t-lg))} /* 0em kills the gap between the pictures; the margin is the prose's 2em */
-  :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two) img{display:inline-block;vertical-align:top}
-  :is([data-v=b],[data-v=bc]) .prose :is(figure.ba,figure.two) img+img{margin-left:var(--s-12)}
-  :is([data-v=b],[data-v=bc]) .prose figure.ba img:first-of-type{width:calc((100% - var(--s-12)) * 1143 / 2603)}
-  :is([data-v=b],[data-v=bc]) .prose figure.ba img:last-of-type{width:calc((100% - var(--s-12)) * 1460 / 2603)}
-  :is([data-v=b],[data-v=bc]) .prose figure.two img{width:calc((100% - var(--s-12)) / 2)}
-  /* diagrams: the text column, caption beside them in the margin (Tufte) */
+  /* B, wide figures: caption in the margin column, under the figure */
+  [data-v=b] .prose figure:not(.dd,.split,.pxs,.kept,.rules)>figcaption{float:right;clear:right;width:calc(var(--margin) - var(--s-48));max-width:none;margin:var(--s-8) 0 var(--s-24)}
+  /* B, the status flow: its caption sits beside the note under the steps, in the margin column */
+  [data-v=b] .prose figure.flow{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--margin) - var(--s-48));column-gap:var(--s-48);align-items:start}
+  [data-v=b] .prose figure.flow>:not(.loop,figcaption){grid-column:1 / -1}
+  [data-v=b] .prose figure.flow>.loop{grid-column:1}
+  [data-v=b] .prose figure.flow>figcaption{grid-column:2;grid-row:2;margin:var(--s-12) 0 0}
+  /* B, the two-up figures flow as one line of pictures, so their caption can hang like the others */
+  [data-v=b] .prose :is(figure.ba,figure.two){display:block;font-size:0em;margin-block:calc(2 * var(--t-lg))} /* 0em kills the gap between the pictures; the margin is the prose's 2em */
+  [data-v=b] .prose :is(figure.ba,figure.two) img{display:inline-block;vertical-align:top}
+  [data-v=b] .prose :is(figure.ba,figure.two) img+img{margin-left:var(--s-12)}
+  [data-v=b] .prose figure.ba img:first-of-type{width:calc((100% - var(--s-12)) * 1143 / 2603)}
+  [data-v=b] .prose figure.ba img:last-of-type{width:calc((100% - var(--s-12)) * 1460 / 2603)}
+  [data-v=b] .prose figure.two img{width:calc((100% - var(--s-12)) / 2)}
+  /* diagrams: the text column, caption beside them in the margin (Tufte). B: level with the figure's top; B+C: its last
+     line on the figure's bottom edge */
   :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules){width:100%;position:relative;clear:right}
   :is([data-v=b],[data-v=bc]) .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules)>figcaption{position:absolute;top:0;left:calc(100% + var(--s-48));width:calc(var(--margin) - var(--s-48));max-width:none;margin:0}
+  [data-v=bc] .prose :is(figure.dd,figure.split,figure.pxs,figure.kept,figure.rules)>figcaption{top:auto;bottom:0}
 }
 @media (min-width:1600px){:is([data-v=b],[data-v=bc]) main{--margin:432px}}
 
@@ -103,10 +105,11 @@
   .gl-side dt{display:inline;margin-right:var(--s-8)}
   .gl-side dd{display:inline}
   .gl-side .keyl{flex-direction:row;flex-wrap:wrap;gap:var(--s-4) var(--s-20);margin-top:var(--s-12)}
-  [data-v=bc] .pfacts{margin-bottom:var(--s-32)}
+  [data-v=bc] .phead>:is(.crumbs,.ptitle,.dek){order:-1} /* B+C: the facts line right under the dek, then the card */
 }
 
-/* ── B+C: lead with the work. The dek, its key figure beside it, then a picture of the work across the page */
+/* ── B+C: lead with the work. The dek with its facts line beside it, the at-a-glance card under it (as on the real page),
+   then a picture of the work across the page. Every caption of a figure that spans the page is under it, on the text column */
 [data-v=bc] .lead{margin:var(--s-48) 0}
 [data-v=bc] .lead figure{width:calc(100% + var(--margin))}
 [data-v=bc] .lead :is(img,video){display:block;width:100%;height:auto;border-radius:var(--r-sm);background:var(--frame)}

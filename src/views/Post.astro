@@ -30,7 +30,7 @@ const d = post.data, body = post.entry.body ?? '';
 const words = body.split(/\s+/).filter(Boolean).length, mins = readMins(post, lang);
 const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: SiteSystem } as const;
 const Spec = d.specimen ? SPEC[d.specimen] : null;
-const side = variant === 'b' || variant === 'bc'; // the facts go in the margin, beside the dek
+const side = variant === 'b' || variant === 'bc'; // the facts line goes in the margin, beside the dek (B: the glance facts too, in place of the card)
 const LAB = { v: [['now', 'Now'], ['a', 'A'], ['b', 'B'], ['bc', 'B+C']], p: [['the-sheet', 'Sheet'], ['palette', 'Palette']] };
 const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet stays English, and says so
 ---
@@ -44,19 +44,18 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
       <h1 class="ptitle lhost" data-s={post.id} lang={textLang}><span class="sr-only">{d.title}</span><span class="lt" aria-hidden="true" set:html={liveTitle(post.id, d.title, post.fallback ? 'en' : lang)} /></h1>
       {side && <aside class="pside">
         <PostMeta lang={lang} d={d} mins={mins} />
-        {variant === 'b' ? <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} v="side" />
-          : d.figure && <div class="gl gl-side num"><p class="fig"><b>{d.figure[0]}</b> <span>{d.figure[1]}</span></p></div>}
+        {variant === 'b' && <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} v="side" />}
       </aside>}
       <p class="dek" lang={textLang}>{d.dek}</p>
       {/* lens, date and reading time sit in the margin beside the dek on wide screens, one per line; on narrow ones they're one line under it */}
       {!side && <PostMeta lang={lang} d={d} mins={mins} />}
       {/* at a glance: part of the piece's header, in the text column right under the dek at every width */}
-      {!side && <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} cls="atg" />}
+      {variant !== 'b' && <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} cls="atg" />}
       <p class="sr-only">{t.by} <a href={loc('/', lang)} rel="author">{t.name}</a></p>
     </header>
     {Spec && <div class="wide"><Spec lang={lang} /></div>}
     {variant === 'bc'
-      ? <LeadSplit lead={lead ?? d.lead} where={d.title} lang={textLang}><Content /><aside slot="facts" class="pfacts"><Glance lang={lang} glance={d.glance} links={d.links} v="side" /></aside></LeadSplit>
+      ? <LeadSplit lead={lead ?? d.lead} where={d.title} lang={textLang}><Content /></LeadSplit>
       : <div class="prose" data-where={d.title} lang={textLang}><Content /></div>}
     <footer class="pend">
       <p set:html={t.disagree(`<a href="mailto:${EMAIL}?subject=${encodeURIComponent(t.re + d.title)}" data-card="email">`)} />
