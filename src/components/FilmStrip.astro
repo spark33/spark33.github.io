@@ -1,0 +1,156 @@
+---
+// A candidate home hero (2026-12-06), shown against the wall on /lab/hero/: a flat filmstrip of real Baze screens. One
+// screen at a time, as wide as the text column, flat and readable; the next one peeks in from the right and runs off
+// the edge of the screen. The current screen plays its own clip at normal speed (its still is the poster, so it shows at
+// once and is all that reduced motion gets); when the clip ends the strip slides one step, and loops. Pointing at the
+// strip or tabbing into it holds it; pause/play, previous and next sit under it, and phones swipe. Each screen opens the
+// case study it belongs to. The line under it says what the screen is, then Sean's part in it (placeholders until he
+// writes them; nothing here is made up). The screens, their clips, words and links: src/data/film.ts.
+import { isPh } from '../data/site';
+import { FILM, type FilmItem } from '../data/film';
+import { loc, type Lang } from '../i18n';
+import '../styles/film.css';
+interface Props { lang?: Lang; items?: FilmItem[] }
+const { lang = 'en', items = FILM } = Astro.props;
+const UIS = {
+  en: { aria: 'Screens from Baze', slide: (n: number, of: number) => `${n} of ${of}`, pause: 'Pause', play: 'Play', prev: 'Previous screen', next: 'Next screen' },
+  ko: { aria: '베이즈 화면', slide: (n: number, of: number) => `${of}개 중 ${n}번째`, pause: '멈추기', play: '재생하기', prev: '이전 화면', next: '다음 화면' },
+};
+const c = UIS[lang], N = items.length;
+// the first two screens come again after the last, so the step from the last back to the first is one short slide
+const TRACK = [...items, items[0], items[1]];
+---
+<div class="filmstrip" role="region" aria-roledescription="carousel" aria-label={c.aria} data-n={N}>
+  <div class="fview">
+    <ul class="ftrack">
+      {TRACK.map((it, i) => (
+        <li class="fi" data-k={it.key} data-clip={it.clip} aria-roledescription="slide" aria-label={i < N ? c.slide(i + 1, N) : undefined} aria-hidden={i === 0 ? undefined : 'true'} inert={i >= N}>
+          <a class="fs" href={loc(it.href, lang)} tabindex={i === 0 ? undefined : '-1'}>
+            <img src={it.still} width="1080" height="720" alt={i < N ? it.alt[lang] : ''} decoding="async" loading={i < 2 ? 'eager' : 'lazy'} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="fbar">
+    <p class="fcap" aria-live="off">
+      {items.map((it, i) => <span hidden={i !== 0}>{it.caption[lang]} <span class={isPh(it.part[lang]) ? 'ph' : undefined}>{it.part[lang]}</span></span>)}
+    </p>
+    <div class="fctl">
+      <span class="fnum num" aria-hidden="true">1 / {N}</span>
+      <button class="fprev" type="button" aria-label={c.prev}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg></button>
+      <button class="fplay" type="button" aria-label={c.pause} data-pause={c.pause} data-play={c.play}><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ipause" d="M6 4v8M10 4v8" /><path class="iplay" d="M5.5 3.8v8.4L12 8z" /></svg></button>
+      <button class="fnext" type="button" aria-label={c.next}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { T, EASE, RM, everyPage, onLeave } from '../scripts/site';
+  everyPage(() => document.querySelectorAll<HTMLElement>('.filmstrip').forEach((el) => {
+    const track = el.querySelector<HTMLElement>('.ftrack')!, view = el.querySelector<HTMLElement>('.fview')!;
+    const items = [...track.children] as HTMLElement[], N = +el.dataset.n!;
+    const caps = [...el.querySelectorAll<HTMLElement>('.fcap>span')], cap = el.querySelector<HTMLElement>('.fcap')!;
+    const num = el.querySelector<HTMLElement>('.fnum')!, playBtn = el.querySelector<HTMLButtonElement>('.fplay')!;
+    // the strip runs to the right edge of the window; 100vw counts the scrollbar, so take it off
+    const sb = () => document.documentElement.style.setProperty('--sb', `${innerWidth - document.documentElement.clientWidth}px`);
+    sb();
+    let i = 0, on = !RM(), hover = false, focus = false, seen = false, ended = false;
+    let anim: Animation | null = null, fin: (() => void) | null = null, vid: HTMLVideoElement | null = null, tmr = 0;
+    // a slide cut short (a click or a swipe mid-way) lands where it was going before the next one starts
+    const cut = () => { if (!anim) return; anim.onfinish = null; anim.cancel(); anim = null; fin?.(); };
+    const step = () => items[1].offsetLeft - items[0].offsetLeft;
+    const place = (x: number) => { track.style.translate = `${x}px 0`; };
+    // still: paused by hand, off screen or in a background tab (the clip stops too). held: also pointed at or tabbed into
+    // (the clip in front plays on, then waits)
+    const still = () => !on || !seen || document.hidden, held = () => still() || hover || focus;
+    const settle = () => { if (i >= N) { i -= N; place(-i * step()); } };
+    // the screen in front is the only one in the tab order and the only one a screen reader sees
+    const mark = () => {
+      const r = i % N, had = (document.activeElement as HTMLElement | null)?.closest('.fi');
+      items.forEach((li, j) => { if (j >= N) return; if (j === r) li.removeAttribute('aria-hidden'); else li.setAttribute('aria-hidden', 'true'); li.querySelector('a')!.tabIndex = j === r ? 0 : -1; });
+      caps.forEach((s, j) => { s.hidden = j !== r; }); num.textContent = `${r + 1} / ${N}`;
+      // moved from the keyboard while on a screen: focus follows to the one in front (the others are hidden from it)
+      if (had && track.contains(had) && had !== items[r]) items[r].querySelector('a')!.focus({ preventScroll: true });
+    };
+    const drop = (v: HTMLVideoElement | null) => { if (!v) return; v.pause(); v.remove(); };
+    const run = (v: HTMLVideoElement) => v.play().catch((e) => { if (e?.name !== 'AbortError') end(); }); // a pause mid-start isn't the end
+    // play the screen in front: a short beat on its still first, then its clip at normal speed
+    const queue = () => { clearTimeout(tmr); ended = false; if (RM()) return; tmr = window.setTimeout(start, T.reveal); };
+    const start = () => {
+      if (RM() || vid) return;
+      const li = items[i], a = li.querySelector('a')!, clip = li.dataset.clip;
+      if (!clip) { tmr = window.setTimeout(end, 5000); return; } // a screen with no clip yet: its still, for a while
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.poster = a.querySelector('img')!.src; v.src = clip;
+      v.setAttribute('aria-hidden', 'true'); v.addEventListener('ended', end);
+      v.addEventListener('error', () => { clearTimeout(tmr); tmr = window.setTimeout(end, 4000); }); // no clip: the still stays a while instead
+      a.append(v); vid = v; if (still()) return;
+      run(v);
+    };
+    // the clip has ended: hold its last frame a moment, then the next screen comes in, unless something holds the strip
+    const end = () => { ended = true; clearTimeout(tmr); if (!held()) tmr = window.setTimeout(() => { if (!held()) go(i + 1); }, T.reveal * 2); };
+    const go = (n: number, animate = true) => {
+      const s = step(); let from = parseFloat(getComputedStyle(track).translate) || 0;
+      if (anim) { cut(); from = -i * s; }
+      clearTimeout(tmr);
+      if (n < 0) { i += N; n += N; from -= N * s; } // back from the first: start from its copy after the last
+      const old = vid; vid = null; if (old) old.pause();
+      i = n; const to = -i * s; place(to);
+      const done = () => { anim = null; fin = null; drop(old); settle(); mark(); queue(); }; fin = done;
+      if (animate && !RM() && Math.abs(to - from) > .5) { anim = track.animate([{ translate: `${from}px 0` }, { translate: `${to}px 0` }], { duration: T.move, easing: EASE }); anim.onfinish = done; }
+      else done();
+    };
+    // anything that held the strip has let go: carry on where it was
+    const resume = () => {
+      if (still()) { clearTimeout(tmr); vid?.pause(); return; }
+      if (ended) end(); else if (vid) { if (vid.paused) run(vid); } else queue();
+    };
+    const user = () => { cap.setAttribute('aria-live', 'polite'); };
+    el.querySelector('.fprev')!.addEventListener('click', () => { user(); go(i - 1); });
+    el.querySelector('.fnext')!.addEventListener('click', () => { user(); go(i + 1); });
+    const setOn = (v: boolean) => {
+      on = v; const t = v ? playBtn.dataset.pause! : playBtn.dataset.play!; playBtn.setAttribute('aria-label', t); playBtn.classList.toggle('off', !v);
+      cap.setAttribute('aria-live', v ? 'off' : 'polite'); resume();
+    };
+    playBtn.addEventListener('click', () => setOn(!on));
+    if (RM()) playBtn.hidden = true;
+    // pointing at it or tabbing into it holds it; the clip in front finishes, then waits
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; } });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; resume(); } });
+    el.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) focus = true; });
+    el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget as Node)) { focus = false; resume(); } });
+    el.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); user(); go(i + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    // the screen peeking in from the right comes forward when clicked, instead of leaving the page
+    let dragged = false;
+    track.addEventListener('click', (e) => {
+      const li = (e.target as HTMLElement).closest<HTMLElement>('.fi'); if (!li) return;
+      if (dragged) { e.preventDefault(); dragged = false; return; }
+      const j = items.indexOf(li); if (j !== i) { e.preventDefault(); user(); go(j); }
+    }, true);
+    // phones: swipe. The strip follows the finger, then settles on the nearer screen
+    let x0 = 0, y0 = 0, base = 0, pid = -1, drag = false;
+    view.addEventListener('pointerdown', (e) => { dragged = false; if (e.pointerType === 'mouse') return; pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; drag = false; });
+    view.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== pid) return; const dx = e.clientX - x0;
+      if (!drag) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - y0)) return;
+        drag = dragged = true; cut(); clearTimeout(tmr);
+        if (i === 0) i = N; // so the last screen is there to pull in from the left
+        base = -i * step(); view.setPointerCapture(pid);
+      }
+      place(base + dx);
+    });
+    const lift = (e: PointerEvent) => {
+      if (e.pointerId !== pid) return; pid = -1; if (!drag) return; drag = false;
+      const dx = e.type === 'pointercancel' ? 0 : e.clientX - x0; user(); go(dx < -40 ? i + 1 : dx > 40 ? i - 1 : i);
+    };
+    view.addEventListener('pointerup', lift); view.addEventListener('pointercancel', lift);
+    // off screen, or the tab in the background: hold
+    const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !anim && !drag) place(-i * step()); resume(); }, { threshold: .4 }); io.observe(el);
+    const vis = () => resume(); document.addEventListener('visibilitychange', vis);
+    const rs = () => { sb(); if (!anim) place(-i * step()); }; addEventListener('resize', rs);
+    mark(); queue();
+    onLeave(() => { clearTimeout(tmr); anim?.cancel(); drop(vid); io.disconnect(); document.removeEventListener('visibilitychange', vis); removeEventListener('resize', rs); });
+  }));
+</script>

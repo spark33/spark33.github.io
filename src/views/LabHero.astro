@@ -1,0 +1,60 @@
+---
+// Workbench, not part of the site: the top of the home page (the hello, then the hero) with the hero two ways, so Sean
+// can compare them in place. Wall: the hero as it ships (WorkReel.astro), bleeding off the right edge as on the home
+// page. Filmstrip: the candidate (FilmStrip.astro). The switch at the bottom right flips between
+// them, and #wall / #film in the address keeps the pick. Once Sean picks, the switch and this page go. Gated and
+// noindex like every page, and not in the sitemap or any list. EN /lab/hero/, KO /ko/lab/hero/.
+import Base from '../layouts/Base.astro';
+import WorkReel from '../components/WorkReel.astro';
+import FilmStrip from '../components/FilmStrip.astro';
+import { LINKS } from '../data/site';
+import { UI, loc, type Lang } from '../i18n';
+import '../styles/lab-hero.css';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const ext = 'target="_blank" rel="noopener"';
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+// the hello exactly as on the home page (src/views/Home.astro)
+const hi = fill(t.hi, { greet: `<span data-greet>${t.greet.default}</span><script>window.spGreet&&spGreet()</script>`, ml: `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">${t.mindlogic}</a>`, now: '<span class="now num" data-seoul-now></span>' });
+const more1 = fill(t.more1, { baze: `<a href="${LINKS.baze}" ${ext} data-card="baze">${t.baze}</a>` });
+const more2 = t.more2(`<a href="${loc('/', lang)}#writing" data-card="writing">`);
+const SW = lang === 'ko' ? { aria: '히어로 비교', wall: '벽', film: '필름스트립' } : { aria: 'Compare heroes', wall: 'Wall', film: 'Filmstrip' };
+---
+<Base lang={lang} page="lab" title={`Hero · Lab`} description="The home hero, two ways." noindex>
+  <h1 class="sr-only">{t.h1}</h1>
+  <section class="lede-wrap labhero">
+    <div class="lede">
+      <p set:html={hi} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
+      <p class="more" set:html={more1 + ' ' + more2} />
+    </div>
+    <figure class="hero" data-mode="wall" hidden>
+      <a class="hlead" href={loc('/work/baze/', lang)}>{t.hero[1]}<span aria-hidden="true"> →</span></a>
+      <WorkReel lang={lang} />
+      <figcaption>{t.hero[0]}</figcaption>
+    </figure>
+    <figure class="hero" data-mode="film">
+      <a class="hlead" href={loc('/work/baze/', lang)}>{t.hero[1]}<span aria-hidden="true"> →</span></a>
+      <FilmStrip lang={lang} />
+    </figure>
+  </section>
+  <div class="labsw" role="group" aria-label={SW.aria}>
+    <button type="button" data-mode="wall" aria-pressed="false">{SW.wall}</button>
+    <button type="button" data-mode="film" aria-pressed="true">{SW.film}</button>
+  </div>
+</Base>
+
+<script>
+  import { everyPage } from '../scripts/site';
+  everyPage(() => {
+    const figs = [...document.querySelectorAll<HTMLElement>('.labhero .hero')], btns = [...document.querySelectorAll<HTMLButtonElement>('.labsw button')];
+    if (!btns.length) return;
+    const set = (m: string) => {
+      figs.forEach((f) => { f.hidden = f.dataset.mode !== m; });
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+      history.replaceState(history.state, '', location.pathname + location.search + '#' + m);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.mode!)));
+    set(location.hash === '#wall' ? 'wall' : 'film');
+  });
+</script>

@@ -1,0 +1,28 @@
+/* the filmstrip hero (FilmStrip.astro, a candidate on /lab/hero/): one flat screen at a time, on the text column, the
+   next one peeking in from the right and running off the window's edge (the scrollbar left out: --sb, set by the
+   script). A screen is as wide as the text column, but no taller than the wall (clamp(440px,34vw,620px)), so the
+   caption and the controls fit on the first screen of a 1440x900 laptop: 735px wide there, the full 952 from ~1870.
+   The strip moves by `translate` on the track; the slide itself is the move token (T.move, EASE in site.ts). */
+.filmstrip{container-type:inline-size;--fgap:var(--s-24);--iw:min(100cqw,clamp(440px,34vw,620px) * 1.5)}
+.fview{width:calc(100vw - var(--sb,0px) - var(--gut) - var(--rail));overflow:hidden;touch-action:pan-y}
+@media (min-width:901px){body:has(.filmstrip){overflow-x:clip}} /* until the script has measured the scrollbar */
+.ftrack{list-style:none;display:flex;gap:var(--fgap);width:max-content}
+.fi{width:var(--iw);flex-shrink:0}
+.fs{display:block;position:relative;border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;background:var(--bg);filter:var(--vid);-webkit-user-drag:none;user-select:none}
+.fs img,.fs video{display:block;width:100%;height:auto;aspect-ratio:3/2;-webkit-user-drag:none}
+.fs video{position:absolute;inset:0;height:100%;object-fit:cover}
+.fs:focus-visible{outline-offset:-3px}
+/* under it: what the screen is and Sean's part on the left; where you are, back, pause and on, small, on the right */
+.fbar{width:var(--iw);display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-24);margin-top:var(--s-12)}
+.fcap{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--soft);padding-top:var(--s-4);text-wrap:pretty}
+.fctl{display:flex;align-items:center;flex-shrink:0;color:var(--faint);margin-right:calc(var(--s-8) * -1)}
+.fnum{font-size:var(--t-sm);line-height:var(--lh-solid);margin-right:var(--s-8)}
+.fctl button{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--faint);transition:color var(--t-press) var(--ease-out)}
+.fctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.fctl button[hidden]{display:none}
+.fplay .iplay,.fplay.off .ipause{display:none}
+.fplay.off .iplay{display:inline}
+@media (hover:hover) and (pointer:fine){.fctl button:hover{color:var(--fg)}.hero:has(.filmstrip .fview:hover) .hlead{text-decoration-color:currentColor}}
+.fctl button:active{color:var(--fg)}
+/* phones: the column is the screen less its margins, so each screen is a little narrower to let the next one show */
+@media (max-width:900px){.filmstrip{--fgap:var(--s-12);--iw:calc(100cqw - var(--s-32))}.fview{width:calc(100% + var(--s-20))}}

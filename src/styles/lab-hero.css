@@ -1,0 +1,5 @@
+/* /lab/hero/ only (src/views/LabHero.astro): the Wall | Filmstrip switch, bottom right. The one you're on takes the accent */
+.labsw{position:fixed;right:var(--s-16);bottom:var(--s-16);z-index:60;display:flex;align-items:center;gap:var(--s-4);padding:var(--s-4) var(--s-8);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-pill);box-shadow:0 6px 24px rgba(var(--shade),.08);font-size:var(--t-sm);line-height:var(--lh-ui)}
+.labsw button{color:var(--faint);padding:2px var(--s-8);transition:color var(--t-press) var(--ease-out)}
+.labsw button[aria-pressed=true]{color:var(--acc)}
+@media (hover:hover) and (pointer:fine){.labsw button:hover{color:var(--fg)}}
