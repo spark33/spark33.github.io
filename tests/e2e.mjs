@@ -313,7 +313,7 @@ for (const w of [1440, 1920]) {
   await p.click(btn); await sleep(200); await p.click(btn); await sleep(1800);
   ok('copy: label comes back after a double click', (await p.$eval(btn, (e) => e.textContent)) === label, await p.$eval(btn, (e) => e.textContent));
   // hover cards
-  for (const sel of ['.lede a[data-card="mindlogic"]', '.lede a[data-card="baze"]', '.lede a[data-card="writing"]', 'table.index a[data-card="mongodb"]', 'table.index a[data-card="deloitte"]', '.rail .me', '#moon']) {
+  for (const sel of ['.lede a[data-card="mindlogic"]', '.lede a[data-card="baze"]', 'table.index a[data-card="mongodb"]', 'table.index a[data-card="deloitte"]', '.rail .me', '#moon']) {
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(150);
     await p.mouse.move(2, 2); await sleep(400);
     await p.hover(sel); await sleep(700);
@@ -322,22 +322,7 @@ for (const w of [1440, 1920]) {
   }
   await p.mouse.move(2, 2); await sleep(500);
   ok('card closes when the pointer leaves', !(await p.evaluate(() => document.querySelector('#card').classList.contains('on'))));
-  // move from link into a rich card and click inside it (writing list)
-  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await sleep(200);
-  await p.hover('.lede a[data-card="writing"]'); await sleep(700);
-  const cr = await p.evaluate(() => { const a = document.querySelector('#card .cl a'); const r = a.getBoundingClientRect(); return [r.x + 5, r.y + r.height / 2]; });
-  await p.mouse.move(cr[0], cr[1], { steps: 8 }); await sleep(300);
-  ok('rich card stays open while you move into it', await p.evaluate(() => document.querySelector('#card').classList.contains('on')));
-  await p.mouse.click(cr[0], cr[1]); await sleep(1000);
-  ok('clicking a piece in the card opens it', /\/writing\//.test(p.url()), p.url());
-  // read part of it: back home, its card shows how far you got, as a moon
-  const slug = new URL(p.url()).pathname.split('/')[2];
-  await p.evaluate(() => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * .5, behavior: 'instant' })); await sleep(900);
-  await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  await p.mouse.move(2, 2); await p.hover('.lede a[data-card="writing"]'); await sleep(700);
-  const rd = await p.evaluate((s) => ({ saved: JSON.parse(localStorage.getItem('sp-read') || '{}')[s], lit: !!document.querySelector(`#card a[href$="/writing/${s}/"] .mi path`), unlit: [...document.querySelectorAll('#card .wl a')].filter((a) => !a.querySelector('.mi path')).length }), slug);
-  ok('cards: reading progress is kept and shown as a moon', rd.saved > .3 && rd.saved < .8 && rd.lit && rd.unlit >= 1, JSON.stringify(rd));
-  await p.mouse.move(2, 2); await sleep(400);
+  // (the writing card and its reading moons hung off the hello's writing link, cut 2026-12-06 with that link)
   await p.evaluate(() => document.querySelector('.rail button.copy').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.hover('.rail button.copy'); await sleep(700);
   const em = await p.evaluate(() => document.querySelector('#card').textContent);
   ok('cards: the email card says what time it is in Seoul', /in Seoul, (so|and)/.test(em), em.slice(0, 120));
@@ -439,11 +424,11 @@ for (const w of [1440, 1920]) {
   ok('moonrise only once per visit', !(await p.evaluate(() => document.documentElement.classList.contains('intro'))));
   const p2 = await mk({ intro: true });
   await p2.goto(B + '/', { waitUntil: 'domcontentloaded' }); await sleep(300);
-  const lk = await p2.evaluate(() => { const r = document.querySelector('.lede a[href="#writing"]').getBoundingClientRect(); return [r.x + 5, r.y + 5]; });
+  const lk = await p2.evaluate(() => { const r = document.querySelector('.hlead').getBoundingClientRect(); return [r.x + 5, r.y + 5]; });
   await p2.mouse.click(lk[0], lk[1]); await sleep(500);
   const s2 = await p2.evaluate(() => ({ cls: document.documentElement.className, vis: getComputedStyle(document.querySelector('.lede>p')).opacity, url: location.href, y: scrollY }));
   ok('moonrise: a click skips straight to the page', !/intro/.test(s2.cls) && s2.vis === '1', JSON.stringify(s2));
-  ok('moonrise: the skipping click does not also press the invisible link under it', !s2.url.includes('#') && s2.y === 0, JSON.stringify(s2));
+  ok('moonrise: the skipping click does not also press the invisible link under it', !s2.url.includes('/work/') && s2.y === 0, JSON.stringify(s2));
   await p.close(); await p2.close();
 }
 
@@ -532,10 +517,10 @@ for (const w of [1440, 1920]) {
   // Korean pages navigate softly among themselves, cards and labels in Korean
   await p.evaluate(() => document.querySelector('a.back').click()); await sleep(1200);
   ok('ko: ← 글 goes to /ko/#writing', new URL(p.url()).pathname === '/ko/', p.url());
-  await p.evaluate(() => document.querySelector('.lede a[data-card="writing"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
-  await p.mouse.move(2, 2); await sleep(300); await p.hover('.lede a[data-card="writing"]'); await sleep(700);
-  const card = await p.evaluate(() => ({ t: document.querySelector('#card').textContent, links: [...document.querySelectorAll('#card a')].map((a) => a.pathname) }));
-  ok('ko: hover card is Korean and links stay in Korean', /[가-힣]/.test(card.t) && card.links.length > 0 && card.links.every((l) => l.startsWith('/ko/')), JSON.stringify(card));
+  await p.evaluate(() => document.querySelector('.lede a[data-card="baze"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
+  await p.mouse.move(2, 2); await sleep(300); await p.hover('.lede a[data-card="baze"]'); await sleep(700);
+  const card = await p.evaluate(() => ({ t: document.querySelector('#card').textContent, links: [...document.querySelectorAll('#card a')].filter((a) => a.origin === location.origin).map((a) => a.pathname) }));
+  ok('ko: hover card is Korean and links stay in Korean', /[가-힣]/.test(card.t) && card.links.every((l) => l.startsWith('/ko/')), JSON.stringify(card));
   await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }), p.click('.rail .lang a')]);
   ok('EN switches back to English', new URL(p.url()).pathname === '/' && (await p.evaluate(() => document.documentElement.lang)) === 'en', p.url());
   // phones: the switch sits in the top bar and is tappable

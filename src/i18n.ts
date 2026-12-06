@@ -28,12 +28,14 @@ export const UI = {
     switchTo: 'Read in English', // feedforward on the EN link (shown on Korean pages)
     built: (d: string) => `Built by hand in Seoul. Last updated ${d}.`,
     // home
-    hi: '{greet} I lead product at {ml} in Seoul, where it\'s {now}.',
+    hi: '{greet} I lead product for {baze} at {ml} in Seoul, and I build a lot of its frontend myself. Baze puts 80+ AI models in one account.',
+    // the Seoul clock sits in the meta column beside the hello (phones: under the intro)
+    clock: '{now} in Seoul',
     // Greeting POC: the first sentence follows where the visit came from (Base.astro). {name} is from ?for=.
     greet: { default: "Hi, I'm Sean.", for: "Hi, {name} team. I'm Sean.", linkedin: "Hi, and welcome over from LinkedIn. I'm Sean.",
       hiring: "Hi, thanks for reading past the résumé. I'm Sean.", github: "Hi, and welcome over from GitHub. I'm Sean." },
-    more1: 'I work on {baze}: one account for 80+ AI models, used at more than 100 universities. I still write a lot of its frontend.',
-    more2: (a: string) => `I think AI products now have two users, the person and the agent working for them, and ${a}I write about designing for both</a>.`,
+    // the bet behind Baze (Sean, 2026-12-06); 120,000 = the Ministry of Education's AI 온이음 program (MTN, 2026-09-03), $4 ≈ ₩5,900
+    more: 'The best model keeps changing, and most people can’t pay for all of them. So we give them one place with every model: 100+ universities, 120,000 high schoolers through {prog}a\u00a0Ministry of Education program</a>, and anyone else for about $4 a month.',
     writing: ['Writing', 'What I keep noticing about building AI products. Five drafts so far.'],
     worked: ['Where I\'ve worked', 'Newest first: Seoul, New York, Chicago, then school in Pittsburgh.'],
     th: ['Company', 'Role', 'What I did', 'Years'],
@@ -92,11 +94,11 @@ export const UI = {
     toTop: '맨 위로', theme: '테마 바꾸기', langNav: '언어', toc: '목차',
     switchTo: '한국어로 보기', // feedforward on the 한 link (shown on English pages)
     built: (d: string) => `서울에서 손수 만들었어요. 마지막 수정 ${d}.`,
-    hi: '{greet} 서울\u00a0{ml}에서 프로덕트 리드로 일해요. 여기는 지금 {now}이에요.',
+    hi: '{greet} 서울\u00a0{ml}에서 {baze} 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요. 베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요.',
+    clock: '서울 {now}',
     greet: { default: '안녕하세요, 박상현이에요.', for: '{name} 팀 여러분, 안녕하세요. 박상현이에요.', linkedin: '안녕하세요, LinkedIn 보고 오셨군요. 박상현이에요.',
       hiring: '이력서만 보지 않고 여기까지 와 주셔서 고마워요. 박상현이에요.', github: '안녕하세요, GitHub 보고 오셨군요. 박상현이에요.' },
-    more1: '{baze}를 맡고 있어요. 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요. 지금 100곳 넘는 대학이 도입했어요. 프론트엔드 코드도 아직 직접 많이 짜요.',
-    more2: (a: string) => `요즘 AI 제품에는 사용자가 둘이라고 생각해요. 사람, 그리고 그 사람을 대신해 일하는 에이전트요. ${a}이\u00a0둘을 위한 설계 이야기를 써요</a>.`,
+    more: '제일 좋은 모델은 계속 바뀌는데, 모델마다 따로 구독할 수 있는 사람은 많지 않아요. 그래서 모든 모델을 한곳에 모았어요. 100곳 넘는 대학에서, 교육부·한국장학재단의 {prog}AI\u00a0온이음</a> 사업으로 고등학생 12만 명이 쓰고 있고, 개인도 월 5,900원이면 쓸 수 있어요.',
     writing: ['글', 'AI 제품을 만들면서 자꾸 눈에 들어온 것들. 아직은 초고 다섯 편.'],
     worked: ['일해 온 곳', '최신순. 서울, 뉴욕, 시카고, 그리고 대학을 다닌 피츠버그.'],
     th: ['회사', '역할', '한 일', '기간'],

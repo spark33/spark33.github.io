@@ -18,16 +18,19 @@ await assertReady(); // going live fails while anything shown is still a placeho
 const ext = 'target="_blank" rel="noopener"';
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
 // the time fills in before first paint (inline script below), so the line doesn't rewrap once site.ts runs
-const hi = fill(t.hi, { greet: `<span data-greet>${t.greet.default}</span><script>window.spGreet&&spGreet()</script>`, ml: `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">${t.mindlogic}</a>`, now: '<span class="now num" data-seoul-now></span>' });
-const more1 = fill(t.more1, { baze: `<a href="${LINKS.baze}" ${ext} data-card="baze">${t.baze}</a>` });
-const more2 = t.more2('<a href="#writing" data-card="writing">');
+const baze = `<a href="${LINKS.baze}" ${ext} data-card="baze">${t.baze}</a>`;
+const hi = fill(t.hi, { greet: `<span data-greet>${t.greet.default}</span><script>window.spGreet&&spGreet()</script>`, ml: `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">${t.mindlogic}</a>`, baze });
+const more = fill(t.more, { prog: `<a href="${LINKS.onieum}" ${ext}>` });
+const clock = fill(t.clock, { now: '<span class="now num" data-seoul-now></span>' });
 ---
 <Base lang={lang} page="home" type="profile" jsonLd={homeLd(posts, lang)}>
   <h1 class="sr-only">{t.h1}</h1>
   <section class="lede-wrap">
     <div class="lede">
-      <p set:html={hi} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
-      <p class="more" set:html={more1 + ' ' + more2} />
+      <p set:html={hi} />
+      <p class="more" set:html={more} />
+      {/* the time is a side note to the hello: meta column on desktop, a small line under the intro on phones */}
+      <p class="lmeta num" set:html={clock} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
     </div>
     {/* the hero: an animated visual made of real Baze screens and facts already on the site (WorkReel.astro).
         The line above it is the way in to the case study; clicking the wall follows the same link. */}

@@ -42,6 +42,8 @@ export const siteDescription = (lang: 'en' | 'ko' = 'en') => (lang === 'ko' ? SI
 export const LINKS = {
   mindlogic: 'https://mindlogic.ai',
   baze: 'https://baze.co',
+  // the Ministry of Education / 한국장학재단 AI 온이음 contract: 120,000 high schoolers (MTN, 2026-09-03)
+  onieum: 'https://news.mtn.co.kr/news-detail/2026090316001994138',
 };
 
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is the short version for the hover card.

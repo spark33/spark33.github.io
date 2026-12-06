@@ -108,6 +108,8 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .lede{font-size:var(--t-xl);line-height:var(--lh-heading)}
 .lede p.more{font-size:var(--t-lg);line-height:var(--lh-ui);color:var(--soft);margin-top:.7em;max-width:30em}
 .now{color:var(--fg)}
+/* the Seoul clock beside the hello: meta type, faint like every other meta line */
+.lede>p.lmeta{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint);margin-top:var(--s-12)}.lmeta .now{color:inherit}
 
 
 .index{width:100%;border-collapse:collapse;font-size:var(--t-md);margin-bottom:var(--s-24)}
@@ -755,8 +757,10 @@ html.intro.inked :is(.rail .mast,.rail .where,.rail .bottom,.lede>p,.hero,main>:
   .lede,.livel a,.aboutin,.aboutin.nophoto,.colophon{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap)}
   .lede-wrap{max-width:none;padding-bottom:0}
   .lede>p{grid-column:1/9}
+  /* the clock sits in the meta column on the hello's first baseline */
+  .lede>p.lmeta{grid-column:var(--mc)/13;grid-row:1;align-self:baseline;margin-top:0;white-space:nowrap}
   /* the hello is the one statement on the page and the titles are a list: 32 vs 24 (1.33x), so they never read as the same level */
-  .lede>p:first-child{font-size:var(--t-2xl);line-height:var(--lh-heading);letter-spacing:-.008em}
+  .lede>p:first-child{font-size:var(--t-2xl);line-height:var(--lh-heading);letter-spacing:-.008em;align-self:baseline}
   .lede p.more{max-width:none;font-size:var(--t-md);margin-top:.9em}
   .takes,[data-page=home] #work,.about{margin-top:var(--s-120)}
   .takes{margin-bottom:0;padding:0}
