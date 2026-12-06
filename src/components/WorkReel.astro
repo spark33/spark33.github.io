@@ -75,8 +75,11 @@ const ROWS: K[][] = [
       v.addEventListener('canplay', () => { v.playbackRate = .5; v.play().then(() => v.classList.add('on'), done); }, { once: true });
       v.addEventListener('ended', done); v.addEventListener('error', done); setTimeout(done, 14000);
     };
+    // the wall runs to the screen's right edge (global.css); --sb keeps it clear of a scrollbar that takes up room
+    const sb = () => el.style.setProperty('--sb', `${innerWidth - document.documentElement.clientWidth}px`), ro = new ResizeObserver(sb);
+    ro.observe(document.documentElement);
     const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: .3 }); io.observe(el);
     const first = window.setTimeout(playOne, 1200), timer = window.setInterval(playOne, 4200);
-    onLeave(() => { cancelAnimationFrame(raf); clearTimeout(first); clearInterval(timer); io.disconnect(); });
+    onLeave(() => { cancelAnimationFrame(raf); clearTimeout(first); clearInterval(timer); io.disconnect(); ro.disconnect(); });
   }));
 </script>

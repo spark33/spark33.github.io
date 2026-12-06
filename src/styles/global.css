@@ -346,6 +346,14 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 @keyframes drift{to{translate:-50% 0}}
 /* desktop: two rows of big screens, so one can be read (Sean picked it, 2026-12-01); phones keep all three rows, small */
 @media (min-width:901px){.rrow.r2{display:none}}
+/* desktop: the wall bleeds off the right edge of the screen (Sean, 2026-12-06: boxed in the text column it read like an
+   embedded video). Its left edge stays on the text, the right edge loses its frame, and it's a set height, not 16:9.
+   It doesn't go under the rail, which is fixed and would sit on top of it. --sb is the scrollbar's width (WorkReel.astro
+   sets it), so the wall ends at the scrollbar, not under it; until the script runs, the page clips what pokes under it. */
+@media (min-width:901px){
+  body:has(.hero .reel){overflow-x:clip}
+  .hero .reel{width:calc(100vw - var(--sb,0px) - var(--gut) - var(--rail));aspect-ratio:auto;height:clamp(440px,34vw,620px);border-right:0;border-radius:var(--r-md) 0 0 var(--r-md)}
+}
 @media (max-width:900px){.reel{aspect-ratio:4/3}.rc{width:520px}.rwall,.rrow{gap:var(--s-32)}.rrow{padding-right:var(--s-32)}}
 .cs .body figcaption{font-size:var(--t-sm);color:var(--faint);margin-top:var(--s-8)}
 .cs .tldr{border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);padding:var(--s-12) 0 var(--s-16);margin-bottom:var(--s-48);font-size:var(--t-lg)}
