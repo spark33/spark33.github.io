@@ -15,18 +15,20 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const ext = 'target="_blank" rel="noopener"';
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
-// the hello exactly as on the home page (src/views/Home.astro)
-const hi = fill(t.hi, { greet: `<span data-greet>${t.greet.default}</span><script>window.spGreet&&spGreet()</script>`, ml: `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">${t.mindlogic}</a>`, now: '<span class="now num" data-seoul-now></span>' });
-const more1 = fill(t.more1, { baze: `<a href="${LINKS.baze}" ${ext} data-card="baze">${t.baze}</a>` });
-const more2 = t.more2(`<a href="${loc('/', lang)}#writing" data-card="writing">`);
+// the hello exactly as on the home page (src/views/Home.astro); keep the two in step
+const baze = `<a href="${LINKS.baze}" ${ext} data-card="baze">${t.baze}</a>`;
+const hi = fill(t.hi, { greet: `<span data-greet>${t.greet.default}</span><script>window.spGreet&&spGreet()</script>`, ml: `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">${t.mindlogic}</a>`, baze });
+const more = fill(t.more, { prog: `<a href="${LINKS.onieum}" ${ext}>` });
+const clock = fill(t.clock, { now: '<span class="now num" data-seoul-now></span>' });
 const SW = lang === 'ko' ? { aria: '히어로 비교', wall: '벽', film: '필름스트립' } : { aria: 'Compare heroes', wall: 'Wall', film: 'Filmstrip' };
 ---
 <Base lang={lang} page="lab" title={`Hero · Lab`} description="The home hero, two ways." noindex>
   <h1 class="sr-only">{t.h1}</h1>
   <section class="lede-wrap labhero">
     <div class="lede">
-      <p set:html={hi} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
-      <p class="more" set:html={more1 + ' ' + more2} />
+      <p set:html={hi} />
+      <p class="more" set:html={more} />
+      <p class="lmeta num" set:html={clock} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
     </div>
     <figure class="hero" data-mode="wall" hidden>
       <a class="hlead" href={loc('/work/baze/', lang)}>{t.hero[1]}<span aria-hidden="true"> →</span></a>
