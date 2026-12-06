@@ -1,7 +1,8 @@
 /* the filmstrip hero (FilmStrip.astro, a candidate on /lab/hero/): one flat screen at a time, on the text column, the
    next one peeking in from the right and running off the window's edge (the scrollbar left out: --sb, set by the
    script). A screen is as wide as the text column, but no taller than the wall (clamp(440px,34vw,620px)), so the
-   caption and the controls fit on the first screen of a 1440x900 laptop: 735px wide there, the full 952 from ~1870.
+   strip takes the wall's room and its caption and controls stay close to the first screen: 735px wide at 1440, the
+   full 952 from ~1870.
    The strip moves by `translate` on the track; the slide itself is the move token (T.move, EASE in site.ts). */
 .filmstrip{container-type:inline-size;--fgap:var(--s-24);--iw:min(100cqw,clamp(440px,34vw,620px) * 1.5)}
 .fview{width:calc(100vw - var(--sb,0px) - var(--gut) - var(--rail));overflow:hidden;touch-action:pan-y}
