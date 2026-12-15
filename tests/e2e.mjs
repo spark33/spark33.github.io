@@ -8,8 +8,8 @@ const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome
 let fails = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : '')); };
 const errors = []; let phase = '';
-async function mk({ w = 1440, h = 900, mobile = false, theme = null, reduced = false, key = true, intro = false } = {}) {
-  const p = await browser.newPage();
+async function mk({ w = 1440, h = 900, mobile = false, theme = null, reduced = false, key = true, intro = false, ctx = null } = {}) {
+  const p = await (ctx || browser).newPage();
   await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 });
   if (reduced) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   p.on('pageerror', (e) => errors.push(`[${w}] {${phase}} pageerror ${p.url()}: ${e.message} ${(e.stack||'').split('\n').slice(0,4).join(' / ')}`));
@@ -855,6 +855,74 @@ for (const w of [1440, 1920]) {
     ok('lab hero /ko/: Korean captions, alt text and controls; screens open the Korean case study', k.href === '/ko/work/baze/' && /[가-힣]/.test(k.cap) && /[가-힣]/.test(k.alt) && /[가-힣]/.test(k.btn), JSON.stringify(k));
     await p.screenshot({ path: '../out/shots/lab-hero-film-ko-1440.png' });
     await p.close(); }
+}
+
+// ── resume (2026-12-15): /resume/ (engineering) and /resume/pm/ open for anyone with the link, no preview key, no
+// moonrise; noindex; one column with standard headings; each has its own PDF; nothing on the site links to them
+{ phase = 'resume';
+  const RES = [
+    { path: '/resume/', pdf: '/resume/sean-park-resume.pdf', line: 'Frontend lead for AI products', not: '6-business-day release cycle' },
+    { path: '/resume/pm/', pdf: '/resume/pm/sean-park-resume-pm.pdf', line: 'Product and frontend lead for a multi-LLM AI platform', not: '290 TypeScript errors' },
+  ];
+  const ctx = await browser.createBrowserContext(); // a visitor without the key
+  for (const r of RES) {
+    for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
+      for (const theme of ['light', 'dark']) {
+        const p = await mk({ w, h, mobile, theme, key: false, intro: true, ctx });
+        await p.goto(B + r.path, { waitUntil: 'networkidle0' }); await sleep(400);
+        const s = await p.evaluate(() => ({ url: location.pathname, vis: getComputedStyle(document.body).visibility, cls: document.documentElement.className,
+          loader: !!document.querySelector('.loader,.rail,.colophon'), theme: document.documentElement.dataset.theme,
+          bg: getComputedStyle(document.documentElement).backgroundColor }));
+        ok(`resume ${r.path} ${w} ${theme}: opens without the preview key, no moonrise, no rail or footer`, s.url === r.path && s.vis === 'visible' && !/gated|intro/.test(s.cls) && !s.loader, JSON.stringify(s));
+        ok(`resume ${r.path} ${w} ${theme}: follows the theme`, s.theme === theme && (theme === 'dark' ? s.bg === 'rgb(18, 17, 15)' : s.bg === 'rgb(238, 234, 223)'), JSON.stringify(s));
+        const a = await p.evaluate(audit);
+        ok(`resume ${r.path} ${w} ${theme}: no horizontal overflow`, a.sw <= a.W + 1 && a.n === 0, `sw=${a.sw} W=${a.W} ${a.over.join(' | ')}`);
+        // dates: on desktop each sits on its row's right edge, on the name's baseline; on phones under the name
+        const d = await p.evaluate(() => [...document.querySelectorAll('.cv h3')].map((h) => {
+          // a zero-size inline-block sits on its line's baseline, so its top is the baseline
+          const base = (el) => { const m = document.createElement('i'); m.style.cssText = 'display:inline-block;width:0;height:0'; el.prepend(m); const y = m.getBoundingClientRect().top; m.remove(); return y; };
+          const b = h.querySelector('.org b'), w = h.querySelector('.when'), o = b.getBoundingClientRect(), t = w.getBoundingClientRect(), c = document.querySelector('.cv-sec').getBoundingClientRect();
+          return { right: Math.round(c.right - t.right), dy: Math.round((base(w) - base(b)) * 10) / 10, under: t.top >= o.bottom - 1, left: Math.round(t.left - c.left) }; }));
+        ok(`resume ${r.path} ${w} ${theme}: dates line up`, d.length === 4 && d.every((x) => w > 640 ? x.right === 0 && Math.abs(x.dy) <= 0.5 : x.under && x.left === 0), JSON.stringify(d));
+        await p.screenshot({ path: `../out/shots/resume${r.path.replace(/\W+/g, '_')}${w}-${theme}.png`, fullPage: true });
+        await p.close();
+      }
+    }
+    const p = await mk({ key: false, ctx });
+    await p.goto(B + r.path, { waitUntil: 'networkidle0' });
+    const m = await p.evaluate(() => ({ robots: [...document.querySelectorAll('meta[name=robots]')].map((x) => x.content), h1: [...document.querySelectorAll('h1')].map((x) => x.textContent),
+      h2: [...document.querySelectorAll('h2')].map((x) => x.textContent), line: document.querySelector('.cv-line').textContent, text: document.querySelector('main').innerText,
+      links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')), dl: document.querySelector('a.cv-dl')?.getAttribute('href'), dlName: document.querySelector('a.cv-dl')?.getAttribute('download'),
+      imgs: document.querySelectorAll('main img, main svg, main canvas').length }));
+    ok(`resume ${r.path}: noindex`, m.robots.length === 1 && m.robots[0] === 'noindex', JSON.stringify(m.robots));
+    ok(`resume ${r.path}: one h1 and the standard headings, real text, no images`, m.h1.join() === 'Sean Park' && m.h2.join() === 'Experience,Education,Skills' && m.line.startsWith(r.line) && m.imgs === 0, JSON.stringify({ h1: m.h1, h2: m.h2, line: m.line, imgs: m.imgs }));
+    ok(`resume ${r.path}: only its own version`, !m.text.includes(r.not) && !m.links.some((h) => /^\/resume\/(pm\/)?$/.test(h)), JSON.stringify(m.links));
+    ok(`resume ${r.path}: links shown as plain text`, ['seanpark1107@gmail.com', 'seanpark.page', 'github.com/spark33', 'linkedin.com/in/spark6'].every((t) => m.text.includes(t)));
+    const res = await fetch(B + m.dl), buf = Buffer.from(await res.arrayBuffer());
+    ok(`resume ${r.path}: Download PDF points at its PDF, which is there`, m.dl === r.pdf && !!m.dlName && res.status === 200 && buf.subarray(0, 5).toString() === '%PDF-', `${m.dl} ${res.status} ${buf.length}B`);
+    // print: the button and any chrome are gone, and it's light even for a dark-mode visitor
+    await p.evaluate(() => { localStorage.setItem('theme', 'dark'); }); await p.reload({ waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
+    const pr = await p.evaluate(() => ({ btn: getComputedStyle(document.querySelector('.cv-dl')).display, bg: getComputedStyle(document.documentElement).backgroundColor, fg: getComputedStyle(document.querySelector('.cv h1')).color }));
+    ok(`resume ${r.path}: print hides the button and prints light`, pr.btn === 'none' && pr.bg === 'rgb(255, 255, 255)' && pr.fg === 'rgb(27, 26, 23)', JSON.stringify(pr));
+    const pdf = await p.pdf({ format: 'letter', preferCSSPageSize: true, printBackground: false });
+    const pages = (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    ok(`resume ${r.path}: prints on one page`, pages === 1, `pages=${pages}`);
+    await p.evaluate(() => localStorage.removeItem('theme'));
+    await p.close();
+  }
+  await ctx.close();
+  // not linked from anywhere, and kept out of the sitemap, the feed and llms.txt
+  const linked = [];
+  for (const path of [...PAGES, '/under-construction/']) { const html = await (await fetch(B + path)).text(); if (/href="[^"]*\/resume\//.test(html)) linked.push(path); }
+  ok('resume: no page on the site links to it', linked.length === 0, linked.join(', '));
+  const feeds = [];
+  for (const ep of ['/sitemap.xml', '/rss.xml', '/llms.txt', '/llms-full.txt']) if ((await (await fetch(B + ep)).text()).includes('/resume')) feeds.push(ep);
+  ok('resume: not in the sitemap, RSS or llms.txt', feeds.length === 0, feeds.join(', '));
+  // the rest of the site is still gated
+  { const c2 = await browser.createBrowserContext(), p = await c2.newPage();
+    await p.goto(B + '/work/baze/').catch(() => {}); await sleep(1500);
+    ok('resume: the rest of the site stays behind the gate', p.url().endsWith('/under-construction/'), p.url());
+    await c2.close(); }
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));

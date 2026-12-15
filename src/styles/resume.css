@@ -1,0 +1,56 @@
+/* The resume (src/views/Resume.astro), loaded only there. The site's paper, ink, type scale and themes, held back:
+   one column, standard headings, the accent only on the section labels. Print = one US Letter page in the light
+   theme with no chrome; CI prints the PDFs from it (scripts/resume-pdf.sh). */
+/* Newsreader, served from the site itself: static instances (optical size 16; Regular, Medium, Italic) subset to Latin,
+   cut from the files Google Fonts serves (OFL). Static, not variable, so Chrome embeds them in the PDF as real TrueType
+   fonts (a variable font becomes Type 3, which some ATS parsers read badly). Preloaded in the head, so the print
+   waits for them. The → has no Newsreader glyph and falls back. */
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/newsreader-400.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/newsreader-500.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/newsreader-i400.woff2) format('woff2')}
+[data-page=resume]{--cv:760px}
+main.cv{font-size:var(--t-md);line-height:var(--lh-ui);margin:0 auto;padding:var(--top) var(--s-48) var(--s-120);max-width:none;width:min(100%,calc(var(--cv) + 2 * var(--s-48)))}
+.cv-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-24)}
+.cv h1{font-size:var(--t-2xl);line-height:var(--lh-display);font-weight:400;letter-spacing:-.01em}
+.cv-line{font-size:var(--t-lg);line-height:var(--lh-heading);color:var(--soft);margin-top:var(--s-8);text-wrap:balance}
+.cv-contact{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint);margin-top:var(--s-12)}
+.cv-contact a{color:var(--soft);text-decoration-color:var(--rule)}
+@media (hover:hover) and (pointer:fine){.cv-contact a:hover{color:var(--acc);text-decoration-color:var(--acc-u)}}
+/* the one control: a quiet pill, like the site's other buttons */
+.cv-dl{flex:none;font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--fg);text-decoration:none;white-space:nowrap;border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-4) var(--s-16);transition:border-color var(--t-press) var(--ease-out),scale var(--t-press) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cv-dl:hover{border-color:var(--fg)}}
+
+.cv-sec{margin-top:var(--s-48)}
+.cv h2{font-size:var(--t-md);line-height:var(--lh-ui);font-weight:500;color:var(--acc);padding-bottom:var(--s-8);border-bottom:1px solid var(--rule);margin-bottom:var(--s-20)}
+.cv-job+.cv-job{margin-top:var(--s-32)}
+.cv h3{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4) var(--s-24);font-size:var(--t-md);line-height:var(--lh-ui);font-weight:400}
+.cv h3 b{font-weight:500}
+.cv .when{flex:none;font-size:var(--t-sm);color:var(--faint);white-space:nowrap}
+.cv .ctx{font-style:italic;color:var(--soft);margin-top:var(--s-4)}
+.cv ul{list-style:none;margin-top:var(--s-8)}
+.cv li+li{margin-top:var(--s-8)}
+/* the dash hangs in the margin but stays in the text flow, so a PDF reads it before its line, not after */
+.cv-job li{padding-left:1.25em}
+.cv-job li::before{content:"–";display:inline-block;width:1.25em;margin-left:-1.25em;padding-left:.1em;color:var(--faint)}
+.cv-skills{margin-top:0}
+.cv-skills li+li{margin-top:var(--s-4)}
+.cv-skills b{font-weight:500}
+
+@media (max-width:640px){
+  main.cv{padding:var(--s-48) var(--s-20) var(--s-72)}
+  .cv h3{flex-direction:column}
+  .cv .when{white-space:normal}
+}
+
+@media print{
+  @page{size:letter;margin:.45in .6in .4in}
+  /* always the light theme, on white */
+  html[data-theme]{--bg:#fff;--fg:#1b1a17;--soft:#4a463e;--faint:#5f5a51;--rule:rgba(27,26,23,.22);--acc:#a63a24;background:#fff;color:var(--fg)}
+  [data-page=resume]{--t-sm:8.8pt;--t-md:10pt;--t-lg:10.8pt;--t-2xl:20pt;--lh-ui:1.38;--lh-heading:1.25;--lh-display:1.1;
+    --s-4:1.5pt;--s-8:3pt;--s-12:4pt;--s-20:5pt;--s-32:8pt;--s-48:12pt}
+  main.cv{width:auto;margin:0;padding:0}
+  .cv-dl{display:none}
+  .cv a{color:inherit;text-decoration:none}
+  .cv-job,.cv h2{break-inside:avoid}
+  .cv h2{break-after:avoid}
+}

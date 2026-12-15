@@ -6,7 +6,8 @@ on every push to `main` (the build runs in CI).
 ## Under construction
 
 `UNDER_CONSTRUCTION` in `src/data/site.ts` puts every page behind a preview gate:
-visitors are sent to `/under-construction/`. Open any page once with `?preview=<key>`
+visitors are sent to `/under-construction/` (all but the resume, `/resume/` and `/resume/pm/`,
+which open for anyone with the link; noindex and unlinked). Open any page once with `?preview=<key>`
 and the browser remembers it; `?preview=off` forgets. Only the key's SHA-256 is in the
 repo (`PREVIEW_HASH`). It's a curtain, not a lock: the built HTML is public.
 
@@ -15,6 +16,7 @@ To publish: set `UNDER_CONSTRUCTION = false`.
 ## Where things are
 
 - `DESIGN.md`: rules for what goes where (start with the rail)
+- `src/data/resume.ts`: the resume, both versions (pages in `src/views/Resume.astro`, PDFs printed in CI by `scripts/resume-pdf.sh`)
 - `src/data/site.ts`: email, links, experience table, the Baze case-study copy, sola's sample day
 - `src/content/writing/*.md`: the writing. Frontmatter: title (the claim), dek, lens, status, order, tldr, project, specimen
   A paragraph that starts with `[Screenshot:` (or `Video`, `Diagram`, `Photo`, `Chart`) is a visual still to supply, shown as an empty frame; see DESIGN.md

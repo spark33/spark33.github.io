@@ -99,7 +99,8 @@ const built = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).forma
   </script>
   {UNDER_CONSTRUCTION && (
     <>
-      {/* Preview gate: without Sean's key, every page sends you to /under-construction/. */}
+      {/* Preview gate: without Sean's key, every page sends you to /under-construction/. The resume (/resume/, /resume/pm/)
+          has its own layout without this, so a recruiter with the link can open it. */}
       <script is:inline define:vars={{ H: PREVIEW_HASH }}>
         (function(){var K='sp-preview',d=document.documentElement,q=new URLSearchParams(location.search).get('preview');
           d.classList.add('gated');

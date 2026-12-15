@@ -33,13 +33,25 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Build with Astro
-        uses: withastro/action@v3
+      # The same steps withastro/action@v3 ran (Node 20, npm install, astro build, upload dist/), spelled out so the
+      # resume PDFs can be printed from the built pages before the upload (2026-12-15).
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          # No lockfile is committed, so the action can't auto-detect the
-          # package manager — tell it explicitly. It then runs npm install +
-          # `astro build` and uploads the Pages artifact.
-          package-manager: npm@latest
+          node-version: 20
+      - name: Install
+        # No lockfile is committed, so this is a plain npm install.
+        run: npm install --no-audit --no-fund
+      - name: Build with Astro
+        run: npm run build
+      - name: Print the resume PDFs
+        # Chrome (preinstalled on ubuntu-latest) prints /resume/ and /resume/pm/ to PDF, served from dist/; the
+        # script fails the deploy unless each is one Letter page with extractable text.
+        run: bash scripts/resume-pdf.sh
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
 
   deploy:
     needs: build
