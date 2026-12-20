@@ -28,7 +28,7 @@ export const RESUME = {
   experience: [
     {
       org: 'Mindlogic', role: 'Product & Frontend Lead', where: 'Seoul', when: 'Apr 2024 – Present',
-      ctx: 'Baze (formerly FactChat): one account for 80 AI models, licensed to 900K+ users at 594 institutions, including 120,000 high-school students through a Ministry of Education program. Company revenue grew 12x in a year.',
+      ctx: 'Baze (formerly FactChat): one account for 80 AI models, licensed to 900K+ users at 594 institutions, including 120,000\u00a0high-school students through a Ministry of Education program. Company revenue grew 12x in a year.',
       items: [
         { only: 'eng', text: 'Built the FactChat web app from scratch (launched Feb 2025). Lead its frontend team of 5 engineers, 4 of whom I hired, and set direction and timelines for the ~15 people building the product.' },
         { only: 'eng', text: 'Moved the frontend team to agent-driven delivery: 80%+ of merged PRs are now opened by a coding agent, behind typecheck, lint, accessibility and AI-review gates I added (290 TypeScript errors and 1,236 lint errors to zero). My own output went from ~150 to ~500 merged PRs a quarter.' },
