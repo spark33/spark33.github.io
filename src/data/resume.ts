@@ -1,7 +1,7 @@
 // The resume: one source, two versions (2026-12-15). /resume/ is the engineering-led version, /resume/pm/ the
 // PM-led one. Shared items have no `only`; an item with `only` shows in that version alone. The wording is Sean's
 // approved draft (memory: notes/portfolio/resume/draft-v1.html), word for word: edit copy here, not in the page.
-// No visa or work-authorization wording, and military service stays off (Sean's calls). The PDFs are printed from
+// What stays off the page is decided in Sean's notes, not here. The PDFs are printed from
 // the built pages in CI (scripts/resume-pdf.sh), so they always match.
 import { EMAIL } from './site';
 
@@ -47,7 +47,7 @@ export const RESUME = {
       ],
     },
     {
-      org: 'MongoDB', role: 'UI Engineer, LeafyGreen design system', where: 'New York', when: 'Feb 2022 – Jan 2024',
+      org: 'MongoDB', role: 'UI Engineer (LeafyGreen design system)', where: 'New York', when: 'Feb 2022 – Jan 2024',
       items: [
         { text: "Led lg-chat, MongoDB's first AI chat UI component library. It now ships in MongoDB Compass and the docs AI chatbot (~1M npm downloads a year)." },
         { only: 'eng', text: '#6 all-time contributor to LeafyGreen (117 merged PRs): led the Table rewrite on TanStack (v10–v12, virtualized rows), built dark mode into LeafyGreenProvider for every component, and added Pagination, Skeleton, Loading and Empty State components.' },

@@ -2,8 +2,9 @@
 # Print the resume PDFs from the built pages (2026-12-15). Run from the repo root after `astro build`; the deploy
 # workflow does this before uploading dist/, and tests/run.sh does it too. Needs Google Chrome (on ubuntu-latest) and
 # python3. Chrome prints each page with its print stylesheet (src/styles/resume.css: one US Letter page, light theme,
-# no button), then a check fails the build unless each PDF is exactly one page, embeds Newsreader as a real font (the
-# web font loaded, and not as Type 3) and has its text extractable (an ATS has to read it).
+# no button), each PDF gets its metadata (title, author, the headline as subject), then a check fails the build unless
+# each PDF is exactly one page, embeds Newsreader as a real font (the web font loaded, and not as Type 3), has its text
+# extractable (an ATS has to read it) and has that metadata.
 set -euo pipefail
 DIST=${DIST:-dist}
 PORT=${PORT:-4399}
@@ -32,12 +33,22 @@ done
 VENV=${VENV:-/tmp/resume-pdf-venv}
 [ -x "$VENV/bin/python" ] || { python3 -m venv "$VENV" && "$VENV/bin/pip" install --quiet pypdf; }
 CHECKS=$(printf '%s\n' "${JOBS[@]}") DIST="$DIST" "$VENV/bin/python" - <<'PY'
-import os, sys
-from pypdf import PdfReader
+import html, os, re, sys
+from pypdf import PdfReader, PdfWriter
 fails = 0
 for line in os.environ['CHECKS'].splitlines():
     page, pdf, phrase = line.split('|')
-    r = PdfReader(os.path.join(os.environ['DIST'], pdf))
+    path = os.path.join(os.environ['DIST'], pdf)
+    # Chrome leaves Author empty and the Creator as its user agent; ATS uploads and
+    # mail previews show these, so set them, with the version's headline (from the page's description) as Subject
+    desc = re.search(r'<meta name="description" content="([^"]*)"', open(os.path.join(os.environ['DIST'], page.strip('/'), 'index.html')).read())
+    headline = html.unescape(desc.group(1)).removeprefix('Sean Park: ').rstrip('.') if desc else ''
+    w = PdfWriter(clone_from=path)
+    w.add_metadata({'/Title': 'Sean Park · Resume', '/Author': 'Sean Park', '/Subject': headline, '/Creator': 'seanpark.page'})
+    with open(path, 'wb') as f: w.write(f)
+    r = PdfReader(path)
+    meta = r.metadata or {}
+    uris = [a.get_object().get('/A', {}).get('/URI', '') for p in r.pages for a in (p.get('/Annots') or [])]
     text = ' '.join((p.extract_text() or '') for p in r.pages)
     flat = ' '.join(text.split())
     fonts = set()
@@ -50,6 +61,8 @@ for line in os.environ['CHECKS'].splitlines():
         'US Letter': (round(float(mb.width)), round(float(mb.height))) == (612, 792),
         'text extractable': all(s in flat for s in ['Sean Park', 'Experience', 'Education', 'Skills', 'Mindlogic', 'Carnegie Mellon University', 'seanpark1107@gmail.com', phrase]),
         'no screen chrome': 'Download PDF' not in flat,
+        'links kept (mail, site, GitHub, LinkedIn)': len(uris) >= 4 and all(any(u.startswith(x) for u in uris) for x in ('mailto:', 'https://seanpark.page', 'https://github.com/', 'https://www.linkedin.com/')),
+        'metadata: title, author, the headline as subject': meta.get('/Title') == 'Sean Park · Resume' and meta.get('/Author') == 'Sean Park' and phrase in (meta.get('/Subject') or ''),
         'Newsreader embedded as real fonts (no Type 3)': any('Newsreader' in f for f in fonts) and not any(f.startswith('/Type3') for f in fonts),
     }
     for name, good in checks.items():
