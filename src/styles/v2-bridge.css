@@ -85,7 +85,8 @@ header.wrap{ position:relative; z-index:2; }
 .prose p.todo{ border-radius:var(--r-figure); border:1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); padding:var(--s5); }
 .prose p.slot{ border-radius:var(--r-figure); }
 @media (min-width:1200px){
-  .prose :is(figure.dd, figure.split, figure.pxs, figure.kept, figure.rules) > figcaption{ left:calc(100% + var(--gutter)); width:calc(var(--margin) - var(--gutter)); }
+  /* the caption's last baseline on the diagram's bottom edge: 6.7px of its 14px (×1.5) line sits under the baseline */
+  .prose :is(figure.dd, figure.split, figure.pxs, figure.kept, figure.rules) > figcaption{ left:calc(100% + var(--gutter)); width:calc(var(--margin) - var(--gutter)); bottom:-.476em; }
 }
 @media (max-width:1199px){
   .pbody > .prose{ --margin:0px; }

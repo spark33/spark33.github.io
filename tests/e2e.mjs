@@ -68,7 +68,7 @@ if (run('layout')) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768,
 if (run('widths')) {
   phase = 'widths';
   const p = await mk({ w: 390, h: 844, mobile: true });
-  for (const [path, sel] of [['/writing/attention/', '.post .dek'], ['/writing/attention/', '.post h1'], ['/work/baze/', '.case .col-body p'], ['/writing/attention/', '.keep .rows'], ['/', '.site-foot h2'], ['/', '.site-foot .foot'], ['/work/baze/', '.case .glance'], ['/writing/', '.rows'], ['/about/', '.cv']]) {
+  for (const [path, sel] of [['/writing/attention/', '.post .dek'], ['/writing/attention/', '.post h1'], ['/work/baze/', '.case .col-body p.measure'], ['/writing/attention/', '.keep .rows'], ['/', '.site-foot h2'], ['/', '.site-foot .foot'], ['/work/baze/', '.case .glance'], ['/writing/', '.rows'], ['/about/', '.cv']]) {
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     const wd = await p.$eval(sel, (e) => Math.round(e.getBoundingClientRect().width));
     ok(`phone ${path} ${sel} uses the width`, wd >= 300, `width=${wd}`);
