@@ -108,6 +108,11 @@ header.wrap{ position:relative; z-index:2; }
 .endmark{ color:var(--ink); }
 .endmark circle{ fill:none; stroke:currentColor; stroke-width:1.25px; }
 .endmark path{ fill:currentColor; }
+/* a margin note's number is a tap target on phones (it opens the note): same small ink, a 44px hit area around it */
+@media (pointer:coarse){
+  .snref{ position:relative; }
+  .snref::after{ content:""; position:absolute; left:50%; top:50%; width:44px; height:44px; translate:-50% -50%; }
+}
 
 /* ---- 3b. the writing index and Keep reading: rows with a facts line ---- */
 .rows .row .ti{ text-wrap:balance; }
