@@ -1,0 +1,46 @@
+---
+// About (site v2, from prototypes/seanpark-site/about.html): the claim, the lead on column 4, then Sean's own story
+// (data in src/i18n.ts: journey, songs), and the places, with what I did at each and what you can open from it.
+// Copy still to be written ("how I work") isn't shown (isPh; src/lib/launch.ts lists it).
+import Base from '../layouts/Base.astro';
+import { forLang, isPh } from '../data/site';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang], v = t.v2, { EXPERIENCE, EDUCATION } = forLang(lang);
+const places = [...EXPERIENCE, EDUCATION];
+---
+<Base lang={lang} page="about" type="profile" title={v.aboutTitle} description={v.aboutDesc}>
+  <section class="wrap grid page-head" aria-labelledby="claim">
+    <h1 class="t-display" id="claim">{t.about[0]}</h1>
+    <div class="lead t-h2-plain"><p>{v.aboutLead}</p></div>
+  </section>
+  <section class="wrap sec about-body" id="story">
+    <div class="grid">
+      <div class="col-body">
+        {!isPh(t.aboutPh) && <p class="measure">{t.aboutPh}</p>}
+        {!isPh(t.journey[0]) && t.journey.map((p) => <p class="measure" set:html={p} />)}
+        <p class="measure">{t.songs}</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap sec about-body" id="places" aria-labelledby="h-places">
+    <div class="grid sec-head">
+      <h2 class="t-h2 col-head" id="h-places">{v.places}</h2>
+    </div>
+    <div class="grid block">
+      <div class="col-body">
+        <ul class="cv">
+          {places.map((e) => (
+            <li>
+              <span class="org"><a href={e.url} target="_blank" rel="noopener" class="plain">{e.company}</a>, {e.where}</span>
+              <span class="what t-num">{e.role} · {e.years}</span>
+              <p class="did measure" set:html={e.did.replace(/ data-card="[^"]*"| style="view-transition-name:[^"]*"/g, '')} />
+              {'art' in e && e.art && <p class="art">{e.art.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

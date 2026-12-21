@@ -65,7 +65,7 @@ export const caseLd = (lang: Lang = 'en') => graph(baze, {
   '@type': 'Article', '@id': abs(loc('/work/baze/#article', lang)), url: abs(loc('/work/baze/', lang)), mainEntityOfPage: abs(loc('/work/baze/', lang)),
   headline: `Baze: ${UI[lang].caseStudy}`, description: forLang(lang).BAZE.blurb, about: { '@id': ID.baze },
   author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: ogImage(lang).url, inLanguage: lang,
-}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].worked[0], loc('/#work', lang)], ['Baze', loc('/work/baze/', lang)]]));
+}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].v2.work, loc('/#work', lang)], ['Baze', loc('/work/baze/', lang)]]));
 
 export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en') => {
   const url = abs(loc(`/writing/${p.id}/`, lang)), d = p.data;
@@ -77,7 +77,7 @@ export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en')
     ...(d.published && { datePublished: iso(d.published) }), ...((d.updated || d.published) && { dateModified: iso(d.updated || d.published) }),
     author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: postOg(p.id, lang, p.fallback),
     ...(d.project === 'baze' && { about: { '@id': ID.baze } }),
-  }, ...(d.project === 'baze' ? [baze] : []), crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].writing[0], loc('/#writing', lang)], [d.title, loc(`/writing/${p.id}/`, lang)]]));
+  }, ...(d.project === 'baze' ? [baze] : []), crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].writing[0], loc('/writing/', lang)], [d.title, loc(`/writing/${p.id}/`, lang)]]));
 };
 
 // The holding page: just the person, so a search for Sean already finds the right one.
