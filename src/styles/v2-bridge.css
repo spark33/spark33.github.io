@@ -35,6 +35,9 @@ main{ margin:0; padding:0; max-width:none; }
 .snav .langto{ font-weight:var(--sans-w); }
 header.wrap{ position:relative; z-index:2; }
 .site-foot .tonight .moon{ display:inline-block; }
+/* the old home set #work 120 below the hello (global.css, >900px): in v2 every section is a section gap below what's above */
+[data-page=home] #work{ margin-top:var(--gap-section); }
+.skip{ min-height:44px; display:inline-flex; align-items:center; }
 .site-foot .mail{ overflow-wrap:anywhere; }
 @media (max-width:767px){ .site-foot .mail{ font-size:var(--fs-display); } }
 
@@ -108,6 +111,18 @@ header.wrap{ position:relative; z-index:2; }
 .endmark{ color:var(--ink); }
 .endmark circle{ fill:none; stroke:currentColor; stroke-width:1.25px; }
 .endmark path{ fill:currentColor; }
+/* body measure: 34 x the body size (612px at 18: about 68-72 characters, RULEBOOK 45-75), as the prototype's essay. The
+   text column is wider (644 at 1440), so the margin notes hang off the column, not off the narrower paragraph: on wide
+   screens --margin is set from .pbody's width (the column W = 6 columns + 5 gutters of 12 = 50cqw - gutter/2, and the
+   margin = W/2 + gutter/2), and a note's float is pushed out by what the paragraph is short of W */
+.prose > :is(p, ul, ol):not(.slot, .todo, :has(> img:only-child)){ max-width:calc(var(--fs-body) * 34); }
+@media (min-width:1200px){
+  .pbody{ container-type:inline-size; }
+  .pbody > .prose{ --margin:calc(25cqw + var(--gutter) / 4); }
+  .prose .sn{ margin-right:calc(-1 * var(--margin) - max(0px, 50cqw - var(--gutter) / 2 - var(--fs-body) * 34)); }
+}
+/* the note numbers at the smallest size on the scale (they were .68em: 12px in the text, 9.5 in the note) */
+.snref sup, .sn sup{ font-size:var(--fs-small); }
 /* a margin note's number is a tap target on phones (it opens the note): same small ink, a 44px hit area around it */
 @media (pointer:coarse){
   .snref{ position:relative; }
@@ -122,6 +137,13 @@ header.wrap{ position:relative; z-index:2; }
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .case .col-body > .argued{ color:var(--muted); }
 .case .mock{ border-radius:var(--r-figure); }
+/* the head's glance card runs well below the lead, so the first block starts a block gap under the head, not a group gap (.essay's 64 put TL;DR 68px under the card) */
+.case > .essay{ margin-top:var(--gap-block); }
+
+@media (pointer:coarse){
+  .case :is(.mbtn, .replay){ position:relative; }
+  .case :is(.mbtn, .replay)::after{ content:""; position:absolute; left:0; right:0; top:50%; height:44px; translate:0 -50%; }
+}
 
 /* ---- 3d. About: the places, with what I did at each and what you can open ---- */
 .cv .did{ grid-column:1 / -1; margin-top:var(--s2); color:var(--ink); }
