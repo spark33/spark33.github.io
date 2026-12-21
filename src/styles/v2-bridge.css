@@ -1,0 +1,153 @@
+/* =====================================================================
+   v2 bridge (2026-12-21). Loaded after global.css and v2.css by Base.astro only (the resume keeps its own look).
+   1. The older components (specimens, the Baze mock, prose, margin notes, the at-a-glance card) read the old tokens:
+      they get v2 values here, so they take the white paper, ink, Riso blue and Host Grotesk without being rewritten.
+   2. The frame: the rail and the old centring are gone; every page sits on v2's 12-column grid (.wrap.grid).
+   3. Page layouts the prototype doesn't have yet (a piece of writing, the case study, About) on v2's three text edges:
+      column 1 (headings), column 4 (leads, body), column 9/10 (notes, the margin).
+   ===================================================================== */
+
+/* ---- 1. old tokens -> v2 ---- */
+html[data-theme]{ --bg:var(--ground); --fg:var(--ink); --soft:var(--muted); --faint:var(--muted); --rule:var(--line);
+  --frame:#F3F3F3; --hatch:rgba(17,17,17,.05); --card:#F3F3F3; --card-rule:var(--ink);
+  --moon-dark:transparent; --moon-lit:currentColor;
+  --acc:var(--link); --acc-u:color-mix(in srgb, var(--link) 40%, transparent); --acc-t:color-mix(in srgb, var(--link) 6%, transparent);
+  --inv:var(--ink); --inv-moon:var(--muted); --shade:17,17,17; --blend:multiply; --grain-filter:none;
+  --tint:rgba(17,17,17,.04); --flash:rgba(17,17,17,.1); --vid:none; }
+html:root{ --font:var(--sans); --rail:0px; --top:var(--s8);
+  --t-xs:var(--fs-small); --t-sm:var(--fs-small); --t-md:var(--fs-body); --t-lg:var(--fs-body);
+  --t-xl:var(--fs-h2); --t-2xl:var(--fs-h2); --t-3xl:var(--fs-display); --t-4xl:var(--fs-display);
+  --lh-solid:1; --lh-heading:var(--lh-h2); --lh-ui:1.5; --lh-read:var(--lh-body);
+  --r-sm:var(--r-control); --r-md:var(--r-figure); --r-lg:var(--r-figure);
+  /* the old centring gutter (lab pages): the v2 content edge */
+  --gut:max(var(--m), (100vw - var(--maxw)) / 2 + var(--m)); }
+:lang(ko){ --lh-display:1.05; --lh-read:1.7; }
+html{ background:var(--ground); color:var(--ink); scrollbar-color:auto; }
+::selection{ background:var(--spec); color:var(--spec-on); }
+
+/* ---- 2. the frame ---- */
+main{ margin:0; padding:0; max-width:none; }
+.sec{ font:inherit; color:inherit; margin-bottom:0; }             /* .sec was a small accent h2 label; in v2 it's a section */
+.page-head .lead{ margin:0; }                                    /* .lead was the post's lead picture */
+.moon{ width:18px; height:18px; margin:0; display:block; border-radius:0; }
+.moon:active{ scale:1; }
+.snav .name .moon{ flex:none; }
+.snav .langto{ font-weight:var(--sans-w); }
+header.wrap{ position:relative; z-index:2; }
+.site-foot .tonight .moon{ display:inline-block; }
+.site-foot .mail{ overflow-wrap:anywhere; }
+@media (max-width:767px){ .site-foot .mail{ font-size:var(--fs-display); } }
+
+/* ---- 3a. a piece of writing: the claim, its dek on column 4, the glance card on column 9; prose on column 4 with
+   its section headings on column 1 beside the section's first lines, figures across columns 4-12, margin notes on 10-12 ---- */
+.post{ max-width:none; padding:0; }
+[data-page=post] :is(.post, .keep){ margin-left:0; max-width:none; }
+.essay-head .ptitle{ width:auto; max-width:16em; cursor:auto; }
+.essay-head .dek{ color:var(--ink); font-size:inherit; line-height:inherit; margin:0; max-width:none; text-wrap:pretty; }
+.essay-head .pside{ grid-column:4 / span 5; float:none; width:auto; margin:0; }
+.essay-head .pside .meta{ margin-top:0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
+.essay-head .pside .meta p > i:nth-of-type(2){ display:inline; height:auto; overflow:visible; }
+.essay-head .glance-col{ grid-column:9 / span 4; grid-row:2 / span 2; align-self:start; }
+.essay-head .atg{ margin-top:0; max-width:none; }
+.essay-head .gl-card{ border-radius:0 0 var(--r-figure) var(--r-figure); padding:var(--s5) var(--s5) var(--s6); }
+.essay-head .gl-card .fig b{ font-size:var(--fs-h2); font-weight:var(--sans-w-strong); }
+.essay-head .gl-card dt{ font-style:normal; font-weight:var(--sans-w-strong); color:var(--ink); }
+.essay-head .gl-card dd{ color:var(--muted); }
+.essay-head .gl-card .fig span{ font-style:normal; }
+@media (max-width:1199px){
+  .essay-head .glance-col{ grid-column:4 / -1; grid-row:auto; max-width:40em; }
+}
+@media (max-width:767px){ .essay-head :is(.pside, .glance-col){ grid-column:1 / -1; } }
+
+.pspec{ margin-top:var(--gap-block); }
+.pspec > .wide{ grid-column:4 / -1; width:auto; margin:0; }
+.pbody{ margin-top:var(--gap-block); align-items:start; }
+.pbody > .lead{ grid-column:1 / -1; margin:0 0 var(--gap-block); }
+.pbody > .lead figure{ width:auto; margin:0; }
+.pbody > .lead :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
+.pbody > .lead figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
+/* the prose shares the page's columns (subgrid). --margin is columns 10-12 and the gutter before them, measured on the
+   prose box (a size container), so margin notes and wide figures land on the grid at every width */
+.pbody > .prose{ grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:start; container-type:inline-size;
+  font-size:var(--fs-body); line-height:var(--lh-body);
+  --col:calc((100cqw - 11 * var(--gutter)) / 12); --margin:calc(3 * var(--col) + 3 * var(--gutter)); }
+.prose > *{ grid-column:4 / span 6; min-width:0; }
+.prose > *+*{ margin-top:var(--gap-in); }
+.prose > h2{ grid-column:1 / span 3; font-family:var(--h2-font); font-weight:var(--h2-w); font-size:var(--fs-h2); line-height:var(--lh-h2);
+  letter-spacing:var(--h2-track); text-wrap:balance; margin-top:var(--gap-block); align-self:baseline; scroll-margin-top:var(--s7); }
+.prose > h2 + *{ margin-top:var(--gap-block); align-self:baseline; }
+.prose > :first-child, .prose > h2:first-child + *{ margin-top:0; }
+.prose h3{ font-weight:var(--sans-w-strong); font-size:var(--fs-body); margin-top:var(--gap-group); }
+.prose h3 + *{ margin-top:var(--s2); }
+.prose strong{ font-weight:var(--sans-w-strong); }
+.prose blockquote{ font-style:normal; border-left:0; padding-left:0; color:var(--ink); font-size:var(--fs-h2); line-height:var(--lh-h2); }
+.prose :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; }
+.prose figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
+.prose :is(figure, p.slot, p:has(> img:only-child)){ margin-top:var(--gap-group); }
+.prose :is(figure, p.slot, p:has(> img:only-child)) + *{ margin-top:var(--gap-group); }
+.prose h2 .anc{ left:auto; right:100%; margin-right:var(--s2); }
+.sn{ width:calc(var(--margin) - var(--gutter)); color:var(--muted); }
+.prose p.todo{ border-radius:var(--r-figure); border:1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); padding:var(--s5); }
+.prose p.slot{ border-radius:var(--r-figure); }
+@media (min-width:1200px){
+  .prose :is(figure.dd, figure.split, figure.pxs, figure.kept, figure.rules) > figcaption{ left:calc(100% + var(--gutter)); width:calc(var(--margin) - var(--gutter)); }
+}
+@media (max-width:1199px){
+  .pbody > .prose{ --margin:0px; }
+  .prose > *{ grid-column:4 / -1; max-width:var(--measure); }
+  .prose > :is(figure, p.slot, p:has(> img:only-child), .crrud){ max-width:none; }
+  .prose > h2{ grid-column:1 / span 3; }
+}
+@media (max-width:767px){
+  .prose > *, .prose > h2{ grid-column:1 / -1; }
+  .prose > h2 + *{ margin-top:var(--gap-in); }
+  .pspec > .wide{ grid-column:1 / -1; }
+}
+.pfoot{ margin-top:var(--gap-block); }
+.pfoot > .pend{ grid-column:4 / span 6; margin:0; padding-top:var(--s5); border-top:1px solid var(--line); color:var(--muted); font-size:var(--fs-body); }
+.pend .acts{ gap:var(--s5); }
+.pend .acts :is(a, .copy){ min-height:44px; display:inline-flex; align-items:center; color:var(--link); text-decoration:underline; text-decoration-color:currentColor; }
+@media (max-width:1199px){ .pfoot > .pend{ grid-column:4 / -1; max-width:var(--measure); } }
+@media (max-width:767px){ .pfoot > .pend{ grid-column:1 / -1; } }
+.endmark{ color:var(--ink); }
+.endmark circle{ fill:none; stroke:currentColor; stroke-width:1.25px; }
+.endmark path{ fill:currentColor; }
+
+/* ---- 3b. the writing index and Keep reading: rows with a facts line ---- */
+.rows .row .ti{ text-wrap:balance; }
+
+/* ---- 3c. the case study ---- */
+.case .page-head > .fig.film{ grid-column:1 / -1; margin-top:var(--gap-group); }
+.case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
+.case .lead .soft{ color:var(--muted); }
+.case .summary{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:var(--gutter); row-gap:var(--gap-in);
+  border:0; margin:0; font-size:var(--fs-small); line-height:var(--lh-small); }
+.case .summary div{ padding:0; }
+.case .summary dt{ color:var(--muted); }
+.case .summary dd{ margin-top:var(--s1); font-size:var(--fs-body); line-height:var(--lh-body); }
+.case .summary a{ color:var(--link); }
+.case .col-body > p + p{ margin-top:var(--gap-in); }
+.case .col-body > .argued{ color:var(--muted); }
+.case .col-body > .argued a{ color:var(--link); }
+.case .fig.two{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gutter); }
+.case .fig.two figcaption{ grid-column:1 / -1; margin-top:0; }
+.case .fig :is(img, video){ border-radius:var(--r-figure); }
+.case .mock{ border-radius:var(--r-figure); }
+@media (max-width:767px){ .case .summary{ grid-template-columns:1fr 1fr; } .case .fig.two{ grid-template-columns:1fr; } }
+
+/* ---- 3d. About: the places, with what I did at each and what you can open ---- */
+.cv .did{ grid-column:1 / -1; margin-top:var(--s2); color:var(--ink); }
+.cv .did .faint{ color:var(--muted); }
+.cv .art{ grid-column:1 / -1; margin-top:var(--s2); }
+.cv .art a{ color:var(--link); min-height:44px; display:inline-flex; align-items:center; margin-right:var(--s5); }
+.cv > li + li{ margin-top:var(--gap-in); }
+.about-body .col-body > p + p{ margin-top:var(--gap-in); }
+.about-body .col-body > .cv{ margin-top:var(--gap-group); }
+
+/* ---- 3e. 404 ---- */
+.nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; }
+.nf h1{ font-size:var(--fs-display); font-weight:var(--sans-w-strong); grid-column:1 / -1; }
+.nf p{ grid-column:4 / -1; margin-top:var(--s7); font-size:var(--fs-body); }
+
+/* ---- 3f. lab pages keep their old markup inside the new frame ---- */
+[data-page=lab] main{ --cols:repeat(12,minmax(0,1fr)); padding:0 var(--m) 0 var(--gut); }
