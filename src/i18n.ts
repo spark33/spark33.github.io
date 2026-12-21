@@ -113,7 +113,8 @@ export const UI = {
       aboutLead: 'I work across backend architecture, UI and UX design, and frontend, and I can lead all three in the same meeting.',
       aboutShort: 'I grew up in Singapore and live in Seoul now, where I get to see my grandparents every month. I also write songs.',
       moreAbout: 'More about me', aboutTitle: 'About · Sean Park', aboutDesc: 'Sean Park: where I grew up, where I’ve worked, and how I got to Seoul.',
-      writingTitle: 'Writing · Sean Park', places: 'Where I’ve worked', glance: 'At a glance', caseLink: 'baze.co',
+      writingTitle: 'Writing · Sean Park', places: 'Where I’ve worked', glance: 'At a glance', caseFig: ['750K', 'people have used it'], tldr: 'TL;DR', toWrite: 'To write: ',
+      tw: { tldr: 'TL;DR', bet: 'the bet', call: 'the call', how: 'how I work' }, from: 'Where I’m from', how: 'How I work', caseRead: 'The Baze case study',
     },
   },
   ko: {
@@ -199,7 +200,8 @@ export const UI = {
       aboutLead: '백엔드 아키텍처, UI·UX 디자인, 프론트엔드를 오가며 일하고, 한 회의에서 세 분야를 다 이끌 수 있어요.',
       aboutShort: '싱가포르에서 자랐고 지금은 서울에 살아요. 덕분에 조부모님을 매달 찾아뵙고 있어요. 노래도 만들어요.',
       moreAbout: '더 알아보기', aboutTitle: '소개 · 박상현', aboutDesc: '박상현: 어디서 자랐고, 어디서 일했고, 어떻게 서울에 왔는지.',
-      writingTitle: '글 · 박상현', places: '일해 온 곳', glance: '한눈에 보기', caseLink: 'baze.co',
+      writingTitle: '글 · 박상현', places: '일해 온 곳', glance: '한눈에 보기', caseFig: ['75만', '명이 써 봤어요'], tldr: 'TL;DR', toWrite: '작성 예정: ',
+      tw: { tldr: '한 줄 요약', bet: '무엇에 걸었나', call: '가장 어려웠던 결정', how: '일하는 방식' }, from: '어디서 왔나', how: '일하는 방식', caseRead: '베이즈 케이스 스터디 읽기',
     },
   },
 };

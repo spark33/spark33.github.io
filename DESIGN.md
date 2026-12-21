@@ -3,6 +3,26 @@
 Rules for the parts of the site that could otherwise fill up with anything.
 Check a change against these before adding to them.
 
+## Site v2 (2026-12-21): this supersedes the rail, the home grid, the color and the piece sections below
+
+The site is built from Sean's design system (prototype: sean-prototypes.pages.dev/seanpark-ds/, tokens in `prototypes/seanpark-ds/ds.css`
+in the assistant repo) and the v2 site prototype (sean-prototypes.pages.dev/seanpark-site/). Here they are `src/styles/v2.css`,
+assembled from those two files; never edit a token there by hand, change the design system and re-assemble.
+`src/styles/v2-bridge.css` maps the older components' tokens onto v2 and lays out what the prototype doesn't have yet.
+
+1. **Palette:** Riso original on white. Ink #111 for type, graphite #5C5C66 for the one secondary role, Riso Blue #0078BF for
+   links, Sean's hand, the one filled action (Email) and the footer field; yellow, green and fluorescent pink only in marks and the lens.
+2. **Type:** five sizes (display 96, h2/lead 30, hand 24, body 18, small 14; phones 34/28/22/17/14), Host Grotesk + Pretendard
+   for reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand).
+3. **Grid:** 12 columns, 64px margins (48 under 1200, 20 and 4 columns on phones), 24px gutter. Three text edges only:
+   column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
+4. **The hand:** at most one marker moment per screen, the pen for the rest, at most two hand moments per screen. Notes are 2-8
+   words, Sean talking, pointing at something real. Marks draw once, the first time they're on screen; `?still=1` and reduced
+   motion show them drawn.
+5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
+   other language is the same page under /ko/ (or without it), and switching keeps your place.
+6. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
+
 ## The rail
 
 The rail is orientation. It says whose site this is, where you are, and how to reach Sean.

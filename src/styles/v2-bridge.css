@@ -44,20 +44,15 @@ header.wrap{ position:relative; z-index:2; }
 [data-page=post] :is(.post, .keep){ margin-left:0; max-width:none; }
 .essay-head .ptitle{ width:auto; max-width:16em; cursor:auto; }
 .essay-head .dek{ color:var(--ink); font-size:inherit; line-height:inherit; margin:0; max-width:none; text-wrap:pretty; }
-.essay-head .pside{ grid-column:4 / span 5; float:none; width:auto; margin:0; }
+.essay-head .pside{ float:none; width:auto; margin:var(--gap-in) 0 0; }
 .essay-head .pside .meta{ margin-top:0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .essay-head .pside .meta p > i:nth-of-type(2){ display:inline; height:auto; overflow:visible; }
-.essay-head .glance-col{ grid-column:9 / span 4; grid-row:2 / span 2; align-self:start; }
-.essay-head .atg{ margin-top:0; max-width:none; }
-.essay-head .gl-card{ border-radius:0 0 var(--r-figure) var(--r-figure); padding:var(--s5) var(--s5) var(--s6); }
-.essay-head .gl-card .fig b{ font-size:var(--fs-h2); font-weight:var(--sans-w-strong); }
-.essay-head .gl-card dt{ font-style:normal; font-weight:var(--sans-w-strong); color:var(--ink); }
-.essay-head .gl-card dd{ color:var(--muted); }
-.essay-head .gl-card .fig span{ font-style:normal; }
-@media (max-width:1199px){
-  .essay-head .glance-col{ grid-column:4 / -1; grid-row:auto; max-width:40em; }
-}
-@media (max-width:767px){ .essay-head :is(.pside, .glance-col){ grid-column:1 / -1; } }
+.essay-head .glance .g-fig{ line-height:var(--lh-solid); }
+.essay-head .glance .g-links{ margin-top:var(--s5); display:flex; flex-wrap:wrap; column-gap:var(--s5); }
+.glance dd a{ color:var(--link); }
+/* below 1024 the prototype puts the card on columns 7-12 beside a lead on 4-9; it gets its own row instead */
+@media (max-width:1023px){ .page-head .glance{ grid-column:4 / -1; grid-row:auto; align-self:start; max-width:40em; } }
+@media (max-width:767px){ .page-head .glance{ grid-column:1 / -1; } }
 
 .pspec{ margin-top:var(--gap-block); }
 .pspec > .wide{ grid-column:4 / -1; width:auto; margin:0; }
@@ -66,11 +61,11 @@ header.wrap{ position:relative; z-index:2; }
 .pbody > .lead figure{ width:auto; margin:0; }
 .pbody > .lead :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .pbody > .lead figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
-/* the prose shares the page's columns (subgrid). --margin is columns 10-12 and the gutter before them, measured on the
-   prose box (a size container), so margin notes and wide figures land on the grid at every width */
-.pbody > .prose{ grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:start; container-type:inline-size;
-  font-size:var(--fs-body); line-height:var(--lh-body);
-  --col:calc((100cqw - 11 * var(--gutter)) / 12); --margin:calc(3 * var(--col) + 3 * var(--gutter)); }
+/* the prose shares the page's columns (subgrid; no size containment here, which would turn the subgrid off). --margin is
+   columns 10-12 and the gutter before them, in terms of the text column's width W (6 columns, 5 gutters): W/2 + gutter/2.
+   Every use resolves its % against a box W wide (a note floats in its paragraph, a wide figure sits in the text column) */
+.pbody > .prose{ grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:start;
+  font-size:var(--fs-body); line-height:var(--lh-body); --margin:calc(50% + var(--gutter) / 2); }
 .prose > *{ grid-column:4 / span 6; min-width:0; }
 .prose > *+*{ margin-top:var(--gap-in); }
 .prose > h2{ grid-column:1 / span 3; font-family:var(--h2-font); font-weight:var(--h2-w); font-size:var(--fs-h2); line-height:var(--lh-h2);
@@ -116,24 +111,11 @@ header.wrap{ position:relative; z-index:2; }
 /* ---- 3b. the writing index and Keep reading: rows with a facts line ---- */
 .rows .row .ti{ text-wrap:balance; }
 
-/* ---- 3c. the case study ---- */
-.case .page-head > .fig.film{ grid-column:1 / -1; margin-top:var(--gap-group); }
+/* ---- 3c. the case study (and any page with real screens): one hairline, the figure's own ---- */
+.fig .figbox :is(img, video){ border:0; }
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
-.case .lead .soft{ color:var(--muted); }
-.case .summary{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:var(--gutter); row-gap:var(--gap-in);
-  border:0; margin:0; font-size:var(--fs-small); line-height:var(--lh-small); }
-.case .summary div{ padding:0; }
-.case .summary dt{ color:var(--muted); }
-.case .summary dd{ margin-top:var(--s1); font-size:var(--fs-body); line-height:var(--lh-body); }
-.case .summary a{ color:var(--link); }
-.case .col-body > p + p{ margin-top:var(--gap-in); }
 .case .col-body > .argued{ color:var(--muted); }
-.case .col-body > .argued a{ color:var(--link); }
-.case .fig.two{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gutter); }
-.case .fig.two figcaption{ grid-column:1 / -1; margin-top:0; }
-.case .fig :is(img, video){ border-radius:var(--r-figure); }
 .case .mock{ border-radius:var(--r-figure); }
-@media (max-width:767px){ .case .summary{ grid-template-columns:1fr 1fr; } .case .fig.two{ grid-template-columns:1fr; } }
 
 /* ---- 3d. About: the places, with what I did at each and what you can open ---- */
 .cv .did{ grid-column:1 / -1; margin-top:var(--s2); color:var(--ink); }
@@ -151,3 +133,4 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3f. lab pages keep their old markup inside the new frame ---- */
 [data-page=lab] main{ --cols:repeat(12,minmax(0,1fr)); padding:0 var(--m) 0 var(--gut); }
+.cv .did a{ color:var(--link); }
