@@ -897,6 +897,10 @@ for (const w of [1440, 1920]) {
     ok(`resume ${r.path}: noindex`, m.robots.length === 1 && m.robots[0] === 'noindex', JSON.stringify(m.robots));
     ok(`resume ${r.path}: one h1 and the standard headings, real text, no images`, m.h1.join() === 'Sean Park' && m.h2.join() === 'Experience,Education,Skills' && m.line.startsWith(r.line) && m.imgs === 0, JSON.stringify({ h1: m.h1, h2: m.h2, line: m.line, imgs: m.imgs }));
     ok(`resume ${r.path}: only its own version`, !m.text.includes(r.not) && !m.links.some((h) => /^\/resume\/(pm\/)?$/.test(h)), JSON.stringify(m.links));
+    // job headers (2026-12-22): the right-hand side is the dates alone, so a parser that splits at the date doesn't
+    // read the city into the title; the city sits with the org
+    const hd = await p.evaluate(() => [...document.querySelectorAll('.cv h3')].map((h) => [h.querySelector('.org').textContent, h.querySelector('.when').textContent]));
+    ok(`resume ${r.path}: job headers keep only the dates on the right`, hd.length === 4 && hd.every(([, w]) => /^(\w{3} )?\d{4} – ((\w{3} )?\d{4}|Present)$/.test(w)) && hd[0][0].startsWith('Mindlogic, Seoul · '), JSON.stringify(hd));
     ok(`resume ${r.path}: links shown as plain text`, ['seanpark1107@gmail.com', 'seanpark.page', 'github.com/spark33', 'linkedin.com/in/spark6'].every((t) => m.text.includes(t)));
     const res = await fetch(B + m.dl), buf = Buffer.from(await res.arrayBuffer());
     ok(`resume ${r.path}: Download PDF points at its PDF, which is there`, m.dl === r.pdf && !!m.dlName && res.status === 200 && buf.subarray(0, 5).toString() === '%PDF-', `${m.dl} ${res.status} ${buf.length}B`);
