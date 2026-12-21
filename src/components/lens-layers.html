@@ -1,0 +1,174 @@
+<!-- The lens's spec, code and system layers over Baze's model picker (1658x960), from prototypes/seanpark-site/index.html.
+     Spec: measured off the capture. Code and system: labelled sketches, not Mindlogic's code. -->
+<div class="layer L1" aria-hidden="true">
+                <img class="bp" src="/work/baze/picker.webp" width="1658" height="960" alt="">
+                <!-- outlines -->
+                <i class="p bx k" style="--px:316;--py:44;--pw:1026;--ph:880"></i>
+                <i class="p bx k" style="--px:342;--py:106;--pw:476;--ph:54"></i>
+                <i class="p bx k" style="--px:840;--py:106;--pw:476;--ph:54"></i>
+                <i class="p bx k" style="--px:342;--py:216;--pw:310;--ph:48"></i>
+                <i class="p bx k" style="--px:22;--py:126;--pw:268;--ph:44"></i>
+                <i class="p bx" style="--px:342;--py:266;--pw:310;--ph:48"></i><i class="p bx" style="--px:342;--py:316;--pw:310;--ph:48"></i><i class="p bx" style="--px:342;--py:366;--pw:310;--ph:48"></i><i class="p bx" style="--px:342;--py:416;--pw:310;--ph:48"></i><i class="p bx" style="--px:342;--py:466;--pw:310;--ph:48"></i>
+                <i class="p bx" style="--px:674;--py:216;--pw:310;--ph:48"></i><i class="p bx" style="--px:674;--py:266;--pw:310;--ph:48"></i><i class="p bx" style="--px:674;--py:316;--pw:310;--ph:48"></i><i class="p bx" style="--px:674;--py:366;--pw:310;--ph:48"></i><i class="p bx" style="--px:674;--py:416;--pw:310;--ph:48"></i><i class="p bx" style="--px:674;--py:466;--pw:310;--ph:48"></i>
+                <i class="p bx" style="--px:1006;--py:216;--pw:310;--ph:48"></i><i class="p bx" style="--px:1006;--py:266;--pw:310;--ph:48"></i><i class="p bx" style="--px:1006;--py:316;--pw:310;--ph:48"></i><i class="p bx" style="--px:1006;--py:366;--pw:310;--ph:48"></i><i class="p bx" style="--px:1006;--py:416;--pw:310;--ph:48"></i><i class="p bx" style="--px:1006;--py:466;--pw:310;--ph:48"></i>
+                <!-- dimensions -->
+                <i class="p h" style="--px:0;--py:900;--pw:312"></i><span class="p n" style="--px:140;--py:870">312</span>
+                <i class="p v" style="--px:300;--py:126;--ph:44"></i><span class="p n" style="--px:262;--py:94">44</span>
+                <i class="p h" style="--px:316;--py:180;--pw:26"></i><span class="p n" style="--px:318;--py:186">26</span>
+                <i class="p h" style="--px:818;--py:176;--pw:22"></i><span class="p n" style="--px:818;--py:184">22</span>
+                <span class="p n" style="--px:620;--py:74">476 × 54</span>
+                <span class="p n" style="--px:540;--py:232">310 × 48</span>
+                <i class="p v" style="--px:664;--py:266;--ph:50"></i><span class="p n" style="--px:600;--py:282">50</span>
+                <i class="p h" style="--px:342;--py:530;--pw:332"></i><span class="p n" style="--px:490;--py:500">332</span>
+                <i class="p h" style="--px:674;--py:530;--pw:332"></i><span class="p n" style="--px:822;--py:500">332</span>
+                <span class="p n" style="--px:1180;--py:936">1026 × 880</span>
+              </div>
+
+              <div class="layer L2" aria-hidden="true">
+<pre class="p" style="--px:24;--py:30"><span class="q">&lt;</span>Sidebar<span class="q">&gt;</span>
+  <span class="q">&lt;</span>Logo <span class="q">/&gt;</span>
+  <span class="q">&lt;</span>Collapse <span class="q">/&gt;</span>
+  <span class="q">&lt;</span>Section label="chat"<span class="q">&gt;</span>
+    <span class="q">&lt;</span>NewChat <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>Link to="/home" <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>Link to="/studio" <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>Link to="/store" <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>Link to="/projects" <span class="q">/&gt;</span>
+  <span class="q">&lt;/</span>Section<span class="q">&gt;</span>
+  <span class="q">&lt;</span>Section label="agents"<span class="q">&gt;</span>
+    <span class="q">&lt;</span>Link to="/image" <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>Link to="/video" <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>Link to="/slides" <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>More <span class="q">/&gt;</span>
+  <span class="q">&lt;/</span>Section<span class="q">&gt;</span>
+  <span class="q">&lt;</span>History
+    collapsible
+    items={chats}
+  <span class="q">/&gt;</span>
+<span class="q">&lt;/</span>Sidebar<span class="q">&gt;</span>
+
+function Link({ to }) {
+  const active =
+    usePath() === to;
+  return (
+    <span class="q">&lt;</span>a href={to}
+      aria-current={active}<span class="q">&gt;</span>
+      <span class="q">&lt;</span>Icon name={to} <span class="q">/&gt;</span>
+      {t(to)}
+    <span class="q">&lt;/</span>a<span class="q">&gt;</span>
+  );
+}</pre>
+<pre class="p" style="--px:342;--py:30"><span class="q">&lt;</span>ModelPicker value={model} onChange={setModel}<span class="q">&gt;</span>
+  <span class="q">&lt;</span>Recommended<span class="q">&gt;</span>
+    <span class="q">&lt;</span>AgentOption id="super-agent" <span class="q">/&gt;</span>
+    <span class="q">&lt;</span>AgentOption id="super-agent-lite" <span class="q">/&gt;</span>
+  <span class="q">&lt;/</span>Recommended<span class="q">&gt;</span>
+  <span class="q">&lt;</span>Columns count={3}<span class="q">&gt;</span>
+    {makers.map((m) =<span class="q">&gt;</span> (
+      <span class="q">&lt;</span>MakerGroup key={m.id} label={m.name}<span class="q">&gt;</span>
+        {m.models.map((model) =<span class="q">&gt;</span> (
+          <span class="q">&lt;</span>ModelRow
+            key={model.id}
+            model={model}
+            selected={model.id === value}
+            unlimited={model.plan === 'unlimited'}
+          <span class="q">/&gt;</span>
+        ))}
+      <span class="q">&lt;/</span>MakerGroup<span class="q">&gt;</span>
+    ))}
+  <span class="q">&lt;/</span>Columns<span class="q">&gt;</span>
+<span class="q">&lt;/</span>ModelPicker<span class="q">&gt;</span>
+
+const { data: makers } = useQuery({
+  queryKey: ['models', account.plan],
+  queryFn: () =<span class="q">&gt;</span> api.models.list(),
+  select: (list) =<span class="q">&gt;</span> groupBy(list, 'maker'),
+});
+
+function groupBy(list, key) {
+  return Object.values(
+    list.reduce((acc, item) =<span class="q">&gt;</span> {
+      (acc[item[key]] ??= { id: item[key], models: [] })
+        .models.push(item);
+      return acc;
+    }, {}),
+  );
+}</pre>
+<pre class="p" style="--px:1006;--py:30">function ModelRow({ model, selected, unlimited }) {
+  const pick = usePick();
+  return (
+    <span class="q">&lt;</span>button
+      role="option"
+      aria-selected={selected}
+      onClick={() =<span class="q">&gt;</span> pick(model.id)}
+      className={cx('row', selected &amp;&amp; 'row-on')}
+    <span class="q">&gt;</span>
+      <span class="q">&lt;</span>MakerIcon id={model.maker} size={20} <span class="q">/&gt;</span>
+      <span class="q">&lt;</span>span className="name"<span class="q">&gt;</span>{model.name}<span class="q">&lt;/</span>span<span class="q">&gt;</span>
+      {unlimited &amp;&amp; <span class="q">&lt;</span>Badge<span class="q">&gt;</span>{t('unlimited')}<span class="q">&lt;/</span>Badge<span class="q">&gt;</span>}
+    <span class="q">&lt;/</span>button<span class="q">&gt;</span>
+  );
+}
+
+function usePick() {
+  const [, setModel] = useModel();
+  const { close } = usePopover();
+  return (id) =<span class="q">&gt;</span> {
+    setModel(id);
+    track('model_pick', { id });
+    close();
+  };
+}
+
+function MakerIcon({ id, size }) {
+  return (
+    <span class="q">&lt;</span>img src={`/makers/${id}.svg`}
+      width={size} height={size} alt="" <span class="q">/&gt;</span>
+  );
+}</pre>
+              </div>
+
+              <div class="layer L3" aria-hidden="true">
+                <svg viewBox="0 0 1658 960" preserveAspectRatio="none"><path d="M36 84V284"/><path d="M36 124H44M36 164H44M36 204H44M36 244H44M36 284H44"/><path d="M36 404V524"/><path d="M36 444H44M36 484H44M36 524H44"/><path d="M36 644V664"/><path d="M36 824V844"/><path d="M480 72H690"/><path d="M850 72H1030"/><path d="M360 204V296"/><path d="M360 244H368M360 296H368"/><path d="M360 444V464M360 494V590"/><path d="M360 624V644M360 674V770"/><path d="M420 612H690"/><path d="M780 612H1030"/><path d="M445 792H1370"/><path d="M690 432H560"/><path d="M1100 432H1250V600H1110"/></svg>
+                <span class="p t" style="--px:28;--py:60"><b>Routes</b></span>
+                <span class="p t" style="--px:48;--py:112">/chat</span>
+                <span class="p t" style="--px:48;--py:152">/home</span>
+                <span class="p t" style="--px:48;--py:192">/studio</span>
+                <span class="p t" style="--px:48;--py:232">/store</span>
+                <span class="p t" style="--px:48;--py:272">/projects</span>
+                <span class="p t" style="--px:28;--py:380"><b>Agents</b></span>
+                <span class="p t" style="--px:48;--py:432">image</span>
+                <span class="p t" style="--px:48;--py:472">video</span>
+                <span class="p t" style="--px:48;--py:512">slides</span>
+                <span class="p t" style="--px:28;--py:620"><b>History</b></span>
+                <span class="p t" style="--px:28;--py:672">chats, per account</span>
+                <span class="p t" style="--px:28;--py:800"><b>Session</b></span>
+                <span class="p t" style="--px:28;--py:852">one sign-in</span>
+                <span class="p t" style="--px:352;--py:60"><b>Model picker</b></span>
+                <span class="p t" style="--px:352;--py:180"><b>Super Agent</b></span>
+                <span class="p t" style="--px:372;--py:232">one request, planned as steps</span>
+                <span class="p t" style="--px:372;--py:284">web search, image, compare, PPT</span>
+                <span class="p t" style="--px:352;--py:420"><b>Request</b></span>
+                <span class="p t" style="--px:352;--py:472">model id, messages, files</span>
+                <span class="p t" style="--px:352;--py:600"><b>Router</b></span>
+                <span class="p t" style="--px:352;--py:652">picks the adapter for the maker</span>
+                <span class="p t" style="--px:352;--py:780"><b>Adapters</b></span>
+                <span class="p t" style="--px:352;--py:832">one per maker</span>
+                <span class="p t" style="--px:700;--py:60"><b>Model registry</b></span>
+                <span class="p t" style="--px:700;--py:112">80+ models, one shape</span>
+                <span class="p t" style="--px:700;--py:164">name, maker, plan, limits</span>
+                <span class="p t" style="--px:700;--py:420"><b>Stream</b></span>
+                <span class="p t" style="--px:700;--py:472">tokens back to the chat</span>
+                <span class="p t" style="--px:700;--py:600"><b>Usage</b></span>
+                <span class="p t" style="--px:700;--py:652">tokens per request</span>
+                <span class="p t" style="--px:1040;--py:60"><b>Account</b></span>
+                <span class="p t" style="--px:1040;--py:112">plan and credits</span>
+                <span class="p t" style="--px:1040;--py:164">school or personal</span>
+                <span class="p t" style="--px:1040;--py:420"><b>Limits</b></span>
+                <span class="p t" style="--px:1040;--py:472">per plan, per model</span>
+                <span class="p t" style="--px:1040;--py:600"><b>Credits</b></span>
+                <span class="p t" style="--px:1040;--py:652">spent per request</span>
+                <span class="p t" style="--px:1380;--py:780"><b>Provider APIs</b></span>
+                <span class="p t" style="--px:1380;--py:832">OpenAI, Anthropic,</span>
+                <span class="p t" style="--px:1380;--py:872">Google, xAI, Meta …</span>
+              </div>
