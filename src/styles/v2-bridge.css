@@ -133,5 +133,11 @@ header.wrap{ position:relative; z-index:2; }
 .nf p{ grid-column:4 / -1; margin-top:var(--s7); font-size:var(--fs-body); }
 
 /* ---- 3f. lab pages keep their old markup inside the new frame ---- */
-[data-page=lab] main{ --cols:repeat(12,minmax(0,1fr)); padding:0 var(--m) 0 var(--gut); }
+/* (the old hero lab, /lab/hero/: its wall and filmstrip measure themselves against the old rail and centring, so the lab
+   keeps that geometry inside the new nav and footer) */
+[data-page=lab] main{ --cols:repeat(12,minmax(0,1fr)); padding:0 var(--m); }
+@media (min-width:901px){
+  [data-page=lab]{ --rail:272px; --gut:max(0px, (100vw - 1272px) / 2); }
+  [data-page=lab] main{ margin-left:calc(var(--gut) + var(--rail)); padding:0 var(--s-48) 0 0; max-width:1000px; }
+}
 .cv .did a{ color:var(--link); }
