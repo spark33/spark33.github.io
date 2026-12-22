@@ -901,13 +901,19 @@ for (const w of [1440, 1920]) {
     // read the city into the title; the city sits with the org
     const hd = await p.evaluate(() => [...document.querySelectorAll('.cv h3')].map((h) => [h.querySelector('.org').textContent, h.querySelector('.when').textContent]));
     ok(`resume ${r.path}: job headers keep only the dates on the right`, hd.length === 4 && hd.every(([, w]) => /^(\w{3} )?\d{4} – ((\w{3} )?\d{4}|Present)$/.test(w)) && hd[0][0].startsWith('Mindlogic, Seoul · '), JSON.stringify(hd));
+    // typographic marks (2026-12-23): ’ and ×, and no → (not in Newsreader, so it would print in another font)
+    ok(`resume ${r.path}: typographic marks`, !/['→]|\dx\b/.test(m.text), (m.text.match(/.{0,12}(['→]|\dx\b).{0,6}/g) || []).join(' | '));
+    // a bullet's wrapped lines start where its first line does
+    const hang = await p.evaluate(() => [...document.querySelectorAll('.cv-job li')].map((li) => { const g = document.createRange(); g.selectNodeContents(li); const x = [...g.getClientRects()].map((q) => q.left); return Math.max(...x) - Math.min(...x); }));
+    ok(`resume ${r.path}: bullets hang straight`, hang.length > 5 && hang.every((x) => x <= 0.6), hang.map((x) => x.toFixed(1)).join(' '));
     ok(`resume ${r.path}: links shown as plain text`, ['seanpark1107@gmail.com', 'seanpark.page', 'github.com/spark33', 'linkedin.com/in/spark6'].every((t) => m.text.includes(t)));
     const res = await fetch(B + m.dl), buf = Buffer.from(await res.arrayBuffer());
     ok(`resume ${r.path}: Download PDF points at its PDF, which is there`, m.dl === r.pdf && !!m.dlName && res.status === 200 && buf.subarray(0, 5).toString() === '%PDF-', `${m.dl} ${res.status} ${buf.length}B`);
     // print: the button and any chrome are gone, and it's light even for a dark-mode visitor
     await p.evaluate(() => { localStorage.setItem('theme', 'dark'); }); await p.reload({ waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
-    const pr = await p.evaluate(() => ({ btn: getComputedStyle(document.querySelector('.cv-dl')).display, bg: getComputedStyle(document.documentElement).backgroundColor, fg: getComputedStyle(document.querySelector('.cv h1')).color }));
+    const pr = await p.evaluate(() => ({ btn: getComputedStyle(document.querySelector('.cv-dl')).display, bg: getComputedStyle(document.documentElement).backgroundColor, fg: getComputedStyle(document.querySelector('.cv h1')).color, body: parseFloat(getComputedStyle(document.querySelector('main.cv')).fontSize) }));
     ok(`resume ${r.path}: print hides the button and prints light`, pr.btn === 'none' && pr.bg === 'rgb(255, 255, 255)' && pr.fg === 'rgb(27, 26, 23)', JSON.stringify(pr));
+    ok(`resume ${r.path}: prints at its own body size`, Math.abs(pr.body - (r.path === '/resume/pm/' ? 14 : 40 / 3)) < 0.1, `${pr.body}px`); // 10.5pt PM, 10pt engineering
     const pdf = await p.pdf({ format: 'letter', preferCSSPageSize: true, printBackground: false });
     const pages = (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     ok(`resume ${r.path}: prints on one page`, pages === 1, `pages=${pages}`);

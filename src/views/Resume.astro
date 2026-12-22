@@ -36,7 +36,7 @@ const who = (j: Job) => (j.where ? `, ${j.where} · ` : ', ') + j.role;
   <link rel="preload" href="/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin />
 </head>
-<body data-page="resume">
+<body data-page="resume" data-v={Astro.props.v}>
   <main class="cv">
     <header class="cv-head">
       <div class="cv-top">
