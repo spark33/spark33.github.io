@@ -804,7 +804,7 @@ if (run('resume')) { phase = 'resume';
       dates: [...document.querySelectorAll('.cv h3')].map((h) => Math.round(h.closest('.cv-sec').getBoundingClientRect().right - h.querySelector('.when').getBoundingClientRect().right)), body: parseFloat(getComputedStyle(document.querySelector('main.cv')).fontSize) }));
     ok(`resume ${r.path}: print hides the button and prints light`, pr.btn === 'none' && pr.bg === 'rgb(255, 255, 255)' && pr.fg === 'rgb(17, 17, 17)', JSON.stringify(pr));
     ok(`resume ${r.path}: printed dates end on the right edge`, pr.dates.length === 4 && pr.dates.every((x) => x === 0), pr.dates.join());
-    ok(`resume ${r.path}: prints at its own body size`, Math.abs(pr.body - (r.path === '/resume/pm/' ? 40 / 3 : 13)) < 0.1, `${pr.body}px`); // 10pt PM, 9.75pt engineering
+    ok(`resume ${r.path}: prints at its own body size`, Math.abs(pr.body - 13) < 0.1, `${pr.body}px`); // 9.75pt
     const pdf = await p.pdf({ format: 'letter', preferCSSPageSize: true, printBackground: false });
     const pages = (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     ok(`resume ${r.path}: prints on one page`, pages === 1, `pages=${pages}`);

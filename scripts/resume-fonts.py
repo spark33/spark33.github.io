@@ -4,7 +4,7 @@
 
 Static, not the variable file the site uses, because Chrome embeds a variable font in a PDF as Type 3, which some ATS
 parsers read badly. Source: Google Fonts' Host Grotesk (OFL; public/fonts/v2/OFL-HostGrotesk.txt), subset to Latin.
-Host Grotesk has no ₩, so this adds one: its own W, narrowed, with two bars as thick as its euro's. The W comes from a
+Host Grotesk has no ₩, so this adds one: its own W, narrowed, with two bars a little thinner than its euro's, so it isn't darker than the digits. The W comes from a
 heavier weight, so after the narrowing its strokes match the font's.
 """
 import io
@@ -25,7 +25,7 @@ WON = 0x20A9
 NARROW = 0.78
 SIDE = 18  # space each side of the bars
 # weight: (weight the W is taken from, bar thickness)
-CUTS = {400: (600, 54), 600: (800, 70)}
+CUTS = {400: (600, 46), 600: (800, 70)}
 
 data = urllib.request.urlopen(SRC).read()
 at = lambda w: instancer.instantiateVariableFont(TTFont(io.BytesIO(data)), {'wght': w}, updateFontNames=w in CUTS)

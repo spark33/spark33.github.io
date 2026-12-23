@@ -15,7 +15,7 @@ const r = resumeFor(Astro.props.v);
 const title = `${r.name} · Resume`;
 // org, city · role on the left and only the dates on the right: a parser splits the header at the date, so a city
 // on the right would run into the title ("Product & Frontend Lead Seoul") in the extracted text
-const who = (j: Job) => (j.where ? `, ${j.where} · ` : ', ') + j.role;
+const at = (j: Job) => (j.where ? `, ${j.where} · ` : ', ');
 ---
 <!doctype html>
 <html lang="en">
@@ -48,7 +48,7 @@ const who = (j: Job) => (j.where ? `, ${j.where} · ` : ', ') + j.role;
       <h2 id="experience">Experience</h2>
       {r.experience.map((j) => (
         <article class="cv-job">
-          <h3><span class="org"><b>{j.org}</b>{who(j)}</span>{" "}<span class="when">{j.when}</span></h3>
+          <h3><span class="org"><b>{j.org}</b>{at(j)}<b>{j.role}</b></span>{" "}<span class="when">{j.when}</span></h3>
           {j.ctx && <p class="ctx">{j.ctx}</p>}
           {j.items.length > 0 && <ul>{j.items.map((i) => <li>{i.text}</li>)}</ul>}
         </article>
@@ -59,7 +59,7 @@ const who = (j: Job) => (j.where ? `, ${j.where} · ` : ', ') + j.role;
       <h2 id="education">Education</h2>
       {r.education.map((j) => (
         <article class="cv-job">
-          <h3><span class="org"><b>{j.org}</b>{who(j)}</span>{" "}<span class="when">{j.when}</span></h3>
+          <h3><span class="org"><b>{j.org}</b>{at(j)}{j.role}</span>{" "}<span class="when">{j.when}</span></h3>
         </article>
       ))}
     </section>

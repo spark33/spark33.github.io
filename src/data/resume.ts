@@ -51,7 +51,7 @@ export const RESUME = {
     {
       org: 'MongoDB', role: 'UI Engineer (LeafyGreen design system)', where: 'New York', when: 'Feb 2022 – Jan 2024',
       items: [
-        { text: 'Led lg-chat, MongoDB’s first AI chat UI component library. It now ships in MongoDB Compass and the docs AI chatbot (~1M npm downloads a year).' },
+        { text: 'Led lg-chat, MongoDB’s first AI chat UI component library. It now ships in MongoDB Compass and the docs AI chatbot (~1M npm downloads\u00a0a\u00a0year).' },
         { only: 'eng', text: '#6 all-time contributor to LeafyGreen (117 merged PRs): led the Table rewrite on TanStack (v10–v12, virtualized rows), built dark mode into LeafyGreenProvider for every component, and added Pagination, Skeleton, Loading and Empty State components.' },
         { only: 'pm', text: '#6 all-time contributor to LeafyGreen, MongoDB’s design system (117 merged PRs), including the Table rewrite and app-wide dark mode.' },
         { only: 'eng', text: 'Moved Storybook from knobs to controls with live examples on mongodb.design and automated publishing to the design site on each release. Built a Next.js docs site with Okta SSO through two CMS migrations.' },
