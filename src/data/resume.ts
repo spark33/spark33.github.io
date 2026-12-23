@@ -1,7 +1,8 @@
 // The resume: one source, two versions (2026-12-15). /resume/ is the engineering-led version, /resume/pm/ the
 // PM-led one. Shared items have no `only`; an item with `only` shows in that version alone. The wording is Sean's
 // approved draft (memory: notes/portfolio/resume/draft-v1.html), word for word: edit copy here, not in the page.
-// Typographic marks: ’ not ', × not x, and no → (Newsreader has no arrow, so it prints in another font).
+// Typographic marks: ’ not ', × not x, and no → (an arrow is decoration here). The fonts are cut to Latin and ₩
+// (scripts/resume-fonts.py): any other symbol would print in a fallback font, so add it there first.
 // What stays off the page is decided in Sean's notes, not here. The PDFs are printed from
 // the built pages in CI (scripts/resume-pdf.sh), so they always match.
 import { EMAIL } from './site';
@@ -35,7 +36,7 @@ export const RESUME = {
         { only: 'eng', text: 'Moved the frontend team to agent-driven delivery: 80%+ of merged PRs are now opened by a coding agent, behind typecheck, lint, accessibility and AI-review gates I added (290 TypeScript errors and 1,236 lint errors to zero). My own output went from ~150 to ~500 merged PRs a quarter.' },
         { only: 'eng', text: 'Built logician-ui, the design system (Chakra UI v3) behind every Mindlogic web product. Shipped app-wide dark mode with 353 stories pixel-diffed and color contrast checked in CI.' },
         { only: 'eng', text: 'Led the design system and in-app rollout of the FactChat-to-Baze rebrand. The brand became per-tenant theme data instead of a fork, so one codebase serves both brands.' },
-        { only: 'eng', text: 'Cut DOM nodes 92% and JS heap 8× on long AI chats (250 turns) with history windowing; cut each user’s translation payload ~60% and a 250 KB charting dependency to 30 KB.' },
+        { only: 'eng', text: 'Cut DOM nodes 92% and JS heap 8× on long AI chats (250 turns) with history windowing; cut each user’s translation payload ~60% and a 250\u00a0KB charting dependency to 30\u00a0KB.' },
         { only: 'eng', text: 'Designed Postgres schemas for 6+ features (courses and assessments, achievements, a chatbot store leaderboard, per-tenant theming) and the architecture of our first-party product analytics: typed client SDK, batched ingest, partitioned Postgres.' },
         { only: 'eng', text: 'Built the team’s planning and release tool in three weeks; it replaced Jira and our timeline spreadsheet. Now shipping the Baze desktop app (Electron, computer use).' },
         { only: 'pm', text: 'Set product direction and timelines for the ~15 people building Baze. Built the web app from scratch (launched Feb 2025) and lead its frontend team of 5, 4 of whom I hired.' },

@@ -1,11 +1,11 @@
 ---
 // The resume page (2026-12-15): /resume/ (engineering-led) and /resume/pm/ (PM-led), both from src/data/resume.ts.
 // A page of its own, not Base: a recruiter with the link should see the resume at once, so there's no preview gate
-// (the one exemption while the site is under construction), no moonrise, no rail, no footer. It keeps the site's
-// paper, ink, type and themes. Real text in one column with standard headings, so an ATS reads it like the PDF,
-// which CI prints from this page (scripts/resume-pdf.sh; the print rules in resume.css make it one Letter page).
+// (the one exemption while the site is under construction), no nav and no footer. It wears site v2's look (white, ink,
+// Host Grotesk, Riso blue, the 12-column grid) from its own small stylesheet, without the handwriting: that marks a
+// decision in a story, and a resume has none. Real text in reading order with standard headings, so an ATS reads it like
+// the PDF, which CI prints from this page (scripts/resume-pdf.sh; the print rules in resume.css make it one Letter page).
 // Not linked from anywhere on the site yet and noindex (Sean, 2026-12-15).
-import '../styles/global.css';
 import '../styles/resume.css';
 import Analytics from '../components/Analytics.astro';
 import { resumeFor, PDF_NAME, type Version, type Job } from '../data/resume';
@@ -27,31 +27,28 @@ const who = (j: Job) => (j.where ? `, ${j.where} · ` : ', ') + j.role;
   <meta name="robots" content="noindex" />
   <meta name="author" content={r.name} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="theme-color" content="#eeeadf" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
-  <script is:inline>(function(){var s=localStorage.getItem('theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
+  <meta name="theme-color" content="#ffffff" />
   <Analytics />
-  {/* Newsreader from /fonts (resume.css); preloaded so the PDF print waits for it */}
-  <link rel="preload" href="/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin />
+  {/* preloaded so the PDF print waits for them */}
+  <link rel="preload" href="/fonts/v2/host-static-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/v2/host-static-600.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 <body data-page="resume" data-v={Astro.props.v}>
   <main class="cv">
     <header class="cv-head">
       <div class="cv-top">
         <h1>{r.name}</h1>
-        <a class="cv-dl press" href={r.pdf} download={PDF_NAME} type="application/pdf" rel="nofollow">Download PDF</a>
+        <a class="cv-dl" href={r.pdf} download={PDF_NAME} type="application/pdf" rel="nofollow">Download PDF</a>
       </div>
       <p class="cv-line">{r.line}</p>
-      <p class="cv-contact">{r.contact.map((c, i) => <>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}{c.href ? <a href={c.href}>{c.text}</a> : <span>{c.text}</span>}</>)}</p>
+      <p class="cv-contact">{r.contact.map((c) => <>{c.href ? <a href={c.href}>{c.text}</a> : <span>{c.text}</span>}{" "}</>)}</p>
     </header>
 
     <section class="cv-sec" aria-labelledby="experience">
       <h2 id="experience">Experience</h2>
       {r.experience.map((j) => (
         <article class="cv-job">
-          <h3><span class="org"><b>{j.org}</b>{who(j)}</span>{" "}<span class="when num">{j.when}</span></h3>
+          <h3><span class="org"><b>{j.org}</b>{who(j)}</span>{" "}<span class="when">{j.when}</span></h3>
           {j.ctx && <p class="ctx">{j.ctx}</p>}
           {j.items.length > 0 && <ul>{j.items.map((i) => <li>{i.text}</li>)}</ul>}
         </article>
@@ -62,7 +59,7 @@ const who = (j: Job) => (j.where ? `, ${j.where} · ` : ', ') + j.role;
       <h2 id="education">Education</h2>
       {r.education.map((j) => (
         <article class="cv-job">
-          <h3><span class="org"><b>{j.org}</b>{who(j)}</span>{" "}<span class="when num">{j.when}</span></h3>
+          <h3><span class="org"><b>{j.org}</b>{who(j)}</span>{" "}<span class="when">{j.when}</span></h3>
         </article>
       ))}
     </section>

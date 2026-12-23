@@ -1,64 +1,98 @@
-/* The resume (src/views/Resume.astro), loaded only there. The site's paper, ink, type scale and themes, held back:
-   one column, standard headings, the accent only on the section labels. Print = one US Letter page in the light
-   theme with no chrome; CI prints the PDFs from it (scripts/resume-pdf.sh). */
-/* Newsreader, served from the site itself: static instances (optical size 16; Regular, Medium, SemiBold) subset to Latin,
-   cut from the files Google Fonts serves (OFL). Static, not variable, so Chrome embeds them in the PDF as real TrueType
-   fonts (a variable font becomes Type 3, which some ATS parsers read badly). Preloaded in the head, so the print
-   waits for them. There is no → in Newsreader, so the copy doesn't use one. */
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/newsreader-400.woff2) format('woff2')}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/newsreader-500.woff2) format('woff2')}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/newsreader-600.woff2) format('woff2')}
-[data-page=resume]{--cv:760px}
-main.cv{font-size:var(--t-md);line-height:var(--lh-ui);margin:0 auto;padding:var(--top) var(--s-48) var(--s-120);max-width:none;width:min(100%,calc(var(--cv) + 2 * var(--s-48)))}
-.cv-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-24)}
-.cv h1{font-size:var(--t-2xl);line-height:var(--lh-display);font-weight:400;letter-spacing:-.01em}
-.cv-line{font-size:var(--t-lg);line-height:var(--lh-heading);color:var(--soft);margin-top:var(--s-8);text-wrap:balance}
-.cv-contact{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--faint);margin-top:var(--s-12)}
-.cv-contact a{color:var(--soft);text-decoration-color:var(--rule)}
-@media (hover:hover) and (pointer:fine){.cv-contact a:hover{color:var(--acc);text-decoration-color:var(--acc-u)}}
-/* the one control: a quiet pill, like the site's other buttons */
-.cv-dl{flex:none;font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--fg);text-decoration:none;white-space:nowrap;border:1px solid var(--rule);border-radius:var(--r-pill);padding:var(--s-4) var(--s-16);transition:border-color var(--t-press) var(--ease-out),scale var(--t-press) var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.cv-dl:hover{border-color:var(--fg)}}
+/* The resume (src/views/Resume.astro), loaded only there and on its own: no global.css, no v2.css. It takes site v2's
+   look from the design system's tokens, copied below: white, ink, Host Grotesk at two weights, Riso blue on what you can
+   follow or press, space instead of rules. No handwriting (it marks a decision in a story, and a resume has none) and
+   one paper, like the rest of v2. On screen it sits on v2's grid; in print it's one column on one US Letter page.
+   CI prints the PDFs from it (scripts/resume-pdf.sh). */
+/* Static instances, cut by scripts/resume-fonts.py (which also draws the ₩ the font lacks). Static, not the site's
+   variable file, so Chrome embeds them in the PDF as real TrueType fonts (a variable font becomes Type 3, which some ATS
+   parsers read badly). Preloaded in the head, so the print waits for them. The digits are all one width as they come. */
+@font-face{font-family:'Host Grotesk Static';font-weight:400;font-display:swap;src:url(/fonts/v2/host-static-400.woff2) format('woff2')}
+@font-face{font-family:'Host Grotesk Static';font-weight:600;font-display:swap;src:url(/fonts/v2/host-static-600.woff2) format('woff2')}
 
-.cv-sec{margin-top:var(--s-48)}
-.cv h2{font-size:var(--t-md);line-height:var(--lh-ui);font-weight:500;color:var(--acc);padding-bottom:var(--s-8);border-bottom:1px solid var(--rule);margin-bottom:var(--s-20)}
-.cv-job+.cv-job{margin-top:var(--s-32)}
-.cv h3{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4) var(--s-24);font-size:var(--t-md);line-height:var(--lh-ui);font-weight:400}
-.cv h3 b{font-weight:600} /* the org: a recruiter's skim goes from one name to the next, so it needs more than Medium */
-.cv .when{flex:none;font-size:var(--t-sm);color:var(--faint);white-space:nowrap}
-/* upright: the scale numbers live here, and a two-line italic paragraph is the hardest text on the page to scan */
-.cv .ctx{color:var(--soft);margin-top:var(--s-4)}
-.cv ul{list-style:none;margin-top:var(--s-8)}
-.cv li,.cv .ctx{text-wrap:pretty} /* avoids very short last lines, where supported */
-.cv li+li{margin-top:var(--s-8)}
+/* the design system's values as of its 2026-12-22 type scale (title 48, h2 30, lead 24, body 18), which is newer than
+   src/styles/v2.css on this branch; same names, so a change there is easy to carry here */
+:root{--ground:#fff;--ink:#111;--muted:#5C5C66;--spec:#0078BF;--spec-on:#fff; /* blue on white and white on blue: 4.73:1 */
+  --sans:'Host Grotesk Static',system-ui,sans-serif;
+  --fs-title:clamp(30px,3.33vw,48px);--fs-h2:30px;--fs-lead:24px;--fs-body:18px;
+  --lh-title:1.12;--lh-h2:1.25;--lh-lead:1.4;--lh-body:1.6;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --gap-item:var(--s3);--gap-in:var(--s4);--gap-job:var(--s8);--gap-sec:var(--s9);
+  --m:64px;--gut:24px;--maxw:1440px;--measure:36em;--r-control:6px;
+  --dur-feedback:180ms;--ease-out:cubic-bezier(.22,1,.36,1)}
+@media (max-width:1199px){:root{--m:48px}}
+@media (max-width:767px){:root{--m:20px;--fs-title:clamp(26px,8.2vw,32px);--fs-h2:26px;--fs-lead:20px;--fs-body:17px;--gap-job:var(--s7);--gap-sec:var(--s8)}}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ground);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--spec);color:var(--spec-on)}
+:focus-visible{outline:2px solid var(--spec);outline-offset:3px;border-radius:var(--r-control)}
+
+main.cv{max-width:var(--maxw);margin:0 auto;padding:var(--s8) var(--m) var(--s9)}
+.cv-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
+.cv h1{font-size:var(--fs-title);line-height:var(--lh-title);font-weight:600;letter-spacing:-.015em}
+/* the one control, the site's filled action */
+.cv-dl{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);background:var(--spec);color:var(--spec-on);font-weight:600;text-decoration:none;white-space:nowrap;border-radius:var(--r-control);transition:background-color var(--dur-feedback) var(--ease-out),scale var(--dur-feedback) var(--ease-out)}
+@media (hover:hover){.cv-dl:hover{background:color-mix(in srgb,var(--spec) 86%,#000)}}
+.cv-dl:active{scale:.97}
+.cv-line{font-size:var(--fs-lead);line-height:var(--lh-lead);margin-top:var(--s5);max-width:24em;text-wrap:balance}
+/* spaced apart, no dots between; the spaces are in the text, so a copy or a parser gets separate words */
+.cv-contact{margin-top:var(--gap-in)}
+.cv-contact>*{display:inline-block;padding:var(--s2) 0;margin-right:var(--s4)}
+.cv-contact a{color:var(--spec);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+@media (hover:hover){.cv-contact a:hover{text-decoration-thickness:2px}}
+
+.cv-sec{margin-top:var(--gap-sec)}
+.cv h2{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:600;letter-spacing:-.01em;margin-bottom:var(--s5)}
+.cv-job+.cv-job{margin-top:var(--gap-job)}
+.cv h3{display:flex;justify-content:space-between;align-items:baseline;gap:0 var(--s5);font-size:inherit;font-weight:400}
+.cv b{font-weight:600}
+.cv .when{flex:none;color:var(--muted);white-space:nowrap}
+.cv :is(.ctx,ul){max-width:var(--measure)}
+.cv .ctx{margin-top:var(--s2)}
+.cv ul{list-style:none}
+.cv-job ul{margin-top:var(--gap-in)}
+.cv :is(li,.ctx){text-wrap:pretty} /* avoids very short last lines, where supported */
+.cv li+li{margin-top:var(--gap-item)}
 /* the dash hangs in the margin but stays in the text flow, so a PDF reads it before its line, not after */
 .cv-job li{padding-left:1.25em}
-.cv-job li::before{content:"–";display:inline-block;box-sizing:border-box;width:1.25em;margin-left:-1.25em;padding-left:.1em;color:var(--faint)}
-.cv-skills{margin-top:0}
-.cv-skills li+li{margin-top:var(--s-4)}
-.cv-skills b{font-weight:500}
+.cv-job li::before{content:"–";display:inline-block;width:1.25em;margin-left:-1.25em;color:var(--muted)}
 
-@media (max-width:640px){
-  main.cv{padding:var(--s-48) var(--s-20) var(--s-72)}
+/* v2's three text edges: headings on column 1, the text on column 4, dates on column 10 */
+@media screen and (min-width:1024px){
+  .cv-head,.cv-sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:baseline}
+  .cv-top{grid-column:1/-1}
+  .cv-line{grid-column:4/span 7;margin-top:var(--s7)}
+  .cv-contact{grid-column:4/-1}
+  .cv h2{grid-column:1/span 3;margin-bottom:0}
+  .cv-sec>:not(h2){grid-column:4/-1}
+  .cv-job{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut)}
+  .cv-job>*{grid-column:1/span 6}
+  .cv h3{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+  .cv .org{grid-column:1/span 6}
+  .cv .when{grid-column:7/-1}
+}
+@media screen and (max-width:767px){
+  main.cv{padding:var(--s7) var(--m) var(--s8)}
   .cv h3{flex-direction:column}
-  .cv .when{white-space:normal}
+  .cv-contact a{padding:var(--s2) 0}
 }
 
 @media print{
-  @page{size:letter;margin:.45in .6in .4in}
-  /* always the light theme, on white */
-  html[data-theme]{--bg:#fff;--fg:#1b1a17;--soft:#4a463e;--faint:#5f5a51;--rule:rgba(27,26,23,.22);--acc:#a63a24;background:#fff;color:var(--fg)}
-  [data-page=resume]{--t-sm:9.5pt; /* dates and contact at the print floor */
-    --t-md:10pt;--t-lg:10.8pt;--t-2xl:20pt;--lh-ui:1.38;--lh-heading:1.25;--lh-display:1.1;
-    --s-4:1.5pt;--s-8:3pt;--s-12:4pt;--s-20:5pt;--s-32:8pt;--s-48:12pt}
-  main.cv{width:auto;margin:0;padding:0}
-  /* the PM version has fewer lines, so it spends the room on reading: a bigger body on a narrower column (about 100
-     characters a line, not 110+). There's room for about one more line; if new PM bullets spill the
-     page (the deploy checks), drop these two rules */
-  [data-v=pm]{--t-md:10.5pt;--t-lg:11.4pt;--s-48:14pt}
-  [data-v=pm] main.cv{padding:.05in .2in 0}
+  @page{size:letter;margin:.5in .75in .4in}
+  :root{--fs-title:24pt;--fs-h2:13pt;--fs-lead:12pt;--fs-body:9.75pt;--lh-title:1.05;--lh-h2:1.2;--lh-lead:1.3;--lh-body:1.38;
+    --gap-item:2pt;--gap-in:3pt;--gap-job:10pt;--gap-sec:14pt;--h2-in:4pt}
+  /* the PM version has fewer lines, so it spends the room on a slightly bigger body and more air. Each has room
+     for about one more line; if new PM bullets spill the page (the deploy checks), drop this rule */
+  [data-v=pm]{--fs-body:10pt;--lh-body:1.42;--gap-item:3pt;--gap-job:11pt;--gap-sec:15pt}
+  main.cv{max-width:none;margin:0;padding:0;font-size:var(--fs-body);line-height:var(--lh-body)}
   .cv-dl{display:none}
-  .cv a{color:inherit;text-decoration:none}
+  .cv-line{margin-top:3pt;max-width:none}
+  .cv-contact{margin-top:4pt}
+  .cv-contact>*{padding:0;margin-right:9pt}
+  .cv-contact a{text-decoration:none}
+  .cv h2{margin-bottom:var(--h2-in);break-after:avoid}
+  .cv .ctx{margin-top:1pt}
+  .cv :is(.ctx,ul){max-width:none}
   .cv-job,.cv h2{break-inside:avoid}
-  .cv h2{break-after:avoid}
 }

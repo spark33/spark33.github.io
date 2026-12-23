@@ -757,19 +757,21 @@ if (run('resume')) { phase = 'resume';
         const p = await mk({ w, h, mobile, theme, key: false, intro: true, ctx });
         await p.goto(B + r.path, { waitUntil: 'networkidle0' }); await sleep(400);
         const s = await p.evaluate(() => ({ url: location.pathname, vis: getComputedStyle(document.body).visibility, cls: document.documentElement.className,
-          loader: !!document.querySelector('.loader,.rail,.colophon'), theme: document.documentElement.dataset.theme,
-          bg: getComputedStyle(document.documentElement).backgroundColor }));
+          loader: !!document.querySelector('.loader,.rail,.colophon'), bg: getComputedStyle(document.documentElement).backgroundColor, fg: getComputedStyle(document.querySelector('.cv h1')).color,
+          fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.weight}`).sort().join() }));
         ok(`resume ${r.path} ${w} ${theme}: opens without the preview key, no moonrise, no rail or footer`, s.url === r.path && s.vis === 'visible' && !/gated|intro/.test(s.cls) && !s.loader, JSON.stringify(s));
-        ok(`resume ${r.path} ${w} ${theme}: follows the theme`, s.theme === theme && (theme === 'dark' ? s.bg === 'rgb(18, 17, 15)' : s.bg === 'rgb(238, 234, 223)'), JSON.stringify(s));
+        // site v2's look (2026-12-23): white paper and ink even for a visitor who saved the old dark theme, and Host Grotesk
+        ok(`resume ${r.path} ${w} ${theme}: white and ink whatever theme was saved, in Host Grotesk`, s.bg === 'rgb(255, 255, 255)' && s.fg === 'rgb(17, 17, 17)' && s.fonts === 'Host Grotesk Static 400,Host Grotesk Static 600', JSON.stringify(s));
         const a = await p.evaluate(audit);
         ok(`resume ${r.path} ${w} ${theme}: no horizontal overflow`, a.sw <= a.W + 1 && a.n === 0, `sw=${a.sw} W=${a.W} ${a.over.join(' | ')}`);
-        // dates: on desktop each sits on its row's right edge, on the name's baseline; on phones under the name
+        // dates: on desktop they share the grid's column 10, each on its org's baseline; on phones under the org
         const d = await p.evaluate(() => [...document.querySelectorAll('.cv h3')].map((h) => {
           // a zero-size inline-block sits on its line's baseline, so its top is the baseline
           const base = (el) => { const m = document.createElement('i'); m.style.cssText = 'display:inline-block;width:0;height:0'; el.prepend(m); const y = m.getBoundingClientRect().top; m.remove(); return y; };
           const b = h.querySelector('.org b'), w = h.querySelector('.when'), o = b.getBoundingClientRect(), t = w.getBoundingClientRect(), c = document.querySelector('.cv-sec').getBoundingClientRect();
-          return { right: Math.round(c.right - t.right), dy: Math.round((base(w) - base(b)) * 10) / 10, under: t.top >= o.bottom - 1, left: Math.round(t.left - c.left) }; }));
-        ok(`resume ${r.path} ${w} ${theme}: dates line up`, d.length === 4 && d.every((x) => w > 640 ? x.right === 0 && Math.abs(x.dy) <= 0.5 : x.under && x.left === 0), JSON.stringify(d));
+          const col = (c.width - 11 * 24) / 12, c10 = c.left + 9 * (col + 24);
+          return { c10: Math.round(t.left - c10), dy: Math.round((base(w) - base(b)) * 10) / 10, under: t.top >= o.bottom - 1, left: Math.round(t.left - c.left) }; }));
+        ok(`resume ${r.path} ${w} ${theme}: dates line up`, d.length === 4 && d.every((x) => w > 767 ? x.c10 === 0 && Math.abs(x.dy) <= 0.5 : x.under && x.left === 0), JSON.stringify(d));
         await p.screenshot({ path: `../out/shots/resume${r.path.replace(/\W+/g, '_')}${w}-${theme}.png`, fullPage: true });
         await p.close();
       }
@@ -787,19 +789,22 @@ if (run('resume')) { phase = 'resume';
     // read the city into the title; the city sits with the org
     const hd = await p.evaluate(() => [...document.querySelectorAll('.cv h3')].map((h) => [h.querySelector('.org').textContent, h.querySelector('.when').textContent]));
     ok(`resume ${r.path}: job headers keep only the dates on the right`, hd.length === 4 && hd.every(([, w]) => /^(\w{3} )?\d{4} – ((\w{3} )?\d{4}|Present)$/.test(w)) && hd[0][0].startsWith('Mindlogic, Seoul · '), JSON.stringify(hd));
-    // typographic marks (2026-12-23): ’ and ×, and no → (not in Newsreader, so it would print in another font)
+    // typographic marks (2026-12-23): ’ and ×, and no → (not in the resume's fonts, so it would print in another one)
     ok(`resume ${r.path}: typographic marks`, !/['→]|\dx\b/.test(m.text), (m.text.match(/.{0,12}(['→]|\dx\b).{0,6}/g) || []).join(' | '));
     // a bullet's wrapped lines start where its first line does
     const hang = await p.evaluate(() => [...document.querySelectorAll('.cv-job li')].map((li) => { const g = document.createRange(); g.selectNodeContents(li); const x = [...g.getClientRects()].map((q) => q.left); return Math.max(...x) - Math.min(...x); }));
     ok(`resume ${r.path}: bullets hang straight`, hang.length > 5 && hang.every((x) => x <= 0.6), hang.map((x) => x.toFixed(1)).join(' '));
-    ok(`resume ${r.path}: links shown as plain text`, ['seanpark1107@gmail.com', 'seanpark.page', 'github.com/spark33', 'linkedin.com/in/spark6'].every((t) => m.text.includes(t)));
+    ok(`resume ${r.path}: links shown as plain text`, /Seoul\s+seanpark1107@gmail\.com\s+seanpark\.page\s+github\.com\/spark33\s+linkedin\.com\/in\/spark6/.test(m.text));
     const res = await fetch(B + m.dl), buf = Buffer.from(await res.arrayBuffer());
     ok(`resume ${r.path}: Download PDF points at its PDF, which is there`, m.dl === r.pdf && !!m.dlName && res.status === 200 && buf.subarray(0, 5).toString() === '%PDF-', `${m.dl} ${res.status} ${buf.length}B`);
-    // print: the button and any chrome are gone, and it's light even for a dark-mode visitor
+    // print: the button and any chrome are gone, and the dates move to the right edge of the one column
     await p.evaluate(() => { localStorage.setItem('theme', 'dark'); }); await p.reload({ waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
-    const pr = await p.evaluate(() => ({ btn: getComputedStyle(document.querySelector('.cv-dl')).display, bg: getComputedStyle(document.documentElement).backgroundColor, fg: getComputedStyle(document.querySelector('.cv h1')).color, body: parseFloat(getComputedStyle(document.querySelector('main.cv')).fontSize) }));
-    ok(`resume ${r.path}: print hides the button and prints light`, pr.btn === 'none' && pr.bg === 'rgb(255, 255, 255)' && pr.fg === 'rgb(27, 26, 23)', JSON.stringify(pr));
-    ok(`resume ${r.path}: prints at its own body size`, Math.abs(pr.body - (r.path === '/resume/pm/' ? 14 : 40 / 3)) < 0.1, `${pr.body}px`); // 10.5pt PM, 10pt engineering
+    await p.setViewport({ width: 691, height: 960 }); // the paper's own column (7.2in): narrower than the phone breakpoint
+    const pr = await p.evaluate(() => ({ btn: getComputedStyle(document.querySelector('.cv-dl')).display, bg: getComputedStyle(document.documentElement).backgroundColor, fg: getComputedStyle(document.querySelector('.cv h1')).color,
+      dates: [...document.querySelectorAll('.cv h3')].map((h) => Math.round(h.closest('.cv-sec').getBoundingClientRect().right - h.querySelector('.when').getBoundingClientRect().right)), body: parseFloat(getComputedStyle(document.querySelector('main.cv')).fontSize) }));
+    ok(`resume ${r.path}: print hides the button and prints light`, pr.btn === 'none' && pr.bg === 'rgb(255, 255, 255)' && pr.fg === 'rgb(17, 17, 17)', JSON.stringify(pr));
+    ok(`resume ${r.path}: printed dates end on the right edge`, pr.dates.length === 4 && pr.dates.every((x) => x === 0), pr.dates.join());
+    ok(`resume ${r.path}: prints at its own body size`, Math.abs(pr.body - (r.path === '/resume/pm/' ? 40 / 3 : 13)) < 0.1, `${pr.body}px`); // 10pt PM, 9.75pt engineering
     const pdf = await p.pdf({ format: 'letter', preferCSSPageSize: true, printBackground: false });
     const pages = (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     ok(`resume ${r.path}: prints on one page`, pages === 1, `pages=${pages}`);

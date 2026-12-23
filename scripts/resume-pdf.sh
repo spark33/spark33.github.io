@@ -3,7 +3,7 @@
 # workflow does this before uploading dist/, and tests/run.sh does it too. Needs Google Chrome (on ubuntu-latest) and
 # python3. Chrome prints each page with its print stylesheet (src/styles/resume.css: one US Letter page, light theme,
 # no button), each PDF gets its metadata (title, author, the headline as subject), then a check fails the build unless
-# each PDF is exactly one page, embeds Newsreader as a real font (the web font loaded, and not as Type 3), has its text
+# each PDF is exactly one page, embeds only Host Grotesk, as real fonts (the web font loaded, no fallback glyphs, no Type 3), has its text
 # extractable (an ATS has to read it) and has that metadata.
 set -euo pipefail
 DIST=${DIST:-dist}
@@ -63,7 +63,7 @@ for line in os.environ['CHECKS'].splitlines():
         'no screen chrome': 'Download PDF' not in flat,
         'links kept (mail, site, GitHub, LinkedIn)': len(uris) >= 4 and all(any(u.startswith(x) for u in uris) for x in ('mailto:', 'https://seanpark.page', 'https://github.com/', 'https://www.linkedin.com/')),
         'metadata: title, author, the headline as subject': meta.get('/Title') == 'Sean Park · Resume' and meta.get('/Author') == 'Sean Park' and phrase in (meta.get('/Subject') or ''),
-        'Newsreader embedded as real fonts (no Type 3)': any('Newsreader' in f for f in fonts) and not any(f.startswith('/Type3') for f in fonts),
+        'only Host Grotesk, embedded as real fonts (no fallback, no Type 3)': bool(fonts) and all('HostGrotesk' in f for f in fonts) and not any(f.startswith('/Type3') for f in fonts),
     }
     for name, good in checks.items():
         print(('PASS ' if good else 'FAIL ') + f'resume pdf {pdf}: {name}' + ('' if good else f'  pages={len(r.pages)} size={mb.width}x{mb.height} fonts={sorted(fonts)} text={flat[:160]!r}'))
