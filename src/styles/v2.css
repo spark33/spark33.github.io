@@ -8,7 +8,7 @@
      3. the site shell: prototypes/seanpark-site/shell.css
    Changes from the prototype: --gut is --gutter (global.css already uses --gut), writing rows are scoped to .rows,
    and the .en/.ko twins are gone (each language has its own pages). The bridge to the older components is
-   src/styles/v2-bridge.css. Loaded only by src/layouts/Base.astro, so the resume keeps its own look.
+   src/styles/v2-bridge.css. Loaded only by src/layouts/Base.astro, the resume copies the tokens it needs.
    ===================================================================== */
 
 /* ---- 1. fonts ---- */

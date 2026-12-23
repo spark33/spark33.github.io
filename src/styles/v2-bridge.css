@@ -1,5 +1,5 @@
 /* =====================================================================
-   v2 bridge (2026-12-21). Loaded after global.css and v2.css by Base.astro only (the resume keeps its own look).
+   v2 bridge (2026-12-21). Loaded after global.css and v2.css by Base.astro only (the resume has v2's look from its own resume.css).
    1. The older components (specimens, the Baze mock, prose, margin notes, the at-a-glance card) read the old tokens:
       they get v2 values here, so they take the white paper, ink, Riso blue and Host Grotesk without being rewritten.
    2. The frame: the rail and the old centring are gone; every page sits on v2's 12-column grid (.wrap.grid).
