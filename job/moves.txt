@@ -1,0 +1,85 @@
+wait 1
+shot start
+tap 390 1616
+wait 1
+shot a1
+wait 4
+shot a2
+wait 8
+shot a3
+drag 390 677 392 580
+wait 1
+shot b0
+tap 390 1616
+wait 6
+shot b1
+wait 6
+shot b2
+wait 8
+shot b3
+wait 10
+shot b4
+tap 640 1440
+wait 2
+shot c0
+tap 390 580
+wait 2
+shot c1
+drag 390 545 330 750
+wait 1
+shot d0
+tap 390 1616
+wait 10
+shot d1
+wait 10
+shot d2
+wait 10
+shot d3
+wait 10
+shot d4
+tap 640 1440
+wait 2
+tap 330 750
+wait 2
+shot e0
+tap 390 1616
+wait 8
+shot e1
+wait 7
+shot e2
+wait 7
+shot e3
+wait 12
+shot e4
+drag 330 690 455 985
+wait 0.3
+drag 330 770 610 715
+wait 1
+shot f0
+wait 8
+shot f1
+wait 14
+shot f2
+wait 12
+shot f3
+tap 390 1440
+wait 2
+shot f4
+tap 390 560
+wait 1.5
+shot g0
+tap 390 1616
+wait 10
+shot g1
+wait 20
+shot g2
+tap 640 1440
+wait 2
+tap 632 725
+wait 1.5
+shot g3
+tap 390 1616
+wait 14
+shot g4
+wait 14
+shot g5
