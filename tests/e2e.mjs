@@ -942,13 +942,19 @@ if (run('travel')) { phase = 'travel';
     const down = await p.evaluate(`(() => { document.querySelector('.vclose').click(); const live = { open: document.querySelector('dialog.viewer').open, lock: document.documentElement.classList.contains('viewing') }; return { ...(${frames})(), ...live }; })()`); await sleep(150);
     ok(`${tag}: closing lets go of the page at once, and the picture goes back into its figure in 200ms`, !down.open && !down.lock && down.d === 200 && !down.inDialog && near(down.a.box, full) && near(down.b.box, thumb) && down.b.dark === 0 && await p.evaluate(() => !document.querySelector('.vfly')), JSON.stringify([down, thumb]));
     if (path === '/') { // halfway: Esc turns it around from where it is, and a click on the way back turns it around again
-      const turn = await p.evaluate(async (s) => { const im = () => document.querySelector('.vfly img')?.getBoundingClientRect().width || 0, hold = (t) => document.getAnimations().filter((x) => x.effect.target.closest('.vfly')).forEach((x) => { x.pause(); x.currentTime = t; });
+      const turn = await p.evaluate(async (s) => { const im = () => { const r = document.querySelector('.vfly img').getBoundingClientRect(); return [r.left, r.top, r.width]; }, hold = (t) => document.getAnimations().filter((x) => x.effect.target.closest('.vfly')).forEach((x) => { x.pause(); x.currentTime = t; });
         document.querySelector(s).click(); hold(60); const w1 = im(); document.querySelector('.vclose').click(); hold(0); const w2 = im(); hold(60); const w3 = im(); document.querySelector(s).click(); hold(0); const w4 = im();
         document.getAnimations().filter((x) => x.effect.target.closest('.vfly')).forEach((x) => x.finish()); await new Promise((r) => setTimeout(r, 100));
-        const o = { w: [w1, w2, w3, w4].map(Math.round), open: document.querySelector('dialog.viewer').open, left: document.querySelectorAll('.vfly').length }; document.querySelector('.vclose').click(); return o; }, sel);
-      ok(`${tag}: interrupted, it turns around from where it is`, Math.abs(turn.w[0] - turn.w[1]) <= 1 && Math.abs(turn.w[2] - turn.w[3]) <= 1 && turn.open && turn.left === 0, JSON.stringify(turn));
+        const o = { w: [w1, w2, w3, w4].map((x) => x.map(Math.round)), open: document.querySelector('dialog.viewer').open, left: document.querySelectorAll('.vfly').length }; document.querySelector('.vclose').click(); return o; }, sel);
+      ok(`${tag}: interrupted, it turns around from where it is`, near(turn.w[0], turn.w[1]) && near(turn.w[2], turn.w[3]) && !near(turn.w[1], turn.w[2]) && turn.open && turn.left === 0, JSON.stringify(turn));
       await sleep(400); await p.click(sel); await sleep(60); await p.keyboard.press('Escape'); await sleep(500);
       ok(`${tag}: Esc halfway closes it and hands focus back`, await p.evaluate((s) => !document.querySelector('dialog.viewer').open && !document.querySelector('.vfly') && !document.documentElement.classList.contains('viewing') && document.activeElement === document.querySelector(s), sel));
+      // Android's back gesture reaches the page as `cancel`, then the dialog closes
+      const bk = await p.evaluate((s) => { document.querySelector(s).click(); const d = document.querySelector('dialog.viewer'); d.dispatchEvent(new Event('cancel', { cancelable: true })); d.close(); return { open: d.open, back: document.querySelector('.vfly')?.parentElement === document.body }; }, sel); await sleep(400);
+      ok(`${tag}: the back gesture sends the picture home too`, !bk.open && bk.back && await p.evaluate(() => !document.querySelector('.vfly')), JSON.stringify(bk));
+      // leaving while it moves
+      await p.evaluate((s) => { document.querySelector(s).click(); document.getAnimations().filter((x) => x.effect.target?.closest?.('.vfly')).forEach((x) => x.pause()); document.querySelector('.snav .links a[href$="/about/"]').click(); }, sel); await sleep(1200);
+      ok(`${tag}: leaving halfway leaves nothing behind`, await p.evaluate(() => /about/.test(location.pathname) && !document.querySelector('.vfly, dialog.viewer') && !document.documentElement.classList.contains('viewing')));
     }
     await p.close();
   }
@@ -959,19 +965,19 @@ if (run('travel')) { phase = 'travel';
     await p.close();
   }
   // the title: which elements carry a transition name in the page you leave and the one you reach
-  const watch = () => { window.__t = []; const names = () => [...document.querySelectorAll('*')].filter((e) => e.style?.viewTransitionName).map((e) => `${e.className.split(' ').at(-1)}:${e.textContent}`);
-    document.addEventListener('astro:before-swap', () => window.__t.push(names())); document.addEventListener('astro:after-swap', () => { window.__t.push(names()); window.__y = document.querySelector('.tt[style*="piece-title"]')?.getBoundingClientRect().top; }); };
-  for (const path of ['/', '/ko/', '/writing/', '/ko/writing/']) for (const reduced of [false, true]) {
-    const p = await mk({ reduced }), tag = `title ${path}${reduced ? ' reduced motion' : ''}`;
+  const watch = () => { window.__t = []; window.__old = ''; const names = () => [...document.querySelectorAll('*')].filter((e) => e.style?.viewTransitionName).map((e) => `${e.className.split(' ').at(-1)}:${e.textContent}`);
+    document.addEventListener('astro:before-swap', (e) => { window.__t.push(names()); e.viewTransition?.ready?.then(() => { window.__old = getComputedStyle(document.documentElement, '::view-transition-old(piece-title)').display; }, () => {}); }); document.addEventListener('astro:after-swap', () => { window.__t.push(names()); window.__y = document.querySelector('.tt[style*="piece-title"]')?.getBoundingClientRect().top; }); };
+  for (const mobile of [false, true]) for (const path of ['/', '/ko/', '/writing/', '/ko/writing/']) for (const reduced of [false, true]) {
+    const p = await mk(mobile ? { w: 390, h: 844, mobile, reduced } : { reduced }), tag = `title ${mobile ? 390 : 1440} ${path}${reduced ? ' reduced motion' : ''}`;
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(watch);
     const a = (await p.$$('.rows > li a'))[2], t = await a.$eval('.tt', (e) => e.textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
-    await a.click(); await sleep(1200); const go = await p.evaluate(() => window.__t.splice(0));
+    await a.click(); await sleep(1200); const go = await p.evaluate(() => window.__t.splice(0)), old = await p.evaluate(() => window.__old);
     await p.goBack(); await sleep(1200); const back = await p.evaluate(() => ({ t: window.__t.splice(0), y: window.__y }));
     if (reduced) ok(`${tag}: no title moves`, [...go, ...back.t].every((x) => x.length === 0), JSON.stringify([go, back]));
-    else { ok(`${tag}: only the clicked row's title travels to the piece's h1`, JSON.stringify(go) === JSON.stringify([['tt:' + t], ['ptitle:' + t]]), JSON.stringify(go));
+    else { ok(`${tag}: only the clicked row's title travels to the piece's h1, as one title and not two crossing`, JSON.stringify(go) === JSON.stringify([['tt:' + t], ['ptitle:' + t]]) && old === 'none', JSON.stringify([go, old]));
       ok(`${tag}: and back to its row, where you left it`, JSON.stringify(back.t) === JSON.stringify([['ptitle:' + t], ['tt:' + t]]) && back.y > 0 && back.y < 900, JSON.stringify(back));
       await p.evaluate(() => document.querySelector('.snav .links a[href$="/about/"]').click()); await sleep(1000);
-      ok(`${tag}: no title moves on the way to another page`, (await p.evaluate(() => window.__t)).every((x) => x.length === 0)); }
+      ok(`${tag}: no title moves on the way to another page`, JSON.stringify(await p.evaluate(() => window.__t)) === '[[],[]]'); }
     await p.close();
   }
   // last lines, corners, repeats

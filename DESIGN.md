@@ -34,8 +34,8 @@ assembled from those two files; never edit a token there by hand, change the des
    back into it (200ms, and it turns around if you change your mind halfway); a row's title goes to the top of its piece (280ms), and
    back to its row when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
    and reduced motion and `?still=1` skip both.
-9. **Say it once per page.** A fact, a role or a name that the page has already said isn't repeated under the next heading.
-10. **No last line of one word** in titles, leads, hand notes and the places, and no year or hyphenated word cut across two lines
+9. **A heading's line adds something.** It doesn't repeat what the lead just said (a role, a number, a name); if it has nothing new, the heading stands alone.
+10. **No last line of one word** in titles, leads, hand notes and the places. In those, no year and no word with two hyphens is cut across two lines
    (`.nowrap`, `Title.astro`).
 
 ## The rail

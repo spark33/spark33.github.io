@@ -98,7 +98,7 @@ const places = [...EXPERIENCE, EDUCATION];
       <div class="col-body">
         <p class="measure">{v.aboutShort}</p>
         <ul class="cv">
-          {places.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role} · <span class="nowrap">{e.years}</span></span></li>)}
+          {places.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span></li>)}
         </ul>
         <p class="links more"><a class="link" href={loc('/about/', lang)}>{v.moreAbout}</a></p>
       </div>

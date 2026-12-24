@@ -156,7 +156,7 @@ function openViewer(a: HTMLAnchorElement) {
     v.addEventListener('close', () => { root.classList.remove('viewing'); from?.focus({ preventScroll: true }); });
     document.body.appendChild(v);
   }
-  const start = midway(); land();
+  const start = from === a ? midway() : null; land(); // still on its way back to this figure: turn it around
   const src = a.querySelector('img')!, img = viewer.querySelector('img')!, cap = a.closest('figure')?.querySelector('figcaption');
   img.decoding = 'sync'; img.src = a.href; img.alt = src.alt;
   for (const k of ['width', 'height']) img.setAttribute(k, src.getAttribute(k) || '');
