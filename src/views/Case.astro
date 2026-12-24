@@ -52,8 +52,8 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
             {k === 'bet' && related.length > 0 && <p class="argued measure" set:html={t.moreIn(relatedHtml)} />}
             {k === 'bet' && (
               <figure class="fig shot two expand">
-                <div class="figbox mk-layer"><p class="mnote t-pen" style="--at:42%" aria-hidden="true"><span data-arrow-to="#asks4" data-from="right" data-at="left" data-bend="-.6" data-from-phone="bottom" data-at-phone="top" data-seed="102">{v.asksNote}</span></p><Zoom src={'/work/baze/one-request-' + lang + '.webp'} width={1056} height={740} alt={t.shot.oneRequest} lang={lang} /><span class="target" id="asks4" style="left:4.5%;top:15%;width:44%;height:54%" aria-hidden="true"></span></div>
-                <div class="figbox"><Zoom src={'/work/baze/one-ask-' + lang + '.webp'} width={1056} height={740} alt={t.shot.oneAsk} lang={lang} /></div>
+                <div class="figbox mk-layer"><p class="mnote t-pen" style="--at:42%" aria-hidden="true"><span data-arrow-to="#asks4" data-from="right" data-at="left" data-bend="-.6" data-from-phone="bottom" data-at-phone="top" data-seed="102">{v.asksNote}</span></p><Zoom src={'/work/baze/one-request-' + lang + '.webp'} width={1056} height={740} alt={t.shot.oneRequest} lang={lang} corner={28} /><span class="target" id="asks4" style="left:4.5%;top:15%;width:44%;height:54%" aria-hidden="true"></span></div>
+                <div class="figbox"><Zoom src={'/work/baze/one-ask-' + lang + '.webp'} width={1056} height={740} alt={t.shot.oneAsk} lang={lang} corner={28} /></div>
                 <figcaption>{t.shot.agent[0]}</figcaption>
               </figure>
             )}

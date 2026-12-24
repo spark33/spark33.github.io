@@ -12,8 +12,8 @@ let html = expand(await Astro.slots.render('default'), UI[ui].v2.openFull);
 const m = lead === false ? undefined : [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => (lead ? f[0].includes(lead) : /<(img|video)\b/.test(f[0])));
 let fig = '';
 if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
-// above the lead picture there is no margin, so its note's arrow leaves the note's bottom and stops on the frame (v2-bridge.css)
-fig = fig.replace(/(<span data-arrow-to="[^"]*" )data-from="right" data-at="left"/, '$1data-from="bottom" data-at="top" data-frame');
+// above the lead picture there is no margin: the note sits on column 4 and its arrow reaches back to the frame's top edge (v2-bridge.css)
+fig = fig.replace(/(<span data-arrow-to="[^"]*" )data-from="right" data-at="left" data-bend="[^"]*"/, '$1data-from="left" data-at="top" data-bend=".8" data-frame');
 ---
 {fig && <div class="lead" set:html={fig} />}
 <div class="prose" data-where={where} lang={lang} set:html={html} />

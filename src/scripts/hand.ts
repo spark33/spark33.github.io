@@ -116,6 +116,7 @@ function openViewer(a: HTMLAnchorElement) {
   const src = a.querySelector('img')!, img = viewer.querySelector('img')!, cap = a.closest('figure')?.querySelector('figcaption');
   img.src = a.href; img.alt = src.alt;
   for (const k of ['width', 'height']) img.setAttribute(k, src.getAttribute(k) || '');
+  img.style.cssText = src.style.cssText; // its corners
   img.style.setProperty('--nw', src.getAttribute('width') || String(src.naturalWidth));
   // the caption without its link (it would leave the page from inside the viewer)
   viewer.querySelector('.vcap')!.textContent = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
