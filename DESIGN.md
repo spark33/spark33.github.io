@@ -12,7 +12,7 @@ assembled from those two files; never edit a token there by hand, change the des
 
 1. **Palette:** Riso original on white. Ink #111 for type, graphite #5C5C66 for the one secondary role, Riso Blue #0078BF for
    links, Sean's hand, the one filled action (Email) and the footer field; yellow, green and fluorescent pink only in marks.
-2. **Type:** six sizes (display 64, title 48, h2 30, hand and leads 24, body 18, small 14; phones 34/32/26/22/17/14). Display is the
+2. **Type:** six sizes (display 64, title 48, h2 30, hand and leads 24, body 18, small 14; phones 34/32/26/22/17/14; from 768 to 1080 a title is at least 36 and the hello at least 42, so both stay above an h2). Display is the
    home's hello and the glance card's one figure; every other h1 and the footer's email are title size. Host Grotesk + Pretendard for
    reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand). No mono in v2.
 3. **Grid:** 12 columns, 64px margins (48 under 1200, 20 and 4 columns on phones), 24px gutter. Three text edges only:

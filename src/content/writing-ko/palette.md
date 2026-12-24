@@ -77,7 +77,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 </div>
 
 <figure>
-<img src="/writing/palette/baze-co.jpg" alt="2026년 10월의 baze.co. 크림색 바탕에 “80개의 AI, 하나의 베이스캠프”라는 제목과 채팅 입력창, 검은 마름모 도형이 있다" loading="lazy" width="1440" height="900">
+<img src="/writing/palette/baze-co.jpg" alt="2026년 10월의 baze.co. 크림색 바탕에 “80개의 AI, 하나의 베이스캠프”라는 제목과 채팅 입력창, 검은 마름모 도형이 있다" loading="lazy" width="1424" height="890">
 <figcaption>baze.co, 2026년 10월. 크림과 잉크, 그리고 단어 하나 뒤에만 한 번 쓴 코랄.</figcaption>
 </figure>
 
