@@ -37,24 +37,26 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 놓치기 쉬운 명사가 하나 있는데, 재생(Play)이다. 재생은 한 사람과 한 곡, 그리고 한 순간이다. 누가 재생 버튼을 누를 때마다 하나씩 생기는데 결국 이 모델에서 가장 값진 엔티티가 된다.
 
 <figure class="crrud">
+<div class="scroll" tabindex="0" role="region" aria-label="스포티파이 표: 엔티티와 관계마다 할 수 있는 일">
 <table>
-<thead><tr><th></th><th>생성</th><th>목록 조회</th><th>상세 조회</th><th>수정</th><th>삭제</th></tr></thead>
+<thead><tr><th scope="col"><span class="sr-only">엔티티 또는 관계</span></th><th scope="col">생성</th><th scope="col">목록 조회</th><th scope="col">상세 조회</th><th scope="col">수정</th><th scope="col">삭제</th></tr></thead>
 <tbody>
-<tr class="grp"><th colspan="6">엔티티</th></tr>
-<tr><th>플레이리스트</th><td>새 플레이리스트</td><td>내 라이브러리</td><td>플레이리스트 페이지</td><td>이름 변경, 순서 변경</td><td>삭제</td></tr>
-<tr><th>곡</th><td>·</td><td>검색, 앨범 페이지</td><td>가사, 크레딧</td><td>·</td><td>·</td></tr>
-<tr><th>재생</th><td>재생 버튼</td><td>최근 재생, daylist, <b>랩드</b></td><td>·</td><td>·</td><td>·</td></tr>
-<tr class="grp"><th colspan="6">관계</th></tr>
-<tr><th>사용자가 곡을 좋아함</th><td>하트</td><td>좋아요 표시한 곡</td><td class="gap">?</td><td>·</td><td>좋아요 취소</td></tr>
-<tr><th>사용자가 아티스트를 팔로함</th><td>팔로</td><td>팔로 목록, 새 발매</td><td>·</td><td>·</td><td>언팔로</td></tr>
-<tr><th>사용자가 사용자를 팔로함</th><td>팔로</td><td>친구 활동</td><td>·</td><td>·</td><td>언팔로</td></tr>
-<tr><th>사용자가 플레이리스트를 편집함</th><td>초대</td><td>참여자</td><td>·</td><td>·</td><td>빼기</td></tr>
-<tr><th>기기에 곡이 있음</th><td>다운로드</td><td>다운로드한 곡</td><td>·</td><td>·</td><td>삭제</td></tr>
-<tr><th>사용자가 세션에 있음</th><td>Jam 시작</td><td>참여 중인 사람</td><td>·</td><td>·</td><td>나가기</td></tr>
-<tr><th>요금제가 사용자를 묶음</th><td>멤버 추가</td><td>멤버, Family Mix</td><td>·</td><td>·</td><td>빼기</td></tr>
-<tr><th>사용자 + 사용자, 재생으로</th><td>Blend 만들기</td><td>Blend 플레이리스트</td><td>·</td><td>·</td><td>나가기</td></tr>
+<tr class="grp"><th colspan="6" scope="colgroup">엔티티</th></tr>
+<tr><th scope="row">플레이리스트</th><td>새 플레이리스트</td><td>내 라이브러리</td><td>플레이리스트 페이지</td><td>이름 변경, 순서 변경</td><td>삭제</td></tr>
+<tr><th scope="row">곡</th><td>·</td><td>검색, 앨범 페이지</td><td>가사, 크레딧</td><td>·</td><td>·</td></tr>
+<tr><th scope="row">재생</th><td>재생 버튼</td><td>최근 재생, daylist, <b>랩드</b></td><td>·</td><td>·</td><td>·</td></tr>
+<tr class="grp"><th colspan="6" scope="colgroup">관계</th></tr>
+<tr><th scope="row">사용자가 곡을 좋아함</th><td>하트</td><td>좋아요 표시한 곡</td><td class="gap">?</td><td>·</td><td>좋아요 취소</td></tr>
+<tr><th scope="row">사용자가 아티스트를 팔로함</th><td>팔로</td><td>팔로 목록, 새 발매</td><td>·</td><td>·</td><td>언팔로</td></tr>
+<tr><th scope="row">사용자가 사용자를 팔로함</th><td>팔로</td><td>친구 활동</td><td>·</td><td>·</td><td>언팔로</td></tr>
+<tr><th scope="row">사용자가 플레이리스트를 편집함</th><td>초대</td><td>참여자</td><td>·</td><td>·</td><td>빼기</td></tr>
+<tr><th scope="row">기기에 곡이 있음</th><td>다운로드</td><td>다운로드한 곡</td><td>·</td><td>·</td><td>삭제</td></tr>
+<tr><th scope="row">사용자가 세션에 있음</th><td>Jam 시작</td><td>참여 중인 사람</td><td>·</td><td>·</td><td>나가기</td></tr>
+<tr><th scope="row">요금제가 사용자를 묶음</th><td>멤버 추가</td><td>멤버, Family Mix</td><td>·</td><td>·</td><td>빼기</td></tr>
+<tr><th scope="row">사용자 + 사용자, 재생으로</th><td>Blend 만들기</td><td>Blend 플레이리스트</td><td>·</td><td>·</td><td>나가기</td></tr>
 </tbody>
 </table>
+</div>
 <figcaption>내가 그린 스포티파이 모델에 CRRUD를 돌린 결과. 점은 비어 있는 칸이고 물음표는 내가 다음으로 만들 칸이다.</figcaption>
 </figure>
 

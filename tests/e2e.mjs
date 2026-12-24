@@ -1004,6 +1004,62 @@ if (run('travel')) { phase = 'travel';
   }
 }
 
+// ── the extra passes (2026-12-24): what the first look at the reels missed. Things that ran into each other, the 404 and the holding page
+if (run('passes')) { phase = 'passes';
+  const open = async (path, w, h, mobile = false) => { const p = await mk({ w, h, mobile }); await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); return p; };
+  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) for (const L of ['', '/ko']) {
+    const tag = `passes ${w} ${L || '/en'}`;
+    let p = await open(L + '/writing/redesign-skill/', w, h, mobile);
+    const cp = await p.evaluate(async () => { const pre = document.querySelector('.prose pre'), c = pre.querySelector('code'), b = pre.querySelector('.cp'), R = (e) => e.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(c);
+      const lines = [...rg.getClientRects()], o = { gap: R(b).left - Math.max(...lines.map((r) => r.right)), pre: pre.scrollWidth - pre.clientWidth, code: c.scrollWidth - c.clientWidth, h: R(pre).height, hit: parseFloat(getComputedStyle(b, '::after').height), stop: pre.tabIndex };
+      b.click(); await new Promise((r) => setTimeout(r, 150)); return { ...o, grew: R(pre).height - o.h, wide: R(b).right - R(pre).right }; });
+    ok(`${tag}: Copy has its own column, the whole command shows, and "Copied" doesn't move it`, cp.gap >= 8 && cp.pre <= 0 && cp.code <= 0 && cp.hit >= 44 && cp.grew === 0 && cp.wide <= 0 && cp.stop === -1, JSON.stringify(cp));
+    const px = await p.evaluate(() => [...document.querySelectorAll('.prose .px i span')].map((s) => { const r = document.createRange(); r.selectNodeContents(s); return Math.round(s.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom); }));
+    ok(`${tag}: the header labels sit above their line`, px.length === 2 && px.every((n) => n >= 1), px.join());
+    await p.close();
+    p = await open(L + '/writing/data-model/', w, h, mobile);
+    const g = await p.evaluate(() => { const s = document.querySelector('.crrud .scroll'), ths = [...s.querySelectorAll('th')]; s.focus(); return { focus: document.activeElement === s, name: s.getAttribute('aria-label'), role: s.getAttribute('role'), bad: ths.filter((t) => !t.textContent.trim() || !t.scope).length, over: s.scrollWidth - s.clientWidth, cap: !!document.querySelector('.crrud > figcaption') }; });
+    if (g.over > 0) { for (let i = 0; i < 3; i++) { await p.keyboard.press('ArrowRight'); await sleep(200); } g.moved = await p.evaluate(() => document.querySelector('.crrud .scroll').scrollLeft); }
+    ok(`${tag}: the table's cells are all named, and the keyboard scrolls it where it's wider than the screen`, g.focus && g.name && g.role === 'region' && g.bad === 0 && g.cap && (g.over <= 0 || g.moved > 0), JSON.stringify(g));
+    await p.close();
+    p = await open(L + '/writing/the-sheet/', w, h, mobile);
+    const sh = await p.evaluate(() => { const li = [...document.querySelectorAll('.prose .flow li')], ol = li[0].parentElement.getBoundingClientRect(), arrow = (e) => getComputedStyle(e, '::after').content.includes('→');
+      const ends = li.filter((e, i) => arrow(e) && li[i + 1] && Math.abs(li[i + 1].getBoundingClientRect().top - e.getBoundingClientRect().top) > 4).length;
+      const t = [...document.querySelectorAll('.prose .rules time')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size + (e.scrollWidth > e.clientWidth + 1 ? 10 : 0); });
+      return { n: li.length, out: li.filter((e) => e.getBoundingClientRect().right > ol.right + 1).length, ends, t }; });
+    ok(`${tag}: the statuses keep their arrows between neighbours, and every date is on one line`, sh.n === 6 && sh.out === 0 && (w > 767 || sh.ends === 0) && sh.t.length > 0 && sh.t.every((n) => n === 1), JSON.stringify(sh));
+    await p.close();
+    p = await open(L + '/writing/sola/', w, h, mobile);
+    const tm = await p.evaluate(() => [...document.querySelectorAll('.log li')].map((l) => Math.round(l.querySelector('time').getBoundingClientRect().top - l.querySelector('.who').getBoundingClientRect().top)));
+    ok(`${tag}: a message's time is level with its sender`, tm.length === 3 && tm.every((n) => Math.abs(n) <= 2), tm.join());
+    await p.close();
+    // GitHub Pages serves 404.html at the missing path itself, so its script reads the language from there
+    p = await mk({ w, h, mobile }); const html = await (await fetch(B + '/404.html')).text();
+    await p.setRequestInterception(true); p.on('request', (r) => (r.url().endsWith('/nope/') ? r.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: html }) : r.continue()));
+    await p.goto(B + L + '/nope/', { waitUntil: 'networkidle0' });
+    const nf = await p.evaluate(() => { const a = document.querySelector('.nf a'), h1 = document.querySelector('.nf h1'); return { left: Math.round(a.getBoundingClientRect().left - h1.getBoundingClientRect().left), one: a.getClientRects().length === 1 && a.getBoundingClientRect().height < 50, foot: document.querySelector('.site-foot').innerText, fs: parseFloat(getComputedStyle(h1).fontSize), mail: parseFloat(getComputedStyle(document.querySelector('.site-foot .mail')).fontSize) }; });
+    ok(`${tag}: the 404's link isn't squeezed to the edge, its title is title size and its footer is in the page's language`, (w > 767 ? nf.left > 100 : Math.abs(nf.left) <= 1) && nf.one && nf.fs === nf.mail && (L ? /달/.test(nf.foot) && !/Tell me|Built by|Tonight/.test(nf.foot) : /Built by hand/.test(nf.foot)), JSON.stringify(nf));
+    await p.close();
+  }
+  for (const L of ['', '/ko']) {
+    let p = await open(L + '/', 768, 1024); const home = await p.evaluate(() => { const f = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize), t = document.querySelector('.wb .tone-design .t-pen'), s = t.querySelector('span'), c = (e) => getComputedStyle(e).backgroundColor; return { h1: f('h1'), h2: f('#h-work'), box: c(t), line: c(s), over: document.documentElement.scrollWidth - innerWidth }; });
+    ok(`passes 768 ${L || '/en'}: the highlighter follows the words, not the box around them`, home.box === 'rgba(0, 0, 0, 0)' && home.line !== 'rgba(0, 0, 0, 0)' && home.over <= 0, JSON.stringify(home));
+    await p.close();
+    p = await open(L + '/about/', 768, 1024); const ab = await p.evaluate(() => ['h1', 'main h2'].map((s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize)));
+    ok(`passes 768 ${L || '/en'}: hello > title > section heading`, home.h1 > ab[0] && ab[0] > ab[1], [home.h1, ...ab].join(' > '));
+    await p.close();
+    p = await open(L + '/work/baze/', 1440, 900); ok(`passes ${L || '/en'}: the mock's model button doesn't promise a listbox`, await p.evaluate(() => { const b = document.querySelector('.mbtn'); return !b.hasAttribute('aria-haspopup') && b.hasAttribute('aria-expanded'); })); await p.close();
+    p = await open(L + '/writing/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src$="baze-co.jpg"]'); i.loading = 'eager'; await i.decode(); return [i.naturalWidth, i.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture ends before the capture's scrollbar`, im[0] === 1424 && im[1] === 890 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();
+  }
+  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
+    const p = await mk({ w, h, mobile }), out = []; p.on('request', (r) => { if (!r.url().startsWith(B) && !/cloudflareinsights|goatcounter|googletagmanager/.test(r.url())) out.push(r.url()); });
+    await p.goto(B + '/under-construction/', { waitUntil: 'networkidle0' });
+    const u = await p.evaluate(async () => { await document.fonts.ready; const c = getComputedStyle(document.body), h1 = document.querySelector('h1'), t = document.querySelector('main p'); return { bg: c.backgroundColor, host: document.fonts.check('600 40px "Host Grotesk"') && /Host Grotesk/.test(c.fontFamily), over: document.documentElement.scrollWidth - innerWidth, fs: parseFloat(getComputedStyle(h1).fontSize), left: Math.round(t.getBoundingClientRect().left - h1.getBoundingClientRect().left), tall: document.documentElement.scrollHeight - innerHeight, anim: document.getAnimations().length, theme: document.querySelector('meta[name=theme-color]')?.content }; });
+    ok(`passes ${w}: the holding page wears the site's look, from this site only`, u.bg === 'rgb(255, 255, 255)' && u.host && u.over <= 0 && u.tall <= 0 && u.anim === 0 && u.theme === '#ffffff' && out.length === 0 && (w === 1440 ? Math.abs(u.fs - 48) < .1 : u.fs >= 26) && (w > 767 ? u.left > 100 : u.left === 0), JSON.stringify({ ...u, out }));
+    await p.close();
+  }
+}
+
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
 console.log(`\n${passes} passing, ${fails} failing`);
 await browser.close();

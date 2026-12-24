@@ -21,8 +21,11 @@ const K = UI.ko, V = K.v2;
       ls.forEach(function (l, i) { l.textContent = w[i]; l.href = p[i]; });
       set($('.snav .action'), K.email);
       var o = $('a.langto'); o.textContent = 'English'; o.href = '/'; o.lang = 'en'; o.hreflang = 'en'; o.dataset.lang = 'en';
-      set($('.site-foot h2'), K.foot); set($('.site-foot .built'), K.built);
-      var tn = $('.site-foot .tonight'); if (tn && tn.childNodes[1]) tn.childNodes[1].textContent = K.tonight;
+      // this script sits above the footer in the page, so the footer isn't there yet
+      addEventListener('DOMContentLoaded', function () {
+        set($('.site-foot h2'), K.foot); set($('.site-foot .built'), K.built);
+        var tn = $('.site-foot .tonight'); if (tn && tn.childNodes[1]) tn.childNodes[1].textContent = K.tonight;
+      });
     }
   </script>
 </Base>

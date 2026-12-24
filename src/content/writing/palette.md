@@ -82,7 +82,7 @@ The October brand guide settled it and went further than we had in September: wa
 </div>
 
 <figure>
-<img src="/writing/palette/baze-co.jpg" alt="baze.co in October 2026: a cream page with the headline '80개의 AI, 하나의 베이스캠프', a chat input, and black diamond shapes" loading="lazy" width="1440" height="900">
+<img src="/writing/palette/baze-co.jpg" alt="baze.co in October 2026: a cream page with the headline '80개의 AI, 하나의 베이스캠프', a chat input, and black diamond shapes" loading="lazy" width="1424" height="890">
 <figcaption>baze.co, October 2026. Cream, ink, and coral used once, behind a single word.</figcaption>
 </figure>
 

@@ -40,24 +40,26 @@ Spotify's schema isn't public, so this is my model of the product, not their dat
 The noun that's easy to miss is the Play. A play is a user, a track and a moment. Every press of the play button makes one, and it ends up the most valuable thing in the model.
 
 <figure class="crrud">
+<div class="scroll" tabindex="0" role="region" aria-label="The Spotify grid: what you can do with each entity and relationship">
 <table>
-<thead><tr><th></th><th>Create</th><th>Read list</th><th>Read details</th><th>Update</th><th>Delete</th></tr></thead>
+<thead><tr><th scope="col"><span class="sr-only">Entity or relationship</span></th><th scope="col">Create</th><th scope="col">Read list</th><th scope="col">Read details</th><th scope="col">Update</th><th scope="col">Delete</th></tr></thead>
 <tbody>
-<tr class="grp"><th colspan="6">Entities</th></tr>
-<tr><th>Playlist</th><td>New playlist</td><td>Your Library</td><td>Playlist page</td><td>Rename, reorder</td><td>Delete</td></tr>
-<tr><th>Track</th><td>·</td><td>Search, album page</td><td>Lyrics, credits</td><td>·</td><td>·</td></tr>
-<tr><th>Play</th><td>Press play</td><td>Recently played, daylist, <b>Wrapped</b></td><td>·</td><td>·</td><td>·</td></tr>
-<tr class="grp"><th colspan="6">Relationships</th></tr>
-<tr><th>User likes Track</th><td>The heart</td><td>Liked Songs</td><td class="gap">?</td><td>·</td><td>Unlike</td></tr>
-<tr><th>User follows Artist</th><td>Follow</td><td>Following, new releases</td><td>·</td><td>·</td><td>Unfollow</td></tr>
-<tr><th>User follows User</th><td>Follow</td><td>Friend Activity</td><td>·</td><td>·</td><td>Unfollow</td></tr>
-<tr><th>User edits Playlist</th><td>Invite</td><td>Collaborators</td><td>·</td><td>·</td><td>Remove</td></tr>
-<tr><th>Device has Track</th><td>Download</td><td>Downloaded</td><td>·</td><td>·</td><td>Remove</td></tr>
-<tr><th>User is in Session</th><td>Start a Jam</td><td>Who's in</td><td>·</td><td>·</td><td>Leave</td></tr>
-<tr><th>Plan covers User</th><td>Add member</td><td>Members, Family Mix</td><td>·</td><td>·</td><td>Remove</td></tr>
-<tr><th>User + User, via Plays</th><td>Make a Blend</td><td>The Blend</td><td>·</td><td>·</td><td>Leave</td></tr>
+<tr class="grp"><th colspan="6" scope="colgroup">Entities</th></tr>
+<tr><th scope="row">Playlist</th><td>New playlist</td><td>Your Library</td><td>Playlist page</td><td>Rename, reorder</td><td>Delete</td></tr>
+<tr><th scope="row">Track</th><td>·</td><td>Search, album page</td><td>Lyrics, credits</td><td>·</td><td>·</td></tr>
+<tr><th scope="row">Play</th><td>Press play</td><td>Recently played, daylist, <b>Wrapped</b></td><td>·</td><td>·</td><td>·</td></tr>
+<tr class="grp"><th colspan="6" scope="colgroup">Relationships</th></tr>
+<tr><th scope="row">User likes Track</th><td>The heart</td><td>Liked Songs</td><td class="gap">?</td><td>·</td><td>Unlike</td></tr>
+<tr><th scope="row">User follows Artist</th><td>Follow</td><td>Following, new releases</td><td>·</td><td>·</td><td>Unfollow</td></tr>
+<tr><th scope="row">User follows User</th><td>Follow</td><td>Friend Activity</td><td>·</td><td>·</td><td>Unfollow</td></tr>
+<tr><th scope="row">User edits Playlist</th><td>Invite</td><td>Collaborators</td><td>·</td><td>·</td><td>Remove</td></tr>
+<tr><th scope="row">Device has Track</th><td>Download</td><td>Downloaded</td><td>·</td><td>·</td><td>Remove</td></tr>
+<tr><th scope="row">User is in Session</th><td>Start a Jam</td><td>Who's in</td><td>·</td><td>·</td><td>Leave</td></tr>
+<tr><th scope="row">Plan covers User</th><td>Add member</td><td>Members, Family Mix</td><td>·</td><td>·</td><td>Remove</td></tr>
+<tr><th scope="row">User + User, via Plays</th><td>Make a Blend</td><td>The Blend</td><td>·</td><td>·</td><td>Leave</td></tr>
 </tbody>
 </table>
+</div>
 <figcaption>My model of Spotify, run through CRRUD. A dot is a cell with nothing in it. The question mark is the one I'd build next.</figcaption>
 </figure>
 

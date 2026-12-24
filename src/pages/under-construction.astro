@@ -1,12 +1,14 @@
 ---
-// Holding page shown at the root for now. Deliberately on-brand with the v6
-// design language (Newsreader serif, 한지-paper palette, the moon motif) so the
-// placeholder already feels like Sean's site rather than a generic splash.
+// Holding page shown at the root for now, and the one page a visitor without the key sees. It stands alone (no nav, no
+// script), in the site's own look: white, ink, Host Grotesk from this site, the title on column 1, the text on column 4,
+// tonight's moon beside the name as in the nav. The values are v2.css's tokens.
 import Analytics from '../components/Analytics.astro';
 // While the site is gated this is the one page search engines can see, so it carries the
 // person entity (JSON-LD) and canonicals to itself. After launch it steps aside (noindex).
 import { UNDER_CONSTRUCTION, PERSON } from '../data/site';
 import { holdingLd, OG_IMAGE } from '../lib/seo';
+import { phaseNow, moonPath } from '../lib/moon';
+const moonD = moonPath(Math.min(Math.max(phaseNow(), .001), .999), 7.25, 9);
 const year = new Date().getFullYear();
 const home = new URL(import.meta.env.BASE_URL, Astro.site).href;
 const self = new URL('/under-construction/', Astro.site).href;
@@ -23,6 +25,7 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
     <meta name="robots" content={UNDER_CONSTRUCTION ? 'index, follow' : 'noindex, follow'} />
     <meta name="author" content={PERSON.name} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="Sean Park" />
     <meta property="og:description" content="A new site is on the way." />
     <meta property="og:type" content="profile" />
@@ -35,84 +38,44 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(holdingLd())} />
     <Analytics />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
-    />
+    <link rel="preload" href="/fonts/v2/host-latin-a0e7a9.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      :root {
-        --bg: #eeeadf;
-        --fg: #1b1a17;
-        --soft: #57534a;
-        --faint: #6b665c;
-        --moon: #f3efe4;
-        --moon-dark: #d4cebf;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #12110f;
-          --fg: #e9e3d4;
-          --soft: #a8a295;
-          --faint: #888376;
-          --moon: #e9e3d4;
-          --moon-dark: #2b2925;
-        }
-      }
-      * { box-sizing: border-box; }
-      html, body { margin: 0; }
+      @font-face { font-family: 'Host Grotesk'; font-weight: 400 600; font-display: swap; src: url(/fonts/v2/host-latin-a0e7a9.woff2) format('woff2'); }
+      :root { --ink: #111; --muted: #5c5c66; --m: 64px; --gutter: 24px; }
+      * { box-sizing: border-box; margin: 0; }
       body {
-        min-height: 100svh;
-        background: var(--bg);
-        color: var(--fg);
-        font-family: 'Newsreader', Georgia, 'Noto Serif KR', serif;
-        font-optical-sizing: auto;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-        line-height: 1.5;
+        min-height: 100svh; display: flex; flex-direction: column;
+        max-width: 1440px; margin-inline: auto; padding-inline: var(--m);
+        background: #fff; color: var(--ink);
+        font: 400 18px/1.6 'Host Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
       }
-      main { max-width: 32rem; text-align: center; }
-      .moon {
-        width: 76px; height: 76px; border-radius: 50%;
-        margin: 0 auto 2.25rem;
-        background: var(--moon);
-        box-shadow:
-          inset -22px -8px 0 -8px var(--moon-dark),
-          0 0 44px -8px var(--moon-dark);
-        animation: rise 1.6s cubic-bezier(.22,.61,.36,1) both;
-      }
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(14px) scale(.96); }
-        to   { opacity: 1; transform: none; }
-      }
-      h1 {
-        font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.6rem);
-        letter-spacing: -0.01em; margin: 0 0 0.75rem; text-wrap: balance;
-      }
-      p { color: var(--soft); font-size: 1.075rem; margin: 0 auto; max-width: 26rem; }
-      .meta {
-        margin-top: 2.75rem; color: var(--faint);
-        font-size: 0.85rem; font-style: italic;
-        font-variant-numeric: tabular-nums;
-      }
-      a { color: var(--fg); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      a:hover { color: var(--soft); }
-      @media (prefers-reduced-motion: reduce) {
-        .moon { animation: none; }
+      .name { display: flex; align-items: center; gap: 12px; min-height: 72px; padding-top: 12px; font-weight: 600; }
+      .moon { width: 18px; height: 18px; overflow: visible; }
+      .moon circle { fill: none; stroke: currentColor; stroke-width: 1.25px; }
+      .moon path { fill: currentColor; }
+      main { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-content: start; padding-block: 96px; }
+      h1 { grid-column: 1 / -1; font-size: clamp(36px, 3.33vw, 48px); line-height: 1.12; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
+      main p { grid-column: 4 / -1; max-width: 26em; text-wrap: pretty; }
+      .meta { padding-block: 32px; font-size: 14px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
+      @media (max-width: 1199px) { :root { --m: 48px; } }
+      @media (max-width: 767px) {
+        :root { --m: 20px; }
+        body { font-size: 17px; }
+        main { padding-block: 64px; row-gap: 32px; }
+        h1 { font-size: clamp(26px, 8.2vw, 32px); }
+        main p { grid-column: 1 / -1; }
       }
     </style>
   </head>
   <body>
+    <p class="name"><svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" /><path d={moonD} /></svg>Sean Park</p>
     <main>
-      <div class="moon" aria-hidden="true"></div>
       <h1>Something is being made here.</h1>
       <p>
         Sean Park leads product at Mindlogic in Seoul. The new site is under
         construction; it will be worth the wait.
       </p>
-      <p class="meta">Seoul · {year}</p>
     </main>
+    <p class="meta">Seoul, {year}</p>
   </body>
 </html>

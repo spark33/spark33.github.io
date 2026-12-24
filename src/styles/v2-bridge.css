@@ -200,8 +200,10 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3e. 404 ---- */
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; }
-.nf h1{ font-size:var(--fs-display); font-weight:var(--sans-w-strong); grid-column:1 / -1; }
+.nf h1{ font-size:var(--fs-title); line-height:var(--lh-title); letter-spacing:var(--sans-title-track); font-weight:var(--sans-w-strong); grid-column:1 / -1; text-wrap:balance; }
 .nf p{ grid-column:4 / -1; margin-top:var(--s7); font-size:var(--fs-body); }
+@media (max-width:767px){ .nf p{ grid-column:1 / -1; } }   /* four columns there: column 4 is a sliver at the right edge */
+.nf .link{ display:inline-flex; align-items:center; min-height:44px; }
 
 /* ---- 3f. lab pages keep their old markup inside the new frame ---- */
 /* (the old hero lab, /lab/hero/: its wall and filmstrip measure themselves against the old rail and centring, so the lab
@@ -217,6 +219,39 @@ header.wrap{ position:relative; z-index:2; }
 .nowrap{ white-space:nowrap; }
 .wb .ask .t-pen{ text-wrap:balance; }
 @media (max-width:767px){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
+
+/* a hand note in the margin: no last line of one word */
+.figrow > .fnote{ text-wrap:balance; }
+/* tablets: a page's title was the size of its section headings there (30/30). 36, and the home's hello 42, keep the order */
+@media (min-width:768px) and (max-width:1080px){ :root{ --fs-title:max(36px, 3.33vw); --fs-display:max(42px, 4.44vw); } }
+/* tablets: the design ask takes two lines, and a highlighter follows each line instead of filling the box around both */
+@media (min-width:768px) and (max-width:1023px){
+  .wb .tone-design .t-pen{ background:none; padding:0; }
+  .wb .tone-design .t-pen > span{ background:var(--iface-chip); padding:0 .15em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+}
+
+/* ---- 3g2. things inside a piece that ran into each other ---- */
+/* a command wraps and its Copy button has a column of its own (it sat on top of the text and hid the end of the line) */
+.prose pre{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:var(--s4); align-items:start; padding:var(--s4); }
+.prose pre code{ white-space:pre-wrap; overflow-wrap:anywhere; }
+.prose pre .cp{ position:relative; right:auto; top:auto; min-width:3.6em; text-align:right; }   /* room for "Copied", so the command doesn't rewrap */
+.prose pre .cp::after{ content:""; position:absolute; inset:50% 0 auto; height:44px; translate:0 -50%; }
+/* the 104px header band is 21px tall at 1:5: its label sits inside it, above the line */
+.prose .px i span{ line-height:var(--lh-solid); }
+/* the CRRUD table scrolls in its own box (keyboard too), its caption stays put, and an edge shade says there is more that way.
+   The two white covers travel with the table and hide the shade at the end it has reached */
+.prose .crrud .scroll{ overflow-x:auto; background:
+  linear-gradient(to right, var(--bg) 30%, transparent) left / 40px 100% no-repeat local,
+  linear-gradient(to left, var(--bg) 30%, transparent) right / 40px 100% no-repeat local,
+  linear-gradient(to right, color-mix(in srgb, var(--ink) 16%, transparent), transparent) left / 12px 100% no-repeat scroll,
+  linear-gradient(to left, color-mix(in srgb, var(--ink) 16%, transparent), transparent) right / 12px 100% no-repeat scroll; }
+/* the statuses on a phone: two to a row like the lanes, an arrow only between neighbours */
+@media (max-width:767px){
+  .prose .flow ol{ display:grid; grid-template-columns:1fr 1fr; }
+  .prose .flow li:nth-child(even)::after{ content:none; }
+}
+.prose .rules time{ white-space:nowrap; }
+@media (min-width:641px){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
 
 /* ---- 3h. the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
    viewer's own backdrop and picture wait until it lands ---- */

@@ -94,7 +94,7 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
     // code blocks get a copy button
     prose.querySelectorAll('pre').forEach((pre) => {
       const b = document.createElement('button'); b.className = 'cp'; b.textContent = L.copy;
-      b.onclick = () => copy(b, pre.querySelector('code')?.textContent || ''); pre.append(b);
+      b.onclick = () => copy(b, pre.querySelector('code')?.textContent || ''); pre.append(b); pre.removeAttribute('tabindex'); // it wraps, so there's nothing to scroll
     });
     // margin notes: pointing at a number lights its note, and the other way round
     prose.querySelectorAll<HTMLLabelElement>('.snref').forEach((r) => {
