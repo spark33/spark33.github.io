@@ -563,6 +563,9 @@ if (run('home')) { phase = 'home';
     ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen, a named link to the full-size file`, r.pic.n === 1658 && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
     ok(`home ${tag}: title, description and share text match the hello`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트 리드/.test(r.title) && /^안녕하세요/.test(r.desc) : /I lead product for Baze/.test(r.title) && /^Hi, I’m Sean/.test(r.desc)), JSON.stringify([r.title, r.desc]));
     ok(`home ${tag}: the whiteboard (three asks, one marker circle), five writing rows, four places, Email in the first screen`, r.asks === 3 && /mark--circle/.test(r.circle) && /w-marker/.test(r.circle) && r.rows === 5 && r.places === 4 && r.email, JSON.stringify(r));
+    const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
+    ok(`home ${tag}: the Super Agent screen loads when you reach it, in the page's language`, sa.n === 1056 && sa.h > 150 && sa.src.endsWith(L ? '-ko.webp' : '-en.webp'), JSON.stringify(sa));
+    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     if (!mobile) await p.screenshot({ path: `../out/shots/home-${L ? 'ko' : 'en'}-${w}-first.png` });
     await p.close();
   }
