@@ -79,7 +79,7 @@ function fitArrow(note: El) {
   // a note above its figure (phones; an essay's lead picture at every width, data-frame): the arrow stops on the frame's top
   // edge over the target instead of crossing the picture
   const onFrame = 'frame' in note.dataset || (ph && note.dataset.atPhone === 'top');
-  const y1 = onFrame ? (target.parentElement!.querySelector('img, video') || layer).getBoundingClientRect().top - 4 : y1t;
+  const y1 = onFrame ? (target.parentElement!.querySelector('img, video') || layer).getBoundingClientRect().top - 10 : y1t;
   const sx = x0 - L.left, sy = y0 - L.top, ex = x1 - L.left, ey = y1 - L.top;
   const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1, bend = (+(note.dataset.bend || 1)) * .22 * len;
   const cx = (sx + ex) / 2 - dy / len * bend, cy = (sy + ey) / 2 + dx / len * bend;

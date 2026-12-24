@@ -88,6 +88,13 @@ header.wrap{ position:relative; z-index:2; }
    frame at every width, as it does on phones, and its arrow stops on the frame's top edge */
 .pbody > .lead .figbox.mk-layer:has(> .mnote){ margin-top:calc(var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); }
 .pbody > .lead .mnote{ top:auto; bottom:calc(100% + var(--s6)); left:0; right:0; translate:none; width:auto; text-align:left; }
+/* small phones: 360 keeps a note on one line, 320 gives it two; the options that lost go above the one that won */
+@media (max-width:389px){
+  .mnote{ padding-right:0; }
+  .hlist{ grid-template-columns:repeat(2, max-content); }
+  .hlist .chose{ grid-column:1 / -1; grid-row:3; justify-self:start; margin:var(--s4) 0 0 var(--s4); }
+}
+@media (max-width:359px){ :is(.figbox, .pbody > .lead .figbox).mk-layer:has(> .mnote){ margin-top:calc(2 * var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); } }
 .pbody > .lead :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .pbody > .lead figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
 /* the prose shares the page's columns (subgrid; no size containment here, which would turn the subgrid off). --margin is

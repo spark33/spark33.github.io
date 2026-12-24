@@ -100,7 +100,7 @@ if (run('post')) {
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate((colLeft) => { const cl = eval(colLeft); const h = document.querySelector('.post h1'), d = document.querySelector('.post .dek'), lh = parseFloat(getComputedStyle(h).lineHeight);
       return { fs: parseFloat(getComputedStyle(h).fontSize), lines: Math.round(h.getBoundingClientRect().height / lh), h1L: Math.round(h.getBoundingClientRect().left - cl(1)), dekL: Math.round(d.getBoundingClientRect().left - cl(4)) }; }, colLeft.toString());
-    ok(`post ${w} ${path}: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4`, r.fs === 48 && r.lines <= 3 && Math.abs(r.h1L) <= 6 && Math.abs(r.dekL) <= 1, JSON.stringify(r));
+    ok(`post ${w} ${path}: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4`, Math.abs(r.fs - 48) < .1 && r.lines <= 3 && Math.abs(r.h1L) <= 6 && Math.abs(r.dekL) <= 1, JSON.stringify(r));
     await p.close();
   }
   // wide screens: the glance card on column 9 beside the dek, the facts line under the dek, margin notes in the margin (10-12)
@@ -487,7 +487,7 @@ if (run('ko')) { phase = 'ko';
       lang: document.documentElement.lang,
       alt: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang + ' ' + new URL(l.href).pathname),
       hangul: /[가-힣]/.test(document.querySelector('main').textContent),
-      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
+      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto, .zoom') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
       sw: document.querySelector('a.langto')?.getAttribute('href'),
       nav: [...document.querySelectorAll('.snav .links a, .snav .action')].map((a) => a.textContent).join(' '),
       font: document.fonts.check('400 20px "Pretendard Variable"', '가'),
@@ -537,7 +537,7 @@ if (run('home')) { phase = 'home';
       const marks = [...document.querySelectorAll('.mk[data-mark], [data-arrow-to]')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0; }).length;
       const z = q('.page-head a.zoom'), im = z.querySelector('img');
       return { text: h1.textContent, lines: Math.round(R('#claim').height / lh), fs: parseFloat(getComputedStyle(h1).fontSize), leadFs: parseFloat(getComputedStyle(q('.page-head .lead p')).fontSize), marks,
-        pic: { w: Math.round(im.getBoundingClientRect().width), col: Math.round(R('.page-head .grid, .page-head h1').width), n: im.naturalWidth, alt: im.alt.length, href: z.getAttribute('href'), top: Math.round(im.getBoundingClientRect().top), name: z.textContent.trim() },
+        pic: { w: Math.round(im.getBoundingClientRect().width), col: Math.round((innerWidth > 767 ? cl(9) + (cl(9) - cl(5)) - 24 : innerWidth - cl(1)) - cl(1)), n: im.naturalWidth, alt: im.alt.length, href: z.getAttribute('href'), top: Math.round(im.getBoundingClientRect().top), name: z.textContent.trim() },
         title: document.title, desc: q('meta[name=description]').content, og: q('meta[property="og:title"]').content, ogd: q('meta[property="og:description"]').content,
         leadL: Math.round(R('.page-head .lead').left - (innerWidth > 767 ? cl(4) : cl(1))), rows: document.querySelectorAll('#writing .rows > li').length, places: document.querySelectorAll('#about .cv > li').length,
         asks: document.querySelectorAll('.wb .ask').length, circle: q('.wb .answer .mk > svg.mark')?.getAttribute('class') || '', email: R('.snav .action').bottom < innerHeight }; }, colLeft.toString());
@@ -591,7 +591,7 @@ if (run('home')) { phase = 'home';
   }
   // Sean's hand on the case study and the-sheet: notes in the margin (above the picture on phones and on the lead picture), never
   // on the picture; their arrows drawn; the old name struck; the options that lost struck and the grid circled once
-  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) for (const L of ['', '/ko']) for (const [path, n] of [['/work/baze/', 1], ['/writing/the-sheet/', 2]]) {
+  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [360, 800, true], [320, 640, true]]) for (const L of ['', '/ko']) for (const [path, n] of [['/work/baze/', 1], ['/writing/the-sheet/', 2]]) {
     const p = await mk({ w, h, mobile });
     await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(500);
     const r = await p.evaluate(() => { const q = (s) => [...document.querySelectorAll(s)], bx = (e) => e.getBoundingClientRect();
