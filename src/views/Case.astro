@@ -17,7 +17,7 @@ const t = UI[lang], v = t.v2, { BAZE } = forLang(lang);
 const related = (await getPosts(lang)).filter((p) => p.data.project === 'baze');
 // (no template literal inside another here: Astro's frontmatter parser chokes on them)
 const relatedHtml = related.map((p) => '<a class="link" href="' + loc('/writing/' + p.id + '/', lang) + '">' + p.data.title.replace(/[.。]$/, '') + '</a>').join(t.and);
-const lead = BAZE.blurb.split(/(?<=\.)\s/)[0];
+const lead = BAZE.blurb.split(/(?<=\.)\s/)[0].replace(/·/g, '\u2060·'); // a line never starts with the dot
 const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
 const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', t.call, BAZE.call]] as const;
 ---

@@ -168,7 +168,7 @@ header.wrap{ position:relative; z-index:2; }
 /* ---- 3b. the writing index and Keep reading: rows with a facts line ---- */
 .rows .row .ti{ text-wrap:balance; }
 .rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without its facts line */
-::view-transition-old(piece-title), ::view-transition-new(piece-title){ animation-duration:var(--t-move); animation-timing-function:var(--ease-out); }
+::view-transition-old(piece-title), ::view-transition-new(piece-title){ width:auto; height:100%; animation-duration:var(--t-move); animation-timing-function:var(--ease-out); }
 
 /* ---- 3c. the case study (and any page with real screens): one hairline, the figure's own ---- */
 .fig .figbox :is(img, video){ border:0; }
@@ -222,6 +222,5 @@ header.wrap{ position:relative; z-index:2; }
 .viewer .vfly{ z-index:-1; }   /* under Close and the caption */
 .vfly > .vdark{ position:absolute; inset:0; background:#111; }
 .vfly > img{ position:absolute; max-width:none; transform-origin:0 0; }
-.vfly > img[style*="--cx"]{ border-radius:var(--cx) / var(--cy); }
 .viewer.flying::backdrop{ background:transparent; }
 .viewer.flying .vscroll > img{ opacity:0; }

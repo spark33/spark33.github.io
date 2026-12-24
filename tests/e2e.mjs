@@ -937,7 +937,7 @@ if (run('travel')) { phase = 'travel';
     const thumb = await p.evaluate(rect, sel + ' img');
     const up = await p.evaluate(`(() => { document.querySelector('${sel}').click(); const o = (${frames})(); return { ...o, open: document.querySelector('dialog.viewer').open }; })()`); await sleep(150);
     const full = await p.evaluate(rect, '.viewer .vscroll img');
-    ok(`${tag}: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms`, up.open && up.d === 250 && up.n === 1 && up.inDialog && near(up.a.box, thumb) && near(up.b.box, full) && up.m.box[2] !== up.a.box[2] && up.a.dark === 0 && up.b.dark === 1, JSON.stringify([thumb, up, full]));
+    ok(`${tag}: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms`, up.open && up.d === 250 && up.n === 1 && up.inDialog && near(up.a.box, thumb) && near(up.b.box, full) && !near(up.m.box, up.a.box, .5) && up.a.dark === 0 && up.b.dark === 1, JSON.stringify([thumb, up, full]));
     ok(`${tag}: landed, the copy is gone and the viewer shows the whole capture`, await p.evaluate(() => { const i = document.querySelector('.viewer img'); return !document.querySelector('.vfly') && !document.querySelector('.viewer.flying') && getComputedStyle(i).opacity === '1' && i.naturalWidth === +i.getAttribute('width'); }));
     const down = await p.evaluate(`(() => { document.querySelector('.vclose').click(); const live = { open: document.querySelector('dialog.viewer').open, lock: document.documentElement.classList.contains('viewing') }; return { ...(${frames})(), ...live }; })()`); await sleep(150);
     ok(`${tag}: closing lets go of the page at once, and the picture goes back into its figure in 200ms`, !down.open && !down.lock && down.d === 200 && !down.inDialog && near(down.a.box, full) && near(down.b.box, thumb) && down.b.dark === 0 && await p.evaluate(() => !document.querySelector('.vfly')), JSON.stringify([down, thumb]));
@@ -991,9 +991,9 @@ if (run('travel')) { phase = 'travel';
     await p.goto(B + L + '/work/baze/', { waitUntil: 'networkidle0' });
     const cs = await p.evaluate(() => { const d = document.querySelector('.page-head .dek'), s = d.querySelector('.sr-only'); return { sr: s?.textContent || '', seen: [...d.childNodes].filter((n) => n !== s).map((n) => n.textContent).join(''), struck: document.querySelector('.rename').textContent }; });
     ok(`case ${tag}: the old name shows once, struck; a screen reader still gets it in words`, /FactChat|팩트챗/.test(cs.sr) && !/FactChat|팩트챗/.test(cs.seen) && /FactChat|팩트챗/.test(cs.struck), JSON.stringify(cs));
-    await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
-    const cr = await p.evaluate(() => [...document.querySelectorAll('.prose figure video, .prose a.zoom img')].map((e) => getComputedStyle(e).borderTopLeftRadius));
-    ok(`corners ${tag}: a recording has a picture's corners`, cr.length > 0 && cr.every((x) => x === '12px'), cr.join());
+    await p.goto(B + L + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+    const cr = await p.evaluate(() => [...document.querySelectorAll('.prose figure video, .prose a.zoom img')].map((e) => e.tagName + getComputedStyle(e).borderTopLeftRadius));
+    ok(`corners ${tag}: a recording has a picture's corners`, cr.some((x) => /^VIDEO/.test(x)) && cr.every((x) => /12px/.test(x)), cr.join());
     await p.close();
   }
 }

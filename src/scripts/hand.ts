@@ -125,7 +125,7 @@ function midway(): Spot | null {
 function travel(host: HTMLElement, img: HTMLImageElement, full: DOMRect, a: Spot, b: Spot, duration: number, done: () => void) {
   const me = fly = document.createElement('div'); me.className = 'vfly'; me.setAttribute('aria-hidden', 'true');
   const dark = document.createElement('div'), im = img.cloneNode() as HTMLImageElement; dark.className = 'vdark'; im.alt = '';
-  Object.assign(im.style, { left: full.left + 'px', top: full.top + 'px', width: full.width + 'px', height: full.height + 'px' });
+  Object.assign(im.style, { left: full.left + 'px', top: full.top + 'px', width: full.width + 'px', height: full.height + 'px', borderRadius: getComputedStyle(img).borderRadius });
   me.append(dark, im); host.append(me);
   const at = (s: Spot) => ({ transform: `translate(${s.left - full.left}px, ${s.top - full.top}px) scale(${s.width / full.width})`, clipPath: s.clip });
   const how = { duration, easing: EASE, fill: 'both' as const };
