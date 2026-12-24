@@ -119,8 +119,9 @@ function openViewer(a: HTMLAnchorElement) {
   img.style.cssText = src.style.cssText; // its corners
   img.style.setProperty('--nw', src.getAttribute('width') || String(src.naturalWidth));
   // the caption without its link (it would leave the page from inside the viewer)
-  viewer.querySelector('.vcap')!.textContent = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
-  viewer.setAttribute('aria-label', src.alt);
+  const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
+  viewer.querySelector('.vcap')!.textContent = words;
+  viewer.setAttribute('aria-label', words || src.alt); // named by its caption: the picture says its own alt
   from = a; root.classList.add('viewing');
   viewer.showModal();
   viewer.scrollTop = 0; viewer.querySelector('.vscroll')!.scrollLeft = 0; // phones: start at the left edge, pan right

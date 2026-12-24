@@ -421,6 +421,18 @@ if (run('firstvisit')) { phase = 'firstvisit';
   ok('first visit: no moonrise, the claim is there at once', !/intro/.test(st.cls) && !st.loader && st.vis === '1', JSON.stringify(st));
   await sleep(1500);
   ok('first visit: the first screen has no hand marks (the hello is words only)', await p.evaluate(() => !document.querySelector('.page-head .mk, .page-head [data-arrow-to]')));
+  // marks and arrows wait until they're on screen, then draw once (the old name on Baze is in the first screen; the-sheet's come on the way down)
+  { const s = await mk({ intro: true });
+    for (const path of ['/work/baze/', '/writing/the-sheet/']) {
+      await s.goto(B + path, { waitUntil: 'networkidle0' }); await sleep(900);
+      const sel = '.mk[data-mark]:not([data-seq]), [data-arrow-to]:not([data-seq])';
+      const state = () => s.evaluate((q) => { return [...document.querySelectorAll(q)].map((h) => { const b = h.getBoundingClientRect(), m = h.matches('[data-arrow-to]') ? h.closest('.mk-layer').querySelector('svg.arrows > svg') : h.querySelector(':scope > svg.mark'); return { on: b.top >= 0 && b.bottom <= innerHeight * .9, below: b.top > innerHeight, cls: m?.getAttribute('class') || '' }; }); }, sel);
+      const a = await state();
+      await s.evaluate(async (q) => { for (const h of document.querySelectorAll(q)) { h.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 700)); } }, sel);
+      const z = await state();
+      ok(`first visit ${path}: marks below the fold wait, and each draws once it is on screen`, a.length === (path === '/work/baze/' ? 2 : 5) && a.some((x) => x.below) && a.filter((x) => x.below).every((x) => /pending/.test(x.cls)) && a.filter((x) => x.on).every((x) => /draw/.test(x.cls)) && z.every((x) => /\bdraw\b/.test(x.cls) && !/pending/.test(x.cls)), JSON.stringify({ a, z }));
+    }
+    await s.close(); }
   // the whiteboard plays when it comes into view, finished by ~1.2s
   await p.evaluate(() => document.querySelector('.wb').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(1700);
   const wb = await p.evaluate(() => ({ asks: [...document.querySelectorAll('.wb .ask')].map((a) => getComputedStyle(a).opacity), circle: document.querySelector('.wb .answer .mk > svg.mark')?.getAttribute('class'), arrows: document.querySelectorAll('.wb svg.arrows path').length }));
@@ -496,6 +508,7 @@ if (run('ko')) { phase = 'ko';
       font: document.fonts.check('400 20px "Pretendard Variable"', '가'),
     }));
     ok(`ko ${path}: lang=ko, Korean text, hreflang en+ko`, m.lang === 'ko' && m.hangul && m.alt.includes('ko ' + path) && m.alt.includes('en ' + path.slice(3)), JSON.stringify(m));
+    ok(`ko ${path}: a fresh visit starts at the top`, (await p.evaluate(() => scrollY)) === 0);
     ok(`ko ${path}: every internal link stays in Korean`, m.leak.length === 0, m.leak.join(' '));
     ok(`ko ${path}: English goes to the same page in English; the nav is Korean`, m.sw === path.slice(3) && m.nav === '작업 글 소개 이메일', `${m.sw} ${m.nav}`);
     ok(`ko ${path}: Pretendard (Hangul) loaded`, m.font);
@@ -570,17 +583,19 @@ if (run('home')) { phase = 'home';
     const box = () => p.$eval(sel, (e) => { const r = (x) => { const b = x.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map((v) => Math.round(v * 10) / 10).join(); }; const im = e.querySelector('img'), cs = getComputedStyle(im); return [r(e), r(im), r(e.closest('figure').querySelector('figcaption')), cs.transform, cs.scale, cs.filter, cs.opacity, cs.boxShadow].join('|'); });
     const b0 = await box(); await p.hover(sel); await sleep(500);
     ok(`viewer ${path}: pointing at the picture moves and changes nothing (zoom-in cursor)`, (await box()) === b0 && (await p.$eval(sel, (e) => getComputedStyle(e).cursor)) === 'zoom-in', b0);
-    const st = () => p.evaluate((s) => { const d = document.querySelector('dialog.viewer'), i = d?.querySelector('img'), a = document.querySelector(s); return { open: !!d?.open, w: i ? Math.round(i.getBoundingClientRect().width) : 0, nat: i?.naturalWidth || 0, src: i ? new URL(i.src).pathname : '', want: a.getAttribute('href'), cap: d?.querySelector('.vcap').textContent || '', close: d?.querySelector('.vclose').textContent || '', name: (d?.getAttribute('aria-label') || '').length, focus: d?.open ? document.activeElement === d.querySelector('.vclose') : document.activeElement === a, lock: getComputedStyle(document.documentElement).overflow, y: scrollY }; }, sel);
+    const st = () => p.evaluate((s) => { const d = document.querySelector('dialog.viewer'), i = d?.querySelector('img'), a = document.querySelector(s); return { open: !!d?.open, w: i ? Math.round(i.getBoundingClientRect().width) : 0, nat: i?.naturalWidth || 0, src: i ? new URL(i.src).pathname : '', want: a.getAttribute('href'), cap: d?.querySelector('.vcap').textContent || '', close: d?.querySelector('.vclose').textContent || '', name: (d?.getAttribute('aria-label') || '') === d?.querySelector('.vcap').textContent, focus: d?.open ? document.activeElement === d.querySelector('.vclose') : document.activeElement === a, lock: getComputedStyle(document.documentElement).overflow, y: scrollY }; }, sel);
     const y0 = await p.evaluate(() => scrollY);
     await p.click(sel); await sleep(400);
     const o = await st();
-    ok(`viewer ${path}: a click opens the full-size picture with its caption, named, on Close, in the page's language`, o.open && o.src === o.want && o.nat > 0 && o.w >= Math.min(o.nat, 1300) - 1 && o.cap.length > 20 && o.name > 20 && o.focus && o.lock === 'hidden' && o.close === (ko ? '닫기' : 'Close'), JSON.stringify(o));
+    ok(`viewer ${path}: a click opens the full-size picture with its caption, named, on Close, in the page's language`, o.open && o.src === o.want && o.nat > 0 && o.w >= Math.min(o.nat, 1300) - 1 && o.cap.length > 20 && o.name && o.focus && o.lock === 'hidden' && o.close === (ko ? '닫기' : 'Close'), JSON.stringify(o));
     await p.keyboard.press('Escape'); await sleep(300);
     const c1 = await st(); ok(`viewer ${path}: Esc closes it; focus returns to the picture and the page hasn't moved`, !c1.open && c1.focus && c1.lock !== 'hidden' && c1.y === y0, JSON.stringify(c1));
     await p.keyboard.press('Enter'); await sleep(400); const o2 = await st(); await p.keyboard.press('Enter'); await sleep(300); const c2 = await st();
     ok(`viewer ${path}: Enter opens it, Enter on Close closes it`, o2.open && !c2.open && c2.focus, JSON.stringify([o2.open, c2]));
     await p.click(sel); await sleep(400); await p.mouse.click(8, 450); await sleep(300); const c3 = await st();
     ok(`viewer ${path}: a click beside the picture closes it`, !c3.open && c3.focus, JSON.stringify(c3));
+    const mod = await p.evaluate((s) => { let kept = null; const f = (e) => { kept = !e.defaultPrevented; e.preventDefault(); }; addEventListener('click', f); document.querySelector(s).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true })); removeEventListener('click', f); return { kept, open: !!document.querySelector('dialog.viewer')?.open }; }, sel);
+    ok(`viewer ${path}: a Ctrl-click is left to the browser (new tab)`, mod.kept === true && !mod.open, JSON.stringify(mod));
     if (path === '/') { // after a page change the next page's own viewer works; leaving with it open leaves nothing behind
       await p.evaluate(() => document.querySelector('.snav .links a[href="/work/baze/"]').click()); await sleep(1500);
       ok('viewer: gone after a page change', await p.evaluate(() => !document.querySelector('dialog.viewer') && location.pathname === '/work/baze/'));

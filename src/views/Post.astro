@@ -16,14 +16,14 @@ import LeadSplit from '../components/LeadSplit.astro';
 import { render } from 'astro:content';
 import { postLd, postOg, isPublished } from '../lib/seo';
 import { EMAIL } from '../data/site';
-import { readMins, type Piece } from '../lib/posts';
+import { plain, readMins, type Piece } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
 
 interface Props { lang: Lang; post: Piece }
 const { lang, post } = Astro.props;
 const t = UI[lang];
 const { Content } = await render(post.entry as any);
-const d = post.data, body = post.entry.body ?? '';
+const d = post.data, body = plain(post.entry.body);
 const words = body.split(/\s+/).filter(Boolean).length, mins = readMins(post, lang);
 const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: SiteSystem } as const;
 const Spec = d.specimen ? SPEC[d.specimen] : null;
