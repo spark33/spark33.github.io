@@ -114,6 +114,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose strong{ font-weight:var(--sans-w-strong); }
 .prose blockquote{ font-style:normal; border-left:0; padding-left:0; color:var(--ink); font-size:var(--fs-h2); line-height:var(--lh-h2); }
 .prose :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; }
+.prose figure video{ border-radius:var(--r-figure); }   /* global.css gives a recording the control radius, with more weight */
 .prose figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
 .prose :is(figure, p.slot, p:has(> img:only-child)){ margin-top:var(--gap-group); }
 .prose :is(figure, p.slot, p:has(> img:only-child)) + *{ margin-top:var(--gap-group); }
@@ -166,9 +167,15 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3b. the writing index and Keep reading: rows with a facts line ---- */
 .rows .row .ti{ text-wrap:balance; }
+.rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without its facts line */
+/* one title travels, not two crossing: the row and the h1 can break into different lines, so only the arriving one shows */
+::view-transition-old(piece-title){ display:none; }
+::view-transition-new(piece-title){ animation:none; width:auto; height:100%; }
 
 /* ---- 3c. the case study (and any page with real screens): one hairline, the figure's own ---- */
 .fig .figbox :is(img, video){ border:0; }
+.zoom picture{ display:contents; }
+.expand figcaption .link:not(:last-child){ margin-right:var(--s4); }   /* two links after a caption: read the story, try the product */
 @media (max-width:767px){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .case .col-body > .argued{ color:var(--muted); }
@@ -188,7 +195,8 @@ header.wrap{ position:relative; z-index:2; }
 .cv .art a{ color:var(--link); min-height:44px; display:inline-flex; align-items:center; margin-right:var(--s5); }
 .cv > li + li{ margin-top:var(--gap-in); }
 .about-body .col-body > p + p{ margin-top:var(--gap-in); }
-.about-body .col-body > .cv{ margin-top:var(--gap-group); }
+.about-body .col-body > * + .cv{ margin-top:var(--gap-group); }   /* first in its block, the list starts level with its heading */
+.cv .what{ text-wrap:balance; }
 
 /* ---- 3e. 404 ---- */
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; }
@@ -204,3 +212,18 @@ header.wrap{ position:relative; z-index:2; }
   [data-page=lab] main{ margin-left:calc(var(--gut) + var(--rail)); padding:0 var(--s-48) 0 0; max-width:1000px; }
 }
 .cv .did a{ color:var(--link); }
+
+/* ---- 3g. line breaks: no last line of one word, no year or hyphenated word cut in two ---- */
+.nowrap{ white-space:nowrap; }
+.wb .ask .t-pen{ text-wrap:balance; }
+@media (max-width:767px){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
+
+/* ---- 3h. the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
+   viewer's own backdrop and picture wait until it lands ---- */
+.vfly{ position:fixed; inset:0; z-index:1000; overflow:hidden; pointer-events:none; }
+.viewer .vfly{ z-index:-1; }   /* under Close and the caption */
+.vfly > .vdark{ position:absolute; inset:0; background:#111; }
+.vfly > img{ position:absolute; max-width:none; transform-origin:0 0; }
+.viewer.flying::backdrop{ background:transparent; }
+.viewer.flying .vscroll > img, .viewer.flying .vcap{ opacity:0; }
+.viewer .vcap{ transition:opacity var(--dur-feedback) var(--ease-out); }   /* the caption comes in once the picture has landed */

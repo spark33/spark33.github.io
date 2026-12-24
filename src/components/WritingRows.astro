@@ -1,9 +1,11 @@
 ---
 // The writing as rows (site v2): the title at lead size, its dek beside it, the whole row the link; hover underlines the
 // title and moves nothing. `meta` adds the facts line (lens · stage · month) under the title (the writing index).
+// .tt is the title alone: it's what travels to the piece's h1 (src/scripts/site.ts).
 // `after` (a piece's Keep reading): the others, starting with the one after it.
 import { getPosts, pieceMeta } from '../lib/posts';
 import { loc, type Lang } from '../i18n';
+import Title from './Title.astro';
 interface Props { lang: Lang; after?: string; meta?: boolean; cls?: string }
 const { lang, after, meta = false, cls = '' } = Astro.props;
 let posts = await getPosts(lang);
@@ -13,7 +15,7 @@ if (after) { const i = posts.findIndex((p) => p.id === after); posts = i >= 0 ? 
   {posts.map((p) => (
     <li id={meta ? p.id : undefined} data-s={p.id}>
       <a class="row" href={loc(`/writing/${p.id}/`, lang)} lang={p.fallback ? 'en' : undefined}>
-        <span class="ti t-h2-plain">{p.data.title}{meta && <span class="me t-num">{pieceMeta(p.data, lang)}</span>}</span>
+        <span class="ti t-h2-plain"><span class="tt"><Title text={p.data.title} /></span>{meta && <span class="me t-num">{pieceMeta(p.data, lang)}</span>}</span>
         <span class="de">{p.data.dek}</span>
       </a>
     </li>

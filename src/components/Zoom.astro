@@ -3,9 +3,13 @@
 // (a native <dialog>). Goes inside a <figure class="fig expand">, whose caption the viewer repeats. Pictures inside a piece
 // of writing get the same markup from src/lib/figures.ts. eager: on the first screen. corner: the radius (px) baked into the
 // capture itself, so the frame can be cut to match and its corners don't show, here or on the viewer's dark ground.
+// phone: a part of the same capture, cut out for phones, where the whole of it would be too small to read. x, y, width and
+// height are where it sits in the capture (px), so the viewer, which always opens the whole capture, can grow out of it.
 import { UI, type Lang } from '../i18n';
-interface Props { src: string; width: number; height: number; alt: string; lang: Lang; eager?: boolean; corner?: number }
-const { src, width, height, alt, lang, eager = false, corner } = Astro.props;
+interface Props { src: string; width: number; height: number; alt: string; lang: Lang; eager?: boolean; corner?: number;
+  phone?: { src: string; x: number; y: number; width: number; height: number } }
+const { src, width, height, alt, lang, eager = false, corner, phone } = Astro.props;
 const cut = corner ? `--cx:${(corner / width * 100).toFixed(2)}%;--cy:${(corner / height * 100).toFixed(2)}%` : undefined;
+const crop = phone && [phone.x / width, phone.y / height, phone.width / width, phone.height / height].map((n) => +n.toFixed(5)).join(' ');
 ---
-<a class="zoom" href={src} aria-haspopup="dialog" data-astro-reload><span class="sr-only">{UI[lang].v2.openFull}</span><img src={src} width={width} height={height} alt={alt} style={cut} loading={eager ? undefined : 'lazy'} decoding={eager ? undefined : 'async'} /></a>
+<a class="zoom" href={src} aria-haspopup="dialog" data-astro-reload><span class="sr-only">{UI[lang].v2.openFull}</span><picture>{phone && <source media="(max-width:767px)" srcset={phone.src} width={phone.width} height={phone.height} data-crop={crop} />}<img src={src} width={width} height={height} alt={alt} style={cut} loading={eager ? undefined : 'lazy'} decoding={eager ? undefined : 'async'} /></picture></a>

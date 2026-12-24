@@ -28,8 +28,9 @@ const places = [...EXPERIENCE, EDUCATION];
     <h1 class="t-display" id="claim">{v.claim}</h1>
     <div class="lead t-h2-plain"><p>{v.lead}</p></div>
     <figure class="fig expand">
-      <Zoom src="/work/baze/picker.webp" width={1658} height={960} alt={v.picker.alt} lang={lang} eager corner={28} />
-      <figcaption>{v.picker.cap} <a class="link" href={LINKS.baze}>{v.picker.try}</a></figcaption>
+      <Zoom src="/work/baze/picker.webp" width={1658} height={960} alt={v.picker.alt} lang={lang} eager corner={28}
+        phone={{ src: '/work/baze/picker-phone.webp', x: 318, y: 0, width: 568, height: 722 }} />
+      <figcaption>{v.picker.cap} <a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a> <a class="link" href={LINKS.baze}>{v.picker.try}</a></figcaption>
     </figure>
   </section>
 
@@ -37,7 +38,6 @@ const places = [...EXPERIENCE, EDUCATION];
   <section class="wrap sec" id="work" aria-labelledby="h-work">
     <div class="grid sec-head">
       <h2 class="t-h2 col-head" id="h-work">{v.work}</h2>
-      <p class="dek">{v.workDek}</p>
     </div>
 
     <div class="block">
@@ -65,7 +65,7 @@ const places = [...EXPERIENCE, EDUCATION];
 
     <div class="grid block figrow mk-layer">
       <figure class="fig">
-        <div class="figbox"><img src={`/work/baze/one-ask-${lang}.webp`} width="1056" height="740" loading="lazy" decoding="async" alt={v.ask.alt} style="--cx:2.65%;--cy:3.78%" />
+        <div class="figbox"><img src={`/work/baze/one-ask-${lang}.webp`} width="1056" height="740" loading="lazy" decoding="async" alt={v.ask.alt} style="--cx:3.79%;--cy:5.41%" />
           <span class="target" id="ask-target" style="left:26%;top:9%;width:48%;height:17%" aria-hidden="true"></span></div>
         <figcaption>{v.ask.cap}</figcaption>
       </figure>
@@ -98,7 +98,7 @@ const places = [...EXPERIENCE, EDUCATION];
       <div class="col-body">
         <p class="measure">{v.aboutShort}</p>
         <ul class="cv">
-          {places.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role} · {e.years}</span></li>)}
+          {places.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span></li>)}
         </ul>
         <p class="links more"><a class="link" href={loc('/about/', lang)}>{v.moreAbout}</a></p>
       </div>
