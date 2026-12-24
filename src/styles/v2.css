@@ -395,6 +395,8 @@ svg.mark.pending path{ stroke-dasharray:1; stroke-dashoffset:1; }
 .expand .zoom{ display:block; cursor:zoom-in; border-radius:var(--r-figure); }
 .expand .zoom img{ width:100%; }
 .expand figcaption .link{ white-space:nowrap; }
+/* a capture with its own rounded corners: the frame is cut to them (Zoom.astro, corner) */
+.expand a.zoom img[style*="--cx"]{ border-radius:max(var(--r-figure), var(--cx)) / max(var(--r-figure), var(--cy)); }
 html.viewing{ overflow:hidden; }
 .viewer{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:var(--s8) var(--m) var(--s6); border:0; background:transparent; color:#fff; overflow:auto; }
 .viewer::backdrop{ background:#111; }
@@ -403,6 +405,7 @@ html.viewing{ overflow:hidden; }
 .viewer .vcap{ margin:var(--s4) auto 0; max-width:var(--measure); text-align:center; color:rgba(255,255,255,.86); }
 .viewer .vclose{ position:fixed; top:var(--s3); right:var(--m); min-height:44px; min-width:44px; padding:0 var(--s3); background:none; border:0; color:#fff; cursor:pointer; font-weight:var(--sans-w-strong); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em; }
 .viewer :focus-visible{ outline-color:#fff; }
+.viewer img[style*="--cx"]{ border-radius:var(--cx) / var(--cy); }
 @media (max-width:767px){
   .viewer{ padding:var(--s9) 0 var(--s6); }
   .viewer .vscroll{ display:block; place-items:normal; min-height:0; overflow-x:auto; overscroll-behavior-x:contain; padding-inline:var(--m); }   /* place-items:center would centre the 2x image in block layout too, past the left scroll edge */

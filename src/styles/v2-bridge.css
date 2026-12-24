@@ -169,9 +169,6 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3c. the case study (and any page with real screens): one hairline, the figure's own ---- */
 .fig .figbox :is(img, video){ border:0; }
-/* a capture with its own rounded corners: the frame is cut to them (Zoom.astro, corner) */
-.expand a.zoom img[style*="--cx"]{ border-radius:max(var(--r-figure), var(--cx)) / max(var(--r-figure), var(--cy)); }
-.viewer img[style*="--cx"]{ border-radius:var(--cx) / var(--cy); }
 @media (max-width:767px){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .case .col-body > .argued{ color:var(--muted); }
