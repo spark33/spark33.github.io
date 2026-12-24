@@ -175,6 +175,11 @@ header.wrap{ position:relative; z-index:2; }
 /* ---- 3c. the case study (and any page with real screens): one hairline, the figure's own ---- */
 .fig .figbox :is(img, video){ border:0; }
 .zoom picture{ display:contents; }
+/* a recording at rest: its poster and one play button in the middle; the whole picture is the target (src/lib/figures.ts) */
+.play{ position:absolute; inset:0; display:grid; place-items:center; border-radius:var(--r-figure); }
+.play svg{ width:64px; height:64px; fill:var(--ink); transition:transform var(--dur-feedback) var(--ease-out); }
+.play path{ fill:var(--ground); }
+.play:active svg{ transform:scale(.97); }
 .expand figcaption .link:not(:last-child){ margin-right:var(--s4); }   /* two links after a caption: read the story, try the product */
 @media (max-width:767px){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }

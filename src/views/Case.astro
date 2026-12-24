@@ -7,6 +7,7 @@
 import Base from '../layouts/Base.astro';
 import BazeMock from '../components/BazeMock.astro';
 import Zoom from '../components/Zoom.astro';
+import { playLink } from '../lib/figures';
 import { LINKS, forLang, isPh } from '../data/site';
 import { caseLd } from '../lib/seo';
 import { getPosts } from '../lib/posts';
@@ -38,7 +39,7 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
         </dl>
       </aside>
       {/* cut from Baze's own product film (1080p), every shot cropped above its burned-in subtitles */}
-      <figure class="fig headfig"><div class="figbox"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" controls muted playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]}></video></div><figcaption>{t.shot.film[0]}</figcaption></figure>
+      <figure class="fig headfig"><div class="figbox"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" muted playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]}></video><Fragment set:html={playLink('/work/baze/film.mp4', v.play + t.shot.film[1])} /></div><figcaption>{t.shot.film[0]}</figcaption></figure>
     </section>
 
     <section class="wrap sec essay">

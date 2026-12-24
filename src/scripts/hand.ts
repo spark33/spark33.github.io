@@ -3,6 +3,7 @@
 //   screen. data-weight="marker|pen" on a mark, or a .t-marker/.t-pen note, sets the stroke (4px / 1.5px).
 //   Generators are the design system's (prototypes/seanpark-ds/index.html).
 // - expandable figures (a.zoom): a click opens the picture at full size in a native <dialog>
+// - recordings (a.play): a click plays the video in place
 // - the whiteboard (.wb): the asks arrive and point at the one answer, finished by 1.2s, once
 // ?still=1 or reduced motion: everything shows in its finished state. Runs on every page (Astro swaps pages in place).
 import { EASE, RM, everyPage, onLeave } from './site';
@@ -203,6 +204,13 @@ export function initHand() {
     const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.zoom');
     if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement) return;
     e.preventDefault(); openViewer(a);
+  }, true);
+  // a recording: play it where it is, and hand over to the browser's own controls (src/lib/figures.ts)
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.play'), v = a?.parentElement?.querySelector('video');
+    if (!a || !v || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); v.controls = true; v.focus({ preventScroll: true }); a.remove();
+    v.play().catch(() => {}); // refused: the controls are there to press
   }, true);
   everyPage(() => {
     const q = new URLSearchParams(location.search);
