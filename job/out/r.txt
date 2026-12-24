@@ -1,0 +1,18 @@
+wave 1 cards 10 1 1 drawn 51s
+wave 2 cards 10 2 2 drawn 51s
+wave 3 cards 10 3 3 drawn 81s
+wave 4 cards 10 4 4 drawn 81s
+wave 5 cards 10 5 5 drawn 149s
+wave 6 cards 10 6 6 drawn 149s
+wave 7 cards 10 7 7 drawn 149s
+wave 8 cards 10 7 8 drawn 182s
+wave 9 cards 2 6 9 drawn 182s
+wave 10 cards 3 6 10 drawn 246s
+wave 11 cards 6 6 11 drawn 263s
+wave 12 cards 7 7 12 drawn 263s
+wave 13 cards 8 8 13 drawn 300s
+wave 14 cards 9 7 14 drawn 301s
+wave 15 won 10 7 15 drawn 337s
+PASS run: a whole game reaches an end "You held till morning"
+[ 'cards', 15 ]
+part run exit 0
