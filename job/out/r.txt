@@ -1,0 +1,6 @@
+PASS reach3: 320x568 look
+PASS reach3: 844x390 look
+PASS reach3: mouse: pointing shows {"n":1,"r":[70,5,4,3.6,1.6],"last":[72,5,6,3.6,1.6],"go":"Build here","say":"Its flag can go anywhere in the dashed circle. Click to build here.","phase":"ready","wave":0,"hand":1}
+PASS reach3: mouse: moving off clears
+PASS reach3: mouse: one click builds as shown [70,5,4,3.6,1.6]
+part reach3 exit 0
