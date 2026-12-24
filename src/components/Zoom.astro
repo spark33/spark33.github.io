@@ -1,0 +1,9 @@
+---
+// A picture that opens at full size (2026-12-22): a link to the file, which src/scripts/hand.ts turns into the viewer
+// (a native <dialog>). Goes inside a <figure class="fig expand">, whose caption the viewer repeats. Pictures inside a piece
+// of writing get the same markup from src/lib/figures.ts. eager: on the first screen.
+import { UI, type Lang } from '../i18n';
+interface Props { src: string; width: number; height: number; alt: string; lang: Lang; eager?: boolean }
+const { src, width, height, alt, lang, eager = false } = Astro.props;
+---
+<a class="zoom" href={src} aria-haspopup="dialog" data-astro-reload><span class="sr-only">{UI[lang].v2.openFull}</span><img src={src} width={width} height={height} alt={alt} loading={eager ? undefined : 'lazy'} decoding={eager ? undefined : 'async'} /></a>

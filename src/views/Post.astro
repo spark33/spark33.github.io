@@ -1,6 +1,6 @@
 ---
 // A piece of writing, in either language (site v2, 2026-12-21; the layout follows the prototype's essay page,
-// prototypes/seanpark-site/writing/the-sheet.html). The head: the title as the page's claim at display size, the dek as
+// prototypes/seanpark-site/writing/the-sheet.html). The head: the title at title size, the dek as
 // the lead on column 4 with the facts line under it, and the at-a-glance card on column 9 (the prototype's .glance). Then the live specimen, if any,
 // the lead picture across the page, and the prose on column 4 with each section's heading on column 1 beside its first
 // lines; figures run across columns 4-12, footnotes sit in the margin (columns 10-12; src/lib/sidenotes.mjs).
@@ -34,12 +34,12 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
   image={{ url: postOg(post.id, lang, post.fallback), alt: `${d.title}: ${d.dek}` }}>
   <article class="post">
     <header class="wrap grid page-head essay-head" aria-labelledby="claim">
-      <h1 class="t-display ptitle" id="claim" data-s={post.id} lang={textLang}>{d.title}</h1>
+      <h1 class="t-title ptitle" id="claim" data-s={post.id} lang={textLang}>{d.title}</h1>
       <div class="lead t-h2-plain"><p class="dek" lang={textLang}>{d.dek}</p><div class="pside"><PostMeta lang={lang} d={d} mins={mins} /></div></div>
       {/* at a glance: the facts behind the piece and its key links, on column 9 beside the dek (under it below 1200px) */}
       {(d.glance || d.links) && (
         <aside class="glance num" aria-label={t.v2.glance} lang={textLang}>
-          {d.figure && <><p class="g-fig t-display">{d.figure[0]}</p><p class="g-cap t-small">{d.figure[1]}</p></>}
+          {d.figure && <><p class="g-fig t-title">{d.figure[0]}</p><p class="g-cap t-small">{d.figure[1]}</p></>}
           {d.glance && <dl class="g-list t-small">{d.glance.map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
           {d.links && <p class="g-links t-small">{d.links.map(([label, href]) => /^https?:/.test(href)
             ? <a class="link" href={href} target="_blank" rel="noopener">{label}</a>
@@ -50,7 +50,7 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
     </header>
     {Spec && <div class="wrap grid pspec"><div class="wide"><Spec lang={lang} /></div></div>}
     {/* the lead picture (frontmatter lead, else the first picture in the piece) opens the page; pieces with a live demo open with that instead */}
-    <div class="wrap grid pbody"><LeadSplit lead={Spec ? false : d.lead} where={d.title} lang={textLang}><Content /></LeadSplit></div>
+    <div class="wrap grid pbody"><LeadSplit lead={Spec ? false : d.lead} where={d.title} lang={textLang} ui={lang}><Content /></LeadSplit></div>
     <footer class="wrap grid pfoot">
       <div class="pend">
         <p set:html={t.disagree(`<a href="mailto:${EMAIL}?subject=${encodeURIComponent(t.re + d.title)}">`)} />

@@ -2,10 +2,11 @@
 // - hand marks (.mk[data-mark]) and arrows ([data-arrow-to]) drawn as SVG strokes, once, the first time they're on
 //   screen. data-weight="marker|pen" on a mark, or a .t-marker/.t-pen note, sets the stroke (4px / 1.5px).
 //   Generators are the design system's (prototypes/seanpark-ds/index.html).
-// - the lens (.lensfig): a real Baze screen peeled interface -> spec -> code -> system; press, drag, arrow keys
+// - expandable figures (a.zoom): a click opens the picture at full size in a native <dialog>
 // - the whiteboard (.wb): the asks arrive and point at the one answer, finished by 1.2s, once
 // ?still=1 or reduced motion: everything shows in its finished state. Runs on every page (Astro swaps pages in place).
 import { everyPage, onLeave } from './site';
+import { client } from '../i18n';
 
 const NS = 'http://www.w3.org/2000/svg';
 type El = HTMLElement & { _arrow?: SVGSVGElement; _base?: string };
@@ -74,7 +75,11 @@ function fitArrow(note: El) {
   g.style.display = '';
   const side = (rc: DOMRect, sd: string, gap: number) => ({ left: [rc.left - gap, rc.top + rc.height / 2], right: [rc.right + gap, rc.top + rc.height / 2], top: [rc.left + rc.width / 2, rc.top - gap], bottom: [rc.left + rc.width / 2, rc.bottom + gap] } as Record<string, number[]>)[sd];
   const ph = matchMedia('(max-width:767px)').matches;
-  const [x0, y0] = side(a, (ph && note.dataset.fromPhone) || note.dataset.from || 'left', 8), [x1, y1] = side(b, (ph && note.dataset.atPhone) || note.dataset.at || 'right', 10);
+  const [x0, y0] = side(a, (ph && note.dataset.fromPhone) || note.dataset.from || 'left', 8), [x1, y1t] = side(b, (ph && note.dataset.atPhone) || note.dataset.at || 'right', 10);
+  // a note above its figure (phones; an essay's lead picture at every width, data-frame): the arrow stops on the frame's top
+  // edge over the target instead of crossing the picture
+  const onFrame = 'frame' in note.dataset || (ph && note.dataset.atPhone === 'top');
+  const y1 = onFrame ? (target.parentElement!.querySelector('img, video') || layer).getBoundingClientRect().top - 4 : y1t;
   const sx = x0 - L.left, sy = y0 - L.top, ex = x1 - L.left, ey = y1 - L.top;
   const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1, bend = (+(note.dataset.bend || 1)) * .22 * len;
   const cx = (sx + ex) / 2 - dy / len * bend, cy = (sy + ey) / 2 + dx / len * bend;
@@ -92,50 +97,33 @@ const fitAll = () => {
   document.querySelectorAll<El>('[data-arrow-to]').forEach(fitArrow);
 };
 
-function lens(fig: HTMLElement) {
-  const stage = fig.querySelector<HTMLElement>('.stage'), lens = fig.querySelector<HTMLElement>('.lens'), btns = [...fig.querySelectorAll<HTMLButtonElement>('.layers button')];
-  if (!stage || !lens) return;
-  const names = JSON.parse(fig.dataset.names || '[]') as string[], ko = document.documentElement.lang === 'ko';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let layer = +(stage.dataset.layer || 0), cx: number | null = null, cy: number | null = null, raf = 0, tx = 0, ty = 0;
-  const followers = () => [...document.querySelectorAll<El>('[data-arrow-to]')].filter((n) => { const t = document.querySelector(n.dataset.arrowTo!); return t && (t === lens || lens.contains(t)); });
-  function place(x: number, y: number) {
-    const sw = stage!.offsetWidth, sh = stage!.offsetHeight, r = lens!.offsetWidth / 2;
-    cx = Math.max(r * .4, Math.min(sw - r * .4, x)); cy = Math.max(r * .4, Math.min(sh - r * .4, y));
-    stage!.style.setProperty('--x', (cx - r) + 'px'); stage!.style.setProperty('--y', (cy - r) + 'px');
-    followers().forEach(fitArrow);
+// ── expandable figures (2026-12-22): a.zoom opens the picture at full size in a native <dialog>, with the figure's caption.
+// Esc, Close or a click beside the picture closes it, and focus goes back to the figure. On phones the picture is twice as
+// wide as the screen and pans (v2.css). A click with a modifier key, or no <dialog>, follows the link to the file instead.
+let viewer: HTMLDialogElement | null = null, from: HTMLElement | null = null;
+function openViewer(a: HTMLAnchorElement) {
+  const root = document.documentElement;
+  if (!viewer) {
+    viewer = document.createElement('dialog'); viewer.className = 'viewer';
+    viewer.innerHTML = '<button type="button" class="vclose"></button><div class="vscroll"><img alt=""></div><p class="vcap t-small"></p>';
+    const v = viewer;
+    v.querySelector('.vclose')!.textContent = client().close;
+    v.querySelector('.vclose')!.addEventListener('click', () => v.close());
+    v.addEventListener('click', (e) => { if (e.target === v || (e.target as HTMLElement).classList.contains('vscroll')) v.close(); });
+    v.addEventListener('close', () => { root.classList.remove('viewing'); from?.focus({ preventScroll: true }); });
+    document.body.appendChild(v);
   }
-  function label() {
-    const n = names[layer] || '';
-    lens!.setAttribute('aria-label', ko ? `렌즈: ${n} 레이어. 누르면 한 겹 ${layer === 3 ? '처음으로' : '더 아래로'}, 화살표 키로 옮겨요.` : `Lens on the ${n} layer. Press to look one layer ${layer === 3 ? 'back up to the interface' : 'deeper'}. Arrow keys move it.`);
-  }
-  function setLayer(next: number, animate = true) {
-    const prev = layer; layer = (next + 4) % 4;
-    const out = stage!.querySelector<HTMLElement>('.L' + prev)!, inn = stage!.querySelector<HTMLElement>('.L' + layer)!;
-    stage!.dataset.layer = String(layer);
-    btns.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.l! === layer)));
-    label();
-    if (!animate || reduce.matches || still() || prev === layer) return;
-    const o = { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' };
-    if (layer > prev) { out.style.zIndex = '2'; out.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }], o); setTimeout(() => (out.style.zIndex = ''), 260); }
-    else { inn.style.zIndex = '2'; inn.animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'scale(1)' }], o); setTimeout(() => (inn.style.zIndex = ''), 260); }
-  }
-  setLayer(layer, false);
-  btns.forEach((b) => b.addEventListener('click', () => setLayer(+b.dataset.l!)));
-  const local = (e: PointerEvent | MouseEvent) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; [tx, ty] = local(e); if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(tx, ty); }); });
-  let drag: { x: number; y: number; moved: boolean } | null = null;
-  lens.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: false }; lens.setPointerCapture(e.pointerId); });
-  lens.addEventListener('pointermove', (e) => { if (!drag || e.pointerType === 'mouse') return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true; if (drag.moved) { const [x, y] = local(e); place(x, y); } });
-  lens.addEventListener('pointerup', () => { if (drag && !drag.moved) setLayer(layer + 1); drag = null; });
-  stage.addEventListener('click', (e) => { if (lens.contains(e.target as Node)) return; const [x, y] = local(e); place(x, y); });
-  lens.addEventListener('keydown', (e) => {
-    const st = e.shiftKey ? 64 : 24, k = ({ ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] } as Record<string, number[]>)[e.key];
-    if (k) { e.preventDefault(); if (cx == null || cy == null) { const b = lens.getBoundingClientRect(), s = stage.getBoundingClientRect(); cx = b.left - s.left + b.width / 2; cy = b.top - s.top + b.height / 2; } place(cx + k[0], cy + k[1]); }
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLayer(layer + 1); }
-  });
-  const reset = () => { stage.style.removeProperty('--x'); stage.style.removeProperty('--y'); cx = cy = null; };
-  addEventListener('resize', reset); onLeave(() => removeEventListener('resize', reset));
+  const src = a.querySelector('img')!, img = viewer.querySelector('img')!, cap = a.closest('figure')?.querySelector('figcaption');
+  img.src = a.href; img.alt = src.alt;
+  for (const k of ['width', 'height']) img.setAttribute(k, src.getAttribute(k) || '');
+  img.style.setProperty('--nw', src.getAttribute('width') || String(src.naturalWidth));
+  // the caption without its link (it would leave the page from inside the viewer)
+  viewer.querySelector('.vcap')!.textContent = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
+  viewer.setAttribute('aria-label', src.alt);
+  from = a; root.classList.add('viewing');
+  viewer.showModal();
+  viewer.scrollTop = 0; viewer.querySelector('.vscroll')!.scrollLeft = 0; // phones: start at the left edge, pan right
+  viewer.querySelector<HTMLElement>('.vclose')!.focus({ preventScroll: true });
 }
 
 function whiteboard(wb: HTMLElement) {
@@ -158,6 +146,12 @@ export function initHand() {
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(fitAll, 120); });
   document.fonts.addEventListener?.('loadingdone', () => requestAnimationFrame(fitAll));
+  // capture: before Astro's router sees the click
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.zoom');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement) return;
+    e.preventDefault(); openViewer(a);
+  }, true);
   everyPage(() => {
     const q = new URLSearchParams(location.search);
     if (q.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still');
@@ -171,7 +165,7 @@ export function initHand() {
       if (s) { s.classList.remove('pending'); s.classList.add('draw'); }
     }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
     onLeave(() => io.disconnect());
-    document.querySelectorAll<HTMLElement>('.lensfig').forEach(lens);
+    onLeave(() => { from = null; viewer?.close(); viewer?.remove(); viewer = null; document.documentElement.classList.remove('viewing'); });
     document.querySelectorAll<HTMLElement>('.wb').forEach(whiteboard);
     fitAll();
     requestAnimationFrame(fitAll);

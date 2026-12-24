@@ -3,12 +3,17 @@
 // whose markup contains `lead` (an image path from the frontmatter), else the first figure with a picture in it (an image or
 // a video; diagrams and tables don't open a piece). It moves rather than repeats, so each picture shows once.
 // lead === false: no lead picture (a piece that opens with its live demo).
-interface Props { lead?: string | false; where: string; lang?: string }
-const { lead, where, lang } = Astro.props;
-let html = await Astro.slots.render('default');
+// Every figure's pictures are framed and open at full size (src/lib/figures.ts).
+import { expand } from '../lib/figures';
+import { UI, type Lang } from '../i18n';
+interface Props { lead?: string | false; where: string; lang?: string; ui: Lang }
+const { lead, where, lang, ui } = Astro.props;
+let html = expand(await Astro.slots.render('default'), UI[ui].v2.openFull);
 const m = lead === false ? undefined : [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => (lead ? f[0].includes(lead) : /<(img|video)\b/.test(f[0])));
 let fig = '';
 if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
+// above the lead picture there is no margin, so its note's arrow leaves the note's bottom and stops on the frame (v2-bridge.css)
+fig = fig.replace(/(<span data-arrow-to="[^"]*" )data-from="right" data-at="left"/, '$1data-from="bottom" data-at="top" data-frame');
 ---
 {fig && <div class="lead" set:html={fig} />}
 <div class="prose" data-where={where} lang={lang} set:html={html} />

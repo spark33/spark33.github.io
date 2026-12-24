@@ -88,15 +88,14 @@ export const UI = {
     v2: {
       skip: 'Skip to the content', nav: 'Main', work: 'Work', writing: 'Writing', about: 'About', email: 'Email', otherLang: '한국어',
       foot: 'Tell me what you’re building. I read everything.', tonight: 'Tonight’s moon: ', built: 'Built by hand in Seoul.',
-      homeTitle: 'Sean Park leads Baze, screen to system',
-      claim: ['Sean Park leads Baze, ', 'screen to system.', ''], // [before the marker underline, under it, after it]
-      lead: 'I lead product for Baze at Mindlogic in Seoul, and I build a lot of its frontend myself. Baze puts 80+ AI models in one account.',
-      hnote: 'measured off the shipped screen',
-      lens: {
+      homeTitle: 'Sean Park · I lead product for Baze',
+      homeDesc: 'Hi, I’m Sean. I lead product for Baze at Mindlogic in Seoul, and I build a lot of its frontend myself. Baze puts 80+ AI models in one account.',
+      claim: 'Hi, I’m Sean. I lead product for Baze, and I build a lot of its frontend myself.',
+      lead: 'Baze puts 80+ AI models in one account. I’ve led it at Mindlogic in Seoul since January 2025, and 750,000 people have used it.',
+      openFull: 'Open at full size: ', wasNamed: 'FactChat', asksNote: 'four asks become one',
+      picker: {
         alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models grouped by maker: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, DeepSeek, Upstage and more.',
-        aria: 'Lens on the spec layer. Press to look one layer deeper. Arrow keys move it.',
-        tags: ['Interface', 'Spec', 'Code, a sketch', 'System, a sketch'], layers: ['Interface', 'Spec', 'Code', 'System'],
-        cap: 'Baze’s model picker, as shipped. The spec is measured off this capture. The code and system are sketches of how a picker like this is usually built, not Mindlogic’s code.',
+        cap: 'Baze’s model picker, as shipped: Super Agent first, then the models grouped by maker.', try: 'Try it at baze.co',
       },
       workDek: 'Baze, the AI product I lead at Mindlogic.',
       wb: { teams: ['product', 'design', 'eng'], asks: ['Which model do we bet on?', '80 models in one menu?', 'Every maker’s API is different.'],
@@ -175,15 +174,14 @@ export const UI = {
     v2: {
       skip: '본문으로 건너뛰기', nav: '주 메뉴', work: '작업', writing: '글', about: '소개', email: '이메일', otherLang: 'English',
       foot: '무엇을 만들고 계신지 들려주세요. 메일은 전부 읽어요.', tonight: '오늘 밤 달: ', built: '서울에서 손수 만들었어요.',
-      homeTitle: '박상현 · 화면부터 시스템까지, 베이즈를 이끌어요',
-      claim: ['', '화면부터 시스템까지,', ' 베이즈를 이끄는 박상현이에요.'],
-      lead: '서울 마인드로직에서 베이즈 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요. 베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요.',
-      hnote: '출시된 화면에서 잰 치수',
-      lens: {
+      homeTitle: '박상현 · 베이즈 프로덕트 리드',
+      homeDesc: '안녕하세요, 박상현이에요. 서울 마인드로직에서 베이즈 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요. 베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요.',
+      claim: '안녕하세요, 박상현이에요. 베이즈 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요.',
+      lead: '베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요. 2025년 1월부터 서울 마인드로직에서 이끌고 있고, 지금까지 75만 명이 썼어요.',
+      openFull: '원본 크기로 보기: ', wasNamed: '팩트챗', asksNote: '요청 네 번이 한 번으로',
+      picker: {
         alt: '베이즈 모델 선택 화면: 맨 위에 Super Agent와 Super Agent Lite, 그 아래로 OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, DeepSeek, Upstage 등 회사별 모델.',
-        aria: '렌즈: 스펙 레이어. 누르면 한 겹 더 아래로, 화살표 키로 옮겨요.',
-        tags: ['화면', '스펙', '코드, 스케치', '시스템, 스케치'], layers: ['화면', '스펙', '코드', '시스템'],
-        cap: '출시된 베이즈 모델 선택 화면이에요. 스펙은 이 캡처에서 잰 값이고, 코드와 시스템은 이런 화면을 흔히 만드는 방식을 그린 스케치예요. 마인드로직의 실제 코드는 아니에요.',
+        cap: '출시된 베이즈 모델 선택 화면이에요. 슈퍼 에이전트가 맨 위에 있고, 그 아래로 모델을 회사별로 묶었어요.', try: 'baze.co에서 써 보기',
       },
       workDek: '마인드로직에서 제가 이끄는 AI 서비스, 베이즈예요.',
       wb: { teams: ['프로덕트', '디자인', '개발'], asks: ['어느 모델에 걸죠?', '메뉴 하나에 모델 80개?', 'API가 회사마다 달라요.'],
@@ -214,7 +212,7 @@ export const CLIENT = {
   en: {
     locale: 'en-US',
     phases: ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'],
-    copied: 'Copied', pressC: 'Press ⌘C', copy: 'Copy', copyCode: 'Copy the code',
+    copied: 'Copied', close: 'Close', pressC: 'Press ⌘C', copy: 'Copy', copyCode: 'Copy the code',
     copySection: 'Copy a link to this section', copySectionAria: (t: string) => `Copy a link to “${t}”`,
     themeTo: (dark: boolean) => `Switch to ${dark ? 'dark' : 'light'} mode`,
     copyX: (x: string) => `Copy ${x}`,
@@ -245,7 +243,7 @@ export const CLIENT = {
   ko: {
     locale: 'ko-KR',
     phases: ['삭', '초승달', '상현달', '차오르는 달', '보름달', '기우는 달', '하현달', '그믐달'],
-    copied: '복사됨', pressC: '⌘C를 누르세요', copy: '복사', copyCode: '코드 복사',
+    copied: '복사됨', close: '닫기', pressC: '⌘C를 누르세요', copy: '복사', copyCode: '코드 복사',
     copySection: '이 섹션의 링크 복사', copySectionAria: (t: string) => `“${t}” 섹션의 링크 복사`,
     themeTo: (dark: boolean) => `${dark ? '다크' : '라이트'} 모드로 바꾸기`,
     copyX: (x: string) => `${x} 복사`,
