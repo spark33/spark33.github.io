@@ -38,8 +38,10 @@ To publish: set `UNDER_CONSTRUCTION = false`.
   draft: listed on the home page, but noindex and left out of the sitemap, feed and llms.txt.
 - While `UNDER_CONSTRUCTION` is true every page is noindex except `/under-construction/`, which carries
   the Person entity so a search for Sean already finds the right one. At launch it flips to noindex.
-- `public/og.png` (1200×630 share image) is a Chrome screenshot of `scripts/og.html`.
+- `public/og.png` and `public/og-ko.png` (1200×630 share images) are Chrome screenshots of `scripts/og.html` and
+  `scripts/og-ko.html`, in the v2 look: the claim on white with its marker underline, the blue field at the foot.
 - Each piece has its own share card, `public/og/<slug>.jpg` and `public/og/ko/<slug>.jpg`: its title and dek on the
-  paper, made by `node scripts/og.mjs` (template `scripts/og-post.html`; run it on CI). Rerun it when a title or dek
+  same card, made by `node scripts/og.mjs` (template `scripts/og-post.html`; run it on CI). It renders the site cards
+  too, with the site's own self-hosted fonts (the @font-face rules from `src/styles/v2.css`). Rerun it when a title or dek
   changes or a piece is added; the e2e suite fails if a piece has no card.
 - `public/work/baze/`: real Baze screens, captured from baze.co's own app stills (Oct 2026).

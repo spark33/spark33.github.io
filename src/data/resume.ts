@@ -1,6 +1,8 @@
 // The resume: one source, two versions (2026-12-15). /resume/ is the engineering-led version, /resume/pm/ the
 // PM-led one. Shared items have no `only`; an item with `only` shows in that version alone. The wording is Sean's
 // approved draft (memory: notes/portfolio/resume/draft-v1.html), word for word: edit copy here, not in the page.
+// Typographic marks: ’ not ', × not x, and no → (an arrow is decoration here). The fonts are cut to Latin and ₩
+// (scripts/resume-fonts.py): any other symbol would print in a fallback font, so add it there first.
 // What stays off the page is decided in Sean's notes, not here. The PDFs are printed from
 // the built pages in CI (scripts/resume-pdf.sh), so they always match.
 import { EMAIL } from './site';
@@ -28,38 +30,38 @@ export const RESUME = {
   experience: [
     {
       org: 'Mindlogic', role: 'Product & Frontend Lead', where: 'Seoul', when: 'Apr 2024 – Present',
-      ctx: 'Baze (formerly FactChat): one account for 80 AI models, licensed to 900K+ users at 594 institutions, including 120,000\u00a0high-school students through a Ministry of Education program. Company revenue grew 12x in a year.',
+      ctx: 'Baze (formerly FactChat): one account for 80 AI models, licensed to 900K+ users at 594 institutions, including 120,000\u00a0high-school students through a Ministry of Education program. Company revenue grew 12× in a year.',
       items: [
         { only: 'eng', text: 'Built the FactChat web app from scratch (launched Feb 2025). Lead its frontend team of 5 engineers, 4 of whom I hired, and set direction and timelines for the ~15 people building the product.' },
         { only: 'eng', text: 'Moved the frontend team to agent-driven delivery: 80%+ of merged PRs are now opened by a coding agent, behind typecheck, lint, accessibility and AI-review gates I added (290 TypeScript errors and 1,236 lint errors to zero). My own output went from ~150 to ~500 merged PRs a quarter.' },
         { only: 'eng', text: 'Built logician-ui, the design system (Chakra UI v3) behind every Mindlogic web product. Shipped app-wide dark mode with 353 stories pixel-diffed and color contrast checked in CI.' },
-        { only: 'eng', text: 'Led the design system and in-app rollout of the FactChat → Baze rebrand. The brand became per-tenant theme data instead of a fork, so one codebase serves both brands.' },
-        { only: 'eng', text: "Cut DOM nodes 92% and JS heap 8× on long AI chats (250 turns) with history windowing; cut each user's translation payload ~60% and a 250 KB charting dependency to 30 KB." },
+        { only: 'eng', text: 'Led the design system and in-app rollout of the FactChat-to-Baze rebrand. The brand became per-tenant theme data instead of a fork, so one codebase serves both brands.' },
+        { only: 'eng', text: 'Cut DOM nodes 92% and JS heap 8× on long AI chats (250 turns) with history windowing; cut each user’s translation payload ~60% and a 250\u00a0KB charting dependency to 30\u00a0KB.' },
         { only: 'eng', text: 'Designed Postgres schemas for 6+ features (courses and assessments, achievements, a chatbot store leaderboard, per-tenant theming) and the architecture of our first-party product analytics: typed client SDK, batched ingest, partitioned Postgres.' },
-        { only: 'eng', text: "Built the team's planning and release tool in three weeks; it replaced Jira and our timeline spreadsheet. Now shipping the Baze desktop app (Electron, computer use)." },
+        { only: 'eng', text: 'Built the team’s planning and release tool in three weeks; it replaced Jira and our timeline spreadsheet. Now shipping the Baze desktop app (Electron, computer use).' },
         { only: 'pm', text: 'Set product direction and timelines for the ~15 people building Baze. Built the web app from scratch (launched Feb 2025) and lead its frontend team of 5, 4 of whom I hired.' },
         { only: 'pm', text: 'Set up how the team plans and ships: a 6-business-day release cycle and a planning, release and QA tool I built in three weeks that replaced Jira and our timeline spreadsheet. An agent turns Slack threads and meeting notes into tasks.' },
         { only: 'pm', text: 'Moved the frontend team to agent-driven delivery: 80%+ of merged PRs are now opened by a coding agent, behind typecheck, lint, accessibility and AI-review gates I added. My own output went from ~150 to ~500 merged PRs a quarter.' },
-        { only: 'pm', text: "Designed Baze's first-party product analytics (typed event SDK, batched ingest, SQL-queryable storage, visitor-to-member identity), replacing a GA-only setup; 95 events in the catalog." },
+        { only: 'pm', text: 'Designed Baze’s first-party product analytics (typed event SDK, batched ingest, SQL-queryable storage, visitor-to-member identity), replacing a GA-only setup; 95 events in the catalog.' },
         { only: 'pm', text: 'Built tenant-, group- and plan-level feature gating, so a feature can go to one institution or brand before everyone else.' },
-        { only: 'pm', text: 'Led the design system and in-app rollout of the FactChat → Baze rebrand: the brand became per-tenant theme data, so one codebase serves the institutional product and the ₩5,900/month consumer plan.' },
+        { only: 'pm', text: 'Led the design system and in-app rollout of the FactChat-to-Baze rebrand: the brand became per-tenant theme data, so one codebase serves the institutional product and the ₩5,900/month consumer plan.' },
         { only: 'pm', text: 'Designed the data model for 6+ features, including courses and assessments, achievements and a chatbot store leaderboard. Now leading the Baze desktop app (computer use).' },
       ],
     },
     {
       org: 'MongoDB', role: 'UI Engineer (LeafyGreen design system)', where: 'New York', when: 'Feb 2022 – Jan 2024',
       items: [
-        { text: "Led lg-chat, MongoDB's first AI chat UI component library. It now ships in MongoDB Compass and the docs AI chatbot (~1M npm downloads a year)." },
+        { text: 'Led lg-chat, MongoDB’s first AI chat UI component library. It now ships in MongoDB Compass and the docs AI chatbot (~1M npm downloads\u00a0a\u00a0year).' },
         { only: 'eng', text: '#6 all-time contributor to LeafyGreen (117 merged PRs): led the Table rewrite on TanStack (v10–v12, virtualized rows), built dark mode into LeafyGreenProvider for every component, and added Pagination, Skeleton, Loading and Empty State components.' },
-        { only: 'pm', text: "#6 all-time contributor to LeafyGreen, MongoDB's design system (117 merged PRs), including the Table rewrite and app-wide dark mode." },
+        { only: 'pm', text: '#6 all-time contributor to LeafyGreen, MongoDB’s design system (117 merged PRs), including the Table rewrite and app-wide dark mode.' },
         { only: 'eng', text: 'Moved Storybook from knobs to controls with live examples on mongodb.design and automated publishing to the design site on each release. Built a Next.js docs site with Okta SSO through two CMS migrations.' },
       ],
     },
     {
       org: 'Deloitte Digital', role: 'Frontend Engineer', where: 'Chicago', when: 'Sep 2019 – Feb 2022',
       items: [
-        { text: 'Front-end architect and lead developer for a telecom client; mentored 6 developers in India.' },
-        { text: "Ran a global virtual hackathon and was global relations lead for Deloitte's work with Twilio." },
+        { text: 'Frontend architect and lead developer for a telecom client; mentored 6 developers in India.' },
+        { text: 'Ran a global virtual hackathon and was global relations lead for Deloitte’s work with Twilio.' },
       ],
     },
   ] as Job[],

@@ -1,0 +1,21 @@
+---
+// The writing index (site v2, from prototypes/seanpark-site/writing/index.html): the page's claim, the dek, then every
+// listed piece as a row with its facts line. Each row carries the piece's slug as its id, so /writing/#<slug> lands on it.
+import Base from '../layouts/Base.astro';
+import WritingRows from '../components/WritingRows.astro';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+<Base lang={lang} page="writing" title={t.v2.writingTitle} description={t.writing[1]}>
+  <section class="wrap grid page-head" aria-labelledby="claim">
+    <h1 class="t-display" id="claim">{t.writing[0]}</h1>
+    <div class="lead t-h2-plain"><p>{t.writing[1]}</p></div>
+  </section>
+  <section class="wrap sec first">
+    <div class="grid">
+      <WritingRows lang={lang} meta cls="col-body" />
+    </div>
+  </section>
+</Base>

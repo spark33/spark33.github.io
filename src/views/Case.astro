@@ -1,5 +1,9 @@
 ---
-// The Baze case study: TL;DR first, then the bet → the call → the result. Both languages.
+// The Baze case study (site v2, 2026-12-21, from prototypes/seanpark-site/work/baze.html): the name as the page's claim,
+// the blurb's first line as the lead, the glance card on column 9 (the one figure, then the facts); then TL;DR, the bet,
+// the call and the result as blocks, heading on column 1 and words on column 4, with the real screens across the body.
+// Copy Sean hasn't written yet (TL;DR, the bet, the call) shows as a To write slot with the note from src/data/site.ts.
+// Kept from the live site beyond the prototype: the Baze mock (the rename, performed) under the call, and the full result.
 import Base from '../layouts/Base.astro';
 import BazeMock from '../components/BazeMock.astro';
 import { LINKS, forLang, isPh } from '../data/site';
@@ -8,52 +12,65 @@ import { getPosts } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang], { BAZE } = forLang(lang);
+const t = UI[lang], v = t.v2, { BAZE } = forLang(lang);
 const related = (await getPosts(lang)).filter((p) => p.data.project === 'baze');
-const arrow = '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 6l5 5-5 5"/></svg>';
-const ph = (s: string) => (isPh(s) ? 'ph' : '');
 // (no template literal inside another here: Astro's frontmatter parser chokes on them)
-const relatedHtml = related.map((p) => '<a href="' + loc('/writing/' + p.id + '/', lang) + '">' + p.data.title.replace(/[.。]$/, '') + '</a>').join(t.and);
+const relatedHtml = related.map((p) => '<a class="link" href="' + loc('/writing/' + p.id + '/', lang) + '">' + p.data.title.replace(/[.。]$/, '') + '</a>').join(t.and);
+const lead = BAZE.blurb.split(/(?<=\.)\s/)[0];
+const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', t.call, BAZE.call]] as const;
 ---
 <Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}>
-  <article class="cs">
-    <nav class="csnav num"><a href={loc('/#work', lang)} data-back data-ff={t.backFF}>{t.back}</a></nav>
-    <h1 style="view-transition-name:baze-title" data-where={BAZE.title} data-desc={t.caseStudy}>{BAZE.title}</h1>
-    <p class="dek"><span class="soft">{t.formerly}</span> {BAZE.blurb}</p>
-    <dl class="summary num">
-      <div><dt>{t.dl[0]}</dt><dd>{BAZE.role}</dd></div>
-      <div><dt>{t.dl[1]}</dt><dd class={ph(BAZE.team)}>{BAZE.team}</dd></div>
-      <div><dt>{t.dl[2]}</dt><dd>{BAZE.timeline}</dd></div>
-      <div><dt>{t.dl[3]}</dt><dd class={ph(BAZE.stack)}>{BAZE.stack}</dd></div>
-      <div><dt>{t.dl[4]}</dt><dd>{BAZE.outcome}</dd></div>
-      <div><dt>{t.dl[5]}</dt><dd><a href={LINKS.baze} target="_blank" rel="noopener">baze.co</a></dd></div>
-    </dl>
-    <div class="body">
-      {/* copy still to be written isn't shown (src/lib/launch.ts lists it) */}
-      {!isPh(BAZE.tldr) && <p class="tldr"><b>TL;DR</b><span>{BAZE.tldr}</span></p>}
-      {/* cut from Baze's own product film (1080p), every shot cropped above its burned-in subtitles; plays while on screen */}
-      <figure class="fig shot"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" muted loop playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]}></video><figcaption>{t.shot.film[0]}</figcaption></figure>
-      {!isPh(BAZE.bet) && <><h2 data-where={t.bet} data-desc={t.caseStudy}>{t.bet}</h2><p>{BAZE.bet}</p></>}
-      {related.length > 0 && <p class="argued" set:html={t.moreIn(relatedHtml)} />}
-      <figure class="fig shot two">
-        <img src={'/work/baze/one-request-' + lang + '.webp'} width="1056" height="740" alt={t.shot.oneRequest} loading="lazy" decoding="async" />
-        <img src={'/work/baze/one-ask-' + lang + '.webp'} width="1056" height="740" alt={t.shot.oneAsk} loading="lazy" decoding="async" />
-        <figcaption>{t.shot.agent[0]}</figcaption>
-      </figure>
-      {!isPh(BAZE.call) && <><h2 data-where={t.call} data-desc={t.caseStudy}>{t.call}</h2><p>{BAZE.call}</p></>}
-      <figure class="fig"><BazeMock lang={lang} /><figcaption>{t.figcap}</figcaption></figure>
-      <h2 data-where={t.result} data-desc={t.caseStudy}>{t.result}</h2><p class={ph(BAZE.result)}>{BAZE.result} <span class="faint">{t.sources}</span></p>
-      <figure class="fig shot bleed"><img src="/work/baze/decks.webp" width="1900" height="573" alt={t.shot.decks[1]} loading="lazy" decoding="async" /><figcaption>{t.shot.decks[0]}</figcaption></figure>
-      <a class="nextp" href={loc('/#writing', lang)}><small>{t.next}</small><b>{t.theWriting}<Fragment set:html={arrow} /></b></a>
-    </div>
+  <article class="case">
+    <section class="wrap grid page-head essay-head" aria-labelledby="claim">
+      <h1 class="t-display" id="claim">{BAZE.title}</h1>
+      <div class="lead t-h2-plain"><p class="dek">{t.formerly} {lead}</p></div>
+      <aside class="glance num" aria-label={v.glance}>
+        <p class="g-fig t-display">{v.caseFig[0]}</p>
+        <p class="g-cap t-small">{v.caseFig[1]}</p>
+        <dl class="g-list t-small">
+          <div><dt>{t.dl[0]}</dt><dd>{BAZE.role}</dd></div>
+          <div><dt>{t.dl[1]}</dt><dd>{BAZE.team}</dd></div>
+          <div><dt>{t.dl[2]}</dt><dd>{BAZE.timeline}</dd></div>
+          <div><dt>{t.dl[3]}</dt><dd>{BAZE.stack}</dd></div>
+          <div><dt>{t.dl[5]}</dt><dd><a class="link" href={LINKS.baze} target="_blank" rel="noopener">baze.co</a></dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="wrap sec essay">
+      {blocks.map(([k, h, text]) => (
+        <div class="grid block essay-block" id={k}>
+          <h2 class="t-h2 col-head">{h}</h2>
+          <div class="col-body">
+            {isPh(text)
+              ? <div class="towrite" role="note"><p class="tw-label">{v.toWrite}{v.tw[k]}</p><p class="tw-what">{what(text)}</p></div>
+              : <p class="measure">{text}</p>}
+            {k === 'tldr' && (
+              /* cut from Baze's own product film (1080p), every shot cropped above its burned-in subtitles */
+              <figure class="fig shot"><div class="figbox"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" controls muted playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]}></video></div><figcaption>{t.shot.film[0]}</figcaption></figure>
+            )}
+            {k === 'bet' && related.length > 0 && <p class="argued measure" set:html={t.moreIn(relatedHtml)} />}
+            {k === 'bet' && (
+              <figure class="fig shot two">
+                <div class="figbox"><img src={'/work/baze/one-request-' + lang + '.webp'} width="1056" height="740" alt={t.shot.oneRequest} loading="lazy" decoding="async" /></div>
+                <div class="figbox"><img src={'/work/baze/one-ask-' + lang + '.webp'} width="1056" height="740" alt={t.shot.oneAsk} loading="lazy" decoding="async" /></div>
+                <figcaption>{t.shot.agent[0]}</figcaption>
+              </figure>
+            )}
+            {k === 'call' && <figure class="fig"><BazeMock lang={lang} /><figcaption>{t.figcap}</figcaption></figure>}
+          </div>
+        </div>
+      ))}
+      <div class="grid block essay-block" id="result">
+        <h2 class="t-h2 col-head">{t.result}</h2>
+        <div class="col-body">
+          <p class="measure">{BAZE.result}</p>
+          <p class="t-small t-muted">{t.sources}</p>
+          <figure class="fig shot"><div class="figbox"><img src="/work/baze/decks.webp" width="1900" height="573" alt={t.shot.decks[1]} loading="lazy" decoding="async" /></div><figcaption>{t.shot.decks[0]}</figcaption></figure>
+        </div>
+      </div>
+      <div class="grid"><p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{t.theWriting}</a><a class="link" href={LINKS.baze}>baze.co</a></p></div>
+    </section>
   </article>
 </Base>
-
-<script>
-  import { RM, everyPage, onLeave } from '../scripts/site';
-  everyPage(() => document.querySelectorAll<HTMLVideoElement>('.cs video.film').forEach((v) => {
-    if (RM() || (navigator as any).connection?.saveData) return; // the poster stands in
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .25 });
-    io.observe(v); onLeave(() => io.disconnect());
-  }));
-</script>

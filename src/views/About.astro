@@ -1,0 +1,53 @@
+---
+// About (site v2, 2026-12-21, from prototypes/seanpark-site/about.html): the claim, the lead on column 4, then three
+// blocks, heading on column 1: where I'm from (Sean's own story and songs, src/i18n.ts), where I've worked (the places,
+// with what I did at each and what you can open from it, src/data/site.ts), and how I work (a To write slot until Sean
+// writes it).
+import Base from '../layouts/Base.astro';
+import { forLang, isPh } from '../data/site';
+import { UI, loc, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang], v = t.v2, { EXPERIENCE, EDUCATION } = forLang(lang);
+const places = [...EXPERIENCE, EDUCATION];
+const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+---
+<Base lang={lang} page="about" type="profile" title={v.aboutTitle} description={v.aboutDesc}>
+  <section class="wrap grid page-head" aria-labelledby="claim">
+    <h1 class="t-display" id="claim">{t.about[0]}</h1>
+    <div class="lead t-h2-plain"><p>{v.aboutDek}</p></div>
+  </section>
+  <section class="wrap sec first essay about-body">
+    <div class="grid block essay-block" id="from">
+      <h2 class="t-h2 col-head">{v.from}</h2>
+      <div class="col-body">
+        {!isPh(t.journey[0]) && t.journey.map((p) => <p class="measure" set:html={p} />)}
+        <p class="measure">{t.songs}</p>
+      </div>
+    </div>
+    <div class="grid block essay-block" id="places">
+      <h2 class="t-h2 col-head">{v.places}</h2>
+      <div class="col-body">
+        <ul class="cv">
+          {places.map((e) => (
+            <li>
+              <span class="org">{e.company}, {e.where}</span>
+              <span class="what t-num">{e.role} · {e.years}</span>
+              <p class="did measure" set:html={e.did.replace(/ data-card="[^"]*"| style="view-transition-name:[^"]*"/g, '')} />
+              {'art' in e && e.art && <p class="art">{e.art.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}</p>}
+            </li>
+          ))}
+        </ul>
+        <p class="links more"><a class="link" href={loc('/work/baze/', lang)}>{v.caseRead}</a></p>
+      </div>
+    </div>
+    <div class="grid block essay-block" id="how">
+      <h2 class="t-h2 col-head">{v.how}</h2>
+      <div class="col-body">
+        {isPh(t.aboutPh)
+          ? <div class="towrite" role="note"><p class="tw-label">{v.toWrite}{v.tw.how}</p><p class="tw-what">{what(t.aboutPh)}</p></div>
+          : <p class="measure">{t.aboutPh}</p>}
+      </div>
+    </div>
+  </section>
+</Base>

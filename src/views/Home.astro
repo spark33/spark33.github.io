@@ -1,76 +1,104 @@
 ---
-// Home: a short hello, the hero wall, the writing (the main thing), where I've worked, about.
+// Home (site v2, 2026-12-21, from prototypes/seanpark-site/index.html). One idea: the sans makes the claim and Sean's
+// hand reacts; under it a real Baze screen the lens peels from interface to spec, code and system. Then Work (the
+// whiteboard: many asks, one answer; Baze; Super Agent), the writing as rows, a short About, and the footer field.
+// Hand: one marker moment per screen (the underline under the claim, the circle on the answer), the pen for the rest.
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
 import Base from '../layouts/Base.astro';
-import LivingTitles from '../components/LivingTitles.astro';
-import WorkReel from '../components/WorkReel.astro';
-import { LINKS, PHOTO, forLang, isPh } from '../data/site';
+import Lens from '../components/Lens.astro';
+import WritingRows from '../components/WritingRows.astro';
+import { LINKS, forLang } from '../data/site';
 import { homeLd } from '../lib/seo';
 import { getPosts } from '../lib/posts';
 import { assertReady } from '../lib/launch';
 import { UI, loc, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang], { EXPERIENCE, EDUCATION } = forLang(lang);
+const t = UI[lang], v = t.v2, { EXPERIENCE, EDUCATION } = forLang(lang);
 const posts = await getPosts(lang);
 await assertReady(); // going live fails while anything shown is still a placeholder
-const ext = 'target="_blank" rel="noopener"';
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
-// the time fills in before first paint (inline script below), so the line doesn't rewrap once site.ts runs
-const baze = `<a href="${LINKS.baze}" ${ext} data-card="baze">${t.baze}</a>`;
-const hi = fill(t.hi, { greet: `<span data-greet>${t.greet.default}</span><script>window.spGreet&&spGreet()</script>`, ml: `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">${t.mindlogic}</a>`, baze });
-const more = fill(t.more, { prog: `<a href="${LINKS.onieum}" ${ext}>` });
-const clock = fill(t.clock, { now: '<span class="now num" data-seoul-now></span>' });
+const ko = lang === 'ko';
+const tones = ['product', 'design', 'eng'] as const, tilts = ['-3deg', '2deg', '-1.5deg'], bends = ['1', '-1', '-1'];
+const places = [...EXPERIENCE, EDUCATION];
 ---
-<Base lang={lang} page="home" type="profile" jsonLd={homeLd(posts, lang)}>
-  <h1 class="sr-only">{t.h1}</h1>
-  <section class="lede-wrap">
-    <div class="lede">
-      <p set:html={hi} />
-      <p class="more" set:html={more} />
-      {/* the time is a side note to the hello: meta column on desktop, a small line under the intro on phones */}
-      <p class="lmeta num" set:html={clock} /><script is:inline>document.querySelectorAll('[data-seoul-now]').forEach(function(e){var k=document.documentElement.lang==='ko';e.textContent=new Intl.DateTimeFormat(k?'ko-KR':'en-US',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'}).format(new Date());if(!k)e.textContent=e.textContent.toLowerCase()})</script>
+<Base lang={lang} page="home" type="profile" title={v.homeTitle} jsonLd={homeLd(posts, lang)}>
+  {/* the claim, the lead, and the lens on a real Baze screen */}
+  <section class="wrap grid page-head mk-layer" aria-labelledby="claim">
+    <h1 class="t-display" id="claim">{v.claim[0]}<span class="mk" data-mark="underline" data-weight="marker" data-seed={ko ? 12 : 11}>{v.claim[1]}</span>{v.claim[2]}</h1>
+    <div class="lead t-h2-plain"><p>{v.lead}</p></div>
+    <p class="hnote t-pen"><span data-arrow-to="#lens" data-from="left" data-at="top" data-bend=".5" data-from-phone="bottom" data-at-phone="top" data-seed={ko ? 14 : 13}>{v.hnote}</span></p>
+    <Lens lang={lang} hero />
+  </section>
+
+  {/* work: many asks, one answer, then what it became */}
+  <section class="wrap sec" id="work" aria-labelledby="h-work">
+    <div class="grid sec-head">
+      <h2 class="t-h2 col-head" id="h-work">{v.work}</h2>
+      <p class="dek">{v.workDek}</p>
     </div>
-    {/* the hero: an animated visual made of real Baze screens and facts already on the site (WorkReel.astro).
-        The line above it is the way in to the case study; clicking the wall follows the same link. */}
-    <figure class="hero">
-      <a class="hlead" href={loc('/work/baze/', lang)}>{t.hero[1]}<span aria-hidden="true"> →</span></a>
-      <WorkReel lang={lang} />
-      <figcaption>{t.hero[0]}</figcaption>
-    </figure>
+
+    <div class="block">
+      <div class="wb mk-layer">
+        <div class="asks">
+          {tones.map((tone, i) => (
+            <div class={`ask tone-${tone}`} style={`--i:${i};--tilt:${tilts[i]}`}><span class="team">{v.wb.teams[i]}</span><span class="t-pen"><span data-seq data-arrow-to={`#anc${i + 1}`} data-from="bottom" data-at="top" data-bend={bends[i]} data-tone={tone} data-seed={61 + i}>{v.wb.asks[i]}</span></span></div>
+          ))}
+        </div>
+        <p class="answer"><span class="anchors"><span class="anc" id="anc1" style="left:18%"></span><span class="anc" id="anc2" style="left:50%"></span><span class="anc" id="anc3" style="left:82%"></span><span class="mk" data-seq data-mark="circle" data-weight="marker" data-seed={ko ? 65 : 64}>{v.wb.answer[0]}</span>{v.wb.answer[1]}</span></p>
+      </div>
+      <p class="t-small t-muted wbcap measure">{v.wb.cap}</p>
+    </div>
+
+    <div class="grid block">
+      <div class="col-head">
+        <h3 class="t-h2">{v.baze.h}</h3>
+        <p class="t-small t-muted">{v.baze.meta[0]}<br />{v.baze.meta[1]}</p>
+      </div>
+      <div class="col-body">
+        <p class="t-h2-plain measure">{v.baze.lead}</p>
+        {v.baze.body.map((x) => <p class="measure">{x}</p>)}
+      </div>
+    </div>
+
+    <div class="grid block figrow mk-layer">
+      <figure class="fig">
+        <div class="figbox"><img src={`/work/baze/one-ask-${lang}.webp`} width="1056" height="740" loading="lazy" decoding="async" alt={v.ask.alt} />
+          <span class="target" id="ask-target" style="left:26%;top:9%;width:48%;height:17%" aria-hidden="true"></span></div>
+        <figcaption>{v.ask.cap}</figcaption>
+      </figure>
+      <p class="fnote t-pen"><span data-arrow-to="#ask-target" data-from="left" data-at="right" data-bend="1" data-from-phone="bottom" data-at-phone="top" data-seed={ko ? 52 : 51}>{v.ask.note}</span></p>
+    </div>
+    <div class="grid">
+      <p class="col-body links more"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={LINKS.baze}>baze.co</a></p>
+    </div>
   </section>
 
-  <section class="takes" id="writing">
-    <h2 class="sec" data-where={t.writing[0]} data-desc={t.writing[1]}>{t.writing[0]}</h2>
-    <LivingTitles lang={lang} />
+  {/* writing */}
+  <section class="wrap sec" id="writing" aria-labelledby="h-writing">
+    <div class="grid sec-head">
+      <h2 class="t-h2 col-head" id="h-writing">{t.writing[0]}</h2>
+      <p class="dek">{t.writing[1]}</p>
+    </div>
+    <div class="grid block">
+      <WritingRows lang={lang} cls="col-body" />
+      <p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{v.allWriting}</a></p>
+    </div>
   </section>
 
-  <h2 class="sec" id="work" data-where={t.worked[0]} data-desc={t.worked[1]}>{t.worked[0]}</h2>
-  <table class="index num">
-    <colgroup><col class="c1" /><col class="c2" /><col /></colgroup>
-    <thead><tr><th>{t.th[0]}</th><th>{t.th[2]}</th><th>{t.th[3]}</th></tr></thead>
-    <tbody>
-      {[...EXPERIENCE, EDUCATION].map((e) => (
-        <tr>
-          <td><a href={e.url} target="_blank" rel="noopener" data-card={'card' in e ? e.card : undefined}>{e.company}</a> <span class="faint">{e.where}</span><span class={isPh(e.role) ? 'role ph' : 'role'}>{e.role}</span></td>
-          <td class="outcome"><Fragment set:html={e.did} />{'art' in e && e.art && <p class="art">{e.art.map(([label, url], i) => <>{i > 0 && ' · '}<a href={url} target="_blank" rel="noopener">{label} ↗</a></>)}</p>}</td>
-          <td class={isPh(e.years) ? 'ph' : ''}>{e.years}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-
-  <section class="about" id="about">
-    <h2 class="sec" data-where={t.about[0]} data-desc={t.about[1]}>{t.about[0]}</h2>
-    {/* no photo yet: no frame; the "how I work" line shows once it's written */}
-    <div class={PHOTO.src ? 'aboutin' : 'aboutin nophoto'}>
-      {PHOTO.src && <figure class="portrait"><img src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={t.name} loading="lazy" decoding="async" /></figure>}
-      <div>
-        {!isPh(t.aboutPh) && <p>{t.aboutPh}</p>}
-        {/* the story of the cities, in Sean's words; what he studied is in the jobs table */}
-        {!isPh(t.journey[0]) && t.journey.map((p) => <p set:html={p} />)}
-        <p>{t.songs}</p>
+  {/* about */}
+  <section class="wrap sec" id="about" aria-labelledby="h-about">
+    <div class="grid sec-head">
+      <h2 class="t-h2 col-head" id="h-about">{t.about[0]}</h2>
+      <p class="dek t-h2-plain">{v.aboutDek}</p>
+    </div>
+    <div class="grid block">
+      <div class="col-body">
+        <p class="measure">{v.aboutShort}</p>
+        <ul class="cv">
+          {places.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role} · {e.years}</span></li>)}
+        </ul>
+        <p class="links more"><a class="link" href={loc('/about/', lang)}>{v.moreAbout}</a></p>
       </div>
     </div>
   </section>

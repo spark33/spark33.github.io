@@ -3,6 +3,26 @@
 Rules for the parts of the site that could otherwise fill up with anything.
 Check a change against these before adding to them.
 
+## Site v2 (2026-12-21): this supersedes the rail, the home grid, the color and the piece sections below
+
+The site is built from Sean's design system (prototype: sean-prototypes.pages.dev/seanpark-ds/, tokens in `prototypes/seanpark-ds/ds.css`
+in the assistant repo) and the v2 site prototype (sean-prototypes.pages.dev/seanpark-site/). Here they are `src/styles/v2.css`,
+assembled from those two files; never edit a token there by hand, change the design system and re-assemble.
+`src/styles/v2-bridge.css` maps the older components' tokens onto v2 and lays out what the prototype doesn't have yet.
+
+1. **Palette:** Riso original on white. Ink #111 for type, graphite #5C5C66 for the one secondary role, Riso Blue #0078BF for
+   links, Sean's hand, the one filled action (Email) and the footer field; yellow, green and fluorescent pink only in marks and the lens.
+2. **Type:** five sizes (display 96, h2/lead 30, hand 24, body 18, small 14; phones 34/28/22/17/14), Host Grotesk + Pretendard
+   for reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand).
+3. **Grid:** 12 columns, 64px margins (48 under 1200, 20 and 4 columns on phones), 24px gutter. Three text edges only:
+   column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
+4. **The hand:** at most one marker moment per screen, the pen for the rest, at most two hand moments per screen. Notes are 2-8
+   words, Sean talking, pointing at something real. Marks draw once, the first time they're on screen; `?still=1` and reduced
+   motion show them drawn.
+5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
+   other language is the same page under /ko/ (or without it), and switching keeps your place.
+6. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
+
 ## The rail
 
 The rail is orientation. It says whose site this is, where you are, and how to reach Sean.
@@ -107,6 +127,7 @@ Sean: the rail's "Writing · Piece 1 of 5 · 8 min read" didn't read as a breadc
 
 ## The resume (2026-12-15)
 - `/resume/` (engineering-led, the default) and `/resume/pm/` (PM-led) come from one source, `src/data/resume.ts`: shared items have no `only`, the rest say which version they belong to. The copy is Sean's approved wording; change it there, never in the page.
-- It's a document, not a page of the site: one column, the site's paper, ink, Newsreader and themes, the accent only on the section labels, standard headings (Experience, Education, Skills), every line real text, links written out. No rail, footer, moonrise, motion or toggle between the versions. English only.
-- One control: "Download PDF", which downloads the version you're on. CI prints both PDFs from the built pages (`scripts/resume-pdf.sh` in the deploy workflow) with the print rules in `src/styles/resume.css`: one US Letter page, light, no button. The deploy fails if a PDF runs to a second page or its text can't be extracted, so after a copy change, check it still fits.
+- It's a document in site v2's look (2026-12-23): white, ink, Host Grotesk at 400 and 600, v2's title/h2/lead/body sizes, headings on column 1, text on column 4, dates on column 10, space instead of rules. Riso blue is only on what you can follow or press (the contact links, Download PDF). No handwriting: the hand marks a decision in a story, and a resume has none. Standard headings (Experience, Education, Skills), every line real text in reading order, links written out. No nav, footer, motion, dark theme or toggle between the versions. English only.
+- One control: "Download PDF", which downloads the version you're on. CI prints both PDFs from the built pages (`scripts/resume-pdf.sh` in the deploy workflow) with the print rules in `src/styles/resume.css`: one US Letter page, one column, no button. The deploy fails if a PDF runs to a second page or its text can't be extracted, so after a copy change, check it still fits. Both print at 9.75pt on a 7in column; the PM version has fewer lines, so it gets more leading and space.
+- `src/styles/resume.css` stands alone (no global.css or v2.css): it copies the few design-system tokens it uses, so carry a palette or type-scale change over by hand. Its fonts are static cuts of Host Grotesk (`scripts/resume-fonts.py`), because Chrome turns a variable font into Type 3 in a PDF. Host Grotesk has no ₩, so the script draws one. The PDF check fails on any fallback font. Copy uses typographic marks (’ and ×) and no →.
 - Open to anyone with the link while the rest of the site is gated (its own layout has no gate), but noindex and not linked from any page, the sitemap, the feed or llms.txt until Sean says otherwise.

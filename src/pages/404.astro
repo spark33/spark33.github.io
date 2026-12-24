@@ -1,20 +1,28 @@
 ---
-// One 404 for both languages (GitHub Pages serves this file for every missing path): under /ko/ it switches to Korean.
+// One 404 for both languages (GitHub Pages serves this file for every missing path): under /ko/ it switches to Korean,
+// the nav and footer included.
 import Base from '../layouts/Base.astro';
 import { UI } from '../i18n';
+const K = UI.ko, V = K.v2;
 ---
 <Base page="404" title="Not found · Sean Park" noindex>
-  <section class="nf">
-    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--moon-dark)" stroke="var(--rule)"/></svg>
-    <h1 class="sec">{UI.en.nf}</h1>
-    <a href="/">{UI.en.nfBack}</a>
+  <section class="wrap grid nf">
+    <h1 id="claim">{UI.en.nf}</h1>
+    <p><a class="link" href="/">{UI.en.nfBack}</a></p>
   </section>
-  <script is:inline define:vars={{ K: { nf: UI.ko.nf, back: UI.ko.nfBack, name: UI.ko.name, theme: UI.ko.theme } }}>
+  <script is:inline define:vars={{ K: { nf: K.nf, back: K.nfBack, name: K.name, skip: V.skip, work: V.work, writing: V.writing, about: V.about, email: V.email, foot: V.foot, tonight: V.tonight, built: V.built } }}>
     if (/^\/ko(\/|$)/.test(location.pathname)) {
+      var $ = function (s) { return document.querySelector(s); }, set = function (el, x) { if (el) el.textContent = x; };
       document.documentElement.lang = 'ko'; document.title = K.nf + ' · ' + K.name;
-      document.querySelector('.nf h1').textContent = K.nf; var a = document.querySelector('.nf a'); a.textContent = K.back; a.href = '/ko/';
-      var me = document.querySelector('.rail .me'); me.textContent = K.name; me.href = '/ko/'; document.getElementById('moon').setAttribute('aria-label', K.theme);
-      l.innerHTML = '<span aria-current="true">한</span><i aria-hidden="true">/</i><a href="/" hreflang="en" lang="en" data-lang="en" data-astro-reload data-ff="Read in English">EN</a>';
+      set($('.nf h1'), K.nf); var a = $('.nf a'); a.textContent = K.back; a.href = '/ko/';
+      set($('.skip'), K.skip);
+      var me = $('.snav .name'); me.lastChild.textContent = K.name; me.href = '/ko/';
+      var ls = document.querySelectorAll('.snav .links a'), p = ['/ko/work/baze/', '/ko/writing/', '/ko/about/'], w = [K.work, K.writing, K.about];
+      ls.forEach(function (l, i) { l.textContent = w[i]; l.href = p[i]; });
+      set($('.snav .action'), K.email);
+      var o = $('a.langto'); o.textContent = 'English'; o.href = '/'; o.lang = 'en'; o.hreflang = 'en'; o.dataset.lang = 'en';
+      set($('.site-foot h2'), K.foot); set($('.site-foot .built'), K.built);
+      var tn = $('.site-foot .tonight'); if (tn && tn.childNodes[1]) tn.childNodes[1].textContent = K.tonight;
     }
   </script>
 </Base>

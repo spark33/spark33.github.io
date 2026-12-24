@@ -8,10 +8,10 @@ import { UI, loc, type Lang } from '../i18n';
 
 export const SITE = 'https://seanpark.page';
 export const abs = (path: string) => new URL(path, SITE).href;
-export const OG_IMAGE = { url: abs('/og.png'), width: 1200, height: 630, alt: 'Sean Park: product lead at Mindlogic, Seoul. Writing about building AI products.' };
+export const OG_IMAGE = { url: abs('/og.png'), width: 1200, height: 630, alt: 'Sean Park leads Baze, screen to system. Product lead at Mindlogic in Seoul; Baze puts 80+ AI models in one account.' };
 /** The site card in a language: /ko/ pages share public/og-ko.png (scripts/og-ko.html, rendered by scripts/og.mjs). */
 export const ogImage = (lang: Lang = 'en') => (lang === 'ko'
-  ? { ...OG_IMAGE, url: abs('/og-ko.png'), alt: '박상현: 서울 마인드로직 프로덕트 리드. AI 제품을 만드는 일에 관해 써요.' }
+  ? { ...OG_IMAGE, url: abs('/og-ko.png'), alt: '화면부터 시스템까지, 베이즈를 이끄는 박상현. 서울 마인드로직 베이즈 프로덕트 리드예요.' }
   : OG_IMAGE);
 /** Each piece's own share image (public/og/, made by scripts/og.mjs): its title on the site's paper. A piece not
  *  translated yet uses the English card on /ko/ too. */
@@ -65,7 +65,7 @@ export const caseLd = (lang: Lang = 'en') => graph(baze, {
   '@type': 'Article', '@id': abs(loc('/work/baze/#article', lang)), url: abs(loc('/work/baze/', lang)), mainEntityOfPage: abs(loc('/work/baze/', lang)),
   headline: `Baze: ${UI[lang].caseStudy}`, description: forLang(lang).BAZE.blurb, about: { '@id': ID.baze },
   author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: ogImage(lang).url, inLanguage: lang,
-}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].worked[0], loc('/#work', lang)], ['Baze', loc('/work/baze/', lang)]]));
+}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].v2.work, loc('/#work', lang)], ['Baze', loc('/work/baze/', lang)]]));
 
 export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en') => {
   const url = abs(loc(`/writing/${p.id}/`, lang)), d = p.data;
@@ -77,7 +77,7 @@ export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en')
     ...(d.published && { datePublished: iso(d.published) }), ...((d.updated || d.published) && { dateModified: iso(d.updated || d.published) }),
     author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: postOg(p.id, lang, p.fallback),
     ...(d.project === 'baze' && { about: { '@id': ID.baze } }),
-  }, ...(d.project === 'baze' ? [baze] : []), crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].writing[0], loc('/#writing', lang)], [d.title, loc(`/writing/${p.id}/`, lang)]]));
+  }, ...(d.project === 'baze' ? [baze] : []), crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].writing[0], loc('/writing/', lang)], [d.title, loc(`/writing/${p.id}/`, lang)]]));
 };
 
 // The holding page: just the person, so a search for Sean already finds the right one.
