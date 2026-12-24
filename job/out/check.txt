@@ -1,0 +1,16 @@
+[2m20:35:52[22m [34m[vite][39m Re-optimizing dependencies because lockfile has changed
+[2m20:35:53[22m [34m[content][39m Syncing content
+[2m20:35:53[22m [34m[content][39m Synced content
+[2m20:35:53[22m [34m[types][39m Generated [2m475ms[22m
+[2m20:35:53[22m [34m[check][39m Getting diagnostics for Astro files in /home/runner/work/spark33.github.io/spark33.github.io/job/site...
+There was an error transforming /home/runner/work/spark33.github.io/spark33.github.io/job/site/src/components/AgentDay.astro to TSX. An empty file will be returned instead. Please create an issue: https://github.com/withastro/astro/issues
+Error: TypeError: (0 , astro2tsx_1.convertToTsx) is not a function.
+Cannot read properties of undefined (reading 'DoesntExist')
+  [1mLocation:[22m
+    [4m/home/runner/work/spark33.github.io/spark33.github.io/job/site/node_modules/@astrojs/language-server/dist/core/astro2tsx.js:22:67[24m
+  [1mStack trace:[22m
+[2m    at safeConvertToTSX (/home/runner/work/spark33.github.io/spark33.github.io/job/site/node_modules/@astrojs/language-server/dist/core/astro2tsx.js:22:67)
+    at new AstroVirtualCode (/home/runner/work/spark33.github.io/spark33.github.io/job/site/node_modules/@astrojs/language-server/dist/core/index.js:183:50)
+    at Object.set (/home/runner/work/spark33.github.io/spark33.github.io/job/site/node_modules/@volar/language-core/index.js:130:79)
+    at Object.get (/home/runner/work/spark33.github.io/spark33.github.io/job/site/node_modules/@volar/language-core/index.js:42:17)
+    at Object.getProjectVersion (/home/runner/work/spark33.github.io/spark33.github.io/job/site/node_modules/@volar/typescript/lib/protocol/createProject.js:83:13)[22m

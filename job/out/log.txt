@@ -1,0 +1,40 @@
++ mkdir -p out/shots
++ sudo timeout 150 apt-get install -y fonts-liberation fonts-noto-cjk
++ fc-list
++ grep -q LiberationSans-Bold
++ fc-list
++ grep -q NotoSansCJK-Bold
+++ printf testkey
+++ sha256sum
+++ cut '-d ' -f1
++ TESTHASH=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ sed -i 's/PREVIEW_HASH = '\''[0-9a-f]*'\''/PREVIEW_HASH = '\''98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489'\''/' site/src/data/site.ts
++ cd site
++ npm install --no-audit --no-fund
++ npx astro build
++ echo build=0
++ bash scripts/resume-pdf.sh
++ echo resumepdf=0
++ node tests/tokens.mjs
++ echo tokens=0
++ npm i -D --no-audit --no-fund @astrojs/check typescript
++ npx astro check
++ true
++ cd ..
++ cd site/dist
++ python3 -m http.server 4321
++ mkdir -p t
++ cd t
++ npm init -y
++ npm pkg set overrides.netmask=2.0.2
++ npm install --no-audit --no-fund puppeteer-core@23
++ cp ../site/tests/e2e.mjs test.mjs
++ PART=layout
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ node test.mjs
++ echo test=0
++ echo PART=layout
+PART=layout
++ cat out/summary.txt
+cat: out/summary.txt: No such file or directory
++ rm -rf out/shots
