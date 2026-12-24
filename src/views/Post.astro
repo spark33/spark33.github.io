@@ -80,7 +80,7 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
     // the # buttons say "Copied" beside themselves (CSS); the others swap their label for a moment
     const copied = (el: HTMLElement, ok: boolean) => {
       const o = (el.dataset.label ??= el.textContent || ''); // the real label, even if clicked again while it says "Copied"
-      if (!el.matches('.anc')) el.style.minWidth = Math.max(el.offsetWidth, parseFloat(el.style.minWidth) || 0) + 'px'; // the shorter word keeps the room, so nothing beside it moves
+      if (!el.matches('.anc')) el.style.minWidth = Math.max(el.getBoundingClientRect().width, parseFloat(el.style.minWidth) || 0) + 'px'; // the shorter word keeps the room, so nothing beside it moves
       el.dataset.done = ok ? L.copied : L.pressC; if (!el.matches('.anc')) el.textContent = el.dataset.done;
       clearTimeout((el as any)._t); (el as any)._t = setTimeout(() => { delete el.dataset.done; if (!el.matches('.anc')) el.textContent = o; }, 1400);
     };
