@@ -5,7 +5,7 @@
 // - expandable figures (a.zoom): a click opens the picture at full size in a native <dialog>
 // - the whiteboard (.wb): the asks arrive and point at the one answer, finished by 1.2s, once
 // ?still=1 or reduced motion: everything shows in its finished state. Runs on every page (Astro swaps pages in place).
-import { everyPage, onLeave } from './site';
+import { EASE, RM, everyPage, onLeave } from './site';
 import { client } from '../i18n';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -100,6 +100,47 @@ const fitAll = () => {
 // ── expandable figures (2026-12-22): a.zoom opens the picture at full size in a native <dialog>, with the figure's caption.
 // Esc, Close or a click beside the picture closes it, and focus goes back to the figure. On phones the picture is twice as
 // wide as the screen and pans (v2.css). A click with a modifier key, or no <dialog>, follows the link to the file instead.
+// The picture grows out of its figure and goes back into it (2026-12-24), so you see which one opened. What moves is a copy
+// (.vfly); the dialog itself opens and closes at once, so focus, Esc and the page never wait for it, and a click or Esc halfway
+// turns it around from where it is. Reduced motion and ?still=1: no copy, it just opens.
+const GROW = 250, SHRINK = 200;
+type Spot = { left: number; top: number; width: number; clip: string; dark: number }; // where the whole picture is, how much of it shows, how dark behind it
+let fly: HTMLElement | null = null;
+const land = () => { fly?.remove(); fly = null; };
+const box = (r: DOMRect, dark = 1): Spot => ({ left: r.left, top: r.top, width: r.width, clip: 'inset(0% 0% 0% 0% round 0px)', dark });
+// the part of the capture a phone figure shows (Zoom.astro, phone), as fractions: x, y, width, height
+const cropOf = (a: Element) => [...a.querySelectorAll<HTMLSourceElement>('source[data-crop]')].find((s) => matchMedia(s.media).matches)?.dataset.crop!.split(' ').map(Number);
+function inFigure(a: Element, full: DOMRect): Spot {
+  const im = a.querySelector('img')!, t = im.getBoundingClientRect(), crop = cropOf(a), [x, y, w, h] = crop || [0, 0, 1, 1], width = t.width / w;
+  // a capture with its own corners is cut to them already; any other gets the figure's radius, at the size it's drawn there
+  const r = crop || !im.style.getPropertyValue('--cx') ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r-figure')) * full.width / width : 0;
+  const pc = (n: number) => +(n * 100).toFixed(3) + '%';
+  return { left: t.left - x * width, top: t.top - y * t.height / h, width, clip: `inset(${pc(y)} ${pc(1 - x - w)} ${pc(1 - y - h)} ${pc(x)} round ${r.toFixed(1)}px)`, dark: 0 };
+}
+function midway(): Spot | null {
+  if (!fly) return null;
+  const [dark, im] = [...fly.children];
+  return { ...box(im.getBoundingClientRect(), +getComputedStyle(dark).opacity), clip: getComputedStyle(im).clipPath };
+}
+function travel(host: HTMLElement, img: HTMLImageElement, full: DOMRect, a: Spot, b: Spot, duration: number, done: () => void) {
+  const me = fly = document.createElement('div'); me.className = 'vfly'; me.setAttribute('aria-hidden', 'true');
+  const dark = document.createElement('div'), im = img.cloneNode() as HTMLImageElement; dark.className = 'vdark'; im.alt = '';
+  Object.assign(im.style, { left: full.left + 'px', top: full.top + 'px', width: full.width + 'px', height: full.height + 'px' });
+  me.append(dark, im); host.append(me);
+  const at = (s: Spot) => ({ transform: `translate(${s.left - full.left}px, ${s.top - full.top}px) scale(${s.width / full.width})`, clipPath: s.clip });
+  const how = { duration, easing: EASE, fill: 'both' as const };
+  dark.animate({ opacity: [a.dark, b.dark] }, how);
+  im.animate([at(a), at(b)], how).finished.then(() => { if (fly === me) done(); }, () => {});
+}
+// just before the dialog closes, however it closes
+function leaveViewer() {
+  const root = document.documentElement;
+  if (!viewer?.open || !root.classList.contains('viewing')) return;
+  const img = viewer.querySelector('img')!, full = img.getBoundingClientRect(), a = midway() || box(full);
+  land(); viewer.classList.remove('flying'); root.classList.remove('viewing');
+  if (from && !still() && !RM()) travel(document.body, img, full, a, inFigure(from, full), SHRINK, land);
+}
+const closeViewer = () => { leaveViewer(); viewer?.close(); };
 let viewer: HTMLDialogElement | null = null, from: HTMLElement | null = null;
 function openViewer(a: HTMLAnchorElement) {
   const root = document.documentElement;
@@ -108,17 +149,23 @@ function openViewer(a: HTMLAnchorElement) {
     viewer.innerHTML = '<button type="button" class="vclose"></button><div class="vscroll"><img alt=""></div><p class="vcap t-small"></p>';
     const v = viewer;
     v.querySelector('.vclose')!.textContent = client().close;
-    v.querySelector('.vclose')!.addEventListener('click', () => v.close());
-    v.addEventListener('click', (e) => { if (e.target === v || (e.target as HTMLElement).classList.contains('vscroll')) v.close(); });
+    v.querySelector('.vclose')!.addEventListener('click', closeViewer);
+    v.addEventListener('click', (e) => { if (e.target === v || (e.target as HTMLElement).classList.contains('vscroll')) closeViewer(); });
+    v.addEventListener('keydown', (e) => { if (e.key === 'Escape') leaveViewer(); }); // Esc itself stays the browser's
+    v.addEventListener('cancel', leaveViewer); // the back gesture on Android
     v.addEventListener('close', () => { root.classList.remove('viewing'); from?.focus({ preventScroll: true }); });
     document.body.appendChild(v);
   }
+  const start = midway(); land();
   const src = a.querySelector('img')!, img = viewer.querySelector('img')!, cap = a.closest('figure')?.querySelector('figcaption');
-  img.src = a.href; img.alt = src.alt;
+  img.decoding = 'sync'; img.src = a.href; img.alt = src.alt;
   for (const k of ['width', 'height']) img.setAttribute(k, src.getAttribute(k) || '');
   img.style.cssText = src.style.cssText; // its corners
   img.style.setProperty('--nw', src.getAttribute('width') || String(src.naturalWidth));
-  // the caption without its link (it would leave the page from inside the viewer)
+  // a phone figure shows a part of the capture: that part holds its place until the whole of it has loaded
+  const crop = cropOf(a);
+  if (crop) { const [x, y, w, h] = crop, pos = (o: number, s: number) => (s < 1 ? o / (1 - s) * 100 : 0) + '%'; img.style.background = `url("${src.currentSrc}") ${pos(x, w)} ${pos(y, h)} / ${w * 100}% ${h * 100}% no-repeat`; }
+  // the caption without its links (they would leave the page from inside the viewer)
   const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
   viewer.querySelector('.vcap')!.textContent = words;
   viewer.setAttribute('aria-label', words || src.alt); // named by its caption: the picture says its own alt
@@ -126,6 +173,9 @@ function openViewer(a: HTMLAnchorElement) {
   viewer.showModal();
   viewer.scrollTop = 0; viewer.querySelector('.vscroll')!.scrollLeft = 0; // phones: start at the left edge, pan right
   viewer.querySelector<HTMLElement>('.vclose')!.focus({ preventScroll: true });
+  if (still() || RM()) return;
+  const v = viewer, full = img.getBoundingClientRect(); v.classList.add('flying');
+  travel(v, img, full, start || inFigure(a, full), box(full), GROW, () => { v.classList.remove('flying'); land(); });
 }
 
 function whiteboard(wb: HTMLElement) {
@@ -167,7 +217,7 @@ export function initHand() {
       if (s) { s.classList.remove('pending'); s.classList.add('draw'); }
     }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
     onLeave(() => io.disconnect());
-    onLeave(() => { from = null; viewer?.close(); viewer?.remove(); viewer = null; document.documentElement.classList.remove('viewing'); });
+    onLeave(() => { from = null; land(); viewer?.close(); viewer?.remove(); viewer = null; document.documentElement.classList.remove('viewing'); });
     document.querySelectorAll<HTMLElement>('.wb').forEach(whiteboard);
     fitAll();
     requestAnimationFrame(fitAll);

@@ -560,7 +560,7 @@ if (run('home')) { phase = 'home';
     const tag = `${w} ${L || 'en'}`;
     ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${mobile ? 34 : 64}), ${mobile ? '≤ 5' : '≤ 2'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 2) && Math.abs(r.fs - (mobile ? 33.93 : 63.94)) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
-    ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen, a named link to the full-size file`, r.pic.n === 1658 && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
+    ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen (a phone gets the part of it that's readable there), a named link to the full-size file`, r.pic.n === (mobile ? 568 : 1658) && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
     ok(`home ${tag}: title, description and share text match the hello`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트 리드/.test(r.title) && /^안녕하세요/.test(r.desc) : /I lead product for Baze/.test(r.title) && /^Hi, I’m Sean/.test(r.desc)), JSON.stringify([r.title, r.desc]));
     ok(`home ${tag}: the whiteboard (three asks, one marker circle), five writing rows, four places, Email in the first screen`, r.asks === 3 && /mark--circle/.test(r.circle) && /w-marker/.test(r.circle) && r.rows === 5 && r.places === 4 && r.email, JSON.stringify(r));
     const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
@@ -919,6 +919,83 @@ if (run('resume')) { phase = 'resume';
     await p.goto(B + '/work/baze/').catch(() => {}); await sleep(1500);
     ok('resume: the rest of the site stays behind the gate', p.url().endsWith('/under-construction/'), p.url());
     await c2.close(); }
+}
+
+// ── the picture grows out of its figure and goes back into it; the title you click travels to the top of the piece and back;
+// reduced motion and ?still=1 show neither. And the small things fixed with them (2026-12-24): repeats, line breaks, corners
+if (run('travel')) { phase = 'travel';
+  const near = (a, b, t = 1.5) => a.every((v, i) => Math.abs(v - b[i]) <= t);
+  // the copy that moves (.vfly), paused and read at its first, middle and last frame
+  const frames = () => { const f = document.querySelector('.vfly'); if (!f) return null; const im = f.querySelector('img'), as = document.getAnimations().filter((x) => f.contains(x.effect.target)), d = as[0].effect.getTiming().duration;
+    const at = (t) => { as.forEach((x) => { x.pause(); x.currentTime = t; }); const r = im.getBoundingClientRect(), c = getComputedStyle(im).clipPath.match(/inset\(([^r)]*)/)?.[1].trim().split(/\s+/).map(parseFloat) || [0]; const [T, R = T, B = T, L = R] = c;
+      return { box: [r.left + r.width * L / 100, r.top + r.height * T / 100, r.width * (1 - (L + R) / 100), r.height * (1 - (T + B) / 100)], dark: +getComputedStyle(f.querySelector('.vdark')).opacity }; };
+    const o = { d, n: document.querySelectorAll('.vfly').length, inDialog: !!f.closest('dialog'), a: at(0), m: at(d / 2), b: at(d) }; as.forEach((x) => x.finish()); return o; };
+  const rect = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; };
+  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) for (const path of ['/', '/ko/', '/work/baze/', '/writing/the-sheet/']) {
+    const p = await mk({ w, h, mobile }), sel = 'main a.zoom', tag = `travel ${w} ${path}`;
+    await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(400);
+    const thumb = await p.evaluate(rect, sel + ' img');
+    const up = await p.evaluate(`(() => { document.querySelector('${sel}').click(); const o = (${frames})(); return { ...o, open: document.querySelector('dialog.viewer').open }; })()`); await sleep(150);
+    const full = await p.evaluate(rect, '.viewer .vscroll img');
+    ok(`${tag}: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms`, up.open && up.d === 250 && up.n === 1 && up.inDialog && near(up.a.box, thumb) && near(up.b.box, full) && up.m.box[2] !== up.a.box[2] && up.a.dark === 0 && up.b.dark === 1, JSON.stringify([thumb, up, full]));
+    ok(`${tag}: landed, the copy is gone and the viewer shows the whole capture`, await p.evaluate(() => { const i = document.querySelector('.viewer img'); return !document.querySelector('.vfly') && !document.querySelector('.viewer.flying') && getComputedStyle(i).opacity === '1' && i.naturalWidth === +i.getAttribute('width'); }));
+    const down = await p.evaluate(`(() => { document.querySelector('.vclose').click(); const live = { open: document.querySelector('dialog.viewer').open, lock: document.documentElement.classList.contains('viewing') }; return { ...(${frames})(), ...live }; })()`); await sleep(150);
+    ok(`${tag}: closing lets go of the page at once, and the picture goes back into its figure in 200ms`, !down.open && !down.lock && down.d === 200 && !down.inDialog && near(down.a.box, full) && near(down.b.box, thumb) && down.b.dark === 0 && await p.evaluate(() => !document.querySelector('.vfly')), JSON.stringify([down, thumb]));
+    if (path === '/') { // halfway: Esc turns it around from where it is, and a click on the way back turns it around again
+      const turn = await p.evaluate(async (s) => { const im = () => document.querySelector('.vfly img')?.getBoundingClientRect().width || 0, hold = (t) => document.getAnimations().filter((x) => x.effect.target.closest('.vfly')).forEach((x) => { x.pause(); x.currentTime = t; });
+        document.querySelector(s).click(); hold(60); const w1 = im(); document.querySelector('.vclose').click(); hold(0); const w2 = im(); hold(60); const w3 = im(); document.querySelector(s).click(); hold(0); const w4 = im();
+        document.getAnimations().filter((x) => x.effect.target.closest('.vfly')).forEach((x) => x.finish()); await new Promise((r) => setTimeout(r, 100));
+        const o = { w: [w1, w2, w3, w4].map(Math.round), open: document.querySelector('dialog.viewer').open, left: document.querySelectorAll('.vfly').length }; document.querySelector('.vclose').click(); return o; }, sel);
+      ok(`${tag}: interrupted, it turns around from where it is`, Math.abs(turn.w[0] - turn.w[1]) <= 1 && Math.abs(turn.w[2] - turn.w[3]) <= 1 && turn.open && turn.left === 0, JSON.stringify(turn));
+      await sleep(400); await p.click(sel); await sleep(60); await p.keyboard.press('Escape'); await sleep(500);
+      ok(`${tag}: Esc halfway closes it and hands focus back`, await p.evaluate((s) => !document.querySelector('dialog.viewer').open && !document.querySelector('.vfly') && !document.documentElement.classList.contains('viewing') && document.activeElement === document.querySelector(s), sel));
+    }
+    await p.close();
+  }
+  for (const [q, reduced] of [['', true], ['?still=1', false]]) {
+    const p = await mk({ reduced }); await p.goto(B + '/' + q, { waitUntil: 'networkidle0' }); await sleep(300);
+    const r = await p.evaluate(() => { const o = []; document.querySelector('main a.zoom').click(); const d = document.querySelector('dialog.viewer'); o.push(d.open, !document.querySelector('.vfly'), getComputedStyle(d.querySelector('img')).opacity === '1'); document.querySelector('.vclose').click(); o.push(!d.open, !document.querySelector('.vfly')); return o; });
+    ok(`travel ${q || 'reduced motion'}: the viewer opens and closes at once, with nothing moving`, r.every(Boolean), r.join());
+    await p.close();
+  }
+  // the title: which elements carry a transition name in the page you leave and the one you reach
+  const watch = () => { window.__t = []; const names = () => [...document.querySelectorAll('*')].filter((e) => e.style?.viewTransitionName).map((e) => `${e.className.split(' ').at(-1)}:${e.textContent}`);
+    document.addEventListener('astro:before-swap', () => window.__t.push(names())); document.addEventListener('astro:after-swap', () => { window.__t.push(names()); window.__y = document.querySelector('.tt[style*="piece-title"]')?.getBoundingClientRect().top; }); };
+  for (const path of ['/', '/ko/', '/writing/', '/ko/writing/']) for (const reduced of [false, true]) {
+    const p = await mk({ reduced }), tag = `title ${path}${reduced ? ' reduced motion' : ''}`;
+    await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(watch);
+    const a = (await p.$$('.rows > li a'))[2], t = await a.$eval('.tt', (e) => e.textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
+    await a.click(); await sleep(1200); const go = await p.evaluate(() => window.__t.splice(0));
+    await p.goBack(); await sleep(1200); const back = await p.evaluate(() => ({ t: window.__t.splice(0), y: window.__y }));
+    if (reduced) ok(`${tag}: no title moves`, [...go, ...back.t].every((x) => x.length === 0), JSON.stringify([go, back]));
+    else { ok(`${tag}: only the clicked row's title travels to the piece's h1`, JSON.stringify(go) === JSON.stringify([['tt:' + t], ['ptitle:' + t]]), JSON.stringify(go));
+      ok(`${tag}: and back to its row, where you left it`, JSON.stringify(back.t) === JSON.stringify([['ptitle:' + t], ['tt:' + t]]) && back.y > 0 && back.y < 900, JSON.stringify(back));
+      await p.evaluate(() => document.querySelector('.snav .links a[href$="/about/"]').click()); await sleep(1000);
+      ok(`${tag}: no title moves on the way to another page`, (await p.evaluate(() => window.__t)).every((x) => x.length === 0)); }
+    await p.close();
+  }
+  // last lines, corners, repeats
+  const lines = (s) => [...document.querySelectorAll(s)].map((e) => { const g = document.createRange(); g.selectNodeContents(e); const rows = []; for (const r of g.getClientRects()) { if (!r.width) continue; const l = rows.find((x) => Math.abs(x.y - (r.top + r.bottom) / 2) < 8); if (l) { l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right); } else rows.push({ y: (r.top + r.bottom) / 2, l: r.left, r: r.right }); } const ws = rows.sort((a, b) => a.y - b.y).map((x) => x.r - x.l); return { t: e.textContent.trim().slice(0, 40), n: ws.length, last: +(ws.at(-1) / Math.max(...ws)).toFixed(2) }; });
+  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) for (const L of ['', '/ko']) {
+    const p = await mk({ w, h, mobile }), tag = `${w} ${L || 'en'}`;
+    await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(300);
+    const wr = await p.evaluate(`(${lines})('.wb .ask .t-pen, .cv .what, .rows .tt, #about .dek')`);
+    ok(`lines ${tag}: no last line under a quarter of the longest in the asks, the places, the titles and the About lead`, wr.length >= 12 && wr.every((x) => x.n === 1 || x.last >= .25), JSON.stringify(wr.filter((x) => x.n > 1)));
+    ok(`lines ${tag}: years and hyphenated words stay in one piece`, await p.evaluate(() => { const l = [...document.querySelectorAll('main .nowrap')]; return l.length >= 4 && l.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().right <= innerWidth); }));
+    const tx = await p.evaluate(() => ({ n: (document.querySelector('main').innerText.match(/750,000|75만/g) || []).length, dek: !!document.querySelector('#work .sec-head .dek'), cap: [...document.querySelectorAll('.page-head figcaption a')].map((a) => a.getAttribute('href')) }));
+    ok(`repeats ${tag}: 750,000 is said once on the home, and Work has no line under its heading`, tx.n === 1 && !tx.dek, JSON.stringify(tx));
+    ok(`home ${tag}: the caption links to the case study first, then the product`, tx.cap.length === 2 && tx.cap[0] === L + '/work/baze/' && /baze\.co/.test(tx.cap[1]), tx.cap.join());
+    await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
+    const ab = await p.evaluate(() => { const o = (id, s) => document.querySelector(`#${id} ${s}`).getBoundingClientRect().top - document.querySelector(`#${id} h2`).getBoundingClientRect().top; return [o('from', '.col-body p'), o('places', '.cv')].map(Math.round); });
+    ok(`about ${tag}: the places start level with their heading, like the blocks beside them`, Math.abs(ab[0] - ab[1]) <= 2, ab.join());
+    await p.goto(B + L + '/work/baze/', { waitUntil: 'networkidle0' });
+    const cs = await p.evaluate(() => { const d = document.querySelector('.page-head .dek'), s = d.querySelector('.sr-only'); return { sr: s?.textContent || '', seen: [...d.childNodes].filter((n) => n !== s).map((n) => n.textContent).join(''), struck: document.querySelector('.rename').textContent }; });
+    ok(`case ${tag}: the old name shows once, struck; a screen reader still gets it in words`, /FactChat|팩트챗/.test(cs.sr) && !/FactChat|팩트챗/.test(cs.seen) && /FactChat|팩트챗/.test(cs.struck), JSON.stringify(cs));
+    await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
+    const cr = await p.evaluate(() => [...document.querySelectorAll('.prose figure video, .prose a.zoom img')].map((e) => getComputedStyle(e).borderTopLeftRadius));
+    ok(`corners ${tag}: a recording has a picture's corners`, cr.length > 0 && cr.every((x) => x === '12px'), cr.join());
+    await p.close();
+  }
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));

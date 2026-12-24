@@ -7,6 +7,7 @@
 // No TL;DR on the page: the dek already says it (the TL;DR still goes to llms.txt and the JSON-LD abstract).
 // At the end: a way to write back, then the other pieces as rows.
 import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
 import WritingRows from '../components/WritingRows.astro';
 import SparkleDoors from '../components/SparkleDoors.astro';
 import AgentDay from '../components/AgentDay.astro';
@@ -34,7 +35,7 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
   image={{ url: postOg(post.id, lang, post.fallback), alt: `${d.title}: ${d.dek}` }}>
   <article class="post">
     <header class="wrap grid page-head essay-head" aria-labelledby="claim">
-      <h1 class="t-title ptitle" id="claim" data-s={post.id} lang={textLang}>{d.title}</h1>
+      <h1 class="t-title ptitle" id="claim" data-s={post.id} lang={textLang}><Title text={d.title} /></h1>
       <div class="lead t-h2-plain"><p class="dek" lang={textLang}>{d.dek}</p><div class="pside"><PostMeta lang={lang} d={d} mins={mins} /></div></div>
       {/* at a glance: the facts behind the piece and its key links, on column 9 beside the dek (under it below 1200px) */}
       {(d.glance || d.links) && (

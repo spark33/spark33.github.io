@@ -1,0 +1,6 @@
+---
+// A piece's title as it shows on the page: a word with two or more hyphens ("chief-of-staff") never breaks at one of them.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(\S+-\S+-\S+)/);
+---
+{parts.map((x, i) => (i % 2 ? <span class="nowrap">{x}</span> : x))}

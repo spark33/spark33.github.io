@@ -32,7 +32,7 @@ const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\
           {places.map((e) => (
             <li>
               <span class="org">{e.company}, {e.where}</span>
-              <span class="what t-num">{e.role} · {e.years}</span>
+              <span class="what t-num">{e.role} · <span class="nowrap">{e.years}</span></span>
               <p class="did measure" set:html={e.did.replace(/ data-card="[^"]*"| style="view-transition-name:[^"]*"/g, '')} />
               {'art' in e && e.art && <p class="art">{e.art.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}</p>}
             </li>

@@ -28,6 +28,22 @@ document.addEventListener('astro:before-swap', (e: any) => {
   h.style.scrollBehavior = 'auto'; // jump to the new page's top (or #hash) instead of smooth-scrolling there
 });
 
+// ── the title you click travels (2026-12-24): from its row, on the home or the writing index, to the top of the piece, and back to its
+// row when you go back. Only that one title gets a view-transition-name, so no other title moves. Reduced motion and ?still=1: none does.
+let trip = '';
+const titleOf = (doc: Document, s: string) => doc.querySelector<HTMLElement>(`.ptitle[data-s="${s}"]`) || doc.querySelector<HTMLElement>(`.rows [data-s="${s}"] .tt`);
+document.addEventListener('astro:before-preparation', (e: any) => {
+  $$('.tt, .ptitle').forEach((el) => (el.style.viewTransitionName = '')); trip = '';
+  if (RM() || document.documentElement.classList.contains('still')) return;
+  const here = $('.ptitle')?.dataset.s, to = slugOf(e.to.pathname);
+  if (here) { if (e.direction === 'back' && /^(\/ko)?\/(writing\/)?$/.test(e.to.pathname)) trip = here; }
+  else if (to && (e.sourceElement as Element | undefined)?.closest?.(`.rows [data-s="${to}"]`)) trip = to;
+  const el = trip && titleOf(document, trip); if (el) el.style.viewTransitionName = 'piece-title';
+});
+document.addEventListener('astro:before-swap', (e: any) => {
+  const el = trip && titleOf(e.newDocument, trip); if (el) el.style.viewTransitionName = 'piece-title'; trip = '';
+});
+
 let started = false;
 export function initSite() {
   if (started) return; started = true;

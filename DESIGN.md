@@ -26,8 +26,17 @@ assembled from those two files; never edit a token there by hand, change the des
    other language is the same page under /ko/ (or without it), and switching keeps your place.
 6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
    dialog: Esc, Close or a click beside the picture closes it. On phones the picture is twice the screen's width and pans. The only
-   hover cue is the cursor; nothing moves.
+   hover cue is the cursor; nothing moves. A capture too wide to read on a phone gets a phone cut: a part of the same file, never
+   redrawn (`phone` in `Zoom.astro`; labels at least 10px at 350), and the viewer still opens the whole one. A capture with its own
+   baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
+8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
+   back into it (200ms, and it turns around if you change your mind halfway); a row's title goes to the top of its piece (280ms), and
+   back to its row when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
+   and reduced motion and `?still=1` skip both.
+9. **Say it once per page.** A fact, a role or a name that the page has already said isn't repeated under the next heading.
+10. **No last line of one word** in titles, leads, hand notes and the places, and no year or hyphenated word cut across two lines
+   (`.nowrap`, `Title.astro`).
 
 ## The rail
 
