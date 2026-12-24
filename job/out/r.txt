@@ -1,0 +1,22 @@
+PASS miss: 1440: no shell marker in wave one
+FAIL miss: 1440: the marker is there in wave two
+PASS miss: 1440: the right word "Click a ridge to see how far the hook reaches from it."
+PASS miss: 1440: the buttons stay off the house 44
+PASS miss: 1440: a miss is answered and the tower stays in hand "Pick a glowing ridge"
+PASS miss: 1440: and the answer goes
+PASS miss: 1440: the ridge still takes it
+PASS miss: 390: no shell marker in wave one
+PASS miss: 390: the marker is there in wave two
+PASS miss: 390: the right word "Tap a ridge to see how far the hook reaches from it."
+PASS miss: 390: the buttons stay off the house 12
+PASS miss: 390: a miss is answered and the tower stays in hand "Pick a glowing ridge"
+PASS miss: 390: and the answer goes
+PASS miss: 390: the ridge still takes it
+PASS miss: 320: no shell marker in wave one
+PASS miss: 320: the marker is there in wave two
+PASS miss: 320: the right word "Tap a ridge to see how far the hook reaches from it."
+PASS miss: 320: the buttons stay off the house 10
+PASS miss: 320: a miss is answered and the tower stays in hand "Pick a glowing ridge"
+PASS miss: 320: and the answer goes
+PASS miss: 320: the ridge still takes it
+part miss exit 1
