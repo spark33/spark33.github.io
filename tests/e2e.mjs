@@ -1068,16 +1068,28 @@ if (run('play')) { phase = 'play';
   for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) for (const L of ['', '/ko']) for (const path of ['/work/baze/', '/writing/the-sheet/']) {
     const p = await mk({ w, h, mobile }), tag = `play ${w} ${L}${path}`;
     await p.goto(B + L + path, { waitUntil: 'networkidle0' });
-    const state = () => p.evaluate(() => { const v = document.querySelector('main video[poster]:not(.vid)'), f = v.closest('figure'), a = f.querySelector('a.play'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); };
+    const state = () => p.evaluate(() => { const v = document.querySelector('main video[poster]:not(.vid)'), f = v.closest('figure'), a = f.querySelector('a.vplay'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); };
       const s = a?.querySelector('svg').getBoundingClientRect(), b = v.getBoundingClientRect();
-      return { controls: v.controls, paused: v.paused, t: v.currentTime, video: r(v), link: a && r(a), name: a?.textContent || '', href: a?.getAttribute('href') || '', off: s && Math.max(Math.abs(s.left + s.width / 2 - b.left - b.width / 2), Math.abs(s.top + s.height / 2 - b.top - b.height / 2)), disc: s?.width, focus: document.activeElement === v, cap: r(f.querySelector('figcaption')) }; });
-    await p.evaluate(() => document.querySelector('a.play').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
+      return { controls: v.controls, paused: v.paused, t: v.currentTime, video: r(v), link: a && r(a), name: a?.textContent || '', hush: v.getAttribute('aria-hidden'), href: a?.getAttribute('href') || '', off: s && Math.max(Math.abs(s.left + s.width / 2 - b.left - b.width / 2), Math.abs(s.top + s.height / 2 - b.top - b.height / 2)), disc: s?.width, focus: document.activeElement === v, cap: r(f.querySelector('figcaption')) }; });
+    await p.evaluate(() => document.querySelector('a.vplay').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
     const a = await state();
-    ok(`${tag}: at rest it's the poster with one play button in the middle, as big as the picture, no browser bar`, !a.controls && a.paused && a.link?.join() === a.video.join() && a.off <= 1 && a.disc >= 44 && a.name.length > 40 && /\.mp4$/.test(a.href), JSON.stringify(a));
-    if (mobile) await p.tap('a.play'); else if (L) { await p.focus('a.play'); await p.keyboard.press('Enter'); } else await p.click('a.play');
+    ok(`${tag}: at rest it's the poster with one play button in the middle, as big as the picture, no browser bar`, !a.controls && a.paused && a.link?.join() === a.video.join() && a.off <= 1 && a.disc >= 44 && a.name.length > 40 && a.hush === 'true' && /\.mp4$/.test(a.href), JSON.stringify(a));
+    if (mobile) await p.tap('a.vplay'); else if (L) { await p.focus('a.vplay'); await p.keyboard.press(w === 768 ? 'Space' : 'Enter'); } else await p.click('a.vplay');
     await p.waitForFunction(() => document.querySelector('main video[poster]:not(.vid)').currentTime > .1, { timeout: 8000 }).catch(() => {});
     const z = await state();
-    ok(`${tag}: one ${mobile ? 'tap' : L ? 'Enter' : 'click'} plays it in place with the browser's controls; nothing moves`, z.controls && !z.paused && z.t > .1 && !z.link && z.focus && z.video.join() === a.video.join() && z.cap.join() === a.cap.join() && new URL(p.url()).pathname === L + path, JSON.stringify(z));
+    ok(`${tag}: one ${mobile ? 'tap' : L ? 'key press' : 'click'} plays it in place with the browser's controls; nothing moves`, z.controls && !z.paused && z.t > .1 && !z.link && z.focus && z.hush === null && z.video.join() === a.video.join() && z.cap.join() === a.cap.join() && new URL(p.url()).pathname === L + path, JSON.stringify(z));
+    await p.close();
+  }
+}
+
+// the home's whiteboard keeps its box while it plays (its .play state shares the page with everything else)
+if (run('play')) { phase = 'play wb';
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const p = await mk({ w, h, mobile: w < 768 }); await p.goto(B + '/', { waitUntil: 'networkidle0' });
+    const box = () => p.evaluate(() => { const b = document.querySelector('.wb'), r = b.getBoundingClientRect(), n = b.nextElementSibling || b.parentElement.nextElementSibling; return { on: b.classList.contains('play') || b.classList.contains('done'), pos: getComputedStyle(b).position, at: [r.left, r.top + scrollY, r.width, r.height, n.getBoundingClientRect().top + scrollY].map(Math.round).join() }; });
+    const a = await box(); await p.evaluate(() => document.querySelector('.wb').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const during = []; for (let i = 0; i < 8; i++) { await sleep(60); during.push(await box()); } await sleep(1600); const z = await box();
+    ok(`play ${w}: the whiteboard plays without leaving its place`, during.some((x) => x.on) && [...during, z].every((x) => x.at === a.at && x.pos === 'relative'), JSON.stringify([a, during, z]));
     await p.close();
   }
 }

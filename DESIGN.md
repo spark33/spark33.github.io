@@ -29,7 +29,7 @@ assembled from those two files; never edit a token there by hand, change the des
    hover cue is the cursor; nothing moves. A capture too wide to read on a phone gets a phone cut: a part of the same file, never
    redrawn (`phone` in `Zoom.astro`; labels at least 10px at 350), and the viewer still opens the whole one. A capture with its own
    baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
-   with one play button in ink (`.play`, `src/lib/figures.ts`), never under the browser's control bar; the bar comes with the first play.
+   with one play button in ink (`.vplay`, `src/lib/figures.ts`), never under the browser's control bar; the bar comes with the first play.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
    back into it (200ms, and it turns around if you change your mind halfway); a row's title goes to the top of its piece (280ms), and
