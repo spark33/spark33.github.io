@@ -1,0 +1,135 @@
+/* Where They Fall: hands, words and the clock. The rules are in engine.js, the drawing in view.js. */
+(function () {
+'use strict';
+const G = window.WTF, S = window.SOUND, $ = id => document.getElementById(id), KEY = 'where-they-fall';
+const media = window.matchMedia('(prefers-reduced-motion:reduce)');
+const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set(o) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(store.get(), o))); } catch (e) { /* private mode */ } } };
+const canvas = $('c'); let V = null; try { V = window.VIEW(canvas, { reduced: media.matches }); } catch (e) { console.error(e); } if (!V) { $('nogl').hidden = false; $('dock').hidden = true; return; }
+const NAME = { bow: 'Bow', sling: 'Sling', hook: 'Hook', frost: 'Frost', kiln: 'Kiln', drum: 'Drum', heavy: 'Heavy shot', quick: 'Quick hands', wide: 'Wide ring', twin: 'Two at once', earth: 'Dense earth', spade: 'Spade', cairn: 'Cairn', lamp: 'Lamp oil' };
+const TEXT = { bow: 'Tower. Quick arrows that go on into the one behind.', sling: 'Tower. Throws rocks that knock a group back up the road.', hook: 'Tower. Drags one at a time to its flag and hits it hard.', frost: 'Tower. Slows everything in its ring. Does no harm by itself.', kiln: 'Tower. Burns a group, even through a shell. Burnt bodies leave no earth.', drum: 'Tower. Has no ring. Towers beside it shoot faster.',
+  heavy: 'For a tower you have. Hits twice as hard, a bit slower.', quick: 'For a tower you have. Shoots half again as fast.', wide: 'For a tower you have. Its ring grows.', twin: 'For a tower you have. It aims at two at once.', earth: 'For a tower you have. What it kills leaves more earth.', spade: 'Use once. Digs one ridge flat.', cairn: 'Use once. Raises a ridge two high where you tap.', lamp: 'Lights two dark windows now.' };
+const PUT = { tower: n => 'Tap a ridge to stand the ' + n + ' on it.', up: () => 'Tap the tower that gets it.', spade: 'Tap the ridge to dig flat.', cairn: 'Tap where the ridge should rise.' };
+const MEET = { boulder: 'Boulders are slow. One body makes a whole ridge.', slime: 'Slimes have no shell and leave no earth, only a slick that slows the rest.', giant: 'A giant is coming. It falls three cells long, the way it is walking.', moth: 'Moths have no shell. They fly straight over everything, along the pale line.', seed: 'Seeds keep growing where they fall.', mole: 'Moles have no shell. They go under walls and ridges, along the dark dots.' };
+const svg = (d, x) => '<svg viewBox="0 0 48 48" aria-hidden="true">' + d + '</svg>';
+const ICON = {
+  heavy: svg('<path fill="#8c877a" d="M11 21 19 10l13-1 8 9-1 13-10 8-14-2-6-8z"/><path fill="#b9b3a2" d="m11 21 8-11 13-1-7 11z"/><path fill="#6b675d" d="m25 20 15-2-1 13-10 8z"/>'),
+  quick: svg('<path fill="none" stroke="#f4f0e4" stroke-width="3.4" stroke-linecap="round" d="M8 15h19M5 24h22M8 33h19"/><path fill="#e2553a" d="M25 9l16 6-16 6zM25 18l18 6-18 6zM25 27l16 6-16 6z"/>'),
+  wide: svg('<circle cx="24" cy="24" r="17" fill="none" stroke="#f2b23c" stroke-width="3.6"/><circle cx="24" cy="24" r="9" fill="none" stroke="#f4f0e4" stroke-width="2.6" stroke-dasharray="4 3.4"/>'),
+  twin: svg('<g fill="none" stroke="#e2553a" stroke-width="3.4"><circle cx="16" cy="16" r="10"/><circle cx="33" cy="32" r="10"/></g><path fill="#f4f0e4" d="M16 11.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zM33 27.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8z"/>'),
+  earth: svg('<path fill="#a3512b" d="M4 39c4-13 11-20 20-20s16 7 20 20z"/><path fill="#c97a4b" d="M12 28c3-6 7-9 12-9s9 3 12 9c-4-3-8-1-12-2s-8 3-12 2z"/><path fill="#3a4152" d="M18 14a6 5.4 0 1 0 12 0 6 5.4 0 1 0-12 0"/>'),
+  spade: svg('<path fill="#8a5a33" d="m33 6 4 4-17 17-4-4z"/><path fill="#8a5a33" d="M30 5l3-3 11 11-3 3z"/><path fill="#c9c6bb" d="m13 22 12 12c-4 8-10 11-19 10-1-9 0-17 7-22z"/>'),
+  cairn: svg('<path fill="#8c877a" d="M5 42c-1-6 3-9 9-9h20c6 0 10 3 9 9z"/><path fill="#b9b3a2" d="M11 32c-1-5 3-8 8-8h11c5 0 8 3 7 8z"/><path fill="#8c877a" d="M16 23c0-4 2-7 8-7s8 3 8 7z"/><path fill="#d8d2c0" d="M20 15c0-4 1-6 4-6s5 2 4 6z"/>'),
+  lamp: svg('<path fill="#8a5a33" d="M15 38h18v5H15zM17 12h14v4H17z"/><path fill="#f2b23c" d="M16 16h16l2 22H14z"/><path fill="#fff3c9" d="M24 20c5 6 5 13 0 14-5-1-5-8 0-14z"/><path fill="none" stroke="#8a5a33" stroke-width="2.6" d="M18 12c0-9 12-9 12 0"/>') };
+const KI = { pause: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>', play: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>', on: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12"/></svg>', off: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6M21 9l-5 6"/></svg>' };
+const PIC = {}; const pic = k => PIC[k] ? '<img alt="" src="' + PIC[k] + '">' : ICON[k] || '<svg viewBox="0 0 48 48"></svg>';
+
+let s, mode = 'title', paused = false, speed = 1, acc = 0, prev = 0, armed = -1, sel = 0, drag = null, saw = {}, sayLock = 0, dragged = false, moved = 0, best = store.get().best || 0;
+let met = false, fell = null, relit = false; const marks = new Map(); V.markAt = marks; V.state = () => s; S.mute(!!store.get().mute);
+const fresh = seed => { const first = !store.get().runs; s = G.create(seed === undefined ? (Math.random() * 1e9) | 0 : seed, { first: first ? 1 : 0 }); };
+const urlSeed = (/seed=(\d+)/.exec(location.hash) || [])[1];
+
+/* ---- words ---- */
+const say = (t, hold) => { const n = performance.now(); if (!hold && n < sayLock) return; sayLock = hold ? n + hold : 0; if ($('say').textContent !== t) $('say').textContent = t; };
+function hint() {
+  if (mode !== 'play') return say('', 1); sayLock = 0;
+  if (armed >= 0) { const it = s.hand[armed]; const t = PUT[it.kind] ? PUT[it.kind](NAME[it.type].toLowerCase()) : PUT[it.type]; return say(it.kind === 'tower' && !V.sites.length ? 'No free ridge yet. Keep it until bodies make one.' : t); }
+  if (paused) return say('Paused. You can still move the flags.');
+  if (s.phase === 'ready') { if (s.wave === 0) return say(dragged ? 'Four bodies on one spot make a ridge. A ridge blocks the road, and a tower can stand on it.' : 'Drag the red flag. What the tower kills in its ring piles up at the flag.');
+    const digs = G.roadOf(s).filter(c => s.heft[c] >= G.RIDGE && !s.rock[c]), meet = G.waveDef(s.wave + 1).map(g => g[0]).find(k => MEET[k] && !saw[k]);
+    if (digs.some(c => s.tw[c])) return say('No way round is left, so they will dig at the picks. The tower standing there will fall.');
+    if (digs.length && !saw.warned) return say('No way round is left, so they will dig at the picks.');
+    if (meet) return say(MEET[meet]); if (G.platesOf('pebble', s.wave + 1) > G.platesOf('pebble', s.wave)) return say('Their shells are thicker now, so they come off further along. Look where the blue starts.');
+    if (digs.length) return say('They will dig at the picks. It takes them a while, and it keeps their shells on.');
+    if (s.wave === 1) return say('Shells come off where the blue starts. Shut a gap with a flag, and the walk gets longer.'); if (s.wave === 2) return say('Kill them on the blue. Use the dark part to pile up ridges.'); return say(''); }
+  if (s.phase === 'wave') { if (s.wave === 1 && !saw.ridge) return say('Hard shells turn arrows. They crack off as they walk, by the blue ring.'); if (s.wave === 2) return say('Drag flags while they walk. A flag that waves at you has nothing in its ring.'); say(''); }
+}
+function top() {
+  $('top').hidden = mode === 'title'; const n = Math.max(1, s.phase === 'ready' ? s.wave + 1 : s.wave); $('wave').innerHTML = 'Wave ' + n + (n <= 15 ? ' <small>of 15</small>' : ''); if ($('lit').childElementCount !== 10) $('lit').innerHTML = '<i></i>'.repeat(10); [...$('lit').children].forEach((e, i) => e.classList.toggle('on', i < s.lit)); $('lit').setAttribute('aria-label', s.lit + ' of 10 windows lit');
+  $('pause').innerHTML = paused ? KI.play : KI.pause; $('pause').setAttribute('aria-label', paused ? 'Go on' : 'Pause'); $('speed').textContent = speed + '×'; $('speed').setAttribute('aria-label', 'Speed ' + speed + ' times'); $('mute').innerHTML = S.muted ? KI.off : KI.on; $('mute').setAttribute('aria-label', S.muted ? 'Sound is off' : 'Sound is on');
+}
+function dock() {
+  const play = mode === 'play', ready = play && s.phase === 'ready', over = play && (s.phase === 'won' || s.phase === 'lost'); $('dock').hidden = play && (s.phase === 'cards' || over); $('cards').hidden = !(play && s.phase === 'cards'); $('end').hidden = !over;
+  $('go').hidden = !(mode === 'title' || ready); $('go').textContent = mode === 'title' ? 'Start' : s.wave === 0 ? 'Let them come' : 'Send wave ' + (s.wave + 1); const sv = store.get().run; $('alt').hidden = !(mode === 'title' && sv); if (sv) $('alt').textContent = 'Carry on, wave ' + (sv.wave + (sv.phase === 'ready' ? 1 : 0));
+  if (ready) { const sum = {}; G.waveDef(s.wave + 1).forEach(g => sum[g[0]] = (sum[g[0]] || 0) + g[1]); $('next').innerHTML = Object.keys(sum).map(k => '<span>' + pic(k) + sum[k] + '</span>').join(''); $('next').setAttribute('aria-label', 'Next: ' + Object.keys(sum).map(k => sum[k] + ' ' + k).join(', ')); } else $('next').innerHTML = '';
+  $('hand').innerHTML = ''; if (play && !over && s.phase !== 'cards') s.hand.forEach((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = pic(it.type) + NAME[it.type]; b.setAttribute('aria-pressed', i === armed); b.onclick = () => { S.wake(); S.tap(); arm(armed === i ? -1 : i); }; $('hand').append(b); });
+  top(); hint();
+}
+function arm(i) { armed = i; const it = s.hand[i]; V.sites = null; if (it) { V.sites = []; for (let c = 0; c < G.N; c++) if (G.canUse(s, it, c) && (it.kind !== 'land' || s.heft[c] || it.type === 'cairn' && G.Y(c) > 0 && G.roadOf(s).includes(c))) V.sites.push(c); sel = V.sel = 0; } dock(); }
+function deal() {
+  $('deal').innerHTML = ''; $('why').textContent = fell ? 'They dug out your ' + NAME[fell].toLowerCase() + '. It fell with the ridge.' : s.lostHere ? (s.lostHere === 1 ? 'One lamp went out.' : s.lostHere + ' lamps went out.') + ' Let nothing in and one is lit again.' : relit ? 'Nothing got in, so a lamp is lit again.' : 'Nothing got in.'; if (s.wave > 15) $('why').textContent = '';
+  s.offer.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = pic(o.type) + '<b>' + NAME[o.type] + '</b><span>' + TEXT[o.type] + '</span>'; b.onclick = () => pick(i); $('deal').append(b); });
+}
+function pick(i) { if (s.phase !== 'cards' || !G.choose(s, i)) return; S.wake(); S.tap(); const it = s.hand[s.hand.length - 1]; if (it.type === 'lamp') { G.use(s, s.hand.length - 1, 0); drain(); arm(-1); } else arm(s.hand.length - 1); save(); }
+function finish() {
+  const won = s.phase === 'won'; if (s.wave > best) { best = s.wave; store.set({ best }); } store.set({ run: null }); const n = s.stat.killed; let ridges = 0; for (let c = 0; c < G.N; c++) if (!s.rock[c] && s.heft[c] >= G.RIDGE) ridges++;
+  $('endh').textContent = won ? 'You held till morning' : 'The house is dark'; $('endp').textContent = won ? n + ' of them are part of the hill now. ' + s.lit + (s.lit === 1 ? ' window' : ' windows') + ' still lit.' : 'You held until wave ' + s.wave + '. ' + n + ' fell, and ' + (ridges === 1 ? 'one ridge stands.' : ridges + ' ridges stand.');
+  $('enda').innerHTML = ''; const add = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; $('enda').append(b); }; if (won) { add('Keep going', () => { V.day = .25; V.dayGoal = .25; G.keepGoing(s); drain(); deal(); arm(-1); }); add('New field', again); } else add('Try again', again); dock();
+}
+function save() { if (mode === 'play' && (s.phase === 'ready' || s.phase === 'cards') && s.wave) store.set({ run: JSON.parse(JSON.stringify(Object.assign({}, s, { ev: [], f: 0, fu: 0, rd: 0 }))), runs: 1 }); }
+
+/* ---- starting ---- */
+function begin(from) { mode = 'play'; paused = false; armed = -1; sel = V.sel = s.towers[0] ? s.towers[0].id : 0; V.sites = null; acc = 0; saw = store.get().saw || {}; if (from) { s = from; G.refresh(s); s.ev = []; marks.clear(); V.newGround(s); if (s.phase === 'cards') deal(); } V.roadVer = -1; V.touchLamps(); setDay(true); arm(-1); if (s.towers[0] && !from) sel = V.sel = s.towers[0].id; }
+function again() { S.wake(); S.tap(); store.set({ runs: 1 }); fresh(); V.title = 0; marks.clear(); V.newGround(s); V.day = 0; begin(); }
+$('go').onclick = () => { S.wake(); S.tap(); if (mode === 'title') return begin(); if (s.phase !== 'ready') return; if (armed >= 0) arm(-1); G.waveDef(s.wave + 1).forEach(g => { if (MEET[g[0]]) saw[g[0]] = 1; }); if (G.roadOf(s).some(c => s.heft[c] >= G.RIDGE && !s.rock[c])) saw.warned = 1; store.set({ saw }); if (G.start(s)) { V.ghost = null; drain(); dock(); } };
+$('alt').onclick = () => { S.wake(); S.tap(); begin(store.get().run); };
+$('pause').onclick = () => { S.tap(); paused = !paused; dock(); }; $('speed').onclick = () => { S.tap(); speed = speed === 1 ? 2 : 1; top(); }; $('mute').onclick = () => { S.wake(); S.mute(!S.muted); store.set({ mute: S.muted }); top(); };
+const setDay = now => { const w = s.wave, f = s.phase === 'wave' ? .55 : s.phase === 'ready' || s.phase === 'cards' ? 1 : .8; let p = w ? (w - 1 + f) / 14.6 : 0; if (w > 15) p = .25 + ((w - 16 + f) % 14) / 14 * .75; if (s.phase === 'won') p = 1.2; V.dayGoal = p; if (now) V.jump = 1; };
+
+/* ---- what just happened: sound, light and words ---- */
+function drain() {
+  let redo = 0; for (const e of s.ev) { V.event(e, s); switch (e.k) {
+    case 'die': if (e.kind !== 'giant') S.body(e.n); break; case 'rise': S.rise(); if (e.why !== 'cairn') { if (s.wave === 1 && !saw.ridge) say('A ridge! It blocks the road, so the rest go round. Drag the flag after them.', 5200); saw.ridge = 1; } if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) { /* no */ } break;
+    case 'crumble': S.crumble(); if (!saw.dug) { saw.dug = 1; say('With no way round left, they dig. A dug ridge is gone.', 4500); } break; case 'dig': S.dig(); break; case 'crack': S.crack(); break; case 'shot': S.shot(e.type); break; case 'boom': S.boom(e.type); break; case 'slam': S.slam(); break; case 'fall': S.groan(); break; case 'thud': S.thud(); if (navigator.vibrate) try { navigator.vibrate(60); } catch (x) { /* no */ } break;
+    case 'in': S.out(); top(); if (s.wave < 3) say('One got in and put a window out.', 2600); break; case 'relight': relit = true; S.relight(); redo = 1; break; case 'lamp': S.relight(); redo = 1; break; case 'built': S.build(); redo = 1; break; case 'upped': S.build(); redo = 1; break; case 'fell': fell = e.type; S.lost(); say('They dug out your ' + NAME[e.type].toLowerCase() + '. It fell with the ridge.', 4500); if (sel === e.id) sel = V.sel = 0; marks.delete(e.id); break;
+    case 'wave': fell = null; relit = false; met = false; S.wave(); setDay(); break; case 'clear': S.clear(); setDay(); if (s.phase === 'cards') { deal(); save(); } redo = 1; break; case 'won': S.won(); setDay(); finish(); break; case 'lost': S.dark(); setTimeout(finish, 900); break; } }
+  s.ev.length = 0; if (redo) { if (armed >= 0) armed = -1, V.sites = null; dock(); }
+}
+
+/* ---- hands ---- */
+function markNear(x, y) { let b = null, bd = 1e9; const cell = V.cellPx(); for (const t of s.towers) { if (t.type === 'drum') continue; const p = V.project(t.mx, t.my), q = V.project(t.mx, t.my, 0), up = V.project(t.mx, t.my, 0)[1] - V.project(t.mx, t.my, .8)[1], d = Math.min(Math.hypot(p[0] - x, p[1] - y), Math.hypot(p[0] - x, p[1] - up - y), Math.hypot(q[0] - x, q[1] - y) + 4) - (t.id === sel ? 14 : 0); if (d < bd) { bd = d; b = t; } } return b && bd < Math.max(34, cell * .95) ? b : null; }
+function towerNear(x, y) { let b = null, bd = 1e9; for (const t of s.towers) { const p = V.project(G.X(t.c), G.Y(t.c)), d = Math.hypot(p[0] - x, p[1] - V.cellPx() * .35 - y); if (d < bd) { bd = d; b = t; } } return b && bd < Math.max(24, V.cellPx() * .72) ? b : null; }
+canvas.addEventListener('pointerdown', e => { S.wake(); if (mode !== 'play' || drag || e.button > 0 || s.phase === 'won' || s.phase === 'lost') return; const x = e.clientX, y = e.clientY; const g = V.pick(x, y);
+  drag = { id: e.pointerId, x, y, t: null, moved: false, g }; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* made-up pointer */ }
+  if (armed >= 0) return; const m = markNear(x, y), w = towerNear(x, y); let t = m; if (w && (!m || w.id !== m.id)) { const pw = V.project(G.X(w.c), G.Y(w.c)), pm = m && V.project(m.mx, m.my); if (!m || Math.hypot(pw[0] - x, pw[1] - y) < Math.hypot(pm[0] - x, pm[1] - y) * .8) t = w; }
+  if (t) { drag.t = t.id; drag.from = m && t.id === m.id ? 'mark' : 'tower'; drag.was = sel; drag.off = drag.from === 'mark' ? [t.mx - g[0], t.my - g[1]] : [0, 0]; sel = V.sel = t.id; S.tap(); } });
+canvas.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) { if (e.pointerType === 'mouse' && mode === 'play') canvas.style.cursor = armed >= 0 ? 'pointer' : markNear(e.clientX, e.clientY) ? 'grab' : towerNear(e.clientX, e.clientY) ? 'pointer' : 'default'; return; }
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 7) drag.moved = true; if (!drag.moved || !drag.t) return; canvas.style.cursor = 'grabbing'; const g = V.pick(e.clientX, e.clientY); G.moveMark(s, drag.t, g[0] + drag.off[0], g[1] + drag.off[1]); moved++; });
+let wait = 0; const later = ms => { clearTimeout(wait); wait = setTimeout(() => { if (mode === 'play') hint(); }, ms); };
+/* one line about where a flag was put, in the first waves */
+function tell(t) { if (t.type === 'frost' || t.type === 'drum') return false; const n = s.phase === 'wave' ? s.wave : s.wave + 1, need = G.platesOf('pebble', n) * G.T.plate, R = G.radiusOf(t); let run = 1, hard = 0, soft = 0, px = 5, py = 0; for (const c of G.roadOf(s)) { const x = G.X(c), y = G.Y(c); run += Math.hypot(x - px, y - py); px = x; py = y; if (Math.hypot(x - t.mx, y - t.my) <= R) { if (run > need) soft++; else hard++; } }
+  if (!hard && !soft) say('No road runs through this ring.', 3200); else if (t.type === 'kiln') return false; else if (!soft) say('Shells are still on here. Kills are slow, but they still build.', 3200); else if (!hard) say('Shells are off here. Good place to kill them.', 3200); else return false; later(3300); return true; }
+const drop = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; canvas.style.cursor = ''; if (e.type === 'pointercancel') return;
+  if (d.moved && d.t) { S.tap(); const first = !dragged; dragged = true; const t = s.towers.find(t => t.id === d.t); if (first || s.wave > 3 || !t || !tell(t)) hint(); return; }
+  if (d.moved && armed < 0) { S.no(); say('Start on a flag, or on its tower.', 1800); later(1900); return; }
+  if (d.moved) return; const g = d.g, x = Math.round(g[0]), y = Math.round(g[1]);
+  if (armed >= 0) { let c = G.at(x, y); const it = s.hand[armed]; if (it.kind !== 'land') { let bd = 1.15; for (const q of V.sites) { const p = V.project(G.X(q), G.Y(q)), k = Math.hypot(p[0] - d.x, p[1] - d.y) / V.cellPx(); if (k < bd) { bd = k; c = q; } } } if (G.use(s, armed, c)) { const built = it.kind === 'tower' ? s.towers[s.towers.length - 1] : null; arm(-1); drain(); if (built) sel = V.sel = built.id; save(); if (s.phase === 'ready' && built && s.wave === 1) say('Each tower has its own flag. Drag this one where you want a ridge.', 5000); } else { S.no(); if (x < -1 || y < -1 || x > G.W || y > G.H) arm(-1); } return; }
+  if (d.t) { const t = s.towers.find(t => t.id === d.t); if (t && d.from === 'tower') say(NAME[t.type] + '. ' + TEXT[t.type] + (G.ups(t) ? ' Has ' + Object.keys(t.up).map(k => NAME[k].toLowerCase()).join(', ') + '.' : ''), 4500); if (d.from === 'tower' && d.was === d.t) { sel = V.sel = 0; } if (t && d.from === 'mark' && d.was === d.t) { const pile = s.towers.filter(q => q.type !== 'drum' && q.mx === t.mx && q.my === t.my); if (pile.length > 1) sel = V.sel = pile[(pile.indexOf(t) + 1) % pile.length].id; } return; }
+  if (sel && x >= -1 && y >= -1 && x <= G.W && y <= G.H) { const t = s.towers.find(t => t.id === sel); if (t && t.type !== 'drum') { G.moveMark(s, sel, g[0], g[1]); V.ghost = [t.mx, t.my, 0]; dragged = true; S.tap(); if (s.wave === 0) hint(); } } else { sel = V.sel = 0; } };
+canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key; if (k === 'm') return $('mute').click(); if (mode !== 'play') return; if (k === ' ' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); if (s.phase === 'ready') $('go').click(); else $('pause').click(); } else if (k === 'p') $('pause').click(); else if (k === 'f') $('speed').click(); else if ('123'.includes(k) && s.phase === 'cards') pick(+k - 1); else if (k === 'Escape') { arm(-1); sel = V.sel = 0; }
+  else if (k === '[' || k === ']') { const T = s.towers.filter(t => t.type !== 'drum'); if (T.length) { const i = T.findIndex(t => t.id === sel); sel = V.sel = T[(i + (k === ']' ? 1 : T.length - 1) + T.length) % T.length].id; } } else if (k.startsWith('Arrow') && sel) { const t = s.towers.find(t => t.id === sel); if (t) { e.preventDefault(); G.moveMark(s, sel, t.mx + (k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0), t.my + (k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0)); } } });
+for (const t of ['gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(t, e => e.preventDefault());
+document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play' && s.phase === 'wave' && !paused) { paused = true; dock(); } prev = 0; });
+
+/* ---- size and clock ---- */
+let ins = null; const wantIns = () => { const w = innerWidth, h = innerHeight, low = h < 600, o = { t: low ? 50 : 62, b: low ? 104 : h <= 720 ? 122 : 148, l: 4, r: 4 }; if (!$('cards').hidden) { if (w > h) { o.b = 20; if (w < 1100) o.r = $('cards').offsetWidth + 8; } else o.b = $('cards').offsetHeight + 6; } return o; };
+function size() { ins = wantIns(); V.resize(innerWidth, innerHeight, ins, Math.min(2, devicePixelRatio || 1)); }
+addEventListener('resize', () => { resize = true; }); media.addEventListener && media.addEventListener('change', () => { V.reduced = media.matches; });
+const want = ['bow', 'sling', 'hook', 'frost', 'kiln', 'drum', 'pebble', 'boulder', 'slime', 'moth', 'seed', 'mole', 'giant']; let resize = false, slowFrames = 0, quickFrames = 0;
+function tick(now) {
+  requestAnimationFrame(tick); let dt = prev ? (now - prev) / 1000 : .016; prev = now; if (dt > .25) dt = .05; const fdt = Math.min(dt, .1);
+  if (window.__f && window.__f.still) return; if (resize) { resize = false; size(); }      // just before drawing, never after: setting the size clears the canvas
+  if (mode === 'play' && s.phase === 'wave' && !paused && !(window.__f && window.__f.hold)) { if (!met) met = s.cr.some(o => s.towers.some(t => t.type !== 'drum' && Math.hypot(o.x - t.mx, o.y - t.my) < G.radiusOf(t) + .8)) || s.t > 14; const slow = s.falls && !V.reduced ? .55 : met ? 1 : 1.8; acc += dt * speed * slow; V.simDt = dt * speed * slow; let n = 0; while (acc >= G.DT && n++ < 12) { G.step(s); acc -= G.DT; if (s.phase !== 'wave') break; } if (n > 12) acc = 0; if (s.ev.length) drain(); } else { V.simDt = 0; if (s.falls && !paused) V.simDt = dt; }
+  V.title += ((mode === 'title' ? 1 : 0) - V.title) * Math.min(1, fdt * 3.4); if (V.title < .004) V.title = 0;
+  for (const t of s.towers) { let m = marks.get(t.id); if (!m) marks.set(t.id, m = [t.mx, t.my]); const k = V.reduced ? 1 : Math.min(1, fdt * 16); m[0] += (t.mx - m[0]) * k; m[1] += (t.my - m[1]) * k; } if (V.ghost && (V.ghost[2] += fdt * 2.5) > 1) V.ghost = null;
+  { const to = wantIns(), k = V.reduced ? 1 : Math.min(1, fdt * 9); for (const e in to) ins[e] += (to[e] - ins[e]) * k; V.inset(ins); }
+  V.frame(s, paused && s.phase === 'wave' ? 0.0001 : fdt * (s.phase === 'wave' ? Math.min(speed, 2) : 1), s.phase === 'wave' ? acc / G.DT : 1, s.phase === 'ready' ? G.waveDef(s.wave + 1) : []);
+  { const on = mode === 'play' && V.title === 0 && (s.phase === 'ready' || s.phase === 'wave'), n = s.phase === 'ready' ? s.wave + 1 : s.wave, tag = (id, a, show, y) => { const e = $(id); if (e.hidden === !!(show && a)) e.hidden = !(show && a); if (!e.hidden) { const p = V.project(a[0], a[1], y), w = e.offsetWidth, x = p[0] + w + 20 > innerWidth ? p[0] - w - 14 : p[0] + 14; e.style.transform = 'translate(' + Math.round(Math.max(4, x)) + 'px,' + Math.round(p[1] - 12) + 'px)'; } };
+    tag('soft', V.softAt, on && n <= 5); const g = V.digAt; if (g) { const t = G.roadOf(s).some(c => s.tw[c] && s.heft[c] >= G.RIDGE && !s.rock[c]) ? 'They dig here, and the tower falls' : 'They dig here'; if ($('digs').textContent !== t) $('digs').textContent = t; } tag('digs', g, on && (n <= 7 || s.phase === 'ready'), g && g[2]); }
+  if (want.length && V.time > .05) { const k = want.shift(); try { PIC[k] = V.portrait(k, k in ICON ? 96 : 184, k === 'moth' ? .3 : .5, k === 'giant' ? 1 : 1.08); } catch (e) { console.error(e); } if (!want.length) dock(); }
+  /* sharpness gives way before the frame rate does */
+  if (!document.hidden && !want.length) { if (dt > .024) { slowFrames++; quickFrames = 0; } else { quickFrames++; if (quickFrames % 4 === 0) slowFrames = Math.max(0, slowFrames - 1); } if (slowFrames > 24 && V.quality > .5 && !V.fixed) { V.quality = Math.max(.5, V.quality - .12); slowFrames = 0; resize = true; } }
+}
+V.onStep = () => S.step(); fresh(urlSeed === undefined ? undefined : +urlSeed); V.newGround(s); size(); V.frame(s, .016, 1, []); setDay(true); dock(); top(); requestAnimationFrame(tick);
+window.__f = { get s() { return s; }, V, G, marks, begin, set speed(v) { speed = v; }, get speed() { return speed; }, set day(v) { V.dayGoal = v; V.jump = 1; }, load(o) { store.set({ run: o }); begin(JSON.parse(JSON.stringify(o))); }, drain, dock };
+})();
