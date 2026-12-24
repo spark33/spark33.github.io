@@ -11,17 +11,23 @@ assembled from those two files; never edit a token there by hand, change the des
 `src/styles/v2-bridge.css` maps the older components' tokens onto v2 and lays out what the prototype doesn't have yet.
 
 1. **Palette:** Riso original on white. Ink #111 for type, graphite #5C5C66 for the one secondary role, Riso Blue #0078BF for
-   links, Sean's hand, the one filled action (Email) and the footer field; yellow, green and fluorescent pink only in marks and the lens.
-2. **Type:** five sizes (display 96, h2/lead 30, hand 24, body 18, small 14; phones 34/28/22/17/14), Host Grotesk + Pretendard
-   for reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand).
+   links, Sean's hand, the one filled action (Email) and the footer field; yellow, green and fluorescent pink only in marks.
+2. **Type:** six sizes (display 64, title 48, h2 30, hand and leads 24, body 18, small 14; phones 34/32/26/22/17/14). Display is the
+   home's hello and the glance card's one figure; every other h1 and the footer's email are title size. Host Grotesk + Pretendard for
+   reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand). No mono in v2.
 3. **Grid:** 12 columns, 64px margins (48 under 1200, 20 and 4 columns on phones), 24px gutter. Three text edges only:
    column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
-4. **The hand:** at most one marker moment per screen, the pen for the rest, at most two hand moments per screen. Notes are 2-8
-   words, Sean talking, pointing at something real. Marks draw once, the first time they're on screen; `?still=1` and reduced
+4. **The hand:** a mark or note shows a decision, a change, a rejected option or Sean's aside, and repeats what the page already
+   says. Never decoration, never a note about the site itself. At most one marker moment and two hand moments per screen. Notes are
+   2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
+   at, or above the picture on phones and on a piece's lead picture. Marks draw once, the first time they're on screen; `?still=1` and reduced
    motion show them drawn.
 5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
    other language is the same page under /ko/ (or without it), and switching keeps your place.
-6. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
+6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
+   dialog: Esc, Close or a click beside the picture closes it. On phones the picture is twice the screen's width and pans. The only
+   hover cue is the cursor; nothing moves.
+7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 
 ## The rail
 

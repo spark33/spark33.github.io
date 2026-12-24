@@ -2,16 +2,16 @@
 // One entity graph with stable @ids (#sean, #website, #mindlogic, #baze) so Google, Bing and
 // AI crawlers resolve every page to the same Sean Park.
 import type { CollectionEntry } from 'astro:content';
-import { UNDER_CONSTRUCTION, PERSON, SITE_DESCRIPTION, LINKS, BAZE, forLang, siteDescription } from '../data/site';
+import { UNDER_CONSTRUCTION, PERSON, SITE_DESCRIPTION, LINKS, BAZE, forLang } from '../data/site';
 import type { Piece } from './posts';
 import { UI, loc, type Lang } from '../i18n';
 
 export const SITE = 'https://seanpark.page';
 export const abs = (path: string) => new URL(path, SITE).href;
-export const OG_IMAGE = { url: abs('/og.png'), width: 1200, height: 630, alt: 'Sean Park leads Baze, screen to system. Product lead at Mindlogic in Seoul; Baze puts 80+ AI models in one account.' };
+export const OG_IMAGE = { url: abs('/og.png'), width: 1200, height: 630, alt: UI.en.v2.claim };
 /** The site card in a language: /ko/ pages share public/og-ko.png (scripts/og-ko.html, rendered by scripts/og.mjs). */
 export const ogImage = (lang: Lang = 'en') => (lang === 'ko'
-  ? { ...OG_IMAGE, url: abs('/og-ko.png'), alt: '화면부터 시스템까지, 베이즈를 이끄는 박상현. 서울 마인드로직 베이즈 프로덕트 리드예요.' }
+  ? { ...OG_IMAGE, url: abs('/og-ko.png'), alt: UI.ko.v2.claim }
   : OG_IMAGE);
 /** Each piece's own share image (public/og/, made by scripts/og.mjs): its title on the site's paper. A piece not
  *  translated yet uses the English card on /ko/ too. */
@@ -56,7 +56,7 @@ const graph = (...nodes: object[]) => ({ '@context': 'https://schema.org', '@gra
 
 // Each page's node is in its own language (Korean pages live under /ko/); the people and companies are shared.
 export const homeLd = (posts: Piece[], lang: Lang = 'en') => graph({
-  '@type': 'ProfilePage', '@id': abs(loc('/#page', lang)), url: abs(loc('/', lang)), name: UI[lang].name, description: siteDescription(lang),
+  '@type': 'ProfilePage', '@id': abs(loc('/#page', lang)), url: abs(loc('/', lang)), name: UI[lang].name, description: UI[lang].v2.homeDesc,
   inLanguage: lang, isPartOf: { '@id': ID.site }, mainEntity: { '@id': ID.sean }, about: { '@id': ID.sean },
   hasPart: posts.filter((p) => isPublished(p.en)).map((p) => ({ '@id': abs(loc(`/writing/${p.id}/#article`, lang)) })),
 }, baze);

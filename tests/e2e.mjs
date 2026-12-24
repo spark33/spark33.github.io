@@ -4,7 +4,7 @@
 // PART=a or PART=b runs half the suite (the full run is ~35 minutes); PART unset runs everything.
 // Site v2 replaced the rail, the moonrise, the dark theme, hover cards, living titles, the greeting line and the jobs
 // table. Their checks became checks of what replaced them: the nav and footer, one white paper, the hand marks, the
-// lens and the whiteboard, the writing rows, /writing/ and /about/.
+// whiteboard, the writing rows, /writing/ and /about/. The picture viewer replaced the lens on 2026-12-24.
 import puppeteer from 'puppeteer-core';
 const B = 'http://localhost:4321', H = process.env.H, PART = process.env.PART || 'all';
 const A_PART = ['layout', 'widths', 'post', 'cls', 'styles', 'nav', 'paper', 'copy', 'touch', 'mock', 'reduced', 'firstvisit', 'gate'];
@@ -94,13 +94,13 @@ if (run('post')) {
   ok('post: no TL;DR on the page (the dek says it)', !(await p.$('.post .tldr')));
   ok('post: no breadcrumb, rail or % read (the nav says where you are)', await p.evaluate(() => !document.querySelector('.crumbs,.rail,#pct') && !/% read/.test(document.body.textContent)));
   await p.close();
-  // the title is the page's claim at display size, at most four lines; the dek is the lead on column 4
+  // the title is at title size (48 at 1440), at most three lines; the dek is the lead on column 4
   for (const w of [1440, 1920]) for (const path of ['/writing/palette/', '/ko/writing/palette/', '/writing/the-sheet/']) {
     const p = await mk({ w, h: 900 });
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate((colLeft) => { const cl = eval(colLeft); const h = document.querySelector('.post h1'), d = document.querySelector('.post .dek'), lh = parseFloat(getComputedStyle(h).lineHeight);
       return { fs: parseFloat(getComputedStyle(h).fontSize), lines: Math.round(h.getBoundingClientRect().height / lh), h1L: Math.round(h.getBoundingClientRect().left - cl(1)), dekL: Math.round(d.getBoundingClientRect().left - cl(4)) }; }, colLeft.toString());
-    ok(`post ${w} ${path}: the title is the claim at display size (≤ 4 lines) on column 1, the dek on column 4`, r.fs >= 90 && r.lines <= 4 && Math.abs(r.h1L) <= 6 && Math.abs(r.dekL) <= 1, JSON.stringify(r));
+    ok(`post ${w} ${path}: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4`, Math.abs(r.fs - 48) < .1 && r.lines <= 3 && Math.abs(r.h1L) <= 6 && Math.abs(r.dekL) <= 1, JSON.stringify(r));
     await p.close();
   }
   // wide screens: the glance card on column 9 beside the dek, the facts line under the dek, margin notes in the margin (10-12)
@@ -256,7 +256,7 @@ if (run('nav')) { phase = 'nav';
   ok('nav home→case', p.url().endsWith('/work/baze/') && await alive());
   ok('case: the nav marks Work', await p.$eval('.snav [aria-current="page"]', (a) => a.getAttribute('href')) === '/work/baze/');
   await p.goBack(); await sleep(900);
-  ok('browser Back → home, content matches', new URL(p.url()).pathname === '/' && !!(await p.$('.lensfig')) && await alive());
+  ok('browser Back → home, content matches', new URL(p.url()).pathname === '/' && !!(await p.$('.page-head .expand a.zoom')) && await alive());
   await p.goForward(); await sleep(900);
   ok('browser Forward → case, content matches', !!(await p.$('.case h1')) && await alive());
   await p.evaluate(() => document.querySelector('.case .argued a').click()); await sleep(900);
@@ -324,7 +324,7 @@ if (run('copy')) { phase = 'copy';
   }
   ok('keyboard: the skip link comes first', /^A\.skip/.test(seen[0]), seen[0]);
   ok('keyboard: every stop shows a focus ring', seen.every((s) => s.endsWith('ring') && !s.endsWith('NORING')), seen.join(' > '));
-  ok('keyboard: the lens is a stop', seen.some((s) => s.startsWith('DIV#lens')), seen.join(' > '));
+  ok('keyboard: the picture that opens at full size is a stop', seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
   // Enter on a writing row opens the piece
   await p.evaluate(() => document.querySelector('#writing .rows a').focus()); await sleep(200);
   await p.keyboard.press('Enter'); await sleep(1000);
@@ -347,11 +347,17 @@ if (run('touch')) { phase = 'touch';
   await p.evaluate(() => document.querySelector('.doors').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
   const sb = await (await p.$('.doors .spk')).boundingBox(); await p.touchscreen.tap(sb.x + 10, sb.y + 10); await sleep(1700);
   ok('touch: sparkle opens its popover + hint', await p.evaluate(() => !document.querySelector('.doors .pop').hidden && !!document.querySelector('.doors .hint')));
-  // the lens by touch: a tap goes one layer deeper
-  await p.goto(B + '/', { waitUntil: 'networkidle0' });
-  const lb = await (await p.$('#lens')).boundingBox(); const l0 = await p.$eval('.lensfig .stage', (s) => s.dataset.layer);
-  await p.touchscreen.tap(lb.x + lb.width / 2, lb.y + lb.height / 2); await sleep(500);
-  ok('touch: a tap on the lens goes one layer deeper', (await p.$eval('.lensfig .stage', (s) => s.dataset.layer)) === String((+l0 + 1) % 4), l0);
+  // a tap opens the picture at full size: twice as wide as the screen, starting at its left edge, and it pans; Close is a 44px target
+  for (const path of ['/', '/ko/', '/work/baze/', '/writing/the-sheet/']) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    await p.evaluate(() => document.querySelector('main a.zoom').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
+    const zb = await (await p.$('main a.zoom')).boundingBox(); await p.touchscreen.tap(zb.x + zb.width / 2, zb.y + zb.height / 2); await sleep(500);
+    const v = await p.evaluate(() => { const d = document.querySelector('dialog.viewer'); if (!d?.open) return null; const sc = d.querySelector('.vscroll'), im = d.querySelector('img').getBoundingClientRect(), c = d.querySelector('.vclose').getBoundingClientRect(), l0 = sc.scrollLeft; sc.scrollLeft = 200;
+      return { w: Math.round(im.width), left: Math.round(im.left), l0, panned: sc.scrollLeft, side: d.scrollWidth <= innerWidth + 1, close: [Math.round(c.width), Math.round(c.height)], on: c.right <= innerWidth && c.top >= 0 }; });
+    ok(`touch ${path}: a tap opens the picture at twice the screen's width, from its left edge, and it pans`, !!v && v.w > 390 && v.w <= 780 && v.left >= 0 && v.l0 === 0 && v.panned === 200 && v.side && v.close.every((x) => x >= 44) && v.on, JSON.stringify(v));
+    const cb = await (await p.$('.viewer .vclose')).boundingBox(); await p.touchscreen.tap(cb.x + cb.width / 2, cb.y + cb.height / 2); await sleep(300);
+    ok(`touch ${path}: Close closes it`, await p.evaluate(() => !document.querySelector('dialog.viewer').open && !document.documentElement.classList.contains('viewing')));
+  }
   await p.close();
 }
 
@@ -394,9 +400,12 @@ if (run('mock')) { phase = 'mock';
 // ── 9. reduced motion: every mark and sequence shows its end state; things still work
 if (run('reduced')) { phase = 'reduced';
   const p = await mk({ reduced: true, intro: true });
+  await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(300);
+  const sh = await p.evaluate(() => { const ms = [...document.querySelectorAll('.mk[data-mark]')], as = [...document.querySelectorAll('[data-arrow-to]')]; return { marks: ms.length, drawn: ms.filter((m) => m.querySelector(':scope > svg.mark:not(.pending) path')?.getAttribute('d')).length, notes: as.length, arrows: document.querySelectorAll('svg.arrows > svg.mark:not(.pending)').length }; });
+  ok('reduced motion: a piece shows all its marks and arrows drawn', sh.marks === 3 && sh.drawn === 3 && sh.notes === 2 && sh.arrows === 2, JSON.stringify(sh));
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  const r = await p.evaluate(() => ({ still: document.documentElement.classList.contains('still'), pending: document.querySelectorAll('svg.mark.pending, .mark.pending').length, marks: document.querySelectorAll('.mk > svg.mark').length, armed: !!document.querySelector('.wb.armed'), asks: [...document.querySelectorAll('.wb .ask')].map((a) => getComputedStyle(a).opacity) }));
-  ok('reduced motion: the marks show drawn, the whiteboard shows its end state', r.still && r.pending === 0 && r.marks >= 2 && !r.armed && r.asks.every((o) => o === '1'), JSON.stringify(r));
+  const r = await p.evaluate(() => ({ still: document.documentElement.classList.contains('still'), pending: document.querySelectorAll('svg.mark.pending, .mark.pending').length, marks: document.querySelectorAll('.mk > svg.mark').length, arrows: document.querySelectorAll('svg.arrows > svg.mark').length, armed: !!document.querySelector('.wb.armed'), asks: [...document.querySelectorAll('.wb .ask')].map((a) => getComputedStyle(a).opacity) }));
+  ok('reduced motion: the marks show drawn, the whiteboard shows its end state', r.still && r.pending === 0 && r.marks === 1 && r.arrows === 4 && !r.armed && r.asks.every((o) => o === '1'), JSON.stringify(r));
   await p.evaluate(() => document.querySelector('#work a[href="/work/baze/"]').click()); await sleep(600);
   ok('reduced motion: navigation works', p.url().endsWith('/work/baze/'));
   await p.evaluate(() => document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(800);
@@ -411,8 +420,19 @@ if (run('firstvisit')) { phase = 'firstvisit';
   const st = await p.evaluate(() => ({ cls: document.documentElement.className, loader: !!document.querySelector('.loader'), vis: getComputedStyle(document.querySelector('h1')).opacity }));
   ok('first visit: no moonrise, the claim is there at once', !/intro/.test(st.cls) && !st.loader && st.vis === '1', JSON.stringify(st));
   await sleep(1500);
-  const u = await p.evaluate(() => { const s = document.querySelector('#claim .mk > svg.mark'); return s ? s.getAttribute('class') : null; });
-  ok('first visit: the claim\'s marker underline draws once it is on screen', !!u && /mark--underline/.test(u) && /w-marker/.test(u) && !/pending/.test(u), u);
+  ok('first visit: the first screen has no hand marks (the hello is words only)', await p.evaluate(() => !document.querySelector('.page-head .mk, .page-head [data-arrow-to]')));
+  // marks and arrows wait until they're on screen, then draw once (the old name on Baze is in the first screen; the-sheet's come on the way down)
+  { const s = await mk({ intro: true });
+    for (const path of ['/work/baze/', '/writing/the-sheet/']) {
+      await s.goto(B + path, { waitUntil: 'networkidle0' }); await sleep(900);
+      const sel = '.mk[data-mark]:not([data-seq]), [data-arrow-to]:not([data-seq])';
+      const state = () => s.evaluate((q) => { return [...document.querySelectorAll(q)].map((h) => { const b = h.getBoundingClientRect(), m = h.matches('[data-arrow-to]') ? h.closest('.mk-layer').querySelector('svg.arrows > svg') : h.querySelector(':scope > svg.mark'); return { on: b.top >= 0 && b.bottom <= innerHeight * .9, below: b.top > innerHeight, cls: m?.getAttribute('class') || '' }; }); }, sel);
+      const a = await state();
+      await s.evaluate(async (q) => { for (const h of document.querySelectorAll(q)) { h.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 700)); } }, sel);
+      const z = await state();
+      ok(`first visit ${path}: marks below the fold wait, and each draws once it is on screen`, a.length === (path === '/work/baze/' ? 2 : 5) && a.some((x) => x.below) && a.filter((x) => x.below).every((x) => /pending/.test(x.cls)) && a.filter((x) => x.on).every((x) => /draw/.test(x.cls)) && z.every((x) => /\bdraw\b/.test(x.cls) && !/pending/.test(x.cls)), JSON.stringify({ a, z }));
+    }
+    await s.close(); }
   // the whiteboard plays when it comes into view, finished by ~1.2s
   await p.evaluate(() => document.querySelector('.wb').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(1700);
   const wb = await p.evaluate(() => ({ asks: [...document.querySelectorAll('.wb .ask')].map((a) => getComputedStyle(a).opacity), circle: document.querySelector('.wb .answer .mk > svg.mark')?.getAttribute('class'), arrows: document.querySelectorAll('.wb svg.arrows path').length }));
@@ -482,12 +502,13 @@ if (run('ko')) { phase = 'ko';
       lang: document.documentElement.lang,
       alt: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang + ' ' + new URL(l.href).pathname),
       hangul: /[가-힣]/.test(document.querySelector('main').textContent),
-      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
+      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto, .zoom') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
       sw: document.querySelector('a.langto')?.getAttribute('href'),
       nav: [...document.querySelectorAll('.snav .links a, .snav .action')].map((a) => a.textContent).join(' '),
       font: document.fonts.check('400 20px "Pretendard Variable"', '가'),
     }));
     ok(`ko ${path}: lang=ko, Korean text, hreflang en+ko`, m.lang === 'ko' && m.hangul && m.alt.includes('ko ' + path) && m.alt.includes('en ' + path.slice(3)), JSON.stringify(m));
+    ok(`ko ${path}: a fresh visit starts at the top`, (await p.evaluate(() => scrollY)) === 0);
     ok(`ko ${path}: every internal link stays in Korean`, m.leak.length === 0, m.leak.join(' '));
     ok(`ko ${path}: English goes to the same page in English; the nav is Korean`, m.sw === path.slice(3) && m.nav === '작업 글 소개 이메일', `${m.sw} ${m.nav}`);
     ok(`ko ${path}: Pretendard (Hangul) loaded`, m.font);
@@ -522,43 +543,89 @@ if (run('ko')) { phase = 'ko';
   await ph.close(); await p.close();
 }
 
-// ── 14. the home: the claim and the hand (one marker per screen, the pen for the rest), the lens, the whiteboard,
+// ── 14. the home: the hello, the real screen that opens at full size, the whiteboard (the one marker),
 // the writing rows and the short About, in both languages, desktop and phone
 if (run('home')) { phase = 'home';
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h, mobile });
     await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(500);
     const r = await p.evaluate((colLeft) => { const cl = eval(colLeft); const q = (s) => document.querySelector(s), R = (s) => q(s).getBoundingClientRect(); const h1 = q('#claim'), lh = parseFloat(getComputedStyle(h1).lineHeight);
-      const first = [...document.querySelectorAll('.mk[data-weight="marker"]')].filter((m) => { const b = m.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; }).length;
-      const arrow = q('.page-head svg.arrows path')?.getAttribute('d') || '', lens = R('#lens'), hn = R('.hnote');
-      return { lines: Math.round(R('#claim').height / lh), fs: parseFloat(getComputedStyle(h1).fontSize), markers1: first, pen: getComputedStyle(q('.hnote')).fontWeight, under: q('#claim .mk > svg.mark')?.getAttribute('class') || '',
-        arrow: arrow.length > 10, lens: { w: Math.round(R('.lensfig .window').width), ui: q('.lensfig img.ui').naturalWidth, alt: q('.lensfig img.ui').alt.length, layer: q('.lensfig .stage').dataset.layer },
+      const marks = [...document.querySelectorAll('.mk[data-mark], [data-arrow-to]')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0; }).length;
+      const z = q('.page-head a.zoom'), im = z.querySelector('img');
+      return { text: h1.textContent, lines: Math.round(R('#claim').height / lh), fs: parseFloat(getComputedStyle(h1).fontSize), leadFs: parseFloat(getComputedStyle(q('.page-head .lead p')).fontSize), marks,
+        pic: { w: Math.round(im.getBoundingClientRect().width), col: Math.round((innerWidth > 767 ? cl(9) + (cl(9) - cl(5)) - 24 : innerWidth - cl(1)) - cl(1)), n: im.naturalWidth, alt: im.alt.length, href: z.getAttribute('href'), top: Math.round(im.getBoundingClientRect().top), name: z.textContent.trim() },
+        title: document.title, desc: q('meta[name=description]').content, og: q('meta[property="og:title"]').content, ogd: q('meta[property="og:description"]').content,
         leadL: Math.round(R('.page-head .lead').left - (innerWidth > 767 ? cl(4) : cl(1))), rows: document.querySelectorAll('#writing .rows > li').length, places: document.querySelectorAll('#about .cv > li').length,
         asks: document.querySelectorAll('.wb .ask').length, circle: q('.wb .answer .mk > svg.mark')?.getAttribute('class') || '', email: R('.snav .action').bottom < innerHeight }; }, colLeft.toString());
     const tag = `${w} ${L || 'en'}`;
-    ok(`home ${tag}: the claim is the h1 at display size, ${mobile && L ? '≤ 3' : '≤ 2'} lines, with one marker underline`, r.lines <= (mobile && L ? 3 : 2) && r.fs >= (mobile ? 28 : 90) && /mark--underline/.test(r.under) && /w-marker/.test(r.under), JSON.stringify(r));
-    ok(`home ${tag}: one marker moment in the first screen, the note in the pen (400) with its arrow to the lens`, r.markers1 === 1 && r.pen === '400' && r.arrow, JSON.stringify(r));
-    ok(`home ${tag}: the lens on Baze's real model picker (the Spec layer by default), the lead on its edge`, r.lens.ui === 1658 && r.lens.alt > 40 && r.lens.layer === '1' && r.lens.w > 300 && Math.abs(r.leadL) <= 1, JSON.stringify(r));
+    ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${mobile ? 34 : 64}), ${mobile ? '≤ 5' : '≤ 2'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 2) && Math.abs(r.fs - (mobile ? 33.93 : 63.94)) < .2, JSON.stringify(r));
+    ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
+    ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen, a named link to the full-size file`, r.pic.n === 1658 && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
+    ok(`home ${tag}: title, description and share text match the hello`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트 리드/.test(r.title) && /^안녕하세요/.test(r.desc) : /I lead product for Baze/.test(r.title) && /^Hi, I’m Sean/.test(r.desc)), JSON.stringify([r.title, r.desc]));
     ok(`home ${tag}: the whiteboard (three asks, one marker circle), five writing rows, four places, Email in the first screen`, r.asks === 3 && /mark--circle/.test(r.circle) && /w-marker/.test(r.circle) && r.rows === 5 && r.places === 4 && r.email, JSON.stringify(r));
+    const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
+    ok(`home ${tag}: the Super Agent screen loads when you reach it, in the page's language`, sa.n === 1056 && sa.h > 150 && sa.src.endsWith(L ? '-ko.webp' : '-en.webp'), JSON.stringify(sa));
+    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     if (!mobile) await p.screenshot({ path: `../out/shots/home-${L ? 'ko' : 'en'}-${w}-first.png` });
     await p.close();
   }
-  // the lens: a press goes one layer deeper (and round), the buttons pick a layer, arrow keys move it, the note's arrow follows
+  // h1 sizes: display (64) is the home's; every other page's h1 is title size (48), and so is the footer's email
   { const p = await mk();
-    await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600);
-    const st = () => p.evaluate(() => ({ layer: document.querySelector('.lensfig .stage').dataset.layer, x: getComputedStyle(document.querySelector('.lensfig .stage')).getPropertyValue('--x'), pressed: [...document.querySelectorAll('.lensfig .layers button')].map((b) => b.getAttribute('aria-pressed')).join(), arrow: document.querySelector('.page-head svg.arrows path')?.getAttribute('d'), label: document.querySelector('#lens').getAttribute('aria-label') }));
-    const s0 = await st();
-    const lb = await (await p.$('#lens')).boundingBox(); await p.mouse.click(lb.x + lb.width / 2, lb.y + lb.height / 2); await sleep(400);
-    const s1 = await st();
-    ok('lens: a press goes one layer deeper, and the label says which', s0.layer === '1' && s1.layer === '2' && s1.pressed === 'false,false,true,false' && /code/.test(s1.label), JSON.stringify({ s0, s1 }));
-    await p.click('.lensfig .layers button[data-l="0"]'); await sleep(300);
-    ok('lens: the layer buttons pick a layer', (await st()).layer === '0');
-    await p.focus('#lens'); const a0 = (await st()).arrow; await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await sleep(300);
-    const s2 = await st();
-    ok('lens: arrow keys move it, and the note\'s arrow follows', !!s2.x && s2.arrow !== a0, JSON.stringify({ x: s2.x }));
-    await p.keyboard.press('Enter'); await sleep(300);
-    ok('lens: Enter goes one layer deeper', (await st()).layer === '1');
+    for (const L of ['', '/ko']) for (const path of ['/writing/', '/about/', '/work/baze/', '/writing/the-sheet/', '/writing/attention/']) {
+      await p.goto(B + L + path, { waitUntil: 'networkidle0' });
+      const z = await p.evaluate(() => ['h1', '.site-foot .mail'].map((s) => Math.round(parseFloat(getComputedStyle(document.querySelector(s)).fontSize) * 10) / 10));
+      ok(`sizes ${L}${path}: the h1 and the footer's email are 48 at 1440`, z.every((x) => Math.abs(x - 48) < .1), z.join('/'));
+    }
     await p.close(); }
+  // the viewer: a click or Enter opens the picture at full size in a dialog with its caption; the page behind doesn't scroll;
+  // Esc, Close and a click beside the picture close it, and focus goes back to the figure. Pointing at the picture moves nothing.
+  for (const [path, sel] of [['/', '.page-head a.zoom'], ['/ko/', '.page-head a.zoom'], ['/work/baze/', '.case a.zoom'], ['/writing/the-sheet/', '.prose a.zoom'], ['/ko/writing/the-sheet/', '.pbody > .lead a.zoom']]) {
+    const p = await mk(); const ko = path.startsWith('/ko/');
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(900);
+    const box = () => p.$eval(sel, (e) => { const r = (x) => { const b = x.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map((v) => Math.round(v * 10) / 10).join(); }; const im = e.querySelector('img'), cs = getComputedStyle(im); return [r(e), r(im), r(e.closest('figure').querySelector('figcaption')), cs.transform, cs.scale, cs.filter, cs.opacity, cs.boxShadow].join('|'); });
+    const b0 = await box(); await p.hover(sel); await sleep(500);
+    ok(`viewer ${path}: pointing at the picture moves and changes nothing (zoom-in cursor)`, (await box()) === b0 && (await p.$eval(sel, (e) => getComputedStyle(e).cursor)) === 'zoom-in', b0);
+    const st = () => p.evaluate((s) => { const d = document.querySelector('dialog.viewer'), i = d?.querySelector('img'), a = document.querySelector(s); return { open: !!d?.open, w: i ? Math.round(i.getBoundingClientRect().width) : 0, nat: i?.naturalWidth || 0, src: i ? new URL(i.src).pathname : '', want: a.getAttribute('href'), cap: d?.querySelector('.vcap').textContent || '', close: d?.querySelector('.vclose').textContent || '', name: (d?.getAttribute('aria-label') || '') === d?.querySelector('.vcap').textContent, focus: d?.open ? document.activeElement === d.querySelector('.vclose') : document.activeElement === a, lock: getComputedStyle(document.documentElement).overflow, y: scrollY }; }, sel);
+    const y0 = await p.evaluate(() => scrollY);
+    await p.click(sel); await sleep(400);
+    const o = await st();
+    ok(`viewer ${path}: a click opens the full-size picture with its caption, named, on Close, in the page's language`, o.open && o.src === o.want && o.nat > 0 && o.w >= Math.min(o.nat, 1300) - 1 && o.cap.length > 20 && o.name && o.focus && o.lock === 'hidden' && o.close === (ko ? '닫기' : 'Close'), JSON.stringify(o));
+    await p.keyboard.press('Escape'); await sleep(300);
+    const c1 = await st(); ok(`viewer ${path}: Esc closes it; focus returns to the picture and the page hasn't moved`, !c1.open && c1.focus && c1.lock !== 'hidden' && c1.y === y0, JSON.stringify(c1));
+    await p.keyboard.press('Enter'); await sleep(400); const o2 = await st(); await p.keyboard.press('Enter'); await sleep(300); const c2 = await st();
+    ok(`viewer ${path}: Enter opens it, Enter on Close closes it`, o2.open && !c2.open && c2.focus, JSON.stringify([o2.open, c2]));
+    await p.click(sel); await sleep(400); await p.mouse.click(8, 450); await sleep(300); const c3 = await st();
+    ok(`viewer ${path}: a click beside the picture closes it`, !c3.open && c3.focus, JSON.stringify(c3));
+    const mod = await p.evaluate((s) => { let kept = null; const f = (e) => { kept = !e.defaultPrevented; e.preventDefault(); }; addEventListener('click', f); document.querySelector(s).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true })); removeEventListener('click', f); return { kept, open: !!document.querySelector('dialog.viewer')?.open }; }, sel);
+    ok(`viewer ${path}: a Ctrl-click is left to the browser (new tab)`, mod.kept === true && !mod.open, JSON.stringify(mod));
+    if (path === '/') { // after a page change the next page's own viewer works; leaving with it open leaves nothing behind
+      await p.evaluate(() => document.querySelector('.snav .links a[href="/work/baze/"]').click()); await sleep(1500);
+      ok('viewer: gone after a page change', await p.evaluate(() => !document.querySelector('dialog.viewer') && location.pathname === '/work/baze/'));
+      await p.evaluate(() => document.querySelector('.case a.zoom').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(400);
+      await p.click('.case a.zoom'); await sleep(400);
+      ok('viewer: works on the next page', await p.evaluate(() => !!document.querySelector('dialog.viewer')?.open && document.querySelectorAll('dialog.viewer').length === 1));
+      await p.goBack(); await sleep(1500);
+      ok('viewer: Back with the viewer open leaves no dialog or scroll lock behind', await p.evaluate(() => !document.querySelector('dialog.viewer') && !document.documentElement.classList.contains('viewing')), p.url());
+    }
+    await p.close();
+  }
+  // Sean's hand on the case study and the-sheet: notes in the margin (above the picture on phones and on the lead picture), never
+  // on the picture; their arrows drawn; the old name struck; the options that lost struck and the grid circled once
+  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [360, 800, true], [320, 640, true]]) for (const L of ['', '/ko']) for (const [path, n] of [['/work/baze/', 1], ['/writing/the-sheet/', 2]]) {
+    const p = await mk({ w, h, mobile });
+    await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(500);
+    const r = await p.evaluate(() => { const q = (s) => [...document.querySelectorAll(s)], bx = (e) => e.getBoundingClientRect();
+      return { sw: document.documentElement.scrollWidth, notes: q('.mnote').map((m) => { const t = bx(m.querySelector('span')), im = bx(m.parentElement.querySelector('img')), pa = m.parentElement.querySelector('svg.arrows path'), ab = pa ? bx(pa) : null, up = m.closest('.essay-block, .prose, .lead'), cap = m.closest('figure').previousElementSibling, pb = cap ? bx(cap) : null;
+          return { words: m.textContent.trim(), on: t.right > im.left + 1 && t.left < im.right - 1 && t.bottom > im.top + 1 && t.top < im.bottom - 1, left: Math.round(t.left), right: Math.round(t.right), clearOfText: !pb || !(t.top < pb.bottom && t.bottom > pb.top && t.left < pb.right && t.right > pb.left), arrow: ab ? Math.round(Math.max(ab.width, ab.height)) : 0, above: t.bottom <= im.top, arrowIn: ab ? Math.round(ab.bottom - im.top) : 0 }; }),
+        strikes: q('.mk[data-mark="strike"] > svg.mark').length, circles: q('.hlist .mk[data-mark="circle"] > svg.mark').length, hlist: q('.hlist').map((e) => Math.round(Math.max(...[...e.children].map((c) => bx(c).right)))) }; });
+    const tag = `hand ${w} ${L}${path}`;
+    ok(`${tag}: ${n} note${n > 1 ? 's' : ''}, off the picture and the text, inside the page, each with its arrow`, r.notes.length === n && r.notes.every((x) => !x.on && x.clearOfText && x.left >= 0 && x.right <= w && x.arrow > 12 && x.words.length > 4) && r.sw <= w, JSON.stringify(r));
+    if (mobile && n === 1) ok(`${tag}: on a phone the two screens stack, each as wide as the text`, await p.evaluate(() => { const [a, b] = [...document.querySelectorAll('.shot.two img')].map((i) => i.getBoundingClientRect()); return b.top >= a.bottom && a.width >= innerWidth - 41; }));
+    if (mobile) ok(`${tag}: on a phone the note is above the picture and its arrow stops at the frame`, r.notes.every((x) => x.above && x.arrowIn <= 0), JSON.stringify(r.notes));
+    ok(`${tag}: ${n === 1 ? 'the old name is struck out' : 'the two options are struck and the grid circled'}`, n === 1 ? r.strikes === 1 && r.circles === 0 : r.strikes === 2 && r.circles === 1 && r.hlist.every((x) => x <= w), JSON.stringify(r));
+    await p.close();
+  }
   // the writing index and About
   for (const L of ['', '/ko']) {
     const p = await mk();
@@ -615,6 +682,8 @@ if (run('screens')) { phase = 'screens';
       return { n: imgs.length, loaded: imgs.every((i) => i.complete && i.naturalWidth > 0), srcs: imgs.map((i) => i.getAttribute('src')), c1: Math.round(cl(1)), c4: Math.round(cl(4)), c9: Math.round(cl(9)), h1: L('.case h1'), h2: L('.case .essay-block h2'), lead: L('.case .lead'), p: L('.case .col-body p.measure'), fig: L('.case .col-body .fig'), glance: L('.case .glance'), tw: document.querySelectorAll('.case .towrite').length };
     }, colLeft.toString());
     const film = await p.evaluate(() => { const v = document.querySelector('.case video.film'); return { controls: v.controls, poster: !!v.poster, label: (v.getAttribute('aria-label') || '').length, src: v.getAttribute('src') }; });
+    const fp = await p.evaluate(() => { scrollTo(0, 0); const f = document.querySelector('.page-head .headfig'), v = f?.querySelector('video').getBoundingClientRect(), g = document.querySelector('.page-head .glance').getBoundingClientRect(); return f ? { top: Math.round(v.top), left: Math.round(v.left), right: Math.round(v.right), g: Math.round(g.left), n: document.querySelectorAll('.case video.film').length } : null; });
+    ok(`screens ${lang || '/'}: the film sits in the head, in the first screen, beside the glance card`, !!fp && fp.top < 900 && Math.abs(fp.left - cs.c1) <= 1 && fp.right <= fp.g && fp.n === 1, JSON.stringify(fp));
     ok(`screens ${lang || '/'}: the case study shows Baze's film with its controls and poster`, film.controls && film.poster && film.label > 40 && /film\.mp4$/.test(film.src), JSON.stringify(film));
     ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));

@@ -1,12 +1,12 @@
 ---
-// Home (site v2, 2026-12-21, from prototypes/seanpark-site/index.html). One idea: the sans makes the claim and Sean's
-// hand reacts; under it a real Baze screen the lens peels from interface to spec, code and system. Then Work (the
+// Home (site v2, 2026-12-21, from prototypes/seanpark-site/index.html). One idea (2026-12-22): Sean says hi in the
+// first person, then a real Baze screen, shown big (a click opens it at full size). Then Work (the
 // whiteboard: many asks, one answer; Baze; Super Agent), the writing as rows, a short About, and the footer field.
-// Hand: one marker moment per screen (the underline under the claim, the circle on the answer), the pen for the rest.
+// Hand: it only marks what was decided: the circle on the whiteboard's answer (marker), the asks and the figure note (pen).
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
 import Base from '../layouts/Base.astro';
-import Lens from '../components/Lens.astro';
+import Zoom from '../components/Zoom.astro';
 import WritingRows from '../components/WritingRows.astro';
 import { LINKS, forLang } from '../data/site';
 import { homeLd } from '../lib/seo';
@@ -22,13 +22,15 @@ const ko = lang === 'ko';
 const tones = ['product', 'design', 'eng'] as const, tilts = ['-3deg', '2deg', '-1.5deg'], bends = ['1', '-1', '-1'];
 const places = [...EXPERIENCE, EDUCATION];
 ---
-<Base lang={lang} page="home" type="profile" title={v.homeTitle} jsonLd={homeLd(posts, lang)}>
-  {/* the claim, the lead, and the lens on a real Baze screen */}
-  <section class="wrap grid page-head mk-layer" aria-labelledby="claim">
-    <h1 class="t-display" id="claim">{v.claim[0]}<span class="mk" data-mark="underline" data-weight="marker" data-seed={ko ? 12 : 11}>{v.claim[1]}</span>{v.claim[2]}</h1>
+<Base lang={lang} page="home" type="profile" title={v.homeTitle} description={v.homeDesc} jsonLd={homeLd(posts, lang)}>
+  {/* the hello, the lead, and a real Baze screen, big (click for full size) */}
+  <section class="wrap grid page-head" aria-labelledby="claim">
+    <h1 class="t-display" id="claim">{v.claim}</h1>
     <div class="lead t-h2-plain"><p>{v.lead}</p></div>
-    <p class="hnote t-pen"><span data-arrow-to="#lens" data-from="left" data-at="top" data-bend=".5" data-from-phone="bottom" data-at-phone="top" data-seed={ko ? 14 : 13}>{v.hnote}</span></p>
-    <Lens lang={lang} hero />
+    <figure class="fig expand">
+      <Zoom src="/work/baze/picker.webp" width={1658} height={960} alt={v.picker.alt} lang={lang} eager corner={28} />
+      <figcaption>{v.picker.cap} <a class="link" href={LINKS.baze}>{v.picker.try}</a></figcaption>
+    </figure>
   </section>
 
   {/* work: many asks, one answer, then what it became */}
@@ -63,7 +65,7 @@ const places = [...EXPERIENCE, EDUCATION];
 
     <div class="grid block figrow mk-layer">
       <figure class="fig">
-        <div class="figbox"><img src={`/work/baze/one-ask-${lang}.webp`} width="1056" height="740" loading="lazy" decoding="async" alt={v.ask.alt} />
+        <div class="figbox"><img src={`/work/baze/one-ask-${lang}.webp`} width="1056" height="740" loading="lazy" decoding="async" alt={v.ask.alt} style="--cx:2.65%;--cy:3.78%" />
           <span class="target" id="ask-target" style="left:26%;top:9%;width:48%;height:17%" aria-hidden="true"></span></div>
         <figcaption>{v.ask.cap}</figcaption>
       </figure>

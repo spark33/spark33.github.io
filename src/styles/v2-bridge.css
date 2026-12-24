@@ -39,12 +39,12 @@ html[data-theme]{ --bg:var(--ground); --fg:var(--ink); --soft:var(--muted); --fa
   --tint:rgba(17,17,17,.04); --flash:rgba(17,17,17,.1); --vid:none; }
 html:root{ --font:var(--sans); --rail:0px; --top:var(--s8);
   --t-xs:var(--fs-small); --t-sm:var(--fs-small); --t-md:var(--fs-body); --t-lg:var(--fs-body);
-  --t-xl:var(--fs-h2); --t-2xl:var(--fs-h2); --t-3xl:var(--fs-display); --t-4xl:var(--fs-display);
+  --t-xl:var(--fs-h2); --t-2xl:var(--fs-h2); --t-3xl:var(--fs-title); --t-4xl:var(--fs-title);
   --lh-solid:1; --lh-heading:var(--lh-h2); --lh-ui:1.5; --lh-read:var(--lh-body);
   --r-sm:var(--r-control); --r-md:var(--r-figure); --r-lg:var(--r-figure);
   /* the old centring gutter (lab pages): the v2 content edge */
   --gut:max(var(--m), (100vw - var(--maxw)) / 2 + var(--m)); }
-:lang(ko){ --lh-display:1.05; --lh-read:1.7; }
+:lang(ko){ --lh-read:1.7; }
 html{ background:var(--ground); color:var(--ink); scrollbar-color:auto; }
 ::selection{ background:var(--spec); color:var(--spec-on); }
 
@@ -62,13 +62,12 @@ header.wrap{ position:relative; z-index:2; }
 [data-page=home] #work{ margin-top:var(--gap-section); }
 .skip{ min-height:44px; display:inline-flex; align-items:center; }
 .site-foot .mail{ overflow-wrap:anywhere; }
-@media (max-width:767px){ .site-foot .mail{ font-size:var(--fs-display); } }
 
 /* ---- 3a. a piece of writing: the claim, its dek on column 4, the glance card on column 9; prose on column 4 with
    its section headings on column 1 beside the section's first lines, figures across columns 4-12, margin notes on 10-12 ---- */
 .post{ max-width:none; padding:0; }
 [data-page=post] :is(.post, .keep){ margin-left:0; max-width:none; }
-.essay-head .ptitle{ width:auto; max-width:16em; cursor:auto; }
+.essay-head .ptitle{ width:auto; max-width:20em; cursor:auto; }
 .essay-head .dek{ color:var(--ink); font-size:inherit; line-height:inherit; margin:0; max-width:none; text-wrap:pretty; }
 .essay-head .pside{ float:none; width:auto; margin:var(--gap-in) 0 0; }
 .essay-head .pside .meta{ margin-top:0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
@@ -85,6 +84,18 @@ header.wrap{ position:relative; z-index:2; }
 .pbody{ margin-top:var(--gap-block); align-items:start; }
 .pbody > .lead{ grid-column:1 / -1; margin:0 0 var(--gap-block); }
 .pbody > .lead figure{ width:auto; margin:0; }
+/* a note on the lead picture: the picture is as wide as the page, so there is no margin beside it. The note sits above the
+   frame at every width, as it does on phones, and its arrow stops on the frame's top edge */
+.pbody > .lead .figbox.mk-layer:has(> .mnote){ margin-top:calc(var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); }
+.pbody > .lead .mnote{ top:auto; bottom:calc(100% + var(--s6)); left:0; right:0; translate:none; width:auto; text-align:left; }
+@media (min-width:768px){ .pbody > .lead .mnote{ left:calc((100% + var(--gutter)) / 4); } }   /* on column 4, so its arrow has room to reach back */
+/* small phones: 360 keeps a note on one line, 320 gives it two; the options that lost go above the one that won */
+@media (max-width:389px){
+  .mnote{ padding-right:0; }
+  .hlist{ grid-template-columns:repeat(2, max-content); }
+  .hlist .chose{ grid-column:1 / -1; grid-row:3; justify-self:start; margin:var(--s4) 0 0 var(--s4); }
+}
+@media (max-width:359px){ :is(.figbox, .pbody > .lead .figbox).mk-layer:has(> .mnote){ margin-top:calc(2 * var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); } }
 .pbody > .lead :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .pbody > .lead figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
 /* the prose shares the page's columns (subgrid; no size containment here, which would turn the subgrid off). --margin is
@@ -106,6 +117,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
 .prose :is(figure, p.slot, p:has(> img:only-child)){ margin-top:var(--gap-group); }
 .prose :is(figure, p.slot, p:has(> img:only-child)) + *{ margin-top:var(--gap-group); }
+.prose > .hlist{ margin-block:var(--gap-group) 0; }
 .prose h2 .anc{ left:auto; right:100%; margin-right:var(--s2); }
 .sn{ width:calc(var(--margin) - var(--gutter)); color:var(--muted); }
 .prose p.todo{ border-radius:var(--r-figure); border:1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); padding:var(--s5); }
@@ -157,10 +169,11 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3c. the case study (and any page with real screens): one hairline, the figure's own ---- */
 .fig .figbox :is(img, video){ border:0; }
+@media (max-width:767px){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .case .col-body > .argued{ color:var(--muted); }
 .case .mock{ border-radius:var(--r-figure); }
-/* the head's glance card runs well below the lead, so the first block starts a block gap under the head, not a group gap (.essay's 64 put TL;DR 68px under the card) */
+/* the head ends with the film and the glance card, so the first block starts a block gap under it, not a group gap */
 .case > .essay{ margin-top:var(--gap-block); }
 
 @media (pointer:coarse){

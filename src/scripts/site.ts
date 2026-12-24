@@ -1,5 +1,5 @@
 // Site-wide behaviour (site v2, 2026-12-21): page swaps (Astro's ClientRouter), tonight's moon in the nav and the
-// footer, copy buttons, and the other-language link that keeps your place. The hand marks, the lens and the whiteboard
+// footer, copy buttons, and the other-language link that keeps your place. The hand marks, the picture viewer and the whiteboard
 // live in hand.ts. The v1 rail, theme switch, moonrise and hover cards went with the old look; cardContent() stays for
 // the /lab/popovers/ page.
 export const T = { press: 150, move: 280, reveal: 420 };

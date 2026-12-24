@@ -1,11 +1,12 @@
 ---
-// The Baze case study (site v2, 2026-12-21, from prototypes/seanpark-site/work/baze.html): the name as the page's claim,
-// the blurb's first line as the lead, the glance card on column 9 (the one figure, then the facts); then TL;DR, the bet,
+// The Baze case study (site v2, 2026-12-21, from prototypes/seanpark-site/work/baze.html): the name (its old one struck
+// out in pen above it), the blurb's first line as the lead, the product film under it, the glance card on column 9; then TL;DR, the bet,
 // the call and the result as blocks, heading on column 1 and words on column 4, with the real screens across the body.
 // Copy Sean hasn't written yet (TL;DR, the bet, the call) shows as a To write slot with the note from src/data/site.ts.
 // Kept from the live site beyond the prototype: the Baze mock (the rename, performed) under the call, and the full result.
 import Base from '../layouts/Base.astro';
 import BazeMock from '../components/BazeMock.astro';
+import Zoom from '../components/Zoom.astro';
 import { LINKS, forLang, isPh } from '../data/site';
 import { caseLd } from '../lib/seo';
 import { getPosts } from '../lib/posts';
@@ -23,10 +24,10 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
 <Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}>
   <article class="case">
     <section class="wrap grid page-head essay-head" aria-labelledby="claim">
-      <h1 class="t-display" id="claim">{BAZE.title}</h1>
+      <h1 class="t-title" id="claim"><span class="rename t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="101">{v.wasNamed}</span></span>{BAZE.title}</h1>
       <div class="lead t-h2-plain"><p class="dek">{t.formerly} {lead}</p></div>
       <aside class="glance num" aria-label={v.glance}>
-        <p class="g-fig t-display">{v.caseFig[0]}</p>
+        <p class="g-fig t-title">{v.caseFig[0]}</p>
         <p class="g-cap t-small">{v.caseFig[1]}</p>
         <dl class="g-list t-small">
           <div><dt>{t.dl[0]}</dt><dd>{BAZE.role}</dd></div>
@@ -36,6 +37,8 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
           <div><dt>{t.dl[5]}</dt><dd><a class="link" href={LINKS.baze} target="_blank" rel="noopener">baze.co</a></dd></div>
         </dl>
       </aside>
+      {/* cut from Baze's own product film (1080p), every shot cropped above its burned-in subtitles */}
+      <figure class="fig headfig"><div class="figbox"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" controls muted playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]}></video></div><figcaption>{t.shot.film[0]}</figcaption></figure>
     </section>
 
     <section class="wrap sec essay">
@@ -46,15 +49,11 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
             {isPh(text)
               ? <div class="towrite" role="note"><p class="tw-label">{v.toWrite}{v.tw[k]}</p><p class="tw-what">{what(text)}</p></div>
               : <p class="measure">{text}</p>}
-            {k === 'tldr' && (
-              /* cut from Baze's own product film (1080p), every shot cropped above its burned-in subtitles */
-              <figure class="fig shot"><div class="figbox"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" controls muted playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]}></video></div><figcaption>{t.shot.film[0]}</figcaption></figure>
-            )}
             {k === 'bet' && related.length > 0 && <p class="argued measure" set:html={t.moreIn(relatedHtml)} />}
             {k === 'bet' && (
-              <figure class="fig shot two">
-                <div class="figbox"><img src={'/work/baze/one-request-' + lang + '.webp'} width="1056" height="740" alt={t.shot.oneRequest} loading="lazy" decoding="async" /></div>
-                <div class="figbox"><img src={'/work/baze/one-ask-' + lang + '.webp'} width="1056" height="740" alt={t.shot.oneAsk} loading="lazy" decoding="async" /></div>
+              <figure class="fig shot two expand">
+                <div class="figbox mk-layer"><p class="mnote t-pen" style="--at:42%" aria-hidden="true"><span data-arrow-to="#asks4" data-from="right" data-at="left" data-bend="-.6" data-from-phone="bottom" data-at-phone="top" data-seed="102">{v.asksNote}</span></p><Zoom src={'/work/baze/one-request-' + lang + '.webp'} width={1056} height={740} alt={t.shot.oneRequest} lang={lang} corner={28} /><span class="target" id="asks4" style="left:4.5%;top:15%;width:44%;height:54%" aria-hidden="true"></span></div>
+                <div class="figbox"><Zoom src={'/work/baze/one-ask-' + lang + '.webp'} width={1056} height={740} alt={t.shot.oneAsk} lang={lang} corner={28} /></div>
                 <figcaption>{t.shot.agent[0]}</figcaption>
               </figure>
             )}
@@ -67,7 +66,7 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
         <div class="col-body">
           <p class="measure">{BAZE.result}</p>
           <p class="t-small t-muted">{t.sources}</p>
-          <figure class="fig shot"><div class="figbox"><img src="/work/baze/decks.webp" width="1900" height="573" alt={t.shot.decks[1]} loading="lazy" decoding="async" /></div><figcaption>{t.shot.decks[0]}</figcaption></figure>
+          <figure class="fig shot expand"><div class="figbox"><Zoom src="/work/baze/decks.webp" width={1900} height={573} alt={t.shot.decks[1]} lang={lang} /></div><figcaption>{t.shot.decks[0]}</figcaption></figure>
         </div>
       </div>
       <div class="grid"><p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{t.theWriting}</a><a class="link" href={LINKS.baze}>baze.co</a></p></div>
