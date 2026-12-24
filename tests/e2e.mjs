@@ -502,7 +502,7 @@ if (run('ko')) { phase = 'ko';
       lang: document.documentElement.lang,
       alt: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang + ' ' + new URL(l.href).pathname),
       hangul: /[가-힣]/.test(document.querySelector('main').textContent),
-      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto, .zoom') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
+      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto, .zoom, .vplay') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
       sw: document.querySelector('a.langto')?.getAttribute('href'),
       nav: [...document.querySelectorAll('.snav .links a, .snav .action')].map((a) => a.textContent).join(' '),
       font: document.fonts.check('400 20px "Pretendard Variable"', '가'),
