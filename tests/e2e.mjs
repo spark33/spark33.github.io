@@ -1007,13 +1007,16 @@ if (run('travel')) { phase = 'travel';
 // ── the extra passes (2026-12-24): what the first look at the reels missed. Things that ran into each other, the 404 and the holding page
 if (run('passes')) { phase = 'passes';
   const open = async (path, w, h, mobile = false) => { const p = await mk({ w, h, mobile }); await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); return p; };
-  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) for (const L of ['', '/ko']) {
+  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) for (const L of ['', '/ko']) {
     const tag = `passes ${w} ${L || '/en'}`;
     let p = await open(L + '/writing/redesign-skill/', w, h, mobile);
     const cp = await p.evaluate(async () => { const pre = document.querySelector('.prose pre'), c = pre.querySelector('code'), b = pre.querySelector('.cp'), R = (e) => e.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(c);
-      const lines = [...rg.getClientRects()], o = { gap: R(b).left - Math.max(...lines.map((r) => r.right)), pre: pre.scrollWidth - pre.clientWidth, code: c.scrollWidth - c.clientWidth, h: R(pre).height, hit: parseFloat(getComputedStyle(b, '::after').height), stop: pre.tabIndex };
+      const lines = [...rg.getClientRects()], at = c.textContent.indexOf('--skill'), tw = document.createTreeWalker(c, 4); let n, whole = 0; while ((n = tw.nextNode())) { const k = n.data.indexOf('--skill'); if (k >= 0) { const q = document.createRange(); q.setStart(n, k); q.setEnd(n, k + 7); whole = new Set([...q.getClientRects()].map((x) => Math.round(x.top))).size; } }
+      const o = { flag: at < 0 ? 0 : whole, under: R(b).top - R(c).bottom, gap: R(b).left - Math.max(...lines.map((r) => r.right)), pre: pre.scrollWidth - pre.clientWidth, code: c.scrollWidth - c.clientWidth, h: R(pre).height, hit: parseFloat(getComputedStyle(b, '::after').height), stop: pre.tabIndex };
       b.click(); await new Promise((r) => setTimeout(r, 150)); return { ...o, grew: R(pre).height - o.h, wide: R(b).right - R(pre).right }; });
-    ok(`${tag}: Copy has its own column, the whole command shows, and "Copied" doesn't move it`, cp.gap >= 8 && cp.pre <= 0 && cp.code <= 0 && cp.hit >= 44 && cp.grew === 0 && cp.wide <= 0 && cp.stop === -1, JSON.stringify(cp));
+    ok(`${tag}: Copy has its own column, the whole command shows, and "Copied" doesn't move it`, (cp.gap >= 8 || cp.under >= 8) && (w < 360 || cp.flag === 1) && cp.pre <= 0 && cp.code <= 0 && cp.hit >= 44 && cp.grew === 0 && cp.wide <= 0 && cp.stop === -1, JSON.stringify(cp));
+    const cl = await p.evaluate(async () => { const c = document.querySelector('[data-copylink]'), r = c.nextElementSibling, x = () => r.getBoundingClientRect().left, was = x(), label = c.textContent; c.click(); await new Promise((q) => setTimeout(q, 150)); return { moved: x() - was, swapped: c.textContent !== label, said: c.textContent }; });
+    ok(`${tag}: "Copied" on Copy link leaves RSS where it is`, cl.swapped && (cl.said.includes('⌘') || Math.abs(cl.moved) < .5), JSON.stringify(cl));
     const px = await p.evaluate(() => [...document.querySelectorAll('.prose .px i span')].map((s) => { const r = document.createRange(); r.selectNodeContents(s); return Math.round(s.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom); }));
     ok(`${tag}: the header labels sit above their line`, px.length === 2 && px.every((n) => n >= 1), px.join());
     await p.close();
@@ -1027,7 +1030,7 @@ if (run('passes')) { phase = 'passes';
       const ends = li.filter((e, i) => arrow(e) && li[i + 1] && Math.abs(li[i + 1].getBoundingClientRect().top - e.getBoundingClientRect().top) > 4).length;
       const t = [...document.querySelectorAll('.prose .rules time')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size + (e.scrollWidth > e.clientWidth + 1 ? 10 : 0); });
       return { n: li.length, out: li.filter((e) => e.getBoundingClientRect().right > ol.right + 1).length, ends, t }; });
-    ok(`${tag}: the statuses keep their arrows between neighbours, and every date is on one line`, sh.n === 6 && sh.out === 0 && (w > 767 || sh.ends === 0) && sh.t.length > 0 && sh.t.every((n) => n === 1), JSON.stringify(sh));
+    ok(`${tag}: the statuses keep their arrows between neighbours, and every date is on one line`, sh.n === 6 && sh.out === 0 && sh.ends === 0 && sh.t.length > 0 && sh.t.every((n) => n === 1), JSON.stringify(sh));
     await p.close();
     p = await open(L + '/writing/sola/', w, h, mobile);
     const tm = await p.evaluate(() => [...document.querySelectorAll('.log li')].map((l) => Math.round(l.querySelector('time').getBoundingClientRect().top - l.querySelector('.who').getBoundingClientRect().top)));

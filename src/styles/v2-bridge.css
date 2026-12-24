@@ -236,6 +236,8 @@ header.wrap{ position:relative; z-index:2; }
 .prose pre code{ white-space:pre-wrap; overflow-wrap:anywhere; }
 .prose pre .cp{ position:relative; right:auto; top:auto; min-width:3.6em; text-align:right; }   /* room for "Copied", so the command doesn't rewrap */
 .prose pre .cp::after{ content:""; position:absolute; inset:50% 0 auto; height:44px; translate:0 -50%; }
+/* phones: Copy goes under the command, which then fits without breaking "--skill" in two */
+@media (max-width:767px){ .prose pre{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s3); } .prose pre .cp{ justify-self:start; text-align:left; } }
 /* the 104px header band is 21px tall at 1:5: its label sits inside it, above the line */
 .prose .px i span{ line-height:var(--lh-solid); }
 /* the CRRUD table scrolls in its own box (keyboard too), its caption stays put, and an edge shade says there is more that way.
@@ -245,7 +247,11 @@ header.wrap{ position:relative; z-index:2; }
   linear-gradient(to left, var(--bg) 30%, transparent) right / 40px 100% no-repeat local,
   linear-gradient(to right, color-mix(in srgb, var(--ink) 16%, transparent), transparent) left / 12px 100% no-repeat scroll,
   linear-gradient(to left, color-mix(in srgb, var(--ink) 16%, transparent), transparent) right / 12px 100% no-repeat scroll; }
-/* the statuses on a phone: two to a row like the lanes, an arrow only between neighbours */
+/* the statuses: three to a row on a tablet, two on a phone like the lanes, an arrow only between neighbours */
+@media (min-width:768px) and (max-width:1199px){
+  .prose .flow ol{ display:grid; grid-template-columns:repeat(3, 1fr); }
+  .prose .flow li:nth-child(3n)::after{ content:none; }
+}
 @media (max-width:767px){
   .prose .flow ol{ display:grid; grid-template-columns:1fr 1fr; }
   .prose .flow li:nth-child(even)::after{ content:none; }
