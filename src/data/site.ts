@@ -46,7 +46,7 @@ export const LINKS = {
   onieum: 'https://news.mtn.co.kr/news-detail/2026090316001994138',
 };
 
-// Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is the short version for the hover card.
+// Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is a shorter version (only /lab/ shows it).
 // `art` = public things you can open from that job, [label, url]; only where one exists (Deloitte was client work, so none).
 export const EXPERIENCE = [
   { company: 'Mindlogic', url: LINKS.mindlogic, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',

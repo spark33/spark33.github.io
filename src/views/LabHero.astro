@@ -4,6 +4,7 @@
 // page. Filmstrip: the candidate (FilmStrip.astro). The switch at the bottom right flips between
 // them, and #wall / #film in the address keeps the pick. Once Sean picks, the switch and this page go. Gated and
 // noindex like every page, and not in the sitemap or any list. EN /lab/hero/, KO /ko/lab/hero/.
+import '../styles/lab.css'; // first, so v2 wins where both speak
 import Base from '../layouts/Base.astro';
 import WorkReel from '../components/WorkReel.astro';
 import FilmStrip from '../components/FilmStrip.astro';

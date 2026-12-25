@@ -15,7 +15,6 @@ export const loc = (path: string, l: Lang) => (l === 'ko' ? '/ko' + path : path)
 /** The same page in the other language. */
 export const counterpart = (path: string) => loc(strip(path), other(langOf(path)));
 
-const ext = (label: string, href: string) => `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>`;
 
 export const UI = {
   en: {
@@ -48,7 +47,7 @@ export const UI = {
       'I came to Seoul to complete my military service, which I finished in 2026, and to spend more time with my extended family. I’m blessed to say I see my grandparents on both sides every month. My parents live in Jeju now: I visit them there, they visit me here, and I spend more time with them than I ever have in my life.',
       'Where I go next is still open.',
     ],
-    // the footer's question; its answer is the hover card (CLIENT.card.moon)
+    // not shown in v2; the answer is `moon` in src/scripts/lab-words.ts
     moonQ: 'Why a moon?',
     songs: 'I also write songs.',
     // case study
@@ -59,7 +58,7 @@ export const UI = {
     bet: 'The bet', call: 'The call', result: 'The result',
     moreIn: (links: string) => `More in ${links}.`, and: ' and ',
     figcap: 'The rename, performed: FactChat becomes Baze.',
-    // the line above the wall, linked to the case study, and the caption under it
+    // /lab/hero/: the line above the wall, linked to the case study, and the caption under it
     hero: ['Interfaces I’ve worked on: Baze, and MongoDB’s docs chatbot.', 'What I’m building now, and how it’s going'],
     // real screens, from baze.co (public/work/baze/)
     shot: {
@@ -202,71 +201,18 @@ export const UI = {
   },
 };
 
-// 으로 after a final consonant other than ㄹ, else 로 (Latin words take 로)
-const ro = (x: string) => { const j = /[가-힣]$/.test(x) ? (x.charCodeAt(x.length - 1) - 0xac00) % 28 : 0; return j && j !== 8 ? '으로' : '로'; };
 
-// What the browser scripts say: the rail, the footer, hover cards, copy buttons, living titles.
+// What the browser scripts say: tonight's moon, copy buttons, the picture viewer. (The lab's words are in src/scripts/lab-words.ts.)
 export const CLIENT = {
   en: {
-    locale: 'en-US',
     phases: ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'],
     copied: 'Copied', close: 'Close', pressC: 'Press ⌘C', copy: 'Copy', copyCode: 'Copy the code',
     copySection: 'Copy a link to this section', copySectionAria: (t: string) => `Copy a link to “${t}”`,
-    themeTo: (dark: boolean) => `Switch to ${dark ? 'dark' : 'light'} mode`,
-    copyX: (x: string) => `Copy ${x}`,
-    newTab: (host: string) => `${host} ↗`,
-    jump: 'Jump to this section', jumpTo: (x: string) => `Jump to ${x}`,
-    mins: (m: number) => `${m} min read`, readDone: 'You’ve read this', readPart: (pct: number, left: number) => `${pct}% read · ${left} min left`,
-    seoulNow: (t: string, st: string) => `It’s ${t} in Seoul, ${({ asleep: 'so I’m asleep. I’ll see it in the morning.', up: 'so I’m just up.', work: 'so I’m probably at work.', weekend: 'and it’s the weekend.', off: 'so I’m done with work.' } as Record<string, string>)[st]}`,
-    guess: ['summarize?', 'translate?', 'rewrite?', 'explain?', '…anything?'],
-    sola: (h: number, m: number) => `sola · 09:17 · next one in ${h}h ${m}m`,
-    hasMany: 'has many',
-    // living titles that show the work (src/lib/living.ts has the words that sit in the markup)
-    pal: ['2023 mint', 'FactChat blue', 'Baze coral'],
-    rsRead: (src: string) => `reading ${src}…`,
-    rsDraw: (n: number, p: number) => `drawing variant ${n} of 20 · page ${p} of 7`,
-    rsEnd: '20 variants, 7 pages, ~35 min, $22',
-    card: {
-      baze: (D: any) => `<p><b>Baze</b>, formerly FactChat. 80+ AI models and agents in one account. Built for universities, and open to anyone since October 2026, from ₩5,900 a month.</p>
-      <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">The case study →</a></p>`,
-      caseText: '<p><b>The Baze case study.</b> The bet, the hardest call, and the result.</p>',
-      mindlogic: (D: any) => `<p><b>Mindlogic</b>, Seoul, since 2019. It makes Baze, used by 750K people at 100+ universities, and Informe, the customer-service agent taking the call above. I lead product there.</p>
-      <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
-      email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
-      writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now. The moon fills as you read.</p>`,
-      moon: 'My Korean name is <span lang="ko">상현</span> (Sanghyun), and it sounds like <span lang="ko">상현달</span>, the Korean word for a half-moon. I’ve always tried to see both sides of every coin, and my story has always felt like one where my Korean and American sides sometimes clash and sometimes work together. So a moon felt like the right symbol to sit behind my portfolio.',
-      mongodbClip: 'Above: MongoDB’s docs chatbot in 2023, built on lg-chat.',
-    },
   },
   ko: {
-    locale: 'ko-KR',
     phases: ['삭', '초승달', '상현달', '차오르는 달', '보름달', '기우는 달', '하현달', '그믐달'],
     copied: '복사됨', close: '닫기', pressC: '⌘C를 누르세요', copy: '복사', copyCode: '코드 복사',
     copySection: '이 섹션의 링크 복사', copySectionAria: (t: string) => `“${t}” 섹션의 링크 복사`,
-    themeTo: (dark: boolean) => `${dark ? '다크' : '라이트'} 모드로 바꾸기`,
-    copyX: (x: string) => `${x} 복사`,
-    newTab: (host: string) => `${host} ↗`,
-    jump: '이 섹션으로 이동', jumpTo: (x: string) => `‘${x}’${ro(x)} 이동`,
-    mins: (m: number) => `읽는 데 ${m}분`, readDone: '다 읽은 글', readPart: (pct: number, left: number) => `${pct}% 읽음 · ${left}분 남음`,
-    seoulNow: (t: string, st: string) => `서울은 지금 ${t}, ${({ asleep: '자고 있을 시간이에요. 아침에 확인할게요.', up: '막 일어났을 시간이에요.', work: '일하고 있을 시간이에요.', weekend: '주말이에요.', off: '퇴근했을 시간이에요.' } as Record<string, string>)[st]}`,
-    guess: ['요약?', '번역?', '다듬기?', '설명?', '…뭐든지?'],
-    sola: (h: number, m: number) => `sola · 09:17 · 다음 메시지까지 ${h}시간 ${m}분`,
-    hasMany: '1 : N',
-    pal: ['2023년 민트', '팩트챗 파랑', '베이즈 코랄'],
-    rsRead: (src: string) => `${src} 읽는 중…`,
-    rsDraw: (n: number, p: number) => `시안 ${n}/20 그리는 중 · 페이지 ${p}/7`,
-    rsEnd: '7개 페이지에 시안 20개, 약 35분, 22달러',
-    card: {
-      baze: (D: any) => `<p><b>베이즈</b>(Baze, 구 팩트챗). 계정 하나로 AI 모델 80여 개와 에이전트를 쓸 수 있어요. 대학용으로 시작했고 2026년 10월부터는 누구나 쓸 수 있어요. 요금은 월 5,900원부터예요.</p>
-      <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">케이스 스터디 →</a></p>`,
-      caseText: '<p><b>베이즈 케이스 스터디.</b> 무엇에 걸었는지, 가장 어려웠던 결정, 그리고 결과.</p>',
-      mindlogic: (D: any) => `<p><b>마인드로직</b>. 2019년 서울에서 시작한 AI 회사예요. 대학 100곳 이상, 75만 명이 쓰는 베이즈와 위 영상에서 전화를 받는 고객 상담 에이전트 Informe를 만들어요. 저는 여기서 프로덕트 리드로 일해요.</p>
-      <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
-      email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
-      writing: (n: number) => `<p><b>글.</b> 모두 ${n}편, 아직은 전부 초고예요. 읽을수록 달이 차요.</p>`,
-      moon: '제 이름 상현은 반달을 뜻하는 상현달과 소리가 같아요. 저는 늘 어떤 일이든 양쪽을 다 보려고 했어요. 돌아보면 제가 걸어온 길도 제 안의 한국인과 미국인이 때로는 부딪히고 때로는 손을 잡는 이야기였어요. 그래서 이 포트폴리오의 상징으로 달이 잘 어울린다고 생각했어요.',
-      mongodbClip: '위 영상: lg-chat으로 만든 2023년 MongoDB 문서 챗봇.',
-    },
   },
 };
 export const client = (): typeof CLIENT.en => CLIENT[document.documentElement.lang === 'ko' ? 'ko' : 'en'];
