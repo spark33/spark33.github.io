@@ -1,0 +1,177 @@
+PASS tablet 768 /work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 768 /writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 768 /writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /ko/work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /ko/writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /ko/writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 768 /ko/writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /ko/writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /ko/writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 768 /ko/writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 768 /ko/writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 834 /writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 834 /writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /ko/work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /ko/writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /ko/writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 834 /ko/writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /ko/writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /ko/writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 834 /ko/writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 834 /ko/writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1023 /writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1023 /writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /ko/work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /ko/writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /ko/writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1023 /ko/writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /ko/writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /ko/writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1023 /ko/writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1023 /ko/writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1024 /writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1024 /writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1024 /ko/writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1024 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1024 /ko/writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1199 /writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1199 /writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/attention/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/the-sheet/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1199 /ko/writing/palette/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/redesign-skill/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/data-model/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS tablet 1199 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1199 /ko/writing/sola/: Keep reading sits above its line, on one line  {"one":true,"gap":24,"l":0}
+PASS no JS errors anywhere
+
+175 passing, 0 failing
