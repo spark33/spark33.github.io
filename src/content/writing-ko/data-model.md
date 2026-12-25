@@ -32,7 +32,9 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 
 스포티파이의 실제 스키마는 공개돼 있지 않으니 이건 내가 그린 제품 모델이지 그쪽 데이터베이스가 아니다.
 
-[Diagram: The drawing itself, before any grid. Spotify's nouns as boxes (User, Artist, Album, Track, Playlist, Device, Plan, Play) and the lines between them with the verb written on each: likes, follows, edits, has downloaded, is in, covers. No columns, types or keys. Your own drawing; hand-drawn is fine.]
+<figure class="model">
+<figcaption>상자에는 명사, 선에는 동사를 적었다. 점선은 스포티파이가 추론한 관계다.</figcaption>
+</figure>
 
 놓치기 쉬운 명사가 하나 있는데, 재생(Play)이다. 재생은 한 사람과 한 곡, 그리고 한 순간이다. 누가 재생 버튼을 누를 때마다 하나씩 생기는데 결국 이 모델에서 가장 값진 엔티티가 된다.
 

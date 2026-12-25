@@ -43,6 +43,11 @@ assembled from those two files; never edit a token there by hand, change the des
 10. **No last line of one word** in titles, leads, hand notes and the places. In those, no year and no word with two hyphens is cut across two lines
    (`.nowrap`, `Title.astro`).
 
+11. **A drawing of a model** (`src/lib/model.ts`, 2026-12-25) puts nouns in ink boxes and writes the verbs on the lines in the pen, because
+   the piece is about the lines. It shows only what the piece already names or rests on: every direct relationship in its grid, plus the
+   lines its text describes. The verbs are labels on one drawing, so they count as one hand moment (rule 4). An inferred line is dashed. One marker circle at most, on the noun the next sentence is about. Two layouts, never one
+   squeezed: wide from a 680px figure up, tall below it. Names stay at about 13px or more, and no line or verb touches another's box.
+
 ## The rail
 
 The rail is orientation. It says whose site this is, where you are, and how to reach Sean.

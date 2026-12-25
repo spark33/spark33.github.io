@@ -35,7 +35,9 @@ Every cell in that grid is a possible use case. Most will be boring or impossibl
 
 Spotify's schema isn't public, so this is my model of the product, not their database.
 
-[Diagram: The drawing itself, before any grid. Spotify's nouns as boxes (User, Artist, Album, Track, Playlist, Device, Plan, Play) and the lines between them with the verb written on each: likes, follows, edits, has downloaded, is in, covers. No columns, types or keys. Your own drawing; hand-drawn is fine.]
+<figure class="model">
+<figcaption>Nouns in boxes, verbs on the lines. The dashed line is one Spotify infers.</figcaption>
+</figure>
 
 The noun that's easy to miss is the Play. A play is a user, a track and a moment. Every press of the play button makes one, and it ends up the most valuable thing in the model.
 

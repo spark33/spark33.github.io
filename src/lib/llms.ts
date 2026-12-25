@@ -1,6 +1,7 @@
 // The site in plain text for AI answer engines (llms.txt, llms-full.txt, /writing/<slug>.md).
 // Same facts as the pages, stated plainly, so a model quoting Sean quotes them right.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { modelsAsText } from './model';
 import { UNDER_CONSTRUCTION, PERSON, EXPERIENCE, EDUCATION, BAZE, LINKS } from '../data/site';
 import { abs, isPublished, iso } from './seo';
 
@@ -26,7 +27,7 @@ export const postMd = (p: CollectionEntry<'writing'>) => [
   `> ${p.data.dek}`, '',
   `By ${PERSON.name} · ${p.data.lens}${p.data.published ? ' · ' + iso(p.data.published) : ''} · ${abs(`/writing/${p.id}/`)}`, '',
   p.data.tldr && !ph(p.data.tldr) ? `TL;DR: ${p.data.tldr}\n` : '',
-  (p.body ?? '').trim(), '',
+  modelsAsText((p.body ?? '').trim()), '',
 ].join('\n');
 
 export async function llmsTxt() {

@@ -248,6 +248,23 @@ header.wrap{ position:relative; z-index:2; }
   .wb .tone-design .t-pen > span{ background:var(--iface-chip); padding:0 .15em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 }
 
+/* data-model: nouns in boxes, verbs on the lines (drawn in src/lib/model.ts). Ink for what a thing is, the pen for what happens
+   between two of them, one marker circle. The text scales with the drawing, so the wide one runs only where its names stay at
+   13px or more; anything narrower gets the tall one, whose text is close to the page's own */
+.prose figure.model{ container-type:inline-size; }
+.model svg{ display:block; width:100%; height:auto; }
+.model svg.m-wide{ display:none; }
+.model svg.m-tall{ max-width:22em; }
+@container (min-width:680px){ .model svg.m-wide{ display:block; } .model svg.m-tall{ display:none; } }
+.model .lines path{ fill:none; stroke:var(--mark-note); stroke-width:var(--stroke-pen); stroke-linecap:round; stroke-linejoin:round; }
+.model .lines .inferred{ stroke-dasharray:5 6; }
+.model .nouns rect{ fill:var(--ground); stroke:var(--ink); stroke-width:1.5px; }
+.model .nouns text{ font-family:var(--sans); font-weight:var(--sans-w-strong); font-size:var(--fs-body); fill:var(--ink); text-anchor:middle; }
+/* a verb sits on its line, which opens for it */
+.model .verbs rect{ fill:var(--ground); }
+.model .verbs text{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:var(--fs-pen); fill:var(--mark-note); text-anchor:middle; }
+.model .ring{ fill:none; stroke:var(--mark-decision); stroke-width:var(--stroke-circle); stroke-linecap:round; }
+
 /* ---- 3g2. things inside a piece that ran into each other ---- */
 /* a command wraps and its Copy button has a column of its own (it sat on top of the text and hid the end of the line) */
 .prose pre{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:var(--s4); align-items:start; padding:var(--s4); }
