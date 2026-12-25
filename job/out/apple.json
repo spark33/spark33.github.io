@@ -1,0 +1,100 @@
+[
+ [
+  "A red status indicator () means that you need to p",
+  55.875,
+  428,
+  452.25,
+  50
+ ],
+ [
+  "A yellow status indicator () means that a process,",
+  55.875,
+  482.25,
+  452.25,
+  50
+ ],
+ [
+  "A green status indicator () means that the app is ",
+  55.875,
+  536.5,
+  452.25,
+  50
+ ],
+ [
+  " In Review\n\nApp Review is reviewing your app. You ",
+  35.875,
+  1783.515625,
+  590,
+  102
+ ],
+ [
+  " In Review",
+  36.875,
+  1796.515625,
+  148,
+  27
+ ],
+ [
+  " Ready for Distribution\n\nYour app has been accepte",
+  35.875,
+  3082.703125,
+  590,
+  190.59375
+ ],
+ [
+  " Ready for Distribution",
+  36.875,
+  3095.703125,
+  148,
+  52
+ ],
+ [
+  " Rejected\n\nYour app wasn't accepted. App Review no",
+  35.875,
+  3273.296875,
+  590,
+  177
+ ],
+ [
+  " Rejected",
+  36.875,
+  3286.296875,
+  148,
+  27
+ ],
+ [
+  " Metadata Rejected\n\nApp Review didn’t accept your ",
+  35.875,
+  3450.296875,
+  590,
+  152
+ ],
+ [
+  " Metadata Rejected",
+  36.875,
+  3463.296875,
+  148,
+  52
+ ],
+ [
+  " Developer Rejected\n\nYou removed your app from rev",
+  35.875,
+  3602.296875,
+  590,
+  102
+ ],
+ [
+  " Developer Rejected",
+  36.875,
+  3615.296875,
+  148,
+  52
+ ],
+ [
+  " In Review\n\nApp Review is reviewing your submissio",
+  35.875,
+  890.1875,
+  472.25,
+  135
+ ]
+]
