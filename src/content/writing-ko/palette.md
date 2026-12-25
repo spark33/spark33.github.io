@@ -28,12 +28,15 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 2025년 8월에는 팩트챗의 컴포넌트를 logician-ui라는 별도 라이브러리로 떼어 냈다. 마인드로직의 다른 제품도 쓸 수 있게 하려는 것이었다.[^1] 12월에는 Claude와 함께 새 팔레트를 만들었다. 골든 레이쇼(Golden Ratio) 팔레트다. 보라색 보조 색상을 포함한 색조 다섯 가지와 16단계 차가운 슬레이트가 있었고 모든 조합이 WCAG AA를 통과했다.[^2] 4월 회고에서 팀은 이제야 팩트챗이 일관돼 보인다고 했다.
 
-<div class="sws">
-<span class="sw" style="--c:#45EC88">#45EC88 · 2023년 민트</span>
-<span class="sw" style="--c:#343543">#343543 · 콘솔 어두운 배경</span>
-<span class="sw" style="--c:#1751D0">#1751D0 · 팩트챗 파랑</span>
-<span class="sw" style="--c:#9117D0">#9117D0 · 보라 보조 색상</span>
-</div>
+<figure class="paints">
+<ul role="list">
+<li style="--c:#45EC88"><b>2023년 민트</b> #45EC88</li>
+<li style="--c:#343543"><b>콘솔 배경색</b> #343543</li>
+<li style="--c:#1751D0"><b>팩트챗 파랑</b> #1751D0</li>
+<li style="--c:#9117D0"><b>보라 보조 색상</b> #9117D0</li>
+</ul>
+<figcaption>2023년 콘솔에서 2025년 팩트챗까지.</figcaption>
+</figure>
 
 <figure>
 <img src="/writing/palette/factchat-2026.jpg" alt="2026년 4월의 팩트챗 홈페이지. 흰 바탕에 큰 검은색 FactChat 워드마크와 파란 Contact 버튼이 있고 주위에 모델 로고들이 떠 있다" loading="lazy" width="1440" height="900">
@@ -64,17 +67,26 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 [Screenshot: The September 1 tries side by side: coral as the primary color, and the mock with no primary color at all.]
 
-10월 브랜드 가이드가 이걸 정리했는데 9월에 우리가 간 것보다 더 나갔다. 따뜻한 크림색과 검은색만 쓰고 앱 화면에는 청록도 민트도 그라데이션도 쓰지 않는다. 코랄은 두 단계이고 링크는 차분한 파란색이다. 코랄 위의 흰 전송 화살표는 WCAG가 아이콘에 요구하는 3:1에 못 미친다. 가이드는 흰색을 쓰라고 하지만 이 문제는 아직 결론이 나지 않았다.
+10월 브랜드 가이드가 이걸 정리했는데 9월에 우리가 간 것보다 더 나갔다. 따뜻한 크림색과 검은색만 쓰고 앱 화면에는 청록도 민트도 그라데이션도 쓰지 않는다. 코랄은 두 단계이고 링크는 차분한 파란색이다.
 
-[Screenshot: The send button on coral, two ways, with the ratios: white arrow 2.34:1, ink arrow 6.55:1.]
+<figure class="paints">
+<ul role="list">
+<li style="--c:#F5EDE0"><b>크림</b> #F5EDE0</li>
+<li style="--c:#252525"><b>잉크</b> #252525</li>
+<li style="--c:#FF8680"><b>코랄</b> #FF8680</li>
+<li style="--c:#DA483E"><b>진한 코랄</b> #DA483E</li>
+<li style="--c:#48607A"><b>링크</b> #48607A</li>
+</ul>
+<figcaption>10월 브랜드 가이드에 담긴 베이즈의 색.</figcaption>
+</figure>
 
-<div class="sws">
-<span class="sw" style="--c:#F5EDE0">#F5EDE0 · 크림</span>
-<span class="sw" style="--c:#252525">#252525 · 잉크</span>
-<span class="sw" style="--c:#FF8680">#FF8680 · 코랄</span>
-<span class="sw" style="--c:#DA483E">#DA483E · 진한 코랄</span>
-<span class="sw" style="--c:#48607A">#48607A · 링크</span>
-</div>
+코랄 위의 흰 전송 화살표는 WCAG가 아이콘에 요구하는 3:1에 못 미친다. 가이드는 흰색을 쓰라고 하지만 이 문제는 아직 결론이 나지 않았다.
+
+<figure class="sends" style="--c:#FF8680">
+<div class="send" style="--a:#FFFFFF"><p aria-hidden="true"><i></i><i></i></p><b>2.34:1</b> 흰 화살표, 3:1 미만</div>
+<div class="send" style="--a:#252525"><p aria-hidden="true"><i></i><i></i></p><b>6.55:1</b> 잉크 화살표, 3:1 이상</div>
+<figcaption>베이즈 코랄 위에 흰색과 잉크색 화살표를 크게, 그리고 24px로 놓았다. 비교하려고 그린 그림이고 캡처가 아니다.</figcaption>
+</figure>
 
 <figure>
 <img src="/writing/palette/baze-co.jpg" alt="2026년 10월의 baze.co. 크림색 바탕에 “80개의 AI, 하나의 베이스캠프”라는 제목과 채팅 입력창, 검은 마름모 도형이 있다" loading="lazy" width="1424" height="890">
