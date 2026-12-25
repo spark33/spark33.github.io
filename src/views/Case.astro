@@ -20,6 +20,7 @@ const related = (await getPosts(lang)).filter((p) => p.data.project === 'baze');
 const relatedHtml = related.map((p) => '<a class="link" href="' + loc('/writing/' + p.id + '/', lang) + '">' + p.data.title.replace(/[.。]$/, '') + '</a>').join(t.and);
 const lead = BAZE.blurb.split(/(?<=\.)\s/)[0].replace(/·/g, '\u2060·'); // a line never starts with the dot
 const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+const src = (u: string) => '<a class="link nowrap" href="' + u + '" target="_blank" rel="noopener">';
 const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', t.call, BAZE.call]] as const;
 ---
 <Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}
@@ -67,7 +68,7 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
         <h2 class="t-h2 col-head">{t.result}</h2>
         <div class="col-body">
           <p class="measure">{BAZE.result}</p>
-          <p class="t-small t-muted">{t.sources}</p>
+          <p class="t-small t-muted" set:html={t.sources(src(BAZE.releases[0]), src(BAZE.releases[1]))} />
           <figure class="fig shot expand"><div class="figbox"><Zoom src="/work/baze/decks.webp" width={1900} height={573} alt={t.shot.decks[1]} lang={lang} /></div><figcaption>{t.shot.decks[0]}</figcaption></figure>
         </div>
       </div>
