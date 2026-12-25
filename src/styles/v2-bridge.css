@@ -385,14 +385,17 @@ header.wrap{ position:relative; z-index:2; }
 .prose .day li:first-child::before{ border-radius:var(--r-figure) var(--r-figure) 0 0; }
 .prose .day li:last-child::before{ border-radius:0 0 var(--r-figure) var(--r-figure); }
 .prose .day b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); font-variant-numeric:tabular-nums lining-nums; }
-.prose .day li:last-child{ display:flex; flex-direction:column; justify-content:flex-end; }
+.prose .day li:last-child{ top:auto; bottom:0; display:flex; flex-direction:column; justify-content:flex-end; }
+.prose :is(.refs, .day) figcaption{ text-wrap:pretty; }
 @container (min-width:680px){
   .prose .day ol{ height:136px; }
   .prose .day ol::before{ inset:0 0 auto; width:auto; height:var(--s8); }
   .prose .day li{ inset:0 auto auto calc(var(--a) * 1%); width:max-content; max-width:35%; height:auto; min-height:0; padding:calc(var(--s8) + var(--s3)) 0 0; text-wrap:balance; }
   .prose .day li::before{ inset:0 auto auto 0; width:calc((var(--b) - var(--a)) * 1cqw); height:var(--s8); }
-  .prose .day li:last-child{ left:auto; right:0; display:block; text-align:right; }
-  .prose .day li:last-child::before{ left:auto; right:0; min-width:4px; }
+  .prose .day li:first-child::before{ border-radius:var(--r-figure) 0 0 var(--r-figure); }
+  .prose .day li:last-child{ inset:0 0 auto auto; display:block; text-align:right; }
+  .prose .day li:last-child::before{ left:auto; right:0; min-width:4px; border-radius:0 var(--r-figure) var(--r-figure) 0; }
+  .prose:lang(ko) .day ol{ height:115px; }   /* its labels are one line shorter */
 }
 
 /* case study: the result, counted. Ink is where it started, blue is what a year added, and each label sits under its own dots.

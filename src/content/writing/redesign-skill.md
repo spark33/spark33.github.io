@@ -77,7 +77,7 @@ Then it did the research properly, and this is the step I care about most. It wr
 <ul role="list">
 <li><img src="/writing/redesign-skill/github.webp" alt="Three rows of a GitHub repository list. Each name has the word Public beside it in a gray outline" loading="lazy" width="476" height="252"><p><b>GitHub</b> Visibility is a gray outline, never a color.</p></li>
 <li><img src="/writing/redesign-skill/spaces.webp" alt="Two cards on Hugging Face Spaces, one red and one blue. Both carry the same small Running chip" loading="lazy" width="476" height="252"><p><b>Hugging Face Spaces</b> The color belongs to the Space. Its status is a small chip.</p></li>
-<li><img src="/writing/redesign-skill/app-store.webp" alt="Apple’s help page: a red indicator means you need to act before the app distributes, a yellow one that a process is still happening, a green one that the app is ready for distribution" loading="lazy" width="476" height="252"><p><b>App Store Connect</b> Yellow is still happening. Red needs you.</p></li>
+<li><img src="/writing/redesign-skill/app-store.webp" alt="Apple’s help page: a red indicator means you need to act before the app distributes, a yellow one that a process is still happening, a green one that the app is ready for distribution" loading="lazy" width="476" height="252"><p><b>App Store Connect</b> Yellow means it’s still happening. Red means it needs you.</p></li>
 <li><img src="/writing/redesign-skill/polaris.webp" alt="Shopify’s status badges: Active and In stock in green, Scheduled and Low stock in orange, Archived and Out of stock in red" loading="lazy" width="476" height="252"><p><b>Shopify Polaris</b> The counter-example: every status here gets a color.</p></li>
 </ul>
 <figcaption>Four of the references, captured again for this piece in December 2026. App Store Connect needs a login, so that one is <a href="https://developer.apple.com/help/app-store-connect/reference/app-and-submission-statuses/">Apple’s help page</a>, and Polaris is <a href="https://shopify.dev/docs/api/app-home/polaris-web-components/feedback-and-status-indicators/badge">its badge guide</a>. YouTube Studio was read from <a href="https://support.google.com/youtube/answer/157177">its help page</a> too: visibility is a menu on the video’s own row.</figcaption>
@@ -111,7 +111,7 @@ On that first Tuesday, once the redesign was picked, little was left to decide. 
 <li style="--a:37.75;--b:73.73"><b>13:43 to 16:26</b> <span>Seven pull requests opened</span></li>
 <li style="--a:99.56;--b:100"><b>18:23 to 18:25</b> <span>All seven merged</span></li>
 </ol>
-<figcaption>That Tuesday, to scale: seven and a half hours from my message to the last merge.</figcaption>
+<figcaption>That Tuesday, to scale. My message to the last merge took seven and a half hours.</figcaption>
 </figure>
 
 Then people started using it, and about half of it changed within 48 hours.
