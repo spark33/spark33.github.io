@@ -1,7 +1,7 @@
 // The pieces of writing, in a language. The English files hold the order, project, specimen, stage and dates;
 // a Korean file (src/content/writing-ko/<same slug>.md) supplies the words. With no Korean file, the
 // Korean site shows the English piece (`fallback`, so the page can mark it lang="en").
-// Lists (home, keep reading, hover cards, the case study) only get essays and notes: an `idea` has no
+// Lists (home, the writing index, keep reading, the case study) only get essays and notes: an `idea` has no
 // body yet, so it's left off until it's written. Its page still builds (`all`) for the preview.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { UI, type Lang } from '../i18n';

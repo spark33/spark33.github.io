@@ -1,5 +1,5 @@
 // The hover cards of the first design (2026-10 to 2026-12), kept for /lab/popovers/ only. Nothing on the site loads this.
-import { client } from '../i18n';
+import { labWords as client } from './lab-words';
 import { moonPath } from '../lib/moon';
 import { slugOf } from './site';
 const data = () => JSON.parse(document.getElementById('site-data')!.textContent || '{}');

@@ -1,5 +1,5 @@
-// Token check (2026-11-23): the site's type, leading, spacing and radii come only from the tokens at the top of
-// src/styles/global.css and, since site v2, src/styles/v2.css (see DESIGN.md, "Tokens"). Run from the repo root: node tests/tokens.mjs. Exits 1 on any miss.
+// Token check (2026-11-23): the site's type, leading, spacing and radii come only from the tokens in src/styles/v2.css, the names
+// v2-bridge.css gives them, and the spacing at the top of global.css (see DESIGN.md, "Tokens"). Run from the repo root: node tests/tokens.mjs. Exits 1 on any miss.
 // Allowed raw values: em (sup, code, list markers scale with their text), 0, 1–3px optical nudges in spacing,
 // 50% radius for circles, pt inside @media print, and the token definitions themselves.
 import { readFileSync, readdirSync, statSync } from 'node:fs';

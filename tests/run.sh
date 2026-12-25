@@ -1,4 +1,4 @@
-# Offload job: copy the repo to <job>/site, copy this to <job>/run.sh, then `uv run python scripts/offload.py <job>` from the bot repo.
+# One CI job (Ubuntu with Chrome): run it with bash from an empty folder that holds the repo as ./site. Results land in ./out.
 # PART=a / PART=b runs half the e2e suite each (the full suite takes ~35 minutes); see tests/e2e.mjs.
 set -x
 mkdir -p out/shots

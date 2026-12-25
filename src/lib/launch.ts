@@ -4,7 +4,7 @@
 import { getCollection } from 'astro:content';
 import { UNDER_CONSTRUCTION, forLang, isPh } from '../data/site';
 import { listed } from './posts';
-import { UI, CLIENT } from '../i18n';
+import { UI } from '../i18n';
 
 const GAP = /\[Sean:|\[(?:Diagram|Screenshot|Video|Photo|Chart):|Placeholder:|작성 예정/;
 
@@ -24,7 +24,6 @@ export async function contentLeft(): Promise<string[]> {
     for (const k of ['tldr', 'bet', 'call', 'result'] as const) if (isPh(BAZE[k])) left.push(`Baze case study (${lang}): ${k}`);
     if (isPh(UI[lang].aboutPh)) left.push(`About (${lang}): how I work`);
     if (isPh(UI[lang].journey[0])) left.push(`About (${lang}): the cities, why Seoul, what's next`);
-    if (isPh(CLIENT[lang].card.moon)) left.push(`Footer (${lang}): why a moon`);
   }
   return left;
 }

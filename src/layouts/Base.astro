@@ -80,9 +80,9 @@ const [linkedin, github] = PERSON.sameAs;
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   {/* before first paint: ?still=1 or reduced motion shows every mark and sequence in its finished state */}
   <script is:inline>(function(){var d=document.documentElement;if(new URLSearchParams(location.search).has('still')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('still')})();</script>
-  {UNDER_CONSTRUCTION && (
+  {UNDER_CONSTRUCTION && !import.meta.env.DEV && (
     <>
-      {/* Preview gate: without Sean's key, every page sends you to /under-construction/. The resume (/resume/, /resume/pm/)
+      {/* Preview gate (built pages only, not `npm run dev`): without Sean's key, every page sends you to /under-construction/. The resume (/resume/, /resume/pm/)
           has its own layout without this, so a recruiter with the link can open it. */}
       <script is:inline define:vars={{ H: PREVIEW_HASH }}>
         (function(){var K='sp-preview',d=document.documentElement,q=new URLSearchParams(location.search).get('preview');

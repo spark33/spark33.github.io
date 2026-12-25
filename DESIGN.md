@@ -73,7 +73,7 @@ The site goes live only when everything on it is real (Sean: "I want all the rea
 ## Tokens (2026-11-23)
 
 Sean asked whether the site runs on a strict system. It didn't: there were 27 font sizes, 19 line heights, about 35 spacing values and 10 radii.
-Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run.sh`) fails on anything else.
+Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run.sh`) fails on anything else in the stylesheets written by hand, and on any other font size in `v2.css`.
 
 - **Type, color, fonts and the page's spacing** are the design system's, in `src/styles/v2.css` (`--fs-*`, `--lh-*`, `--ink`, `--link`, `--s1` to `--s13`, `--gap-*`).
 - **The parts inside a piece** (the prose and its figures, the demos, the Baze mock) were built on an earlier set of names. `src/styles/v2-bridge.css` points
@@ -88,7 +88,7 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run
 - **One summary, not three.** The dek is the summary. The TL;DR isn't shown on the page (it still goes to llms.txt and the JSON-LD abstract), because the dek, the TL;DR and the first paragraph said the same thing three times.
 - **The lead picture** is the piece's first picture (a figure with an image or a video), or the frontmatter's `lead:` (an image path in the piece) when the first one is a poor opener. It's moved up, never repeated. A piece without a picture has none, and a piece with a live demo opens with the demo instead.
 - **At a glance** (`glance`, `figure` and `links` in the frontmatter): the facts behind a piece. The piece's one number set big, what I built, my part, the team, how long it took, then the key links. Facts taken from the piece, never a summary of it (that's the dek's job). It's part of the header, before the prose or the demo.
-- **Asides go in the margin.** Sources, credits, side numbers and examples are footnotes (`[^1]`), which render as margin notes, so the text column carries only the argument. A note starts on the line that refers to it. Under 1200px there's no margin, and the number opens the note in place.
+- **Asides go in the margin.** Sources, credits, side numbers and examples are footnotes (`[^1]`), which render as margin notes, so the text column carries only the argument. A note's first baseline sits on the line that refers to it, and its paragraph holds it, so it never runs on beside the next block. A diagram's caption ends on the diagram's bottom edge. `tests/e2e.mjs` measures this. Under 1200px there's no margin, and the number opens the note in place.
 - **At most half text (2026-11-29).** Sean: the posts are "too text heavy"; "maximum 40~50% text". Measured as height on a 1440px screen: the header and prose against figures, demos and slots. A passage that describes something you could look at (a screen, a before and after, a sequence, a drawing) is cut and replaced by the visual. The argument stays as text.
 - **A visual that doesn't exist yet is a slot**, never a stand-in. In the markdown, a paragraph that starts with `[Screenshot:`, `[Video:`, `[Diagram:`, `[Photo:` or `[Chart:` and says what the real thing has to show. The preview draws it as an empty dashed 16:9 frame across the text and the margin (`src/lib/todo.mjs`, `.prose p.slot`). Sean supplies the material; the paragraph is then replaced by a `<figure>`. Slots count as gaps in `src/lib/launch.ts`, so the site can't go live with one left, and they don't count toward reading time.
 
@@ -101,7 +101,7 @@ pointing at it only underlines the title. `tests/e2e.mjs` checks that every row'
 
 What the first design had (October to December 2026) and v2 doesn't. The code is in the git history; `/lab/` keeps the pieces worth comparing.
 
-- **A fixed rail** beside the page with the section, the contents and the email. v2 puts the same three jobs in a nav and a footer.
+- **A fixed rail** beside the page with the section, the contents and the email. v2 has a nav and a footer on every page, and no contents list.
 - **Cream paper, a serif and one seal-red accent, with a dark theme.** v2 is ink on white, and the color is in the marks.
 - **Titles that acted out their claim** when you pointed at them, **hover cards** on links, and an opening animation of the moon. In v2 nothing moves on hover, and the page shows at once.
 - **A tilted wall of drifting screens** as the home page's picture. v2 shows one real screen, big enough to read.

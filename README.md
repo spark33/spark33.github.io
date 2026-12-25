@@ -1,6 +1,6 @@
 # seanpark.page
 
-Sean Park's portfolio: a home page, one case study, essays, an about page and a resume, in English and Korean.
+Sean Park's portfolio: a home page, one case study, essays, and an about page, in English and Korean, and a resume in English.
 Built with [Astro](https://astro.build) as static HTML. The only dependency is Astro; the behaviour is a few hundred lines of TypeScript.
 
 Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
@@ -18,7 +18,8 @@ npm run build    # writes dist/
 | `DESIGN.md` | The design rules, why each one is there, and what was tried and cut. Read it before changing how something looks |
 | `src/content/writing/`, `writing-ko/` | The essays, in Markdown. The frontmatter is checked in `src/content.config.ts` |
 | `src/data/site.ts`, `resume.ts` | The facts: jobs, links, the case study's copy, both versions of the resume |
-| `src/i18n.ts` | Every other word on the site, in both languages |
+| `src/i18n.ts` | The rest of the site's words, in both languages |
+| `src/components/` | The picture viewer, the writing rows, and the live demos inside pieces |
 | `src/views/` | One template per kind of page. `src/pages/` and `src/pages/ko/` only pass the language in |
 | `src/layouts/Base.astro` | The frame: head, preview gate, nav, footer |
 | `src/scripts/site.ts` | Page swaps, tonight's moon, copy buttons, switching language without losing your place |
@@ -39,18 +40,17 @@ Three stylesheets, in this order:
 
 ## Tests
 
-`tests/run.sh` builds the site the way the deploy does, then runs:
-
+- `node tests/tokens.mjs`: no font size outside the type scale anywhere, and no line height, spacing or radius outside it in the stylesheets written by hand
 - `tests/e2e.mjs`: the built site in Chrome, in both languages, from phone to desktop: overflow, layout shift, page swaps, keyboard and touch, reduced motion, the
   picture viewer, share cards, and whether each figure still says what its essay says
-- `tests/tokens.mjs`: no font size, line height, spacing or radius outside the token scale
 - `scripts/resume-pdf.sh`: each resume prints to one page with text that can be selected. The deploy runs this too
 
+`tests/run.sh` runs all three as one CI job: it expects the repo in `./site` on an Ubuntu runner with Chrome, installs Puppeteer, and builds with a throwaway preview key.
 `PART=layout,nav` runs only those groups of the e2e suite.
 
 ## The preview gate
 
-`UNDER_CONSTRUCTION` in `src/data/site.ts` sends every visitor to `/under-construction/`, except on the resume, `/resume/` and `/resume/pm/`, which open for
+On the built site, `UNDER_CONSTRUCTION` in `src/data/site.ts` sends every visitor to `/under-construction/`, except on the resume, `/resume/` and `/resume/pm/`, which open for
 anyone with the link. Open a page once with `?preview=<key>` and the browser remembers it; `?preview=off` forgets. Only the key's SHA-256 is in the repo.
 It's a curtain, not a lock: the built HTML is public.
 
