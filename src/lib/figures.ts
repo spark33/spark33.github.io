@@ -28,3 +28,14 @@ export const expand = (html: string, open: string) => html.replace(/<figure\b[^>
   const clean = tag.replace(/ data-(note|target|bend|seed)="[^"]*"/g, '');
   return (/ class="/.test(clean) ? clean.replace(/ class="/, ' class="expand ') : clean.replace('<figure', '<figure class="expand"')) + body;
 });
+
+// A recording at rest is its poster and one play button, not the browser's control bar over the bottom of the picture. The button is
+// a link to the file (like a picture's; without script it just opens), as big as the picture; src/scripts/hand.ts plays the
+// video in place and hands over to the browser's own controls. The Markdown keeps plain <video controls>. The video is hidden
+// from screen readers until it plays, because the button already says what it shows. (Not .play: that's the whiteboard's.)
+export const playLink = (src: string, name: string) =>
+  `<a class="vplay" href="${src}" role="button" data-astro-reload><span class="sr-only">${name}</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25.5 20.5v23L45 32z"/></svg></a>`;
+export const playable = (html: string, play: string) => html.replace(/<video\b((?:"[^"]*"|[^">])*)>([\s\S]*?)<\/video>/g, (all, attrs, inner) => {
+  const src = attr(all, 'src'), rest = attrs.replace(/ controls(="[^"]*")?(?=\s|$)/, '');
+  return src && rest !== attrs ? `<div class="figbox"><video${rest} aria-hidden="true">${inner}</video>${playLink(src, play + (attr(all, 'aria-label') || ''))}</div>` : all;
+});

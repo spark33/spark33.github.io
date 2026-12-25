@@ -502,7 +502,7 @@ if (run('ko')) { phase = 'ko';
       lang: document.documentElement.lang,
       alt: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang + ' ' + new URL(l.href).pathname),
       hangul: /[가-힣]/.test(document.querySelector('main').textContent),
-      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto, .zoom') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
+      leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto, .zoom, .vplay') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
       sw: document.querySelector('a.langto')?.getAttribute('href'),
       nav: [...document.querySelectorAll('.snav .links a, .snav .action')].map((a) => a.textContent).join(' '),
       font: document.fonts.check('400 20px "Pretendard Variable"', '가'),
@@ -684,7 +684,7 @@ if (run('screens')) { phase = 'screens';
     const film = await p.evaluate(() => { const v = document.querySelector('.case video.film'); return { controls: v.controls, poster: !!v.poster, label: (v.getAttribute('aria-label') || '').length, src: v.getAttribute('src') }; });
     const fp = await p.evaluate(() => { scrollTo(0, 0); const f = document.querySelector('.page-head .headfig'), v = f?.querySelector('video').getBoundingClientRect(), g = document.querySelector('.page-head .glance').getBoundingClientRect(); return f ? { top: Math.round(v.top), left: Math.round(v.left), right: Math.round(v.right), g: Math.round(g.left), n: document.querySelectorAll('.case video.film').length } : null; });
     ok(`screens ${lang || '/'}: the film sits in the head, in the first screen, beside the glance card`, !!fp && fp.top < 900 && Math.abs(fp.left - cs.c1) <= 1 && fp.right <= fp.g && fp.n === 1, JSON.stringify(fp));
-    ok(`screens ${lang || '/'}: the case study shows Baze's film with its controls and poster`, film.controls && film.poster && film.label > 40 && /film\.mp4$/.test(film.src), JSON.stringify(film));
+    ok(`screens ${lang || '/'}: the case study shows Baze's film as its poster, no control bar over it`, !film.controls && film.poster && film.label > 40 && /film\.mp4$/.test(film.src), JSON.stringify(film));
     ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
     ok(`screens ${lang || '/'}: copy still to be written shows as To write slots, never as invented text`, cs.tw <= 3, JSON.stringify(cs));
@@ -1059,6 +1059,37 @@ if (run('passes')) { phase = 'passes';
     await p.goto(B + '/under-construction/', { waitUntil: 'networkidle0' });
     const u = await p.evaluate(async () => { await document.fonts.ready; const c = getComputedStyle(document.body), h1 = document.querySelector('h1'), t = document.querySelector('main p'); return { bg: c.backgroundColor, host: document.fonts.check('600 40px "Host Grotesk"') && /Host Grotesk/.test(c.fontFamily), over: document.documentElement.scrollWidth - innerWidth, fs: parseFloat(getComputedStyle(h1).fontSize), left: Math.round(t.getBoundingClientRect().left - h1.getBoundingClientRect().left), tall: document.documentElement.scrollHeight - innerHeight, anim: document.getAnimations().length, theme: document.querySelector('meta[name=theme-color]')?.content }; });
     ok(`passes ${w}: the holding page wears the site's look, from this site only`, u.bg === 'rgb(255, 255, 255)' && u.host && u.over <= 0 && u.tall <= 0 && u.anim === 0 && u.theme === '#ffffff' && out.length === 0 && (w === 1440 ? Math.abs(u.fs - 48) < .1 : u.fs >= 26) && (w > 767 ? u.left > 100 : u.left === 0), JSON.stringify({ ...u, out }));
+    await p.close();
+  }
+}
+
+// ── recordings (2026-12-25): at rest a poster and one play button, no browser bar; a click or Enter plays it in place
+if (run('play')) { phase = 'play';
+  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) for (const L of ['', '/ko']) for (const path of ['/work/baze/', '/writing/the-sheet/']) {
+    const p = await mk({ w, h, mobile }), tag = `play ${w} ${L}${path}`;
+    await p.goto(B + L + path, { waitUntil: 'networkidle0' });
+    const state = () => p.evaluate(() => { const v = document.querySelector('main video[poster]:not(.vid)'), f = v.closest('figure'), a = f.querySelector('a.vplay'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); };
+      const s = a?.querySelector('svg').getBoundingClientRect(), b = v.getBoundingClientRect();
+      return { controls: v.controls, paused: v.paused, t: v.currentTime, video: r(v), link: a && r(a), name: a?.textContent || '', hush: v.getAttribute('aria-hidden'), href: a?.getAttribute('href') || '', off: s && Math.max(Math.abs(s.left + s.width / 2 - b.left - b.width / 2), Math.abs(s.top + s.height / 2 - b.top - b.height / 2)), disc: s?.width, focus: document.activeElement === v, cap: r(f.querySelector('figcaption')) }; });
+    await p.evaluate(() => document.querySelector('a.vplay').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
+    const a = await state();
+    ok(`${tag}: at rest it's the poster with one play button in the middle, as big as the picture, no browser bar`, !a.controls && a.paused && a.link?.join() === a.video.join() && a.off <= 1 && a.disc >= 44 && a.name.length > 40 && a.hush === 'true' && /\.mp4$/.test(a.href), JSON.stringify(a));
+    if (mobile) await p.tap('a.vplay'); else if (L) { await p.focus('a.vplay'); await p.keyboard.press(w === 768 ? 'Space' : 'Enter'); } else await p.click('a.vplay');
+    await p.waitForFunction(() => document.querySelector('main video[poster]:not(.vid)').currentTime > .1, { timeout: 8000 }).catch(() => {});
+    const z = await state();
+    ok(`${tag}: one ${mobile ? 'tap' : L ? 'key press' : 'click'} plays it in place with the browser's controls; nothing moves`, z.controls && !z.paused && z.t > .1 && !z.link && z.focus && z.hush === null && z.video.join() === a.video.join() && z.cap.join() === a.cap.join() && new URL(p.url()).pathname === L + path, JSON.stringify(z));
+    await p.close();
+  }
+}
+
+// the home's whiteboard keeps its box while it plays (its .play state shares the page with everything else)
+if (run('play')) { phase = 'play wb';
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const p = await mk({ w, h, mobile: w < 768 }); await p.goto(B + '/', { waitUntil: 'networkidle0' });
+    const box = () => p.evaluate(() => { const b = document.querySelector('.wb'), r = b.getBoundingClientRect(), n = b.nextElementSibling || b.parentElement.nextElementSibling; return { on: b.classList.contains('play') || b.classList.contains('done'), pos: getComputedStyle(b).position, at: [r.left, r.top + scrollY, r.width, r.height, n.getBoundingClientRect().top + scrollY].map(Math.round).join() }; });
+    const a = await box(); await p.evaluate(() => document.querySelector('.wb').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const during = []; for (let i = 0; i < 8; i++) { await sleep(60); during.push(await box()); } await sleep(1600); const z = await box();
+    ok(`play ${w}: the whiteboard plays without leaving its place`, during.some((x) => x.on) && [...during, z].every((x) => x.at === a.at && x.pos === 'relative'), JSON.stringify([a, during, z]));
     await p.close();
   }
 }
