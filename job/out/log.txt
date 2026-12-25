@@ -1,0 +1,35 @@
++ mkdir -p out/shots
++ R=https://github.com/spark33/spark33.github.io.git
++ git clone -q --depth 1 -b lab/20261225-mongodb-shown https://github.com/spark33/spark33.github.io.git after
++ wait
++ git clone -q --depth 1 -b main https://github.com/spark33/spark33.github.io.git before
++ git -C after rev-parse HEAD
++ git -C before rev-parse HEAD
+++ printf testkey
+++ sha256sum
+++ cut '-d ' -f1
++ export H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ for d in after before
++ for d in after before
++ sed -i 's/PREVIEW_HASH = '\''[0-9a-f]*'\''/PREVIEW_HASH = '\''98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489'\''/' after/src/data/site.ts
++ sed -i 's/PREVIEW_HASH = '\''[0-9a-f]*'\''/PREVIEW_HASH = '\''98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489'\''/' before/src/data/site.ts
++ wait
++ cd before
++ timeout 300 npm install --no-audit --no-fund
++ cd after
++ timeout 300 npm install --no-audit --no-fund
++ npx astro build
++ npx astro build
++ echo 'before build=0'
++ echo 'after build=0'
++ cd after/dist
++ python3 -m http.server 4321
++ cd before/dist
++ sleep 1
++ python3 -m http.server 4322
++ timeout 400 node shoot.mjs
++ mkdir keep
++ mv out/shots/chromium-en-1320.jpg out/shots/chromium-en-1440.jpg out/shots/chromium-ko-1440.jpg out/shots/firefox-en-1440.jpg out/shots/mid.jpg out/shots/open.jpg out/shots/phone.jpg out/shots/webkit-en-1440.jpg out/shots/compare.png keep/
++ rm -r out/shots
++ mv keep out/shots

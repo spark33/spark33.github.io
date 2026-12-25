@@ -1,0 +1,12 @@
+chromium-en-1440 {"y":980.046875,"height":1293.53125,"over":0}
+chromium-ko-1440 {"y":940.0625,"height":1306.109375,"over":0}
+before-en-1440 {"y":980.046875,"height":712.765625,"over":0}
+before-en-390 {"y":960.875,"height":1029.8125,"over":0}
+chromium-en-1320 {"y":975.5625,"height":1253,"over":0}
+chromium-en-1200 {"y":1004.671875,"height":1904.5625,"over":0}
+chromium-en-768 {"y":1024.25,"height":1981.078125,"over":0}
+chromium-en-390 {"y":960.875,"height":1948.15625,"over":0}
+chromium-ko-390 {"y":881.828125,"height":1944.8125,"over":0}
+webkit-en-1440 {"y":980.03125,"height":1293.53125,"over":0}
+webkit-en-390 {"y":960.859375,"height":1948.15625,"over":0}
+firefox-en-1440 {"y":980.0999755859375,"height":1293.5833740234375,"over":0}
