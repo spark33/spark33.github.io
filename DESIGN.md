@@ -51,8 +51,8 @@ assembled from those two files; never edit a token there by hand, change the des
    piece shows a contrast claim as the two pairs themselves (`.sends`), on the color, with the measured ratio under each. Neither draws a
    control the captures don't show.
 13. **A result is counted, not announced** (`.grown`, 2026-12-25): one dot for each thing, ink for where it started, blue for what was added,
-   the label under its own dots. No row of big numbers. Every figure in it is in a public release the page links to, the caption says what
-   a dot is, and a flattering base (six months after launch) is said out loud.
+   the label under its own dots. The one place blue is a data color. No row of big numbers. Every figure in it is in a public release the page
+   links to, in that release's own terms; the caption says what a dot and each color is, and that the base was the product's first year.
 
 ## The rail
 
