@@ -1,0 +1,250 @@
+0 <div id="preview-container"><s-badge id="subject">Fulfilled</s-badge></div>
+<script>
+  const syncProperties = [];
+  let subject = document.getElementById('subject');
+  let applyingState = false;
+  let lastHTML = null;
+  let lastMultiple = null;
+  // Block navigation, not the default behavior of checkboxes and switches.
+  const preventNavigation = (event) => {
+    if (event.composedPath().some((node) => node instanceof Element && node.matches('a[href],s-link[href],s-button[href],s-clickable-chip[href],s-clickable[href]'))) event.preventDefault();
+  };
+  document.addEventListener('click', preventNavigation, true);
+  document.addEventListener('auxclick', preventNavigation, true);
+  document.addEventListener('submit', (event) => event.preventDefault(), true);
+  const reportState = () => {
+    if (applyingState) return;
+    if (subject.localName === 's-choice-list') {
+      window.parent.postMessage({type: 'prop-playground-choices', values: [...subject.values]}, '*');
+    }
+    const values = {};
+    for (const name of syncProperties) {
+      const value = subject[name];
+      if (typeof value === 'string' || typeof value === 'boolean') values[name] = value;
+    }
+    if (syncProperties.length) window.parent.postMessage({type: 'prop-playground-change', values}, '*');
+  };
+  const stateEvents = ['input', 'change', 'viewchange', 'afterhide'];
+  for (const eventName of stateEvents) subject.addEventListener(eventName, reportState);
+  const reportFiles = (rejected = false) => {
+    con
+
+1 <div id="wrapper-element"><s-badge>Fulfilled</s-badge>
+<s-badge tone="info">Draft</s-badge>
+<s-badge tone="success">Active</s-badge>
+<s-badge tone="caution">Open</s-badge>
+<s-badge tone="warning">On hold</s-badge>
+<s-badge tone="critical">Action required</s-badge>
+</div>
+    <script>
+      (() => {
+        const safeHref = '#';
+        const linkSelector = 'a[href],s-link[href],s-button[href],s-clickable[href]';
+
+        function setSafeHref(node) {
+          if (!(node instanceof HTMLElement)) {
+            return;
+          }
+
+          if (node.getAttribute('href') === safeHref) {
+            return;
+          }
+
+          node.setAttribute('href', safeHref);
+        }
+
+        function neutralizeSubtree(root) {
+          if (!(root instanceof HTMLElement)) {
+            return;
+          }
+
+          if (root.matches(linkSelector)) {
+            setSafeHref(root);
+          }
+
+          root.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        function neutralizeLinks() {
+          document.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        function observeLateLinks() {
+          const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              if (
+                mutation.type === 'attributes' &&
+                mutation.target instanceof HTMLElement &&
+                mutation.target.matches(linkS
+
+2 <s-box padding="base" id="wrapper-element"><s-stack gap="base">
+  <!-- Product status -->
+  <s-stack direction="inline" gap="base">
+    <s-badge tone="success" icon="view">Active</s-badge>
+    <s-badge tone="warning" icon="clock">Scheduled</s-badge>
+    <s-badge tone="critical">Archived</s-badge>
+  </s-stack>
+
+  <!-- Inventory status -->
+  <s-stack direction="inline" gap="base">
+    <s-badge tone="success">In stock</s-badge>
+    <s-badge tone="warning" icon="alert-triangle">Low stock</s-badge>
+    <s-badge tone="critical">Out of stock</s-badge>
+  </s-stack>
+</s-stack>
+</s-box>
+    <script>
+      (() => {
+        const safeHref = '#';
+        const linkSelector = 'a[href],s-link[href],s-button[href],s-clickable[href]';
+
+        function setSafeHref(node) {
+          if (!(node instanceof HTMLElement)) {
+            return;
+          }
+
+          if (node.getAttribute('href') === safeHref) {
+            return;
+          }
+
+          node.setAttribute('href', safeHref);
+        }
+
+        function neutralizeSubtree(root) {
+          if (!(root instanceof HTMLElement)) {
+            return;
+          }
+
+          if (root.matches(linkSelector)) {
+            setSafeHref(root);
+          }
+
+          root.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        function neutralizeLinks() {
+          document.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        f
+
+3 <s-box padding="base" id="wrapper-element"><s-table>
+  <s-table-header-row>
+    <s-table-header>Order</s-table-header>
+    <s-table-header>Fulfillment</s-table-header>
+    <s-table-header>Payment</s-table-header>
+  </s-table-header-row>
+  <s-table-body>
+    <s-table-row>
+      <s-table-cell>#1001</s-table-cell>
+      <s-table-cell>
+        <s-badge tone="success">Fulfilled</s-badge>
+      </s-table-cell>
+      <s-table-cell>
+        <s-badge tone="success">Paid</s-badge>
+      </s-table-cell>
+    </s-table-row>
+  </s-table-body>
+</s-table>
+</s-box>
+    <script>
+      (() => {
+        const safeHref = '#';
+        const linkSelector = 'a[href],s-link[href],s-button[href],s-clickable[href]';
+
+        function setSafeHref(node) {
+          if (!(node instanceof HTMLElement)) {
+            return;
+          }
+
+          if (node.getAttribute('href') === safeHref) {
+            return;
+          }
+
+          node.setAttribute('href', safeHref);
+        }
+
+        function neutralizeSubtree(root) {
+          if (!(root instanceof HTMLElement)) {
+            return;
+          }
+
+          if (root.matches(linkSelector)) {
+            setSafeHref(root);
+          }
+
+          root.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        function neutralizeLinks() {
+          document.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        function observeLateLinks() {
+
+
+4 <s-box padding="base" id="wrapper-element"><s-stack direction="inline" gap="base">
+  <s-badge size="base">New</s-badge>
+  <s-badge size="large">Attention needed</s-badge>
+</s-stack>
+</s-box>
+    <script>
+      (() => {
+        const safeHref = '#';
+        const linkSelector = 'a[href],s-link[href],s-button[href],s-clickable[href]';
+
+        function setSafeHref(node) {
+          if (!(node instanceof HTMLElement)) {
+            return;
+          }
+
+          if (node.getAttribute('href') === safeHref) {
+            return;
+          }
+
+          node.setAttribute('href', safeHref);
+        }
+
+        function neutralizeSubtree(root) {
+          if (!(root instanceof HTMLElement)) {
+            return;
+          }
+
+          if (root.matches(linkSelector)) {
+            setSafeHref(root);
+          }
+
+          root.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        function neutralizeLinks() {
+          document.querySelectorAll(linkSelector).forEach((node) => {
+            setSafeHref(node);
+          });
+        }
+
+        function observeLateLinks() {
+          const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              if (
+                mutation.type === 'attributes' &&
+                mutation.target instanceof HTMLElement &&
+                mutation.target.matches(linkSelector)
+              ) {
+                setSafeHref(mutation.target);
+        
+

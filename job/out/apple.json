@@ -1,0 +1,406 @@
+{
+ "tr": [
+  [
+   "Status\n\nDescription\n\nEditable",
+   460,
+   665.40625,
+   759,
+   52,
+   "\n\t\t\t\t\t\t\t\t<th colspan=\"3\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Status</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t<th colspan=\"6\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Description</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t<t"
+  ],
+  [
+   "Prepare for Submission\n\nYou’ve created an app record in App Store Connect but are still preparing information for it.",
+   460,
+   717.40625,
+   759,
+   77,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Prepare for Submission</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t"
+  ],
+  [
+   "Ready for Review\n\nYou’ve entered all of the required metadata for your app and indicated that you intend to submit it fo",
+   460,
+   794.40625,
+   759,
+   331.84375,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Ready for Review</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>Yo"
+  ],
+  [
+   "Invalid Binary\n\nYou’ve submitted your app to App Review, but the build does not meet the current binary requirements. Yo",
+   460,
+   1126.25,
+   759,
+   152,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Invalid Binary</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>You’"
+  ],
+  [
+   "Waiting for Review\n\nYou’ve submitted a new app or updated version. Apple received your submission, but hasn’t started th",
+   460,
+   1278.25,
+   759,
+   272.03125,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Waiting for Review</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>"
+  ],
+  [
+   "In Review\n\nApp Review is reviewing your app. You can remove the build from review.",
+   460,
+   1550.28125,
+   759,
+   77,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> In Review</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>App Revie"
+  ],
+  [
+   "Accepted\n\nThis item has been accepted, but one or more items in your submission were rejected.\n\nThe app can only publish",
+   460,
+   1627.28125,
+   759,
+   215.59375,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Accepted</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>This item "
+  ],
+  [
+   "Waiting for Export Compliance\n\nYour CCATS file is in Apple’s export compliance review process.",
+   460,
+   1842.875,
+   759,
+   79,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Waiting for Export Compliance</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t"
+  ],
+  [
+   "Pending Developer Release\n\nYour app was accepted, but you still need to release it for distribution on the App Store.",
+   460,
+   1921.875,
+   759,
+   79,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Pending Developer Release</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t"
+  ],
+  [
+   "Processing for Distribution\n\nYour app is processing and will be ready for distribution within 24 hours.",
+   460,
+   2000.875,
+   759,
+   79,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Processing for Distribution</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t"
+  ],
+  [
+   "Pending Apple Release\n\nApple is holding your app version until the corresponding Apple operating system version releases",
+   460,
+   2079.875,
+   759,
+   265.59375,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Pending Apple Release</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t"
+  ],
+  [
+   "Pending App Transfer\n\nThe app transferor has initiated the app transfer, but the recipient hasn't yet accepted. The tran",
+   460,
+   2345.46875,
+   759,
+   152,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Pending App Transfer</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<"
+  ],
+  [
+   "Processing App Transfer\n\nThe recipient accepts the app transfer. You can't cancel or make changes to the app until the t",
+   460,
+   2497.46875,
+   759,
+   102,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Processing App Transfer</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t"
+  ],
+  [
+   "Ready for Distribution\n\nYour app has been accepted and is ready for distribution.\n\nTo distribute your app, your agreemen",
+   460,
+   2599.46875,
+   759,
+   165.59375,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-green-icon_2x.png\" alt=\"\"> Ready for Distribution</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t"
+  ],
+  [
+   "Rejected\n\nYour app wasn't accepted. App Review notifies App Store Connect users with the Admin, App manager, or Develope",
+   460,
+   2765.0625,
+   759,
+   127,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Rejected</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>Your app wasn"
+  ],
+  [
+   "Metadata Rejected\n\nApp Review didn’t accept your metadata. Read the message from App Review, edit the metadata to resolv",
+   460,
+   2892.0625,
+   759,
+   127,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Metadata Rejected</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>App "
+  ],
+  [
+   "Developer Rejected\n\nYou removed your app from review. When you’re ready, resubmit your build or submit a new build.",
+   460,
+   3019.0625,
+   759,
+   102,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Developer Rejected</p>\n\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t\t\t\t<p>You"
+  ],
+  [
+   "Status\n\nDescription",
+   460,
+   505.453125,
+   759,
+   32,
+   "\n\t\t\t\t\t\t\t\t<th colspan=\"4\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Status</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t<th colspan=\"8\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Description</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t"
+  ],
+  [
+   "Waiting for Review\n\nApple received your submission, but hasn’t started review.\n\nWhile waiting for review, you can:\n\nEdit",
+   460,
+   537.453125,
+   759,
+   272.875,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Waiting for Review</p>\n\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t<p>Apple "
+  ],
+  [
+   "In Review\n\nApp Review is reviewing your submission. You can cancel the submission to remove it from review.",
+   460,
+   810.328125,
+   759,
+   85,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> In Review</p>\n\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t<p>App Review is r"
+  ],
+  [
+   "Processing\n\nYou removed your submission from review and your action is being processed. When it's done processing the su",
+   460,
+   895.328125,
+   759,
+   135,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Processing</p>\n\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t<p>You removed yo"
+  ],
+  [
+   "Unresolved Issues\n\nApp Review rejected one or more items in the submission. Learn how to manage a submission with unreso",
+   460,
+   1030.328125,
+   759,
+   110,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Unresolved Issues</p>\n\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t<p>App Review"
+  ],
+  [
+   "Rejected\n\nApp Review rejected your app bundle or TestFlight submission. For TestFlight, you must submit a new build for ",
+   460,
+   1140.328125,
+   759,
+   110,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Rejected</p>\n\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t<p>App Review rejected"
+  ],
+  [
+   "Status\n\nDescription",
+   460,
+   619.78125,
+   759,
+   32,
+   "\n\t\t\t\t\t\t\t\t<th colspan=\"4\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Status</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t<th colspan=\"8\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Description</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t"
+  ],
+  [
+   "Ready for Review\n\nThe item has been added to a submission, but it hasn’t been submitted to App Review yet.",
+   460,
+   651.78125,
+   759,
+   85,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t\t<p>Ready for Review</p>\n\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t\t<p>The item has been added to a submission, but it hasn’t been submitted to App Review yet.</p>\n"
+  ],
+  [
+   "Waiting for Review\n\nApple received your submission, but hasn’t started review.\n\nWhile waiting for review, you can:\n\nEdit",
+   460,
+   736.78125,
+   759,
+   272.875,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t\t<p>Waiting for Review</p>\n\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t\t<p>Apple received your submission, but hasn’t started review.</p>\n\t\t\t\t\t\t\t\t<p>While waiting for"
+  ],
+  [
+   "In Review\n\nApp Review is reviewing your submission. You can cancel the submission to remove it from review.",
+   460,
+   1009.65625,
+   759,
+   85,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t\t<p>In Review</p>\n\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t\t<p>App Review is reviewing your submission. You can <a href=\"/help/app-store-connect/manage-submissions"
+  ],
+  [
+   "Accepted\n\nThis item has been accepted, but there are one or more rejected items in the submission. All items in the subm",
+   460,
+   1094.65625,
+   759,
+   237.1875,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t\t<p>Accepted</p>\n\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t\t<p>This item has been accepted, but there are one or more rejected items in the submission. All items in"
+  ],
+  [
+   "Rejected\n\nApp Review didn’t accept your item. You can edit the item and resubmit, or you can remove the item from the su",
+   460,
+   1331.84375,
+   759,
+   173.59375,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"4\">\n\t\t\t\t\t\t\t\t<p>Rejected</p>\n\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"8\">\n\t\t\t\t\t\t\t\t<p>App Review didn’t accept your item. You can edit the item and resubmit, or you can remove the item fr"
+  ],
+  [
+   "Status\n\nDescription",
+   460,
+   731.203125,
+   759,
+   32,
+   "\n\t\t\t\t\t\t\t\t<th colspan=\"3\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Status</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t<th colspan=\"6\" scope=\"col\">\n\t\t\t\t\t\t\t\t\t<p class=\"TableHead\">Description</p>\n\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t"
+  ],
+  [
+   "Available\n\nYour app is live on the App Store for users in this country or region.",
+   460,
+   763.203125,
+   759,
+   85,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-green-icon_2x.png\" alt=\"\"> Available</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your app is live on"
+  ],
+  [
+   "Available on App Release\n\nYour app is ready to be released in this country or region after your scheduled release date o",
+   460,
+   848.203125,
+   759,
+   160,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Available on App Release</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>You"
+  ],
+  [
+   "Pre-Order Pending Developer Release\n\nYou've set up a pre-order that publishes in this country or region after you releas",
+   460,
+   1008.203125,
+   759,
+   87,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Pre-Order Pending Developer Release</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t"
+  ],
+  [
+   "Pre-Order (Scheduled Release [date])\n\nThe pre-order is live and your app will be releases for download or purchase in th",
+   460,
+   1095.203125,
+   759,
+   135,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-green-icon_2x.png\" alt=\"\"> Pre-Order (Scheduled Release [date])</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t"
+  ],
+  [
+   "Processing to Available\n\nYour app is processing and should be available in this country or region within 24 hours. If yo",
+   460,
+   1230.203125,
+   759,
+   112,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Processing to Available</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your"
+  ],
+  [
+   "Processing to Not Available\n\nYour app is processing and should no longer be available in this country or region within 2",
+   460,
+   1342.203125,
+   759,
+   110,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Processing to Not Available</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>"
+  ],
+  [
+   "Processing to Pre-Order\n\nYour app is processing and should publish for pre-order in this country or region within 24 hou",
+   460,
+   1452.203125,
+   759,
+   110,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Processing to Pre-Order</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your"
+  ],
+  [
+   "Not Available\n\nYour app isn't available in this country or region because you've indicated that you don't intend to dist",
+   460,
+   1562.203125,
+   759,
+   135,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\"> Not Available</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your app isn't"
+  ],
+  [
+   "Missing App Rating\n\nYour app isn't available in this country or region because you haven't set an age rating for your ap",
+   460,
+   1697.203125,
+   759,
+   110,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Missing App Rating</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your app isn"
+  ],
+  [
+   "Missing Tax Form\n\nYour app isn't available in Brazil because you haven't submitted Brazilian tax information. Learn more",
+   460,
+   1807.203125,
+   759,
+   85,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Missing Tax Form</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your app isn't"
+  ],
+  [
+   "Missing Game registration number\n\nYour app isn't available in China mainland because you haven't provided an approval nu",
+   460,
+   1892.203125,
+   759,
+   135,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Missing Game registration number</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<"
+  ],
+  [
+   "ICP Filing Number Missing\n\nYour app isn't available in China mainland because you haven't provided a valid Internet Cont",
+   460,
+   2027.203125,
+   759,
+   110,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> ICP Filing Number Missing</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your "
+  ],
+  [
+   "ICP Filing Number Invalid\n\nYour app isn't available in China mainland because the Internet Content Provider (ICP) Filing",
+   460,
+   2137.203125,
+   759,
+   160,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> ICP Filing Number Invalid</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your "
+  ],
+  [
+   "Cannot Sell App\n\nYour app isn't available in this country or region. Hold the pointer over the status to locate the reas",
+   460,
+   2297.203125,
+   759,
+   110,
+   "\n\t\t\t\t\t\t\t\t<td colspan=\"3\">\n\t\t\t\t\t\t<p><img class=\"help-app-status\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\"> Cannot Sell App</p>\n\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t<td colspan=\"6\">\n\t\t\t\t\t\t<p>Your app isn't "
+  ]
+ ],
+ "li": [
+  [
+   "A red status indicator () means that you need to perform an action before the app distributes.",
+   480,
+   391.46875,
+   739,
+   25,
+   "A red status indicator (<img class=\"help-app-status help-app-status-small no-margin-right\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\">) means that you need to perform an action before the "
+  ],
+  [
+   "A yellow status indicator () means that a process, controlled either by you or Apple, is still happening.",
+   480,
+   420.71875,
+   739,
+   50,
+   "A yellow status indicator (<img class=\"help-app-status help-app-status-small no-margin-right\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\">) means that a process, controlled either by you"
+  ],
+  [
+   "A green status indicator () means that the app is Ready for Distribution.",
+   480,
+   474.96875,
+   739,
+   25,
+   "A green status indicator (<img class=\"help-app-status help-app-status-small no-margin-right\" src=\"/help/images/icons/status-green-icon_2x.png\" alt=\"\">) means that the app is Ready for Distribution."
+  ],
+  [
+   "A red status indicator () means your app isn’t available in the country or region.",
+   480,
+   584.453125,
+   739,
+   25,
+   "A red status indicator (<img class=\"help-app-status help-app-status-small no-margin-right\" src=\"/help/images/icons/status-red-icon_2x.png\" alt=\"\">) means your app isn’t available in the country or reg"
+  ],
+  [
+   "A yellow status indicator () means your app needs action from you before the app is available in the country or region, ",
+   480,
+   613.703125,
+   739,
+   50,
+   "A yellow status indicator (<img class=\"help-app-status help-app-status-small no-margin-right\" src=\"/help/images/icons/status-yellow-icon_2x.png\" alt=\"\">) means your app needs action from you before th"
+  ],
+  [
+   "A green status indicator () means your app is available in the country or region.",
+   480,
+   667.953125,
+   739,
+   25,
+   "A green status indicator (<img class=\"help-app-status help-app-status-small no-margin-right\" src=\"/help/images/icons/status-green-icon_2x.png\" alt=\"\">) means your app is available in the country or re"
+  ]
+ ]
+}

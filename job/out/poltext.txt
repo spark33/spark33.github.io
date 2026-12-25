@@ -1,0 +1,271 @@
+Skip to main content
+Apps
+Storefronts
+Agents
+References
+Changelog
+Ask assistant
+/
+Search
+Ctrl K
+•
+Log in
+Expand sidebar
+Badge
+Install AI Toolkit
+Ask about this page
+Copy MD
+
+The badge component displays status information or indicates completed actions through compact visual indicators. Use badge to communicate object states, order statuses, or system-generated classifications that help users quickly understand item conditions.
+
+Badges support multiple tones and sizes, with optional icons to reinforce status meaning and improve scannability in lists and tables. For user-created labels, categories, or tags, use chip instead.
+
+Anchor to Use cases
+Use cases
+Status indicators: Display order status like "Fulfilled," "Pending," or "Cancelled" for quick visibility.
+Inventory states: Show product availability like "In Stock," "Low Stock," or "Out of Stock."
+Processing status: Indicate processing states like "Syncing," "Complete," or "Failed."
+Labels and tags: Categorize items with labels like "Featured," "New," or "Sale."
+Properties
+children
+tone
+(none)
+auto
+neutral
+info
+success
+caution
+warning
+critical
+color
+(none)
+base
+strong
+icon
+size
+(none)
+base
+large
+large-100
+HTML
+Copy code
+1
+<s-badge>Fulfilled</s-badge>
+Anchor to Properties
+Properties
+
+Configure the following properties on the badge component.
+
+Anchor to color
+color
+"base" | "strong"
+Default: 'base'
+
+Controls the visual weight and emphasis of the badge.
+
+base: Standard weight with moderate emphasis, suitable for most use cases.
+strong: Increased visual weight for higher emphasis and prominence.
+Anchor to icon
+icon
+"" | "adjust" | "affiliate" | "airplane" | "alert-bubble" | "alert-circle" | "alert-diamond" | "alert-location" | "alert-octagon" | "alert-octagon-filled" | "alert-triangle" | "align-horizontal-centers" | ... 549 more ... | "x-circle"
+Default: ''
+
+An icon displayed inside the badge to provide additional visual context or reinforce the badge's meaning. Accepts any icon name from the icon library or a custom string identifier.
+
+Anchor to size
+size
+"base" | "large" | "large-100"
+Default: 'base'
+
+The size of the badge.
+
+base: Default size suitable for most badge use cases.
+large: Larger badge for increased visibility and prominence.
+large-100: Extra large badge for maximum visibility in emphasized contexts.
+Anchor to tone
+tone
+"auto" | "neutral" | "info" | "success" | "caution" | "warning" | "critical"
+Default: 'auto'
+
+The semantic meaning and color treatment of the component.
+
+info: Informational content or helpful tips.
+success: Positive outcomes or successful states.
+warning: Important warnings about potential issues.
+critical: Urgent problems or destructive actions.
+auto: Automatically determined based on context.
+neutral: General information without specific intent.
+caution: Advisory notices that need attention.
+Anchor to Slots
+Slots
+
+The badge component supports slots for additional content placement within the component. Learn more about using slots.
+
+Anchor to children
+children
+HTMLElement
+
+The text label displayed within the badge component, typically a short status indicator or category label.
+
+Anchor to Examples
+Examples
+Anchor to Add status badges with tones
+Add status badges with tones
+
+Create badges with different tones to represent statuses. This example shows the tones auto (implicit default), info, success, caution, warning, and critical.
+
+Preview
+Expand preview
+html
+Copy
+1
+2
+3
+4
+5
+6
+<s-badge>Fulfilled</s-badge>
+<s-badge tone="info">Draft</s-badge>
+<s-badge tone="success">Active</s-badge>
+<s-badge tone="caution">Open</s-badge>
+<s-badge tone="warning">On hold</s-badge>
+<s-badge tone="critical">Action required</s-badge>
+
+Anchor to Add icons to status badges
+Add icons to status badges
+
+Combine tones with icons to provide stronger visual cues. This example shows product and inventory status badges with icons that reinforce meaning.
+
+Preview
+Expand preview
+html
+Copy
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+<s-stack gap="base">
+  <!-- Product status -->
+  <s-stack direction="inline" gap="base">
+    <s-badge tone="success" icon="view">Active</s-badge>
+    <s-badge tone="warning" icon="clock">Scheduled</s-badge>
+    <s-badge tone="critical">Archived</s-badge>
+  </s-stack>
+
+
+  <!-- Inventory status -->
+  <s-stack direction="inline" gap="base">
+    <s-badge tone="success">In stock</s-badge>
+    <s-badge tone="warning" icon="alert-triangle">Low stock</s-badge>
+    <s-badge tone="critical">Out of stock</s-badge>
+  </s-stack>
+</s-stack>
+
+Anchor to Display badges in a table
+Display badges in a table
+
+Place badges inside table cells to give merchants a scannable overview of status information. This example shows fulfillment and payment badges in an order table.
+
+Preview
+Expand preview
+html
+Copy
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+<s-table>
+  <s-table-header-row>
+    <s-table-header>Order</s-table-header>
+    <s-table-header>Fulfillment</s-table-header>
+    <s-table-header>Payment</s-table-header>
+  </s-table-header-row>
+  <s-table-body>
+    <s-table-row>
+      <s-table-cell>#1001</s-table-cell>
+      <s-table-cell>
+        <s-badge tone="success">Fulfilled</s-badge>
+      </s-table-cell>
+      <s-table-cell>
+        <s-badge tone="success">Paid</s-badge>
+      </s-table-cell>
+    </s-table-row>
+  </s-table-body>
+</s-table>
+
+Anchor to Control badge size for emphasis
+Control badge size for emphasis
+
+Use the size property to create visual hierarchy between badges. This example shows the base size for standard usage and the large size for badges that need more prominence.
+
+Preview
+Expand preview
+html
+Copy
+1
+2
+3
+4
+<s-stack direction="inline" gap="base">
+  <s-badge size="base">New</s-badge>
+  <s-badge size="large">Attention needed</s-badge>
+</s-stack>
+
+Anchor to Best practices
+Best practices
+Choose the right size: Use base size in table cells, list items, or when showing multiple badges together. Use large size for standalone badges that need emphasis, like a primary status indicator at the top of a page.
+Keep labels to 1-2 words: Use concise labels like Fulfilled, Partially refunded, or Out of stock. Always use past tense for status labels: Refunded not Refund.
+Use appropriate tones: Apply critical for errors or urgent issues needing action, warning for problems requiring attention, success for positive confirmations, and info for neutral statuses. Use consistent tones for the same status across your app.
+Position in content flow: Place badges adjacent to the items they describe. In list items, position them near the title. In tables, place them in their own column for scannability.
+Know when not to use badges: Badges are static, system-generated indicators. Don't use badges for merchant-created tags or removable items.
+Anchor to Limitations
+Limitations
+Badge text truncates with an ellipsis when it exceeds the available width. Truncated text isn't accessible via tooltip, so keep labels concise.
+Badge text never wraps to multiple lines. Long labels will truncate rather than expand the badge height.
+Only specific predefined icons from the admin icon set are supported. Custom icons or images can't be used. The icon always appears to the left of the text and can't be repositioned.
+Was this page helpful?
+Yes
+No
+Updates
+Developer changelog
+Shopify Editions
+Business growth
+Shopify Partners Program
+Shopify App Store
+Legal
+Terms of service
+API terms of use
+Privacy policy
+Partners Program Agreement
+Shopify
+About Shopify
+Shopify Plus
+Careers
+Investors
+Press and media
+Assistant
