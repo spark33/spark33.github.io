@@ -1094,6 +1094,27 @@ if (run('play')) { phase = 'play wb';
   }
 }
 
+// ── phone cuts (2026-12-25): on a phone a wide capture in a piece shows a readable part of itself; the viewer opens the whole of it
+if (run('cuts')) { phase = 'cuts';
+  for (const L of ['', '/ko']) {
+    const read = (p) => p.evaluate(async () => { const o = [];
+      for (const a of document.querySelectorAll('.post a.zoom')) { const s = a.querySelector('source[data-crop]'), i = a.querySelector('img'); if (!s) continue; i.loading = 'eager'; i.scrollIntoView({ block: 'center', behavior: 'instant' }); await i.decode();
+        const [w, h] = [+s.getAttribute('width'), +s.getAttribute('height')], [x, y, cw, ch] = s.dataset.crop.split(' ').map(Number), r = i.getBoundingClientRect(), cut = new Image(), all = new Image(); cut.src = s.srcset; all.src = a.href; await Promise.all([cut.decode(), all.decode()]);
+        // the same pixels: the cut against its place in the capture, both drawn small enough to forgive the compression
+        const px = (im, ...from) => { const c = document.createElement('canvas'); c.width = w >> 1; c.height = h >> 1; const g = c.getContext('2d'); g.drawImage(im, ...from, 0, 0, c.width, c.height); return g.getImageData(0, 0, c.width, c.height).data; };
+        const A = px(cut, 0, 0, w, h), C = px(all, x * all.naturalWidth, y * all.naturalHeight, w, h); let d = 0; for (let k = 0; k < A.length; k++) d += Math.abs(A[k] - C[k]);
+        const t = a.closest('.figbox').querySelector('.target'), tr = t?.getBoundingClientRect(), ar = a.closest('.figbox').querySelector('svg.mark--arrow')?.getBoundingClientRect();
+        o.push({ src: new URL(i.currentSrc).pathname.split('/').at(-1), size: cut.naturalWidth === w && cut.naturalHeight === h && Math.abs(cw * all.naturalWidth - w) < .1 && Math.abs(ch * all.naturalHeight - h) < .1, shape: Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) < .02, scale: +(r.width / w).toFixed(2), diff: +(d / A.length).toFixed(2), target: !t || (tr.left >= r.left && tr.right <= r.right && tr.top >= r.top && tr.bottom <= r.bottom), arrow: !ar || (ar.left >= r.left - 2 && ar.right <= r.right + 2) }); }
+      return o; });
+    let p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); let c = await read(p);
+    ok(`cuts 390 ${L || '/en'}: four captures show their phone cut, the same pixels, big enough to read, with the note's target in it`, c.length === 4 && c.every((x) => /-phone\.webp$/.test(x.src) && x.size && x.shape && x.scale >= .6 && x.diff < 3 && x.target && x.arrow), JSON.stringify(c));
+    for (let k = 0; k < c.length; k++) { const v = await p.evaluate(async (k) => { const a = [...document.querySelectorAll('.post a.zoom')].filter((x) => x.querySelector('source[data-crop]'))[k]; a.click(); const i = document.querySelector('.viewer img'); await i.decode(); const o = [new URL(i.src).pathname === a.getAttribute('href'), i.naturalWidth === +i.getAttribute('width'), !/-phone/.test(i.src)]; document.querySelector('.vclose').click(); return o; }, k); ok(`cuts 390 ${L || '/en'}: picture ${k + 1} opens whole`, v.every(Boolean), v.join()); }
+    await p.close();
+    p = await mk({ w: 768, h: 1024 }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); c = await read(p);
+    ok(`cuts 768 ${L || '/en'}: tablets and up keep the whole capture`, c.length === 4 && c.every((x) => /\.jpg$/.test(x.src) && x.shape && x.target), JSON.stringify(c)); await p.close();
+  }
+}
+
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
 console.log(`\n${passes} passing, ${fails} failing`);
 await browser.close();
