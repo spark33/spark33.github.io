@@ -40,6 +40,7 @@ In August 2025 we pulled FactChat's components out into their own library, logic
 <li style="--c:#1751D0"><b>FactChat blue</b> #1751D0</li>
 <li style="--c:#9117D0"><b>Violet secondary</b> #9117D0</li>
 </ul>
+<figcaption>From the 2023 console to FactChat in 2025.</figcaption>
 </figure>
 
 <figure>
@@ -81,6 +82,7 @@ The October brand guide settled it and went further than we had in September: wa
 <li style="--c:#DA483E"><b>Coral, strong</b> #DA483E</li>
 <li style="--c:#48607A"><b>Link</b> #48607A</li>
 </ul>
+<figcaption>Baze’s colors, from the October brand guide.</figcaption>
 </figure>
 
 A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide says white, and that's still an open question.
@@ -88,7 +90,7 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 <figure class="sends" style="--c:#FF8680">
 <div class="send" style="--a:#FFFFFF"><p aria-hidden="true"><i></i><i></i></p><b>2.34:1</b> White arrow, below 3:1</div>
 <div class="send" style="--a:#252525"><p aria-hidden="true"><i></i><i></i></p><b>6.55:1</b> Ink arrow, above 3:1</div>
-<figcaption>The send arrow on Baze's coral, large and at 24px. WCAG asks 3:1 of icons.</figcaption>
+<figcaption>The send arrow on Baze’s coral, large and at 24px. WCAG asks 3:1 of icons.</figcaption>
 </figure>
 
 <figure>

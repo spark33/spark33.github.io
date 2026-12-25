@@ -266,10 +266,10 @@ header.wrap{ position:relative; z-index:2; }
 .model .ring{ fill:none; stroke:var(--mark-decision); stroke-width:var(--stroke-circle); stroke-linecap:round; }
 
 /* palette: the piece's colors, big enough to judge. One strip with no gaps, the way they meet on a screen; name and hex under each.
-   On phones the strip turns on its side, so a name has room beside its color */
+   On phones the strip turns on its side, so a name has room beside its color. Each color runs 1px under the next, so no white shows between two */
 .prose .paints ul{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); margin:0; padding:0; }
 .prose .paints li{ margin:0; padding:0 var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
-.prose .paints li::before{ content:""; position:static; display:block; height:208px; margin:0 calc(-1 * var(--s3)) var(--s3) 0; background:var(--c); forced-color-adjust:none; }
+.prose .paints li::before{ content:""; position:static; display:block; height:208px; margin:0 calc(-1 * var(--s3) - 1px) var(--s3) 0; background:var(--c); forced-color-adjust:none; }
 .prose :is(.paints, .send) b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
 .prose .paints li:first-child::before{ border-radius:var(--r-figure) 0 0 var(--r-figure); }
 .prose .paints li:last-child{ padding-right:0; }

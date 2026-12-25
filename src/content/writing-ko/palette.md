@@ -35,6 +35,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 <li style="--c:#1751D0"><b>팩트챗 파랑</b> #1751D0</li>
 <li style="--c:#9117D0"><b>보라 보조 색상</b> #9117D0</li>
 </ul>
+<figcaption>2023년 콘솔에서 2025년 팩트챗까지.</figcaption>
 </figure>
 
 <figure>
@@ -76,6 +77,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 <li style="--c:#DA483E"><b>진한 코랄</b> #DA483E</li>
 <li style="--c:#48607A"><b>링크</b> #48607A</li>
 </ul>
+<figcaption>10월 브랜드 가이드에 담긴 베이즈의 색.</figcaption>
 </figure>
 
 코랄 위의 흰 전송 화살표는 WCAG가 아이콘에 요구하는 3:1에 못 미친다. 가이드는 흰색을 쓰라고 하지만 이 문제는 아직 결론이 나지 않았다.

@@ -1176,6 +1176,31 @@ if (run('model')) { phase = 'model';
   }
 }
 
+// ── the colors a piece is about (2026-12-25): one strip with no gaps, each with its name and the hex it's painted in; and the send
+// arrow on coral, whose ratios are the ones its own two colors give
+if (run('paints')) { phase = 'paints';
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [600, 900, true], [390, 844, true], [320, 640, true]]) {
+    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
+    const m = await p.evaluate(async () => {
+      await document.fonts.ready; const bad = [], hex = (c) => '#' + c.match(/\d+/g).slice(0, 3).map((v) => (+v).toString(16).padStart(2, '0')).join('').toUpperCase();
+      const words = (e) => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].filter((x) => x.width > 1); }, col = (e) => e.closest('.prose').getBoundingClientRect();
+      const strips = [...document.querySelectorAll('.paints')].map((f) => { const F = f.getBoundingClientRect(), row = innerWidth < 768;
+        const li = [...f.querySelectorAll('li')].map((e) => { const b = e.getBoundingClientRect(), c = getComputedStyle(e, '::before'), t = words(e); return { say: e.textContent.trim(), paint: hex(c.backgroundColor), l: b.left, t: b.top, r: b.left + parseFloat(c.width), b: b.top + parseFloat(c.height), tl: Math.min(...t.map((x) => x.left)), tr: Math.max(...t.map((x) => x.right)), tb: Math.max(...t.map((x) => x.bottom)), tt: Math.min(...t.map((x) => x.top)), lines: new Set(t.map((x) => Math.round(x.bottom))).size, box: b }; });
+        li.forEach((x, i) => { const n = li[i + 1]; if (!x.say.endsWith(x.paint)) bad.push(`${x.say} painted ${x.paint}`); if (x.lines > 2) bad.push(`${x.say} wraps`);
+          if (n && (row ? x.b < n.t - .1 : x.r < n.l - .1)) bad.push(`white after ${x.say}`); if (n && !row && x.tr > n.tl - 4) bad.push(`${x.say} runs into the next name`);
+          if (row ? x.tl < x.r + 8 || x.tr > F.right + 1 || x.tt < x.t || x.tb > x.b : x.tt < x.b || x.tr > F.right + 1) bad.push(`${x.say} not ${row ? 'beside' : 'under'} its color`); });
+        return { n: li.length, area: Math.round(Math.min(...li.map((x) => (x.r - x.l) * (x.b - x.t)))), wide: Math.abs(F.left - f.previousElementSibling.getBoundingClientRect().left) <= 1 && F.right <= col(f).right + 1 && (row || Math.abs(li.at(-1).r - F.right) <= 1) }; });
+      const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0);
+      const sends = [...document.querySelectorAll('.send')].map((s) => { const f = s.querySelector('p'), i = [...f.querySelectorAll('i')], P = f.getBoundingClientRect(), a = hex(getComputedStyle(i[0]).backgroundColor), g = hex(getComputedStyle(f).backgroundColor), [x, y] = [lum(a), lum(g)].sort((q, r) => r - q);
+        return { a, g, said: s.querySelector('b').textContent, is: ((x + .05) / (y + .05)).toFixed(2) + ':1', sizes: i.map((e) => Math.round(e.getBoundingClientRect().width)), in: i.every((e) => { const b = e.getBoundingClientRect(); return b.left > P.left + 8 && b.right < P.right - 8 && b.top > P.top + 8 && b.bottom < P.bottom - 8; }), arrow: i.every((e) => /svg/.test(getComputedStyle(e).maskImage)), top: P.top }; });
+      return { bad, strips, sends, slots: [...document.querySelectorAll('.slot')].some((e) => /send button/.test(e.textContent)), over: document.documentElement.scrollWidth - innerWidth };
+    });
+    ok(`paints ${w} ${L || '/en'}: two strips, each color big, next to the next one, with its own hex and name`, m.strips.map((s) => s.n).join() === '4,5' && m.strips.every((s) => s.area >= 8000 && s.wide) && !m.bad.length && m.over <= 0, JSON.stringify([m.bad, m.strips, m.over]));
+    ok(`paints ${w} ${L || '/en'}: the arrow on the same coral in white and in ink, large and at 24px, with the ratio those two colors give`, m.sends.map((s) => s.a + s.g).join() === '#FFFFFF#FF8680,#252525#FF8680' && m.sends.every((s) => s.said === s.is && s.sizes[1] === 24 && s.sizes[0] >= 72 && s.in && s.arrow) && m.sends[0].top === m.sends[1].top && !m.slots, JSON.stringify(m.sends));
+    await p.close();
+  }
+}
+
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
 console.log(`\n${passes} passing, ${fails} failing`);
 await browser.close();

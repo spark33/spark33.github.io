@@ -47,6 +47,9 @@ assembled from those two files; never edit a token there by hand, change the des
    the piece is about the lines. It shows only what the piece already names or rests on: every direct relationship in its grid, plus the
    lines its text describes. The verbs are labels on one drawing, so they count as one hand moment (rule 4). An inferred line is dashed. One marker circle at most, on the noun the next sentence is about. Two layouts, never one
    squeezed: wide from a 680px figure up, tall below it. Names stay at about 13px or more, and no line or verb touches another's box.
+12. **Colors a piece is about** (`.paints`, 2026-12-25) are one strip, with no gaps, as wide as a figure: name and hex under each, beside it on phones. The same
+   piece shows a contrast claim as the two pairs themselves (`.sends`), on the color, with the measured ratio under each. Neither draws a
+   control the captures don't show.
 
 ## The rail
 
