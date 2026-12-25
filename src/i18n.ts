@@ -70,6 +70,11 @@ export const UI = {
       oneAsk: 'One request, a trip to Sydney as a short video and a slide deck, fans out to web search, video and PPT, all done.',
       decks: ['Sample decks from the presentation agent, each from one conversation.', 'A row of slide decks in different styles: a travel budget, Field Notes, Space Form Light, Common Objects, a portfolio.'],
     },
+    jobShots: {
+      mongodb: ['MongoDB’s docs assistant, built on lg-chat, and the Table in LeafyGreen, MongoDB’s design system. I led the Table’s rewrite. Both captured in December 2026.',
+        'MongoDB Assistant, a chat window on MongoDB’s docs site: someone asks how to deploy a free cluster in Atlas, and the answer starts with numbered steps. Below it, a box to ask the next question.',
+        'LeafyGreen’s Table in dark mode: rows of clusters with a date, a frequency, a cluster type and a badge for encryption. The first row is open and shows three rows nested under it.'],
+    } as Record<string, string[]>,
     photo: 'A photo of me, coming soon',
     sources: (a: string, b: string) => `Figures from Mindlogic’s public releases, as reported on ${a}October 15</a> and ${b}October 22, 2026</a>.`,
     grown: {
@@ -163,6 +168,11 @@ export const UI = {
       oneAsk: '시드니 여행 정보를 찾아 소개 영상과 발표용 PPT까지 만들어 달라는 요청 하나가 웹 검색, 영상 생성, PPT 생성으로 나뉘어 모두 끝난 화면.',
       decks: ['프레젠테이션 에이전트 샘플이에요. 모두 대화 한 번으로 만든 슬라이드예요.', '여러 스타일의 슬라이드: 여행 예산, Field Notes, Space Form Light, Common Objects, 포트폴리오.'],
     },
+    jobShots: {
+      mongodb: ['lg-chat으로 만든 MongoDB 문서 어시스턴트, 그리고 MongoDB 디자인 시스템 LeafyGreen의 테이블이에요. 테이블은 제가 개편을 이끌었어요. 둘 다 2026년 12월 화면이에요.',
+        'MongoDB 문서 사이트의 채팅 창 MongoDB Assistant. Atlas에 무료 클러스터를 배포하는 방법을 묻자 번호를 매긴 순서로 답하기 시작하고, 아래에는 다음 질문을 적는 칸이 있어요.',
+        '다크 모드로 본 LeafyGreen 테이블. 클러스터마다 날짜, 주기, 클러스터 종류, 암호화 여부 배지가 한 행에 있고, 첫 행을 펼쳐 그 아래 딸린 세 행이 보여요.'],
+    } as Record<string, string[]>,
     photo: '사진은 곧 올릴게요',
     sources: (a: string, b: string) => `수치는 마인드로직 공개 자료 기준이에요. 2026년 ${a}10월 15일</a>과 ${b}10월 22일</a> 기사에서 볼 수 있어요.`,
     grown: {

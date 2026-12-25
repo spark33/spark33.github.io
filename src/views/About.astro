@@ -1,9 +1,10 @@
 ---
 // About (site v2, 2026-12-21, from prototypes/seanpark-site/about.html): the claim, the lead on column 4, then three
 // blocks, heading on column 1: where I'm from (Sean's own story and songs, src/i18n.ts), where I've worked (the places,
-// with what I did at each and what you can open from it, src/data/site.ts), and how I work (a To write slot until Sean
+// with what I did at each, what you can open from it, and the work itself where it's public, src/data/site.ts), and how I work (a To write slot until Sean
 // writes it).
 import Base from '../layouts/Base.astro';
+import Zoom from '../components/Zoom.astro';
 import { forLang, isPh } from '../data/site';
 import { UI, loc, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -35,6 +36,12 @@ const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\
               <span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span>
               <p class="did measure" set:html={e.did.replace(/ data-card="[^"]*"| style="view-transition-name:[^"]*"/g, '')} />
               {'art' in e && e.art && <p class="art">{e.art.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}</p>}
+              {'shots' in e && e.shots && (
+                <figure class="fig shot pair expand">
+                  {e.shots.map((s, i) => <div class="figbox" style={`--r:${(s.width / s.height).toFixed(4)};--w:${s.width / 3}px`}><Zoom {...s} alt={t.jobShots[e.card][i + 1]} lang={lang} /></div>)}
+                  <figcaption>{t.jobShots[e.card][0]}</figcaption>
+                </figure>
+              )}
             </li>
           ))}
         </ul>
