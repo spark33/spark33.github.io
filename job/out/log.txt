@@ -1,0 +1,24 @@
++ mkdir -p out/shots
++ git clone -q --depth 1 -b lab/20261225-mongodb-shown https://github.com/spark33/spark33.github.io.git site
++ git -C site rev-parse HEAD
+++ printf testkey
+++ sha256sum
+++ cut '-d ' -f1
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ sed -i 's/PREVIEW_HASH = '\''[0-9a-f]*'\''/PREVIEW_HASH = '\''98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489'\''/' site/src/data/site.ts
++ cd site
++ timeout 300 npm install --no-audit --no-fund
++ npx astro build
++ echo build=0
++ cd ..
++ npm init -y
++ cd site/dist
++ python3 -m http.server 4321
++ npm pkg set overrides.netmask=2.0.2
++ timeout 200 npm install --no-audit --no-fund puppeteer-core@23 sharp
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ timeout 900 node shoot.mjs
++ mkdir -p keep
++ mv out/shots/sheet-mid.jpg out/shots/sheet-phone.jpg out/shots/wide-en.jpg out/shots/wide-ko.jpg keep/
++ rm -r out/shots
++ mv keep out/shots
