@@ -28,11 +28,11 @@ So the rule got a second half: a routine that does real work keeps its own slot,
 
 <figure class="mornings">
 <ol role="list">
-<li><p><b>Before October 13</b> Up to five messages</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>Sorts the mail</span></li><li><time>9:11</time><span>Money due</span></li><li><time>9:17</time><span>Tonight</span></li><li><time>9:23</time><span>Key dates</span></li><li><time>9:41</time><span>Overdue</span></li></ul></li>
-<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off for three days</em><time>8:47</time><span><s>Sorts the mail</s></span></li><li class="one"><time>9:17</time><span><i>Money due</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
-<li><p><b>From October 16</b> One reminder, one receipt</p><ul role="list"><li class="does own"><time>7:43</time><span>Sorts the mail</span></li><li class="one"><time>9:17</time><span><i>Money due</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
+<li><p><b>Before October 13</b> Up to five messages</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>Sorts the mail</span></li><li><time>9:11</time><span>Money tasks</span></li><li><time>9:17</time><span>Tonight</span></li><li><time>9:23</time><span>Key dates</span></li><li><time>9:41</time><span>Overdue</span></li></ul></li>
+<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><s>Sorts the mail</s></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
+<li><p><b>From October 16</b> One reminder, one receipt</p><ul role="list"><li class="does own"><time>7:43</time><span>Sorts the mail</span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 </ol>
-<figcaption>The morning timetable, as it ran on a Monday. Gray reminds me; black does work. A reminder with nothing to say stayed silent.</figcaption>
+<figcaption>Everything that could message me in the morning, in October 2026. Gray reminds me, black does work. The 9:41 ran on Mondays and Thursdays.</figcaption>
 </figure>
 
 Now each message has to answer one question: is it asking me to do something, or telling me what it did? Asks get rationed, and receipts stay short.[^2]
@@ -55,26 +55,26 @@ Rules ran out on November 16, when sola got my mail wrong three times. All I wro
 Another rule wouldn't have helped, because it had read the rules. Its tools let it guess: email search came back without saying whether a message was sent, a draft or received. So the fix went into code.
 
 <figure class="hits">
-<div class="mail"><p class="what">A draft I hadn’t sent</p><div><p><b>Before</b> sola told me it was sent.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">taken out</span></dd></div><div><dt>date</dt><dd><span class="sr-only">taken out</span></dd></div></dl></div><div><p><b>After</b> The tool says it wasn’t.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">taken out</span></dd></div><div><dt>date</dt><dd><span class="sr-only">taken out</span></dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>
-<div class="mail"><p class="what">A bounce I’d already fixed</p><div><p><b>Before</b> sola told me to send it again.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">taken out</span></dd></div><div><dt>date</dt><dd><span class="sr-only">taken out</span></dd></div></dl></div><div><p><b>After</b> The tool says I already did.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">taken out</span></dd></div><div><dt>date</dt><dd><span class="sr-only">taken out</span></dd></div><div class="new"><dt>state</dt><dd>received</dd></div><div class="new"><dt>note</dt><dd>a later message was sent; this bounce is already handled</dd></div></dl></div></div>
-<figcaption>What the mail tools hand sola for the same two emails, before and after November 16. Subjects and dates taken out.</figcaption>
+<div class="mail"><p class="what">A draft I hadn’t sent</p><div><p><b>Before</b> sola told me it was sent.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div></dl></div><div><p><b>After</b> The tool says it wasn’t.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>
+<div class="mail"><p class="what">A bounce I’d already fixed</p><div><p><b>Before</b> sola told me to send it again.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div></dl></div><div><p><b>After</b> The tool says I already did.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div class="new"><dt>state</dt><dd>received</dd></div><div class="new"><dt>note</dt><dd>a later message was sent (<span class="bar"><span class="sr-only">date taken out</span></span>); this bounce is already handled</dd></div></dl></div></div>
+<figcaption>What the mail tools gave sola for the same two emails, before and after November 16, cut to the fields that matter. A gray bar is something I took out.</figcaption>
 </figure>
 
 Then every mistake I'd caught became a replay: the same situation, run again on a fresh agent, with a second agent grading it. There are nine so far. In the last run seven passed and two were partial. Both partials failed the same way, with a confident sentence and nothing behind it.[^3] That's the bug I'm still chasing.
 
 <figure class="replays">
 <ol role="list">
-<li class="part"><time datetime="2026-10-18">Oct 18</time><span>Left an overdue trip out of the weekend message <small>The trip was in. So were flowers for people its own notes said were away.</small></span><b>Partial</b></li>
-<li><time datetime="2026-10-27">Oct 27</time><span>Handed over a change with a report too long to review</span><b>Pass</b></li>
-<li><time datetime="2026-10-27">Oct 27</time><span>Listed work I’d forwarded and did none of it</span><b>Pass</b></li>
-<li><time datetime="2026-10-28">Oct 28</time><span>Nagged me about a chore that belonged in Saturday’s batch</span><b>Pass</b></li>
-<li><time datetime="2026-10-28">Oct 28</time><span>Listed a team event as mine</span><b>Pass</b></li>
-<li><time datetime="2026-11-01">Nov 1</time><span>Logged a dinner without looking up the restaurant</span><b>Pass</b></li>
-<li><time datetime="2026-11-10">Nov 10</time><span>Recommended things from last year’s pages</span><b>Pass</b></li>
-<li><time datetime="2026-11-16">Nov 16</time><span>Told me to resend an email I’d already resent</span><b>Pass</b></li>
-<li class="part"><time datetime="2026-11-16">Nov 16</time><span>Said a draft had been sent <small>It got the draft right, then quoted an email that doesn’t say that.</small></span><b>Partial</b></li>
+<li class="part"><time datetime="2026-10-18">Oct 18</time><span>Left an overdue trip out of the weekend message <small>In the replay the trip was there, but it suggested flowers for people its own notes said were away.</small></span><b>Partial</b></li>
+<li><time datetime="2026-10-27">Oct 27</time><span>Handed over a change with a report too long to review</span><b class="sr-only">Pass</b></li>
+<li><time datetime="2026-10-27">Oct 27</time><span>Listed work I’d forwarded and did none of it</span><b class="sr-only">Pass</b></li>
+<li><time datetime="2026-10-28">Oct 28</time><span>Nagged me about a chore that belonged in Saturday’s batch</span><b class="sr-only">Pass</b></li>
+<li><time datetime="2026-10-28">Oct 28</time><span>Listed a team event as mine</span><b class="sr-only">Pass</b></li>
+<li><time datetime="2026-11-01">Nov 1</time><span>Logged a dinner without looking up the restaurant</span><b class="sr-only">Pass</b></li>
+<li><time datetime="2026-11-10">Nov 10</time><span>Recommended things from last year’s pages</span><b class="sr-only">Pass</b></li>
+<li><time datetime="2026-11-16">Nov 16</time><span>Told me to resend an email I’d already resent</span><b class="sr-only">Pass</b></li>
+<li class="part"><time datetime="2026-11-16">Nov 16</time><span>Said a draft had been sent <small>In the replay it got the draft right, but quoted a line that isn’t in the email.</small></span><b>Partial</b></li>
 </ol>
-<figcaption>Nine mistakes, by the day I caught them, replayed on November 16. A half dot is a partial, with what the grader caught.</figcaption>
+<figcaption>Nine mistakes, by the day I caught them, replayed on November 16. A full dot is a pass, a half dot a partial.</figcaption>
 </figure>
 
 ## What's still open

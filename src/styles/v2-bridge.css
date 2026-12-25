@@ -310,7 +310,7 @@ header.wrap{ position:relative; z-index:2; }
 .mornings ul{ display:grid; row-gap:var(--s2); }
 .mornings ul li{ display:grid; grid-template-columns:3em minmax(0, 1fr); align-items:center; column-gap:var(--s3); }
 .mornings time{ font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
-.mornings ul span{ display:grid; min-height:48px; align-items:center; padding:var(--s2) var(--s4); border-radius:var(--r-figure); background:var(--card); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--ink); }
+.mornings ul span{ display:grid; min-height:48px; align-items:center; padding:var(--s2) var(--s4); border-radius:var(--r-figure); background:var(--card); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .mornings i{ font-style:normal; }
 .mornings .one span{ row-gap:var(--s2); padding-block:var(--s3); }
 .mornings .does span{ background:var(--ink); color:var(--ground); }
@@ -329,7 +329,6 @@ header.wrap{ position:relative; z-index:2; }
   .mornings .gone em{ position:absolute; right:calc(100% + var(--s3)); bottom:0; width:100%; height:72px; margin:0; display:flex; align-items:center; text-wrap:balance; }
 }
 @media (forced-colors:active){ .mornings span{ border:1px solid CanvasText; } .mornings .does span{ border-width:4px; } }
-@media print{ .mornings span{ -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
 
 /* sola: what the mail tools say about one email, before and after. The names and notes are the code's own; what's new is in ink */
 .prose .hits .mail + .mail{ margin-top:var(--s7); }
@@ -340,8 +339,8 @@ header.wrap{ position:relative; z-index:2; }
 .hits dl{ margin:0; padding:var(--s4) var(--s5); border-radius:var(--r-figure); background:var(--card); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .hits dl div{ display:grid; grid-template-columns:4.5em minmax(0, 1fr); column-gap:var(--s3); padding-block:var(--s1); }
 .hits dd{ margin:0; }
-.hits dd:has(.sr-only)::before{ content:""; display:inline-block; vertical-align:middle; width:min(100%, 12em); height:.7em; border-radius:2px; background:color-mix(in srgb, var(--ink) 16%, transparent); }
-.hits dl div:nth-child(3) dd::before{ width:5em; }
+.hits .bar{ display:inline-block; position:relative; vertical-align:-.05em; width:min(100%, 12em); height:.7em; border-radius:0; background:color-mix(in srgb, var(--ink) 16%, transparent); }
+.hits :is(dl div:nth-child(3), .new) .bar{ width:5em; }
 .hits .new{ color:var(--ink); font-weight:var(--sans-w-strong); }
 @container (min-width:680px){
   .hits .mail{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--gutter); }
@@ -352,18 +351,18 @@ header.wrap{ position:relative; z-index:2; }
 }
 
 /* sola: the replays, one line for each mistake. The dot is the grade: full is a pass, half is a partial */
-.prose .replays li{ display:grid; grid-template-columns:14px minmax(0, 1fr) auto; column-gap:var(--s4); padding:var(--s3) 0; align-items:baseline; }
-.replays li::after{ content:""; grid-column:1; grid-row:1; align-self:start; width:14px; height:14px; margin-top:calc((var(--fs-body) * var(--lh-body) - 14px) / 2); border-radius:50%; box-sizing:border-box; border:1.5px solid var(--ink); background:var(--ink); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.prose .replays li{ display:grid; grid-template-columns:.78em minmax(0, 1fr) auto; column-gap:var(--s4); padding:var(--s3) 0; align-items:baseline; }
+.replays li::after{ content:""; grid-column:1; grid-row:1; align-self:start; width:.78em; height:.78em; margin-top:.22em; border-radius:50%; box-sizing:border-box; border:1.5px solid var(--ink); background:var(--ink); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .replays .part::after{ background:linear-gradient(to right, var(--ink) 50%, transparent 50%); }
-.prose .replays time{ grid-column:2; grid-row:2; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
-.replays li > span{ grid-column:2; grid-row:1; }
+.prose .replays time{ grid-column:2; grid-row:1; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; }
+.replays li > span{ grid-column:2 / -1; grid-row:2; }
 .replays small{ display:block; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .replays b{ grid-column:3; grid-row:1; font-size:var(--fs-small); font-weight:var(--sans-w); color:var(--muted); }
 .replays .part b{ color:var(--ink); font-weight:var(--sans-w-strong); }
 @container (min-width:680px){
-  .prose .replays li{ grid-template-columns:14px 5em minmax(0, 1fr) auto; }
-  .prose .replays time{ grid-row:1; }
-  .replays li > span{ grid-column:3; }
+  .prose .replays li{ grid-template-columns:.78em 5em minmax(0, 1fr) auto; }
+  .replays li::after{ margin-top:.41em; }
+  .replays li > span{ grid-column:3; grid-row:1; }
   .replays b{ grid-column:4; }
 }
 
