@@ -83,6 +83,29 @@ if (run('widths')) {
   await p.close();
 }
 
+// ── 2a. tablets and small laptops: the lead uses the width it has, a piece's headings go above their text instead of
+// breaking up in columns 1-3 (Keep reading too), and every section starts a block gap under what's above it
+if (run('tablet')) {
+  phase = 'tablet';
+  for (const w of [768, 834, 1023, 1024, 1199]) {
+    const p = await mk({ w, h: 1024 });
+    for (const L of ['', '/ko']) for (const path of ['/work/baze/', '/writing/', '/about/', '/writing/attention/', ...LISTED.map((x) => `/writing/${x}/`)]) {
+      await p.goto(B + L + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+      const r = await p.evaluate((colLeft) => { const cl = eval(colLeft), R = (e) => e.getBoundingClientRect(), rd = Math.round, q = (s) => document.querySelector(s);
+        const wrap = q('header.wrap'), right = R(wrap).right - parseFloat(getComputedStyle(wrap).paddingRight), lead = q('.page-head .lead');
+        const lines = (e) => rd((R(e).height - parseFloat(getComputedStyle(e).paddingTop)) / parseFloat(getComputedStyle(e).lineHeight));
+        const hs = [...document.querySelectorAll('.prose > h2')].map((h) => { const n = h.nextElementSibling; return { t: h.textContent.slice(0, 24), n: lines(h), l: rd(R(h).left - cl(1)), gap: rd(R(n).top - R(h).bottom), nl: rd(R(n).left - cl(4)), above: h.previousElementSibling ? rd(R(h).top - R(h.previousElementSibling).bottom) : null }; });
+        const k = q('.keep .sec-head'), kh = k && R(k.querySelector('h2')), kd = k && R(k.querySelector('.dek'));
+        return { leadL: rd(R(lead).left - cl(4)), leadGap: rd(right - R(lead).right), hs, keep: k && { one: lines(k.querySelector('h2')) === 1, gap: rd(kd.top - kh.bottom), l: rd(kd.left - cl(4)) } }; }, colLeft.toString());
+      if (w < 1024) ok(`tablet ${w} ${L}${path}: the lead runs from column 4 to the right edge`, Math.abs(r.leadL) <= 1 && Math.abs(r.leadGap) <= 1, `l=${r.leadL} r=${r.leadGap}`);
+      if (path.length > 10 && path.startsWith('/writing/')) { const bad = r.hs.filter((h) => h.n > 2 || Math.abs(h.l) > 1 || h.gap < 16 || h.gap > 32 || Math.abs(h.nl) > 1 || (h.above !== null && Math.abs(h.above - 128) > 2));
+        ok(`tablet ${w} ${L}${path}: section headings sit above their text on column 1, two lines at most, 128 under what came before`, r.hs.length > 1 && !bad.length, bad.length ? JSON.stringify(bad) : `${r.hs.length} headings`); }
+      if (r.keep) ok(`tablet ${w} ${L}${path}: Keep reading sits above its line, on one line`, r.keep.one && r.keep.gap >= 16 && r.keep.gap <= 32 && Math.abs(r.keep.l) <= 1, JSON.stringify(r.keep));
+    }
+    await p.close();
+  }
+}
+
 // ── 2b. a piece: the head (title as the claim, dek as the lead, the facts line, the glance card), the prose on the grid
 if (run('post')) {
   phase = 'post';
