@@ -37,8 +37,8 @@ const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\
               <p class="did measure" set:html={e.did.replace(/ data-card="[^"]*"| style="view-transition-name:[^"]*"/g, '')} />
               {'art' in e && e.art && <p class="art">{e.art.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}</p>}
               {'shots' in e && e.shots && (
-                <figure class="fig shot pair expand">
-                  {e.shots.map((s, i) => <div class="figbox" style={`--r:${(s.width / s.height).toFixed(4)};--w:${s.width / 3}px`}><Zoom {...s} alt={t.jobShots[e.card][i + 1]} lang={lang} /></div>)}
+                <figure class="fig shot pair expand" style={`--pair:${e.shots.map((s) => `minmax(0, ${(s.width / s.height).toFixed(4)}fr)`).join(' ')}`}>
+                  {e.shots.map((s, i) => <div class="figbox" style={`--w:${s.width / 3}px`}><Zoom {...s} alt={t.jobShots[e.card][i + 1]} lang={lang} /></div>)}
                   <figcaption>{t.jobShots[e.card][0]}</figcaption>
                 </figure>
               )}
