@@ -1,0 +1,16 @@
+PASS warn2: 390: figures sit on the creature hit and clear of the others {"seen":8,"over":1,"walkers":46,"far":1.212668002975964,"sums":[],"phase":"cards"}
+PASS warn2: 390: nothing of it is left when the wave ends ["cards",0,0]
+PASS warn2: 390: a giant shows its health {"giant":[5,5.160000000000033,0.6],"bar":[5,5.160000000000033,0.6]}
+PASS warn2: 320: figures sit on the creature hit and clear of the others {"seen":8,"over":1,"walkers":46,"far":1.2126680035744264,"sums":[],"phase":"cards"}
+FAIL warn2 TargetCloseError: Protocol error (Page.captureScreenshot): Target closed
+    at CallbackRegistry.clear (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:88:36)
+    at CdpCDPSession.onClosed (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:121:25)
+    at #onClose (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/cdp/Connection.js:223:21)
+    at WebSocket.<anonymous> (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/node/NodeWebSocketTransport.js:85:30)
+    at callListener (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/event-target.js:290:14)
+    at WebSocket.onClose (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/event-target.js:220:9)
+    at WebSocket.emit (node:events:519:28)
+    at WebSocket.emitClose (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/websocket.js:300:10)
+    at Socket.socketOnClose (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/websocket.js:1450:15)
+    at Socket.emit (node:events:519:28)
+part warn2 exit 124
