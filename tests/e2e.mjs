@@ -83,6 +83,30 @@ if (run('widths')) {
   await p.close();
 }
 
+// ── 2a. tablets and small laptops: the lead uses the width it has, a piece's headings go above their text instead of
+// breaking up in columns 1-3, and the glance card sets its figure beside the facts
+if (run('tablet')) {
+  phase = 'tablet';
+  for (const w of [768, 834, 1023, 1024, 1199]) {
+    const p = await mk({ w, h: 1024 });
+    for (const L of ['', '/ko']) for (const path of ['/work/baze/', '/writing/', '/about/', ...LISTED.map((x) => `/writing/${x}/`)]) {
+      await p.goto(B + L + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+      const r = await p.evaluate((colLeft) => { const cl = eval(colLeft), R = (e) => e.getBoundingClientRect(), rd = Math.round, q = (s) => document.querySelector(s);
+        const wrap = q('header.wrap'), right = R(wrap).right - parseFloat(getComputedStyle(wrap).paddingRight), lead = q('.page-head .lead');
+        const lines = (e) => rd((R(e).height - parseFloat(getComputedStyle(e).paddingTop)) / parseFloat(getComputedStyle(e).lineHeight));
+        const hs = [...document.querySelectorAll('.prose > h2')].map((h) => { const n = h.nextElementSibling; return { t: h.textContent.slice(0, 24), n: lines(h), l: rd(R(h).left - cl(1)), gap: rd(R(n).top - R(h).bottom), nl: rd(R(n).left - cl(4)) }; });
+        const g = q('.page-head .glance'), f = g?.querySelector('.g-fig'), c = g?.querySelector('.g-cap'), li = g?.querySelector('.g-list');
+        const wide = (e) => { const x = document.createRange(); x.selectNodeContents(e); return x.getBoundingClientRect(); };
+        return { leadL: rd(R(lead).left - cl(4)), leadGap: rd(right - R(lead).right), hs, g: f && li ? { beside: R(li).left >= Math.max(wide(f).right, wide(c).right), level: rd(R(li).top - R(f).top), one: lines(f) === 1, l: rd(R(g).left - cl(4)) } : null }; }, colLeft.toString());
+      if (w < 1024) ok(`tablet ${w} ${L}${path}: the lead runs from column 4 to the right edge`, Math.abs(r.leadL) <= 1 && Math.abs(r.leadGap) <= 1, `l=${r.leadL} r=${r.leadGap}`);
+      if (path.length > 10 && path.startsWith('/writing/')) { const bad = r.hs.filter((h) => h.n > 2 || Math.abs(h.l) > 1 || h.gap < 16 || h.gap > 32 || Math.abs(h.nl) > 1);
+        ok(`tablet ${w} ${L}${path}: section headings sit above their text on column 1, two lines at most`, r.hs.length > 1 && !bad.length, bad.length ? JSON.stringify(bad) : `${r.hs.length} headings`); }
+      if (w < 1024 && r.g) ok(`tablet ${w} ${L}${path}: the glance card's figure is on one line, with the facts beside it`, r.g.beside && r.g.one && Math.abs(r.g.level) <= 16 && Math.abs(r.g.l) <= 1, JSON.stringify(r.g));
+    }
+    await p.close();
+  }
+}
+
 // ── 2b. a piece: the head (title as the claim, dek as the lead, the facts line, the glance card), the prose on the grid
 if (run('post')) {
   phase = 'post';
