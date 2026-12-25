@@ -1,0 +1,121 @@
+PASS 1024: post text column is readable  width=612
+PASS post: the nav marks Writing as the page you are in
+PASS post: no TL;DR on the page (the dek says it)
+PASS post: no breadcrumb, rail or % read (the nav says where you are)
+PASS post 1440 /writing/palette/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4  {"fs":47.952,"lines":2,"h1L":-1,"dekL":0}
+PASS post 1440 /ko/writing/palette/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4  {"fs":47.952,"lines":2,"h1L":0,"dekL":0}
+PASS post 1440 /writing/the-sheet/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4  {"fs":47.952,"lines":2,"h1L":-1,"dekL":0}
+PASS post 1920 /writing/palette/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4  {"fs":48,"lines":2,"h1L":-1,"dekL":0}
+PASS post 1920 /ko/writing/palette/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4  {"fs":48,"lines":2,"h1L":0,"dekL":0}
+PASS post 1920 /writing/the-sheet/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4  {"fs":48,"lines":2,"h1L":-1,"dekL":0}
+PASS 1200 /writing/the-sheet/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":879,"dekR":771},"headB":879,"next":1007}
+PASS 1200 /writing/the-sheet/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":879,"dekR":771},"headB":879,"next":1007}
+PASS 1200 /writing/the-sheet/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":3}
+PASS 1200 /writing/palette/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":891,"dekR":771},"headB":891,"next":1019}
+PASS 1200 /writing/palette/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":891,"dekR":771},"headB":891,"next":1019}
+PASS 1200 /writing/palette/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":4}
+PASS 1200 /writing/redesign-skill/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":928,"dekR":771},"headB":928,"next":1056}
+PASS 1200 /writing/redesign-skill/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":928,"dekR":771},"headB":928,"next":1056}
+PASS 1200 /writing/redesign-skill/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":5}
+PASS 1200 /writing/sola/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":797,"dekR":771},"headB":797,"next":925}
+PASS 1200 /writing/sola/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":797,"dekR":771},"headB":797,"next":925}
+PASS 1200 /writing/sola/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":5}
+PASS 1200 /writing/data-model/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":781,"dekR":771},"headB":781,"next":909}
+PASS 1200 /writing/data-model/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":329,"b":781,"dekR":771},"headB":781,"next":909}
+PASS 1200 /writing/data-model/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":4}
+PASS 1200 /ko/writing/the-sheet/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":290,"b":756,"dekR":771},"headB":756,"next":884}
+PASS 1200 /ko/writing/the-sheet/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":290,"b":756,"dekR":771},"headB":756,"next":884}
+PASS 1200 /ko/writing/the-sheet/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":3}
+PASS 1200 /ko/writing/palette/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":340,"b":862,"dekR":771},"headB":862,"next":990}
+PASS 1200 /ko/writing/palette/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":340,"b":862,"dekR":771},"headB":862,"next":990}
+PASS 1200 /ko/writing/palette/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":4}
+PASS 1200 /ko/writing/sola/: the facts line sits under the dek, on the dek's edge  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":290,"b":760,"dekR":771},"headB":760,"next":888}
+PASS 1200 /ko/writing/sola/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":338,"metaL":338,"metaT":24,"col9":795,"gl":{"l":795,"t":290,"b":760,"dekR":771},"headB":760,"next":888}
+PASS 1200 /ko/writing/sola/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":53.28,"dd":14,"rows":5}
+PASS 1200: margin notes sit in the margin, right of the text  {"l":886,"w":250,"pr":862,"vis":"block"}
+PASS 1440 /writing/the-sheet/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":842,"dekR":931},"headB":842,"next":970}
+PASS 1440 /writing/the-sheet/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":842,"dekR":931},"headB":842,"next":970}
+PASS 1440 /writing/the-sheet/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":3}
+PASS 1440 /writing/palette/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":898,"dekR":931},"headB":898,"next":1026}
+PASS 1440 /writing/palette/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":898,"dekR":931},"headB":898,"next":1026}
+PASS 1440 /writing/palette/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":4}
+PASS 1440 /writing/redesign-skill/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":956,"dekR":931},"headB":956,"next":1084}
+PASS 1440 /writing/redesign-skill/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":956,"dekR":931},"headB":956,"next":1084}
+PASS 1440 /writing/redesign-skill/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":5}
+PASS 1440 /writing/sola/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":825,"dekR":931},"headB":825,"next":953}
+PASS 1440 /writing/sola/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":825,"dekR":931},"headB":825,"next":953}
+PASS 1440 /writing/sola/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":5}
+PASS 1440 /writing/data-model/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":788,"dekR":931},"headB":788,"next":916}
+PASS 1440 /writing/data-model/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":347,"b":788,"dekR":931},"headB":788,"next":916}
+PASS 1440 /writing/data-model/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":4}
+PASS 1440 /ko/writing/the-sheet/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":300,"b":777,"dekR":931},"headB":777,"next":905}
+PASS 1440 /ko/writing/the-sheet/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":300,"b":777,"dekR":931},"headB":777,"next":905}
+PASS 1440 /ko/writing/the-sheet/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":3}
+PASS 1440 /ko/writing/palette/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":360,"b":851,"dekR":931},"headB":851,"next":979}
+PASS 1440 /ko/writing/palette/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":360,"b":851,"dekR":931},"headB":851,"next":979}
+PASS 1440 /ko/writing/palette/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":4}
+PASS 1440 /ko/writing/sola/: the facts line sits under the dek, on the dek's edge  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":300,"b":781,"dekR":931},"headB":781,"next":909}
+PASS 1440 /ko/writing/sola/: at a glance sits on column 9, beside the dek, and the head ends before the piece starts  {"dekL":398,"metaL":398,"metaT":24,"col9":955,"gl":{"l":955,"t":300,"b":781,"dekR":931},"headB":781,"next":909}
+PASS 1440 /ko/writing/sola/: at a glance is a card of its own (its own paper under an ink rule), led by the piece's figure when it has one  {"bg":"color(srgb 0.953333 0.953333 0.953333)","page":"rgb(255, 255, 255)","rule":"2px","fig":63.936,"dd":14,"rows":5}
+PASS 1440: margin notes sit in the margin, right of the text  {"l":1066,"w":310,"pr":1010,"vis":"block"}
+PASS 390 /writing/sola/: at a glance stacks under the dek, above what follows  {"l":20,"dekL":20,"t":493,"dekB":408,"b":941,"nextT":1021,"rows":5,"sw":390,"metaT":424}
+PASS 390 /writing/the-sheet/: at a glance stacks under the dek, above what follows  {"l":20,"dekL":20,"t":512,"dekB":427,"b":977,"nextT":1057,"rows":3,"sw":390,"metaT":443}
+PASS margin 1440 /writing/the-sheet/: each note sits on its reference line and ends within its paragraph  [[0,-46,false],[0,0,false],[0,-75,false],[0,0,false]]
+PASS margin 1440 /writing/the-sheet/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1440 /writing/the-sheet/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1440 /writing/palette/: each note sits on its reference line and ends within its paragraph  [[0,-128,false],[0,0,false],[0,0,false],[0,-67,false]]
+PASS margin 1440 /writing/palette/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1440 /writing/palette/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1440 /writing/redesign-skill/: each note sits on its reference line and ends within its paragraph  [[0,-2,false],[0,0,false],[0,0,false],[0,0,false]]
+PASS margin 1440 /writing/redesign-skill/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1440 /writing/redesign-skill/: a figure's caption is under it, on the text edge  [0,0]
+PASS margin 1440 /writing/sola/: each note sits on its reference line and ends within its paragraph  [[0,-39,false],[0,0,false],[0,-10,false]]
+PASS margin 1440 /writing/sola/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1440 /writing/sola/: a figure's caption is under it, on the text edge  [0,0,0]
+PASS margin 1440 /writing/data-model/: each note sits on its reference line and ends within its paragraph  [[0,-39,false],[0,-88,false],[0,0,false],[0,-54,false],[0,-2,false]]
+PASS margin 1440 /writing/data-model/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1440 /writing/data-model/: a figure's caption is under it, on the text edge  [0,0,0]
+PASS margin 1440 /ko/writing/the-sheet/: each note sits on its reference line and ends within its paragraph  [[0,-72,false],[0,0,false],[0,-102,false],[0,0,false]]
+PASS margin 1440 /ko/writing/the-sheet/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1440 /ko/writing/the-sheet/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1440 /ko/writing/palette/: each note sits on its reference line and ends within its paragraph  [[0,-137,false],[0,0,false],[0,0,false],[0,-72,false]]
+PASS margin 1440 /ko/writing/palette/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1440 /ko/writing/palette/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1440 /ko/writing/redesign-skill/: each note sits on its reference line and ends within its paragraph  [[0,-3,false],[0,0,false],[0,0,false],[0,0,false]]
+PASS margin 1440 /ko/writing/redesign-skill/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1440 /ko/writing/redesign-skill/: a figure's caption is under it, on the text edge  [0,0]
+PASS margin 1920 /writing/the-sheet/: each note sits on its reference line and ends within its paragraph  [[0,-46,false],[0,0,false],[0,-75,false],[0,0,false]]
+PASS margin 1920 /writing/the-sheet/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1920 /writing/the-sheet/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1920 /writing/palette/: each note sits on its reference line and ends within its paragraph  [[0,-128,false],[0,0,false],[0,0,false],[0,-67,false]]
+PASS margin 1920 /writing/palette/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1920 /writing/palette/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1920 /writing/redesign-skill/: each note sits on its reference line and ends within its paragraph  [[0,-2,false],[0,0,false],[0,0,false],[0,0,false]]
+PASS margin 1920 /writing/redesign-skill/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1920 /writing/redesign-skill/: a figure's caption is under it, on the text edge  [0,0]
+PASS margin 1920 /writing/sola/: each note sits on its reference line and ends within its paragraph  [[0,-39,false],[0,0,false],[0,-10,false]]
+PASS margin 1920 /writing/sola/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1920 /writing/sola/: a figure's caption is under it, on the text edge  [0,0,0]
+PASS margin 1920 /writing/data-model/: each note sits on its reference line and ends within its paragraph  [[0,-39,false],[0,-88,false],[0,0,false],[0,-54,false],[0,-2,false]]
+PASS margin 1920 /writing/data-model/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1920 /writing/data-model/: a figure's caption is under it, on the text edge  [0,0,0]
+PASS margin 1920 /ko/writing/the-sheet/: each note sits on its reference line and ends within its paragraph  [[0,-72,false],[0,0,false],[0,-102,false],[0,0,false]]
+PASS margin 1920 /ko/writing/the-sheet/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1920 /ko/writing/the-sheet/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1920 /ko/writing/palette/: each note sits on its reference line and ends within its paragraph  [[0,-137,false],[0,0,false],[0,0,false],[0,-72,false]]
+PASS margin 1920 /ko/writing/palette/: a diagram's caption ends on its bottom edge, and starts below its top  []
+PASS margin 1920 /ko/writing/palette/: a figure's caption is under it, on the text edge  [0,0,0,0,0,0,0]
+PASS margin 1920 /ko/writing/redesign-skill/: each note sits on its reference line and ends within its paragraph  [[0,-3,false],[0,0,false],[0,0,false],[0,0,false]]
+PASS margin 1920 /ko/writing/redesign-skill/: a diagram's caption ends on its bottom edge, and starts below its top  [[0,true],[0,true]]
+PASS margin 1920 /ko/writing/redesign-skill/: a figure's caption is under it, on the text edge  [0,0]
+PASS lead /writing/the-sheet/: opens with timeline.jpg across the page, after the head, not repeated  {"lead":true,"has":true,"dup":false,"order":true,"w":1312}
+PASS lead /ko/writing/the-sheet/: opens with timeline.jpg across the page, after the head, not repeated  {"lead":true,"has":true,"dup":false,"order":true,"w":1312}
+PASS lead /writing/palette/: opens with baze-co.jpg across the page, after the head, not repeated  {"lead":true,"has":true,"dup":false,"order":true,"w":1312}
+PASS lead /writing/data-model/: opens with wrapped.webp across the page, after the head, not repeated  {"lead":true,"has":true,"dup":false,"order":true,"w":1312}
+PASS lead /ko/writing/data-model/: opens with wrapped.webp across the page, after the head, not repeated  {"lead":true,"has":true,"dup":false,"order":true,"w":1312}
+PASS lead /writing/redesign-skill/: no lead picture  {"lead":false,"has":false,"dup":false,"order":null,"w":0}
+PASS lead /writing/sola/: no lead picture  {"lead":false,"has":false,"dup":false,"order":null,"w":0}
+PASS 1920: the grid is centred, the text column stays one measure, figures reach the grid's right edge  {"L":304,"R":1616,"textW":612,"figR":1616,"sw":1920}
+PASS no JS errors anywhere
+
+119 passing, 0 failing
