@@ -8,7 +8,8 @@
 // A capture whose labels would be too small to read on a phone gets a phone cut, a part of the same file, named <file>-phone.webp:
 //   <img src="/writing/the-sheet/timeline.jpg" width="1600" height="730" data-phone="539 0 534 602">
 // data-phone is where the cut sits in the capture, in px: left, top, width, height. The viewer still opens the whole capture.
-// data-target-phone (on the figure, in % of the whole capture like data-target) is for a note whose target the cut leaves out.
+// Above 560px the cut would be drawn past its own size, so the whole capture is back. data-target-phone (on the figure, in % of
+// the whole capture like data-target) points the note at something in the cut, far enough from the note for an arrow.
 const MIN = 480; // px: narrower captures don't open
 const attr = (tag: string, k: string) => tag.match(new RegExp(` ${k}="([^"]*)"`))?.[1];
 const n1 = (x: number) => String(Math.round(x * 10) / 10);
@@ -35,7 +36,7 @@ export const expand = (html: string, open: string) => html.replace(/<figure\b[^>
       after = `<span class="target" id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%${phone}" aria-hidden="true"></span>`;
     }
     const src = attr(img, 'src')!, whole = img.replace(/ data-phone="[^"]*"/, '');
-    const pic = box ? `<picture><source media="(max-width:767px)" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
+    const pic = box ? `<picture><source media="(max-width:560px)" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
     return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}" aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>`;
   });
   if (!zoomed) return fig;

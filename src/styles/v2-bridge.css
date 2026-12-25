@@ -176,7 +176,7 @@ header.wrap{ position:relative; z-index:2; }
 .fig .figbox :is(img, video){ border:0; }
 .zoom picture{ display:contents; }
 /* a phone cut shows a part of the capture, so a note's target has its place in the cut (inline, src/lib/figures.ts) */
-@media (max-width:767px){ .target[style*="--pl"]{ left:var(--pl) !important; top:var(--pt) !important; width:var(--pw) !important; height:var(--ph) !important; } }
+@media (max-width:560px){ .target[style*="--pl"]{ left:var(--pl) !important; top:var(--pt) !important; width:var(--pw) !important; height:var(--ph) !important; } }
 /* a recording at rest: its poster and one play button in the middle; the whole picture is the target (src/lib/figures.ts) */
 .vplay{ position:absolute; inset:0; display:grid; place-items:center; border-radius:var(--r-figure); }
 .vplay svg{ width:64px; height:64px; fill:var(--ink); transition:transform var(--dur-feedback) var(--ease-out); }
