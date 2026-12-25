@@ -121,16 +121,16 @@ Take the color out and look. Set the primary to gray and open your ten most-used
 <ul role="list">
 <li>
 <img src="/writing/palette/factchat-buttons.webp" alt="The blue Contact button beside an outlined Watch video button on the FactChat homepage" loading="lazy" width="476" height="120">
-<img src="/writing/palette/factchat-buttons-gray.webp" alt="The same two buttons in gray: Contact is now a faded gray beside the black text of Watch video" loading="lazy" width="476" height="120">
-<p><b>FactChat, April 2026</b> In gray, Contact looks disabled.</p>
+<img src="/writing/palette/factchat-buttons-gray.webp" alt="The same two buttons in gray: Contact is now a mid-gray, paler than the black text of Watch video" loading="lazy" width="476" height="120">
+<p><b>FactChat, April 2026</b> In gray, Contact is paler than the words beside it.</p>
 </li>
 <li>
-<img src="/writing/palette/baze-buttons.webp" alt="The Baze login form: a teal checkbox and link above a wide black login button" loading="lazy" width="476" height="120">
+<img src="/writing/palette/baze-buttons.webp" alt="The bottom of the Baze login form: a teal checkbox and link above a wide black login button" loading="lazy" width="476" height="120">
 <img src="/writing/palette/baze-buttons-gray.webp" alt="The same form in gray: the login button hasn’t changed" loading="lazy" width="476" height="120">
-<p><b>Baze, October 2026</b> The login button was already black, so it still comes first.</p>
+<p><b>Baze, October 2026</b> The login button was already black, so it doesn’t change.</p>
 </li>
 </ul>
-<figcaption>Cut from the FactChat homepage and the Baze login page above: as they were, then with the color taken out.</figcaption>
+<figcaption>Cut from the FactChat homepage and the Baze login page above, in color and then in gray. They’re different kinds of page, so compare each one with itself.</figcaption>
 </figure>
 
 And build the seam even when the feature is doubtful. Our single color layer is why the color swap cost a few pull requests instead of a rewrite. A feature built on a guess can go unused. Work that makes the product easier to change gets used by a change you didn't plan, and that change shows you what your old values were holding up.

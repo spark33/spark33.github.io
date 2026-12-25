@@ -366,6 +366,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose .refs p{ margin:var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); text-wrap:pretty; }
 .prose .refs p b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
 @media (max-width:767px){ .prose .refs ul{ grid-template-columns:minmax(0, 1fr); } }
+@media (max-width:1023px){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
 
 /* redesign-skill: the day it was built, to scale. --a and --b are where a stretch starts and ends, in % of 10:52 to 18:25. Wide: the day
    runs across and each label starts at its stretch (the last one ends at the day's end). Narrow: it runs down, labels to the right */

@@ -115,17 +115,17 @@ logician-ui의 다음 메이저 버전은 지금 알파 단계다. 여기서는 
 <figure class="refs drained">
 <ul role="list">
 <li>
-<img src="/writing/palette/factchat-buttons.webp" alt="팩트챗 첫 화면의 파란색 Contact 버튼과 테두리만 있는 Watch video 버튼" loading="lazy" width="476" height="120">
-<img src="/writing/palette/factchat-buttons-gray.webp" alt="같은 두 버튼을 회색으로 바꾼 것. Contact 버튼이 옆의 검은 글자보다 흐린 회색이 됐다" loading="lazy" width="476" height="120">
-<p><b>팩트챗, 2026년 4월</b> 회색으로 바꾸면 Contact 버튼이 비활성 상태처럼 보인다.</p>
+<img src="/writing/palette/factchat-buttons.webp" alt="팩트챗 홈페이지의 파란색 Contact 버튼과 테두리만 있는 Watch video 버튼" loading="lazy" width="476" height="120">
+<img src="/writing/palette/factchat-buttons-gray.webp" alt="같은 두 버튼을 회색으로 바꾼 것. Contact 버튼이 옆의 검은 글자보다 흐린 중간 회색이 됐다" loading="lazy" width="476" height="120">
+<p><b>팩트챗, 2026년 4월</b> 회색으로 바꾸면 Contact 버튼이 옆 글자보다 흐리다.</p>
 </li>
 <li>
-<img src="/writing/palette/baze-buttons.webp" alt="베이즈 로그인 폼. 청록색 체크박스와 링크 아래에 넓은 검은색 로그인 버튼이 있다" loading="lazy" width="476" height="120">
+<img src="/writing/palette/baze-buttons.webp" alt="베이즈 로그인 폼의 아랫부분. 청록색 체크박스와 링크 아래에 넓은 검은색 로그인 버튼이 있다" loading="lazy" width="476" height="120">
 <img src="/writing/palette/baze-buttons-gray.webp" alt="같은 폼을 회색으로 바꾼 것. 로그인 버튼은 그대로다" loading="lazy" width="476" height="120">
-<p><b>베이즈, 2026년 10월</b> 로그인 버튼은 원래 검은색이라 여전히 가장 먼저 보인다.</p>
+<p><b>베이즈, 2026년 10월</b> 로그인 버튼은 원래 검은색이라 그대로다.</p>
 </li>
 </ul>
-<figcaption>위에 나온 팩트챗 첫 화면과 베이즈 로그인 화면에서 잘라 왔다. 위는 원래 색, 아래는 색을 뺀 것이다.</figcaption>
+<figcaption>위에 나온 팩트챗 홈페이지와 베이즈 로그인 화면에서 잘라 왔다. 위는 원래 색, 아래는 색을 뺀 것이다. 서로 다른 종류의 화면이니 각각 위아래로만 비교하면 된다.</figcaption>
 </figure>
 
 그리고 기능이 미심쩍어도 이음매는 만들어 둔다. 모든 색을 레이어 하나로 모아 둔 덕분에 색을 바꾸는 일은 재작성이 아니라 PR 몇 개로 끝났다. 짐작으로 만든 기능은 아무도 안 쓸 수 있다. 제품을 고치기 쉽게 해 두는 일은 계획에 없던 변화가 올 때 쓸모가 생긴다. 예전 값들이 무엇을 떠받치고 있었는지도 그때 드러난다.
