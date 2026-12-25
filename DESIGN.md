@@ -63,7 +63,7 @@ assembled from those two files; never edit a token there by hand, change the des
    Only times the piece or its source gives; across from a 680px figure up, down below it.
 17. **Earlier work is shown as it runs today** (`.pair`, About, 2026-12-25): captures of the public product or its public docs, at most two for a job, one height,
    each opening at full size. Only work Sean's own record covers (`src/data/resume.ts`), and only where the public code shows it's still that work. The caption
-   says what each one is, what Sean did on it, and the month it was captured. A job with nothing public has no picture.
+   says what each one is, what Sean did on it, that others have carried it on, and the month it was captured; in the viewer each picture has its own. A job with nothing public has no picture.
 
 ## The rail
 
