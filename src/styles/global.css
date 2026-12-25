@@ -542,9 +542,6 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose .split .key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:var(--r-sm);background:var(--fg);margin-right:var(--s-8)}
 .prose .split .key span:nth-child(2)::before{opacity:.45}.prose .split .key span:nth-child(3)::before{opacity:.2}
 .prose figure.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-12)}.prose figure.two figcaption{grid-column:1 / -1;margin-top:0}
-.prose .sws{display:flex;flex-wrap:wrap;gap:var(--s-12) var(--s-24);font-size:var(--t-sm);color:var(--soft);font-variant-numeric:tabular-nums lining-nums}
-.prose .sw{display:inline-flex;align-items:center;gap:var(--s-8)}
-.prose .sw::before{content:"";width:20px;height:20px;border-radius:var(--r-sm);background:var(--c);box-shadow:inset 0 0 0 1px var(--rule)}
 /* data-model: the CRRUD grid; row heads are entities and relationships, a dot is an empty cell, .gap is the one to build */
 .prose figure.crrud{width:calc(100% + var(--margin))}
 .prose .crrud table{font-size:var(--t-sm);min-width:640px}
