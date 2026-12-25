@@ -1,0 +1,23 @@
+PASS phone /writing/attention/ .post .dek uses the width  width=350
+PASS phone /writing/attention/ .post h1 uses the width  width=351
+PASS phone /work/baze/ .case .col-body p.measure uses the width  width=350
+PASS phone /writing/attention/ .keep .rows uses the width  width=350
+PASS phone / .site-foot h2 uses the width  width=350
+PASS phone / .site-foot .foot uses the width  width=350
+PASS phone /work/baze/ .case .glance uses the width  width=350
+PASS phone /writing/ .rows uses the width  width=350
+PASS phone /about/ .cv uses the width  width=350
+PASS phone: the nav fits: Email and the other language in the first row, the three links under it, 44px targets  {"mail":[8,310,44],"other":[370,44],"links":[[52,44],[52,44],[52,44]]}
+PASS phone: #work lands at the top of the screen  top=88
+PASS gate: no key → under construction  http://localhost:4321/under-construction/
+PASS gate: wrong key → under construction  http://localhost:4321/under-construction/
+PASS gate: right key opens the page and cleans the URL  http://localhost:4321/work/baze/#result
+PASS gate: Back to the first page (after the key) still swaps the content  http://localhost:4321/work/baze/#result
+PASS gate: key remembered
+PASS gate: ?preview=off forgets
+PASS gate: /writing/ is gated too  http://localhost:4321/under-construction/
+PASS gate: /about/ is gated too  http://localhost:4321/under-construction/
+PASS gate: /ko/about/ is gated too  http://localhost:4321/under-construction/
+PASS no JS errors anywhere
+
+21 passing, 0 failing
