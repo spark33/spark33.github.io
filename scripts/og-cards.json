@@ -1,0 +1,172 @@
+{
+ "/og.png": {
+  "title": "Hi, I’m Sean. I lead product for Baze, and I build a lot of its frontend myself."
+ },
+ "/og/baze.jpg": {
+  "title": "Baze",
+  "dek": "One account for 80+ AI models, plus agents for research, slides, images and video."
+ },
+ "/og/attention.jpg": {
+  "title": "Attention is the new bottleneck",
+  "dek": "AI made the work fast. Now the slow part is how much a person can review and decide in a day."
+ },
+ "/og/chemistry.jpg": {
+  "title": "Team chemistry is something you can design",
+  "dek": "Deloitte's Business Chemistry, and how the mix came together on the team I lead."
+ },
+ "/og/data-model.jpg": {
+  "title": "Finding use cases in the data model: a walkthrough with Spotify"
+ },
+ "/og/palette.jpg": {
+  "title": "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen",
+  "shows": [
+   "#45EC88",
+   "#343543",
+   "#1751D0",
+   "#9117D0",
+   "#F5EDE0",
+   "#252525",
+   "#FF8680",
+   "#DA483E",
+   "#48607A"
+  ]
+ },
+ "/og/redesign-skill.jpg": {
+  "title": "Teaching an AI agent to research before it redesigns a UI",
+  "shows": [
+   "287px of header",
+   "104px"
+  ]
+ },
+ "/og/sola.jpg": {
+  "title": "Building an AI chief-of-staff that sends one reminder a day",
+  "shows": [
+   "09:17",
+   "Overdue: Wednesday's bookings block. Done, or move to Sat 09:30?"
+  ]
+ },
+ "/og/sparkle.jpg": {
+  "title": "The sparkle icon was a shrug",
+  "dek": "Nobody could say what AI features did, so we gave them a sparkle. The ones that survived either did everything, or just said what they did."
+ },
+ "/og/the-sheet.jpg": {
+  "title": "We replaced Jira with a board that updates itself",
+  "shows": [
+   "기획 중",
+   "planning",
+   "개발 준비 완료",
+   "ready",
+   "진행 중",
+   "PR opened",
+   "dev 머지",
+   "merged to dev",
+   "staging 머지",
+   "on staging",
+   "완료",
+   "on main"
+  ]
+ },
+ "/og/this-site.jpg": {
+  "title": "Paper, grain and a moon",
+  "dek": "How this site was made, and why it looks like 한지."
+ },
+ "/og-ko.png": {
+  "title": "안녕하세요, 박상현이에요. 베이즈 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요."
+ },
+ "/og/ko/baze.jpg": {
+  "title": "베이즈",
+  "dek": "계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요."
+ },
+ "/og/ko/attention.jpg": {
+  "title": "이제 병목은 사람의 주의력이다",
+  "dek": "AI 덕분에 일은 빨라졌다. 이제 느린 건 한 사람이 하루에 검토하고 결정할 수 있는 양이다."
+ },
+ "/og/ko/chemistry.jpg": {
+  "title": "팀 케미스트리도 설계할 수 있다",
+  "dek": "딜로이트의 Business Chemistry 이야기, 그리고 내가 이끄는 팀이 그 조합을 맞춰 간 과정."
+ },
+ "/og/ko/data-model.jpg": {
+  "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로"
+ },
+ "/og/ko/palette.jpg": {
+  "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다",
+  "shows": [
+   "#45EC88",
+   "#343543",
+   "#1751D0",
+   "#9117D0",
+   "#F5EDE0",
+   "#252525",
+   "#FF8680",
+   "#DA483E",
+   "#48607A"
+  ]
+ },
+ "/og/ko/redesign-skill.jpg": {
+  "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
+  "shows": [
+   "헤더 287px",
+   "104px"
+  ]
+ },
+ "/og/ko/sola.jpg": {
+  "title": "하루 한 번만 알리는 AI 비서 만들기",
+  "shows": [
+   "09:17",
+   "밀린 일: 수요일에 예약하려고 비워 둔 시간. 끝내셨어요, 아니면 토요일 9시 30분으로 옮길까요?"
+  ]
+ },
+ "/og/ko/sparkle.jpg": {
+  "title": "반짝이 아이콘은 사실 ‘글쎄요’였다",
+  "dek": "AI 기능이 뭘 하는지 아무도 설명하지 못해서 반짝이를 붙였다. 살아남은 건 정말로 뭐든 하는 기능이거나 하는 일을 글자로 그냥 말해 주는 기능이었다."
+ },
+ "/og/ko/the-sheet.jpg": {
+  "title": "Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다",
+  "shows": [
+   "기획 중",
+   "planning",
+   "개발 준비 완료",
+   "ready",
+   "진행 중",
+   "PR을 열면",
+   "dev 머지",
+   "dev에 머지되면",
+   "staging 머지",
+   "스테이징",
+   "완료",
+   "main에 들어가면"
+  ]
+ },
+ "/og/ko/this-site.jpg": {
+  "title": "한지, 결, 그리고 달",
+  "dek": "이 사이트를 어떻게 만들었고 왜 한지처럼 보이는지."
+ },
+ "/og/resume.jpg": {
+  "title": "Frontend lead for AI products and the design systems behind them",
+  "shows": [
+   "Mindlogic",
+   "Product & Frontend Lead",
+   "Apr 2024 – Present",
+   "MongoDB",
+   "UI Engineer",
+   "Feb 2022 – Jan 2024",
+   "Deloitte Digital",
+   "Frontend Engineer",
+   "Sep 2019 – Feb 2022"
+  ]
+ },
+ "/og/resume-pm.jpg": {
+  "title": "Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI",
+  "shows": [
+   "Mindlogic",
+   "Product & Frontend Lead",
+   "Apr 2024 – Present",
+   "MongoDB",
+   "UI Engineer",
+   "Feb 2022 – Jan 2024",
+   "Deloitte Digital",
+   "Frontend Engineer",
+   "Sep 2019 – Feb 2022"
+  ]
+ }
+}

@@ -38,10 +38,11 @@ To publish: set `UNDER_CONSTRUCTION = false`.
   draft: listed on the home page, but noindex and left out of the sitemap, feed and llms.txt.
 - While `UNDER_CONSTRUCTION` is true every page is noindex except `/under-construction/`, which carries
   the Person entity so a search for Sean already finds the right one. At launch it flips to noindex.
-- `public/og.png` and `public/og-ko.png` (1200×630 share images) are Chrome screenshots of `scripts/og.html` and
-  `scripts/og-ko.html`, in the v2 look: the claim on white with its marker underline, the blue field at the foot.
-- Each piece has its own share card, `public/og/<slug>.jpg` and `public/og/ko/<slug>.jpg`: its title and dek on the
-  same card, made by `node scripts/og.mjs` (template `scripts/og-post.html`; run it on CI). It renders the site cards
-  too, with the site's own self-hosted fonts (the @font-face rules from `src/styles/v2.css`). Rerun it when a title or dek
-  changes or a piece is added; the e2e suite fails if a piece has no card.
+- Share cards (1200×630) all come from one template, `scripts/og-card.html`, filled in by `node scripts/og.mjs` (run it
+  on CI): the page's title over a picture from the page, or its dek while it's a draft with nothing to show. The home page
+  has `public/og.png` and `og-ko.png`; `public/og/` (Korean in `public/og/ko/`) has every piece, the case study
+  (`baze.jpg`) and the resumes (`resume.jpg`, `resume-pm.jpg`). The words come from the site's own sources, and
+  each run records them in `scripts/og-cards.json`. Only pictures with nothing private in them: a preview travels
+  further than the page. Rerun it when a title, a dek, the home claim, a resume's line or
+  jobs, or the figure a card quotes changes, or a piece is added: the e2e suite fails when a card is missing or says something the page no longer does.
 - `public/work/baze/`: real Baze screens, captured from baze.co's own app stills (Oct 2026).
