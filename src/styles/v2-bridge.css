@@ -260,8 +260,9 @@ header.wrap{ position:relative; z-index:2; }
 .model .lines .inferred{ stroke-dasharray:5 6; }
 .model .nouns rect{ fill:var(--ground); stroke:var(--ink); stroke-width:1.5px; }
 .model .nouns text{ font-family:var(--sans); font-weight:var(--sans-w-strong); font-size:var(--fs-body); fill:var(--ink); text-anchor:middle; }
-/* a verb sits on its line: the white around the letters is what opens the line there */
-.model .verbs text{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:var(--fs-pen); fill:var(--mark-note); text-anchor:middle; stroke:var(--ground); stroke-width:16px; stroke-linejoin:round; paint-order:stroke; }
+/* a verb sits on its line, which opens for it */
+.model .verbs rect{ fill:var(--ground); }
+.model .verbs text{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:var(--fs-pen); fill:var(--mark-note); text-anchor:middle; }
 .model .ring{ fill:none; stroke:var(--mark-decision); stroke-width:var(--stroke-circle); stroke-linecap:round; }
 
 /* ---- 3g2. things inside a piece that ran into each other ---- */

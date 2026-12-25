@@ -1,8 +1,9 @@
 // The drawing in "Finding use cases in the data model": a product's nouns in boxes and the verbs on the lines between them, before
-// any grid. In the Markdown it's one line, <figure class="model" data-model="spotify">, and the SVG is drawn here at build time.
-// The nouns and lines are the ones in the piece: every relationship row of its grid, the lines its text names (a track in an album
-// and in a playlist, a play), and the inferred line it says it draws dashed. A new line here needs a row or a sentence there.
-// Nouns are ink; lines and verbs are the pen; the one circle is the noun the next sentence is about (DESIGN.md, "The hand").
+// any grid. In the Markdown it's one line, <figure class="model">, and the SVG of the Spotify model is drawn here at build time.
+// The nouns and lines are the ones in the piece: every direct relationship in its grid (a Blend is two users' plays, so it runs
+// through Play), the lines its text describes (a play, a track in an album or a playlist, the inferred line it says it draws dashed),
+// and Artist makes Album, which the grid's "new releases" rests on. A new line here needs a row or a sentence there.
+// Nouns are ink; lines and verbs are the pen; the one circle is the noun the next sentence is about (DESIGN.md, rule 11).
 // Two layouts, because the lines have to stay readable: wide, and tall for phones and narrow tablets (v2-bridge.css picks one).
 import type { Lang } from '../i18n';
 
@@ -24,13 +25,13 @@ const lines = (v: string[]): Line[] => ([['user', 'track'], ['user', 'play'], ['
   ['track', 'playlist'], ['device', 'track'], ['plan', 'user'], ['user', 'session'], ['user', 'user'], ['track', 'track']] as const)
   .map(([from, to], i) => ({ from, to, verb: v[i], ...(i === 12 ? { dashed: true as const } : {}) }));
 const LINES: Record<Lang, Line[]> = {
-  en: lines(['likes', 'presses', 'of', 'follows', 'makes', 'is in', 'edits', 'is in', 'has', 'covers', 'is in', 'follows', 'is like']),
-  ko: lines(['좋아한다', '누른다', '튼다', '팔로한다', '낸다', '들어 있다', '편집한다', '들어 있다', '담고 있다', '묶는다', '참여한다', '팔로한다', '비슷하다']),
+  en: lines(['likes', 'presses', 'is of', 'follows', 'makes', 'is in', 'edits', 'is in', 'has', 'covers', 'is in', 'follows', 'is like']),
+  ko: lines(['좋아한다', '누른다', '기록한다', '팔로한다', '낸다', '들어 있다', '편집한다', '들어 있다', '담고 있다', '묶는다', '참여한다', '팔로한다', '비슷하다']),
 };
 // what a screen reader hears: the same lines as sentences
 const SAY: Record<Lang, string> = {
-  en: 'Spotify drawn as nouns in boxes with a verb on each line between them. User likes Track. User presses Play, a Play is of a Track. User follows Artist. User follows User. User edits Playlist. User is in Session. Plan covers User. Artist makes Album. Track is in Album. Track is in Playlist. Device has Track. Dashed: Track is like Track. Play is circled.',
-  ko: '스포티파이를 상자에 든 명사와 그 사이 선에 적은 동사로 그린 그림. 사용자가 곡을 좋아한다. 사용자가 재생을 누르고, 재생은 곡을 튼다. 사용자가 아티스트를 팔로한다. 사용자가 사용자를 팔로한다. 사용자가 플레이리스트를 편집한다. 사용자가 세션에 참여한다. 요금제가 사용자를 묶는다. 아티스트가 앨범을 낸다. 곡이 앨범에 들어 있다. 곡이 플레이리스트에 들어 있다. 기기가 곡을 담고 있다. 점선: 곡이 곡과 비슷하다. 재생에 동그라미가 쳐져 있다.',
+  en: 'Spotify drawn as nouns in boxes with a verb on each line between them. User likes Track. User presses Play. Play is of Track. User follows Artist. User follows User. User edits Playlist. User is in Session. Plan covers User. Artist makes Album. Track is in Album. Track is in Playlist. Device has Track. Dashed: Track is like Track. Play is circled.',
+  ko: '스포티파이를 상자에 든 명사와 그 사이 선에 적은 동사로 그린 그림. 사용자가 곡을 좋아한다. 사용자가 재생을 누른다. 재생이 곡을 기록한다. 사용자가 아티스트를 팔로한다. 사용자가 사용자를 팔로한다. 사용자가 플레이리스트를 편집한다. 사용자가 세션에 참여한다. 요금제가 사용자를 묶는다. 아티스트가 앨범을 낸다. 곡이 앨범에 들어 있다. 곡이 플레이리스트에 들어 있다. 기기가 곡을 담고 있다. 점선: 곡이 곡과 비슷하다. 재생에 동그라미가 쳐져 있다.',
 };
 
 // the runs follow the order of the lines above
@@ -49,7 +50,7 @@ const WIDE: Layout = {
     { a: ['t', .2], b: ['b', .2] },
     { a: ['r'], b: ['l'], off: [0, -25] },
     { a: ['b', -.2], b: ['t', -.2] },
-    { a: ['l', .5], b: ['b', -.75], c: [[-78, 24], [-46, 84]] },
+    { a: ['l', .5], b: ['b', -.75], c: [[-96, 30], [-60, 112]] },
     { a: ['r', -.5], b: ['r', .5], c: [[90, -46], [90, 46]] },
   ],
 };
@@ -74,6 +75,8 @@ const TALL: Layout = {
 };
 
 const f = (n: number) => String(+n.toFixed(1));
+/** About how wide a word is in the hand at 24px (Shantell Sans, IM혜민체): enough to size the gap in a line. */
+const wide = (word: string) => [...word].reduce((n, c) => n + (/[가-힣]/.test(c) ? 20 : /[il ]/.test(c) ? 7 : /[mw]/.test(c) ? 19 : 13), 0);
 const GAP = 4, RING = 16; // px between a line's end and its box, or the marker circle around it
 function end([side, along = 0]: End, L: Layout, k: string): Pt {
   const [x, y] = L.at[k], w = L.own?.[k] ?? L.box[0], h = L.box[1], s = side === 'l' || side === 't' ? -1 : 1, g = k === 'play' ? RING + GAP : GAP;
@@ -100,7 +103,9 @@ function draw(L: Layout, lang: Lang, cls: string): string {
     const ang = Math.atan2(by - c2[1], bx - c2[0]), hl = 11, tip = (s: number) => `${f(bx - hl * Math.cos(ang + s))} ${f(by - hl * Math.sin(ang + s))}`;
     strokes.push(`<path${l.dashed ? ' class="inferred"' : ''} d="M${f(ax)} ${f(ay)}C${[...c1, ...c2, bx, by].map(f).join(' ')}"/><path d="M${tip(-.5)}L${f(bx)} ${f(by)}L${tip(.5)}"/>`);
     const t = r.at ?? .5, u = 1 - t, at = (k: 0 | 1) => u ** 3 * [ax, ay][k] + 3 * u * u * t * c1[k] + 3 * u * t * t * c2[k] + t ** 3 * [bx, by][k];
-    verbs.push(`<text x="${f(at(0) + (r.off?.[0] || 0))}" y="${f(at(1) + (r.off?.[1] || 0))}" dy=".32em">${l.verb}</text>`);
+    // the line opens for its verb: a patch of the page's white behind it, as wide as the word is in the hand
+    const x = at(0) + (r.off?.[0] || 0), y = at(1) + (r.off?.[1] || 0), vw = wide(l.verb) + 14;
+    verbs.push(`<rect x="${f(x - vw / 2)}" y="${f(y - 14)}" width="${f(vw)}" height="28"/><text x="${f(x)}" y="${f(y)}" dy=".32em">${l.verb}</text>`);
   });
   const boxes = Object.entries(L.at).map(([k, [x, y]], _i, _all, w = L.own?.[k] ?? bw) => `<rect x="${x - w / 2}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="6"/><text x="${x}" y="${y}" dy=".35em">${NOUNS[lang][k]}</text>`);
   return `<svg class="${cls}" viewBox="1 ${L.top} ${L.w} ${L.h}" role="img" aria-label="${SAY[lang]}"><g class="lines">${strokes.join('')}</g><g class="verbs">${verbs.join('')}</g><g class="nouns">${boxes.join('')}</g><path class="ring" d="${circle(L.at.play, bw / 2 + 11, bh / 2 + 10)}"/></svg>`;
@@ -109,3 +114,6 @@ function draw(L: Layout, lang: Lang, cls: string): string {
 /** Fills every <figure class="model"> in a piece's HTML. */
 export const models = (html: string, lang: Lang) =>
   html.replace(/(<figure class="model")[^>]*>/g, (_, tag) => `${tag}>${draw(WIDE, lang, 'm-wide')}${draw(TALL, lang, 'm-tall')}`);
+
+/** The same drawing in words, for the Markdown a piece is also published as (src/lib/llms.ts). */
+export const modelsAsText = (md: string, lang: Lang = 'en') => md.replace(/<figure class="model">/g, `$&\n<p>${SAY[lang]}</p>`);
