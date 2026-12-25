@@ -2,6 +2,7 @@
 // Workbench, not part of the site: the at-a-glance box in each direction tried (2026-11-29), with real pieces, light
 // and dark side by side. The boxes are the real component (src/components/Glance.astro) fed the real frontmatter; the
 // shipped direction is styled in global.css, the others only here. Gated and noindex, not in the sitemap or any list.
+import '../../styles/lab.css'; // first, so v2 wins where both speak
 import Base from '../../layouts/Base.astro';
 import Glance from '../../components/Glance.astro';
 import { getPosts } from '../../lib/posts';

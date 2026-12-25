@@ -138,7 +138,8 @@ const [linkedin, github] = PERSON.sameAs;
     </div>
   </footer>
 
-  <script type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) })} />
+  {/* what the lab's hover cards read; no other page needs it */}
+  {page === 'lab' && <script type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) })} />}
   <script>
     import { initSite } from '../scripts/site';
     import { initHand } from '../scripts/hand';

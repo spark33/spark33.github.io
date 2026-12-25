@@ -42,7 +42,7 @@ html:root{ --font:var(--sans); --rail:0px; --top:var(--s8);
   --t-xl:var(--fs-h2); --t-2xl:var(--fs-h2); --t-3xl:var(--fs-title); --t-4xl:var(--fs-title);
   --lh-solid:1; --lh-heading:var(--lh-h2); --lh-ui:1.5; --lh-read:var(--lh-body);
   --r-sm:var(--r-control); --r-md:var(--r-figure); --r-lg:var(--r-figure);
-  /* the old centring gutter (lab pages): the v2 content edge */
+  /* the v2 content edge, for what still measures itself from --gut */
   --gut:max(var(--m), (100vw - var(--maxw)) / 2 + var(--m)); }
 :lang(ko){ --lh-read:1.7; }
 html{ background:var(--ground); color:var(--ink); scrollbar-color:auto; }
@@ -213,7 +213,6 @@ header.wrap{ position:relative; z-index:2; }
 .cv .art a{ color:var(--link); min-height:44px; display:inline-flex; align-items:center; margin-right:var(--s5); }
 .cv > li + li{ margin-top:var(--gap-in); }
 .about-body .col-body > p + p{ margin-top:var(--gap-in); }
-.about-body .col-body > * + .cv{ margin-top:var(--gap-group); }   /* first in its block, the list starts level with its heading */
 .cv .what{ text-wrap:balance; }
 
 /* ---- 3e. 404 ---- */
@@ -223,14 +222,6 @@ header.wrap{ position:relative; z-index:2; }
 @media (max-width:767px){ .nf p{ grid-column:1 / -1; } }   /* four columns there: column 4 is a sliver at the right edge */
 .nf .link{ display:inline-flex; align-items:center; min-height:44px; }
 
-/* ---- 3f. lab pages keep their old markup inside the new frame ---- */
-/* (the old hero lab, /lab/hero/: its wall and filmstrip measure themselves against the old rail and centring, so the lab
-   keeps that geometry inside the new nav and footer) */
-[data-page=lab] main{ --cols:repeat(12,minmax(0,1fr)); padding:0 var(--m); }
-@media (min-width:901px){
-  [data-page=lab]{ --rail:272px; --gut:max(0px, (100vw - 1272px) / 2); }
-  [data-page=lab] main{ margin-left:calc(var(--gut) + var(--rail)); padding:0 var(--s-48) 0 0; max-width:1000px; }
-}
 .cv .did a{ color:var(--link); }
 
 /* ---- 3g. line breaks: no last line of one word, no year or hyphenated word cut in two ---- */
