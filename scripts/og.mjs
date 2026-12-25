@@ -24,31 +24,34 @@ const front = (md) => {
   return { title: get('title'), dek: get('dek') };
 };
 
-// What each card shows. A screen is a cut of the real picture: [file, its width on the card, x, y], in card px.
+// What each card shows: [the picture, the words and colors in it]. The words are taken from the page's own source, and
+// go into og-cards.json so the e2e suite can look for them on the page. A screen is a cut of the real picture: file, its
+// width on the card, x and y in card px. Only screens with nothing private in them: a preview travels further than a page.
 const shot = (file, w, x, y) => `<div class="shot" style="background-image:url(${file});background-size:${w}px auto;background-position:${-x}px ${-y}px"></div>`;
+const all = (md, re, n) => { const m = [...md.matchAll(re)]; if (m.length !== n) throw new Error(`${re} found ${m.length}, not ${n}: the piece changed, look at its card again`); return m; };
 const ART = {
-  home: () => shot('/work/baze/picker.webp', 1800, 345, 0),
-  baze: () => '<div class="full" style="background-image:url(/work/baze/decks.webp)"></div>',
-  'the-sheet': () => shot('/writing/the-sheet/timeline.jpg', 1840, 200, 0),
-  palette: (lang, md) => `<div class="paints">${[...md.matchAll(/<li style="--c:(#[0-9A-F]{6})">/g)].map((m) => `<i style="background:${m[1]}"></i>`).join('')}</div>`,
-  'data-model': (lang) => `<div class="model">${models('<figure class="model"></figure>', lang).match(/<svg class="m-wide"[\s\S]*?<\/svg>/)[0].replace(/viewBox="[^"]*"/, 'viewBox="178 168 700 218" preserveAspectRatio="xMidYMid slice"')}</div>`,
-  'redesign-skill': (lang, md) => `<div class="screens">${[...md.matchAll(/--h:(\d+)px"><span>([^<]+)</g)].map((m) => `<div><b style="height:${m[1] * .8}px">${m[2]}</b><i></i></div>`).join('')}</div>`,
-  sola: (lang) => { const l = forLang(lang).SOLA_DAY.find((x) => x.t === '09:17'); return `<div class="msg"><time>${l.t}</time><div><span>${l.who.split(' · ')[0]}</span><q>${esc(l.m)}</q></div></div>`; },
-  resume: (lang, md, r) => `<div class="jobs">${r.experience.map((j) => `<div><b>${esc(j.org)}</b><span>${esc(j.role.replace(/ \(.*/, ''))}</span><span>${esc(j.when)}</span></div>`).join('')}</div>`,
+  home: () => [shot('/work/baze/picker.webp', 1800, 345, 0)],
+  baze: () => ['<div class="full" style="background-image:url(/work/baze/decks.webp)"></div>'],
+  'the-sheet': (lang, md) => { const m = all(md.match(/<figure class="flow">[\s\S]*?<\/figure>/)[0], /<li( class="gh")?>([^<]+)<small>([^<]+)<\/small><\/li>/g, 6); return [`<div class="flow">${m.map(([, gh, b, s]) => `<div${gh || ''}><b>${b}</b><span>${s}</span></div>`).join('')}</div>`, m.flatMap((x) => [x[2], x[3]])]; },
+  palette: (lang, md) => { const m = all(md, /<li style="--c:(#[0-9A-F]{6})">/g, 9); return [`<div class="paints">${m.map((x) => `<i style="background:${x[1]}"></i>`).join('')}</div>`, m.map((x) => x[1])]; },
+  'data-model': (lang) => [`<div class="model">${models('<figure class="model"></figure>', lang).match(/<svg class="m-wide"[\s\S]*?<\/svg>/)[0].replace(/viewBox="[^"]*"/, 'viewBox="178 168 700 218" preserveAspectRatio="xMidYMid slice"')}</div>`],
+  'redesign-skill': (lang, md) => { const m = all(md, /--h:(\d+)px"><span>([^<]+)</g, 2); return [`<div class="screens">${m.map((x) => `<div><b style="height:${x[1] * .8}px">${x[2]}</b><i></i></div>`).join('')}</div>`, m.map((x) => x[2])]; },
+  sola: (lang) => { const l = forLang(lang).SOLA_DAY.find((x) => x.t === '09:17'), [ask] = all(l.m, lang === 'ko' ? /밀린 일:.*?\?/g : /Overdue:.*?\?/g, 1)[0]; return [`<div class="msg"><time>${l.t}</time><div><span>${l.who.split(' · ')[0]}</span><q>${esc(ask)}</q></div></div>`, [l.t, ask]]; },
+  resume: (r) => { const m = r.experience.map((j) => [j.org, j.role.replace(/ \(.*/, ''), j.when]); return [`<div class="jobs">${m.map(([o, ...x]) => `<div><b>${esc(o)}</b>${x.map((y) => `<span>${esc(y)}</span>`).join('')}</div>`).join('')}</div>`, m.flat()]; },
 };
 
 const cards = [];
 for (const lang of ['en', 'ko']) {
   const ko = lang === 'ko', dir = ko ? 'public/og/ko/' : 'public/og/', src = ko ? 'src/content/writing-ko/' : 'src/content/writing/';
-  cards.push({ out: ko ? 'public/og-ko.png' : 'public/og.png', lang, title: UI[lang].v2.claim, art: ART.home() });
+  cards.push({ out: ko ? 'public/og-ko.png' : 'public/og.png', lang, title: UI[lang].v2.claim, art: ART.home()[0] });
   const { BAZE } = forLang(lang);
-  cards.push({ out: dir + 'baze.jpg', lang, title: BAZE.title, dek: BAZE.blurb.split(/(?<=\.)\s/)[0], art: ART.baze() });
+  cards.push({ out: dir + 'baze.jpg', lang, title: BAZE.title, dek: BAZE.blurb.split(/(?<=\.)\s/)[0], art: ART.baze()[0] });
   for (const f of fs.readdirSync(path.join(root, src)).filter((f) => f.endsWith('.md')).sort()) {
-    const slug = f.replace(/\.md$/, ''), md = read(src + f), d = front(md), art = ART[slug]?.(lang, md);
-    cards.push({ out: dir + slug + '.jpg', lang, title: d.title, ...(art ? { art } : { dek: d.dek }) });
+    const slug = f.replace(/\.md$/, ''), md = read(src + f), d = front(md), [art, shows] = ART[slug]?.(lang, md) || [];
+    cards.push({ out: dir + slug + '.jpg', lang, title: d.title, ...(art ? { art, shows } : { dek: d.dek }) });
   }
 }
-for (const [v, f] of [['eng', 'resume'], ['pm', 'resume-pm']]) { const r = resumeFor(v); cards.push({ out: `public/og/${f}.jpg`, lang: 'en', title: r.line, says: r.experience.map((j) => `${j.org}, ${j.when}`).join('\n'), art: ART.resume('en', '', r) }); }
+for (const [v, f] of [['eng', 'resume'], ['pm', 'resume-pm']]) { const r = resumeFor(v), [art, shows] = ART.resume(r); cards.push({ out: `public/og/${f}.jpg`, lang: 'en', title: r.line, art, shows }); }
 
 // public/ on a local port, plus the card being rendered at /__card
 const fonts = (read('src/styles/v2.css').match(/@font-face\{[^}]*\}/g) || []).join('\n'), tpl = read('scripts/og-card.html');
@@ -79,8 +82,8 @@ for (const c of cards) {
     // a verb the edge would cut goes, with its gap in the line
     for (const r of document.querySelectorAll('.model .verbs rect')) { const b = r.getBoundingClientRect(); if (b.left < 8 || b.right > 1192 || b.top < 264 || b.bottom > 622) { r.nextElementSibling.remove(); r.remove(); } }
     while (s > 40 && (last.getBoundingClientRect().bottom > room || h.getBoundingClientRect().height > s * 2.6)) h.style.fontSize = (s -= 2) + 'px';
-    const art = document.querySelector('.msg, .jobs');
-    return { s, ok: last.getBoundingClientRect().bottom <= room && last.getBoundingClientRect().right <= 1137 && document.documentElement.scrollWidth <= 1200 && (!art || art.getBoundingClientRect().bottom <= 610) };
+    const art = document.querySelector('.msg, .jobs, .flow');
+    return { s, ok: last.getBoundingClientRect().bottom <= room && last.getBoundingClientRect().right <= 1137 && document.documentElement.scrollWidth <= 1200 && (!art || (art.getBoundingClientRect().bottom <= 610 && [...art.querySelectorAll('*')].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === 'inline'))) };
   });
   if (!fit.ok) { bad++; console.error('does not fit', c.out); }
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -88,7 +91,7 @@ for (const c of cards) {
   await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : { type: 'jpeg', quality: 88 }) });
   console.log(c.out, fit.s, c.title);
 }
-fs.writeFileSync(path.join(root, 'scripts/og-cards.json'), JSON.stringify(Object.fromEntries(cards.map((c) => [c.out.replace('public', ''), [c.title, c.dek, c.says].filter(Boolean).join('\n')])), null, 1) + '\n');
 await browser.close();
 server.close();
-if (bad) process.exit(1);
+if (bad) process.exit(1); // before the record, so a bad run can't pass for a good one
+fs.writeFileSync(path.join(root, 'scripts/og-cards.json'), JSON.stringify(Object.fromEntries(cards.map((c) => [c.out.replace('public', ''), { title: c.title, dek: c.dek, shows: c.shows }])), null, 1) + '\n');

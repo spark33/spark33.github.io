@@ -12,7 +12,10 @@ const A_PART = ['layout', 'widths', 'post', 'cls', 'styles', 'nav', 'paper', 'co
 const run = (k) => PART === 'all' || (PART === 'a' ? A_PART.includes(k) : PART === 'b' ? !A_PART.includes(k) : PART.split(',').includes(k));
 // what each share card says, by its path (written by scripts/og.mjs with the pictures); this file runs from the repo or beside it
 const CARDS = JSON.parse(fs.readFileSync(['../scripts/', '../site/scripts/'].map((d) => new URL(d + 'og-cards.json', import.meta.url)).find((f) => fs.existsSync(f)), 'utf8'));
-const jpeg = async (u) => { const r = await fetch(B + u), b = r.ok ? new DataView(await r.arrayBuffer()) : null; if (!b || b.getUint16(0) !== 0xffd8) return `${u} ${r.status}`; for (let i = 2; i < b.byteLength;) { const m = b.getUint8(i + 1); if (m >= 0xc0 && m <= 0xc3) return `${b.getUint16(i + 7)}x${b.getUint16(i + 5)}`; i += 2 + b.getUint16(i + 2); } return 'no size'; };
+// a card's file: '1200x630' when it's there and the right size
+const size = async (u) => { const r = await fetch(B + u), b = r.ok ? new DataView(await r.arrayBuffer()) : null; if (!b) return `${u} ${r.status}`; if (b.getUint32(0) === 0x89504e47) return `${b.getUint32(16)}x${b.getUint32(20)}`; if (b.getUint16(0) !== 0xffd8) return 'not a picture'; for (let i = 2; i < b.byteLength;) { const m = b.getUint8(i + 1); if (m >= 0xc0 && m <= 0xc3) return `${b.getUint16(i + 7)}x${b.getUint16(i + 5)}`; i += 2 + b.getUint16(i + 2); } return 'no size'; };
+// everything the picture on a card shows in words or colors is still on the page
+const gone = (card, p) => p.evaluate((shows) => { const flat = (s) => s.replace(/[\s\u2060]+/g, ''), m = document.querySelector('main'), t = flat(m.textContent), h = m.innerHTML; return shows.filter((s) => !t.includes(flat(s)) && !h.includes('--c:' + s)); }, card.shows || []);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'], headless: 'new' });
 let fails = 0, passes = 0;
@@ -730,14 +733,14 @@ if (run('screens')) { phase = 'screens';
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     const og = await p.evaluate(() => ({ img: document.querySelector('meta[property="og:image"]').content, tw: document.querySelector('meta[name="twitter:image"]').content, alt: document.querySelector('meta[property="og:image:alt"]').content, ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find((n) => n['@type'] === 'BlogPosting')?.image, title: document.querySelector('meta[property="og:title"]').content.split(' · ')[0], dek: document.querySelector('meta[name=description]').content }));
     const slug = path.split('/').filter(Boolean).pop(), want = `/og/${path.startsWith('/ko/') ? 'ko/' : ''}${slug}.jpg`;
-    const r = await fetch(B + want), bytes = r.ok ? (await r.arrayBuffer()).byteLength : 0;
-    ok(`share card ${path}: its own image, file present`, new URL(og.img).pathname === want && og.tw === og.img && og.ld === og.img && og.alt.length > 10 && CARDS[want].split('\n')[0] === og.title && [undefined, og.dek].includes(CARDS[want].split('\n')[1]) && await jpeg(want) === '1200x630' && r.status === 200 && /jpeg/.test(r.headers.get('content-type') || '') && bytes > 10000, JSON.stringify({ ...og, status: r.status, bytes, card: CARDS[want] }));
+    const lost = await gone(CARDS[want], p), r = await fetch(B + want), bytes = r.ok ? (await r.arrayBuffer()).byteLength : 0;
+    ok(`share card ${path}: its own image, file present`, new URL(og.img).pathname === want && og.tw === og.img && og.ld === og.img && og.alt.length > 10 && CARDS[want].title === og.title && [undefined, og.dek].includes(CARDS[want].dek) && !lost.length && await size(want) === '1200x630' && r.status === 200 && /jpeg/.test(r.headers.get('content-type') || '') && bytes > 10000, JSON.stringify({ ...og, status: r.status, bytes, card: CARDS[want], lost }));
   }
   for (const [path, want] of [['/', '/og.png'], ['/ko/', '/og-ko.png'], ['/work/baze/', '/og/baze.jpg'], ['/ko/work/baze/', '/og/ko/baze.jpg']]) {
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     const og = await p.evaluate(() => ({ img: document.querySelector('meta[property="og:image"]').content, tw: document.querySelector('meta[name="twitter:image"]').content, h1: document.querySelector('h1').innerText, alt: document.querySelector('meta[property="og:image:alt"]').content, lead: document.querySelector('.lead .dek')?.innerText || '' }));
-    const [title, dek = ''] = CARDS[want].split('\n'), flat = (s) => s.replace(/[\s\u2060]+/g, '');
-    ok(`share card ${path}: its own image, and the card says what the page says`, og.img.endsWith(want) && og.tw === og.img && (dek ? flat(og.h1).endsWith(flat(title)) && flat(og.lead).endsWith(flat(dek)) : og.alt === title) && (want.endsWith('.png') || await jpeg(want) === '1200x630'), JSON.stringify({ ...og, card: CARDS[want] }));
+    const { title, dek = '' } = CARDS[want], flat = (s) => s.replace(/[\s\u2060]+/g, '');
+    ok(`share card ${path}: its own image, and the card says what the page says`, og.img.endsWith(want) && og.tw === og.img && (dek ? flat(og.h1).endsWith(flat(title)) && flat(og.lead).endsWith(flat(dek)) : og.alt === title) && await size(want) === '1200x630', JSON.stringify({ ...og, card: CARDS[want] }));
   }
   // /ko/ pages describe themselves in Korean to search and link previews (meta, og, twitter, JSON-LD) and share the Korean card
   for (const path of ['/ko/', '/ko/work/baze/']) {
@@ -911,9 +914,8 @@ if (run('resume')) { phase = 'resume';
       imgs: document.querySelectorAll('main img, main svg, main canvas').length }));
     // the link opens for anyone, so its preview matters today: its own card, saying the line this version leads with
     const sc = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]')].map((e) => [e.getAttribute('property') || e.name, e.content])));
-    const jobs = await p.evaluate(() => [...document.querySelectorAll('[aria-labelledby=experience] h3')].map((h) => `${h.querySelector('b').textContent}, ${h.querySelector('.when').textContent}`));
-    const want = r.path === '/resume/' ? '/og/resume.jpg' : '/og/resume-pm.jpg';
-    ok(`resume ${r.path}: a share card of its own, with the page's line and jobs`, sc['og:image'] === 'https://seanpark.page' + want && sc['og:url'] === 'https://seanpark.page' + r.path && sc['twitter:card'] === 'summary_large_image' && /^Sean Park/.test(sc['og:title']) && sc['og:description'].includes(m.line) && CARDS[want] === [m.line, ...jobs].join('\n') && await jpeg(want) === '1200x630', JSON.stringify({ ...sc, card: CARDS[want] }));
+    const want = r.path === '/resume/' ? '/og/resume.jpg' : '/og/resume-pm.jpg', lost = await gone(CARDS[want], p);
+    ok(`resume ${r.path}: a share card of its own, with the page's line and jobs`, sc['og:image'] === 'https://seanpark.page' + want && sc['og:url'] === 'https://seanpark.page' + r.path && sc['twitter:card'] === 'summary_large_image' && /^Sean Park/.test(sc['og:title']) && sc['og:description'].includes(m.line) && CARDS[want].title === m.line && !lost.length && await size(want) === '1200x630', JSON.stringify({ ...sc, card: CARDS[want], lost }));
     ok(`resume ${r.path}: noindex`, m.robots.length === 1 && m.robots[0] === 'noindex', JSON.stringify(m.robots));
     ok(`resume ${r.path}: one h1 and the standard headings, real text, no images`, m.h1.join() === 'Sean Park' && m.h2.join() === 'Experience,Education,Skills' && m.line.startsWith(r.line) && m.imgs === 0, JSON.stringify({ h1: m.h1, h2: m.h2, line: m.line, imgs: m.imgs }));
     ok(`resume ${r.path}: only its own version`, !m.text.includes(r.not) && !m.links.some((h) => /^\/resume\/(pm\/)?$/.test(h)), JSON.stringify(m.links));

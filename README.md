@@ -42,6 +42,7 @@ To publish: set `UNDER_CONSTRUCTION = false`.
   on CI): the page's title over a picture from the page, or its dek while it's a draft with nothing to show. The home page
   has `public/og.png` and `og-ko.png`; `public/og/` (Korean in `public/og/ko/`) has every piece, the case study
   (`baze.jpg`) and the resumes (`resume.jpg`, `resume-pm.jpg`). The words come from the site's own sources, and
-  each run records them in `scripts/og-cards.json`. Rerun it when a title, a dek, the home claim, or a resume's line
-  or jobs change, or a piece is added: the e2e suite fails when a card is missing or says something the page no longer does.
+  each run records them in `scripts/og-cards.json`. Only pictures with nothing private in them: a preview travels
+  further than the page. Rerun it when a title, a dek, the home claim, a resume's line or
+  jobs, or the figure a card quotes changes, or a piece is added: the e2e suite fails when a card is missing or says something the page no longer does.
 - `public/work/baze/`: real Baze screens, captured from baze.co's own app stills (Oct 2026).
