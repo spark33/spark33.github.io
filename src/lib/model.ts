@@ -103,7 +103,7 @@ function draw(L: Layout, lang: Lang, cls: string): string {
     verbs.push(`<text x="${f(at(0) + (r.off?.[0] || 0))}" y="${f(at(1) + (r.off?.[1] || 0))}" dy=".32em">${l.verb}</text>`);
   });
   const boxes = Object.entries(L.at).map(([k, [x, y]], _i, _all, w = L.own?.[k] ?? bw) => `<rect x="${x - w / 2}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="6"/><text x="${x}" y="${y}" dy=".35em">${NOUNS[lang][k]}</text>`);
-  return `<svg class="${cls}" viewBox="1 ${L.top} ${L.w} ${L.h}" role="img" aria-label="${SAY[lang]}"><g class="lines">${strokes.join('')}</g><g class="nouns">${boxes.join('')}</g><path class="ring" d="${circle(L.at.play, bw / 2 + 11, bh / 2 + 10)}"/><g class="verbs">${verbs.join('')}</g></svg>`;
+  return `<svg class="${cls}" viewBox="1 ${L.top} ${L.w} ${L.h}" role="img" aria-label="${SAY[lang]}"><g class="lines">${strokes.join('')}</g><g class="verbs">${verbs.join('')}</g><g class="nouns">${boxes.join('')}</g><path class="ring" d="${circle(L.at.play, bw / 2 + 11, bh / 2 + 10)}"/></svg>`;
 }
 
 /** Fills every <figure class="model"> in a piece's HTML. */
