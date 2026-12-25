@@ -1,0 +1,28 @@
+PASS specimen frame (.medium) is styled  24px
+PASS home: Host Grotesk for reading, Shantell Sans for the hand, both loaded  {"body":"\"Host Grotesk\", \"Host Stand-in Arial\", \"Host Stand-in Roboto\", \"Pretendard Variable\", Pretendard, \"Pretendard Stand-in\", system-ui, sans-serif","h1":"600","pen":"\"Shantell Sans\", IMHyemin, system-ui, sans-serif","loaded":["Host Grotesk 400","Host Grotesk 600","Shantell Sans 400","Pretendard Variable 45 920","Pretendard Variable 45 920","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Pretendard Stand-in 100 500"],"bg":"rgb(255, 255, 255)","ink":"rgb(17, 17, 17)"}
+PASS home: white paper, ink type  {"body":"\"Host Grotesk\", \"Host Stand-in Arial\", \"Host Stand-in Roboto\", \"Pretendard Variable\", Pretendard, \"Pretendard Stand-in\", system-ui, sans-serif","h1":"600","pen":"\"Shantell Sans\", IMHyemin, system-ui, sans-serif","loaded":["Host Grotesk 400","Host Grotesk 600","Shantell Sans 400","Pretendard Variable 45 920","Pretendard Variable 45 920","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Pretendard Stand-in 100 500"],"bg":"rgb(255, 255, 255)","ink":"rgb(17, 17, 17)"}
+PASS fonts are served from the site (no Google Fonts requests)
+PASS nav home→case
+PASS case: the nav marks Work
+PASS browser Back → home, content matches
+PASS browser Forward → case, content matches
+PASS case → linked piece
+PASS the nav's Writing goes to /writing/, which lists every piece  http://localhost:4321/writing/palette/ → http://localhost:4321/writing/
+PASS home → piece → Back restores scroll  y0=3662 y1=3662
+PASS a #section link scrolls to its heading  top=72
+PASS no full reloads during all of the above  loads=0
+PASS paper /: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS paper /writing/the-sheet/: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS paper /ko/about/: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS copy: label comes back after a double click  Copy link
+PASS hover .snav .action: no card, nothing moves  {"card":false}
+PASS hover .snav .links a: no card, nothing moves  {"card":false}
+PASS hover #work a.link: no card, nothing moves  {"card":false}
+PASS hover .site-foot .mail: no card, nothing moves  {"card":false}
+PASS keyboard: the skip link comes first  A.skip:Skip to the co:ring
+PASS keyboard: every stop shows a focus ring  A.skip:Skip to the co:ring > A.name:Sean Park:ring > A:Work:ring > A:Writing:ring > A:About:ring > A.action:Email:ring > A.langto:한국어:ring > A.zoom:Open at full s:ring > A.link:Read the Baze :ring > A.link:Try it at baze:ring > A.link:Read the Baze :ring > A.link:baze.co:ring > A.row:We replaced Ji:ring > A.row:Rebranding Fac:ring > A.row:Teaching an AI:ring > A.row:Finding use ca:ring
+PASS keyboard: the picture that opens at full size is a stop  A.skip:Skip to the co:ring > A.name:Sean Park:ring > A:Work:ring > A:Writing:ring > A:About:ring > A.action:Email:ring > A.langto:한국어:ring > A.zoom:Open at full s:ring > A.link:Read the Baze :ring > A.link:Try it at baze:ring > A.link:Read the Baze :ring > A.link:baze.co:ring > A.row:We replaced Ji:ring > A.row:Rebranding Fac:ring > A.row:Teaching an AI:ring > A.row:Finding use ca:ring
+PASS keyboard: Enter on a row opens the piece  http://localhost:4321/writing/the-sheet/
+PASS no JS errors anywhere
+
+26 passing, 0 failing
