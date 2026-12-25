@@ -1,0 +1,16 @@
+printed /resume/ -> dist/resume/sean-park-resume.pdf (31064 bytes)
+printed /resume/pm/ -> dist/resume/pm/sean-park-resume-pm.pdf (30041 bytes)
+PASS resume pdf resume/sean-park-resume.pdf: one page
+PASS resume pdf resume/sean-park-resume.pdf: US Letter
+PASS resume pdf resume/sean-park-resume.pdf: text extractable
+PASS resume pdf resume/sean-park-resume.pdf: no screen chrome
+PASS resume pdf resume/sean-park-resume.pdf: links kept (mail, site, GitHub, LinkedIn)
+PASS resume pdf resume/sean-park-resume.pdf: metadata: title, author, the headline as subject
+PASS resume pdf resume/sean-park-resume.pdf: only Host Grotesk, embedded as real fonts (no fallback, no Type 3)
+PASS resume pdf resume/pm/sean-park-resume-pm.pdf: one page
+PASS resume pdf resume/pm/sean-park-resume-pm.pdf: US Letter
+PASS resume pdf resume/pm/sean-park-resume-pm.pdf: text extractable
+PASS resume pdf resume/pm/sean-park-resume-pm.pdf: no screen chrome
+PASS resume pdf resume/pm/sean-park-resume-pm.pdf: links kept (mail, site, GitHub, LinkedIn)
+PASS resume pdf resume/pm/sean-park-resume-pm.pdf: metadata: title, author, the headline as subject
+PASS resume pdf resume/pm/sean-park-resume-pm.pdf: only Host Grotesk, embedded as real fonts (no fallback, no Type 3)
