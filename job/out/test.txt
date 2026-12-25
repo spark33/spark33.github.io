@@ -1,0 +1,80 @@
+PASS lab hero 1440: filmstrip by default; the screen sits on the text column, as wide as it but no taller than the wall, 3:2, its caption and controls under it; the next one peeks in up to the window's edge; no sideways scroll; noindex  {"left":0,"hlead":0,"w":734,"exp":734,"bar":0,"ratio":1.5,"peek":326,"viewR":0,"sw":0,"robots":"noindex, follow","wall":true}
+PASS lab hero: the screen in front plays its clip at 1x  {"num":"1 / 5","cap":0,"capN":1,"cur":0,"tx":0,"v":{"t":2.41,"paused":false,"rate":1,"in":0},"vids":1,"anims":[],"focus":"BODY","tab":[0,-1,-1,-1,-1,-1,-1],"hidden":[false,true,true,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":false}
+PASS lab hero: when the clip ends the strip slides one step (280ms, the site curve), the caption and count follow  {"e1":true,"seen":[[280,"cubic-bezier(0.23, 1, 0.32, 1)"]],"s":{"num":"2 / 5","cap":1,"capN":1,"cur":1,"tx":-758,"v":null,"vids":0,"anims":[],"focus":"BODY","tab":[-1,0,-1,-1,-1,-1,-1],"hidden":[true,false,true,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":false}}
+PASS lab hero: pointing at the strip holds it; leaving lets it go on  {"e2":true,"held":"2 / 5","went":"3 / 5"}
+PASS lab hero: pause stops the clip and the strip, and the button says Play  {"pz":{"num":"3 / 5","cap":2,"capN":1,"cur":2,"tx":-1516,"v":{"t":0.38,"paused":true,"rate":1,"in":2},"vids":1,"anims":[],"focus":"fplay off","tab":[-1,-1,0,-1,-1,-1,-1],"hidden":[true,true,false,true,true],"url":"/lab/hero/","vw":1440,"play":"Play","playHidden":false},"pz2":"3 / 5"}
+PASS lab hero: play carries on  {"num":"3 / 5","cap":2,"capN":1,"cur":2,"tx":-1516,"v":{"t":1.88,"paused":false,"rate":1,"in":2},"vids":1,"anims":[],"focus":"fplay","tab":[-1,-1,0,-1,-1,-1,-1],"hidden":[true,true,false,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":false}
+PASS lab hero: previous and next step through and wrap round both ends; the caption follows  2 / 5,1 / 5,5 / 5,1 / 5,2 / 5,3 / 5 {"num":"3 / 5","cap":2,"capN":1,"cur":2,"tx":-1516,"v":null,"vids":0,"anims":[],"focus":"fnext","tab":[-1,-1,0,-1,-1,-1,-1],"hidden":[true,true,false,true,true],"url":"/lab/hero/","vw":1440,"play":"Play","playHidden":false}
+PASS lab hero: clicking the screen peeking in brings it forward, no page change  {"num":"4 / 5","cap":3,"capN":1,"cur":3,"tx":-2274,"v":null,"vids":0,"anims":[],"focus":3,"tab":[-1,-1,-1,0,-1,-1,-1],"hidden":[true,true,true,false,true],"url":"/lab/hero/","vw":1440,"play":"Play","playHidden":false}
+PASS lab hero: Tab lands on the screen in front (the only one in the tab order) and holds the strip; arrow keys move it, caption follows  {"e3":true,"kf":[3,"4 / 5","Pause"],"kh":"4 / 5","k1":"5 / 5","k2":"3 / 5"}
+PASS lab hero: the screen in front opens where it is written up (the Baze case study)  http://localhost:4321/work/baze/
+PASS lab hero: the switch shows the wall instead, from the text column to the window's edge, and keeps the pick in the address  {"film":true,"left":0,"right":0,"h":490,"hash":"#wall","pressed":"wall","sw":0}
+PASS lab hero: a reload keeps the wall
+PASS lab hero 1920: filmstrip by default; the screen sits on the text column, as wide as it but no taller than the wall, 3:2, its caption and controls under it; the next one peeks in up to the window's edge; no sideways scroll; noindex  {"left":0,"hlead":0,"w":930,"exp":930,"bar":0,"ratio":1.5,"peek":370,"viewR":0,"sw":0,"robots":"noindex, follow","wall":true}
+PASS lab hero, reduced motion: no clip, no auto-advance, no pause button; next still works, without a slide  {"r0":{"num":"1 / 5","cap":0,"capN":1,"cur":0,"tx":0,"v":null,"vids":0,"anims":[],"focus":"BODY","tab":[0,-1,-1,-1,-1,-1,-1],"hidden":[false,true,true,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":true},"ra":[],"r1":"2 / 5"}
+PASS lab hero 390: swipe left for the next screen, right for the one before (round the start); the next one peeks in; no sideways scroll  {"s1":"2 / 5","s2":"5 / 5","g":{"peek":40,"w":318},"over":[]}
+PASS lab hero /ko/: Korean captions, alt text and controls; screens open the Korean case study  {"href":"/ko/work/baze/","cap":"베이즈 모델 선택 메뉴예요. 작성 예정: 이 화면에서 제가 맡은 부분, 한 줄로.","alt":"베이즈 모델 선택 메뉴. Super Agent 아래로 회사별 모델이 모여 있어요.","btn":"다음 화면"}
+PASS resume /resume/ 1440 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 light: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/ 1440 light: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/ 1440 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 dark: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/ 1440 dark: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/ 390 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 light: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/ 390 light: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/ 390 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 dark: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/ 390 dark: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/: a share card of its own, with the page's line and jobs  {"og:site_name":"Sean Park","og:type":"website","og:title":"Sean Park · Resume","og:description":"Sean Park: Frontend lead for AI products and the design systems behind them.","og:url":"https://seanpark.page/resume/","og:image":"https://seanpark.page/og/resume.jpg","og:image:width":"1200","og:image:height":"630","og:image:alt":"Frontend lead for AI products and the design systems behind them. Mindlogic, MongoDB, Deloitte Digital.","twitter:card":"summary_large_image","card":{"title":"Frontend lead for AI products and the design systems behind them","shows":["Mindlogic","Product & Frontend Lead","Apr 2024 – Present","MongoDB","UI Engineer","Feb 2022 – Jan 2024","Deloitte Digital","Frontend Engineer","Sep 2019 – Feb 2022"]},"lost":[]}
+PASS resume /resume/: noindex  ["noindex"]
+PASS resume /resume/: one h1 and the standard headings, real text, no images  {"h1":["Sean Park"],"h2":["Experience","Education","Skills"],"line":"Frontend lead for AI products and the design systems behind them","imgs":0}
+PASS resume /resume/: only its own version  ["/resume/sean-park-resume.pdf","mailto:seanpark1107@gmail.com","https://seanpark.page","https://github.com/spark33","https://www.linkedin.com/in/spark6/"]
+PASS resume /resume/: job headers keep only the dates on the right  [["Mindlogic, Seoul · Product & Frontend Lead","Apr 2024 – Present"],["MongoDB, New York · UI Engineer (LeafyGreen design system)","Feb 2022 – Jan 2024"],["Deloitte Digital, Chicago · Frontend Engineer","Sep 2019 – Feb 2022"],["Carnegie Mellon University, B.S. Information Systems and Human-Computer Interaction (double major)","2015 – 2019"]]
+PASS resume /resume/: typographic marks
+PASS resume /resume/: bullets hang straight  0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+PASS resume /resume/: links shown as plain text
+PASS resume /resume/: Download PDF points at its PDF, which is there  /resume/sean-park-resume.pdf 200 31490B
+PASS resume /resume/: print hides the button and prints light  {"btn":"none","bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","dates":[0,0,0,0],"body":13}
+PASS resume /resume/: printed dates end on the right edge  0,0,0,0
+PASS resume /resume/: prints at its own body size  13px
+PASS resume /resume/: prints on one page  pages=1
+PASS resume /resume/pm/ 1440 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 light: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/pm/ 1440 light: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/pm/ 1440 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 dark: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/pm/ 1440 dark: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/pm/ 390 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 light: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/pm/ 390 light: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/pm/ 390 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 dark: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/pm/ 390 dark: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/pm/: a share card of its own, with the page's line and jobs  {"og:site_name":"Sean Park","og:type":"website","og:title":"Sean Park · Resume","og:description":"Sean Park: Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI.","og:url":"https://seanpark.page/resume/pm/","og:image":"https://seanpark.page/og/resume-pm.jpg","og:image:width":"1200","og:image:height":"630","og:image:alt":"Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI. Mindlogic, MongoDB, Deloitte Digital.","twitter:card":"summary_large_image","card":{"title":"Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI","shows":["Mindlogic","Product & Frontend Lead","Apr 2024 – Present","MongoDB","UI Engineer","Feb 2022 – Jan 2024","Deloitte Digital","Frontend Engineer","Sep 2019 – Feb 2022"]},"lost":[]}
+PASS resume /resume/pm/: noindex  ["noindex"]
+PASS resume /resume/pm/: one h1 and the standard headings, real text, no images  {"h1":["Sean Park"],"h2":["Experience","Education","Skills"],"line":"Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI","imgs":0}
+PASS resume /resume/pm/: only its own version  ["/resume/pm/sean-park-resume-pm.pdf","mailto:seanpark1107@gmail.com","https://seanpark.page","https://github.com/spark33","https://www.linkedin.com/in/spark6/"]
+PASS resume /resume/pm/: job headers keep only the dates on the right  [["Mindlogic, Seoul · Product & Frontend Lead","Apr 2024 – Present"],["MongoDB, New York · UI Engineer (LeafyGreen design system)","Feb 2022 – Jan 2024"],["Deloitte Digital, Chicago · Frontend Engineer","Sep 2019 – Feb 2022"],["Carnegie Mellon University, B.S. Information Systems and Human-Computer Interaction (double major)","2015 – 2019"]]
+PASS resume /resume/pm/: typographic marks
+PASS resume /resume/pm/: bullets hang straight  0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+PASS resume /resume/pm/: links shown as plain text
+PASS resume /resume/pm/: Download PDF points at its PDF, which is there  /resume/pm/sean-park-resume-pm.pdf 200 30489B
+PASS resume /resume/pm/: print hides the button and prints light  {"btn":"none","bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","dates":[0,0,0,0],"body":13}
+PASS resume /resume/pm/: printed dates end on the right edge  0,0,0,0
+PASS resume /resume/pm/: prints at its own body size  13px
+PASS resume /resume/pm/: prints on one page  pages=1
+PASS resume: no page on the site links to it
+PASS resume: not in the sitemap, RSS or llms.txt
+PASS resume: the rest of the site stays behind the gate  http://localhost:4321/under-construction/
+PASS no JS errors anywhere
+
+78 passing, 0 failing
