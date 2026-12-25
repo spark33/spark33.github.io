@@ -20,6 +20,9 @@ const related = (await getPosts(lang)).filter((p) => p.data.project === 'baze');
 const relatedHtml = related.map((p) => '<a class="link" href="' + loc('/writing/' + p.id + '/', lang) + '">' + p.data.title.replace(/[.。]$/, '') + '</a>').join(t.and);
 const lead = BAZE.blurb.split(/(?<=\.)\s/)[0].replace(/·/g, '\u2060·'); // a line never starts with the dot
 const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+const src = (u: string) => '<a class="link nowrap" href="' + u + '" target="_blank" rel="noopener">';
+// the dots and the full sentence (llms.txt) are two copies of the same facts: the build stops if one changes alone
+for (const n of [...BAZE.grown.universities, BAZE.grown.tokens[1], 600]) if (!BAZE.result.includes(String(n))) throw new Error('BAZE.result no longer says ' + n);
 const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', t.call, BAZE.call]] as const;
 ---
 <Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}
@@ -66,8 +69,17 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
       <div class="grid block essay-block" id="result">
         <h2 class="t-h2 col-head">{t.result}</h2>
         <div class="col-body">
-          <p class="measure">{BAZE.result}</p>
-          <p class="t-small t-muted">{t.sources}</p>
+          <figure class="fig grown">
+            {(['universities', 'tokens'] as const).map((k) => { const [head, was, now, said] = t.grown[k], [a, b] = BAZE.grown[k]; return (
+              <div class={`gset ${k}`}>
+                <p class="ghead">{head}</p>
+                <div class="dots" role="img" aria-label={said}>{Array.from({ length: b }, (_, i) => <i class={i < a ? 'was' : 'now'}></i>)}</div>
+                <p class="gkey" aria-hidden="true"><span class="was">{was}</span><span class="now">{now}</span></p>
+              </div>); })}
+            <figcaption>{t.grown.cap}</figcaption>
+          </figure>
+          <p class="measure" set:html={BAZE.resultRest} />
+          <p class="t-small t-muted" set:html={t.sources(src(BAZE.releases[0]), src(BAZE.releases[1]))} />
           <figure class="fig shot expand"><div class="figbox"><Zoom src="/work/baze/decks.webp" width={1900} height={573} alt={t.shot.decks[1]} lang={lang} /></div><figcaption>{t.shot.decks[0]}</figcaption></figure>
         </div>
       </div>
