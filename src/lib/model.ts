@@ -59,7 +59,7 @@ const TALL: Layout = {
   at: { plan: [46, 24], session: [304, 24], user: [185, 130], artist: [46, 262], playlist: [295, 262], play: [185, 336], album: [46, 454], track: [185, 548], device: [185, 690] },
   runs: [
     { a: ['b', -.6], b: ['t', -.6], bend: 38, at: .66 },
-    { a: ['b'], b: ['t'] },
+    { a: ['b'], b: ['t'], at: .62, off: [5, 0] },
     { a: ['b'], b: ['t'] },
     { a: ['l', .3], b: ['t'], bend: 20 },
     { a: ['b'], b: ['t'] },
