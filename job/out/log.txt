@@ -1,0 +1,22 @@
++ mkdir -p out/shots
++ git clone -q --depth 1 -b main https://github.com/spark33/spark33.github.io.git site
++ git -C site rev-parse HEAD
++ timeout 150 sudo apt-get install -y fonts-liberation fonts-noto-cjk
+++ printf testkey
+++ sha256sum
+++ cut '-d ' -f1
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ sed -i 's/PREVIEW_HASH = '\''[0-9a-f]*'\''/PREVIEW_HASH = '\''98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489'\''/' site/src/data/site.ts
++ cd site
++ timeout 300 npm install --no-audit --no-fund
++ npx astro build
++ echo build=0
++ cd site/dist
++ python3 -m http.server 4321
++ npm init -y
++ timeout 200 npm install --no-audit --no-fund playwright
++ timeout 280 npx playwright install --with-deps chromium firefox webkit
++ echo pw=0
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ timeout 420 node shoot.mjs
++ echo shoot=0
