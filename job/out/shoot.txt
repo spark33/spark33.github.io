@@ -1,0 +1,315 @@
+WEIGHT home first 381KB 11 all 410KB 12 /_astro/glance.BtWjTqDN.css 157, /fonts/v2/shantell-latin-8d3e33.woff2 77, /work/baze/one-ask-en.webp 29, /work/baze/picker-phone.webp 27, /fonts/v2/pretendard/PretendardVariable.subset.89.woff2 21, /fonts/v2/pretendard/PretendardVariable.subset.90.woff2 20, /fonts/v2/host-latin-a0e7a9.woff2 20
+WALK home
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a.zoom "Open at full size:" @64,555 1312x760 o=solid 3px
+  a.link "Read the Baze case study" @132,1338 166x18 o=solid 3px OFFSCREEN
+  a.link "Try it at baze.co" @318,1314 102x18 o=solid 3px OFFSCREEN
+  a.link "Read the Baze case study" @398,3392 214x44 o=solid 3px OFFSCREEN
+  a.link "baze.co" @636,3372 63x44 o=solid 3px OFFSCREEN
+  a.row "We replaced Jira with a board that updates itself It's shape" @398,3720 978x182 o=solid 3px OFFSCREEN
+  a.row "Rebranding FactChat as Baze: colors in one place, hierarchy " @398,3917 978x95 o=solid 3px OFFSCREEN
+  a.row "Teaching an AI agent to research before it redesigns a UI Tw" @398,4027 978x95 o=solid 3px OFFSCREEN
+  a.row "Finding use cases in the data model: a walkthrough with Spot" @398,4137 978x124 o=solid 3px OFFSCREEN
+  a.row "Building an AI chief-of-staff that sends one reminder a day " @398,4277 978x124 o=solid 3px OFFSCREEN
+  a.link "All writing" @398,4480 82x44 o=solid 3px OFFSCREEN
+  a.link "More about me" @398,5246 126x44 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,5736 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,5941 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,5910 56x44 o=solid 3px OFFSCREEN
+HEADS home 1:Hi, I’m Sean. I lead product for Baze, and I build a lot of  | 2:Work | 3:Baze | 2:Writing | 2:About | 2:Tell me what you’re building. I read everything.
+WEIGHT about first 12KB 9 all 12KB 9 /about/ 12, /_astro/glance.BtWjTqDN.css 0, /_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js 0, /_astro/Base.astro_astro_type_script_index_0_lang.BU9CKMjf.js 0, /fonts/v2/host-latin-a0e7a9.woff2 0, /fonts/v2/shantell-latin-8d3e33.woff2 0, /_astro/site.Do8nLGEo.js 0
+WALK about
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a "Baze" @398,1057 39x24 o=solid 3px OFFSCREEN
+  a "mindlogic.ai" @398,1109 98x44 o=solid 3px OFFSCREEN
+  a "Baze docs" @520,1083 84x44 o=solid 3px OFFSCREEN
+  a "lg-chat" @398,1219 60x44 o=solid 3px OFFSCREEN
+  a "LeafyGreen design system" @482,1194 219x44 o=solid 3px OFFSCREEN
+  a.link "The Baze case study" @398,1478 171x44 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,2217 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,2409 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,2352 56x44 o=solid 3px OFFSCREEN
+HEADS about 1:About | 2:Where I’m from | 2:Where I’ve worked | 2:How I work | 2:Tell me what you’re building. I read everything.
+WEIGHT writing first 11KB 9 all 11KB 9 /writing/ 11, /_astro/glance.BtWjTqDN.css 0, /_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js 0, /fonts/v2/host-latin-a0e7a9.woff2 0, /fonts/v2/shantell-latin-8d3e33.woff2 0, /_astro/Base.astro_astro_type_script_index_0_lang.BU9CKMjf.js 0, /fonts/v2/pretendard/PretendardVariable.subset.89.woff2 0
+WALK writing
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a.row "We replaced Jira with a board that updates itself Building ·" @398,465 978x182 o=solid 3px
+  a.row "Rebranding FactChat as Baze: colors in one place, hierarchy " @398,711 978x108 o=solid 3px
+  a.row "Teaching an AI agent to research before it redesigns a UI Bu" @398,861 978x108 o=solid 3px
+  a.row "Finding use cases in the data model: a walkthrough with Spot" @398,997 978x124 o=solid 3px OFFSCREEN
+  a.row "Building an AI chief-of-staff that sends one reminder a day " @398,1174 978x124 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,1742 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,1932 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,1866 56x44 o=solid 3px OFFSCREEN
+HEADS writing 1:Writing | 2:Tell me what you’re building. I read everything.
+WEIGHT baze first 1781KB 15 all 1854KB 17 /work/baze/film.mp4 1374, /_astro/glance.BtWjTqDN.css 157, /fonts/v2/shantell-latin-8d3e33.woff2 77, /work/baze/decks.webp 73, /work/baze/film.jpg 43, /work/baze/one-request-en.webp 31, /work/baze/ 20
+WALK baze
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a.link "baze.co" @979,718 49x44 o=solid 3px
+  a.vplay "Play the video: Clips from Baze’s product film: the model pi" @64,423 867x487 o=solid 3px
+  a.link "We replaced Jira with a board that updates itself" @465,1498 399x24 o=solid 3px OFFSCREEN
+  a.link "Rebranding FactChat as Baze: colors in one place, hierarchy " @398,1488 603x53 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,1597 481x337 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @895,1574 481x337 o=solid 3px OFFSCREEN
+  button.mbtn "GPT-6 Astra ▾" @613,2383 117x30 o=solid 3px OFFSCREEN
+  button.replay "Replay the rename" @422,2670 147x26 o=solid 3px OFFSCREEN
+  a.link "October 15" @759,3064 75x18 o=solid 3px OFFSCREEN
+  a.link "October 22, 2026" @867,3044 119x18 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,3105 978x295 o=solid 3px OFFSCREEN
+  a.link "The writing" @398,3500 93x44 o=solid 3px OFFSCREEN
+  a.link "baze.co" @515,3480 63x44 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,3956 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,4163 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,4131 56x44 o=solid 3px OFFSCREEN
+HEADS baze 1:FactChat Baze | 2:TL;DR | 2:The bet | 2:The call | 2:The result | 2:Tell me what you’re building. I read everything.
+WEIGHT redesign first 85KB 12 all 190KB 16 /writing/redesign-skill/app-store.webp 34, /writing/redesign-skill/github.webp 33, /writing/redesign-skill/ 30, /fonts/v2/pretendard/PretendardVariable.subset.70.woff2 27, /fonts/v2/pretendard/PretendardVariable.subset.82.woff2 26, /writing/redesign-skill/spaces.webp 22, /writing/redesign-skill/polaris.webp 17
+WALK redesign
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a.link "The skill on GitHub" @979,861 120x44 o=solid 3px
+  a "Sean Park" @-41,35 83x24 o=solid 3px
+  button.anc "Copy a link to “Every variant names what it copies”" @32,2227 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Red-teaming against the user stories”" @32,4515 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Each rule is a step it skipped once”" @32,5859 24x38 o=solid 3px OFFSCREEN
+  a "Apple’s help page" @398,7852 474x39 o=solid 3px OFFSCREEN
+  a "its badge guide" @564,7864 99x18 o=solid 3px OFFSCREEN
+  button.cp "Copy" @976,8754 50x18 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Built in an afternoon, cut back in two days”" @32,8959 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “The same loop, once the screens move”" @32,11255 24x38 o=solid 3px OFFSCREEN
+  a "Write to me" @695,12401 98x24 o=solid 3px OFFSCREEN
+  button.copy "Copy link" @398,12427 60x44 o=solid 3px OFFSCREEN
+  a "RSS" @482,12399 26x44 o=solid 3px OFFSCREEN
+  a.row "Finding use cases in the data model: a walkthrough with Spot" @398,12741 978x124 o=solid 3px OFFSCREEN
+  a.row "Building an AI chief-of-staff that sends one reminder a day " @398,12875 978x124 o=solid 3px OFFSCREEN
+  a.row "We replaced Jira with a board that updates itself It's shape" @398,13012 978x182 o=solid 3px OFFSCREEN
+  a.row "Rebranding FactChat as Baze: colors in one place, hierarchy " @398,13204 978x95 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,13747 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,13930 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,13864 56x44 o=solid 3px OFFSCREEN
+HEADS redesign 1:Teaching an AI agent to research before it redesigns a UI | 2:Every variant names what it copies # | 2:Red-teaming against the user stories # | 2:Each rule is a step it skipped once # | 2:Built in an afternoon, cut back in two days # | 2:The same loop, once the screens move # | 2:Keep reading | 2:Tell me what you’re building. I read everything.
+WEIGHT sheet first 529KB 18 all 692KB 23 /writing/the-sheet/drag-drawer.mp4 262, /writing/the-sheet/merged-task.jpg 76, /writing/the-sheet/drag-drawer.jpg 74, /writing/the-sheet/timeline-phone.webp 43, /writing/the-sheet/ 37, /fonts/v2/pretendard/PretendardVariable.subset.91.woff2 37, /writing/the-sheet/old-sheet-phone.webp 35
+WALK sheet
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a.link "Baze case study" @979,722 104x44 o=solid 3px
+  a.link "How the agent learned to redesign" @1107,722 223x44 o=solid 3px
+  a.link "baze.co" @979,766 49x44 o=solid 3px
+  a "Sean Park" @-41,59 83x24 o=solid 3px
+  a.zoom "Open at full size:" @64,1045 1312x599 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “The board was a second job”" @32,2311 24x38 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,2439 978x615 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Pave the path, obliterate the detour”" @32,3766 24x38 o=solid 3px OFFSCREEN
+  a "HTML design principles" @496,3767 191x24 o=solid 3px OFFSCREEN
+  a.vplay "Play the video: Screen recording of the project board: a fea" @398,4261 978x550 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,5419 978x696 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Every correction became a rule”" @32,6537 24x38 o=solid 3px OFFSCREEN
+  a "in another piece" @564,7254 134x24 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,7335 424x371 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @834,7326 542x371 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “The record falls out of the work”" @32,9151 24x38 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,9472 978x420 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Meet only where the diamonds close”" @32,10472 24x38 o=solid 3px OFFSCREEN
+  a "double diamond" @578,10500 133x24 o=solid 3px OFFSCREEN
+  a "the hot potato process" @734,10575 187x24 o=solid 3px OFFSCREEN
+  a "Write to me" @695,11836 98x24 o=solid 3px OFFSCREEN
+  button.copy "Copy link" @398,11866 60x44 o=solid 3px OFFSCREEN
+  a "RSS" @482,11853 26x44 o=solid 3px OFFSCREEN
+  a.row "Rebranding FactChat as Baze: colors in one place, hierarchy " @398,12203 978x95 o=solid 3px OFFSCREEN
+  a.row "Teaching an AI agent to research before it redesigns a UI Tw" @398,12310 978x95 o=solid 3px OFFSCREEN
+  a.row "Finding use cases in the data model: a walkthrough with Spot" @398,12416 978x124 o=solid 3px OFFSCREEN
+  a.row "Building an AI chief-of-staff that sends one reminder a day " @398,12551 978x124 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,13116 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,13301 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,13237 56x44 o=solid 3px OFFSCREEN
+HEADS sheet 1:We replaced Jira with a board that updates itself | 2:The board was a second job # | 2:Pave the path, obliterate the detour # | 2:Every correction became a rule # | 2:The record falls out of the work # | 2:Meet only where the diamonds close # | 2:Keep reading | 2:Tell me what you’re building. I read everything.
+WEIGHT palette first 77KB 15 all 286KB 20 /writing/palette/baze-login.jpg 83, /writing/palette/factchat-2026.jpg 53, /writing/palette/baze-co.jpg 47, /writing/palette/mindlogic-2023.jpg 43, /writing/palette/ 29, /writing/palette/modal-before.jpg 17, /writing/palette/modal-after.jpg 13
+WALK palette
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a.link "Baze case study" @979,822 104x44 o=solid 3px
+  a.link "baze.co" @1107,822 49x44 o=solid 3px
+  a "Sean Park" @-41,59 83x24 o=solid 3px
+  a.zoom "Open at full size:" @64,1024 1312x820 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “By 2026, blue did almost all the work”" @32,2383 24x38 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,2560 978x611 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,4841 978x611 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “One layer for every color”" @32,5666 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Without blue, the screens lost their hierarc" @32,7781 24x38 o=solid 3px OFFSCREEN
+  a.zoom "Open at full size:" @398,11496 978x516 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “What I’d do earlier”" @32,12493 24x38 o=solid 3px OFFSCREEN
+  a "Write to me" @695,13223 98x24 o=solid 3px OFFSCREEN
+  button.copy "Copy link" @398,13250 60x44 o=solid 3px OFFSCREEN
+  a "RSS" @482,13236 26x44 o=solid 3px OFFSCREEN
+  a.row "Teaching an AI agent to research before it redesigns a UI Tw" @398,13584 978x95 o=solid 3px OFFSCREEN
+  a.row "Finding use cases in the data model: a walkthrough with Spot" @398,13689 978x124 o=solid 3px OFFSCREEN
+  a.row "Building an AI chief-of-staff that sends one reminder a day " @398,13822 978x124 o=solid 3px OFFSCREEN
+  a.row "We replaced Jira with a board that updates itself It's shape" @398,13955 978x182 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,14575 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,14757 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,14686 56x44 o=solid 3px OFFSCREEN
+HEADS palette 1:Rebranding FactChat as Baze: colors in one place, hierarchy  | 2:By 2026, blue did almost all the work # | 2:One layer for every color # | 2:Without blue, the screens lost their hierarchy # | 2:What I’d do earlier # | 2:Keep reading | 2:Tell me what you’re building. I read everything.
+WEIGHT model first 92KB 10 all 92KB 10 /writing/data-model/ 38, /fonts/v2/pretendard/PretendardVariable.subset.89.woff2 21, /fonts/v2/pretendard/PretendardVariable.subset.90.woff2 20, /_astro/site.Do8nLGEo.js 12, /_astro/glance.BtWjTqDN.css 0, /fonts/v2/host-latin-a0e7a9.woff2 0, /_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js 0
+WALK model
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a "Sean Park" @-41,59 83x24 o=solid 3px
+  button.anc "Copy a link to “Five questions for every box and line”" @32,2038 24x38 o=solid 3px OFFSCREEN
+  a "Object-Oriented UX" @793,2228 163x24 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “On Spotify, the loved features are on the li" @32,3482 24x38 o=solid 3px OFFSCREEN
+  div.scroll "The Spotify grid: what you can do with each entity and relat" @398,4497 978x567 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “The next feature is in an empty cell”" @32,6530 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Then let the user’s problem change the data”" @32,7591 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Where it breaks”" @32,10457 24x38 o=solid 3px OFFSCREEN
+  a "Write to me" @695,11137 98x24 o=solid 3px OFFSCREEN
+  button.copy "Copy link" @398,11163 60x44 o=solid 3px OFFSCREEN
+  a "RSS" @482,11139 26x44 o=solid 3px OFFSCREEN
+  a.row "Building an AI chief-of-staff that sends one reminder a day " @398,11483 978x124 o=solid 3px OFFSCREEN
+  a.row "We replaced Jira with a board that updates itself It's shape" @398,11619 978x182 o=solid 3px OFFSCREEN
+  a.row "Rebranding FactChat as Baze: colors in one place, hierarchy " @398,11816 978x95 o=solid 3px OFFSCREEN
+  a.row "Teaching an AI agent to research before it redesigns a UI Tw" @398,11930 978x95 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,12465 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,12652 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,12591 56x44 o=solid 3px OFFSCREEN
+HEADS model 1:Finding use cases in the data model: a walkthrough with Spot | 2:Five questions for every box and line # | 2:On Spotify, the loved features are on the lines # | 2:The next feature is in an empty cell # | 2:Then let the user’s problem change the data # | 2:Where it breaks # | 2:Keep reading | 2:Tell me what you’re building. I read everything.
+WEIGHT sola first 82KB 11 all 82KB 11 /writing/sola/ 28, /fonts/v2/pretendard/PretendardVariable.subset.89.woff2 21, /fonts/v2/pretendard/PretendardVariable.subset.90.woff2 20, /_astro/site.Do8nLGEo.js 12, /_astro/AgentDay.astro_astro_type_script_index_0_lang.U8yQat8P.js 1, /_astro/glance.BtWjTqDN.css 0, /fonts/v2/host-latin-a0e7a9.woff2 0
+WALK sola
+  a.skip "Skip to the content" @64,8 181x45 o=solid 3px
+  a.name "Sean Park" @64,20 113x44 o=solid 3px
+  a "Work" @977,20 44x44 o=solid 3px
+  a "Writing" @1053,20 60x44 o=solid 3px
+  a "About" @1144,20 49x44 o=solid 3px
+  a.action "Email" @1226,20 80x44 o=solid 3px
+  a.langto "한국어" @1329,20 47x44 o=solid 3px
+  a "Sean Park" @-41,59 83x24 o=solid 3px
+  button.replay "Replay the day" @1138,1336 122x25 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Reminders merge. Work doesn’t.”" @32,2000 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “Every mistake becomes a rule, then code, the" @32,3413 24x38 o=solid 3px OFFSCREEN
+  button.anc "Copy a link to “What’s still open”" @32,7129 24x38 o=solid 3px OFFSCREEN
+  a "Write to me" @695,7647 98x24 o=solid 3px OFFSCREEN
+  button.copy "Copy link" @398,7677 60x44 o=solid 3px OFFSCREEN
+  a "RSS" @482,7670 26x44 o=solid 3px OFFSCREEN
+  a.row "We replaced Jira with a board that updates itself It's shape" @398,8026 978x182 o=solid 3px OFFSCREEN
+  a.row "Rebranding FactChat as Baze: colors in one place, hierarchy " @398,8222 978x95 o=solid 3px OFFSCREEN
+  a.row "Teaching an AI agent to research before it redesigns a UI Tw" @398,8333 978x95 o=solid 3px OFFSCREEN
+  a.row "Finding use cases in the data model: a walkthrough with Spot" @398,8443 978x124 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,9012 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,9206 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,9164 56x44 o=solid 3px OFFSCREEN
+HEADS sola 1:Building an AI chief-of-staff that sends one reminder a day | 2:Reminders merge. Work doesn’t. # | 2:Every mistake becomes a rule, then code, then a test # | 2:What’s still open # | 2:Keep reading | 2:Tell me what you’re building. I read everything.
+WEIGHT resume first 43KB 4 all 43KB 4 /fonts/v2/host-static-600.woff2 16, /fonts/v2/host-static-400.woff2 16, /resume/ 7, /_astro/index.aUKXSw89.css 5
+WALK resume
+  a.cv-dl "Download PDF" @1225,69 151x44 o=solid 2px
+  a "seanpark1107@gmail.com" @464,249 224x45 o=solid 2px
+  a "seanpark.page" @710,249 123x45 o=solid 2px
+  a "github.com/spark33" @854,249 168x45 o=solid 2px
+  a "linkedin.com/in/spark6" @1043,249 189x45 o=solid 2px
+HEADS resume 1:Sean Park | 2:Experience | 3:Mindlogic, Seoul · Product & Frontend Lead Apr 2024 – Presen | 3:MongoDB, New York · UI Engineer (LeafyGreen design system) F | 3:Deloitte Digital, Chicago · Frontend Engineer Sep 2019 – Feb | 2:Education | 3:Carnegie Mellon University, B.S. Information Systems and Hum | 2:Skills
+WEIGHT kohome first 576KB 26 all 606KB 27 https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2106@1.1/IM_Hyemin-Regular.woff2 263, /fonts/v2/pretendard/PretendardVariable.subset.17.woff2 34, /work/baze/one-ask-ko.webp 30, /fonts/v2/pretendard/PretendardVariable.subset.80.woff2 28, /fonts/v2/pretendard/PretendardVariable.subset.83.woff2 26, /fonts/v2/pretendard/PretendardVariable.subset.78.woff2 26, /fonts/v2/pretendard/PretendardVariable.subset.81.woff2 26
+WALK kohome
+  a.skip "본문으로 건너뛰기" @64,8 154x45 o=solid 3px
+  a.name "박상현" @64,20 77x44 o=solid 3px
+  a "작업" @983,20 44x44 o=solid 3px
+  a "글" @1059,20 44x44 o=solid 3px
+  a "소개" @1135,20 44x44 o=solid 3px
+  a.action "이메일" @1211,20 83x44 o=solid 3px
+  a.langto "English" @1318,20 58x44 o=solid 3px
+  a.zoom "원본 크기로 보기:" @64,582 1312x760 o=solid 3px
+  a.link "베이즈 케이스 스터디 읽기" @173,1384 146x18 o=solid 3px OFFSCREEN
+  a.link "baze.co에서 써 보기" @339,1360 118x18 o=solid 3px OFFSCREEN
+  a.link "베이즈 케이스 스터디 읽기" @398,3397 188x44 o=solid 3px OFFSCREEN
+  a.link "baze.co" @610,3377 63x44 o=solid 3px OFFSCREEN
+  a.row "Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다 팀이 실제로 계획을 짜던 스프레드시트 모양 그대로, 사" @398,3725 978x126 o=solid 3px OFFSCREEN
+  a.row "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다 민트색 콘솔에서 베이즈의 잉크와 코랄까지, 팩트" @398,3866 978x97 o=solid 3px OFFSCREEN
+  a.row "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기 20분 만에 시안 20개를 뽑는 건 쉬웠다. 이미 잘 돌" @398,3979 978x97 o=solid 3px OFFSCREEN
+  a.row "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로 사용자 스토리를 쓰기 전에 제품의 명사와 그 사이의 선부" @398,4091 978x97 o=solid 3px OFFSCREEN
+  a.row "하루 한 번만 알리는 AI 비서 만들기 sola는 내 메일과 캘린더, 그리고 연인과 나눠 쓰는 생활비를 챙긴" @398,4204 978x97 o=solid 3px OFFSCREEN
+  a.link "글 전체 보기" @398,4380 89x44 o=solid 3px OFFSCREEN
+  a.link "더 알아보기" @398,5125 83x44 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,5616 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,5821 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,5790 56x44 o=solid 3px OFFSCREEN
+HEADS kohome 1:안녕하세요, 박상현이에요. 베이즈 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요. | 2:작업 | 3:베이즈 | 2:글 | 2:소개 | 2:무엇을 만들고 계신지 들려주세요. 메일은 전부 읽어요.
+WEIGHT kosheet first 1463KB 34 all 1463KB 39 https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2106@1.1/IM_Hyemin-Bold.woff2 300, https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2106@1.1/IM_Hyemin-Regular.woff2 263, /_astro/glance.BtWjTqDN.css 157, /fonts/v2/shantell-latin-8d3e33.woff2 77, /ko/writing/the-sheet/ 42, /fonts/v2/pretendard/PretendardVariable.subset.91.woff2 37, /fonts/v2/pretendard/PretendardVariable.subset.21.woff2 36
+WALK kosheet
+  a.skip "본문으로 건너뛰기" @64,8 154x45 o=solid 3px
+  a.name "박상현" @64,20 77x44 o=solid 3px
+  a "작업" @983,20 44x44 o=solid 3px
+  a "글" @1059,20 44x44 o=solid 3px
+  a "소개" @1135,20 44x44 o=solid 3px
+  a.action "이메일" @1211,20 83x44 o=solid 3px
+  a.langto "English" @1318,20 58x44 o=solid 3px
+  a.link "베이즈 케이스 스터디" @979,657 118x44 o=solid 3px
+  a.link "에이전트가 리디자인을 배운 과정" @1120,657 182x44 o=solid 3px
+  a.link "baze.co" @979,701 49x44 o=solid 3px
+  a "박상현" @-24,59 47x24 o=solid 3px
+  a.zoom "원본 크기로 보기:" @64,979 1312x599 o=solid 3px OFFSCREEN
+  button.anc "“보드 관리는 또 하나의 일이었다” 섹션의 링크 복사" @32,2203 24x38 o=solid 3px OFFSCREEN
+  a.zoom "원본 크기로 보기:" @398,2330 978x615 o=solid 3px OFFSCREEN
+  button.anc "“다니는 길은 포장하고 돌아가는 길은 없앤다” 섹션의 링크 복사" @32,3621 24x38 o=solid 3px OFFSCREEN
+  a "HTML 설계 원칙" @462,3621 121x24 o=solid 3px OFFSCREEN
+  a.vplay "영상 재생: 프로젝트 보드 녹화. 기능 카드를 R32에서 R33으로 끌어 옮기고, 사이드 드로어를 열어 공통" @398,4108 978x550 o=solid 3px OFFSCREEN
+  a.zoom "원본 크기로 보기:" @398,5197 978x696 o=solid 3px OFFSCREEN
+  button.anc "“지적은 한 번 하면 규칙이 된다” 섹션의 링크 복사" @32,6241 24x38 o=solid 3px OFFSCREEN
+  a "다른 글" @887,6961 52x24 o=solid 3px OFFSCREEN
+  a.zoom "원본 크기로 보기:" @398,7074 424x371 o=solid 3px OFFSCREEN
+  a.zoom "원본 크기로 보기:" @834,7065 542x371 o=solid 3px OFFSCREEN
+  button.anc "“기록은 일에서 저절로 나온다” 섹션의 링크 복사" @32,8778 24x38 o=solid 3px OFFSCREEN
+  a.zoom "원본 크기로 보기:" @398,9054 978x420 o=solid 3px OFFSCREEN
+  button.anc "“회의는 다이아몬드가 좁혀지는 곳에서만 한다” 섹션의 링크 복사" @32,9987 24x38 o=solid 3px OFFSCREEN
+  a "더블 다이아몬드" @398,9986 588x55 o=solid 3px OFFSCREEN
+  a "핫 포테이토 프로세스" @732,10068 151x24 o=solid 3px OFFSCREEN
+  a "메일 주세요" @680,11234 83x24 o=solid 3px OFFSCREEN
+  button.copy "링크 복사" @398,11262 53x44 o=solid 3px OFFSCREEN
+  a "RSS" @475,11250 26x44 o=solid 3px OFFSCREEN
+  a.row "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다 민트색 콘솔에서 베이즈의 잉크와 코랄까지, 팩트" @398,11601 978x97 o=solid 3px OFFSCREEN
+  a.row "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기 20분 만에 시안 20개를 뽑는 건 쉬웠다. 이미 잘 돌" @398,11711 978x97 o=solid 3px OFFSCREEN
+  a.row "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로 사용자 스토리를 쓰기 전에 제품의 명사와 그 사이의 선부" @398,11820 978x97 o=solid 3px OFFSCREEN
+  a.row "하루 한 번만 알리는 AI 비서 만들기 sola는 내 메일과 캘린더, 그리고 연인과 나눠 쓰는 생활비를 챙긴" @398,11928 978x97 o=solid 3px OFFSCREEN
+  a.mail "seanpark1107@gmail.com" @63,12466 581x54 o=solid 3px OFFSCREEN
+  a "LinkedIn" @64,12653 68x44 o=solid 3px OFFSCREEN
+  a "GitHub" @164,12592 56x44 o=solid 3px OFFSCREEN
+HEADS kosheet 1:Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다 | 2:보드 관리는 또 하나의 일이었다 # | 2:다니는 길은 포장하고 돌아가는 길은 없앤다 # | 2:지적은 한 번 하면 규칙이 된다 # | 2:기록은 일에서 저절로 나온다 # | 2:회의는 다이아몬드가 좁혀지는 곳에서만 한다 # | 2:이어서 읽기 | 2:무엇을 만들고 계신지 들려주세요. 메일은 전부 읽어요.
