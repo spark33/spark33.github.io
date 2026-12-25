@@ -529,6 +529,24 @@ if (run('links')) { phase = 'links';
 }
 
 // ── 13. 한국어: the /ko/ pages, the other-language link, staying in your language, landing on the same spot
+// one hand for the marks and the spelling (2026-12-26): curly quotes everywhere a reader or a screen reader meets text, US
+// spelling, "Frontend" as one word, and in Korean the names the product uses (베이즈, Super Agent)
+if (run('links')) { phase = 'marks';
+  const p = await mk(), UK = /\b(colour|recolour|behaviour|favourite|grey|organis|labelled|centre\b|front-end)/i;
+  for (const path of PAGES) {
+    await p.goto(B + path, { waitUntil: 'domcontentloaded' });
+    const bad = await p.evaluate((uk) => {
+      const out = [], see = (s, w) => { if (/['"]/.test(s) || new RegExp(uk, 'i').test(s) || /슈퍼 에이전트/.test(s)) out.push(`${w}: ${s.trim().slice(0, 80)}`); };
+      const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let texts = 0;
+      while (t.nextNode()) { const n = t.currentNode; if (n.data.trim() && !n.parentElement.closest('script, style, code, pre, noscript')) { texts++; see(n.data, 'text'); } }
+      for (const e of document.querySelectorAll('[alt], [aria-label]')) for (const k of ['alt', 'aria-label']) see(e.getAttribute(k) || '', k);
+      for (const k of ['name="description"', 'property="og:title"', 'property="og:description"', 'property="og:image:alt"']) see(document.querySelector(`meta[${k}]`)?.content || '', k);
+      return { texts, out };
+    }, UK.source);
+    ok(`marks ${path}: curly quotes, US spelling, one name for each thing`, bad.texts > 5 && !bad.out.length, bad.out.slice(0, 6).join(' | '));
+  }
+  await p.close();
+}
 if (run('ko')) { phase = 'ko';
   const p = await mk();
   for (const path of KO) {
