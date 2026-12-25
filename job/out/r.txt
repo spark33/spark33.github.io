@@ -1,0 +1,15 @@
+PASS clear: 390 wave 4: label before Send is clear null
+PASS clear: 390 wave 4: nothing on towers, flags, ridges or bars {"figs":6,"bad":0,"hits":12,"tied":3,"tags":0,"tagbad":0}
+PASS clear: 390 wave 6: label before Send is clear null
+FAIL clear TargetCloseError: Protocol error (Runtime.callFunctionOn): Target closed
+    at CallbackRegistry.clear (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:88:36)
+    at CdpCDPSession.onClosed (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:121:25)
+    at #onClose (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/cdp/Connection.js:223:21)
+    at WebSocket.<anonymous> (file:///home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/puppeteer-core/lib/puppeteer/node/NodeWebSocketTransport.js:85:30)
+    at callListener (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/event-target.js:290:14)
+    at WebSocket.onClose (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/event-target.js:220:9)
+    at WebSocket.emit (node:events:519:28)
+    at WebSocket.emitClose (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/websocket.js:300:10)
+    at Socket.socketOnClose (/home/runner/work/spark33.github.io/spark33.github.io/job/node_modules/ws/lib/websocket.js:1450:15)
+    at Socket.emit (node:events:519:28)
+part clear exit 124
