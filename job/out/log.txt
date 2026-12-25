@@ -1,0 +1,28 @@
++ . ./job.env
+++ BRANCH=main
++ mkdir -p out/shots
++ sudo timeout 150 apt-get install -y fonts-noto-cjk
++ git clone -q --depth 1 -b main https://github.com/spark33/spark33.github.io site
++ mkdir -p t
++ cd t
++ npm init -y
+++ printf testkey
+++ sha256sum
+++ cut '-d ' -f1
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ sed -i 's/PREVIEW_HASH = '\''[0-9a-f]*'\''/PREVIEW_HASH = '\''98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489'\''/' site/src/data/site.ts
++ cd site
++ timeout 200 npm install --no-audit --no-fund
++ npm pkg set overrides.netmask=2.0.2
++ timeout 120 npm install --no-audit --no-fund puppeteer-core@23
++ npx astro build
++ echo build=0
++ wait
++ cd site/dist
++ python3 -m http.server 4321
++ sleep 1
++ cp shoot.mjs t/
++ cd t
++ H=98483c6eb40b6c31a448c22a66ded3b5e5e8d5119cac8327b655c8b5c4836489
++ timeout 400 node shoot.mjs
++ echo shoot=124

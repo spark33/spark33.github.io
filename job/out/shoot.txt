@@ -1,0 +1,32 @@
+390-_ 6129
+1440-_ 6251
+390-_work_baze_ 4834
+390-_writing_ 2592
+390-_about_ 2934
+ERR /work/baze/ Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+1440-_writing_ 2142
+1440-_about_ 2680
+390-_writing_the_sheet_ 15015
+1440-_writing_the_sheet_ 13704
+390-_writing_palette_ 12960
+1440-_writing_palette_ 15088
+390-_writing_redesign_skill_ 14808
+1440-_writing_redesign_skill_ 14286
+390-_writing_sola_ 11670
+390-_ko_ 5669
+1440-_writing_sola_ 9440
+390-_404_html 1335
+ERR /ko/ Protocol error (Page.captureScreenshot): Target closed
+ERR /under-construction/ Protocol error (Page.captureScreenshot): Session closed. Most likely the page has been closed.
+file:///home/runner/work/spark33.github.io/spark33.github.io/job/t/node_modules/puppeteer-core/lib/esm/puppeteer/util/assert.js:15
+        throw new Error(message);
+              ^
+
+Error: Protocol error: Connection closed. Most likely the page has been closed.
+    at assert (file:///home/runner/work/spark33.github.io/spark33.github.io/job/t/node_modules/puppeteer-core/lib/esm/puppeteer/util/assert.js:15:15)
+    at CdpPage.close (file:///home/runner/work/spark33.github.io/spark33.github.io/job/t/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/Page.js:835:13)
+    at async file:///home/runner/work/spark33.github.io/spark33.github.io/job/t/shoot.mjs:11:150
+    at async Promise.all (index 0)
+    at async file:///home/runner/work/spark33.github.io/spark33.github.io/job/t/shoot.mjs:4:1
+
+Node.js v22.24.0
