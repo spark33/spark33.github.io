@@ -1,0 +1,34 @@
+PASS touch: every row shows its dek
+PASS touch: one tap opens the piece  http://localhost:4321/writing/palette/
+PASS touch: no hover card
+PASS touch: sparkle opens its popover + hint
+PASS touch /: a tap opens the picture at twice the screen's width from its left edge, or no smaller than its phone cut and on the same spot, and it pans  {"w":1022,"left":20,"l0":196,"want":196,"least":1022,"panned":200,"side":true,"close":[67,44],"on":true}
+PASS touch /: Close closes it
+PASS touch /ko/: a tap opens the picture at twice the screen's width from its left edge, or no smaller than its phone cut and on the same spot, and it pans  {"w":1022,"left":20,"l0":196,"want":196,"least":1022,"panned":200,"side":true,"close":[53,44],"on":true}
+PASS touch /ko/: Close closes it
+PASS touch /work/baze/: a tap opens the picture at twice the screen's width from its left edge, or no smaller than its phone cut and on the same spot, and it pans  {"w":780,"left":20,"l0":0,"want":0,"least":0,"panned":200,"side":true,"close":[67,44],"on":true}
+PASS touch /work/baze/: Close closes it
+PASS touch /writing/the-sheet/: a tap opens the picture at twice the screen's width from its left edge, or no smaller than its phone cut and on the same spot, and it pans  {"w":1049,"left":20,"l0":353,"want":353,"least":1049,"panned":200,"side":true,"close":[67,44],"on":true}
+PASS touch /writing/the-sheet/: Close closes it
+PASS mock: model menu opens by hand
+PASS mock: picking a model updates the button + reply and closes  {"btn":"Claude Sonnet 5 ▾","who":"Claude Sonnet 5","open":false}
+PASS mock: Escape closes the model menu
+PASS mock: clicking outside closes the model menu
+PASS mock: double Replay ends cleanly on Baze  "Baze"
+PASS mock: page did not scroll by itself
+PASS sola day plays to the end  3/3
+PASS sola replay restarts
+PASS system: Run moves the dots
+PASS sparkle: Reset mid-typing really resets
+PASS reduced motion: a piece shows all its marks and arrows drawn  {"marks":3,"drawn":3,"notes":2,"arrows":2}
+PASS reduced motion: the marks show drawn, the whiteboard shows its end state  {"still":true,"pending":0,"marks":1,"arrows":4,"armed":false,"asks":["1","1","1"]}
+PASS reduced motion: navigation works
+PASS reduced motion: Baze mock jumps to the end state
+PASS first visit: no moonrise, the claim is there at once  {"cls":"","loader":false,"vis":"1"}
+PASS first visit: the first screen has no hand marks (the hello is words only)
+PASS first visit /work/baze/: marks below the fold wait, and each draws once it is on screen  {"a":[{"on":true,"below":false,"cls":"mark mark--strike w-pen draw"},{"on":false,"below":true,"cls":"mark mark--arrow w-pen pending"}],"z":[{"on":false,"below":false,"cls":"mark mark--strike w-pen draw"},{"on":true,"below":false,"cls":"mark mark--arrow w-pen draw"}]}
+PASS first visit /writing/the-sheet/: marks below the fold wait, and each draws once it is on screen  {"a":[{"on":false,"below":true,"cls":"mark mark--arrow w-pen pending"},{"on":false,"below":true,"cls":"mark mark--arrow w-pen pending"},{"on":false,"below":true,"cls":"mark mark--strike w-pen pending"},{"on":false,"below":true,"cls":"mark mark--strike w-pen pending"},{"on":false,"below":true,"cls":"mark mark--circle w-marker pending"}],"z":[{"on":false,"below":false,"cls":"mark mark--arrow w-pen draw"},{"on":false,"below":false,"cls":"mark mark--arrow w-pen draw"},{"on":true,"below":false,"cls":"mark mark--strike w-pen draw"},{"on":true,"below":false,"cls":"mark mark--strike w-pen draw"},{"on":true,"below":false,"cls":"mark mark--circle w-marker draw"}]}
+PASS first visit: the whiteboard's asks arrive and the answer gets its one marker circle  {"asks":["1","1","1"],"circle":"mark mark--circle w-marker draw","arrows":3}
+PASS no JS errors anywhere
+
+32 passing, 0 failing
