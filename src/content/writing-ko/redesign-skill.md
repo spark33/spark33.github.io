@@ -74,7 +74,15 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 
 그러고 나서 리서치를 제대로 했다. 내가 제일 중요하게 보는 단계다. 에이전트는 이 페이지의 정보 구조부터 한 줄로 적었다. “내가 만든 것들의 목록, 공개 범위 설정, 검토 상태, 즐겨찾기와 ⋯ 메뉴”. AI 쪽 제품이 아니라 *정보 구조가 같은* 제품을 찾았다.
 
-[Screenshot: The reference board from the research, one crop per product showing how it marks visibility and status: GitHub's repository list, Hugging Face Spaces, App Store Connect, YouTube Studio, and Shopify Polaris as the counter-example.]
+<figure class="refs">
+<ul role="list">
+<li><img src="/writing/redesign-skill/github.webp" alt="GitHub 저장소 목록 세 줄. 이름마다 옆에 회색 테두리를 두른 Public이 붙어 있다" loading="lazy" width="476" height="252"><p><b>GitHub</b> Public은 회색 테두리로 표시한다.</p></li>
+<li><img src="/writing/redesign-skill/spaces.webp" alt="Hugging Face Spaces 카드 두 장. 하나는 빨강, 하나는 파랑인데 둘 다 실행 중이라는 작은 칩이 달려 있다" loading="lazy" width="476" height="252"><p><b>Hugging Face Spaces</b> 색은 Space마다 다르다. 상태는 작은 칩이 알려 준다.</p></li>
+<li><img src="/writing/redesign-skill/app-store.webp" alt="Apple 도움말. 빨간 표시는 배포 전에 직접 할 일이 있다는 뜻, 노란 표시는 아직 진행 중, 초록 표시는 배포 준비가 끝났다는 뜻이라고 적혀 있다" loading="lazy" width="476" height="252"><p><b>App Store Connect</b> 노랑은 아직 진행 중, 빨강은 내가 나설 차례.</p></li>
+<li><img src="/writing/redesign-skill/polaris.webp" alt="Shopify의 상태 배지. Active와 In stock은 초록, Scheduled와 Low stock은 주황, Archived와 Out of stock은 빨강" loading="lazy" width="476" height="252"><p><b>Shopify Polaris</b> 반례. 배지를 통째로 색칠한다.</p></li>
+</ul>
+<figcaption>레퍼런스 중 네 개. 리서치는 10월에 했고 이 캡처는 2026년 12월에 새로 떴다. App Store Connect는 로그인해야 볼 수 있어서 <a href="https://developer.apple.com/help/app-store-connect/reference/app-and-submission-statuses/">Apple 도움말</a>로 대신했다. Polaris는 <a href="https://shopify.dev/docs/api/app-home/polaris-web-components/feedback-and-status-indicators/badge">배지 가이드</a>에서 가져왔다.</figcaption>
+</figure>
 
 이 리서치에서 우리 제품의 진짜 버그가 하나 나왔다. 소유자가 꼭 알아야 하는 상태 하나가 정작 소유자에게 안 보였다. 비슷한 제품은 전부 그 상태를 보여 준다. 우리 레이아웃만 옮겼다면 절대 못 찾았을 거다. 다른 제품이 같은 상태를 어떻게 다루는지 읽어 보니까 찾았다.
 
@@ -98,7 +106,14 @@ npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 
 첫날인 그 화요일에는 리디자인안이 정해지자 더 정할 게 거의 없었다. 그날 오후 골라 둔 시안을 팀원 한 명이 에이전트와 함께 구현했다. PR 일곱 개. 첫 번째가 13시 43분에 올라왔고 18시 25분에 전부 머지됐다. 11.4k줄 추가, 3.0k줄 삭제. 시안이 코드와 같은 토큰을 썼으니 작업 대부분은 옮겨 적기였다.[^4]
 
-[Screenshot: GitHub's list of the seven pull requests, the first opened at 13:43, all merged by 18:25.]
+<figure class="day">
+<ol role="list">
+<li style="--a:0;--b:4.42"><b>10:52</b> <span>채널에 글을 올림. 20분쯤 뒤 시안 20개</span></li>
+<li style="--a:37.75;--b:73.73"><b>13:43~16:26</b> <span>PR 일곱 개가 올라옴</span></li>
+<li style="--a:99.56;--b:100"><b>18:23~18:25</b> <span>일곱 개 모두 머지</span></li>
+</ol>
+<figcaption>그 화요일을 실제 시간 비율로 그렸다. 메시지부터 마지막 머지까지 일곱 시간 반. 회색은 그 사이 시간이다.</figcaption>
+</figure>
 
 그다음 사람들이 쓰기 시작했고 48시간 안에 절반쯤이 바뀌었다.
 
