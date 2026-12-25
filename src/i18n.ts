@@ -71,7 +71,12 @@ export const UI = {
       decks: ['Sample decks from the presentation agent, each from one conversation.', 'A row of slide decks in different styles: a travel budget, Field Notes, Space Form Light, Common Objects, a portfolio.'],
     },
     photo: 'A photo of me, coming soon',
-    sources: 'Figures from Mindlogic\'s public releases, October 2026.',
+    sources: (a: string, b: string) => `Figures from Mindlogic’s public releases, as reported on ${a}October 15</a> and ${b}October 22, 2026</a>.`,
+    grown: {
+      universities: ['Universities using it', '28 in October 2025', '100+ in October 2026'],
+      tokens: ['Tokens used in September', '2025', 'about 48 times as many in 2026'],
+      cap: 'Above, a dot is one university. Below, a dot is every token used in September 2025, six months after launch.',
+    },
     next: 'Next', theWriting: 'The writing',
     // posts
     backW: 'Writing', backWFF: 'Back to the writing', crumbs: 'Breadcrumb', homeFF: 'Go to the home page',
@@ -159,7 +164,12 @@ export const UI = {
       decks: ['프레젠테이션 에이전트 샘플이에요. 모두 대화 한 번으로 만든 슬라이드예요.', '여러 스타일의 슬라이드: 여행 예산, Field Notes, Space Form Light, Common Objects, 포트폴리오.'],
     },
     photo: '사진은 곧 올릴게요',
-    sources: '수치는 2026년 10월 마인드로직 공개 자료 기준이에요.',
+    sources: (a: string, b: string) => `수치는 마인드로직 공개 자료 기준이에요. 2026년 ${a}10월 15일</a>과 ${b}10월 22일</a> 기사에서 볼 수 있어요.`,
+    grown: {
+      universities: ['도입한 대학', '2025년 10월 28곳', '2026년 10월 100곳 이상'],
+      tokens: ['9월 한 달 토큰 사용량', '2025년', '2026년 약 48배'],
+      cap: '위쪽 점 하나는 대학 한 곳, 아래쪽 점 하나는 2025년 9월 한 달 사용량이에요. 그때는 출시하고 여섯 달 뒤였어요.',
+    },
     next: '다음', theWriting: '글',
     backW: '글', backWFF: '글 목록으로', crumbs: '현재 위치', homeFF: '첫 화면으로',
     note: '노트',

@@ -298,6 +298,29 @@ header.wrap{ position:relative; z-index:2; }
 }
 @media (max-width:374px){ .prose .send p{ gap:var(--s4); } .prose .send i:first-child{ width:64px; height:64px; } }
 
+/* case study: the result, counted. Ink is where it started, blue is what a year added, and each label sits under its own dots.
+   Wide: four rows filled down, so 28 is seven full columns. Phones: 14 to a row, so 28 is two full rows. Both sets share one dot size */
+.essay-block .col-body > figure.grown{ margin-top:var(--s2); }   /* its first line is level with the heading beside it */
+.essay-block .col-body > .grown + .measure + .t-small{ margin-top:var(--gap-in); }
+.grown .gset + .gset{ margin-top:var(--s7); }
+.grown .ghead{ margin:0 0 var(--s4); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
+.grown .dots{ display:grid; grid-template:repeat(4, auto) / repeat(25, minmax(0, 1fr)); grid-auto-flow:column; }
+.grown :is(.dots, .gkey){ margin-right:-.89%; }   /* the last column's own gap, so the last dot ends on the text edge */
+.grown .dots i{ aspect-ratio:1; }
+.grown .dots i::before{ content:""; display:block; width:78%; height:78%; border-radius:50%; background:var(--ink); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.grown .dots .now::before{ background:var(--spec); }
+.grown .gkey{ display:grid; grid-template-columns:repeat(25, minmax(0, 1fr)); margin-top:var(--s2); margin-bottom:0; font-weight:var(--sans-w-strong); font-variant-numeric:lining-nums; }
+.grown .gkey .was{ grid-column:1 / span 7; }
+.grown .gkey .now{ grid-column:8 / -1; color:var(--spec-text); }
+.grown figcaption{ margin-top:var(--s5); }
+@media (max-width:767px){
+  .grown .dots{ grid-template:auto / repeat(14, minmax(0, 1fr)); grid-auto-flow:row; }
+  .grown .dots{ margin-right:-1.6%; }
+  .grown .gkey{ display:block; }
+  .grown .gkey span{ display:block; }
+}
+@media (min-width:768px) and (max-width:1023px){ .grown .gkey{ font-size:var(--fs-small); } }   /* "28 in October 2025" stays on one line under its seven columns */
+
 /* ---- 3g2. things inside a piece that ran into each other ---- */
 /* a command wraps and its Copy button has a column of its own (it sat on top of the text and hid the end of the line) */
 .prose pre{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:var(--s4); align-items:start; padding:var(--s4); }
