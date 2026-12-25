@@ -57,6 +57,10 @@ assembled from those two files; never edit a token there by hand, change the des
    tools return, and its replay log. Nothing in them is made up; they may be cut to the fields that matter, and what's private is a gray bar, and the caption says both. In the timetable black is
    work and gray is a reminder, and a name keeps its column in every row, so four boxes closing into one is the picture. In the replays a full dot is a pass and a
    half dot a partial, with the grader's reason under it. The counts match the piece's text and its glance card.
+15. **References are shown, not listed** (`.refs`, 2026-12-25): one crop of each product's public page, all the same size, with one line under it saying what
+   it does. The caption says when they were captured and which are help pages because the product needs a login. Nothing is redrawn. It never opens a piece.
+16. **A day is drawn to scale** (`.day`, 2026-12-25): one gray bar from the first time to the last, ink where something happened, the clock times in the label.
+   Only times the piece or its source gives; across from a 680px figure up, down below it.
 
 ## The rail
 
