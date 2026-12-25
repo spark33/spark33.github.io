@@ -1,13 +1,13 @@
 ---
 title: "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
-dek: Two years of FactChat's design system, from a mint console to Baze's ink and coral, and the theming feature no customer ever used.
+dek: Two years of FactChat’s design system, from a mint console to Baze’s ink and coral, and the theming feature no customer ever used.
 lens: Design
 order: 2
 stage: essay
 updated: 2026-11-26
 project: baze
 keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens", "color as hierarchy"]
-tldr: "Hardening FactChat for dark mode and per-customer colors looked like overkill once we decided customers wouldn't get the colors. That work let us swap the whole brand for Baze in one place. The hierarchy didn't swap, because color had been doing its job."
+tldr: "Hardening FactChat for dark mode and per-customer colors looked like overkill once we decided customers wouldn’t get the colors. That work let us swap the whole brand for Baze in one place. The hierarchy didn’t swap, because color had been doing its job."
 glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first system in 2024, almost single-handed; shipped theming; switched the app to Baze"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The rebrand took a few pull requests, not a rewrite. The hierarchy is still being fixed"]]
 figure: ["2024–26", "one design system, from FactChat to Baze"]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co"]]
@@ -23,13 +23,13 @@ By then it had already done its real job. The week before, we'd used it to swap 
 The codebase that became Baze started as a console for building chatbots, and it inherited the colors of the console Mindlogic had run since 2023: a mint, `#45EC88`, on a dark slate. Mindlogic's own site used the same mint.
 
 <figure>
-<img src="/writing/palette/mindlogic-2023.jpg" alt="mindlogic.ai in November 2023: white and mint type on a dark navy page that reads 'Tell us your chatbot needs!'" loading="lazy" width="1440" height="900">
+<img src="/writing/palette/mindlogic-2023.jpg" alt="mindlogic.ai in November 2023: white and mint type on a dark navy page that reads ‘Tell us your chatbot needs!’" loading="lazy" width="1440" height="900">
 <figcaption>mindlogic.ai, November 2023, from the Wayback Machine.</figcaption>
 </figure>
 
 The mint didn't last. In mid-2024 I reorganized the console's components the way MongoDB's LeafyGreen is organized, a system I'd worked on. I built that first version almost single-handedly. Other teammates helped out after that. Its blue became FactChat's color when the chat product arrived in January 2025.
 
-[Screenshot: The console after the 2024 reorganisation: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
+[Screenshot: The console after the 2024 reorganization: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
 
 In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette with Claude, the Golden Ratio palette: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2] At our April retro, the team said FactChat finally felt consistent.
 
@@ -94,7 +94,7 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 </figure>
 
 <figure>
-<img src="/writing/palette/baze-co.jpg" alt="baze.co in October 2026: a cream page with the headline '80개의 AI, 하나의 베이스캠프', a chat input, and black diamond shapes" loading="lazy" width="1424" height="890">
+<img src="/writing/palette/baze-co.jpg" alt="baze.co in October 2026: a cream page with the headline ‘80개의 AI, 하나의 베이스캠프’, a chat input, and black diamond shapes" loading="lazy" width="1424" height="890">
 <figcaption>baze.co, October 2026. Cream, ink, and coral used once, behind a single word.</figcaption>
 </figure>
 
@@ -108,7 +108,7 @@ Since late September we've been moving the app over screen by screen. We flatten
 
 <figure>
 <img src="/writing/palette/baze-login.jpg" alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760">
-<figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox are September's tokens, still in production.</figcaption>
+<figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox are September’s tokens, still in production.</figcaption>
 </figure>
 
 The next major version of logician-ui, in alpha now, builds the whole system on Baze's palette: warm black, a sandy brown, coral for actions and twelve system hues.[^4] The first preview was too stark, almost black and white, with no way to make one button read as the main action. So the library got a coral accent button, and blue got a single job: links and data. The theming system has still had exactly one customer. It was us.
@@ -116,6 +116,22 @@ The next major version of logician-ui, in alpha now, builds the whole system on 
 ## What I'd do earlier
 
 Take the color out and look. Set the primary to gray and open your ten most-used screens. If one loses its hierarchy, color is doing a job that size, weight and spacing should do. A grayscale pass in 2025 would have shown it to us for free, before I gave the system a violet that screens came to depend on.
+
+<figure class="refs drained">
+<ul role="list">
+<li>
+<img src="/writing/palette/factchat-buttons.webp" alt="The blue Contact button beside an outlined Watch video button on the FactChat homepage" loading="lazy" width="476" height="120">
+<img src="/writing/palette/factchat-buttons-gray.webp" alt="The same two buttons in gray: Contact is now a mid-gray, paler than the black text of Watch video" loading="lazy" width="476" height="120">
+<p><b>FactChat, April 2026</b> In gray, Contact is paler than the words beside it.</p>
+</li>
+<li>
+<img src="/writing/palette/baze-buttons.webp" alt="The bottom of the Baze login form: a teal checkbox and link above a wide black login button" loading="lazy" width="476" height="120">
+<img src="/writing/palette/baze-buttons-gray.webp" alt="The same form in gray: the login button hasn’t changed" loading="lazy" width="476" height="120">
+<p><b>Baze, October 2026</b> The login button was already black, so it doesn’t change.</p>
+</li>
+</ul>
+<figcaption>Cut from the FactChat homepage and the Baze login page above, in color and then in gray. They’re different kinds of page, so compare each one with itself.</figcaption>
+</figure>
 
 And build the seam even when the feature is doubtful. Our single color layer is why the color swap cost a few pull requests instead of a rewrite. A feature built on a guess can go unused. Work that makes the product easier to change gets used by a change you didn't plan, and that change shows you what your old values were holding up.
 

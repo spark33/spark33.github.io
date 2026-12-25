@@ -7,7 +7,7 @@ stage: essay
 updated: 2026-11-30
 keywords: ["AI agent UI redesign", "Jakob's Law", "don't reinvent the wheel UX", "Claude agent skills", "research by information architecture", "red-teaming design variants"]
 tldr: "An agent asked for a redesign will happily reshuffle the same parts. People find familiar patterns easier, so I made mine research what already works, and why, before drawing anything. Pair that with a design system that has hard rules and it goes from an issue to merged code in an afternoon. Real users still decide how much of it you need."
-glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Wrote the brief, caught the steps it skipped, turned them into three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["First pass", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "About half of them reworked within 48 hours"]]
+glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Wrote the brief, caught the steps it skipped, turned them into three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["Prototypes", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "About half of them reworked within 48 hours"]]
 figure: ["7", "pull requests merged in one afternoon"]
 links: [["The skill on GitHub", "https://github.com/spark33/spark33.github.io/tree/main/skills/ui-redesign-variants"]]
 ---
@@ -29,14 +29,14 @@ The agent captured the real app first and measured it: the calendar grid at 287p
 <div class="px"><i style="--h:287px"><span>287px of header</span></i><b>Before</b></div>
 <div class="px"><i style="--h:104px"><span>104px</span></i><b>Every variant</b></div>
 </div>
-<figcaption>Where the calendar starts on a 900px screen. The rule from the agent's principles file: everything above the main module fits in 104px.</figcaption>
+<figcaption>Where the calendar starts on a 900px screen. The rule from the agent’s principles file: everything above the main module fits in 104px.</figcaption>
 </figure>
 
 Then it wrote a foundation before any variant: our existing tokens, a shell copying the real sidebar, mock data shaped like the real types, and a short principles file.
 
 Only then did it fan out parallel sub-agents. Each variant had to name a real product, a concrete layout and the interactions that had to work.
 
-[Screenshot: The three calendar variants side by side, each labelled with the product it copies: Google Calendar, Notion Calendar with a side rail, a timeline like Float.]
+[Screenshot: The three calendar variants side by side, each labeled with the product it copies: Google Calendar, Notion Calendar with a side rail, a timeline like Float.]
 
 [Screenshot: The variants index the agent published: twenty clickable variants across seven pages, each next to a screenshot of the page as it is.]
 
@@ -59,9 +59,9 @@ That evening I asked it to keep the approach as a skill, `ui-redesign-variants`.
 
 ## Each rule is a step it skipped once
 
-The next day I used the skill on a list page with too many status colours. Three minutes later I had a pull request against the real frontend repo, with every status turned grey. Nobody had looked at alternatives yet.
+The next day I used the skill on a list page with too many status colors. Three minutes later I had a pull request against the real frontend repo, with every status turned gray. Nobody had looked at alternatives yet.
 
-[Screenshot: The pull request it opened three minutes in, every status turned grey, before anyone had seen alternatives.]
+[Screenshot: The pull request it opened three minutes in, every status turned gray, before anyone had seen alternatives.]
 
 > I didn't want a PR yet. Close that. Show me your usual redesigned prototype designs.
 
@@ -75,10 +75,10 @@ Then it did the research properly, and this is the step I care about most. It wr
 
 <figure class="refs">
 <ul role="list">
-<li><img src="/writing/redesign-skill/github.webp" alt="Three rows of a GitHub repository list. Each name has the word Public beside it in a grey outline" loading="lazy" width="476" height="252"><p><b>GitHub</b> Public is a grey outline.</p></li>
-<li><img src="/writing/redesign-skill/spaces.webp" alt="Two cards on Hugging Face Spaces, one red and one blue. Each has a small chip that says it’s running" loading="lazy" width="476" height="252"><p><b>Hugging Face Spaces</b> The colour belongs to the Space. Its status is a small chip.</p></li>
+<li><img src="/writing/redesign-skill/github.webp" alt="Three rows of a GitHub repository list. Each name has the word Public beside it in a gray outline" loading="lazy" width="476" height="252"><p><b>GitHub</b> Public is a gray outline.</p></li>
+<li><img src="/writing/redesign-skill/spaces.webp" alt="Two cards on Hugging Face Spaces, one red and one blue. Each has a small chip that says it’s running" loading="lazy" width="476" height="252"><p><b>Hugging Face Spaces</b> The color belongs to the Space. Its status is a small chip.</p></li>
 <li><img src="/writing/redesign-skill/app-store.webp" alt="Apple’s help page: a red indicator means you need to act before the app distributes, a yellow one that a process is still happening, a green one that the app is ready for distribution" loading="lazy" width="476" height="252"><p><b>App Store Connect</b> Yellow means it’s still happening. Red means it needs you.</p></li>
-<li><img src="/writing/redesign-skill/polaris.webp" alt="Shopify’s status badges: Active and In stock in green, Scheduled and Low stock in orange, Archived and Out of stock in red" loading="lazy" width="476" height="252"><p><b>Shopify Polaris</b> The counter-example: the whole badge is coloured.</p></li>
+<li><img src="/writing/redesign-skill/polaris.webp" alt="Shopify’s status badges: Active and In stock in green, Scheduled and Low stock in orange, Archived and Out of stock in red" loading="lazy" width="476" height="252"><p><b>Shopify Polaris</b> The counter-example: the whole badge is colored.</p></li>
 </ul>
 <figcaption>Four of the references. The research was in October; these captures are from December 2026. App Store Connect needs a login, so that one is <a href="https://developer.apple.com/help/app-store-connect/reference/app-and-submission-statuses/">Apple’s help page</a>. Polaris is from <a href="https://shopify.dev/docs/api/app-home/polaris-web-components/feedback-and-status-indicators/badge">its badge guide</a>.</figcaption>
 </figure>
@@ -111,7 +111,7 @@ On that first Tuesday, once the redesign was picked, little was left to decide. 
 <li style="--a:37.75;--b:73.73"><b>13:43 to 16:26</b> <span>Seven pull requests opened</span></li>
 <li style="--a:99.56;--b:100"><b>18:23 to 18:25</b> <span>All seven merged</span></li>
 </ol>
-<figcaption>That Tuesday, to scale: seven and a half hours from my message to the last merge. Grey is the time in between.</figcaption>
+<figcaption>That Tuesday, to scale: seven and a half hours from my message to the last merge. Gray is the time in between.</figcaption>
 </figure>
 
 Then people started using it, and about half of it changed within 48 hours.
@@ -120,14 +120,14 @@ Then people started using it, and about half of it changed within 48 hours.
 <div><b>Survived</b>
 <ul>
 <li>The fixed sizes: header, controls, type</li>
-<li>The calendar's structure</li>
+<li>The calendar’s structure</li>
 </ul></div>
 <div><b>Reworked</b>
 <ul>
 <li>The dashboard, reversed the same day</li>
-<li>The organisation drawer, now one table</li>
+<li>The organization drawer, now one table</li>
 <li>Accounts, cut back to a single table of people</li>
-<li>Organisation detail, cut down again two days later</li>
+<li>Organization detail, cut down again two days later</li>
 </ul></div>
 <figcaption>The training admin, 48 hours after the redesign merged.</figcaption>
 </figure>

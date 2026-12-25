@@ -529,6 +529,24 @@ if (run('links')) { phase = 'links';
 }
 
 // ── 13. 한국어: the /ko/ pages, the other-language link, staying in your language, landing on the same spot
+// one hand for the marks and the spelling (2026-12-26): curly quotes everywhere a reader or a screen reader meets text, US
+// spelling, "Frontend" as one word, and Super Agent in Latin letters in Korean too. An inch mark or a quoted UK source would fail here: use ″, or skip it by name
+if (run('links')) { phase = 'marks';
+  const p = await mk(), UK = /colour|behaviour|favourite|\bgrey|organis(e|ing|ation)|labelled|\bcentre\b|front-end/i;
+  for (const path of PAGES) {
+    await p.goto(B + path, { waitUntil: 'domcontentloaded' });
+    const bad = await p.evaluate((uk) => {
+      const out = [], see = (s, w) => { if (/['"]/.test(s) || new RegExp(uk, 'i').test(s) || /슈퍼 에이전트/.test(s)) out.push(`${w}: ${s.trim().slice(0, 80)}`); };
+      const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let texts = 0;
+      while (t.nextNode()) { const n = t.currentNode; if (n.data.trim() && !n.parentElement.closest('script, style, code, pre, noscript')) { texts++; see(n.data, 'text'); } }
+      for (const e of document.querySelectorAll('[alt], [aria-label]')) for (const k of ['alt', 'aria-label']) see(e.getAttribute(k) || '', k);
+      for (const k of ['name="description"', 'property="og:title"', 'property="og:description"', 'property="og:image:alt"']) see(document.querySelector(`meta[${k}]`)?.content || '', k);
+      return { texts, out };
+    }, UK.source);
+    ok(`marks ${path}: curly quotes, US spelling, one name for each thing`, bad.texts > 5 && !bad.out.length, bad.out.slice(0, 6).join(' | '));
+  }
+  await p.close();
+}
 if (run('ko')) { phase = 'ko';
   const p = await mk();
   for (const path of KO) {
@@ -1217,10 +1235,17 @@ if (run('paints')) { phase = 'paints';
       const sends = await Promise.all([...document.querySelectorAll('.send')].map(async (s) => { const f = s.querySelector('p'), i = [...f.querySelectorAll('i')], P = f.getBoundingClientRect(), a = hex(getComputedStyle(i[0]).backgroundColor), g = hex(getComputedStyle(f).backgroundColor), [x, y] = [lum(a), lum(g)].sort((q, r) => r - q);
         const im = new Image(); im.src = getComputedStyle(i[1]).maskImage.replace(/^url\("|"\)$/g, '').replace(/\\"/g, '"'); await im.decode().catch(() => 0);
         return { a, g, said: s.querySelector('b').textContent, label: s.lastChild.textContent.trim(), drawn: im.naturalWidth > 0, is: ((x + .05) / (y + .05)).toFixed(2) + ':1', sizes: i.map((e) => Math.round(e.getBoundingClientRect().width)), in: i.every((e) => { const b = e.getBoundingClientRect(); return b.left > P.left + 8 && b.right < P.right - 8 && b.top > P.top + 8 && b.bottom < P.bottom - 8; }), top: P.top }; }));
-      return { bad, strips, sends, slots: [...document.querySelectorAll('.slot')].some((e) => /send button/.test(e.textContent)), over: document.documentElement.scrollWidth - innerWidth };
+      const drained = []; for (const e of document.querySelectorAll('.drained li')) { const px = []; for (const i of e.querySelectorAll('img')) { i.loading = 'eager'; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0); const b = i.getBoundingClientRect(); px.push({ d: x.getImageData(0, 0, c.width, c.height).data, w: b.width, l: b.left, t: b.top, b: b.bottom, r: b.right, nat: c.width / c.height, alt: i.alt.length }); }
+        // how colorful each one is at most, and how far apart the two are in brightness on average (the same crop, or not)
+        const [a, g] = px, sat = (d) => { let m = 0; for (let k = 0; k < d.length; k += 4) m = Math.max(m, Math.max(d[k], d[k + 1], d[k + 2]) - Math.min(d[k], d[k + 1], d[k + 2])); return m; }, Y = (d, k) => .299 * d[k] + .587 * d[k + 1] + .114 * d[k + 2];
+        let off = 0; for (let k = 0; k < a.d.length; k += 4) off += Math.abs(Y(a.d, k) - Y(g.d, k)); const t = words(e.querySelector('p')), fit = (i) => Math.abs(i.nat - i.w / (i.b - i.t)) < .05;
+        drained.push({ n: px.length, color: sat(a.d), gray: sat(g.d), off: off / (a.d.length / 4), l: a.l, t: a.t, r: a.r, under: g.t > a.b && g.l === a.l && g.w === a.w, fit: fit(a) && fit(g), alt: a.alt > 20 && g.alt > 20, text: Math.min(...t.map((x) => x.top)) > g.b && Math.max(...t.map((x) => x.right)) <= g.r + 1, end: Math.max(...t.map((x) => x.bottom)) }); }
+      return { bad, strips, sends, drained, slots: [...document.querySelectorAll('.slot')].some((e) => /send button/.test(e.textContent)), over: document.documentElement.scrollWidth - innerWidth };
     });
     ok(`paints ${w} ${L || '/en'}: two strips, each color big, next to the next one, with its own hex and name`, m.strips.map((s) => s.say).join() === PAINTS[L] && m.strips.every((s) => s.cap) && m.strips.every((s) => s.area >= 8000 && s.wide) && !m.bad.length && m.over <= 0, JSON.stringify([m.bad, m.strips, m.over]));
     ok(`paints ${w} ${L || '/en'}: the arrow on the same coral in white and in ink, large and at 24px, with the ratio those two colors give`, m.sends.map((s) => s.a + s.g).join() === '#FFFFFF#FF8680,#252525#FF8680' && m.sends.every((s) => s.said === s.is && s.sizes[1] === 24 && s.sizes[0] >= 64 && s.in && s.drawn) && m.sends.map((s) => s.label).join(' | ') === (L ? '흰 화살표, 3:1 미만 | 잉크 화살표, 3:1 이상' : 'White arrow, below 3:1 | Ink arrow, above 3:1') && m.sends[0].top === m.sends[1].top && !m.slots, JSON.stringify(m.sends));
+    const [f, z] = m.drained;
+    ok(`paints ${w} ${L || '/en'}: two crops, each in color with the same crop in gray under it, side by side from 1024, stacked below it at no more than their own size`, m.drained.length === 2 && m.drained.every((x) => x.n === 2 && x.color > 60 && x.gray <= 6 && x.off < 3 && x.under && x.fit && x.alt && x.text) && (w >= 1024 ? f.t === z.t && z.l > f.r : f.l === z.l && z.t > f.end && f.r - f.l <= 476.5), JSON.stringify(m.drained));
     await p.close();
   }
 }
