@@ -5,14 +5,13 @@
 // capture itself, so the frame can be cut to match and its corners don't show, here or on the viewer's dark ground.
 // phone: a part of the same capture, cut out for phones, where the whole of it would be too small to read. x, y, width and
 // height are where it sits in the capture (px), so the viewer, which always opens the whole capture, can grow out of it.
-// cap: what the viewer says under this picture, when the figure's caption is about more than one.
 // (In a piece of writing: data-phone on the img, src/lib/figures.ts.)
 import { UI, type Lang } from '../i18n';
 import { cropAttr } from '../lib/figures';
-interface Props { src: string; width: number; height: number; alt: string; lang: Lang; eager?: boolean; corner?: number; cap?: string;
+interface Props { src: string; width: number; height: number; alt: string; lang: Lang; eager?: boolean; corner?: number;
   phone?: { src: string; x: number; y: number; width: number; height: number } }
-const { src, width, height, alt, lang, eager = false, corner, phone, cap } = Astro.props;
+const { src, width, height, alt, lang, eager = false, corner, phone } = Astro.props;
 const cut = corner ? `--cx:${(corner / width * 100).toFixed(2)}%;--cy:${(corner / height * 100).toFixed(2)}%` : undefined;
 const crop = phone && cropAttr(width, height, [phone.x, phone.y, phone.width, phone.height]);
 ---
-<a class="zoom" href={src} aria-haspopup="dialog" data-cap={cap} data-astro-reload><span class="sr-only">{UI[lang].v2.openFull}</span><picture>{phone && <source media="(max-width:767px)" srcset={phone.src} width={phone.width} height={phone.height} data-crop={crop} />}<img src={src} width={width} height={height} alt={alt} style={cut} loading={eager ? undefined : 'lazy'} decoding={eager ? undefined : 'async'} /></picture></a>
+<a class="zoom" href={src} aria-haspopup="dialog" data-astro-reload><span class="sr-only">{UI[lang].v2.openFull}</span><picture>{phone && <source media="(max-width:767px)" srcset={phone.src} width={phone.width} height={phone.height} data-crop={crop} />}<img src={src} width={width} height={height} alt={alt} style={cut} loading={eager ? undefined : 'lazy'} decoding={eager ? undefined : 'async'} /></picture></a>

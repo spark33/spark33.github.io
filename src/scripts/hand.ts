@@ -167,8 +167,8 @@ function openViewer(a: HTMLAnchorElement) {
   const crop = cropOf(a);
   if (crop) { const [x, y, w, h] = crop, pos = (o: number, s: number) => (s < 1 ? o / (1 - s) * 100 : 0) + '%'; img.style.background = `url("${src.currentSrc}") ${pos(x, w)} ${pos(y, h)} / ${w * 100}% ${h * 100}% no-repeat`;
     img.style.setProperty('--as-cut', src.getBoundingClientRect().width / w + 'px'); } // never smaller here than it was in the figure (v2.css)
-  // its own caption, if two pictures share the figure's (Zoom.astro); or that one without its links (they would leave the page from inside the viewer)
-  const words = a.dataset.cap || (cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '');
+  // the caption without its links (they would leave the page from inside the viewer)
+  const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
   viewer.querySelector('.vcap')!.textContent = words;
   viewer.setAttribute('aria-label', words || src.alt); // named by its caption: the picture says its own alt
   from = a; root.classList.add('viewing');
