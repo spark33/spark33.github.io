@@ -1,7 +1,7 @@
-// Living titles: see components/LivingTitles.astro (the list) and the piece's own title (pages/writing/[slug].astro).
+// Living titles: the first design's titles that acted out their claim. /lab/popovers/ still shows them; the site doesn't.
 // A host (.lhost, data-s = slug) gets .on while it performs; ENACT runs the slug's performance.
 import { T, EASE, RM, phaseNow, moonPath, everyPage, onLeave } from './site';
-import { client } from '../i18n';
+import { labWords as client } from './lab-words';
 
 const nextSola = () => {
   const k = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })), n = new Date(k); n.setHours(9, 17, 0, 0); if (n <= k) n.setDate(n.getDate() + 1);

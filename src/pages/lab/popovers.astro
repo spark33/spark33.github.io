@@ -1,8 +1,9 @@
 ---
 // Workbench, not part of the site: every popover laid out open at once, light and dark side by side, so they
-// can be reworked together. The cards come from the real builder (cardContent in src/scripts/site.ts), and the
+// can be reworked together. The cards come from the real builder (cardContent in src/scripts/cards.ts), and the
 // triggers above each one are live: point at them to see the card open in place. Gated and noindex like
 // everything else, and not in the sitemap or any list.
+import '../../styles/lab.css'; // first, so v2 wins where both speak
 import Base from '../../layouts/Base.astro';
 import SparkleDoors from '../../components/SparkleDoors.astro';
 import BazeMock from '../../components/BazeMock.astro';
@@ -94,7 +95,8 @@ const SHORT: [string, string, string][] = [
 </style>
 
 <script>
-  import { cardContent, everyPage, RM } from '../../scripts/site';
+  import { cardContent } from '../../scripts/cards';
+  import { everyPage, RM } from '../../scripts/site';
   import { perform } from '../../scripts/living';
   everyPage(() => {
     const lab = document.querySelector('.lab'); if (!lab) return;

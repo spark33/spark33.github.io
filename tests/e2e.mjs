@@ -273,6 +273,11 @@ if (run('styles')) {
   ok('home: white paper, ink type', f.bg === 'rgb(255, 255, 255)' && f.ink === 'rgb(17, 17, 17)', JSON.stringify(f));
   const ext = reqs.filter((u) => /fonts\.googleapis|fonts\.gstatic/.test(u));
   ok('fonts are served from the site (no Google Fonts requests)', ext.length === 0, ext.slice(0, 3).join(' '));
+  // the first design's styles and card data belong to /lab/ (src/styles/lab.css, src/scripts/cards.ts); no page of the site loads them
+  for (const path of ['/', '/writing/sola/', '/work/baze/']) {
+    const h = await (await fetch(B + path)).text(), css = (await Promise.all([...h.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(async (x) => (await fetch(B + x[1])).text()))).join('');
+    ok(`${path}: nothing of the first design is loaded: no old styles, no hover-card data`, css.length > 5e4 && !/\.lede|\.rwall|\.rail[ .{]/.test(css) && !h.includes('id="site-data"'), `css=${css.length}`);
+  }
   await p.close();
 }
 
