@@ -165,14 +165,15 @@ function openViewer(a: HTMLAnchorElement) {
   img.style.setProperty('--nw', src.getAttribute('width') || String(src.naturalWidth));
   // a phone figure shows a part of the capture: that part holds its place until the whole of it has loaded
   const crop = cropOf(a);
-  if (crop) { const [x, y, w, h] = crop, pos = (o: number, s: number) => (s < 1 ? o / (1 - s) * 100 : 0) + '%'; img.style.background = `url("${src.currentSrc}") ${pos(x, w)} ${pos(y, h)} / ${w * 100}% ${h * 100}% no-repeat`; }
+  if (crop) { const [x, y, w, h] = crop, pos = (o: number, s: number) => (s < 1 ? o / (1 - s) * 100 : 0) + '%'; img.style.background = `url("${src.currentSrc}") ${pos(x, w)} ${pos(y, h)} / ${w * 100}% ${h * 100}% no-repeat`;
+    img.style.setProperty('--as-cut', src.getBoundingClientRect().width / w + 'px'); } // never smaller here than it was in the figure (v2.css)
   // the caption without its links (they would leave the page from inside the viewer)
   const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
   viewer.querySelector('.vcap')!.textContent = words;
   viewer.setAttribute('aria-label', words || src.alt); // named by its caption: the picture says its own alt
   from = a; root.classList.add('viewing');
   viewer.showModal();
-  viewer.scrollTop = 0; viewer.querySelector('.vscroll')!.scrollLeft = 0; // phones: start at the left edge, pan right
+  viewer.scrollTop = 0; viewer.querySelector('.vscroll')!.scrollLeft = crop ? crop[0] * img.getBoundingClientRect().width : 0; // phones: start at the left edge, or where the figure's part is, and pan
   viewer.querySelector<HTMLElement>('.vclose')!.focus({ preventScroll: true });
   if (still() || RM()) return;
   const v = viewer, full = img.getBoundingClientRect(); v.classList.add('flying');

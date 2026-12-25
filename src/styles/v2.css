@@ -412,7 +412,7 @@ html.viewing{ overflow:hidden; }
   .viewer{ padding:var(--s9) 0 var(--s6); }
   .viewer[open]{ display:block; }
   .viewer .vscroll{ display:block; place-items:normal; margin-top:0; overflow-x:auto; overscroll-behavior-x:contain; padding-inline:var(--m); }   /* place-items:center would centre the 2x image in block layout too, past the left scroll edge */
-  .viewer .vscroll img{ width:min(calc(var(--nw) * 1px), 200vw); max-width:none; }   /* twice the screen, pan to read */
+  .viewer .vscroll img{ width:min(calc(var(--nw) * 1px), max(200vw, var(--as-cut, 0px))); max-width:none; }   /* twice the screen, or the size its phone cut had; pan to read */
   .viewer .vcap{ padding-inline:var(--m); text-align:left; }
 }
 
