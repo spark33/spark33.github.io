@@ -1,0 +1,5 @@
++ mkdir -p out/shots
++ npm init -y
++ npm pkg set overrides.netmask=2.0.2
++ timeout 90 npm install --no-audit --no-fund puppeteer-core@23
++ timeout 100 node shoot.mjs
