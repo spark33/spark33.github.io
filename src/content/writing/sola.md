@@ -22,7 +22,7 @@ On October 13 I asked sola to stop messaging me in the morning. It was the secon
 
 At 9:17 every morning sola posts one message. A line only shows up if there's something to put in it. A new kind of reminder becomes a line in this message, never a message of its own.
 
-The first version of that rule broke my mail sorting. When I folded everything into the morning message, the inbox routine went with it, but that routine wasn't a reminder: it archived and labelled my mail. For three days nothing got sorted, and nothing told me, because the thing that would have told me was the thing I'd just silenced.
+The first version of that rule broke my mail sorting. When I folded everything into the morning message, the inbox routine went with it, but that routine wasn't a reminder: it archived and labeled my mail. For three days nothing got sorted, and nothing told me, because the thing that would have told me was the thing I'd just silenced.
 
 So the rule got a second half: a routine that does real work keeps its own slot, and its message is a receipt for what it did.
 

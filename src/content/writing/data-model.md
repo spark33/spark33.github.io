@@ -6,8 +6,8 @@ order: 6
 stage: essay
 updated: 2026-11-26
 keywords: ["designing with an engineering mindset", "use cases from an entity relationship diagram", "product design from the data model", "CRUD for product design", "object-oriented UX"]
-tldr: "Draw the product's entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Almost every feature lands in a cell. The loved ones are mostly on relationships, and the empty cells are where the next ones are."
-glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every box and line"], ["Tested on", "Spotify, feature by feature"], ["Used on", "An AI app builder I'm working on (details changed)"], ["Result", "Its wait screen shows your request as a checklist instead of a tool log"]]
+tldr: "Draw the product’s entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Almost every feature lands in a cell. The loved ones are mostly on relationships, and the empty cells are where the next ones are."
+glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every box and line"], ["Tested on", "Spotify, feature by feature"], ["Used on", "An AI app builder I’m working on (details changed)"], ["Result", "Its wait screen shows your request as a checklist instead of a tool log"]]
 figure: ["16 of 20", "Spotify features fit the grid as they are"]
 ---
 
@@ -25,7 +25,7 @@ Engineers will recognize an ER diagram with the engineering taken out, on purpos
 
 For every entity and relationship, I ask CRRUD: create, read list, read details, update, delete.
 
-[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labelled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
+[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
 CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Engineers already split it this way: in Rails routes it's `index` and `show`. The design side mostly doesn't.
 
@@ -56,13 +56,13 @@ The noun that's easy to miss is the Play. A play is a user, a track and a moment
 <tr><th scope="row">User follows User</th><td>Follow</td><td>Friend Activity</td><td>·</td><td>·</td><td>Unfollow</td></tr>
 <tr><th scope="row">User edits Playlist</th><td>Invite</td><td>Collaborators</td><td>·</td><td>·</td><td>Remove</td></tr>
 <tr><th scope="row">Device has Track</th><td>Download</td><td>Downloaded</td><td>·</td><td>·</td><td>Remove</td></tr>
-<tr><th scope="row">User is in Session</th><td>Start a Jam</td><td>Who's in</td><td>·</td><td>·</td><td>Leave</td></tr>
+<tr><th scope="row">User is in Session</th><td>Start a Jam</td><td>Who’s in</td><td>·</td><td>·</td><td>Leave</td></tr>
 <tr><th scope="row">Plan covers User</th><td>Add member</td><td>Members, Family Mix</td><td>·</td><td>·</td><td>Remove</td></tr>
 <tr><th scope="row">User + User, via Plays</th><td>Make a Blend</td><td>The Blend</td><td>·</td><td>·</td><td>Leave</td></tr>
 </tbody>
 </table>
 </div>
-<figcaption>My model of Spotify, run through CRRUD. A dot is a cell with nothing in it. The question mark is the one I'd build next.</figcaption>
+<figcaption>My model of Spotify, run through CRRUD. A dot is a cell with nothing in it. The question mark is the one I’d build next.</figcaption>
 </figure>
 
 Three things jump out.

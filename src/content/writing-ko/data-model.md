@@ -22,7 +22,7 @@ figure: ["16/20", "그대로 칸에 들어간 스포티파이 기능"]
 
 엔티티와 관계마다 CRRUD를 묻는다. 생성, 목록 조회, 상세 조회, 수정, 삭제.
 
-[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labelled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
+[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
 CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방식은 내가 직접 생각해 냈다.[^2] 목록은 “어떤 것들이 있지?”에 답하고 상세 페이지는 “이건 어떤 거지?”에 답한다. 화면에서는 서로 다른 페이지이고 기능도 다른 경우가 많다. 엔지니어들은 이미 이렇게 나눠 쓴다. Rails 라우트로 치면 `index`와 `show`다. 디자인 쪽에서는 이걸 잘 나누지 않는다.
 
@@ -102,7 +102,7 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 
 ## 안 통하는 데
 
-품질은 못 다룬다. 속도, 음질, 화면을 만질 때의 느낌, 지하철 안에서도 잘 되는지 같은 건 어느 칸에도 없다.
+품질은 못 다룬다. 속도, 음질, 화면을 만질 때의 느낌, 지하철 안에서도 잘되는지 같은 건 어느 칸에도 없다.
 
 어디에도 저장되지 않는 관계도 있다. 라디오, DJ, 디스커버 위클리는 ‘이 곡은 저 곡과 비슷하다’는 관계로 돌아가는데, 이 선은 스포티파이가 수많은 재생 기록과 플레이리스트에서 추론한 것이다. 저장된 것만 그렸다면 스포티파이가 제일 잘한다는 추천을 놓쳤을 거다. 그래서 추론한 선도 점선으로 그린다.
 
