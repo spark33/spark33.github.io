@@ -81,10 +81,10 @@ header.wrap{ position:relative; z-index:2; }
    card, twice as wide as on a desktop, sets its figure beside the facts instead of above them */
 @media (min-width:768px) and (max-width:1023px){
   .page-head .lead{ grid-column:4 / -1; }
-  .page-head .glance:has(> .g-fig){ display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); grid-template-rows:auto 1fr; column-gap:var(--gutter); }
+  .page-head .glance:has(> .g-fig){ display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 5fr); grid-template-rows:auto 1fr; column-gap:var(--gutter); }
   .glance:has(> .g-fig) > :is(.g-fig, .g-cap){ grid-column:1; }
   .glance:has(> .g-fig) > .g-list{ grid-column:2; grid-row:1 / span 2; margin-top:var(--s2); }
-  .glance:has(> .g-fig) > .g-links{ grid-column:2; }
+  .glance:has(> .g-fig) > .g-links{ grid-column:1 / -1; }
 }
 @media (max-width:767px){ .page-head .glance{ grid-column:1 / -1; } }
 
