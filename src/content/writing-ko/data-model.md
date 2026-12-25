@@ -12,7 +12,7 @@ figure: ["16/20", "그대로 칸에 들어간 스포티파이 기능"]
 
 <figure>
 <img src="/writing/data-model/wrapped.webp" alt="2026년 스포티파이 랩드의 휴대폰 화면 다섯 개. 저마다 1월 1일부터 11월 15일까지의 순위 목록이고 재생 횟수 칸이 있다. 곡은 배드 버니의 EoO 74회, ADÉLA의 Ain’t in LA 73회, 영 마이애미의 Spend Dat 65회 순이다. 나머지는 플레이리스트, 앨범, 팟캐스트, 아티스트다" loading="lazy" width="1458" height="633" data-phone="24 281 287 328">
-<figcaption>올해 랩드에 들어간 숫자를 보여 주는 화면(Listening Receipts). 곡, 플레이리스트, 앨범, 팟캐스트, 아티스트마다 순위와 재생 횟수가 나온다. 스포티파이가 <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">2026년 12월에 공개한 설명 글</a>에 실은 예시 계정이다.</figcaption>
+<figcaption>2026년 랩드 순위 뒤에 있는 숫자들(Listening Receipts). 곡과 플레이리스트는 재생 횟수순이고 나머지 셋은 저마다 다른 기준으로 순위를 매긴다. <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">2026년 12월, 스포티파이의 설명 글에서.</a></figcaption>
 </figure>
 
 내 유스케이스도 대부분 같은 데서 나온다. 사용자 스토리를 쓰기 전에 제품의 명사들과 그 사이를 잇는 선부터 그린다. 상자 하나, 선 하나마다 이걸로 사람이 뭘 할 수 있는지 묻는다. 시험해 보기엔 스포티파이가 좋다. 누구나 아는 앱이고 랩드처럼 이미 나온 기능에 그림을 대 보면 맞는지 바로 보인다.
@@ -78,7 +78,7 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 <li><img src="/writing/data-model/jam.webp" alt="스포티파이의 Sarah’s Jam 화면. 위쪽에 두 사람의 얼굴과 더하기 버튼, 종료 버튼이 있고 아래로 함께 듣는 대기열이 이어진다" loading="lazy" width="476" height="357"><p><b>Jam</b> 사용자가 세션에 있음.</p></li>
 <li><img src="/writing/data-model/blend.webp" alt="스포티파이 Blend 초대 화면. 겹쳐진 두 사람의 사진 아래에 “Join this Blend!”라고 적혀 있고, 음악 취향이 얼마나 맞는지 보고 둘 다 듣는 음악을 모아 준다는 안내가 있다" loading="lazy" width="476" height="357"><p><b>Blend</b> 사용자 + 사용자, 재생으로.</p></li>
 </ul>
-<figcaption>관계 줄 네 개를 화면으로 보면 이렇다. 모두 스포티파이가 직접 공개한 화면이다. <a href="https://newsroom.spotify.com/2021-02-25/how-to-sort-your-favorite-songs-with-spotifys-new-genre-and-mood-filters/">좋아요 표시한 곡</a>과 <a href="https://newsroom.spotify.com/2021-08-31/how-spotifys-newest-personalized-experience-blend-creates-a-playlist-for-you-and-your-bestie/">Blend</a>는 2021년, <a href="https://newsroom.spotify.com/2020-09-29/how-to-make-a-collaborative-playlist/">공유 플레이리스트</a>는 2020년, <a href="https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/">Jam</a>은 2026년 자료다. 오래된 화면은 지금 앱과 모습이 다르다.</figcaption>
+<figcaption>관계 줄 가운데 네 개의 실제 화면이다. 모두 스포티파이가 직접 공개한 화면이다. <a href="https://newsroom.spotify.com/2021-02-25/how-to-sort-your-favorite-songs-with-spotifys-new-genre-and-mood-filters/">좋아요 표시한 곡</a>과 <a href="https://newsroom.spotify.com/2021-08-31/how-spotifys-newest-personalized-experience-blend-creates-a-playlist-for-you-and-your-bestie/">Blend</a>는 2021년, <a href="https://newsroom.spotify.com/2020-09-29/how-to-make-a-collaborative-playlist/">공유 플레이리스트</a>는 2020년, <a href="https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/">Jam</a>은 2026년 자료다. 오래된 화면은 지금 앱과 다르다. 하트만 해도 2023년에 플러스 버튼으로 바뀌었다.</figcaption>
 </figure>
 
 그러니까 사람들이 아끼는 기능은 관계에 붙은 동사다. 내가 상자만 그리지 않고 선까지 긋는 가장 큰 이유다. 객체 목록에서는 화면이 나오고 선에서는 그 화면을 열 이유가 나온다.
@@ -89,7 +89,7 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 
 이 표가 제일 쓸모 있는 곳은 비어 있는 데다. 점 하나하나가 질문이다. 말이 안 돼서 빈 걸까, 아무도 안 만들어서 빈 걸까?
 
-*사용자가 곡을 좋아함*의 상세 조회를 보자. 스포티파이는 내가 이 곡을 처음 들은 날, 지금까지 몇 번 들었는지, 어느 해에 제일 많이 들었는지 다 안다. 주간 청취 통계가 보여 주는 건 순위뿐이다. 올해 랩드는 거기서 더 나갔다. 가장 많이 들은 세 곡은 몇 번 들었는지, 언제 처음 만났는지까지 알려 준다.[^4] 그래 봐야 1년에 한 번, 세 곡이다. 이 곡이 언제 내 삶에 들어왔고 거기서 어떤 자리를 차지했는지, 곡 하나를 골라 언제든 볼 수 있는 화면은 아직 못 찾았다. 이거면 기능 하나다. 선 위의 빈 상자 하나를 들여다보다가 찾았다.
+*사용자가 곡을 좋아함*의 상세 조회를 보자. 스포티파이는 내가 이 곡을 처음 들은 날, 지금까지 몇 번 들었는지, 어느 해에 제일 많이 들었는지 다 안다. 주간 청취 통계가 보여 주는 건 대개 순위다. 2026년 랩드는 한발 더 나아갔다. 가장 많이 들은 세 곡은 몇 번 들었는지, 언제 처음 만났는지까지 알려 준다.[^4] 그래도 1년에 한 번, 많이 들은 곡만 볼 수 있다. 이 곡이 언제 내 삶에 들어왔고 거기서 어떤 자리를 차지했는지, 곡 하나를 골라 언제든 볼 수 있는 화면은 아직 못 찾았다. 이거면 기능 하나다. 선 위의 빈 상자 하나를 들여다보다가 찾았다.
 
 [Diagram: Your sketch of the missing screen for one liked song: the day you first played it, how many times since, the year it was your most-played.]
 
@@ -126,5 +126,5 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 [^1]: 소피아 프레이터(Sophia Prater)가 2015년에 내놓은 방법인데 이 글을 쓰다가 알게 됐다.
 [^2]: 비슷한 걸 CRUDL이라고 부르는 사람도 있다.
 [^3]: 스포티파이 기능 20개를 표에 대 보면 16개가 그대로 들어맞는다.
-[^4]: 이름은 [Top Song Journey](https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/)다. 위에 나온 Listening Receipts에서는 많이 들은 곡을 최대 20곡까지 달별 재생 횟수로도 볼 수 있다.
+[^4]: 이름은 [Top Song Journey](https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/)다. 글 맨 위 그림의 Listening Receipts에서는 많이 들은 곡을 최대 20곡까지, 월별 재생 횟수도 볼 수 있다.
 [^5]: 아직 나오지 않은 기능이라 세부는 바꿨다.
