@@ -138,6 +138,7 @@ header.wrap{ position:relative; z-index:2; }
   .prose > h2 + *, .prose > h2:first-child + *{ margin-top:var(--gap-in); }
   /* a section after a figure starts a block gap under it too (beside its text, the text's own gap did that) */
   .prose > :is(figure, p.slot, p:has(> img:only-child)) + h2{ margin-top:var(--gap-block); }
+  .prose > :is(figure, p.slot, p:has(> img:only-child), pre):has(+ h2){ margin-bottom:0; }   /* global.css's old 2em would add to it */
 }
 @media (min-width:768px) and (max-width:1199px){   /* Keep reading, at the foot of a piece, goes above its line as well */
   .keep .sec-head .col-head{ grid-column:1 / -1; }
