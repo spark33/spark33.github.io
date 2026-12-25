@@ -10,7 +10,10 @@ figure: ["16/20", "그대로 칸에 들어간 스포티파이 기능"]
 
 사람들이 아끼는 기능은 어디서 나올까? 12월 초가 되면 수백만 명이 데이터베이스 쿼리 결과를 캡처해서 올린다. 스포티파이 랩드(Wrapped)는 1년 치 재생 기록을 곡과 아티스트별로 묶어 횟수순으로 정렬한 것이다. 엔티티 하나를 한 번 조회한 결과인데 스포티파이가 1년 내내 하는 마케팅 중에 제일 잘 먹힌다.
 
-[Screenshot: A Spotify Wrapped share card, the kind people post in December: top songs or top artists for the year. Your own is fine.]
+<figure>
+<img src="/writing/data-model/wrapped.webp" alt="2026년 스포티파이 랩드의 휴대폰 화면 다섯 개. 저마다 1월 1일부터 11월 15일까지의 순위 목록이고 재생 횟수 칸이 있다. 곡은 배드 버니의 EoO 74회, ADÉLA의 Ain’t in LA 73회, 영 마이애미의 Spend Dat 65회 순이다. 나머지는 플레이리스트, 앨범, 팟캐스트, 아티스트다" loading="lazy" width="1458" height="633" data-phone="24 281 287 328">
+<figcaption>올해 랩드에 들어간 숫자를 보여 주는 화면(Listening Receipts). 곡, 플레이리스트, 앨범, 팟캐스트, 아티스트마다 순위와 재생 횟수가 나온다. 스포티파이가 <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">2026년 12월에 공개한 설명 글</a>에 실은 예시 계정이다.</figcaption>
+</figure>
 
 내 유스케이스도 대부분 같은 데서 나온다. 사용자 스토리를 쓰기 전에 제품의 명사들과 그 사이를 잇는 선부터 그린다. 상자 하나, 선 하나마다 이걸로 사람이 뭘 할 수 있는지 묻는다. 시험해 보기엔 스포티파이가 좋다. 누구나 아는 앱이고 랩드처럼 이미 나온 기능에 그림을 대 보면 맞는지 바로 보인다.
 
@@ -48,9 +51,9 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 <tr><th scope="row">곡</th><td>·</td><td>검색, 앨범 페이지</td><td>가사, 크레딧</td><td>·</td><td>·</td></tr>
 <tr><th scope="row">재생</th><td>재생 버튼</td><td>최근 재생, daylist, <b>랩드</b></td><td>·</td><td>·</td><td>·</td></tr>
 <tr class="grp"><th colspan="6" scope="colgroup">관계</th></tr>
-<tr><th scope="row">사용자가 곡을 좋아함</th><td>하트</td><td>좋아요 표시한 곡</td><td class="gap">?</td><td>·</td><td>좋아요 취소</td></tr>
+<tr><th scope="row">사용자가 곡을 좋아함</th><td>플러스 버튼</td><td>좋아요 표시한 곡</td><td class="gap">?</td><td>·</td><td>좋아요 취소</td></tr>
 <tr><th scope="row">사용자가 아티스트를 팔로함</th><td>팔로</td><td>팔로 목록, 새 발매</td><td>·</td><td>·</td><td>언팔로</td></tr>
-<tr><th scope="row">사용자가 사용자를 팔로함</th><td>팔로</td><td>친구 활동</td><td>·</td><td>·</td><td>언팔로</td></tr>
+<tr><th scope="row">사용자가 사용자를 팔로함</th><td>팔로</td><td>청취 활동</td><td>·</td><td>·</td><td>언팔로</td></tr>
 <tr><th scope="row">사용자가 플레이리스트를 편집함</th><td>초대</td><td>참여자</td><td>·</td><td>·</td><td>빼기</td></tr>
 <tr><th scope="row">기기에 곡이 있음</th><td>다운로드</td><td>다운로드한 곡</td><td>·</td><td>·</td><td>삭제</td></tr>
 <tr><th scope="row">사용자가 세션에 있음</th><td>Jam 시작</td><td>참여 중인 사람</td><td>·</td><td>·</td><td>나가기</td></tr>
@@ -68,7 +71,15 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 
 둘째, 사람들이 입에 올리는 기능은 전부 관계 줄에 있다. 랩드와 daylist는 재생 줄에 있지만 재생도 결국 관계다. 한 사람과 한 곡이 어느 순간에 만난 기록이니까. 엔티티 줄에 있는 건 대개 기본기다. 플레이리스트를 만들고, 열고, 지운다.
 
-[Screenshot: The features on the relationship rows, as real Spotify screens side by side: Liked Songs, Friend Activity, a collaborative playlist, Jam, Blend.]
+<figure class="refs">
+<ul role="list">
+<li><img src="/writing/data-model/liked-songs.webp" alt="스포티파이의 좋아요 표시한 곡 화면. 8,974곡이 있고 장르 필터가 한 줄로 놓여 있다. 첫 곡 옆에 초록색 하트가 있다" loading="lazy" width="476" height="357"><p><b>좋아요 표시한 곡</b> 사용자가 곡을 좋아함.</p></li>
+<li><img src="/writing/data-model/collaborative-playlist.webp" alt="Our Chill Tunes라는 스포티파이 플레이리스트. Sarah 외 3명이 함께 만들고, 곡마다 옆에 작은 사람 사진이 있다" loading="lazy" width="476" height="357"><p><b>공유 플레이리스트</b> 사용자가 플레이리스트를 편집함. 곡마다 누가 넣었는지 보인다.</p></li>
+<li><img src="/writing/data-model/jam.webp" alt="스포티파이의 Sarah’s Jam 화면. 위쪽에 두 사람의 얼굴과 더하기 버튼, 종료 버튼이 있고 아래로 함께 듣는 대기열이 이어진다" loading="lazy" width="476" height="357"><p><b>Jam</b> 사용자가 세션에 있음.</p></li>
+<li><img src="/writing/data-model/blend.webp" alt="스포티파이 Blend 초대 화면. 겹쳐진 두 사람의 사진 아래에 “Join this Blend!”라고 적혀 있고, 음악 취향이 얼마나 맞는지 보고 둘 다 듣는 음악을 모아 준다는 안내가 있다" loading="lazy" width="476" height="357"><p><b>Blend</b> 사용자 + 사용자, 재생으로.</p></li>
+</ul>
+<figcaption>관계 줄 네 개를 화면으로 보면 이렇다. 모두 스포티파이가 직접 공개한 화면이다. <a href="https://newsroom.spotify.com/2021-02-25/how-to-sort-your-favorite-songs-with-spotifys-new-genre-and-mood-filters/">좋아요 표시한 곡</a>과 <a href="https://newsroom.spotify.com/2021-08-31/how-spotifys-newest-personalized-experience-blend-creates-a-playlist-for-you-and-your-bestie/">Blend</a>는 2021년, <a href="https://newsroom.spotify.com/2020-09-29/how-to-make-a-collaborative-playlist/">공유 플레이리스트</a>는 2020년, <a href="https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/">Jam</a>은 2026년 자료다. 오래된 화면은 지금 앱과 모습이 다르다.</figcaption>
+</figure>
 
 그러니까 사람들이 아끼는 기능은 관계에 붙은 동사다. 내가 상자만 그리지 않고 선까지 긋는 가장 큰 이유다. 객체 목록에서는 화면이 나오고 선에서는 그 화면을 열 이유가 나온다.
 
@@ -78,13 +89,13 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 
 이 표가 제일 쓸모 있는 곳은 비어 있는 데다. 점 하나하나가 질문이다. 말이 안 돼서 빈 걸까, 아무도 안 만들어서 빈 걸까?
 
-*사용자가 곡을 좋아함*의 상세 조회를 보자. 스포티파이는 내가 이 곡을 처음 들은 날, 지금까지 몇 번 들었는지, 어느 해에 제일 많이 들었는지 다 안다. 랩드와 주간 청취 통계가 보여 주는 건 순위뿐이다. 올해나 이번 주에 많이 들은 곡들. 이 곡이 언제 내 삶에 들어왔고 거기서 어떤 자리를 차지했는지, 곡 하나를 골라 언제든 볼 수 있는 화면은 아직 못 찾았다. 이거면 기능 하나다. 선 위의 빈 상자 하나를 들여다보다가 찾았다.
+*사용자가 곡을 좋아함*의 상세 조회를 보자. 스포티파이는 내가 이 곡을 처음 들은 날, 지금까지 몇 번 들었는지, 어느 해에 제일 많이 들었는지 다 안다. 주간 청취 통계가 보여 주는 건 순위뿐이다. 올해 랩드는 거기서 더 나갔다. 가장 많이 들은 세 곡은 몇 번 들었는지, 언제 처음 만났는지까지 알려 준다.[^4] 그래 봐야 1년에 한 번, 세 곡이다. 이 곡이 언제 내 삶에 들어왔고 거기서 어떤 자리를 차지했는지, 곡 하나를 골라 언제든 볼 수 있는 화면은 아직 못 찾았다. 이거면 기능 하나다. 선 위의 빈 상자 하나를 들여다보다가 찾았다.
 
 [Diagram: Your sketch of the missing screen for one liked song: the day you first played it, how many times since, the year it was your most-played.]
 
 ## 사용자의 문제로 데이터를 바꾼다
 
-데이터 모델로 유스케이스를 찾는 건 엔지니어링 습관을 디자인에 가져온 것이다. 그런데 반대 방향으로도 돌려야 더 잘된다. 예시는 지금 만들고 있는 AI 앱 빌더 기능이다.[^4]
+데이터 모델로 유스케이스를 찾는 건 엔지니어링 습관을 디자인에 가져온 것이다. 그런데 반대 방향으로도 돌려야 더 잘된다. 예시는 지금 만들고 있는 AI 앱 빌더 기능이다.[^5]
 
 만들고 싶은 앱을 설명하면 에이전트가 코드를 쓴다. 미리보기가 뜨기까지 1~2분이 걸리는데, 문제는 그동안 뭘 보여 주느냐였다. 첫 버전은 정확하긴 했지만 코드를 안 쓰는 사람에게는 아무 의미가 없었다. 사람들은 답답해했고 몇몇은 새로 고침을 눌렀다가 작업을 통째로 날렸다.
 
@@ -115,4 +126,5 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 [^1]: 소피아 프레이터(Sophia Prater)가 2015년에 내놓은 방법인데 이 글을 쓰다가 알게 됐다.
 [^2]: 비슷한 걸 CRUDL이라고 부르는 사람도 있다.
 [^3]: 스포티파이 기능 20개를 표에 대 보면 16개가 그대로 들어맞는다.
-[^4]: 아직 나오지 않은 기능이라 세부는 바꿨다.
+[^4]: 이름은 [Top Song Journey](https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/)다. 위에 나온 Listening Receipts에서는 많이 들은 곡을 최대 20곡까지 달별 재생 횟수로도 볼 수 있다.
+[^5]: 아직 나오지 않은 기능이라 세부는 바꿨다.

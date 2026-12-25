@@ -13,7 +13,10 @@ figure: ["16 of 20", "Spotify features fit the grid as they are"]
 
 Where do the features people love come from? In early December, millions of people will post a screenshot of a database query. Spotify Wrapped is a year of your plays, grouped by song and artist and sorted by count. It's one read on one entity, and it's the best marketing Spotify does all year.
 
-[Screenshot: A Spotify Wrapped share card, the kind people post in December: top songs or top artists for the year. Your own is fine.]
+<figure>
+<img src="/writing/data-model/wrapped.webp" alt="Five phone screens from Spotify Wrapped 2026, each a ranked list for January 1 to November 15 with a Streams column. Top songs starts with EoO by Bad Bunny at 74, Ain’t in LA by ADÉLA at 73 and Spend Dat by Yung Miami at 65. The others are playlists, albums, podcasts and artists" loading="lazy" width="1458" height="633" data-phone="24 281 287 328">
+<figcaption>Listening Receipts, the numbers behind this year’s Wrapped: songs, playlists, albums, podcasts and artists, each ranked, with a streams column. The listener is Spotify’s own sample, from <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">its December 2026 explainer</a>.</figcaption>
+</figure>
 
 Most of my use cases come from the same place. Before I write a user story, I draw the product's nouns and the lines between them, then ask what someone could do with each box and each line. Spotify makes a good test, because everyone knows it and you can check the drawing against what it has already shipped, like Wrapped.
 
@@ -51,9 +54,9 @@ The noun that's easy to miss is the Play. A play is a user, a track and a moment
 <tr><th scope="row">Track</th><td>·</td><td>Search, album page</td><td>Lyrics, credits</td><td>·</td><td>·</td></tr>
 <tr><th scope="row">Play</th><td>Press play</td><td>Recently played, daylist, <b>Wrapped</b></td><td>·</td><td>·</td><td>·</td></tr>
 <tr class="grp"><th colspan="6" scope="colgroup">Relationships</th></tr>
-<tr><th scope="row">User likes Track</th><td>The heart</td><td>Liked Songs</td><td class="gap">?</td><td>·</td><td>Unlike</td></tr>
+<tr><th scope="row">User likes Track</th><td>The plus button</td><td>Liked Songs</td><td class="gap">?</td><td>·</td><td>Unlike</td></tr>
 <tr><th scope="row">User follows Artist</th><td>Follow</td><td>Following, new releases</td><td>·</td><td>·</td><td>Unfollow</td></tr>
-<tr><th scope="row">User follows User</th><td>Follow</td><td>Friend Activity</td><td>·</td><td>·</td><td>Unfollow</td></tr>
+<tr><th scope="row">User follows User</th><td>Follow</td><td>Listening Activity</td><td>·</td><td>·</td><td>Unfollow</td></tr>
 <tr><th scope="row">User edits Playlist</th><td>Invite</td><td>Collaborators</td><td>·</td><td>·</td><td>Remove</td></tr>
 <tr><th scope="row">Device has Track</th><td>Download</td><td>Downloaded</td><td>·</td><td>·</td><td>Remove</td></tr>
 <tr><th scope="row">User is in Session</th><td>Start a Jam</td><td>Who's in</td><td>·</td><td>·</td><td>Leave</td></tr>
@@ -71,7 +74,15 @@ First, almost every feature you can name is in a cell.[^3]
 
 Second, the features people talk about are all on the relationship rows. Wrapped and daylist sit on plays, and a play is a relationship too, a person and a song at a moment in time. The entity rows are mostly the furniture: make a playlist, open a playlist, delete a playlist.
 
-[Screenshot: The features on the relationship rows, as real Spotify screens side by side: Liked Songs, Friend Activity, a collaborative playlist, Jam, Blend.]
+<figure class="refs">
+<ul role="list">
+<li><img src="/writing/data-model/liked-songs.webp" alt="Spotify’s Liked Songs: 8,974 songs, a row of genre filters, and a first song with a green heart beside it" loading="lazy" width="476" height="357"><p><b>Liked Songs</b> User likes Track.</p></li>
+<li><img src="/writing/data-model/collaborative-playlist.webp" alt="A Spotify playlist called Our Chill Tunes, by Sarah and three others. Each song has a small photo of a person beside it" loading="lazy" width="476" height="357"><p><b>Collaborative playlist</b> User edits Playlist. Each song shows who added it.</p></li>
+<li><img src="/writing/data-model/jam.webp" alt="Sarah’s Jam on Spotify: two faces and a plus button at the top, an End button, then the shared queue" loading="lazy" width="476" height="357"><p><b>Jam</b> User is in Session.</p></li>
+<li><img src="/writing/data-model/blend.webp" alt="Spotify’s invitation to a Blend: two overlapping portraits over the words “Join this Blend! See how your taste in music matches, and get a mix of music you both listen to.”" loading="lazy" width="476" height="357"><p><b>Blend</b> User + User, via Plays.</p></li>
+</ul>
+<figcaption>Four of the relationship rows, as screens. All four are from Spotify’s own announcements: <a href="https://newsroom.spotify.com/2021-02-25/how-to-sort-your-favorite-songs-with-spotifys-new-genre-and-mood-filters/">Liked Songs</a> and <a href="https://newsroom.spotify.com/2021-08-31/how-spotifys-newest-personalized-experience-blend-creates-a-playlist-for-you-and-your-bestie/">Blend</a> from 2021, <a href="https://newsroom.spotify.com/2020-09-29/how-to-make-a-collaborative-playlist/">the playlist</a> from 2020, <a href="https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/">Jam</a> from 2026. The older ones look different in the app today.</figcaption>
+</figure>
 
 The features people love are verbs on a relationship, and that's the main reason I draw lines and not just boxes. A list of objects gives you the screens. The lines give you the reasons to open them.
 
@@ -81,13 +92,13 @@ Third, the Update column is empty on every relationship row. Relationships are b
 
 The grid is most useful where it's blank. Every dot is a question: is this empty because it makes no sense, or because nobody's built it?
 
-Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year it was my most-played. Wrapped and the weekly listening stats only show rankings: my top songs for the year or the week. I haven't found a screen that shows it for any one song, any day: when this song came into my life and what it was doing there. That's a feature, and I found it by looking at an empty box on a line.
+Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year it was my most-played. The weekly listening stats only show rankings. This year's Wrapped goes further: for your top three songs, it says how many times you played each one and when you first discovered it.[^4] That's three songs, once a year. I haven't found a screen that shows it for any one song, any day: when this song came into my life and what it was doing there. That's a feature, and I found it by looking at an empty box on a line.
 
 [Diagram: Your sketch of the missing screen for one liked song: the day you first played it, how many times since, the year it was your most-played.]
 
 ## Then let the user's problem change the data
 
-Using the data model to find use cases is an engineering habit applied to design. It works better when it runs the other way too. My example is a feature I'm working on, an AI app builder.[^4]
+Using the data model to find use cases is an engineering habit applied to design. It works better when it runs the other way too. My example is a feature I'm working on, an AI app builder.[^5]
 
 You describe an app, and the agent writes it. Before you see a preview, there's a wait of a minute or two, and the question was what to show in it. The first version was accurate, and it meant nothing to anyone who doesn't write code. People got frustrated, and some of them refreshed and lost the run.
 
@@ -118,4 +129,5 @@ The rule I'd keep works on any product: if a feature someone asks for won't fit 
 [^1]: Sophia Prater's method from 2015. I found it while writing this post.
 [^2]: Some people call a version of it CRUDL.
 [^3]: Of 20 Spotify features run through the grid, 16 fit as they are.
-[^4]: It isn't out yet, so I've changed the details.
+[^4]: Spotify calls it [Top Song Journey](https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/). The Listening Receipts above also split the streams of up to 20 top songs by month.
+[^5]: It isn't out yet, so I've changed the details.
