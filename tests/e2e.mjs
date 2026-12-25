@@ -530,9 +530,9 @@ if (run('links')) { phase = 'links';
 
 // ── 13. 한국어: the /ko/ pages, the other-language link, staying in your language, landing on the same spot
 // one hand for the marks and the spelling (2026-12-26): curly quotes everywhere a reader or a screen reader meets text, US
-// spelling, "Frontend" as one word, and in Korean the names the product uses (베이즈, Super Agent)
+// spelling, "Frontend" as one word, and Super Agent in Latin letters in Korean too. An inch mark or a quoted UK source would fail here: use ″, or skip it by name
 if (run('links')) { phase = 'marks';
-  const p = await mk(), UK = /\b(colour|recolour|behaviour|favourite|grey|organis|labelled|centre\b|front-end)/i;
+  const p = await mk(), UK = /colour|behaviour|favourite|\bgrey|organis(e|ing|ation)|labelled|\bcentre\b|front-end/i;
   for (const path of PAGES) {
     await p.goto(B + path, { waitUntil: 'domcontentloaded' });
     const bad = await p.evaluate((uk) => {

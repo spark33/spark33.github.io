@@ -24,7 +24,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 민트는 오래가지 않았다. 2024년 중반에 나는 콘솔의 컴포넌트를 MongoDB의 LeafyGreen처럼 다시 정리했다. 예전에 내가 직접 작업했던 시스템이다. 첫 버전은 거의 혼자 만들었고 다른 동료들이 그 뒤에 손을 보탰다. 2025년 1월 채팅 제품이 들어오면서 이 시스템의 파란색이 팩트챗의 색이 됐다.
 
-[Screenshot: The console after the 2024 reorganisation: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
+[Screenshot: The console after the 2024 reorganization: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
 
 2025년 8월에는 팩트챗의 컴포넌트를 logician-ui라는 별도 라이브러리로 떼어 냈다. 마인드로직의 다른 제품도 쓸 수 있게 하려는 것이었다.[^1] 12월에는 Claude와 함께 새 팔레트를 만들었다. 골든 레이쇼(Golden Ratio) 팔레트다. 보라색 보조 색상을 포함한 색조 다섯 가지와 16단계 차가운 슬레이트가 있었고 모든 조합이 WCAG AA를 통과했다.[^2] 4월 회고에서 팀은 이제야 팩트챗이 일관돼 보인다고 했다.
 

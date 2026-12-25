@@ -33,7 +33,7 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 
 그러고 나서야 하위 에이전트 여러 개를 동시에 돌렸다. 시안마다 실제 제품 하나, 구체적인 레이아웃, 꼭 동작해야 하는 인터랙션을 적어야 했다.
 
-[Screenshot: The three calendar variants side by side, each labelled with the product it copies: Google Calendar, Notion Calendar with a side rail, a timeline like Float.]
+[Screenshot: The three calendar variants side by side, each labeled with the product it copies: Google Calendar, Notion Calendar with a side rail, a timeline like Float.]
 
 [Screenshot: The variants index the agent published: twenty clickable variants across seven pages, each next to a screenshot of the page as it is.]
 
@@ -58,7 +58,7 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 
 다음 날 상태 색이 너무 많은 목록 페이지에 이 스킬을 써 봤다. 3분 뒤 실제 프론트엔드 저장소에 상태를 전부 회색으로 바꾼 PR이 올라와 있었다. 다른 안은 아직 아무도 보지 않았는데.
 
-[Screenshot: The pull request it opened three minutes in, every status turned grey, before anyone had seen alternatives.]
+[Screenshot: The pull request it opened three minutes in, every status turned gray, before anyone had seen alternatives.]
 
 > I didn't want a PR yet. Close that. Show me your usual redesigned prototype designs.
 >

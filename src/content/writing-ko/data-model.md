@@ -22,7 +22,7 @@ figure: ["16/20", "그대로 칸에 들어간 스포티파이 기능"]
 
 엔티티와 관계마다 CRRUD를 묻는다. 생성, 목록 조회, 상세 조회, 수정, 삭제.
 
-[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labelled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
+[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
 CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방식은 내가 직접 생각해 냈다.[^2] 목록은 “어떤 것들이 있지?”에 답하고 상세 페이지는 “이건 어떤 거지?”에 답한다. 화면에서는 서로 다른 페이지이고 기능도 다른 경우가 많다. 엔지니어들은 이미 이렇게 나눠 쓴다. Rails 라우트로 치면 `index`와 `show`다. 디자인 쪽에서는 이걸 잘 나누지 않는다.
 
