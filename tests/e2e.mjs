@@ -1052,7 +1052,7 @@ if (run('passes')) { phase = 'passes';
     const sh = await p.evaluate(() => { const li = [...document.querySelectorAll('.prose .flow li')], ol = li[0].parentElement.getBoundingClientRect(), arrow = (e) => getComputedStyle(e, '::after').content.includes('→');
       const ends = li.filter((e, i) => arrow(e) && li[i + 1] && Math.abs(li[i + 1].getBoundingClientRect().top - e.getBoundingClientRect().top) > 4).length;
       const t = [...document.querySelectorAll('.prose .rules time')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size + (e.scrollWidth > e.clientWidth + 1 ? 10 : 0); });
-      return { n: li.length, say: li.map((x) => x.say).join(), cap: words(f.querySelector('figcaption')).length > 0, out: li.filter((e) => e.getBoundingClientRect().right > ol.right + 1).length, ends, t }; });
+      return { n: li.length, out: li.filter((e) => e.getBoundingClientRect().right > ol.right + 1).length, ends, t }; });
     ok(`${tag}: the statuses keep their arrows between neighbours, and every date is on one line`, sh.n === 6 && sh.out === 0 && sh.ends === 0 && sh.t.length > 0 && sh.t.every((n) => n === 1), JSON.stringify(sh));
     await p.close();
     p = await open(L + '/writing/sola/', w, h, mobile);

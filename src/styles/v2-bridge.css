@@ -280,7 +280,7 @@ header.wrap{ position:relative; z-index:2; }
 /* an arrow on coral, two ways: large, and at the size an icon is. The field is the coral itself, not a drawn button */
 .prose .sends{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--gutter); }
 .prose .sends figcaption{ grid-column:1 / -1; }
-.prose .send{ font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
+.prose .send{ font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); text-wrap:balance; }
 .prose .send b{ font-size:var(--fs-h2); line-height:var(--lh-h2); font-variant-numeric:tabular-nums lining-nums; }
 .prose .send p{ display:flex; align-items:center; justify-content:center; gap:var(--s7); height:256px; margin:0 0 var(--s4); max-width:none; border-radius:var(--r-figure); background:var(--c); }
 .prose .send i{ width:128px; height:128px; background:var(--a); -webkit-mask:var(--arrow) center / contain no-repeat; mask:var(--arrow) center / contain no-repeat;
