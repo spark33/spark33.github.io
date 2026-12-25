@@ -14,7 +14,7 @@ interface Line { from: string; to: string; verb: string; dashed?: true }
  *  along the line (0 to 1); off: how far from that point. */
 interface Run { a: End; b: End; bend?: number; c?: [Pt, Pt]; at?: number; off?: Pt }
 /** own: a box as wide as its name needs. */
-interface Layout { w: number; h: number; box: [number, number]; own?: Record<string, number>; at: Record<string, Pt>; runs: Run[] }
+interface Layout { w: number; h: number; top: number; box: [number, number]; own?: Record<string, number>; at: Record<string, Pt>; runs: Run[] }
 
 const NOUNS: Record<Lang, Record<string, string>> = {
   en: { user: 'User', track: 'Track', play: 'Play', artist: 'Artist', album: 'Album', playlist: 'Playlist', device: 'Device', plan: 'Plan', session: 'Session' },
@@ -35,7 +35,7 @@ const SAY: Record<Lang, string> = {
 
 // the runs follow the order of the lines above
 const WIDE: Layout = {
-  w: 980, h: 552, box: [124, 60],
+  w: 958, h: 542, top: 5, box: [124, 60],
   at: { artist: [276, 36], album: [780, 36], plan: [64, 276], user: [276, 276], play: [528, 276], track: [780, 276], session: [276, 516], playlist: [528, 516], device: [780, 516] },
   runs: [
     { a: ['t', .55], b: ['t', -.55], bend: -112 },
@@ -54,7 +54,7 @@ const WIDE: Layout = {
   ],
 };
 const TALL: Layout = {
-  w: 350, h: 716, box: [88, 44], own: { playlist: 106 },
+  w: 348, h: 712, top: 1, box: [88, 44], own: { playlist: 106 },
   at: { plan: [46, 24], session: [304, 24], user: [185, 130], artist: [46, 262], playlist: [295, 262], play: [185, 336], album: [46, 454], track: [185, 548], device: [185, 690] },
   runs: [
     { a: ['b', -.6], b: ['t', -.6], bend: 38, at: .66 },
@@ -103,9 +103,9 @@ function draw(L: Layout, lang: Lang, cls: string): string {
     verbs.push(`<text x="${f(at(0) + (r.off?.[0] || 0))}" y="${f(at(1) + (r.off?.[1] || 0))}" dy=".32em">${l.verb}</text>`);
   });
   const boxes = Object.entries(L.at).map(([k, [x, y]], _i, _all, w = L.own?.[k] ?? bw) => `<rect x="${x - w / 2}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="6"/><text x="${x}" y="${y}" dy=".35em">${NOUNS[lang][k]}</text>`);
-  return `<svg class="${cls}" viewBox="-6 -6 ${L.w + 12} ${L.h + 12}" role="img" aria-label="${SAY[lang]}"><g class="lines">${strokes.join('')}</g><g class="nouns">${boxes.join('')}</g><path class="ring" d="${circle(L.at.play, bw / 2 + 11, bh / 2 + 10)}"/><g class="verbs">${verbs.join('')}</g></svg>`;
+  return `<svg class="${cls}" viewBox="1 ${L.top} ${L.w} ${L.h}" role="img" aria-label="${SAY[lang]}"><g class="lines">${strokes.join('')}</g><g class="nouns">${boxes.join('')}</g><path class="ring" d="${circle(L.at.play, bw / 2 + 11, bh / 2 + 10)}"/><g class="verbs">${verbs.join('')}</g></svg>`;
 }
 
 /** Fills every <figure class="model"> in a piece's HTML. */
 export const models = (html: string, lang: Lang) =>
-  html.replace(/(<figure class="model")[^>]*>/g, (_, tag) => `${tag}>${draw(WIDE, lang, 'wide')}${draw(TALL, lang, 'tall')}`);
+  html.replace(/(<figure class="model")[^>]*>/g, (_, tag) => `${tag}>${draw(WIDE, lang, 'm-wide')}${draw(TALL, lang, 'm-tall')}`);

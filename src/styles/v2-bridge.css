@@ -253,9 +253,9 @@ header.wrap{ position:relative; z-index:2; }
    13px or more; anything narrower gets the tall one, whose text is close to the page's own */
 .prose figure.model{ container-type:inline-size; }
 .model svg{ display:block; width:100%; height:auto; }
-.model svg.wide{ display:none; }
-.model svg.tall{ max-width:24em; }
-@container (min-width:680px){ .model svg.wide{ display:block; } .model svg.tall{ display:none; } }
+.model svg.m-wide{ display:none; }
+.model svg.m-tall{ max-width:22em; }
+@container (min-width:680px){ .model svg.m-wide{ display:block; } .model svg.m-tall{ display:none; } }
 .model .lines path{ fill:none; stroke:var(--mark-note); stroke-width:var(--stroke-pen); stroke-linecap:round; stroke-linejoin:round; }
 .model .lines .inferred{ stroke-dasharray:5 6; }
 .model .nouns rect{ fill:var(--ground); stroke:var(--ink); stroke-width:1.5px; }

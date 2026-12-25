@@ -46,7 +46,7 @@ assembled from those two files; never edit a token there by hand, change the des
 11. **A drawing of a model** (`src/lib/model.ts`, 2026-12-25) puts nouns in ink boxes and writes the verbs on the lines in the pen, because
    the piece is about the lines. It shows only what the piece already names: every relationship in its grid, plus the lines its text
    describes. An inferred line is dashed. One marker circle at most, on the noun the next sentence is about. Two layouts, never one
-   squeezed: wide from a 680px figure up, tall below it. Names stay at 12.5px or more, and no line or verb touches another's box.
+   squeezed: wide from a 680px figure up, tall below it. Names stay at about 13px or more, and no line or verb touches another's box.
 
 ## The rail
 
