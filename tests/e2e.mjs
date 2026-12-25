@@ -352,9 +352,9 @@ if (run('touch')) { phase = 'touch';
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     await p.evaluate(() => document.querySelector('main a.zoom').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
     const zb = await (await p.$('main a.zoom')).boundingBox(); await p.touchscreen.tap(zb.x + zb.width / 2, zb.y + zb.height / 2); await sleep(500);
-    const v = await p.evaluate(() => { const d = document.querySelector('dialog.viewer'); if (!d?.open) return null; const sc = d.querySelector('.vscroll'), im = d.querySelector('img').getBoundingClientRect(), c = d.querySelector('.vclose').getBoundingClientRect(), l0 = sc.scrollLeft; sc.scrollLeft = 200;
-      return { w: Math.round(im.width), left: Math.round(im.left), l0, panned: sc.scrollLeft, side: d.scrollWidth <= innerWidth + 1, close: [Math.round(c.width), Math.round(c.height)], on: c.right <= innerWidth && c.top >= 0 }; });
-    ok(`touch ${path}: a tap opens the picture at twice the screen's width, from its left edge, and it pans`, !!v && v.w > 390 && v.w <= 780 && v.left >= 0 && v.l0 === 0 && v.panned === 200 && v.side && v.close.every((x) => x >= 44) && v.on, JSON.stringify(v));
+    const v = await p.evaluate(() => { const d = document.querySelector('dialog.viewer'); if (!d?.open) return null; const sc = d.querySelector('.vscroll'), im = d.querySelector('img').getBoundingClientRect(), c = d.querySelector('.vclose').getBoundingClientRect(), l0 = Math.round(sc.scrollLeft), fig = document.querySelector('main a.zoom'), cut = fig.querySelector('source[data-crop]'), crop = cut && matchMedia(cut.media).matches ? cut.dataset.crop.split(' ').map(Number) : null, want = crop ? Math.round(crop[0] * im.width) : 0, least = crop ? fig.querySelector('img').getBoundingClientRect().width / crop[2] : 0; sc.scrollLeft = 200;
+      return { w: Math.round(im.width), left: Math.round(im.left + sc.scrollLeft - 200 + l0), l0, want, least: Math.round(least), panned: sc.scrollLeft, side: d.scrollWidth <= innerWidth + 1, close: [Math.round(c.width), Math.round(c.height)], on: c.right <= innerWidth && c.top >= 0 }; });
+    ok(`touch ${path}: a tap opens the picture at twice the screen's width from its left edge, or no smaller than its phone cut and on the same spot, and it pans`, !!v && v.w > 390 && v.w <= Math.max(780, v.least) + 1 && v.w >= v.least - 1 && v.left >= 0 && Math.abs(v.l0 - v.want) <= 1 && v.panned === 200 && v.side && v.close.every((x) => x >= 44) && v.on, JSON.stringify(v));
     const cb = await (await p.$('.viewer .vclose')).boundingBox(); await p.touchscreen.tap(cb.x + cb.width / 2, cb.y + cb.height / 2); await sleep(300);
     ok(`touch ${path}: Close closes it`, await p.evaluate(() => !document.querySelector('dialog.viewer').open && !document.documentElement.classList.contains('viewing')));
   }
@@ -1091,6 +1091,34 @@ if (run('play')) { phase = 'play wb';
     const during = []; for (let i = 0; i < 8; i++) { await sleep(60); during.push(await box()); } await sleep(1600); const z = await box();
     ok(`play ${w}: the whiteboard plays without leaving its place`, during.some((x) => x.on) && [...during, z].every((x) => x.at === a.at && x.pos === 'relative'), JSON.stringify([a, during, z]));
     await p.close();
+  }
+}
+
+// ── phone cuts (2026-12-25): on a phone a wide capture in a piece shows a readable part of itself; the viewer opens the whole of it
+if (run('cuts')) { phase = 'cuts';
+  for (const L of ['', '/ko']) {
+    const read = (p) => p.evaluate(async () => { const o = [];
+      for (const a of document.querySelectorAll('.post a.zoom')) { const s = a.querySelector('source[data-crop]'), i = a.querySelector('img'); if (!s) continue; i.loading = 'eager'; i.scrollIntoView({ block: 'center', behavior: 'instant' }); await i.decode();
+        const [w, h] = [+s.getAttribute('width'), +s.getAttribute('height')], [x, y, cw, ch] = s.dataset.crop.split(' ').map(Number), r = i.getBoundingClientRect(), cut = new Image(), all = new Image(); cut.src = s.srcset; all.src = a.href; await Promise.all([cut.decode(), all.decode()]);
+        // the same pixels: the cut against its place in the capture, both drawn small enough to forgive the compression
+        const px = (im, ...from) => { const c = document.createElement('canvas'); c.width = w >> 1; c.height = h >> 1; const g = c.getContext('2d'); g.drawImage(im, ...from, 0, 0, c.width, c.height); return g.getImageData(0, 0, c.width, c.height).data; };
+        const A = px(cut, 0, 0, w, h), C = px(all, x * all.naturalWidth, y * all.naturalHeight, w, h); let d = 0; for (let k = 0; k < A.length; k++) d += Math.abs(A[k] - C[k]);
+        const t = a.closest('.figbox').querySelector('.target'), tr = t?.getBoundingClientRect(), ar = a.closest('.figbox').querySelector('svg.mark--arrow')?.getBoundingClientRect();
+        o.push({ src: new URL(i.currentSrc).pathname.split('/').at(-1), size: cut.naturalWidth === w && cut.naturalHeight === h && Math.abs(cw * all.naturalWidth - w) < .1 && Math.abs(ch * all.naturalHeight - h) < .1, shape: Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) < .02, scale: +(r.width / w).toFixed(2), diff: +(d / A.length).toFixed(2), target: !t || (tr.left >= r.left && tr.right <= r.right && tr.top >= r.top && tr.bottom <= r.bottom), arrow: t ? !!ar && ar.left >= r.left - 2 && ar.right <= r.right + 2 : !ar, reach: ar ? Math.round(ar.width) : null }); }
+      return o; });
+    let p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); let c = await read(p);
+    ok(`cuts 390 ${L || '/en'}: four captures show their phone cut, the same pixels, big enough to read, with the note's target in it`, c.length === 4 && c.every((x) => /-phone\.webp$/.test(x.src) && x.size && x.shape && x.scale >= .6 && x.diff < 3 && x.target && x.arrow && (x.reach === null || x.reach >= 32)), JSON.stringify(c));
+    for (let k = 0; k < c.length; k++) { const v = await p.evaluate(async (k) => { const a = [...document.querySelectorAll('.post a.zoom')].filter((x) => x.querySelector('source[data-crop]'))[k]; a.click(); const i = document.querySelector('.viewer img'); await i.decode(); const f = a.querySelector('img').getBoundingClientRect(), [x, , cw] = a.querySelector('source').dataset.crop.split(' ').map(Number), v = i.getBoundingClientRect();
+      const o = [new URL(i.src).pathname === a.getAttribute('href'), i.naturalWidth === +i.getAttribute('width'), !/-phone/.test(i.src), Math.abs(v.width * cw - f.width) <= 1, Math.abs(v.left + x * v.width - f.left) <= 1]; document.querySelector('.vclose').click(); return o; }, k); ok(`cuts 390 ${L || '/en'}: picture ${k + 1} opens whole, the cut's part of it at the same size and place`, v.every(Boolean), v.join()); }
+    // turned on its side and back, and reached by a link instead of a load (the page swap)
+    const where = () => p.evaluate(() => [...document.querySelectorAll('.post a.zoom')].filter((a) => a.querySelector('source[data-crop]')).map((a) => { const i = a.querySelector('img').getBoundingClientRect(), t = a.closest('.figbox').querySelector('.target')?.getBoundingClientRect(), g = a.closest('.figbox').querySelector('svg.mark--arrow path')?.getAttribute('d'); return [/-phone/.test(a.querySelector('img').currentSrc), Math.round(i.height), t ? Math.round(t.left - i.left) : null, g || null]; }));
+    const one = await where(); await p.setViewport({ width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }); await sleep(500); const side = await where(); await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }); await sleep(500); const back = await where();
+    ok(`cuts ${L || '/en'}: turned on its side the whole capture is back, and upright again the cut and its arrow are where they were`, one.every((x) => x[0]) && side.every((x) => !x[0]) && JSON.stringify(back) === JSON.stringify(one), JSON.stringify([one, side, back]));
+    await p.goto(B + L + '/writing/', { waitUntil: 'networkidle0' }); await p.evaluate(() => { window.__same = 1; document.querySelector('.rows a[href$="/writing/the-sheet/"]').click(); }); await sleep(1500); c = await read(p); await sleep(900); c = await read(p);
+    ok(`cuts ${L || '/en'}: the same after an in-site page change`, await p.evaluate(() => window.__same === 1) && c.length === 4 && c.every((x) => /-phone\.webp$/.test(x.src) && x.shape && x.target && x.arrow), JSON.stringify(c));
+    await p.close();
+    for (const w of [600, 768]) { p = await mk({ w, h: 1024 }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); c = await read(p);
+      ok(`cuts ${w} ${L || '/en'}: anything wider than a phone keeps the whole capture`, c.length === 4 && c.every((x) => /\.jpg$/.test(x.src) && x.shape && x.target), JSON.stringify(c)); await p.close(); }
   }
 }
 

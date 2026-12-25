@@ -22,8 +22,8 @@ Waterfall kept the plan in a document someone wrote up front. Agile moved it ont
 
 Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
-<figure data-note="typed in by hand, every one" data-target="12.6 21.4 7.6 2.8" data-bend="-.5" data-seed="121">
-<img src="/writing/the-sheet/old-sheet.jpg" alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week's key dates and a row for the release stage, such as 'R21 Dev + QA; R22 Dev' and 'R22 배포'. Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824">
+<figure data-note="typed in by hand, every one" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8" data-bend="-.5" data-seed="121">
+<img src="/writing/the-sheet/old-sheet.jpg" alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week's key dates and a row for the release stage, such as 'R21 Dev + QA; R22 Dev' and 'R22 배포'. Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824" data-phone="0 0 515 683">
 <figcaption>The old sheet, September 2026: a block of rows per person, the weeks across the top, and each task's cell stretched over the days it took. The top rows hold the week's key dates and release stage. Every Jira key was typed in by hand. Names blurred.</figcaption>
 </figure>
 
@@ -33,8 +33,8 @@ Nobody was being lazy. The team planned in one tool and reported in another, and
 
 <div class="hlist" role="img" aria-label="Linear and Monday, crossed out: they kept the second job. The grid, circled."><span class="t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="111">Linear</span></span><span class="t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="112">Monday</span></span><span class="t-marker chose" aria-hidden="true"><span class="mk" data-mark="circle" data-weight="marker" data-seed="113">the grid</span></span><span class="t-pen why" aria-hidden="true">kept the second job</span></div>
 
-<figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-bend="-.6" data-seed="122">
-<img src="/writing/the-sheet/timeline.jpg" alt="The tool's timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person's row below holds task cards that stretch across their days, each labeled with its release and ship date, like 'R32 · 12/15 출시'" loading="lazy" width="1600" height="730">
+<figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4" data-bend="-.6" data-seed="122">
+<img src="/writing/the-sheet/timeline.jpg" alt="The tool's timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person's row below holds task cards that stretch across their days, each labeled with its release and ship date, like 'R32 · 12/15 출시'" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
 <figcaption>The same grid in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names and avatars blurred.</figcaption>
 </figure>
 
@@ -67,7 +67,7 @@ On top of the grid I only added what the sheet couldn't do: one spec for both ha
 </figure>
 
 <figure>
-<img src="/writing/the-sheet/warnings.jpg" alt="The timeline with a task's detail panel open. A card for a newsletter feature in R32 has a warning triangle, and in the panel the BE tab and the backend assignee row carry the same triangle, beside the spec and its open questions" loading="lazy" width="1600" height="1139">
+<img src="/writing/the-sheet/warnings.jpg" alt="The timeline with a task's detail panel open. A card for a newsletter feature in R32 has a warning triangle, and in the panel the BE tab and the backend assignee row carry the same triangle, beside the spec and its open questions" loading="lazy" width="1600" height="1139" data-phone="580 513 560 626">
 <figcaption>A plan check on the timeline. The backend half of a newsletter feature in R32 is scheduled to finish after its frontend, so its card and the BE tab in its details both carry a warning. Names blurred.</figcaption>
 </figure>
 
@@ -96,7 +96,7 @@ The agent researches before I form a view, and keeps what's best for the user ap
 
 <figure class="ba">
 <img src="/writing/the-sheet/card-before.jpg" alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a grey 'idle' status, '20 hours ago' and an 'app stopped' tag stacked in three rows" loading="lazy" width="560" height="490">
-<img src="/writing/the-sheet/option-b.jpg" alt="Option B from the prototype page: six project cards in three columns, each with its status as a small chip on the preview, the title underneath, then app state and time on one line; the second card shows its hover menu" loading="lazy" width="1194" height="818">
+<img src="/writing/the-sheet/option-b.jpg" alt="Option B from the prototype page: six project cards in three columns, each with its status as a small chip on the preview, the title underneath, then app state and time on one line; the second card shows its hover menu" loading="lazy" width="1194" height="818" data-phone="13 182 390 321">
 <figcaption>The prototype step on a Baze feature, November 2026: the vibe-coding project card as it was, and option B, the agent's recommendation from a page of three. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
 </figure>
 

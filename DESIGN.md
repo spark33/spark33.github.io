@@ -25,10 +25,12 @@ assembled from those two files; never edit a token there by hand, change the des
 5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
    other language is the same page under /ko/ (or without it), and switching keeps your place.
 6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
-   dialog: Esc, Close or a click beside the picture closes it. On phones the picture is twice the screen's width and pans. The only
+   dialog: Esc, Close or a click beside the picture closes it. On phones the picture is at least twice the screen's width and pans. The only
    hover cue is the cursor; nothing moves. A capture too wide to read on a phone gets a phone cut: a part of the same file, never
-   redrawn (`phone` in `Zoom.astro`; labels at least 10px at 350), and the viewer still opens the whole one. A capture with its own
-   baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
+   redrawn (`phone` in `Zoom.astro`, up to 767px; `data-phone` in a piece, up to 560px). At 350 wide the titles in it are at least
+   9px. It keeps what the figure is there to show and ends on the capture's own edges (a gap between cards, a grid line), unless two
+   things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds
+   what's around it and never makes it smaller. A capture with its own baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
    with one play button in ink (`.vplay`, `src/lib/figures.ts`), never under the browser's control bar; the bar comes with the first play.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
