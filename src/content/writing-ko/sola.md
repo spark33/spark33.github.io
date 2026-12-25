@@ -51,8 +51,8 @@ sola에게 프롬프트를 짠다는 느낌은 별로 없다. 팀원에게 피�
 규칙을 하나 더 늘려 봐야 소용없었다. sola는 이미 규칙을 다 읽었으니까. 짐작할 틈을 준 건 도구였다. 메일 검색 결과에 보낸 메일인지, 초안인지, 받은 메일인지가 안 나왔다. 그래서 코드를 고쳤다.
 
 <figure class="hits">
-<div class="mail"><p class="what">아직 안 보낸 초안</p><div><p><b>고치기 전</b> sola는 보냈다고 했다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div></dl></div><div><p><b>고친 뒤</b> 도구가 안 보냈다고 알려 준다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>
-<div class="mail"><p class="what">이미 다시 보낸 반송 메일</p><div><p><b>고치기 전</b> sola는 다시 보내라고 했다.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div></dl></div><div><p><b>고친 뒤</b> 도구가 이미 보냈다고 알려 준다.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div><div class="new"><dt>state</dt><dd>received</dd></div><div class="new"><dt>note</dt><dd>a later message was sent; this bounce is already handled</dd></div></dl></div></div>
+<div class="mail"><p class="what">아직 안 보낸 초안</p><div><p><b>고치기 전</b> sola는 보냈다고 했다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div></dl></div><div><p><b>고친 뒤</b> 도구가 안 보냈다고 알려 준다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>
+<div class="mail"><p class="what">이미 다시 보낸 반송 메일</p><div><p><b>고치기 전</b> sola는 다시 보내라고 했다.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div></dl></div><div><p><b>고친 뒤</b> 도구가 이미 보냈다고 알려 준다.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div class="new"><dt>state</dt><dd>received</dd></div><div class="new"><dt>note</dt><dd>a later message was sent; this bounce is already handled</dd></div></dl></div></div>
 <figcaption>같은 메일 두 통을 두고 메일 도구가 sola에게 건네는 정보. 11월 16일에 고치기 전과 뒤. 제목과 날짜는 지웠다.</figcaption>
 </figure>
 
@@ -60,7 +60,7 @@ sola에게 프롬프트를 짠다는 느낌은 별로 없다. 팀원에게 피�
 
 <figure class="replays">
 <ol role="list">
-<li class="part"><time datetime="2026-10-18">10월 18일</time><span>주말 메시지에서 밀린 여행 예약을 빠뜨렸다 <small>여행은 들어갔다. 그런데 자기 메모에 집을 비웠다고 적힌 사람들에게 꽃을 보내자고 했다.</small></span><b>절반</b></li>
+<li class="part"><time datetime="2026-10-18">10월 18일</time><span>주말 메시지에서 밀린 여행 예약을 빠뜨렸다 <small>여행은 들어갔다. 그런데 자기 메모에 집을 비웠다고 적힌 사람들에게 꽃을 보내자고 했다.</small></span><b>부분 통과</b></li>
 <li><time datetime="2026-10-27">10월 27일</time><span>작업을 넘기면서 읽기 힘들 만큼 긴 보고서를 붙였다</span><b>통과</b></li>
 <li><time datetime="2026-10-27">10월 27일</time><span>내가 전달한 일거리를 목록에만 올리고 손대지 않았다</span><b>통과</b></li>
 <li><time datetime="2026-10-28">10월 28일</time><span>토요일에 몰아서 하기로 한 일을 또 재촉했다</span><b>통과</b></li>
@@ -68,9 +68,9 @@ sola에게 프롬프트를 짠다는 느낌은 별로 없다. 팀원에게 피�
 <li><time datetime="2026-11-01">11월 1일</time><span>식당을 찾아보지도 않고 저녁 약속을 적어 뒀다</span><b>통과</b></li>
 <li><time datetime="2026-11-10">11월 10일</time><span>작년 자료를 보고 추천했다</span><b>통과</b></li>
 <li><time datetime="2026-11-16">11월 16일</time><span>이미 다시 보낸 메일을 또 보내라고 했다</span><b>통과</b></li>
-<li class="part"><time datetime="2026-11-16">11월 16일</time><span>초안을 보낸 메일이라고 했다 <small>초안인 건 맞혔다. 그런데 메일에 없는 말을 인용했다.</small></span><b>절반</b></li>
+<li class="part"><time datetime="2026-11-16">11월 16일</time><span>초안을 보낸 메일이라고 했다 <small>초안인 건 맞혔다. 그런데 메일에 없는 말을 인용했다.</small></span><b>부분 통과</b></li>
 </ol>
-<figcaption>내가 잡아낸 날짜순으로 놓은 실수 아홉 개. 11월 16일에 다시 돌린 결과다. 반만 찬 점은 절반만 맞은 것이고, 채점 에이전트가 잡아낸 문제를 함께 적었다.</figcaption>
+<figcaption>내가 잡아낸 날짜순으로 놓은 실수 아홉 개. 11월 16일에 다시 돌린 결과다. 반만 찬 점은 부분 통과이고, 채점한 에이전트가 잡아낸 문제를 아래에 적었다.</figcaption>
 </figure>
 
 ## 아직 못 푼 것

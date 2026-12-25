@@ -53,6 +53,10 @@ assembled from those two files; never edit a token there by hand, change the des
 13. **A result is counted, not announced** (`.grown`, 2026-12-25): one dot for each thing, ink for where it started, blue for what was added,
    the label under its own dots. The one place blue is a data color. No row of big numbers. Every figure in it is in a public release the page
    links to, in that release's own terms; the caption says what a dot and each color is, and that the base was the product's first year.
+14. **sola's records are drawn from the records** (`.mornings`, `.hits`, `.replays`, 2026-12-25): its own schedule file, the fields and notes its mail
+   tools return, and its replay log. Nothing in them is made up; what's private is a gray bar, and the caption says so. In the timetable black is
+   work and gray is a reminder, and a name keeps its column in every row, so four boxes closing into one is the picture. In the replays a full dot is a pass and a
+   half dot a partial, with the grader's reason under it. The counts match the piece's text and its glance card.
 
 ## The rail
 

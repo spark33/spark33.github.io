@@ -322,8 +322,9 @@ header.wrap{ position:relative; z-index:2; }
   .mornings .was li:first-child, .mornings .gone{ grid-column:2; }
   .mornings ul span{ min-height:72px; padding:var(--s3); }
   .mornings .one{ grid-column:3 / span 4; }
-  .mornings .one time{ padding-left:calc(25% + var(--s2)); }   /* 9:17 stays under 9:17 */
-  .mornings .one span{ grid-template-columns:repeat(4, minmax(0, 1fr)); column-gap:calc(var(--s3) * 2); }
+  .mornings .one time{ padding-left:calc(25% + var(--s3) / 4); }   /* 9:17 stays under 9:17, and each name under its own */
+  .mornings .one span{ grid-template-columns:repeat(4, minmax(0, 1fr)); column-gap:var(--s3); padding-inline:0; }
+  .mornings .one i{ padding-left:var(--s3); }
   .mornings .gone{ position:relative; }
   .mornings .gone em{ position:absolute; right:calc(100% + var(--s3)); bottom:0; width:100%; height:72px; margin:0; display:flex; align-items:center; text-wrap:balance; }
 }
