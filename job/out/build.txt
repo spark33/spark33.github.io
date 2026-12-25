@@ -1,0 +1,99 @@
+[2m18:56:46[22m [34m[content][39m Syncing content
+[2m18:56:47[22m [34m[content][39m Synced content
+[2m18:56:47[22m [34m[types][39m Generated [2m1000ms[22m
+[2m18:56:47[22m [34m[build][39m output: [34m"static"[39m
+[2m18:56:47[22m [34m[build][39m mode: [34m"static"[39m
+[2m18:56:47[22m [34m[build][39m directory: [34m/home/runner/work/spark33.github.io/spark33.github.io/job/site/dist/[39m
+[2m18:56:47[22m [34m[build][39m Collecting build info...
+[2m18:56:47[22m [34m[build][39m [32m✓ Completed in 1.02s.[39m
+[2m18:56:47[22m [34m[build][39m Building static entrypoints...
+[2m18:56:48[22m [34m[vite][39m [32m✓ built in 1.51s[39m
+[2m18:56:48[22m [34m[build][39m [32m✓ Completed in 1.55s.[39m
+
+[42m[30m building client (vite) [39m[49m
+[2m18:56:48[22m [34m[vite][39m transforming...
+[2m18:56:48[22m [34m[vite][39m [32m✓[39m 28 modules transformed.
+[2m18:56:48[22m [34m[vite][39m rendering chunks...
+[2m18:56:48[22m [34m[vite][39m computing gzip size...
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mLabHero.astro_astro_type_script_index_0_lang.BJSmJG0t.js       [39m[1m[2m 0.49 kB[22m[1m[22m[2m │ gzip: 0.32 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mSiteSystem.astro_astro_type_script_index_0_lang.CyPeWAdV.js    [39m[1m[2m 0.51 kB[22m[1m[22m[2m │ gzip: 0.38 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mAgentDay.astro_astro_type_script_index_0_lang.U8yQat8P.js      [39m[1m[2m 0.55 kB[22m[1m[22m[2m │ gzip: 0.37 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mSparkleDoors.astro_astro_type_script_index_0_lang.C8Rt_Pwb.js  [39m[1m[2m 0.99 kB[22m[1m[22m[2m │ gzip: 0.53 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mPost.astro_astro_type_script_index_0_lang.BYOVsw0q.js          [39m[1m[2m 1.74 kB[22m[1m[22m[2m │ gzip: 0.88 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mBazeMock.astro_astro_type_script_index_0_lang.DxSuWkEu.js      [39m[1m[2m 1.74 kB[22m[1m[22m[2m │ gzip: 0.84 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mWorkReel.astro_astro_type_script_index_0_lang.C9CN95q3.js      [39m[1m[2m 2.05 kB[22m[1m[22m[2m │ gzip: 1.06 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mFilmStrip.astro_astro_type_script_index_0_lang.B3d6DFTw.js     [39m[1m[2m 4.19 kB[22m[1m[22m[2m │ gzip: 1.83 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mBase.astro_astro_type_script_index_0_lang.BU9CKMjf.js          [39m[1m[2m10.70 kB[22m[1m[22m[2m │ gzip: 4.34 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mpopovers.astro_astro_type_script_index_0_lang.1lVAlD3M.js      [39m[1m[2m11.17 kB[22m[1m[22m[2m │ gzip: 4.25 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36msite.Do8nLGEo.js                                               [39m[1m[2m12.38 kB[22m[1m[22m[2m │ gzip: 6.04 kB[22m
+[2m18:56:48[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js  [39m[1m[2m15.37 kB[22m[1m[22m[2m │ gzip: 5.28 kB[22m
+[2m18:56:48[22m [34m[vite][39m [32m✓ built in 203ms[39m
+
+[42m[30m generating static routes [39m[49m
+[2m18:56:48[22m [32m▶[39m src/pages/404.astro
+[2m18:56:48[22m   [34m└─[39m [2m/404.html[22m [2m(+17ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/about/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/about/index.html[22m [2m(+5ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/index.html[22m [2m(+6ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/ko/about/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/ko/about/index.html[22m [2m(+8ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/ko/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/ko/index.html[22m [2m(+8ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/ko/lab/hero/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/ko/lab/hero/index.html[22m [2m(+6ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/ko/work/baze.astro
+[2m18:56:48[22m   [34m└─[39m [2m/ko/work/baze/index.html[22m [2m(+6ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/ko/writing/[slug].astro
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/the-sheet/index.html[22m [2m(+10ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/palette/index.html[22m [2m(+6ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/redesign-skill/index.html[22m [2m(+6ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/attention/index.html[22m [2m(+5ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/sparkle/index.html[22m [2m(+6ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/data-model/index.html[22m [2m(+8ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/chemistry/index.html[22m [2m(+4ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/ko/writing/sola/index.html[22m [2m(+5ms)[22m 
+[2m18:56:48[22m   [34m└─[39m [2m/ko/writing/this-site/index.html[22m [2m(+5ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/ko/writing/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/ko/writing/index.html[22m [2m(+6ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/lab/glance.astro
+[2m18:56:48[22m   [34m└─[39m [2m/lab/glance/index.html[22m [2m(+7ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/lab/hero/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/lab/hero/index.html[22m [2m(+3ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/lab/popovers.astro
+[2m18:56:48[22m   [34m└─[39m [2m/lab/popovers/index.html[22m [2m(+3ms)[22m 
+[2m18:56:48[22m [35mλ[39m src/pages/llms-full.txt.ts
+[2m18:56:48[22m   [34m└─[39m [2m/llms-full.txt[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [35mλ[39m src/pages/llms.txt.ts
+[2m18:56:48[22m   [34m└─[39m [2m/llms.txt[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/resume/index.astro
+[2m18:56:48[22m   [34m└─[39m [2m/resume/index.html[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/resume/pm.astro
+[2m18:56:48[22m   [34m└─[39m [2m/resume/pm/index.html[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [35mλ[39m src/pages/robots.txt.ts
+[2m18:56:48[22m   [34m└─[39m [2m/robots.txt[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [35mλ[39m src/pages/rss.xml.ts
+[2m18:56:48[22m   [34m└─[39m [2m/rss.xml[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [35mλ[39m src/pages/sitemap.xml.ts
+[2m18:56:48[22m   [34m└─[39m [2m/sitemap.xml[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/under-construction.astro
+[2m18:56:48[22m   [34m└─[39m [2m/under-construction/index.html[22m [2m(+1ms)[22m 
+[2m18:56:48[22m [32m▶[39m src/pages/work/baze.astro
+[2m18:56:48[22m   [34m└─[39m [2m/work/baze/index.html[22m [2m(+3ms)[22m 
+[2m18:56:48[22m [35mλ[39m src/pages/writing/[slug].md.ts
+[2m18:56:48[22m [32m▶[39m src/pages/writing/[slug].astro
+[2m18:56:48[22m   [34m├─[39m [2m/writing/the-sheet/index.html[22m [2m(+4ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/writing/palette/index.html[22m [2m(+5ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/writing/redesign-skill/index.html[22m [2m(+3ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/writing/attention/index.html[22m [2m(+3ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/writing/sparkle/index.html[22m [2m(+3ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/writing/data-model/index.html[22m [2m(+4ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/writing/chemistry/index.html[22m [2m(+3ms)[22m 
+[2m18:56:48[22m   [34m├─[39m [2m/writing/sola/index.html[22m [2m(+4ms)[22m 
+[2m18:56:49[22m   [34m└─[39m [2m/writing/this-site/index.html[22m [2m(+3ms)[22m 
+[2m18:56:49[22m [32m▶[39m src/pages/writing/index.astro
+[2m18:56:49[22m   [34m└─[39m [2m/writing/index.html[22m [2m(+3ms)[22m 
+[2m18:56:49[22m [32m✓ Completed in 209ms.
+[39m
+[2m18:56:49[22m [34m[build][39m 34 page(s) built in [1m2.99s[22m
+[2m18:56:49[22m [34m[build][39m [1mComplete![22m
