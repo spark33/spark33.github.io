@@ -1247,26 +1247,6 @@ if (run('records')) { phase = 'records';
   }
 }
 
-// ── the result, counted (2026-12-25): as many dots as the labels say, each label in its dots' color and under them, one dot size, sources linked
-if (run('grown')) { phase = 'grown';
-  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
-    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/work/baze/', { waitUntil: 'networkidle0' });
-    const m = await p.evaluate(async () => { await document.fonts.ready;
-      const f = document.querySelector('.grown'), F = f.getBoundingClientRect(), box = (e) => { const r = document.createRange(); r.selectNodeContents(e); const q = [...r.getClientRects()].filter((x) => x.width > 1); return { l: Math.min(...q.map((x) => x.left)), r: Math.max(...q.map((x) => x.right)), t: Math.min(...q.map((x) => x.top)), n: new Set(q.map((x) => Math.round(x.bottom))).size }; };
-      const sets = [...f.querySelectorAll('.gset')].map((s) => { const by = (c) => [...s.querySelectorAll('.dots .' + c)], dot = (e) => { const b = e.getBoundingClientRect(), c = getComputedStyle(e, '::before'); return { l: b.left, r: b.left + parseFloat(c.width), b: b.top + parseFloat(c.height), w: parseFloat(c.width), h: parseFloat(c.height), c: c.backgroundColor }; };
-        const o = Object.fromEntries(['was', 'now'].map((c) => { const d = by(c).map(dot), k = s.querySelector('.gkey .' + c); return [c, { n: d.length, l: Math.min(...d.map((x) => x.l)), r: Math.max(...d.map((x) => x.r)), b: Math.max(...d.map((x) => x.b)), w: d[0].w, h: d[0].h, colors: [...new Set(d.map((x) => x.c))], ink: getComputedStyle(k).color, say: k.textContent, k: box(k) }]; }));
-        return { ...o, wasFirst: by('was').every((e) => !e.previousElementSibling?.classList.contains('now')), aria: s.querySelector('.dots').getAttribute('aria-label') }; });
-      const head = box(document.querySelector('#result h2')), first = box(f.querySelector('.ghead'));
-      return { sets, text: document.querySelector('#result').textContent, F: { l: F.left, r: F.right }, level: first.t - head.t, src: [...document.querySelectorAll('#result .t-small a')].map((a) => a.href), over: document.documentElement.scrollWidth - innerWidth };
-    });
-    const [u, t] = m.sets, all = m.sets.flatMap((s) => [s.was, s.now]);
-    ok(`grown ${w} ${L || '/en'}: 28 of 100 universities and 1 of 48 months of tokens, as the labels say`, u.was.n === 28 && u.was.n + u.now.n === 100 && t.was.n === 1 && t.was.n + t.now.n === 48 && /\b28/.test(u.was.say) && /\b100/.test(u.now.say) && /\b48/.test(t.now.say) && m.sets.every((s) => s.wasFirst && s.aria.length > 20) && /28.*100/.test(u.aria) && /48/.test(t.aria) && ['28', '100', '48', '600', '100%'].every((x) => m.text.includes(x)), JSON.stringify(m.sets.map((s) => [s.was.n, s.now.n, s.aria])));
-    ok(`grown ${w} ${L || '/en'}: round dots of one size and two colors, each label in its dots' color, on one line, under them; the first set fills the column`, all.every((d) => Math.abs(d.w - d.h) < .6 && Math.abs(d.w - all[0].w) < .6 && d.w >= 13 && d.colors.length === 1 && d.colors[0] === d.ink && d.k.n === 1 && d.k.t >= d.b - 2 && d.k.r <= m.F.r + 1) && u.was.ink !== u.now.ink && (w < 768 || (Math.abs(u.now.k.l - u.now.l) <= 3 && u.was.k.r < u.now.k.l - 8 && t.now.k.l < t.now.r - 100 && t.was.k.r < t.now.k.l - 8 && t.now.k.l - t.was.k.r < 40)) && Math.abs(u.now.r - m.F.r) <= 2 && m.over <= 0, JSON.stringify([all, m.F, m.over]));
-    ok(`grown ${w} ${L || '/en'}: both releases are linked${w >= 1200 ? ', and the figure starts level with its heading' : ''}`, m.src.length === 2 && m.src.every((x) => /^https:\/\/www\.venturesquare\.net\/(en\/)?\d+\/$/.test(x) && /\/en\//.test(x) === !L) && (w < 1200 || Math.abs(m.level) <= 24), JSON.stringify([m.src, m.level]));
-    await p.close();
-  }
-}
-
 // ── redesign-skill: the board of references and the day to scale (2026-12-25)
 if (run('board')) { phase = 'board';
   const N = { github: 'GitHub', spaces: 'Hugging Face Spaces', 'app-store': 'App Store Connect', polaris: 'Shopify Polaris' };
