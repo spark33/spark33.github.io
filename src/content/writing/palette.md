@@ -117,6 +117,22 @@ The next major version of logician-ui, in alpha now, builds the whole system on 
 
 Take the color out and look. Set the primary to gray and open your ten most-used screens. If one loses its hierarchy, color is doing a job that size, weight and spacing should do. A grayscale pass in 2025 would have shown it to us for free, before I gave the system a violet that screens came to depend on.
 
+<figure class="refs drained">
+<ul role="list">
+<li>
+<img src="/writing/palette/factchat-buttons.webp" alt="The blue Contact button beside an outlined Watch video button on the FactChat homepage" loading="lazy" width="476" height="120">
+<img src="/writing/palette/factchat-buttons-gray.webp" alt="The same two buttons in gray: Contact is now a faded gray beside the black text of Watch video" loading="lazy" width="476" height="120">
+<p><b>FactChat, April 2026</b> In gray, Contact looks disabled.</p>
+</li>
+<li>
+<img src="/writing/palette/baze-buttons.webp" alt="The Baze login form: a teal checkbox and link above a wide black login button" loading="lazy" width="476" height="120">
+<img src="/writing/palette/baze-buttons-gray.webp" alt="The same form in gray: the login button hasn’t changed" loading="lazy" width="476" height="120">
+<p><b>Baze, October 2026</b> The login button was already black, so it still comes first.</p>
+</li>
+</ul>
+<figcaption>Cut from the FactChat homepage and the Baze login page above: as they were, then with the color taken out.</figcaption>
+</figure>
+
 And build the seam even when the feature is doubtful. Our single color layer is why the color swap cost a few pull requests instead of a rewrite. A feature built on a guess can go unused. Work that makes the product easier to change gets used by a change you didn't plan, and that change shows you what your old values were holding up.
 
 [Sean: thank-yous. Credit the teammates who helped after your first version (Jaewon and Namkyung, if they're happy to be named; say who did the logician-ui adoption, the Chakra v3 migration and the migration guide), the engineers on the build and release pipeline, and the brand team. Optional fact: since the Claude Sonnet 4 models, Claude Code has probably written all of your design-system commits.]

@@ -50,6 +50,8 @@ assembled from those two files; never edit a token there by hand, change the des
 12. **Colors a piece is about** (`.paints`, 2026-12-25) are one strip, with no gaps, as wide as a figure: name and hex under each, beside it on phones. The same
    piece shows a contrast claim as the two pairs themselves (`.sends`), on the color, with the measured ratio under each. Neither draws a
    control the captures don't show.
+   Its closing advice, take the color out and look, is done on its own captures (`.refs.drained`, 2026-12-26): one crop in color, the same crop in gray under
+   it, and one line on what changed. The gray is computed from the crop, nothing is redrawn.
 13. **Tried and cut: a result drawn as counted dots** (2026-12-25, #20). Sean wasn't sure he liked it, so the case study's result is a paragraph again.
 14. **sola's records are drawn from the records** (`.mornings`, `.hits`, `.replays`, 2026-12-25): its own schedule file, the fields and notes its mail
    tools return, and its replay log. Nothing in them is made up; they may be cut to the fields that matter, and what's private is a gray bar, and the caption says both. In the timetable black is
