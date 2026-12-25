@@ -87,12 +87,7 @@ export const BAZE = {
   tldr: 'Placeholder: the product, your role and the result, in two lines.',
   bet: 'Placeholder: the bet. Why one account for every model, and why universities first?',
   call: 'Placeholder: the hardest call. The rename is a candidate: FactChat for institutions becoming Baze for everyone at ₩5,900 a month.',
-  result: 'From 28 universities in October 2025 to more than 100 a year later, and 600+ institutions in all. 750,000 people have used it. In September 2026 they ran about 48 times as many tokens as a year before, and the renewal rate among universities that rolled it out campus-wide is 100%.',
-  // the case study draws the first and third facts as dots (Case.astro, .grown), so the page's own words only say the rest.
-  // Sources, checked 2026-12-25: Mindlogic's releases of 15 Oct 2026 (750K, 48x) and 22 Oct 2026 (28 to 100+, 600+, renewals).
-  grown: { universities: [28, 100], tokens: [1, 48] },
-  resultRest: 'More than 600 institutions use it in all. Among universities that rolled it out <span class="nowrap">campus-wide</span>, the renewal rate is 100%.',
-  releases: ['https://www.venturesquare.net/en/1120194/', 'https://www.venturesquare.net/en/1122031/'],
+  result: 'From 28 universities in October 2025 to more than 100 a year later, and 600+ institutions in all. 750,000 people have used it. In September 2026 they ran about 48 times as many tokens as a year before, and every university that rolled it out campus-wide renewed.',
 };
 
 // sola's day: a real one (Fri 20 Nov 2026, from Slack), with names and two lines taken out.
@@ -128,9 +123,7 @@ const BAZE_KO = {
   tldr: '작성 예정: 제품, 제 역할, 결과를 두 줄로.',
   bet: '작성 예정: 무엇에 걸었나. 왜 모든 모델을 계정 하나로, 그리고 왜 대학부터였나?',
   call: '작성 예정: 가장 어려웠던 결정. 유력한 후보는 기관용 팩트챗을 누구나 월 5,900원에 쓰는 베이즈로 바꾼 리브랜딩.',
-  result: '도입한 대학은 2025년 10월 28곳에서 1년 만에 100곳을 넘었어요. 기관 전체로는 600곳이 넘어요. 지금까지 75만 명이 썼어요. 2026년 9월 토큰 사용량은 1년 전의 약 48배였고 전교생이 쓰도록 도입한 대학의 재계약률은 100%예요.',
-  resultRest: '대학을 포함해 600곳이 넘는 기관이 쓰고 있어요. 전교생이 쓰도록 도입한 대학의 재계약률은 100%예요.',
-  releases: ['https://www.venturesquare.net/1120178/', 'https://www.venturesquare.net/1122024/'],
+  result: '도입한 대학은 2025년 10월 28곳에서 1년 만에 100곳을 넘었어요. 기관 전체로는 600곳이 넘어요. 지금까지 75만 명이 썼어요. 2026년 9월 토큰 사용량은 1년 전의 약 48배였고 캠퍼스 전체에 도입한 대학은 한 곳도 빠짐없이 재계약했어요.',
 };
 const SOLA_DAY_KO = [
   { t: '07:46', who: 'sola · 메일함', m: '프로모션, 뉴스레터, 공지 44통 보관했어요. 예전 사이드 프로젝트 DB가 아직 아무나 읽을 수 있게 열려 있다는 알림이 또 왔어요. 접근을 막는 규칙 초안을 써 드릴까요? 검토는 직접 해 주세요.' },
