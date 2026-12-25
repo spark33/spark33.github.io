@@ -70,6 +70,15 @@ export const UI = {
       oneAsk: 'One request, a trip to Sydney as a short video and a slide deck, fans out to web search, video and PPT, all done.',
       decks: ['Sample decks from the presentation agent, each from one conversation.', 'A row of slide decks in different styles: a travel budget, Field Notes, Space Form Light, Common Objects, a portfolio.'],
     },
+    jobShots: {
+      mongodb: {
+        cap: 'MongoDB’s docs assistant, built on lg-chat, the chat library I led, and LeafyGreen’s Table, whose rewrite I led. Others have worked on both since I left. Captured in December 2026.',
+        each: [
+          ['MongoDB Assistant, the chat window on MongoDB’s docs site: someone asks what port MongoDB uses by default. The answer says 27017, then lists the ports a shard server and a config server use, with a box below for the next question.', 'MongoDB’s docs assistant, built on lg-chat, the chat library I led. Others have worked on it since I left. Captured in December 2026.'],
+          ['LeafyGreen’s Table in dark mode, with the first row open and three more nested under it. The columns are the date created, the frequency, the cluster type and, at full size, whether encryption is on.', 'LeafyGreen’s Table, whose rewrite I led. Others have worked on it since I left. Captured in December 2026.'],
+        ],
+      },
+    } as Record<string, { cap: string; each: [alt: string, cap: string][] }>,
     photo: 'A photo of me, coming soon',
     sources: (a: string, b: string) => `Figures from Mindlogic’s public releases, as reported on ${a}October 15</a> and ${b}October 22, 2026</a>.`,
     grown: {
@@ -163,6 +172,15 @@ export const UI = {
       oneAsk: '시드니 여행 정보를 찾아 소개 영상과 발표용 PPT까지 만들어 달라는 요청 하나가 웹 검색, 영상 생성, PPT 생성으로 나뉘어 모두 끝난 화면.',
       decks: ['프레젠테이션 에이전트 샘플이에요. 모두 대화 한 번으로 만든 슬라이드예요.', '여러 스타일의 슬라이드: 여행 예산, Field Notes, Space Form Light, Common Objects, 포트폴리오.'],
     },
+    jobShots: {
+      mongodb: {
+        cap: '제가 이끈 채팅 라이브러리 lg-chat으로 만든 MongoDB 문서 어시스턴트, 그리고 제가 개편을 이끈 LeafyGreen 테이블이에요. 퇴사한 뒤에는 다른 분들이 이어서 개발했어요. 2026년 12월 화면이에요.',
+        each: [
+          ['MongoDB 문서 사이트의 채팅 창 MongoDB Assistant. 기본 포트가 뭐냐는 질문에 27017이라고 답하고, 샤드 서버와 설정 서버가 쓰는 포트도 알려 줘요. 그 아래에 다음 질문을 쓰는 칸이 있어요.', '제가 이끈 채팅 라이브러리 lg-chat으로 만든 MongoDB 문서 어시스턴트예요. 퇴사한 뒤에는 다른 분들이 이어서 개발했어요. 2026년 12월 화면이에요.'],
+          ['다크 모드로 본 LeafyGreen 테이블. 맨 위 행을 펼쳐서 그 아래 딸린 행 세 개가 보여요. 열은 생성일, 주기, 클러스터 종류이고, 크게 보면 암호화 여부도 있어요.', '제가 개편을 이끈 LeafyGreen 테이블이에요. 퇴사한 뒤에는 다른 분들이 이어서 개발했어요. 2026년 12월 화면이에요.'],
+        ],
+      },
+    } as Record<string, { cap: string; each: [alt: string, cap: string][] }>,
     photo: '사진은 곧 올릴게요',
     sources: (a: string, b: string) => `수치는 마인드로직 공개 자료 기준이에요. 2026년 ${a}10월 15일</a>과 ${b}10월 22일</a> 기사에서 볼 수 있어요.`,
     grown: {

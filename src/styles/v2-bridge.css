@@ -215,6 +215,13 @@ header.wrap{ position:relative; z-index:2; }
 .about-body .col-body > p + p{ margin-top:var(--gap-in); }
 .about-body .col-body > * + .cv{ margin-top:var(--gap-group); }   /* first in its block, the list starts level with its heading */
 .cv .what{ text-wrap:balance; }
+/* the work itself, where anyone can see it: two captures of one height, whatever their shapes (--pair: each width / height, in fr). Under
+   1320 there's no room for both to be read, so they stack, neither drawn bigger than it was on its own screen (--w) */
+.cv .pair{ grid-column:1 / -1; margin:var(--gap-in) 0 0; display:grid; grid-template-columns:var(--pair); gap:var(--gap-in) var(--gutter); }
+.cv .pair figcaption{ grid-column:1 / -1; margin-top:0; text-wrap:pretty; }
+.cv > li:has(.pair) + li{ margin-top:var(--gap-group); }
+@media (max-width:1319px){ .cv .pair{ grid-template-columns:minmax(0, 1fr); } .cv .pair .figbox{ max-width:var(--w); } }
+@media (max-width:767px){ .cv .pair .figbox{ max-width:min(var(--w), 480px); } }   /* the table's phone cut is 480 wide */
 
 /* ---- 3e. 404 ---- */
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; }

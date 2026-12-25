@@ -61,6 +61,9 @@ assembled from those two files; never edit a token there by hand, change the des
    it does. The caption says when they were captured and which ones are a help page or a guide. The line under a crop says only what the crop shows. Nothing is redrawn. It never opens a piece.
 16. **A day is drawn to scale** (`.day`, 2026-12-25): one gray bar from the first time to the last, ink where the source gives a time, and that time in the label.
    Only times the piece or its source gives; across from a 680px figure up, down below it.
+17. **Earlier work is shown as it runs today** (`.pair`, About, 2026-12-25): captures of the public product or its public docs, at most two for a job, one height,
+   each opening at full size. Only work Sean's own record covers (`src/data/resume.ts`), and only where the public code shows it's still that work. The caption
+   says what each one is, what Sean did on it, that others have carried it on, and the month it was captured; in the viewer each picture has its own. A job with nothing public has no picture.
 
 ## The rail
 

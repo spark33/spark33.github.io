@@ -1192,6 +1192,34 @@ if (run('model')) { phase = 'model';
   }
 }
 
+// ── earlier work, shown as it runs today (2026-12-25): MongoDB's two captures on About, big enough to read, level beside each other or
+// stacked, each opening whole; no picture for a job without public work, and nothing in the caption the resume doesn't say
+if (run('jobs')) { phase = 'jobs';
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1320, 900, false], [1319, 900, false], [1024, 768, false], [768, 1024, true], [600, 900, true], [390, 844, true], [320, 640, true]]) {
+    const p = await mk({ w, h, mobile }), tag = `jobs ${w} ${L || '/en'}`; await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
+    const m = await p.evaluate(async () => { await document.fonts.ready; const li = [...document.querySelectorAll('.cv > li')], f = li[1].querySelector('.pair'), box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
+      const im = [...f.querySelectorAll('img')], lazy = im.every((i) => i.loading === 'lazy'); for (const i of im) { i.loading = 'eager'; await i.decode().catch(() => 0); }
+      return { lazy, org: li[1].querySelector('.org').textContent, figs: li.map((x) => x.querySelectorAll('.pair').length), im: im.map((i) => ({ ...box(i), src: i.currentSrc.split('/').pop(), nat: i.naturalWidth, alt: i.alt, px: +(13 * i.getBoundingClientRect().width / ((innerWidth < 768 && /table/.test(i.src) ? 1438 : +i.getAttribute('width')) / 3)).toFixed(1) })), cap: f.querySelector('figcaption').textContent, C: box(f.querySelector('figcaption')), art: box(li[1].querySelector('.art')), li: box(li[1]), next: box(li[2]).t, over: document.documentElement.scrollWidth - innerWidth }; });
+    const [a, b] = m.im, side = w >= 1320;
+    ok(`${tag}: only MongoDB has pictures, two of them, loaded only when needed, whole or in their phone cut`, m.org.startsWith('MongoDB') && m.figs.join() === '0,1,0,0' && m.im.length === 2 && a.src === 'assistant.webp' && b.src === (w < 768 ? 'table-phone.webp' : 'table.webp') && m.lazy && m.im.every((i) => i.nat > 0) && m.over <= 0, JSON.stringify(m));
+    ok(`${tag}: ${side ? 'one height, side by side, across the column' : 'one above the other'}, inside the column, their text at 8.5px or more, under the links and above the caption`, (side ? Math.abs(a.t - b.t) < 1 && Math.abs(a.h - b.h) < 1.5 && Math.abs(b.r - m.li.r) < 1.5 : b.t >= a.b + 12) && m.im.every((i) => i.px >= (w === 320 ? 7 : 8.5) && i.px <= 14 && i.l >= m.li.l - 1 && i.r <= m.li.r + 1 && i.t > m.art.b) && Math.abs(a.l - m.li.l) < 1 && m.C.t > b.b && m.next >= m.C.b + 40, JSON.stringify(m));
+    if (w === 1440 || w === 390) {
+      ok(`${tag}: the caption names both, says what Sean did and when they were captured; each picture is described in the page's language`, /lg-chat/.test(m.cap) && /LeafyGreen/.test(m.cap) && (L ? /제가 이끈 .*lg-chat.*개편을 이끈 .*다른 분들이/ : /lg-chat, the chat library I led.*whose rewrite I led.*Others have/).test(m.cap) && /2026/.test(m.cap) && m.im.every((i) => i.alt.length > 60 && /[가-힣]/.test(i.alt) === !!L), m.cap);
+      for (const i of [0, 1]) {
+        await p.evaluate((i) => document.querySelectorAll('.pair a.zoom')[i].scrollIntoView({ block: 'center', behavior: 'instant' }), i); await sleep(150);
+        await p.evaluate((i) => document.querySelectorAll('.pair a.zoom')[i].click(), i); await sleep(700);
+        const z = await p.evaluate(() => { const d = document.querySelector('dialog.viewer[open]'), i = d?.querySelector('img'); return { open: !!d, cap: d?.querySelector('.vcap').textContent, name: d?.getAttribute('aria-label'), src: i?.currentSrc.split('/').pop(), w: i?.getBoundingClientRect().width }; });
+        ok(`${tag}: picture ${i + 1} opens whole, no smaller than on the page, with its own caption`, z.open && z.name === z.cap && /lg-chat/.test(z.cap) === (i === 0) && /LeafyGreen/.test(z.cap) === (i === 1) && z.src === ['assistant.webp', 'table.webp'][i] && z.w >= m.im[i].w - 1, JSON.stringify(z));
+        await p.keyboard.press('Escape'); await sleep(450);
+        ok(`${tag}: Esc closes it and the focus is back on picture ${i + 1}`, await p.evaluate((i) => !document.querySelector('dialog.viewer[open]') && document.activeElement === document.querySelectorAll('.pair a.zoom')[i], i));
+      }
+    }
+    await p.close();
+  }
+  const p = await mk(); await p.goto(B + '/resume/', { waitUntil: 'networkidle0' }); const r = await p.evaluate(() => document.querySelector('main').textContent);
+  ok('jobs: the resume says the same: lg-chat in the docs chatbot, and the Table rewrite', /lg-chat[^.]*library\.[^.]*docs AI chatbot/.test(r) && /led the Table rewrite/.test(r)); await p.close();
+}
+
 // ── the colors a piece is about (2026-12-25): one strip with no gaps, each with its name and the hex it's painted in; and the send
 // arrow on coral, whose ratios are the ones its own two colors give
 if (run('paints')) { phase = 'paints';
