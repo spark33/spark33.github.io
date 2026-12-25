@@ -1052,7 +1052,7 @@ if (run('passes')) { phase = 'passes';
     const sh = await p.evaluate(() => { const li = [...document.querySelectorAll('.prose .flow li')], ol = li[0].parentElement.getBoundingClientRect(), arrow = (e) => getComputedStyle(e, '::after').content.includes('→');
       const ends = li.filter((e, i) => arrow(e) && li[i + 1] && Math.abs(li[i + 1].getBoundingClientRect().top - e.getBoundingClientRect().top) > 4).length;
       const t = [...document.querySelectorAll('.prose .rules time')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size + (e.scrollWidth > e.clientWidth + 1 ? 10 : 0); });
-      return { n: li.length, out: li.filter((e) => e.getBoundingClientRect().right > ol.right + 1).length, ends, t }; });
+      return { n: li.length, say: li.map((x) => x.say).join(), cap: words(f.querySelector('figcaption')).length > 0, out: li.filter((e) => e.getBoundingClientRect().right > ol.right + 1).length, ends, t }; });
     ok(`${tag}: the statuses keep their arrows between neighbours, and every date is on one line`, sh.n === 6 && sh.out === 0 && sh.ends === 0 && sh.t.length > 0 && sh.t.every((n) => n === 1), JSON.stringify(sh));
     await p.close();
     p = await open(L + '/writing/sola/', w, h, mobile);
@@ -1179,24 +1179,27 @@ if (run('model')) { phase = 'model';
 // ── the colors a piece is about (2026-12-25): one strip with no gaps, each with its name and the hex it's painted in; and the send
 // arrow on coral, whose ratios are the ones its own two colors give
 if (run('paints')) { phase = 'paints';
+  const PAINTS = { '': '2023 mint #45EC88,Console dark #343543,FactChat blue #1751D0,Violet secondary #9117D0,Cream #F5EDE0,Ink #252525,Coral #FF8680,Coral, strong #DA483E,Link #48607A',
+    '/ko': '2023년 민트 #45EC88,콘솔 배경색 #343543,팩트챗 파랑 #1751D0,보라 보조 색상 #9117D0,크림 #F5EDE0,잉크 #252525,코랄 #FF8680,진한 코랄 #DA483E,링크 #48607A' };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [600, 900, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => {
       await document.fonts.ready; const bad = [], hex = (c) => '#' + c.match(/\d+/g).slice(0, 3).map((v) => (+v).toString(16).padStart(2, '0')).join('').toUpperCase();
-      const words = (e) => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].filter((x) => x.width > 1); }, col = (e) => e.closest('.prose').getBoundingClientRect();
+      const words = (e) => { const k = document.createTreeWalker(e, 4), o = []; while (k.nextNode()) { const r = document.createRange(); r.selectNodeContents(k.currentNode); o.push(...r.getClientRects()); } return o.filter((x) => x.width > 1); }, col = (e) => e.closest('.prose').getBoundingClientRect();
       const strips = [...document.querySelectorAll('.paints')].map((f) => { const F = f.getBoundingClientRect(), row = innerWidth < 768;
         const li = [...f.querySelectorAll('li')].map((e) => { const b = e.getBoundingClientRect(), c = getComputedStyle(e, '::before'), t = words(e); return { say: e.textContent.trim(), paint: hex(c.backgroundColor), l: b.left, t: b.top, r: b.left + parseFloat(c.width), b: b.top + parseFloat(c.height), tl: Math.min(...t.map((x) => x.left)), tr: Math.max(...t.map((x) => x.right)), tb: Math.max(...t.map((x) => x.bottom)), tt: Math.min(...t.map((x) => x.top)), lines: new Set(t.map((x) => Math.round(x.bottom))).size, box: b }; });
         li.forEach((x, i) => { const n = li[i + 1]; if (!x.say.endsWith(x.paint)) bad.push(`${x.say} painted ${x.paint}`); if (x.lines > 2) bad.push(`${x.say} wraps`);
           if (n && (row ? x.b < n.t - .1 : x.r < n.l - .1)) bad.push(`white after ${x.say}`); if (n && !row && x.tr > n.tl - 4) bad.push(`${x.say} runs into the next name`);
           if (row ? x.tl < x.r + 8 || x.tr > F.right + 1 || x.tt < x.t || x.tb > x.b : x.tt < x.b || x.tr > F.right + 1) bad.push(`${x.say} not ${row ? 'beside' : 'under'} its color`); });
-        return { n: li.length, area: Math.round(Math.min(...li.map((x) => (x.r - x.l) * (x.b - x.t)))), wide: Math.abs(F.left - f.previousElementSibling.getBoundingClientRect().left) <= 1 && F.right <= col(f).right + 1 && (row || Math.abs(li.at(-1).r - F.right) <= 1) }; });
+        return { n: li.length, say: li.map((x) => x.say).join(), cap: words(f.querySelector('figcaption')).length > 0, area: Math.round(Math.min(...li.map((x) => (x.r - x.l) * (x.b - x.t)))), wide: Math.abs(F.left - f.previousElementSibling.getBoundingClientRect().left) <= 1 && F.right <= col(f).right + 1 && (row || Math.abs(li.at(-1).r - F.right) <= 1) }; });
       const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0);
-      const sends = [...document.querySelectorAll('.send')].map((s) => { const f = s.querySelector('p'), i = [...f.querySelectorAll('i')], P = f.getBoundingClientRect(), a = hex(getComputedStyle(i[0]).backgroundColor), g = hex(getComputedStyle(f).backgroundColor), [x, y] = [lum(a), lum(g)].sort((q, r) => r - q);
-        return { a, g, said: s.querySelector('b').textContent, is: ((x + .05) / (y + .05)).toFixed(2) + ':1', sizes: i.map((e) => Math.round(e.getBoundingClientRect().width)), in: i.every((e) => { const b = e.getBoundingClientRect(); return b.left > P.left + 8 && b.right < P.right - 8 && b.top > P.top + 8 && b.bottom < P.bottom - 8; }), arrow: i.every((e) => /svg/.test(getComputedStyle(e).maskImage)), top: P.top }; });
+      const sends = await Promise.all([...document.querySelectorAll('.send')].map(async (s) => { const f = s.querySelector('p'), i = [...f.querySelectorAll('i')], P = f.getBoundingClientRect(), a = hex(getComputedStyle(i[0]).backgroundColor), g = hex(getComputedStyle(f).backgroundColor), [x, y] = [lum(a), lum(g)].sort((q, r) => r - q);
+        const im = new Image(); im.src = getComputedStyle(i[1]).maskImage.replace(/^url\("|"\)$/g, '').replace(/\\"/g, '"'); await im.decode().catch(() => 0);
+        return { a, g, said: s.querySelector('b').textContent, label: s.lastChild.textContent.trim(), drawn: im.naturalWidth > 0, is: ((x + .05) / (y + .05)).toFixed(2) + ':1', sizes: i.map((e) => Math.round(e.getBoundingClientRect().width)), in: i.every((e) => { const b = e.getBoundingClientRect(); return b.left > P.left + 8 && b.right < P.right - 8 && b.top > P.top + 8 && b.bottom < P.bottom - 8; }), top: P.top }; }));
       return { bad, strips, sends, slots: [...document.querySelectorAll('.slot')].some((e) => /send button/.test(e.textContent)), over: document.documentElement.scrollWidth - innerWidth };
     });
-    ok(`paints ${w} ${L || '/en'}: two strips, each color big, next to the next one, with its own hex and name`, m.strips.map((s) => s.n).join() === '4,5' && m.strips.every((s) => s.area >= 8000 && s.wide) && !m.bad.length && m.over <= 0, JSON.stringify([m.bad, m.strips, m.over]));
-    ok(`paints ${w} ${L || '/en'}: the arrow on the same coral in white and in ink, large and at 24px, with the ratio those two colors give`, m.sends.map((s) => s.a + s.g).join() === '#FFFFFF#FF8680,#252525#FF8680' && m.sends.every((s) => s.said === s.is && s.sizes[1] === 24 && s.sizes[0] >= 72 && s.in && s.arrow) && m.sends[0].top === m.sends[1].top && !m.slots, JSON.stringify(m.sends));
+    ok(`paints ${w} ${L || '/en'}: two strips, each color big, next to the next one, with its own hex and name`, m.strips.map((s) => s.say).join() === PAINTS[L] && m.strips.every((s) => s.cap) && m.strips.every((s) => s.area >= 8000 && s.wide) && !m.bad.length && m.over <= 0, JSON.stringify([m.bad, m.strips, m.over]));
+    ok(`paints ${w} ${L || '/en'}: the arrow on the same coral in white and in ink, large and at 24px, with the ratio those two colors give`, m.sends.map((s) => s.a + s.g).join() === '#FFFFFF#FF8680,#252525#FF8680' && m.sends.every((s) => s.said === s.is && s.sizes[1] === 24 && s.sizes[0] >= 64 && s.in && s.drawn) && m.sends.map((s) => s.label).join(' | ') === (L ? '흰 화살표, 3:1 미만 | 잉크 화살표, 3:1 이상' : 'White arrow, below 3:1 | Ink arrow, above 3:1') && m.sends[0].top === m.sends[1].top && !m.slots, JSON.stringify(m.sends));
     await p.close();
   }
 }

@@ -29,9 +29,9 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 2025년 8월에는 팩트챗의 컴포넌트를 logician-ui라는 별도 라이브러리로 떼어 냈다. 마인드로직의 다른 제품도 쓸 수 있게 하려는 것이었다.[^1] 12월에는 Claude와 함께 새 팔레트를 만들었다. 골든 레이쇼(Golden Ratio) 팔레트다. 보라색 보조 색상을 포함한 색조 다섯 가지와 16단계 차가운 슬레이트가 있었고 모든 조합이 WCAG AA를 통과했다.[^2] 4월 회고에서 팀은 이제야 팩트챗이 일관돼 보인다고 했다.
 
 <figure class="paints">
-<ul>
+<ul role="list">
 <li style="--c:#45EC88"><b>2023년 민트</b> #45EC88</li>
-<li style="--c:#343543"><b>콘솔 어두운 배경</b> #343543</li>
+<li style="--c:#343543"><b>콘솔 배경색</b> #343543</li>
 <li style="--c:#1751D0"><b>팩트챗 파랑</b> #1751D0</li>
 <li style="--c:#9117D0"><b>보라 보조 색상</b> #9117D0</li>
 </ul>
@@ -70,7 +70,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 10월 브랜드 가이드가 이걸 정리했는데 9월에 우리가 간 것보다 더 나갔다. 따뜻한 크림색과 검은색만 쓰고 앱 화면에는 청록도 민트도 그라데이션도 쓰지 않는다. 코랄은 두 단계이고 링크는 차분한 파란색이다.
 
 <figure class="paints">
-<ul>
+<ul role="list">
 <li style="--c:#F5EDE0"><b>크림</b> #F5EDE0</li>
 <li style="--c:#252525"><b>잉크</b> #252525</li>
 <li style="--c:#FF8680"><b>코랄</b> #FF8680</li>
@@ -84,8 +84,8 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 <figure class="sends" style="--c:#FF8680">
 <div class="send" style="--a:#FFFFFF"><p aria-hidden="true"><i></i><i></i></p><b>2.34:1</b> 흰 화살표, 3:1 미만</div>
-<div class="send" style="--a:#252525"><p aria-hidden="true"><i></i><i></i></p><b>6.55:1</b> 잉크색 화살표, 3:1 이상</div>
-<figcaption>베이즈 코랄 위에 놓은 전송 화살표. 크게, 그리고 24px로. WCAG는 아이콘에 3:1을 요구한다.</figcaption>
+<div class="send" style="--a:#252525"><p aria-hidden="true"><i></i><i></i></p><b>6.55:1</b> 잉크 화살표, 3:1 이상</div>
+<figcaption>베이즈 코랄 위에 흰색과 잉크색 화살표를 크게, 그리고 24px로 놓았다. 비교하려고 그린 그림이고 캡처가 아니다.</figcaption>
 </figure>
 
 <figure>

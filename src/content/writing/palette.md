@@ -34,7 +34,7 @@ The mint didn't last. In mid-2024 I reorganized the console's components the way
 In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette with Claude, the Golden Ratio palette: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2] At our April retro, the team said FactChat finally felt consistent.
 
 <figure class="paints">
-<ul>
+<ul role="list">
 <li style="--c:#45EC88"><b>2023 mint</b> #45EC88</li>
 <li style="--c:#343543"><b>Console dark</b> #343543</li>
 <li style="--c:#1751D0"><b>FactChat blue</b> #1751D0</li>
@@ -75,7 +75,7 @@ What says "look here first" without blue? We tried coral as the primary color on
 The October brand guide settled it and went further than we had in September: warm cream and black only, with no teal, mint or gradients on app screens. Coral comes in two steps, and links are a muted blue.
 
 <figure class="paints">
-<ul>
+<ul role="list">
 <li style="--c:#F5EDE0"><b>Cream</b> #F5EDE0</li>
 <li style="--c:#252525"><b>Ink</b> #252525</li>
 <li style="--c:#FF8680"><b>Coral</b> #FF8680</li>
@@ -90,7 +90,7 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 <figure class="sends" style="--c:#FF8680">
 <div class="send" style="--a:#FFFFFF"><p aria-hidden="true"><i></i><i></i></p><b>2.34:1</b> White arrow, below 3:1</div>
 <div class="send" style="--a:#252525"><p aria-hidden="true"><i></i><i></i></p><b>6.55:1</b> Ink arrow, above 3:1</div>
-<figcaption>The send arrow on Baze’s coral, large and at 24px. WCAG asks 3:1 of icons.</figcaption>
+<figcaption>An arrow in white and in ink on Baze’s coral, large and at 24px. Drawn to compare, not a screenshot.</figcaption>
 </figure>
 
 <figure>
