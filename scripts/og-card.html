@@ -1,0 +1,53 @@
+<!doctype html><html lang="{{lang}}"><head><meta charset="utf-8">
+<!-- The share card (1200×630), one template for every page: whose site it is, what the page is called, and under that the
+     work itself on the site's blue field, big enough to make out in a chat preview. scripts/og.mjs fills it in and screenshots it.
+     A page with nothing to show yet (a draft) is .plain: its dek, and a strip of the blue. -->
+<style>{{fonts}}
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#fff;color:#111;font-family:"Host Grotesk","Pretendard Variable",sans-serif;position:relative;padding:44px 64px 0;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;justify-content:space-between;font-size:26px;line-height:32px}
+.me{display:flex;align-items:center;gap:12px;font-weight:600}
+.me svg{width:28px;height:28px}.me circle{fill:none;stroke:currentColor;stroke-width:1.25}.me path{fill:currentColor}
+h1{font-weight:600;font-size:60px;line-height:1.08;letter-spacing:-.025em;margin-top:22px;text-wrap:balance}
+p.dek{font-size:32px;line-height:1.35;color:#5C5C66;margin-top:8px;text-wrap:pretty}
+body:not(.plain) p.dek{white-space:nowrap;width:max-content}
+:lang(ko){word-break:keep-all}
+:lang(ko) h1{letter-spacing:-.015em;line-height:1.2;margin-top:18px}
+.field{position:absolute;left:0;right:0;top:256px;bottom:0;background:#0078BF;color:#fff;overflow:hidden}
+.plain h1{font-size:76px;margin-top:72px}.plain p.dek{font-size:34px;margin-top:24px;max-width:1000px}.plain .field{top:526px}
+:lang(ko) .plain p.dek{line-height:1.5}
+
+/* a real screen: a cut of it at a size where it can be read, standing on the bottom edge */
+.shot{position:absolute;left:64px;right:64px;top:40px;bottom:0;border-radius:12px 12px 0 0;background-repeat:no-repeat;background-color:#fff}
+.full{position:absolute;inset:0;background-size:cover;background-position:center}
+/* the color piece: its colors, in the order it tells them */
+.paints{display:flex;height:100%}.paints i{flex:1}
+/* the data model: the piece's own drawing, close on User, Play and Track */
+.model svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.model .lines path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.model .lines .inferred{stroke-dasharray:5 6}
+.model .nouns rect{fill:#fff}
+.model .nouns text{font-weight:600;font-size:20px;fill:#111;text-anchor:middle}
+.model .verbs rect{fill:#0078BF}
+.model .verbs text{font-family:"Shantell Sans","IMHyemin",sans-serif;font-size:24px;fill:#fff;text-anchor:middle}
+.model .ring{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+/* the redesign piece: two 900px screens to scale, and how far down each one's calendar starts */
+.screens{position:absolute;inset:40px 64px 0;display:flex;gap:32px}
+.screens div{flex:1;background:#fff;color:#111;border-radius:12px 12px 0 0;overflow:hidden;font-size:28px;font-weight:600}
+.screens b{display:flex;align-items:center;padding:0 24px;font-weight:600;background:#D9ECF8;border-bottom:3px solid #111}
+.screens i{display:block;height:400px;background:linear-gradient(#C9CDD3 0 0) 0 0/100% 0,repeating-linear-gradient(0deg,transparent 0 62px,#C9CDD3 62px 64px),repeating-linear-gradient(90deg,transparent 0 72px,#C9CDD3 72px 74px)}
+/* sola: the one message */
+.msg{position:absolute;left:64px;right:64px;top:40px;background:#fff;color:#111;border-radius:12px;padding:30px 36px 34px;display:flex;gap:40px}
+.msg time{font-size:64px;line-height:1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.msg span{display:block;font-size:26px;font-weight:600;line-height:1.3}.msg q{quotes:none;display:block;font-size:28px;line-height:1.42;margin-top:8px}
+/* the resume: where Sean has worked, set the way the resume sets it */
+.jobs{position:absolute;inset:14px 64px 22px;display:flex;flex-direction:column}
+.jobs div{flex:1;display:grid;grid-template-columns:400px 1fr auto;column-gap:24px;align-items:center;font-size:27px}
+.jobs div+div{border-top:1.5px solid #ffffff80}
+.jobs b{font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+</style></head><body class="{{cls}}">
+<div class="top"><span class="me"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.25"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5a3.6 7.25 0 0 0 0-14.5z"/></svg>{{name}}</span><span>seanpark.page</span></div>
+<h1>{{title}}</h1>{{dek}}
+<div class="field">{{art}}</div>
+</body></html>

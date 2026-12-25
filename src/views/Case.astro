@@ -9,7 +9,7 @@ import BazeMock from '../components/BazeMock.astro';
 import Zoom from '../components/Zoom.astro';
 import { playLink } from '../lib/figures';
 import { LINKS, forLang, isPh } from '../data/site';
-import { caseLd } from '../lib/seo';
+import { caseLd, postOg } from '../lib/seo';
 import { getPosts } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -22,7 +22,8 @@ const lead = BAZE.blurb.split(/(?<=\.)\s/)[0].replace(/·/g, '\u2060·'); // a l
 const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
 const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', t.call, BAZE.call]] as const;
 ---
-<Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}>
+<Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}
+  image={{ url: postOg('baze', lang), alt: `${BAZE.title}: ${lead}` }}>
   <article class="case">
     <section class="wrap grid page-head essay-head" aria-labelledby="claim">
       <h1 class="t-title" id="claim"><span class="rename t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="101">{v.wasNamed}</span></span>{BAZE.title}</h1>

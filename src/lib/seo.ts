@@ -9,12 +9,12 @@ import { UI, loc, type Lang } from '../i18n';
 export const SITE = 'https://seanpark.page';
 export const abs = (path: string) => new URL(path, SITE).href;
 export const OG_IMAGE = { url: abs('/og.png'), width: 1200, height: 630, alt: UI.en.v2.claim };
-/** The site card in a language: /ko/ pages share public/og-ko.png (scripts/og-ko.html, rendered by scripts/og.mjs). */
+/** The site card in a language: /ko/ pages share public/og-ko.png. Every card is made by scripts/og.mjs. */
 export const ogImage = (lang: Lang = 'en') => (lang === 'ko'
   ? { ...OG_IMAGE, url: abs('/og-ko.png'), alt: UI.ko.v2.claim }
   : OG_IMAGE);
-/** Each piece's own share image (public/og/, made by scripts/og.mjs): its title on the site's paper. A piece not
- *  translated yet uses the English card on /ko/ too. */
+/** A page's own share image (public/og/): its title over a picture from it. The pieces by id, the case study as `baze`,
+ *  the resumes as `resume` and `resume-pm`. A piece not translated yet uses the English card on /ko/ too. */
 export const postOg = (id: string, lang: Lang, fallback = false) => abs(`/og/${lang === 'ko' && !fallback ? 'ko/' : ''}${id}.jpg`);
 
 export const ID = { sean: abs('/#sean'), site: abs('/#website'), mindlogic: abs('/#mindlogic'), baze: abs('/#baze') };
@@ -64,7 +64,7 @@ export const homeLd = (posts: Piece[], lang: Lang = 'en') => graph({
 export const caseLd = (lang: Lang = 'en') => graph(baze, {
   '@type': 'Article', '@id': abs(loc('/work/baze/#article', lang)), url: abs(loc('/work/baze/', lang)), mainEntityOfPage: abs(loc('/work/baze/', lang)),
   headline: `Baze: ${UI[lang].caseStudy}`, description: forLang(lang).BAZE.blurb, about: { '@id': ID.baze },
-  author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: ogImage(lang).url, inLanguage: lang,
+  author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: postOg('baze', lang), inLanguage: lang,
 }, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].v2.work, loc('/#work', lang)], ['Baze', loc('/work/baze/', lang)]]));
 
 export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en') => {

@@ -1,21 +1,59 @@
-// Share cards: the site card (public/og.png from scripts/og.html, public/og-ko.png from scripts/og-ko.html) and every
-// piece in both languages (public/og/<slug>.jpg, public/og/ko/<slug>.jpg; scripts/og-post.html with the title, dek and
-// lens), all 1200×630. The templates use the site's own fonts: their {{fonts}} gets the @font-face rules from
-// src/styles/v2.css, and the cards are loaded from a small local server over public/ so /fonts/v2/... resolves. Run it again whenever a
-// title or dek changes, or a piece is added (tests/e2e.mjs fails if a piece has no card). Needs puppeteer-core and
-// Chrome at /usr/bin/google-chrome, so run it on CI (the bot's offload job): node scripts/og.mjs
+// Share cards, all 1200×630 from one template (scripts/og-card.html): the home page (public/og.png, og-ko.png), and in
+// public/og/ (Korean in public/og/ko/) every piece, the Baze case study and the two resumes. The words, the drawing, the
+// colors and the message come from the site's own sources (bundled below), so nothing is typed twice. The fonts are the
+// site's: {{fonts}} gets the @font-face rules from src/styles/v2.css, and a small local server over public/ serves them.
+// Run it again whenever a title, a dek, the home claim, or a resume's line or jobs change, or a piece is added. Each run writes what
+// the cards say to scripts/og-cards.json, and tests/e2e.mjs fails when that no longer matches the site.
+// Needs `npm install` (for esbuild, which Astro brings), puppeteer-core and Chrome at /usr/bin/google-chrome, so run it on
+// CI (the bot's offload job): node scripts/og.mjs
 import puppeteer from 'puppeteer-core';
+import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const fonts = (fs.readFileSync(path.join(root, 'src/styles/v2.css'), 'utf8').match(/@font-face\{[^}]*\}/g) || []).join('\n');
-const fill = (html) => html.replaceAll('{{fonts}}', fonts);
-const tpl = fill(fs.readFileSync(path.join(root, 'scripts/og-post.html'), 'utf8'));
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const out = await build({ stdin: { contents: `export { UI } from './src/i18n'; export { forLang } from './src/data/site'; export { resumeFor } from './src/data/resume'; export { models } from './src/lib/model';`, resolveDir: root, loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' });
+const { UI, forLang, resumeFor, models } = await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'));
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const front = (md) => {
+  const fm = md.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+  const get = (k) => { const v = fm.match(new RegExp(`^${k}:\\s*(.*)$`, 'm'))?.[1]?.trim() ?? ''; return /^["'].*["']$/.test(v) ? v.slice(1, -1) : v; };
+  return { title: get('title'), dek: get('dek') };
+};
+
+// What each card shows. A screen is a cut of the real picture: [file, its width on the card, x, y], in card px.
+const shot = (file, w, x, y) => `<div class="shot" style="background-image:url(${file});background-size:${w}px auto;background-position:${-x}px ${-y}px"></div>`;
+const ART = {
+  home: () => shot('/work/baze/picker.webp', 1800, 345, 0),
+  baze: () => '<div class="full" style="background-image:url(/work/baze/decks.webp)"></div>',
+  'the-sheet': () => shot('/writing/the-sheet/timeline.jpg', 1840, 200, 0),
+  palette: (lang, md) => `<div class="paints">${[...md.matchAll(/<li style="--c:(#[0-9A-F]{6})">/g)].map((m) => `<i style="background:${m[1]}"></i>`).join('')}</div>`,
+  'data-model': (lang) => `<div class="model">${models('<figure class="model"></figure>', lang).match(/<svg class="m-wide"[\s\S]*?<\/svg>/)[0].replace(/viewBox="[^"]*"/, 'viewBox="178 168 700 218" preserveAspectRatio="xMidYMid slice"')}</div>`,
+  'redesign-skill': (lang, md) => `<div class="screens">${[...md.matchAll(/--h:(\d+)px"><span>([^<]+)</g)].map((m) => `<div><b style="height:${m[1] * .8}px">${m[2]}</b><i></i></div>`).join('')}</div>`,
+  sola: (lang) => { const l = forLang(lang).SOLA_DAY.find((x) => x.t === '09:17'); return `<div class="msg"><time>${l.t}</time><div><span>${l.who.split(' · ')[0]}</span><q>${esc(l.m)}</q></div></div>`; },
+  resume: (lang, md, r) => `<div class="jobs">${r.experience.map((j) => `<div><b>${esc(j.org)}</b><span>${esc(j.role.replace(/ \(.*/, ''))}</span><span>${esc(j.when)}</span></div>`).join('')}</div>`,
+};
+
+const cards = [];
+for (const lang of ['en', 'ko']) {
+  const ko = lang === 'ko', dir = ko ? 'public/og/ko/' : 'public/og/', src = ko ? 'src/content/writing-ko/' : 'src/content/writing/';
+  cards.push({ out: ko ? 'public/og-ko.png' : 'public/og.png', lang, title: UI[lang].v2.claim, art: ART.home() });
+  const { BAZE } = forLang(lang);
+  cards.push({ out: dir + 'baze.jpg', lang, title: BAZE.title, dek: BAZE.blurb.split(/(?<=\.)\s/)[0], art: ART.baze() });
+  for (const f of fs.readdirSync(path.join(root, src)).filter((f) => f.endsWith('.md')).sort()) {
+    const slug = f.replace(/\.md$/, ''), md = read(src + f), d = front(md), art = ART[slug]?.(lang, md);
+    cards.push({ out: dir + slug + '.jpg', lang, title: d.title, ...(art ? { art } : { dek: d.dek }) });
+  }
+}
+for (const [v, f] of [['eng', 'resume'], ['pm', 'resume-pm']]) { const r = resumeFor(v); cards.push({ out: `public/og/${f}.jpg`, lang: 'en', title: r.line, says: r.experience.map((j) => `${j.org}, ${j.when}`).join('\n'), art: ART.resume('en', '', r) }); }
+
 // public/ on a local port, plus the card being rendered at /__card
+const fonts = (read('src/styles/v2.css').match(/@font-face\{[^}]*\}/g) || []).join('\n'), tpl = read('scripts/og-card.html');
 let card = '';
-const TYPES = { '.woff2': 'font/woff2', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const TYPES = { '.woff2': 'font/woff2', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (u === '/__card') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(card); }
@@ -23,46 +61,34 @@ const server = http.createServer((req, res) => {
   fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(b); });
 });
 await new Promise((r) => server.listen(0, r));
-const CARD = `http://localhost:${server.address().port}/__card`;
-const show = async (html) => { card = html; await page.goto(CARD, { waitUntil: 'networkidle0', timeout: 60000 }); await page.evaluate(async () => { await document.fonts.ready; }); };
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const front = (file) => {
-  const fm = fs.readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
-  const get = (k) => { const v = fm.match(new RegExp(`^${k}:\\s*(.*)$`, 'm'))?.[1]?.trim() ?? ''; return /^["'].*["']$/.test(v) ? v.slice(1, -1) : v; };
-  return { title: get('title'), dek: get('dek'), lens: get('lens') };
-};
-const LANGS = {
-  en: { dir: 'src/content/writing', out: 'public/og', name: 'Sean Park', tag: (l) => `Writing · ${l}` },
-  ko: { dir: 'src/content/writing-ko', out: 'public/og/ko', name: '박상현', tag: (l) => `글 · ${l}` },
-};
-
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-for (const [lang, L] of Object.entries(LANGS)) {
-  fs.mkdirSync(path.join(root, L.out), { recursive: true });
-  for (const f of fs.readdirSync(path.join(root, L.dir)).filter((f) => f.endsWith('.md'))) {
-    const slug = f.replace(/\.md$/, ''), d = front(path.join(root, L.dir, f));
-    const html = tpl.replaceAll('{{lang}}', lang).replaceAll('{{name}}', L.name).replaceAll('{{title}}', esc(d.title))
-      .replaceAll('{{dek}}', esc(d.dek)).replaceAll('{{tag}}', esc(L.tag(d.lens)));
-    await show(html);
-    await page.evaluate(async () => {
-      // a long title steps down until the title and dek fit above the footer
-      const h = document.querySelector('h1'), dek = document.querySelector('p'), room = document.querySelector('.foot').offsetTop - 28;
-      for (let s = 76; dek.getBoundingClientRect().bottom > room && s > 52; ) h.style.fontSize = (s -= 4) + 'px';
-    });
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const out = path.join(root, L.out, slug + '.jpg');
-    await page.screenshot({ path: out, type: 'jpeg', quality: 88 });
-    console.log(out.replace(root + '/', ''), d.title);
-  }
-}
-// The site cards, EN and KO, from static templates.
-for (const [tplf, out] of [['og.html', 'public/og.png'], ['og-ko.html', 'public/og-ko.png']]) {
-  await show(fill(fs.readFileSync(path.join(root, 'scripts', tplf), 'utf8')));
+let bad = 0;
+page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) { bad++; console.error('missing', r.url()); } });
+for (const c of cards) {
+  const put = { fonts, lang: c.lang, name: UI[c.lang].name, cls: c.art ? '' : 'plain', title: esc(c.title), dek: c.dek ? `<p class="dek">${esc(c.dek)}</p>` : '', art: c.art || '' };
+  card = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => put[k]);
+  await page.goto(`http://localhost:${server.address().port}/__card`, { waitUntil: 'networkidle0', timeout: 60000 });
+  // a long title steps down until it fits above the field in two lines, and a dek beside a picture until it fits on one
+  const fit = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const h = document.querySelector('h1'), last = document.querySelector('p.dek') || h, room = document.querySelector('.field').offsetTop - 24;
+    let s = parseFloat(getComputedStyle(h).fontSize);
+    if (last !== h && !document.body.matches('.plain')) for (let d = 32; d > 24 && last.getBoundingClientRect().right > 1136; ) last.style.fontSize = (d -= 1) + 'px';
+    // a verb the edge would cut goes, with its gap in the line
+    for (const r of document.querySelectorAll('.model .verbs rect')) { const b = r.getBoundingClientRect(); if (b.left < 8 || b.right > 1192 || b.top < 264 || b.bottom > 622) { r.nextElementSibling.remove(); r.remove(); } }
+    while (s > 40 && (last.getBoundingClientRect().bottom > room || h.getBoundingClientRect().height > s * 2.6)) h.style.fontSize = (s -= 2) + 'px';
+    const art = document.querySelector('.msg, .jobs');
+    return { s, ok: last.getBoundingClientRect().bottom <= room && last.getBoundingClientRect().right <= 1137 && document.documentElement.scrollWidth <= 1200 && (!art || art.getBoundingClientRect().bottom <= 610) };
+  });
+  if (!fit.ok) { bad++; console.error('does not fit', c.out); }
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  await page.screenshot({ path: path.join(root, out), type: 'png' });
-  console.log(out);
+  fs.mkdirSync(path.dirname(path.join(root, c.out)), { recursive: true });
+  await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : { type: 'jpeg', quality: 88 }) });
+  console.log(c.out, fit.s, c.title);
 }
+fs.writeFileSync(path.join(root, 'scripts/og-cards.json'), JSON.stringify(Object.fromEntries(cards.map((c) => [c.out.replace('public', ''), [c.title, c.dek, c.says].filter(Boolean).join('\n')])), null, 1) + '\n');
 await browser.close();
 server.close();
+if (bad) process.exit(1);

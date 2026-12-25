@@ -8,11 +8,14 @@
 // Not linked from anywhere on the site yet and noindex (Sean, 2026-12-15).
 import '../styles/resume.css';
 import Analytics from '../components/Analytics.astro';
-import { resumeFor, PDF_NAME, type Version, type Job } from '../data/resume';
+import { abs, postOg } from '../lib/seo';
+import { resumeFor, VERSIONS, PDF_NAME, type Version, type Job } from '../data/resume';
 
 interface Props { v: Version }
 const r = resumeFor(Astro.props.v);
-const title = `${r.name} · Resume`;
+const title = `${r.name} · Resume`, desc = `${r.name}: ${r.line}.`;
+// what the link shows when Sean pastes it into a chat or an email: the line, and where he has worked (scripts/og.mjs)
+const v = Astro.props.v, card = postOg(v === 'pm' ? 'resume-pm' : 'resume', 'en'), cardAlt = `${r.line}. ${r.experience.map((j) => j.org).join(', ')}.`;
 // org, city · role on the left and only the dates on the right: a parser splits the header at the date, so a city
 // on the right would run into the title ("Product & Frontend Lead Seoul") in the extracted text
 const at = (j: Job) => (j.where ? `, ${j.where} · ` : ', ');
@@ -23,9 +26,19 @@ const at = (j: Job) => (j.where ? `, ${j.where} · ` : ', ');
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <meta name="description" content={`${r.name}: ${r.line}.`} />
+  <meta name="description" content={desc} />
   <meta name="robots" content="noindex" />
   <meta name="author" content={r.name} />
+  <meta property="og:site_name" content={r.name} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={abs(VERSIONS[v].path)} />
+  <meta property="og:image" content={card} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={cardAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#ffffff" />
   <Analytics />
