@@ -1,0 +1,23 @@
+PASS /: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS /writing/: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS /writing/the-sheet/: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS /about/: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS /work/baze/: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS / 390: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  147/82 -> 147/82 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /work/baze/ 390: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  70/54 -> 70/54 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /writing/the-sheet/ 390: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  72/163 -> 72/163 CLS=0.0001 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /ko/ 390: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  163/87 -> 163/87 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /ko/about/ 390: slow fonts move the page by one line of the lead at most (CLS < 0.03; known miss)  40/116 -> 40/87 CLS=0.0181
+PASS /ko/writing/the-sheet/ 390: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  80/144 -> 80/144 CLS=0.0001 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /ko/writing/sola/ 390: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  80/87 -> 80/87 CLS=0.0001 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS / 1440: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  138/101 -> 138/101 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /work/baze/ 1440: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  91/67 -> 91/67 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /writing/the-sheet/ 1440: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  107/202 -> 107/202 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /ko/ 1440: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  153/101 -> 153/101 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /ko/about/ 1440: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  60/101 -> 60/101 CLS=0.0000 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /ko/writing/the-sheet/ 1440: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  60/134 -> 60/134 CLS=0.0001 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS /ko/writing/sola/ 1440: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)  60/101 -> 60/101 CLS=0.0001 fonts 0 -> Host Grotesk+Pretendard Variable
+PASS home: tonight's moon is drawn in the nav and named in the footer  {"name":"full moon","d":"M 9 1.75 A 7.25 7.25 0 0 0 9 16.25 A 6.844 7.25 0 0 0 9 1.75 Z","label":"full moon"}
+PASS no JS errors anywhere
+
+21 passing, 0 failing
