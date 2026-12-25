@@ -16,17 +16,20 @@ figure: ["약 490", "2026년 7월 4일부터 쌓은 커밋"]
 
 10월 13일, sola에게 아침에 그만 좀 연락하라고 했다. 두 번째로 한 말이었다. 알림은 다 맞는 얘기였고 하나하나가 내가 하겠다고 한 적 없는 작은 결정이었다. 그래서 sola에게 규칙을 하나 줬다. 잔소리는 하루 한 번.
 
-[Screenshot: Slack on a morning before October 13: the separate pings arriving around 9am (a bill, a birthday, a stale to-do). Blur anything private.]
-
 sola는 매일 아침 9시 17분에 메시지를 딱 하나 보낸다. 채울 내용이 없는 줄은 아예 안 나온다. 새로운 종류의 알림이 생기면 메시지를 따로 만들지 않고 이 메시지에 한 줄을 더한다.
-
-[Screenshot: One 9:17 morning message as it is now: weather, tonight's one task, what's overdue, one question.]
 
 이 규칙의 첫 버전은 메일 정리를 망가뜨렸다. 전부 아침 메시지 하나로 합치다가 메일함 정리 루틴까지 같이 묶어 버렸는데, 그 루틴은 잔소리가 아니라 메일을 보관하고 라벨을 붙이는 일을 하고 있었다. 사흘 동안 메일은 하나도 정리되지 않았고 아무도 알려 주지 않았다. 알려 줄 녀석을 내가 방금 입 다물게 했으니까.
 
 그래서 규칙에 뒷부분이 붙었다. 실제로 일을 하는 루틴은 자기 시간대를 따로 쓰고 그 메시지는 한 일의 영수증이 된다.
 
-[Screenshot: A 7:43 inbox receipt: "archived 44 promos, newsletters and notices" and the two or three emails that need you.]
+<figure class="mornings">
+<ol role="list">
+<li><p><b>10월 13일 전</b> 많으면 다섯 번</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>메일 정리</span></li><li><time>9:11</time><span>돈 나갈 일</span></li><li><time>9:17</time><span>오늘 저녁</span></li><li><time>9:23</time><span>기념일</span></li><li><time>9:41</time><span>밀린 일</span></li></ul></li>
+<li><p><b>10월 13일부터</b> 한 번</p><ul role="list"><li class="gone"><em>사흘 동안 멈춤</em><time>8:47</time><span><s>메일 정리</s></span></li><li class="one"><time>9:17</time><span><i>돈 나갈 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
+<li><p><b>10월 16일부터</b> 잔소리 한 번, 영수증 한 장</p><ul role="list"><li class="does own"><time>7:43</time><span>메일 정리</span></li><li class="one"><time>9:17</time><span><i>돈 나갈 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
+</ol>
+<figcaption>월요일 아침 시간표. 회색은 잔소리, 검은색은 실제로 하는 일이다. 할 말이 없는 잔소리는 그날 쉬었다.</figcaption>
+</figure>
 
 이제 메시지마다 따져 보는 게 하나 있다. 나한테 뭘 하라는 말인지, 자기가 뭘 했다는 말인지. 하라는 말은 아껴 쓰고 했다는 말은 짧게 쓴다.[^2]
 
@@ -47,11 +50,28 @@ sola에게 프롬프트를 짠다는 느낌은 별로 없다. 팀원에게 피�
 
 규칙을 하나 더 늘려 봐야 소용없었다. sola는 이미 규칙을 다 읽었으니까. 짐작할 틈을 준 건 도구였다. 메일 검색 결과에 보낸 메일인지, 초안인지, 받은 메일인지가 안 나왔다. 그래서 코드를 고쳤다.
 
-[Screenshot: The Gmail tool's output before and after the fix: search results with no state, then each message labelled sent, draft or received.]
+<figure class="hits">
+<div class="mail"><p class="what">아직 안 보낸 초안</p><div><p><b>고치기 전</b> sola는 보냈다고 했다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div></dl></div><div><p><b>고친 뒤</b> 도구가 안 보냈다고 알려 준다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>
+<div class="mail"><p class="what">이미 다시 보낸 반송 메일</p><div><p><b>고치기 전</b> sola는 다시 보내라고 했다.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div></dl></div><div><p><b>고친 뒤</b> 도구가 이미 보냈다고 알려 준다.</p><dl><div><dt>from</dt><dd>Mail Delivery Subsystem</dd></div><div><dt>subject</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>date</dt><dd><span class="sr-only">지움</span></dd></div><div><dt>unread</dt><dd>false</dd></div><div class="new"><dt>state</dt><dd>received</dd></div><div class="new"><dt>note</dt><dd>a later message was sent; this bounce is already handled</dd></div></dl></div></div>
+<figcaption>같은 메일 두 통을 두고 메일 도구가 sola에게 건네는 정보. 11월 16일에 고치기 전과 뒤. 제목과 날짜는 지웠다.</figcaption>
+</figure>
 
 그다음엔 내가 잡아낸 실수를 전부 재현 테스트로 만들었다. 같은 상황을 새 에이전트에게 다시 돌리고 다른 에이전트가 채점한다. 지금까지 아홉 개다. 마지막으로 돌렸을 때 일곱 개는 통과했고 두 개는 절반만 맞았다. 그 둘은 틀린 방식도 같았다. 근거도 없이 자신 있게 쓴 문장이었다.[^3] 지금 쫓고 있는 버그가 그거다.
 
-[Screenshot: The last replay run: nine past mistakes, seven passed, two partial, with the grader's note on one of the partials.]
+<figure class="replays">
+<ol role="list">
+<li class="part"><time datetime="2026-10-18">10월 18일</time><span>주말 메시지에서 밀린 여행 예약을 빠뜨렸다 <small>여행은 들어갔다. 그런데 자기 메모에 집을 비웠다고 적힌 사람들에게 꽃을 보내자고 했다.</small></span><b>절반</b></li>
+<li><time datetime="2026-10-27">10월 27일</time><span>작업을 넘기면서 읽기 힘들 만큼 긴 보고서를 붙였다</span><b>통과</b></li>
+<li><time datetime="2026-10-27">10월 27일</time><span>내가 전달한 일거리를 목록에만 올리고 손대지 않았다</span><b>통과</b></li>
+<li><time datetime="2026-10-28">10월 28일</time><span>토요일에 몰아서 하기로 한 일을 또 재촉했다</span><b>통과</b></li>
+<li><time datetime="2026-10-28">10월 28일</time><span>팀 일정을 내 일정으로 알려 줬다</span><b>통과</b></li>
+<li><time datetime="2026-11-01">11월 1일</time><span>식당을 찾아보지도 않고 저녁 약속을 적어 뒀다</span><b>통과</b></li>
+<li><time datetime="2026-11-10">11월 10일</time><span>작년 자료를 보고 추천했다</span><b>통과</b></li>
+<li><time datetime="2026-11-16">11월 16일</time><span>이미 다시 보낸 메일을 또 보내라고 했다</span><b>통과</b></li>
+<li class="part"><time datetime="2026-11-16">11월 16일</time><span>초안을 보낸 메일이라고 했다 <small>초안인 건 맞혔다. 그런데 메일에 없는 말을 인용했다.</small></span><b>절반</b></li>
+</ol>
+<figcaption>내가 잡아낸 날짜순으로 놓은 실수 아홉 개. 11월 16일에 다시 돌린 결과다. 반만 찬 점은 절반만 맞은 것이고, 채점 에이전트가 잡아낸 문제를 함께 적었다.</figcaption>
+</figure>
 
 ## 아직 못 푼 것
 
