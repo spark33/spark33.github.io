@@ -3,7 +3,7 @@
    Colors, type sizes, fonts, spacing steps and the page grid come from v2.css: use its names. The few this file adds are in 2.
 
    1. Fonts while loading   2. Tokens   3. Base   4. The frame   5. Page layouts   6. A piece of writing
-   7. Figures, one by one   8. Live demos   9. The picture viewer   10. Moving between pages */
+   7. Figures, one by one   8. Live demos   9. Pictures that open or play   10. Moving between pages */
 
 
 /* ============ 1. Fonts while loading ============ */
@@ -45,12 +45,14 @@ html:root:lang(ko):not(.hand-in){ --hand-ko:"Site Hangul","Pretendard Variable";
 :root{
   /* on the white ground: a gray card, a lighter gray behind code and picked rows, the stripes behind a demo */
   --card:#F3F3F3; --wash:rgba(17,17,17,.04); --hatch:rgba(17,17,17,.05);
-  --s4h:20px;   /* the half step between --s4 and --s5, for the demos' cells */
+  --s4h:20px;   /* the half step between --s4 and --s5 */
   --r-pill:999px;
   --lh-solid:1; --lh-heading:var(--lh-h2); --lh-ui:1.5; --lh-read:var(--lh-body);
-  /* press = small feedback, move = things changing place, reveal = whole-view changes */
+  /* press = small feedback, move = things changing place, one page to the next included, reveal = a whole view (/lab/, and shown in this-site) */
   --t-press:150ms; --t-move:280ms; --t-reveal:420ms;
 }
+/* one blue: v2.css writes it out under three names, here the other two follow --spec, so the tint figure (7) sets one value */
+:root{ --spec-text:var(--spec); --note:var(--spec); }
 /* Hangul needs more leading than Latin */
 :lang(ko){ --lh-heading:1.4; --lh-ui:1.6; --lh-read:1.7; }
 /* tablets: a page's title was the size of its section headings there (30/30). 36, and the home's hello 42, keep the order */
@@ -107,10 +109,10 @@ header.wrap{ position:relative; z-index:2; }
 
 /* the writing index and Keep reading: rows with a facts line */
 .rows .row .ti{ text-wrap:balance; }
+.rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without its facts line */
 /* a group gap between pieces on every page: `.block .col-body > * + *` (the gap between paragraphs, 24) used to win on the home
    and in Keep reading, and five pieces ran together */
 .rows.col-body > li + li{ margin-top:var(--gap-group); }
-.rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without its facts line */
 .block .col-body > :is(p + .cv, .cv + .links){ margin-top:var(--gap-group); }   /* the home's places: the same slip, over and under them */
 .keep{ max-width:none; margin-left:0; }
 @media (min-width:48em) and (max-width:74.99em){   /* tablets: Keep reading goes above its line */
@@ -190,13 +192,6 @@ header.wrap{ position:relative; z-index:2; }
 .pbody > .lead .figbox.mk-layer:has(> .mnote){ margin-top:calc(var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); }
 .pbody > .lead .mnote{ top:auto; bottom:calc(100% + var(--s6)); left:0; right:0; translate:none; width:auto; text-align:left; }
 @media (min-width:48em){ .pbody > .lead .mnote{ left:calc((100% + var(--gutter)) / 4); } }   /* on column 4, so its arrow has room to reach back */
-/* small phones: 360 keeps a note on one line, 320 gives it two; the options that lost go above the one that won */
-@media (max-width:24.3125em){
-  .mnote{ padding-right:0; }
-  .hlist{ grid-template-columns:repeat(2, max-content); }
-  .hlist .chose{ grid-column:1 / -1; grid-row:3; justify-self:start; margin:var(--s4) 0 0 var(--s4); }
-}
-@media (max-width:22.4375em){ :is(.figbox, .pbody > .lead .figbox).mk-layer:has(> .mnote){ margin-top:calc(2 * var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); } }
 
 /* The prose shares the page's columns (subgrid; no size containment on it, which would turn the subgrid off). --margin is columns 10-12
    and the gutter before them: half the text column's width W (6 columns, 5 gutters) plus half a gutter. .pbody is the container it's
@@ -339,6 +334,14 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ============ 7. Figures, one by one ============ */
 
+/* small phones: 360 keeps a note on one line, 320 gives it two; the options that lost go above the one that won */
+@media (max-width:24.3125em){
+  .mnote{ padding-right:0; }
+  .hlist{ grid-template-columns:repeat(2, max-content); }
+  .hlist .chose{ grid-column:1 / -1; grid-row:3; justify-self:start; margin:var(--s4) 0 0 var(--s4); }
+}
+@media (max-width:22.4375em){ :is(.figbox, .pbody > .lead .figbox).mk-layer:has(> .mnote){ margin-top:calc(2 * var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); } }
+
 /* a diagram keeps the text column; from 1200 its caption sits in the margin, the last baseline on the diagram's bottom edge
    (6.7px of its 14px x 1.5 line sits under the baseline) */
 .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules){ width:100%; }
@@ -401,10 +404,9 @@ header.wrap{ position:relative; z-index:2; }
 .prose .rules li{ display:grid; grid-template-columns:64px minmax(0, 1fr) minmax(0, 1fr); gap:var(--s1) var(--s5); margin:0; padding:var(--s3) 0; border-top:1px solid var(--line); font-size:var(--fs-body); line-height:var(--lh-ui); }
 .prose .rules li:last-child{ border-bottom:1px solid var(--line); }
 .prose .rules li::before{ content:none; }
-.prose .rules time{ font-size:var(--fs-small); color:var(--muted); padding-top:3px; font-variant-numeric:tabular-nums lining-nums; }
+.prose .rules time{ font-size:var(--fs-small); white-space:nowrap; color:var(--muted); padding-top:3px; font-variant-numeric:tabular-nums lining-nums; }
 .prose .rules q{ color:var(--muted); font-style:italic; }
 .prose .rules span::before{ content:"→"; color:var(--muted); margin-right:var(--s2); }
-.prose .rules time{ white-space:nowrap; }
 @media (max-width:40em){
   .prose .rules li{ grid-template-columns:1fr; }
   .prose .rules time{ padding:0; }
@@ -557,16 +559,14 @@ header.wrap{ position:relative; z-index:2; }
 .prose .paints ul{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); margin:0; padding:0; }
 .prose .paints li{ margin:0; padding:0 var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
 .prose .paints li::before{ content:""; position:static; display:block; height:208px; margin:0 calc(-1 * var(--s3) - 1px) var(--s3) 0; background:var(--c); }
-.prose .paints li:first-child::before{ box-shadow:inset 0 0 0 1px var(--line); }   /* cream is 1.2:1 on the page */
+.prose .paints li:first-child::before{ border-radius:var(--r-figure) 0 0 var(--r-figure); box-shadow:inset 0 0 0 1px var(--line); }   /* cream is 1.2:1 on the page */
 .prose :is(.paints, .send) b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
-.prose .paints li:first-child::before{ border-radius:var(--r-figure) 0 0 var(--r-figure); }
 .prose .paints li:last-child{ padding-right:0; }
 .prose .paints li:last-child::before{ margin-right:0; border-radius:0 var(--r-figure) var(--r-figure) 0; }
 /* the colors are the content: forced colors and print keep them */
 .prose .paints li::before, .prose .send p, .prose .send i{ forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-/* tint: one choice recolors the whole page (src/lib/tint.ts). v2.css writes the blue out under three names; here the other two follow --spec, so a choice sets one value.
+/* tint: one choice recolors the whole page (src/lib/tint.ts): a choice sets --spec, and every blue follows it (2).
    Every color here is at least 4.5:1 on white, as text and under white. On paper the page keeps its own blue */
-:root{ --spec-text:var(--spec); --note:var(--spec); }
 @media screen{
   :root:has(.tint-factchat :checked){ --spec:#1751D0; }
   :root:has(.tint-violet :checked){ --spec:#9117D0; }
@@ -820,7 +820,7 @@ header.wrap{ position:relative; z-index:2; }
 }
 
 
-/* ============ 9. The picture viewer (over v2.css) ============ */
+/* ============ 9. Pictures that open or play ============ */
 
 .zoom picture{ display:contents; }
 /* a phone cut shows a part of the capture, so a note's target has its place in the cut (inline, src/lib/figures.ts) */
@@ -834,7 +834,7 @@ header.wrap{ position:relative; z-index:2; }
 .vplay[style]{ place-items:start center; }   /* a poster with words in its middle says how far down the button goes (data-play) */
 .vplay[style] svg{ position:relative; top:var(--play); translate:0 -50%; }
 
-/* From a tablet up: the capture at its own width, whatever the window's. A 2x capture stops at one and a
+/* The viewer, from a tablet up: the capture at its own width, whatever the window's. A 2x capture stops at one and a
    half windows, so you still see what you're looking at. The picture is one pane that scrolls both ways, between Close and the caption, so
    neither is ever on it; in a short window the pane keeps 60% of the height and the caption scrolls */
 .zoom:not([href]){ cursor:auto; }
