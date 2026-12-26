@@ -67,3 +67,10 @@ export const playable = (html: string, play: string) => html.replace(/<video\b((
   const src = attr(all, 'src'), bare = attrs.replace(/ controls(="[^"]*")?(?=\s|$)/, ''), rest = bare.replace(/ data-play="[^"]*"/, '');
   return src && bare !== attrs ? `<div class="figbox"><video${rest} aria-hidden="true" tabindex="-1">${inner}</video>${playLink(src, play + (attr(all, 'aria-label') || ''), attr(all, 'data-play'))}</div>` : all;
 });
+
+// The CRRUD grid (data-model) is laid out with CSS grid on a phone, and a table whose display changes stops being one for some screen
+// readers. So its roles are written out: the Markdown keeps a plain <table>, and every part of it says what it is
+const ROLE: Record<string, string> = { table: 'table', thead: 'rowgroup', tbody: 'rowgroup', tr: 'row', td: 'cell' };
+export const tables = (html: string) => html.replace(/<table>[\s\S]*?<\/table>/g, (t) => t
+  .replace(/<(table|thead|tbody|tr|td)(?=[ >])/g, (m, k) => `${m} role="${ROLE[k]}"`)
+  .replace(/<th\b[^>]*>/g, (m) => m.replace('<th', `<th role="${/scope="row"/.test(m) ? 'rowheader' : 'columnheader'}"`).replace(/colspan="(\d+)"/, '$& aria-colspan="$1"')));

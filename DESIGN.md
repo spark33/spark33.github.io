@@ -17,7 +17,7 @@ assembled from those two files; never edit a token there by hand, change the des
    reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand). No mono in v2.
 3. **Grid:** 12 columns, 64px margins (48 under 1200, 20 and 4 columns on phones), 24px gutter. Three text edges only:
    column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
-   From 768 to 1199 a piece's section headings go above their text, still on column 1: beside it they'd break over up to six lines.
+   From 768 to 1199 section headings, in a piece, on About and in the case study, go above their text, still on column 1: beside it they'd break over up to six lines.
    From 768 to 1023 the glance card has its own row, so a lead takes columns 4-12. The case study's facts, a few words each, go in two columns there.
 4. **The hand:** a mark or note shows a decision, a change, a rejected option or Sean's aside, and repeats what the page already
    says. Never decoration, never a note about the site itself. At most one marker moment and two hand moments per screen. Notes are
@@ -47,7 +47,8 @@ assembled from those two files; never edit a token there by hand, change the des
    back to its row when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
    and reduced motion and `?still=1` skip both.
 9. **A heading's line adds something.** It doesn't repeat what the lead just said (a role, a number, a name); if it has nothing new, the heading stands alone.
-10. **No last line of one word** in titles, leads, hand notes and the places. In those, no year and no word with two hyphens is cut across two lines
+10. **No last line of one word.** One rule sets it for the whole page (`text-wrap:pretty` on `main` and the footer, 2026-12-27); titles, headings and hand notes balance instead. A paragraph
+   with a margin note is the exception: Chrome doesn't do it beside a float, and Firefox doesn't do it at all. In titles, leads, hand notes and the places, no year and no word with two hyphens is cut across two lines
    (`.nowrap`, `Title.astro`).
 
 11. **A drawing of a model** (`src/lib/model.ts`, 2026-12-25) puts nouns in ink boxes and writes the verbs on the lines in the pen, because
@@ -96,6 +97,9 @@ assembled from those two files; never edit a token there by hand, change the des
    and checks that the files are as new as the words. What the capture blurs is blurred in both.
 20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels. When the after
    comes from a bigger page, it's cut out of it (`data-cut`, the phone cut at every width), the caption says so, and the viewer opens the whole page with that card no smaller than it was.
+21. **The grid is read without scrolling** (`.crrud`, 2026-12-27). Its empty cell is the point of the piece, so from 360px up all five columns are on the screen: on a tablet it takes the page's full width, on a
+   phone each name goes over its five answers, which stay in their columns. It's one `<table>` at every width, with its roles written out (`tables` in `src/lib/figures.ts`), because a table laid out as a grid stops being one for some screen readers.
+22. **A message Sean typed is set as a message** (`.prose blockquote`, 2026-12-27): his exact words in quote marks, at the text's size, on the card gray. Never at a heading's size: readers took it for one.
 
 ## Nothing unfinished shows (2026-11-22)
 

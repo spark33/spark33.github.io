@@ -4,13 +4,13 @@
 // a video; diagrams, tables and a board of references don't open a piece). It moves rather than repeats, so each picture shows once.
 // lead === false: no lead picture (a piece that opens with its live demo).
 // Every figure's pictures are framed and open at full size (src/lib/figures.ts).
-import { expand, playable } from '../lib/figures';
+import { expand, playable, tables } from '../lib/figures';
 import { models } from '../lib/model';
 import { tints } from '../lib/tint';
 import { UI, type Lang } from '../i18n';
 interface Props { lead?: string | false; where: string; lang?: string; ui: Lang }
 const { lead, where, lang, ui } = Astro.props;
-let html = tints(models(playable(expand(await Astro.slots.render('default'), UI[ui].v2.openFull, UI[ui].v2.swap), UI[ui].v2.play), lang === 'en' ? 'en' : ui), lang === 'en' ? 'en' : ui);
+let html = tints(models(playable(expand(tables(await Astro.slots.render('default')), UI[ui].v2.openFull, UI[ui].v2.swap), UI[ui].v2.play), lang === 'en' ? 'en' : ui), lang === 'en' ? 'en' : ui);
 const m = lead === false ? undefined : [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => (lead ? f[0].includes(lead) : /<(img|video)\b/.test(f[0]) && !f[0].startsWith('<figure class="refs"')));
 let fig = '';
 if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
