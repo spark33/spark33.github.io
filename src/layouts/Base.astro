@@ -21,16 +21,16 @@ interface Props {
   type?: 'website' | 'profile' | 'article'; noindex?: boolean; jsonLd?: object;
   published?: Date; updated?: Date; section?: string; keywords?: string[]; lang?: Lang;
   image?: { url: string; alt: string }; // the share card; the site-wide one unless a page has its own (posts do)
-  hangul?: string; // kept for the callers; v2 self-hosts Pretendard in slices, so every Hangul glyph is there
+  oneLanguage?: boolean; // a page with no twin in the other language: no hreflang and no language link
 }
 const { lang = 'en' } = Astro.props;
 const t = UI[lang], v = t.v2;
 const { title = t.title, description = siteDescription(lang), page = 'home',
-  type = 'website', noindex = false, jsonLd, published, updated, section, keywords = [] } = Astro.props;
+  type = 'website', noindex = false, jsonLd, published, updated, section, keywords = [], oneLanguage = false } = Astro.props;
 const og = { ...ogImage(lang), ...Astro.props.image };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-// the same page in each language (hreflang), and the other-language link in the nav
-const path = strip(Astro.url.pathname), alt = loc(path, other(lang));
+// the same page in each language (hreflang), and the other-language link in the nav. The 404 is one page for every address, so its link goes home
+const path = strip(Astro.url.pathname), alt = loc(page === '404' ? '/' : path, other(lang));
 const altOf = (l: Lang) => new URL(loc(path, l), Astro.site).href;
 // Gated pages and drafts stay out of search; everything else invites crawlers to show rich snippets.
 const robots = UNDER_CONSTRUCTION || noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
@@ -50,7 +50,7 @@ const [linkedin, github] = PERSON.sameAs;
   <title>{title}</title>
   <meta name="description" content={description} />
   {page !== '404' && <link rel="canonical" href={canonical} />}
-  {page !== '404' && <><link rel="alternate" hreflang="en" href={altOf('en')} /><link rel="alternate" hreflang="ko" href={altOf('ko')} /><link rel="alternate" hreflang="x-default" href={altOf('en')} /></>}
+  {page !== '404' && !oneLanguage && <><link rel="alternate" hreflang="en" href={altOf('en')} /><link rel="alternate" hreflang="ko" href={altOf('ko')} /><link rel="alternate" hreflang="x-default" href={altOf('en')} /></>}
   <meta name="robots" content={robots} />
   <meta name="author" content={PERSON.name} />
   {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
@@ -60,7 +60,7 @@ const [linkedin, github] = PERSON.sameAs;
   <meta name="theme-color" content="#ffffff" />
   <meta property="og:site_name" content={t.name} />
   <meta property="og:locale" content={t.ogLocale} />
-  <meta property="og:locale:alternate" content={UI[other(lang)].ogLocale} />
+  {!oneLanguage && <meta property="og:locale:alternate" content={UI[other(lang)].ogLocale} />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />
@@ -79,7 +79,7 @@ const [linkedin, github] = PERSON.sameAs;
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={og.url} />
   <meta name="twitter:image:alt" content={og.alt} />
-  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   {/* before first paint: ?still=1 or reduced motion shows every mark and sequence in its finished state */}
   <script is:inline>(function(){var d=document.documentElement;if(new URLSearchParams(location.search).has('still')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('still')})();</script>
   {UNDER_CONSTRUCTION && !import.meta.env.DEV && (
@@ -120,7 +120,7 @@ const [linkedin, github] = PERSON.sameAs;
       <ul class="acts">
         <li><a class="action" href={`mailto:${EMAIL}`}>{v.email}</a></li>
         {/* the other language: the same page there; switching keeps your place (site.ts) */}
-        <li><a class="langto" href={alt} lang={other(lang)} hreflang={other(lang)} data-lang={other(lang)} data-astro-reload>{v.otherLang}</a></li>
+        {!oneLanguage && <li><a class="langto" href={alt} lang={other(lang)} hreflang={other(lang)} data-lang={other(lang)} data-astro-reload>{v.otherLang}</a></li>}
       </ul>
     </nav>
   </header>
@@ -140,7 +140,7 @@ const [linkedin, github] = PERSON.sameAs;
   </footer>
 
   {/* what the lab's hover cards read; no other page needs it */}
-  {page === 'lab' && <script type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) })} />}
+  {page === 'lab' && <script is:inline type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) })} />}
   <script>
     import { initSite } from '../scripts/site';
     import { initHand } from '../scripts/hand';
