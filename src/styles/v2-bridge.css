@@ -296,6 +296,42 @@ header.wrap{ position:relative; z-index:2; }
 @media (max-width:47.9375em){ .model .nouns text{ font-size:.94445em; } .model .verbs text{ font-size:.91667em; } }   /* 17 and 22, the phone sizes */
 .model .ring{ fill:none; stroke:var(--mark-decision); stroke-width:var(--stroke-circle); stroke-linecap:round; }
 
+/* data-model: the empty cell and the screen that would fill it. The row is the grid's own; the screen is a sketch, so it has the model's ink
+   outline and no cover art. Side by side from 440px, one over the other under it. The bars are to scale: --n is the plays in that year */
+.prose figure.song{ container-type:inline-size; }
+.prose .song-both{ display:grid; gap:var(--s8); }
+.prose .song :is(p, dl, dd, ol){ margin:0; padding:0; }
+.prose .song :is(b, dt){ font-weight:var(--sans-w-strong); }
+.prose .song-row{ font-size:var(--fs-small); line-height:var(--lh-small); }
+.prose .song-row dl{ margin-top:var(--s3); border-top:1px solid var(--line); }
+.prose .song-row dl > div{ display:grid; grid-template-columns:6.6em minmax(0, 1fr); align-items:center; min-height:var(--s7); border-bottom:1px solid var(--line); }
+.prose .song-row dt{ font-weight:var(--sans-w); color:var(--ink); }
+.prose .song-row dd{ color:var(--muted); }
+.prose .song-row .ask-me dd{ line-height:var(--lh-solid); }
+.prose .song-row .t-pen > span{ display:inline-block; }
+.prose .song-screen{ position:relative; padding:var(--s4); border:1.5px solid var(--ink); border-radius:var(--r-figure); }
+#song-edge{ position:absolute; inset:0 0 0 60%; pointer-events:none; }   /* where the arrow lands: on the top edge, clear of the row's words; beside the row, on the left edge */
+.prose .song-name{ display:grid; grid-template-columns:var(--s7) minmax(0, 1fr); column-gap:var(--s4); font-size:var(--fs-body); line-height:var(--lh-small); }
+.prose .song-name::before{ content:""; grid-row:1 / 3; align-self:center; height:var(--s7); border-radius:var(--r-control); background:var(--card); }
+.prose .song-name span{ font-size:var(--fs-small); color:var(--muted); }
+.prose .song-screen dl{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s4); margin-top:var(--s6); }
+.prose .song-screen dt{ font-size:var(--fs-small); line-height:var(--lh-small); font-weight:var(--sans-w); color:var(--muted); }
+.prose .song-screen dd{ font-size:var(--fs-lead); line-height:var(--lh-h2); font-variant-numeric:tabular-nums lining-nums; white-space:nowrap; }
+.prose .song-screen .song-most{ margin-top:var(--s6); font-size:var(--fs-small); line-height:var(--lh-small); }
+.prose .song-screen ol{ display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); column-gap:var(--s1); align-items:end; margin-top:var(--s3); }
+.prose .song-screen li{ margin:0; padding:0; font-size:var(--fs-small); line-height:var(--lh-small); text-align:center; color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
+.prose .song-screen li::before{ content:none; }
+.prose .song-screen li b{ font-weight:var(--sans-w); }
+.prose .song-screen li i{ display:block; height:calc(var(--n) * 1px); margin:var(--s1) 0 var(--s2); background:var(--line); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.prose .song-screen .most, .prose .song-screen .most b{ color:var(--ink); font-weight:var(--sans-w-strong); }
+.prose .song-screen .most i{ background:var(--ink); }
+@container (min-width:440px){
+  .prose .song-both{ grid-template-columns:minmax(0, 1fr) minmax(276px, 43%); gap:clamp(var(--s5), 15cqw - var(--s7), var(--s9)); align-items:center; }
+  #song-edge{ inset:0; }
+}
+@container (min-width:760px){ .prose .song-screen{ padding:var(--s5); } }
+@media (forced-colors:active){ .prose .song-screen li i{ background:GrayText; } .prose .song-screen .most i{ background:CanvasText; } }
+
 /* palette: the piece's colors, big enough to judge. One strip with no gaps, the way they meet on a screen; name and hex under each.
    On phones the strip turns on its side, so a name has room beside its color. Each color runs 1px under the next, so no white shows between two */
 .prose .paints ul{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); margin:0; padding:0; }
