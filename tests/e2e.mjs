@@ -1153,7 +1153,7 @@ if (run('travel')) { phase = 'travel';
     const y = W.at(-1)[1], on = W.filter((x) => Math.abs(x[1] - y) < 8).length; return on === 1 && W.length > 1 ? e.textContent.trim().slice(-40) : ''; }).filter(Boolean);
   for (const [w, mobile] of [[360, true], [390, true], [430, true], [600, true], [768, false], [820, false], [1024, false], [1200, false], [1280, false], [1366, false], [1440, false]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h: 900, mobile }), bad = []; let n = 0;
-    for (const [path, sel] of [['/', '.rows .de'], ['/writing/', '.rows .de'], ['/writing/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/writing/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)']]) {
+    for (const [path, sel] of [['/', '.rows .de'], ['/writing/', '.rows .de'], ['/writing/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/writing/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.cv .did, #from p']]) {
       await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       n += await p.evaluate((q) => document.querySelectorAll(q).length, sel); bad.push(...(await p.evaluate(`(${lastWord})(${JSON.stringify(sel)})`)).map((x) => path + ' ' + x)); }
     ok(`line ends ${w} ${L || '/en'}: nothing ends on a line of one word`, n >= 25 && !bad.length, bad.join(' | ') || `${n} blocks`);
@@ -1167,7 +1167,7 @@ if (run('travel')) { phase = 'travel';
 // ── the extra passes (2026-12-24): what the first look at the reels missed. Things that ran into each other, the 404 and the holding page
 if (run('passes')) { phase = 'passes';
   const open = async (path, w, h, mobile = false) => { const p = await mk({ w, h, mobile }); await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); return p; };
-  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) for (const L of ['', '/ko']) {
+  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [360, 740, true], [320, 640, true]]) for (const L of ['', '/ko']) {
     const tag = `passes ${w} ${L || '/en'}`;
     let p = await open(L + '/writing/redesign-skill/', w, h, mobile);
     const cp = await p.evaluate(async () => { const pre = document.querySelector('.prose pre'), c = pre.querySelector('code'), b = pre.querySelector('.cp'), R = (e) => e.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(c);
@@ -1188,7 +1188,7 @@ if (run('passes')) { phase = 'passes';
     ok(`${tag}: the table's cells are all named, and the keyboard scrolls it where it's wider than the screen`, g.focus && g.name && g.role === 'region' && g.bad === 0 && g.cap && (g.over <= 0 || g.moved > 0), JSON.stringify(g));
     // the "?" is what the piece is about: on the screen without scrolling at every width, under its own column's name, its row's name level with it or over it
     const gr = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), ink = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, t = document.querySelector('.crrud table'), box = R(t.parentElement), q = ink(t.querySelector('.gap')), heads = [...t.querySelectorAll('thead th')].slice(1).map(ink), bad = [];
-      for (const tr of t.querySelectorAll('tbody tr:not(.grp)')) { const th = ink(tr.querySelector('th')), td = [...tr.querySelectorAll('td')]; td.forEach((c, i) => { if (!c.matches('.gap') && Math.abs(ink(c).left - heads[i].left) > 1) bad.push(c.textContent + ' is off its column'); if (i < 4 && ink(c).right > heads[i + 1].left) bad.push(c.textContent + ' runs into the next'); if (innerWidth < 768 ? ink(c).top < th.bottom - 2 : Math.abs(ink(c).top - th.top) > 1) bad.push(tr.textContent.slice(0, 20) + ' is not level'); }); }
+      for (const tr of t.querySelectorAll('tbody tr:not(.grp)')) { const th = ink(tr.querySelector('th')), td = [...tr.querySelectorAll('td')]; td.forEach((c, i) => { if (!c.matches('.gap') && Math.abs(ink(c).left - heads[i].left) > 1) bad.push(c.textContent + ' is off its column'); if (i < 4 && ink(c).right > heads[i + 1].left - 6) bad.push(c.textContent + ' runs into the next'); if (c.matches('.gap')) { const a = c.getBoundingClientRect(), k = ink(c); if (Math.abs(a.top + a.bottom - k.top - k.bottom) > 6) bad.push('? is not in the middle of its box'); return; } if (innerWidth < 768 ? ink(c).top < th.bottom - 2 : Math.abs(ink(c).top - th.top) > 1) bad.push(tr.textContent.slice(0, 20) + ' is not level'); }); }
       const g = R(t.querySelector('.gap')); return { bad, q: [q.left - box.left, box.right - q.right], under: g.left <= heads[2].left + 1 && g.right >= heads[2].left + 20 }; });
     ok(`${tag}: the question mark shows without scrolling, under its column, and every cell keeps its place`, !gr.bad.length && gr.q[0] > 0 && gr.q[1] > 0 && gr.under && (w < 360 || g.over <= 0), JSON.stringify([gr, g.over]));
     // still a table to a screen reader, whatever its layout: what the browser itself hands over

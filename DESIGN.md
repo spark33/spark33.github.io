@@ -97,7 +97,7 @@ assembled from those two files; never edit a token there by hand, change the des
    and checks that the files are as new as the words. What the capture blurs is blurred in both.
 20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels. When the after
    comes from a bigger page, it's cut out of it (`data-cut`, the phone cut at every width), the caption says so, and the viewer opens the whole page with that card no smaller than it was.
-21. **The grid is read without scrolling** (`.crrud`, 2026-12-27). Its empty cell is the point of the piece, so from 360px up all five columns are on the screen: on a tablet it takes the page's full width, on a
+21. **The grid is read without scrolling** (`.crrud`, 2026-12-27). Its empty cell is the point of the piece, so from 360px up all five columns are on the screen: from 768 to 1023 it takes the page's full width, on a
    phone each name goes over its five answers, which stay in their columns. It's one `<table>` at every width, with its roles written out (`tables` in `src/lib/figures.ts`), because a table laid out as a grid stops being one for some screen readers.
 22. **A message Sean typed is set as a message** (`.prose blockquote`, 2026-12-27): his exact words in quote marks, at the text's size, on the card gray. Never at a heading's size: readers took it for one.
 

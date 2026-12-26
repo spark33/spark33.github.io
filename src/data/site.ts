@@ -99,7 +99,7 @@ export const SOLA_DAY = [
 // ── 한국어 (/ko/). The same facts, said in Korean. Names of roles and products stay as they are.
 const EXPERIENCE_KO = [
   { ...EXPERIENCE[0], company: '마인드로직', url: LINKS.mindlogic, where: '서울', years: '2024–현재',
-    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. PR 2,500개 이상.',
+    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. <span class="nowrap">PR 2,500개 이상.</span>',
     art: [['mindlogic.ai', LINKS.mindlogic], ['베이즈 문서', 'https://docs.mindlogic.ai']] },
   { ...EXPERIENCE[1], where: '뉴욕',
     did: 'MongoDB에서 처음 만든 공용 AI 챗봇 UI 라이브러리를 설계부터 이끌었어요. Next.js 문서 사이트(Okta SSO, CMS 마이그레이션 두 번)의 아키텍처도 맡았어요.',

@@ -253,7 +253,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose .crrud tr.grp th{color:var(--faint);font-size:var(--t-xs);letter-spacing:.04em;padding-top:var(--s-20)}
 .prose .crrud td{color:var(--soft)}
 .prose .crrud td b{font-weight:400;color:var(--fg)}
-.prose .crrud td.gap{position:relative;color:var(--fg);text-align:center}
+.prose .crrud td.gap{position:relative;vertical-align:middle;color:var(--fg);text-align:center}
 .prose .crrud td.gap::after{content:"";position:absolute;inset:3px var(--s-16) 3px 0;border:1px dashed var(--fg)}
 /* redesign-skill: a 900px-tall screen drawn at 1:5, the header band to scale, the rest is the page's main module */
 .prose figure.pxs{width:100%}

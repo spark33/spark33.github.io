@@ -145,7 +145,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose h3{ font-weight:var(--sans-w-strong); font-size:var(--fs-body); margin-top:var(--gap-group); }
 .prose h3 + *{ margin-top:var(--s2); }
 .prose strong{ font-weight:var(--sans-w-strong); }
-/* something I typed to the agent: the message as it was sent, in its own gray, at the text's size (at the headings' size it was read as one).
+/* something I typed to the agent: the message as it was sent, on the card gray, at the text's size (at the headings' size it was read as one).
    The Korean page adds a translation under it, in its own brackets, so the marks go around the message alone */
 .prose > blockquote{ justify-self:start; width:fit-content; max-width:min(100%, calc(var(--fs-body) * 34)); padding:var(--s4) var(--s5); border-radius:var(--r-figure); background:var(--card); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .prose blockquote p:first-child::before{ content:"“"; }
@@ -278,7 +278,7 @@ header.wrap{ position:relative; z-index:2; }
 /* ---- 3g. line breaks: no last line of one word, no year or hyphenated word cut in two ---- */
 :is(main, .site-foot){ text-wrap:pretty; }   /* everything inherits it; headings, titles and hand notes balance instead (v2.css) */
 .prose pre{ text-wrap-style:auto; }
-.prose > p:has(> em:first-child):has(> .endmark){ text-wrap:balance; }   /* "edited by me." and the moon: with the mark on the line, pretty lets "me." go */
+.pend p, .prose > p:has(> em:first-child):has(> .endmark){ text-wrap:balance; }   /* the two short lines that close a piece. In the credit, pretty lets "me." go when the moon is on its line */
 .nowrap{ white-space:nowrap; }
 .wb .ask .t-pen{ text-wrap:balance; }
 @media (max-width:47.99em){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
@@ -530,7 +530,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose .px i span{ line-height:var(--lh-solid); }
 /* the CRRUD table scrolls in its own box (keyboard too), its caption stays put, and an edge shade says there is more that way.
    The two white covers travel with the table and hide the shade at the end it has reached.
-   Its empty cell, the "?", is the point of the piece, so the grid fits every screen from 360: a tablet gives it the page's full width, and on
+   Its empty cell, the "?", is the point of the piece, so the grid fits every screen from 360: from 768 to 1023 it takes the page's full width, and on
    a phone each name goes over its five answers, which keep their columns. Its roles are written out (src/lib/figures.ts), so it's still read
    as a table there */
 .prose .crrud .scroll{ overflow-x:auto; background:
@@ -545,16 +545,19 @@ header.wrap{ position:relative; z-index:2; }
   .prose .crrud table{ display:grid; grid-template-columns:repeat(5, auto); column-gap:var(--s2); min-width:0; }
   .prose .crrud :is(thead, tbody){ display:contents; }
   .prose .crrud tr{ display:grid; grid-column:1 / -1; grid-template-columns:subgrid; border-bottom:1px solid var(--rule); }
-  .prose .crrud tr > :is(th, td), .prose .crrud tbody th{ border:0; padding-inline:0; }
+  .prose .crrud tr > :is(th, td){ border:0; padding-inline:0; }
   .prose .crrud tbody th{ grid-column:1 / -1; padding-bottom:0; }
   .prose .crrud thead tr{ align-items:end; }
+  .prose .crrud td.gap{ display:grid; place-items:center; padding-block:0; }
   .prose .crrud td.gap::after{ right:0; }
   .prose .crrud tbody th[scope=row]{ font-weight:var(--sans-w-strong); }
   .prose .crrud tr.grp th{ padding-bottom:var(--s-8); }
   .prose .crrud td{ padding-top:var(--s1); }
   .prose .crrud thead th:first-child{ position:absolute; }
 }
-@media screen and (max-width:23.375em){ .prose:not(:lang(ko)) .crrud table{ column-gap:var(--s1); } }
+@media screen and (min-width:23.4375em) and (max-width:47.99em){ .prose .crrud .scroll{ background:none; } }   /* nothing to scroll there, and the shade left a tick at each top corner */
+/* 360 to 374: the English words need 334px of the 320, so the grid reaches 12px into the right margin, where nothing lines up with it */
+@media screen and (max-width:23.375em){ .prose:not(:lang(ko)) .crrud .scroll{ margin-right:calc(-1 * var(--s3)); } .prose:not(:lang(ko)) .crrud table{ column-gap:calc(var(--s2) - 1px); } }
 /* the statuses: three to a row on a tablet, two on a phone like the lanes, an arrow only between neighbours */
 @media (min-width:48em) and (max-width:74.99em){
   .prose .flow ol{ display:grid; grid-template-columns:repeat(3, 1fr); }
