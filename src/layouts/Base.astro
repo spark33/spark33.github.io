@@ -15,6 +15,7 @@ import { getPosts, pieceMeta, readMins } from '../lib/posts';
 import { phaseNow, moonPath, phaseIndex } from '../lib/moon';
 import koFont from '../data/ko-font.json';
 import { UI, CLIENT, loc, strip, other, type Lang } from '../i18n';
+import type { SiteData } from '../scripts/lab-words';
 
 interface Props {
   title?: string; description?: string; page?: 'home' | 'case' | 'post' | 'writing' | 'about' | '404' | 'lab';
@@ -140,7 +141,7 @@ const [linkedin, github] = PERSON.sameAs;
   </footer>
 
   {/* what the lab's hover cards read; no other page needs it */}
-  {page === 'lab' && <script is:inline type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) })} />}
+  {page === 'lab' && <script is:inline type="application/json" id="site-data" set:html={JSON.stringify({ posts, base: lang === 'ko' ? '/ko' : '', email: EMAIL, links: LINKS, jobs: JOBS.map(({ company, where, role, years, url, card, line }) => ({ company, where, role, years, url, card, line })) } satisfies SiteData)} />}
   <script>
     import { initSite } from '../scripts/site';
     import { initHand } from '../scripts/hand';
