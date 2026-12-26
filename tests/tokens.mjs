@@ -23,6 +23,10 @@ for (const [prop, val] of decls) {
   if (/^(margin|padding|scroll-margin)(-[a-z-]+)?$|^(row-|column-)?gap$/.test(prop)) for (const n of val.matchAll(/(\d+(?:\.\d+)?)px/g)) if (+n[1] > 3) bad.push(`${prop}:${val}`);
   if (prop === 'border-radius' && !/^(var\(--r-\w+\)|50%|0)( (var\(--r-\w+\)|50%|0))*$/.test(val)) bad.push(`${prop}:${val}`);
 }
+// type follows the text size set in the reader's browser (2026-12-26): sizes in rem, page widths in em, and nothing resets what a rem is
+const all = readdirSync('src/styles').filter((f) => f.endsWith('.css')).map((f) => strip(readFileSync(join('src/styles', f), 'utf8'))).join('\n') + strip(readFileSync('src/pages/under-construction.astro', 'utf8'));
+for (const m of all.matchAll(/--fs-[\w-]+\s*:\s*[^;}]*\dpx[^;}]*|@(?:media|container)[^{]*width:\s*[\d.]+px[^{]*/g)) bad.push(`px, not rem or em: ${m[0].trim()}`);
+for (const m of all.matchAll(/(?:^|[},\s])(?:html|:root)(?:[:[][^{,]*)?\{[^}]*[;{\s]font(?:-size)?\s*:[^;}]+/g)) bad.push(`a font size on html changes every rem: ${m[0].trim().slice(0, 80)}`);
 // inline styles in templates may not set type or spacing either
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 for (const f of walk('src').filter((f) => /\.(astro|ts|md)$/.test(f) && !/under-construction/.test(f)))
