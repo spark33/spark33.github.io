@@ -539,6 +539,12 @@ header.wrap{ position:relative; z-index:2; }
 .prose .rules time{ white-space:nowrap; }
 @media (min-width:40.01em){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
 
+/* a cut shown on a wider screen too (data-cut): the viewer never draws its part of the capture smaller than the figure did, and pans when that's wider than the screen */
+@media (min-width:48em){
+  .viewer .vscroll:has(> img[style*="--as-cut"]){ grid-template-columns:minmax(0, 1fr); justify-items:safe center; overflow-x:auto; overscroll-behavior-x:contain; }
+  .viewer img[style*="--as-cut"]{ width:min(calc(var(--nw) * 1px), max(100%, var(--as-cut))); max-width:none; }
+}
+
 /* ---- 3h. the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
    viewer's own backdrop and picture wait until it lands ---- */
 .vfly{ position:fixed; inset:0; z-index:1000; overflow:hidden; pointer-events:none; }

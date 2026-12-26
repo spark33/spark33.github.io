@@ -89,7 +89,7 @@ assembled from those two files; never edit a token there by hand, change the des
    change: nothing is moved, added or unblurred, words too small to read in the capture stay as they are, and `tests/e2e.mjs`, "swap", compares the two pictures outside the boxes
    and checks that the files are as new as the words. What the capture blurs is blurred in both.
 20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels. When the after
-   comes from a bigger page, it's cut out of it (`data-cut`, the phone cut at every width), the caption says so, and the viewer opens the whole page.
+   comes from a bigger page, it's cut out of it (`data-cut`, the phone cut at every width), the caption says so, and the viewer opens the whole page with that card no smaller than it was.
 
 ## Nothing unfinished shows (2026-11-22)
 

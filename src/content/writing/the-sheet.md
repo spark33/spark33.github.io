@@ -48,7 +48,7 @@ So I first moved over what already worked, the timeline and the side drawer with
 
 <figure>
 <video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
-<figcaption>The project board, with throwaway test data. A feature moves from R32 to R33 with one drag. Then its side drawer opens, the spec its FE and BE tasks share gets one edit, and each half’s status changes. Names blurred.</figcaption>
+<figcaption>The project board, in Korean, with throwaway test data. A feature moves from R32 to R33 with one drag. Then its side drawer opens, the spec its FE and BE tasks share gets one edit, and each half’s status changes. Names blurred.</figcaption>
 </figure>
 
 On top of the grid I only added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and warnings on the cards and in a task's details when the plan doesn't add up.
@@ -95,9 +95,9 @@ I built the tool, and still build it, the way I now do most of my frontend work:
 The agent researches before I form a view, and keeps what's best for the user apart from what's easy to build.[^3] Then it builds a prototype that doubles as the decision document: the current screen measured, a few real references, two or three clickable options on our real design tokens and messy data, and one recommendation. I wrote up how the agent learned that format [in another piece](/writing/redesign-skill/).
 
 <figure class="ba">
-<img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and a ‘stopped’ tag stacked in three rows" loading="lazy" width="560" height="490">
-<img src="/writing/the-sheet/option-b.jpg" data-en alt="The same café project’s card in option B: the ‘idle’ status is a small chip on the preview, and under the blurred project name ‘stopped’ and ‘20 hours ago’ share one line. At full size, all six cards on the option’s page, the second with its hover menu open" loading="lazy" width="1194" height="818" data-cut="13 182 390 321">
-<figcaption>The prototype step on a Baze feature, November 2026: one vibe-coding project card as it was, and the same card in option B, which the agent recommended out of three. It’s one card of the six on option B’s page; open it to see them all. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
+<img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app off’ tag stacked in three rows" loading="lazy" width="560" height="490">
+<img src="/writing/the-sheet/option-b.jpg" data-en alt="The same café project’s card in option B: the ‘idle’ status is a small chip on the preview, and under the blurred project name ‘app off’ and ‘20 hours ago’ share one line. At full size, all six cards on the option’s page, the second with its hover menu open" loading="lazy" width="1194" height="818" data-cut="13 182 390 321">
+<figcaption>The prototype step on a Baze feature, November 2026: one vibe-coding project card as it was, and the same card in option B, which the agent recommended out of three. It’s one of the six cards on option B’s page. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
 </figure>
 
 Once I choose, the work goes into the tool as tasks, one per screen rather than one per suggestion. Three small fixes to one page are one piece of work and one pull request. At the end of a QA round I hand the agent whole batches of them, with one definition of done that doesn't get renegotiated per PR: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.

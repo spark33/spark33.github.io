@@ -223,10 +223,10 @@ if (run('post')) {
   // the lead picture: the frontmatter's lead (or the first picture) opens the page across the grid, after the head, and
   // isn't repeated in the body; a piece without a picture (or one that opens with its live demo) has none
   { const p = await mk({ w: 1440, h: 900 });
-    for (const [path, src] of [['/writing/the-sheet/', 'timeline.jpg'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co-en.jpg'], ['/ko/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
+    for (const [path, src] of [['/writing/the-sheet/', 'timeline-en.webp'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co-en.jpg'], ['/ko/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const l = await p.evaluate((src) => { const lead = document.querySelector('.pbody > .lead'), head = document.querySelector('.essay-head'), pr = document.querySelector('.post .prose');
-        return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && !!pr.querySelector(`img[src*="${src}"]`), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
+        return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && [src, src.replace('-en.webp', '.jpg')].some((s) => pr.querySelector(`img[src*="${s}"]`)), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
       ok(`lead ${path}: ${src ? 'opens with ' + src + ' across the page, after the head, not repeated' : 'no lead picture'}`, src ? l.has && !l.dup && l.order && l.w > 900 : !l.lead, JSON.stringify(l));
     }
     await p.close(); }
@@ -1233,9 +1233,9 @@ if (run('cuts')) { phase = 'cuts';
     for (const [w, h, mobile] of [[1440, 900], [1024, 768], [820, 1180], [390, 844, true], [320, 640, true]]) { p = await mk({ w, h, mobile: !!mobile }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' });
       const v = await p.evaluate(async () => { const f = document.querySelector('.post figure.ba'), o = []; f.scrollIntoView({ block: 'center', behavior: 'instant' });
         for (const [k, i] of [...f.querySelectorAll('a.zoom img')].entries()) { i.loading = 'eager'; await i.decode(); const b = i.getBoundingClientRect(), n = new Image(); n.src = i.currentSrc; await n.decode(); o.push({ card: +(b.width * (k ? 372 / 390 : 530 / 560)).toFixed(1), over: +(b.width / n.naturalWidth).toFixed(3), top: Math.round(b.top), left: Math.round(b.left) }); }
-        f.querySelectorAll('a.zoom')[1].click(); const im = document.querySelector('.viewer img'); await im.decode(); const b = im.getBoundingClientRect(), all = [im.naturalWidth, Math.round(b.width)]; document.querySelector('.vclose').click();
+        f.querySelectorAll('a.zoom')[1].click(); const im = document.querySelector('.viewer img'); await im.decode(); const b = im.getBoundingClientRect(), sc = document.querySelector('.vscroll'), all = [im.naturalWidth, +(b.width * 372 / 1194).toFixed(1), Math.round(b.left + b.width * 22 / 1194)]; sc.scrollLeft = 9999; all.push(Math.round(im.getBoundingClientRect().right)); document.querySelector('.vclose').click();
         return { o, all, sw: document.documentElement.scrollWidth - innerWidth }; });
-      const [x, y] = v.o; ok(`cuts ${w} ${L || '/en'}: the project card before and after are one size, ${mobile ? 'one over the other' : 'side by side'}, at most their own pixels, and the after opens its whole page`, Math.abs(x.card / y.card - 1) < .02 && x.over <= 1.001 && y.over <= 1.001 && (mobile ? x.left === y.left && y.top > x.top + 100 : x.top === y.top && y.left > x.left + 100) && v.all[0] === 1194 && v.all[1] > y.card * 1.5 && v.sw <= 0, JSON.stringify(v)); await p.close(); }
+      const [x, y] = v.o; ok(`cuts ${w} ${L || '/en'}: the project card before and after are one size, ${mobile ? 'one over the other' : 'side by side'}, at most their own pixels, and the after opens its whole page, its card no smaller and all of it in reach`, Math.abs(x.card / y.card - 1) < .02 && x.over <= 1.001 && y.over <= 1.001 && (mobile ? x.left === y.left && y.top > x.top + 100 : x.top === y.top && y.left > x.left + 100) && v.all[0] === 1194 && v.all[1] >= y.card - 1 && v.all[2] >= 0 && v.all[2] < w / 2 && v.all[3] <= w && v.sw <= 0, JSON.stringify(v)); await p.close(); }
   }
 }
 
@@ -1529,11 +1529,11 @@ if (run('swap')) { phase = 'swap';
       let off = 0; if (b.width === W && b.height === H) for (let k = 0; k < W * H; k++) if (!inBox[k] && Math.abs(a.data[k * 4] - b.data[k * 4]) + Math.abs(a.data[k * 4 + 1] - b.data[k * 4 + 1]) + Math.abs(a.data[k * 4 + 2] - b.data[k * 4 + 2]) > 150) off++;
       return { same: b.width === W && b.height === H, off, kept }; }, s.file, s.boxes);
     ok(`swap ${name}: outside the translated words the picture is the original, and every box is translated`, r.same && r.off < 60 && !r.kept.length, JSON.stringify(r)); }
-  // six titles on the R31 board stay blurred in every version of it until Sean has said they can be read (2026-12-27): no edge as sharp as a letter's
+  // what the board's capture blurs is blurred in every version of it (2026-12-27): no edge as sharp as a letter's
   for (const [file, x0] of [['timeline.jpg', 0], ['timeline-en.webp', 0], ['timeline-phone.webp', 539], ['timeline-en-phone.webp', 539]]) {
     const top = await p.evaluate(async (file, x0) => { const i = new Image(); i.src = '/writing/the-sheet/' + file; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
       return [151, 216, 281, 346, 411, 477, 542].map((y) => { const d = g.getImageData(556 - x0, y + 3, 152, 30).data; let m = 0; for (let k = 4; k < d.length; k += 4) if (k / 4 % 152) m = Math.max(m, Math.abs(d[k] - d[k - 4])); return m; }); }, file, x0);
-    ok(`swap ${file}: the six blurred titles can't be read, the one over them can`, top[0] > 100 && top.slice(1).every((m) => m < 40), top.join()); }
+    ok(`swap ${file}: the blurred cards can't be read, the one over them can`, top[0] > 100 && top.slice(1).every((m) => m < 40), top.join()); }
   await p.close();
 }
 
