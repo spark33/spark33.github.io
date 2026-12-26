@@ -123,16 +123,16 @@
 .rc video.on{opacity:1}
 @keyframes drift{to{translate:-50% 0}}
 /* desktop: two rows of big screens, so one can be read (Sean picked it, 2026-12-01); phones keep all three rows, small */
-@media (min-width:901px){.rrow.r2{display:none}}
+@media (min-width:56.26em){.rrow.r2{display:none}}
 /* desktop: the wall bleeds off the right edge of the screen (Sean, 2026-12-06: boxed in the text column it read like an
    embedded video). Its left edge stays on the text, the right edge loses its frame, and it's a set height, not 16:9.
    It doesn't go under the rail, which is fixed and would sit on top of it. --sb is the scrollbar's width (WorkReel.astro
    sets it), so the wall ends at the scrollbar, not under it; until the script runs, the page clips what pokes under it. */
-@media (min-width:901px){
+@media (min-width:56.26em){
   body:has(.hero .reel){overflow-x:clip}
   .hero .reel{width:calc(100vw - var(--sb,0px) - var(--gut) - var(--rail));aspect-ratio:auto;height:clamp(440px,34vw,620px);border-right:0;border-radius:var(--r-md) 0 0 var(--r-md)}
 }
-@media (max-width:900px){.reel{aspect-ratio:4/3}.rc{width:520px}.rwall,.rrow{gap:var(--s-32)}.rrow{padding-right:var(--s-32)}}
+@media (max-width:56.25em){.reel{aspect-ratio:4/3}.rc{width:520px}.rwall,.rrow{gap:var(--s-32)}.rrow{padding-right:var(--s-32)}}
 /* at a glance (src/components/Glance.astro): the facts behind the piece (what I built, my part, team, result) and its key
    links, as one object in the text column right under the dek. Card: a sheet of darker paper under a heavy ink rule, like a
    catalog card. It opens with the piece's one number set big, then the facts in cells, label in italic over the fact. */
@@ -153,7 +153,7 @@
 .gl-card .keyl{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-20);margin-top:var(--s-16);padding-top:var(--s-12);border-top:1px solid var(--rule)}
 .gl-card .keyl i{display:none}
 /* narrow: each fact runs in after its label, so the card stays short on a phone */
-@container gl (max-width:400px){.gl-card .glance{display:flex;flex-direction:column;gap:var(--s-8)}.gl-card .glance div{display:block}.gl-card dt{display:inline;margin-right:var(--s-8)}.gl-card dd{display:inline}}
+@container gl (max-width:25rem){.gl-card .glance{display:flex;flex-direction:column;gap:var(--s-8)}.gl-card .glance div{display:block}.gl-card dt{display:inline;margin-right:var(--s-8)}.gl-card dd{display:inline}}
 /* code colours: Shiki's quiet min-light / min-dark, on the page's own paper */
 [data-theme=dark] .astro-code,[data-theme=dark] .astro-code span{color:var(--shiki-dark)!important}
 
@@ -166,7 +166,7 @@
   .lede-wrap{display:block}
 }
 
-@media (max-width:900px){
+@media (max-width:56.25em){
   /* one column: the case study kept its desktop grid (200px + text), which squeezed tablets into the 200px track */
   .lede-wrap{padding:var(--s-48) 0 var(--s-48)}
   .livel a{grid-template-columns:1fr}.livel .dk{grid-row:2}.livel .m{grid-column:1;grid-row:3}
@@ -205,7 +205,7 @@
    covers the page, and the page inks in, top to bottom. Under the grain (z 90) so the paper texture never changes. */
 /* under 1272px the columns get narrow, so the meta column starts one column earlier (9–12) */
 .livel{border-top:1px solid var(--rule)}
-@media (min-width:901px){
+@media (min-width:56.26em){
   .lede,.livel a{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap)}
   .lede-wrap{max-width:none;padding-bottom:0}
   .lede>p{grid-column:1/9}
@@ -234,7 +234,7 @@
 }
 /* phones: each job is one block (name and role with the years beside them, what I did below), and the Baze
    blurb goes under its name instead of squeezing between the name and the link */
-@media (max-width:900px){
+@media (max-width:56.25em){
   .lede>p:first-child{font-size:var(--t-2xl);line-height:var(--lh-heading)}.livel .lt{font-size:var(--t-xl)}
 }/* =====================================================================
    v2 bridge (2026-12-21). Loaded after global.css and v2.css by Base.astro only (the resume has v2's look from its own resume.css).
@@ -269,14 +269,14 @@
 
 /* the first design's home grid */
 :root{--cols:repeat(12,minmax(0,1fr));--gap:var(--s-24);--mc:10}
-@media (max-width:1271px){:root{--mc:9}}
+@media (max-width:79.4375em){:root{--mc:9}}
 :lang(ko) .lt{letter-spacing:-.025em}
 [lang=en] .lt{letter-spacing:-.015em}
 
 /* the wall and the filmstrip measure themselves against the old rail and centring, so the lab keeps that geometry inside
    the new nav and footer */
 [data-page=lab] main{ --cols:repeat(12,minmax(0,1fr)); padding:0 var(--m); }
-@media (min-width:901px){
+@media (min-width:56.26em){
   [data-page=lab]{ --rail:272px; --gut:max(0px, (100vw - 1272px) / 2); }
   [data-page=lab] main{ margin-left:calc(var(--gut) + var(--rail)); padding:0 var(--s-48) 0 0; max-width:1000px; }
 }

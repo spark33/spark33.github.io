@@ -14,4 +14,4 @@ const { src, width, height, alt, lang, eager = false, corner, phone } = Astro.pr
 const cut = corner ? `--cx:${(corner / width * 100).toFixed(2)}%;--cy:${(corner / height * 100).toFixed(2)}%` : undefined;
 const crop = phone && cropAttr(width, height, [phone.x, phone.y, phone.width, phone.height]);
 ---
-<a class="zoom" href={src} aria-haspopup="dialog" data-astro-reload><span class="sr-only">{UI[lang].v2.openFull}</span><picture>{phone && <source media="(max-width:767px)" srcset={phone.src} width={phone.width} height={phone.height} data-crop={crop} />}<img src={src} width={width} height={height} alt={alt} style={cut} loading={eager ? undefined : 'lazy'} decoding={eager ? undefined : 'async'} /></picture></a>
+<a class="zoom" href={src} aria-haspopup="dialog" data-astro-reload><span class="sr-only">{UI[lang].v2.openFull}</span><picture>{phone && <source media="(max-width:47.99em)" srcset={phone.src} width={phone.width} height={phone.height} data-crop={crop} />}<img src={src} width={width} height={height} alt={alt} style={cut} loading={eager ? undefined : 'lazy'} decoding={eager ? undefined : 'async'} /></picture></a>

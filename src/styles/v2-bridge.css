@@ -83,12 +83,12 @@ header.wrap{ position:relative; z-index:2; }
 .essay-head .glance .g-links{ margin-top:var(--s5); display:flex; flex-wrap:wrap; column-gap:var(--s5); }
 .glance dd a{ color:var(--link); }
 /* below 1024 the prototype puts the card on columns 7-12 beside a lead on 4-9; it gets its own row instead */
-@media (max-width:1023px){ .page-head .glance{ grid-column:4 / -1; grid-row:auto; align-self:start; max-width:40em; } }
+@media (max-width:63.99em){ .page-head .glance{ grid-column:4 / -1; grid-row:auto; align-self:start; max-width:40em; } }
 /* the case study's facts are two or three words each: two columns there, not a list down the edge of an empty card (a piece's facts are sentences and keep the width) */
-@media (min-width:768px) and (max-width:1023px){ .case .glance .g-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:var(--gutter); } }
+@media (min-width:48em) and (max-width:63.99em){ .case .glance .g-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:var(--gutter); } }
 /* tablets: with the card on its own row nothing sits beside the lead, so the lead takes all of the body columns */
-@media (min-width:768px) and (max-width:1023px){ .page-head .lead{ grid-column:4 / -1; } }
-@media (max-width:767px){ .page-head .glance{ grid-column:1 / -1; } }
+@media (min-width:48em) and (max-width:63.99em){ .page-head .lead{ grid-column:4 / -1; } }
+@media (max-width:47.99em){ .page-head .glance{ grid-column:1 / -1; } }
 
 .pspec{ margin-top:var(--gap-block); }
 .pspec > .wide{ grid-column:4 / -1; width:auto; margin:0; }
@@ -97,7 +97,7 @@ header.wrap{ position:relative; z-index:2; }
 /* sola's day, to scale (AgentDay.astro). --at is a time in % of the day, --n the message's place in the row. Wide: a line runs from each
    message's moment down to its column. Narrow: the columns become a list in the same order, and the lines go */
 .sday{ container-type:inline-size; --band:var(--s8); }
-.sday .hours{ position:relative; height:var(--s5); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
+.sday .hours{ position:relative; height:1.5rem; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
 .sday .hours span{ position:absolute; left:calc(var(--at) * 1%); translate:-50% 0; }
 .sday .hours span:first-child{ translate:0 0; }
 .sday .hours span:last-child{ translate:-100% 0; }
@@ -108,7 +108,7 @@ header.wrap{ position:relative; z-index:2; }
 .sday time{ margin-right:var(--s2); font-size:var(--fs-h2); line-height:var(--lh-h2); color:var(--ink); font-variant-numeric:tabular-nums lining-nums; }
 .sday li > p + p{ text-wrap:pretty; }
 .sday figcaption{ margin-top:var(--s6); }   /* as far as one message from the next, so it isn't read as the last one's */
-@container (min-width:640px){   /* a 768 tablet and a printed page still get the lines */
+@container (min-width:40rem){   /* a 768 tablet and a printed page still get the lines */
   .sday ol{ --band:var(--s9); grid-template-columns:repeat(3, minmax(0, 1fr)); padding-top:calc(var(--band) + var(--s7)); }
   .sday li::after{ --from:calc((100% + var(--gutter)) / 3 * var(--n)); content:""; position:absolute; box-sizing:border-box; top:var(--band); left:var(--from); width:calc(var(--at) * 1% + var(--s1) - var(--from)); height:var(--s5); border:solid var(--ink); border-width:0 1.5px 1.5px 0; }
   .sday time{ display:block; margin:0; }
@@ -121,14 +121,14 @@ header.wrap{ position:relative; z-index:2; }
    frame at every width, as it does on phones, and its arrow stops on the frame's top edge */
 .pbody > .lead .figbox.mk-layer:has(> .mnote){ margin-top:calc(var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); }
 .pbody > .lead .mnote{ top:auto; bottom:calc(100% + var(--s6)); left:0; right:0; translate:none; width:auto; text-align:left; }
-@media (min-width:768px){ .pbody > .lead .mnote{ left:calc((100% + var(--gutter)) / 4); } }   /* on column 4, so its arrow has room to reach back */
+@media (min-width:48em){ .pbody > .lead .mnote{ left:calc((100% + var(--gutter)) / 4); } }   /* on column 4, so its arrow has room to reach back */
 /* small phones: 360 keeps a note on one line, 320 gives it two; the options that lost go above the one that won */
-@media (max-width:389px){
+@media (max-width:24.3125em){
   .mnote{ padding-right:0; }
   .hlist{ grid-template-columns:repeat(2, max-content); }
   .hlist .chose{ grid-column:1 / -1; grid-row:3; justify-self:start; margin:var(--s4) 0 0 var(--s4); }
 }
-@media (max-width:359px){ :is(.figbox, .pbody > .lead .figbox).mk-layer:has(> .mnote){ margin-top:calc(2 * var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); } }
+@media (max-width:22.4375em){ :is(.figbox, .pbody > .lead .figbox).mk-layer:has(> .mnote){ margin-top:calc(2 * var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); } }
 .pbody > .lead :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .pbody > .lead figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
 /* the prose shares the page's columns (subgrid; no size containment here, which would turn the subgrid off). --margin is
@@ -163,11 +163,11 @@ header.wrap{ position:relative; z-index:2; }
 .sn{ width:calc(var(--margin) - var(--gutter)); color:var(--muted); }
 .prose p.todo{ border-radius:var(--r-figure); border:1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); padding:var(--s5); }
 .prose p.slot{ border-radius:var(--r-figure); }
-@media (min-width:1200px){
+@media (min-width:75em){
   /* the caption's last baseline on the diagram's bottom edge: 6.7px of its 14px (×1.5) line sits under the baseline */
   .prose :is(figure.dd, figure.split, figure.pxs, figure.kept, figure.rules) > figcaption{ left:calc(100% + var(--gutter)); width:calc(var(--margin) - var(--gutter)); bottom:-.476em; }
 }
-@media (max-width:1199px){
+@media (max-width:74.99em){
   .pbody > .prose{ --margin:0px; }
   .prose > *{ grid-column:4 / -1; max-width:var(--measure); }
   .prose > :is(figure, p.slot, p:has(> img:only-child), .crrud){ max-width:none; }
@@ -175,11 +175,11 @@ header.wrap{ position:relative; z-index:2; }
   .prose > h2{ grid-column:1 / -1; max-width:none; }
   .prose > h2 + *, .prose > h2:first-child + *{ margin-top:var(--gap-in); }
 }
-@media (min-width:768px) and (max-width:1199px){   /* Keep reading, at the foot of a piece, goes above its line as well */
+@media (min-width:48em) and (max-width:74.99em){   /* Keep reading, at the foot of a piece, goes above its line as well */
   .keep .sec-head .col-head{ grid-column:1 / -1; }
   .keep .sec-head .dek{ margin-top:var(--gap-in); }
 }
-@media (max-width:767px){
+@media (max-width:47.99em){
   .prose > *, .prose > h2{ grid-column:1 / -1; }
   .pspec > .wide{ grid-column:1 / -1; }
 }
@@ -187,8 +187,8 @@ header.wrap{ position:relative; z-index:2; }
 .pfoot > .pend{ grid-column:4 / span 6; margin:0; padding-top:var(--s5); border-top:1px solid var(--line); color:var(--muted); font-size:var(--fs-body); }
 .pend .acts{ gap:var(--s5); }
 .pend .acts :is(a, .copy){ min-height:44px; display:inline-flex; align-items:center; color:var(--link); text-decoration:underline; text-decoration-color:currentColor; }
-@media (max-width:1199px){ .pfoot > .pend{ grid-column:4 / -1; max-width:var(--measure); } }
-@media (max-width:767px){ .pfoot > .pend{ grid-column:1 / -1; } }
+@media (max-width:74.99em){ .pfoot > .pend{ grid-column:4 / -1; max-width:var(--measure); } }
+@media (max-width:47.99em){ .pfoot > .pend{ grid-column:1 / -1; } }
 .endmark{ color:var(--ink); }
 .endmark circle{ fill:none; stroke:currentColor; stroke-width:1.25px; }
 .endmark path{ fill:currentColor; }
@@ -197,7 +197,7 @@ header.wrap{ position:relative; z-index:2; }
    screens --margin is set from .pbody's width (the column W = 6 columns + 5 gutters of 12 = 50cqw - gutter/2, and the
    margin = W/2 + gutter/2), and a note's float is pushed out by what the paragraph is short of W */
 .prose > :is(p, ul, ol):not(.slot, .todo, :has(> img:only-child)){ max-width:calc(var(--fs-body) * 34); }
-@media (min-width:1200px){
+@media (min-width:75em){
   .pbody{ container-type:inline-size; }
   .pbody > .prose{ --margin:calc(25cqw + var(--gutter) / 4); }
   .prose .sn{ margin-right:calc(-1 * var(--margin) - max(0px, 50cqw - var(--gutter) / 2 - var(--fs-body) * 34)); }
@@ -225,15 +225,15 @@ header.wrap{ position:relative; z-index:2; }
 .fig .figbox :is(img, video){ border:0; }
 .zoom picture{ display:contents; }
 /* a phone cut shows a part of the capture, so a note's target has its place in the cut (inline, src/lib/figures.ts) */
-@media (max-width:560px){ .target[style*="--pl"]{ left:var(--pl) !important; top:var(--pt) !important; width:var(--pw) !important; height:var(--ph) !important; } }
+@media (max-width:35em){ .target[style*="--pl"]{ left:var(--pl) !important; top:var(--pt) !important; width:var(--pw) !important; height:var(--ph) !important; } }
 /* a recording at rest: its poster and one play button in the middle; the whole picture is the target (src/lib/figures.ts) */
 .vplay{ position:absolute; inset:0; display:grid; place-items:center; border-radius:var(--r-figure); }
 .vplay svg{ width:64px; height:64px; fill:var(--ink); transition:transform var(--dur-feedback) var(--ease-out); }
 .vplay path{ fill:var(--ground); }
 .vplay:active svg{ transform:scale(.97); }
-@media (max-width:767px){ .vplay svg{ width:48px; height:48px; } }   /* the picture is ~195px tall there */
+@media (max-width:47.99em){ .vplay svg{ width:48px; height:48px; } }   /* the picture is ~195px tall there */
 .expand figcaption .link:not(:last-child){ margin-right:var(--s4); }   /* two links after a caption: read the story, try the product */
-@media (max-width:767px){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
+@media (max-width:47.99em){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .case .col-body > .argued{ color:var(--muted); }
 .case .mock{ border-radius:var(--r-figure); }
@@ -258,7 +258,7 @@ header.wrap{ position:relative; z-index:2; }
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; }
 .nf h1{ font-size:var(--fs-title); line-height:var(--lh-title); letter-spacing:var(--sans-title-track); font-weight:var(--sans-w-strong); grid-column:1 / -1; text-wrap:balance; }
 .nf p{ grid-column:4 / -1; margin-top:var(--s7); font-size:var(--fs-body); }
-@media (max-width:767px){ .nf p{ grid-column:1 / -1; } }   /* four columns there: column 4 is a sliver at the right edge */
+@media (max-width:47.99em){ .nf p{ grid-column:1 / -1; } }   /* four columns there: column 4 is a sliver at the right edge */
 .nf .link{ display:inline-flex; align-items:center; min-height:44px; }
 
 .cv .did a{ color:var(--link); }
@@ -266,14 +266,14 @@ header.wrap{ position:relative; z-index:2; }
 /* ---- 3g. line breaks: no last line of one word, no year or hyphenated word cut in two ---- */
 .nowrap{ white-space:nowrap; }
 .wb .ask .t-pen{ text-wrap:balance; }
-@media (max-width:767px){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
+@media (max-width:47.99em){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
 
 /* a hand note in the margin: no last line of one word */
 .figrow > .fnote{ text-wrap:balance; }
 /* tablets: a page's title was the size of its section headings there (30/30). 36, and the home's hello 42, keep the order */
-@media (min-width:768px) and (max-width:1080px){ :root{ --fs-title:max(36px, 3.33vw); --fs-display:max(42px, 4.44vw); } }
+@media (min-width:48em) and (max-width:67.5em){ :root{ --fs-title:max(2.25rem, 3.33vw); --fs-display:max(2.625rem, 4.44vw); } }
 /* tablets: the design ask takes two lines, and a highlighter follows each line instead of filling the box around both */
-@media (min-width:768px) and (max-width:1023px){
+@media (min-width:48em) and (max-width:63.99em){
   .wb .tone-design .t-pen{ background:none; padding:0; }
   .wb .tone-design .t-pen > span{ background:var(--iface-chip); padding:0 .15em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 }
@@ -285,14 +285,15 @@ header.wrap{ position:relative; z-index:2; }
 .model svg{ display:block; width:100%; height:auto; }
 .model svg.m-wide{ display:none; }
 .model svg.m-tall{ max-width:22em; }
-@container (min-width:680px){ .model svg.m-wide{ display:block; } .model svg.m-tall{ display:none; } }
+@container (min-width:42.5rem){ .model svg.m-wide{ display:block; } .model svg.m-tall{ display:none; } }
 .model .lines path{ fill:none; stroke:var(--mark-note); stroke-width:var(--stroke-pen); stroke-linecap:round; stroke-linejoin:round; }
 .model .lines .inferred{ stroke-dasharray:5 6; }
 .model .nouns rect{ fill:var(--ground); stroke:var(--ink); stroke-width:1.5px; }
-.model .nouns text{ font-family:var(--sans); font-weight:var(--sans-w-strong); font-size:var(--fs-body); fill:var(--ink); text-anchor:middle; }
+.model .nouns text{ font-family:var(--sans); font-weight:var(--sans-w-strong); fill:var(--ink); text-anchor:middle; }
 /* a verb sits on its line, which opens for it */
 .model .verbs rect{ fill:var(--ground); }
-.model .verbs text{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:var(--fs-pen); fill:var(--mark-note); text-anchor:middle; }
+.model .verbs text{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); fill:var(--mark-note); text-anchor:middle; }   /* sizes are the drawing's own (model.ts), so its names always fit its boxes; the drawing itself grows with the text around it */
+@media (max-width:47.99em){ .model .nouns text{ font-size:.94445em; } .model .verbs text{ font-size:.91667em; } }   /* 17 and 22, the phone sizes */
 .model .ring{ fill:none; stroke:var(--mark-decision); stroke-width:var(--stroke-circle); stroke-linecap:round; }
 
 /* data-model: the empty cell and the screen that would fill it. The row is the grid's own; the screen is a sketch, so it has the model's ink
@@ -324,11 +325,11 @@ header.wrap{ position:relative; z-index:2; }
 .prose .song-screen li i{ display:block; height:calc(var(--n) * 1px); margin:var(--s1) 0 var(--s2); background:var(--line); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .prose .song-screen .most, .prose .song-screen .most b{ color:var(--ink); font-weight:var(--sans-w-strong); }
 .prose .song-screen .most i{ background:var(--ink); }
-@container (min-width:440px){
-  .prose .song-both{ grid-template-columns:minmax(0, 1fr) minmax(276px, 43%); gap:clamp(var(--s5), 15cqw - var(--s7), var(--s9)); align-items:center; }
+@container (min-width:27.5rem){
+  .prose .song-both{ grid-template-columns:minmax(0, 1fr) minmax(17.25rem, 43%); gap:clamp(var(--s5), 15cqw - var(--s7), var(--s9)); align-items:center; }
   #song-edge{ inset:0; }
 }
-@container (min-width:760px){ .prose .song-screen{ padding:var(--s5); } }
+@container (min-width:47.5rem){ .prose .song-screen{ padding:var(--s5); } }
 @media (forced-colors:active){ .prose .song-screen li i{ background:GrayText; } .prose .song-screen .most i{ background:CanvasText; } }
 
 /* palette: the piece's colors, big enough to judge. One strip with no gaps, the way they meet on a screen; name and hex under each.
@@ -352,7 +353,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose .send i{ width:128px; height:128px; background:var(--a); -webkit-mask:var(--arrow) center / contain no-repeat; mask:var(--arrow) center / contain no-repeat;
   --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4M5 11l7-7 7 7'/%3E%3C/svg%3E"); }
 .prose .send i + i{ width:24px; height:24px; }
-@media (max-width:767px){
+@media (max-width:47.99em){
   .prose .paints ul{ grid-auto-flow:row; }
   .prose .paints li{ display:grid; grid-template-columns:minmax(0, 1fr) 8.5em; column-gap:var(--s4); align-content:center; padding:0; }
   .prose .paints li::before{ grid-row:1 / span 2; height:72px; margin:0; }
@@ -362,7 +363,7 @@ header.wrap{ position:relative; z-index:2; }
   .prose .send p{ height:160px; gap:var(--s5); }
   .prose .send i:first-child{ width:80px; height:80px; }
 }
-@media (max-width:374px){ .prose .send p{ gap:var(--s4); } .prose .send i:first-child{ width:64px; height:64px; } }
+@media (max-width:23.375em){ .prose .send p{ gap:var(--s4); } .prose .send i:first-child{ width:64px; height:64px; } }
 
 /* sola: its mornings before and after the one-reminder rule. The same names stay in the same columns, so three gray boxes and the
    message closing into one is the drawing. Black does work, gray reminds; a dashed box is work that went missing, noted in the pen */
@@ -382,7 +383,7 @@ header.wrap{ position:relative; z-index:2; }
 .mornings .does span{ background:var(--ink); color:var(--ground); }
 .mornings .gone span{ background:none; border:1.5px dashed var(--muted); color:var(--muted); }
 .mornings .gone em{ grid-column:2; grid-row:2; margin-top:var(--s1); font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-style:normal; font-size:var(--fs-pen); line-height:var(--lh-pen); color:var(--mark-note); }
-@container (min-width:680px){
+@container (min-width:42.5rem){
   .mornings ul{ grid-template-columns:repeat(6, minmax(0, 1fr)); column-gap:var(--s3); }
   .mornings ul li{ grid-column:span 1; display:flex; flex-direction:column; align-items:stretch; row-gap:var(--s1); }
   .mornings .was li:first-child, .mornings .gone{ grid-column:2; }
@@ -408,7 +409,7 @@ header.wrap{ position:relative; z-index:2; }
 .hits .bar{ display:inline-block; position:relative; vertical-align:-.05em; width:min(100%, 12em); height:.7em; border-radius:0; background:color-mix(in srgb, var(--ink) 16%, transparent); }
 .hits :is(dl div:nth-child(3), .new) .bar{ width:5em; }
 .hits .new{ color:var(--ink); font-weight:var(--sans-w-strong); }
-@container (min-width:680px){
+@container (min-width:42.5rem){
   .hits .mail{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--gutter); }
   .hits .what{ grid-column:1 / -1; }
   .hits .mail > div{ display:flex; flex-direction:column; }
@@ -425,7 +426,7 @@ header.wrap{ position:relative; z-index:2; }
 .replays small{ display:block; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .replays b{ grid-column:3; grid-row:1; font-size:var(--fs-small); font-weight:var(--sans-w); color:var(--muted); }
 .replays .part b{ color:var(--ink); font-weight:var(--sans-w-strong); }
-@container (min-width:680px){
+@container (min-width:42.5rem){
   .prose .replays li{ grid-template-columns:.78em 5em minmax(0, 1fr) auto; }
   .replays li::after{ margin-top:.41em; }
   .replays li > span{ grid-column:3; grid-row:1; }
@@ -440,13 +441,13 @@ header.wrap{ position:relative; z-index:2; }
 .prose .drained img + img{ margin-top:var(--s2); }   /* palette: the same crop in color, then in gray */
 .prose .refs p{ margin:var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); text-wrap:pretty; }
 .prose .refs p b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
-@media (max-width:767px){ .prose .refs ul{ grid-template-columns:minmax(0, 1fr); } }
-@media (max-width:1023px){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
+@media (max-width:47.99em){ .prose .refs ul{ grid-template-columns:minmax(0, 1fr); } }
+@media (max-width:63.99em){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
 
 /* redesign-skill: the day it was built, to scale. --a and --b are where a stretch starts and ends, in % of 10:52 to 18:25. Wide: the day
    runs across and each label starts at its stretch (the last one ends at the day's end). Narrow: it runs down, labels to the right */
 .prose .day{ container-type:inline-size; }
-.prose .day ol{ position:relative; margin:0; padding:0; height:400px; }
+.prose .day ol{ position:relative; margin:0; padding:0; height:25rem; }
 .prose .day ol::before{ content:""; position:absolute; inset:0 auto 0 0; width:var(--s7); border-radius:var(--r-figure) var(--r-figure) 0 0; background:var(--card); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .prose .day li{ position:absolute; inset:calc(var(--a) * 1%) 0 auto 0; height:calc((var(--b) - var(--a)) * 1%); min-height:4px; margin:0; padding:0 0 0 calc(var(--s7) + var(--s4)); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .prose .day li::before{ content:""; position:absolute; inset:0 auto 0 0; width:var(--s7); margin:0; background:var(--ink); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
@@ -454,15 +455,15 @@ header.wrap{ position:relative; z-index:2; }
 .prose .day b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); font-variant-numeric:tabular-nums lining-nums; }
 .prose .day li:last-child{ top:auto; bottom:0; display:flex; flex-direction:column; justify-content:flex-end; }
 .prose :is(.refs, .day) figcaption{ text-wrap:pretty; }
-@container (min-width:680px){
-  .prose .day ol{ height:136px; }
+@container (min-width:42.5rem){
+  .prose .day ol{ height:8.5rem; }
   .prose .day ol::before{ inset:0 0 auto; width:auto; height:var(--s8); border-radius:var(--r-figure) 0 0 var(--r-figure); }
   .prose .day li{ inset:0 auto auto calc(var(--a) * 1%); width:max-content; max-width:35%; height:auto; min-height:0; padding:calc(var(--s8) + var(--s3)) 0 0; text-wrap:balance; }
   .prose .day li::before{ inset:0 auto auto 0; width:calc((var(--b) - var(--a)) * 1cqw); height:var(--s8); }
   .prose .day li:first-child::before{ border-radius:var(--r-figure) 0 0 var(--r-figure); }
   .prose .day li:last-child{ inset:0 0 auto auto; display:block; text-align:right; }
   .prose .day li:last-child::before{ left:auto; right:0; min-width:4px; }
-  .prose:lang(ko) .day ol{ height:115px; }   /* its labels are one line shorter */
+  .prose:lang(ko) .day ol{ height:7.1875rem; }   /* its labels are one line shorter */
 }
 
 @media (forced-colors:active){ .prose .day ol::before{ border:1px solid CanvasText; } .prose .day li::before{ background:CanvasText; } }
@@ -474,7 +475,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose pre .cp{ position:relative; right:auto; top:auto; min-width:3.6em; text-align:right; }   /* room for "Copied", so the command doesn't rewrap */
 .prose pre .cp::after{ content:""; position:absolute; inset:50% 0 auto; height:44px; translate:0 -50%; }
 /* phones and tablets: Copy goes under the command, which then fits without breaking "--skill" in two */
-@media (max-width:1023px){ .prose pre{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s3); } .prose pre .cp{ justify-self:start; text-align:left; } }
+@media (max-width:63.99em){ .prose pre{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s3); } .prose pre .cp{ justify-self:start; text-align:left; } }
 /* the 104px header band is 21px tall at 1:5: its label sits inside it, above the line */
 .prose .px i span{ line-height:var(--lh-solid); }
 /* the CRRUD table scrolls in its own box (keyboard too), its caption stays put, and an edge shade says there is more that way.
@@ -485,16 +486,16 @@ header.wrap{ position:relative; z-index:2; }
   linear-gradient(to right, color-mix(in srgb, var(--ink) 16%, transparent), transparent) left / 12px 100% no-repeat scroll,
   linear-gradient(to left, color-mix(in srgb, var(--ink) 16%, transparent), transparent) right / 12px 100% no-repeat scroll; }
 /* the statuses: three to a row on a tablet, two on a phone like the lanes, an arrow only between neighbours */
-@media (min-width:768px) and (max-width:1199px){
+@media (min-width:48em) and (max-width:74.99em){
   .prose .flow ol{ display:grid; grid-template-columns:repeat(3, 1fr); }
   .prose .flow li:nth-child(3n)::after{ content:none; }
 }
-@media (max-width:767px){
+@media (max-width:47.99em){
   .prose .flow ol{ display:grid; grid-template-columns:1fr 1fr; }
   .prose .flow li:nth-child(even)::after{ content:none; }
 }
 .prose .rules time{ white-space:nowrap; }
-@media (min-width:641px){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
+@media (min-width:40.01em){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
 
 /* ---- 3h. the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
    viewer's own backdrop and picture wait until it lands ---- */
