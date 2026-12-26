@@ -19,7 +19,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 베이즈가 된 코드베이스는 챗봇을 만드는 콘솔로 출발했고 색도 마인드로직이 2023년부터 운영하던 콘솔에서 물려받았다. 어두운 슬레이트 위의 민트, `#45EC88`이다. 당시 마인드로직 웹사이트도 같은 민트를 썼다.
 
 <figure>
-<img src="/writing/palette/mindlogic-2023.webp" alt="2023년 11월의 mindlogic.ai. 짙은 남색 바탕에 흰색과 민트색 글자로 “Tell us your chatbot needs!”라고 적혀 있다" loading="lazy" width="2880" height="1696" data-small="1200">
+<img src="/writing/palette/mindlogic-2023.webp" alt="2023년 11월의 mindlogic.ai. 짙은 남색 바탕에 흰색과 민트색 글자로 “Tell us your chatbot needs!”라고 적혀 있다" loading="lazy" width="2880" height="1280" data-small="1200">
 <figcaption>mindlogic.ai, 2023년 11월. 웨이백 머신 캡처.</figcaption>
 </figure>
 

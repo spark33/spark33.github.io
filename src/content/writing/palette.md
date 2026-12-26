@@ -23,7 +23,7 @@ By then it had already done its real job. The week before, we'd used it to swap 
 The codebase that became Baze started as a console for building chatbots, and it inherited the colors of the console Mindlogic had run since 2023: a mint, `#45EC88`, on a dark slate. Mindlogic's own site used the same mint.
 
 <figure>
-<img src="/writing/palette/mindlogic-2023.webp" alt="mindlogic.ai in November 2023: white and mint type on a dark navy page that reads ‘Tell us your chatbot needs!’" loading="lazy" width="2880" height="1696" data-small="1200">
+<img src="/writing/palette/mindlogic-2023.webp" alt="mindlogic.ai in November 2023: white and mint type on a dark navy page that reads ‘Tell us your chatbot needs!’" loading="lazy" width="2880" height="1280" data-small="1200">
 <figcaption>mindlogic.ai, November 2023, from the Wayback Machine.</figcaption>
 </figure>
 
