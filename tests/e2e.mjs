@@ -1364,7 +1364,7 @@ if (run('sources')) { phase = 'sources';
 // baze.co, and the same for mindlogic.ai; and the home picture's phone cut is the same pixels as the whole capture
 if (run('english')) { phase = 'english';
   const p = await mk({ w: 1440, h: 900 });
-  for (const path of [...EN, ...EN.map((x) => '/ko' + x), '/lab/', '/lab/popovers/']) { const r = await p.goto(B + path, { waitUntil: 'load' }); if (r.status() === 404) continue;
+  for (const path of [...EN, ...EN.map((x) => '/ko' + x), '/lab/hero/', '/ko/lab/hero/']) { const r = await p.goto(B + path, { waitUntil: 'load' }); if (r.status() === 404) continue;
     const a = await p.evaluate(() => [...document.querySelectorAll('a[href*="//baze.co"], a[href*="//mindlogic.ai"]')].map((x) => x.href)), need = /^(\/ko)?\/($|work\/baze|writing\/(palette|the-sheet))/.test(path);
     if (need || a.length) ok(`english ${path}: baze.co and mindlogic.ai in the page's own language`, (!need || a.some((x) => /baze/.test(x))) && a.every((x) => (path.startsWith('/ko') ? ['https://baze.co/', 'https://mindlogic.ai/'] : ['https://baze.co/en/', 'https://mindlogic.ai/en']).includes(x)), a.join()); }
   await p.goto(B + '/', { waitUntil: 'load' });
