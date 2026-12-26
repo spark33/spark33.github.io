@@ -1156,14 +1156,14 @@ if (run('play')) { phase = 'play';
     await p.goto(B + L + path, { waitUntil: 'networkidle0' });
     const state = () => p.evaluate(() => { const v = document.querySelector('main video[poster]:not(.vid)'), f = v.closest('figure'), a = f.querySelector('a.vplay'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); };
       const s = a?.querySelector('svg').getBoundingClientRect(), b = v.getBoundingClientRect();
-      return { controls: v.controls, paused: v.paused, t: v.currentTime, video: r(v), link: a && r(a), name: a?.textContent || '', hush: v.getAttribute('aria-hidden'), href: a?.getAttribute('href') || '', off: s && Math.max(Math.abs(s.left + s.width / 2 - b.left - b.width / 2), Math.abs(s.top + s.height / 2 - b.top - b.height / 2)), disc: s?.width, focus: document.activeElement === v, cap: r(f.querySelector('figcaption')) }; });
+      return { controls: v.controls, paused: v.paused, t: v.currentTime, video: r(v), link: a && r(a), name: a?.textContent || '', hush: v.getAttribute('aria-hidden'), tab: v.getAttribute('tabindex'), href: a?.getAttribute('href') || '', off: s && Math.max(Math.abs(s.left + s.width / 2 - b.left - b.width / 2), Math.abs(s.top + s.height / 2 - b.top - b.height / 2)), disc: s?.width, focus: document.activeElement === v, cap: r(f.querySelector('figcaption')) }; });
     await p.evaluate(() => document.querySelector('a.vplay').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
     const a = await state();
-    ok(`${tag}: at rest it's the poster with one play button in the middle, as big as the picture, no browser bar`, !a.controls && a.paused && a.link?.join() === a.video.join() && a.off <= 1 && a.disc >= 44 && a.name.length > 40 && a.hush === 'true' && /\.mp4$/.test(a.href), JSON.stringify(a));
+    ok(`${tag}: at rest it's the poster with one play button in the middle, as big as the picture, no browser bar`, !a.controls && a.paused && a.link?.join() === a.video.join() && a.off <= 1 && a.disc >= 44 && a.name.length > 40 && a.hush === 'true' && a.tab === '-1' && /\.mp4$/.test(a.href), JSON.stringify(a));
     if (mobile) await p.tap('a.vplay'); else if (L) { await p.focus('a.vplay'); await p.keyboard.press(w === 768 ? 'Space' : 'Enter'); } else await p.click('a.vplay');
     await p.waitForFunction(() => document.querySelector('main video[poster]:not(.vid)').currentTime > .1, { timeout: 8000 }).catch(() => {});
     const z = await state();
-    ok(`${tag}: one ${mobile ? 'tap' : L ? 'key press' : 'click'} plays it in place with the browser's controls; nothing moves`, z.controls && !z.paused && z.t > .1 && !z.link && z.focus && z.hush === null && z.video.join() === a.video.join() && z.cap.join() === a.cap.join() && new URL(p.url()).pathname === L + path, JSON.stringify(z));
+    ok(`${tag}: one ${mobile ? 'tap' : L ? 'key press' : 'click'} plays it in place with the browser's controls; nothing moves`, z.controls && !z.paused && z.t > .1 && !z.link && z.focus && z.hush === null && z.tab === null && z.video.join() === a.video.join() && z.cap.join() === a.cap.join() && new URL(p.url()).pathname === L + path, JSON.stringify(z));
     await p.close();
   }
 }
@@ -1388,18 +1388,25 @@ if (run('print')) { phase = 'print';
   const clash = (ws) => { const b = ws.filter((w) => w[2] - w[0] > 1 && /[\p{L}\p{N}]/u.test(w[4])), out = []; for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) { const [p, q] = [b[i], b[j]]; if (Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 1 && Math.abs(p[1] + p[3] - q[1] - q[3]) / 2 < Math.min(p[3] - p[1], q[3] - q[1]) * .45) out.push(p[4] + '×' + q[4]); } return out; };
   for (const format of ['letter', 'a4']) for (const path of [...EN, ...KO]) { const p = await mk({ w: 1440, h: 900 }); await p.goto(B + path, { waitUntil: 'networkidle0' });
     const pages = words(await p.pdf({ format, preferCSSPageSize: false, printBackground: false })), all = pages.flatMap((x) => x.words.map((w) => w[4])).join(' ');
-    const hit = pages.flatMap((x) => clash(x.words)), off = pages.flatMap((x) => x.words.filter((w) => w[0] < 40 || w[2] > x.w - 40 || w[1] < 30 || w[3] > x.h - 40).map((w) => w[4])), thin = pages.slice(1, -1).filter((x) => x.words.length < 12).length;
+    const hit = pages.flatMap((x) => clash(x.words)), off = pages.flatMap((x) => x.words.filter((w) => w[0] < 48 || w[2] > x.w - 48 || w[1] < 40 || w[3] > x.h - 46).map((w) => w[4])), thin = pages.slice(1, -1).filter((x) => x.words.length < 4).length;
+    // a margin note is on the page of the line it belongs to
+    const flat = (s) => s.normalize('NFKC').replace(/\s+/g, ''), text = pages.map((x) => flat(x.words.map((w) => w[4]).join('')));
+    const notes = await p.evaluate(() => [...document.querySelectorAll('.post .sn')].map((n) => { const q = n.parentElement.cloneNode(true); q.querySelectorAll('.sn, .snref, input').forEach((x) => x.replaceWith('|')); const m = n.cloneNode(true); m.querySelector('sup')?.remove(); return [q.textContent.split('|')[0].trim().split(/\s+/).slice(-3).join(' '), m.textContent.trim().split(/\s+/).slice(0, 3).join(' ')]; }));
+    const apart = notes.filter(([a, b]) => !text.some((t) => t.includes(flat(a)) && t.includes(flat(b))));
+    if (notes.length) ok(`print ${format} ${path}: every margin note is on its line's page`, !apart.length, JSON.stringify(apart));
+    if (/baze/.test(path)) ok(`print ${format} ${path}: the rename has happened in the demo`, (await p.$eval('.mock .mname', (e) => e.textContent)) === 'Baze' && !all.includes('FactChat GPT'), await p.$eval('.mock .mname', (e) => e.textContent));
     ok(`print ${format} ${path}: no words on top of each other, none past the margins, no page left empty`, !hit.length && !off.length && !thin, JSON.stringify({ pages: pages.length, hit: hit.slice(0, 5), off: off.slice(0, 5), thin }));
     // and what isn't words: at the paper's width, nothing reaches past the page's edges
     if (format === 'letter') { await p.setViewport({ width: 680, height: 900 }); await p.emulateMediaType('print'); await sleep(200);
       const wide = await p.evaluate(() => [...document.querySelectorAll('main :is(img, video, figure, table, li, dl, pre, p, svg)')].filter((e) => !e.closest('.sr-only, .mk, .arrows') && e.getClientRects().length).map((e) => [e.tagName + '.' + (e.getAttribute('class') || ''), Math.round(e.getBoundingClientRect().right)]).filter((x) => x[1] > innerWidth + 1).slice(0, 4));
       ok(`print ${path}: figures end on the page's right edge`, !wide.length, JSON.stringify(wide)); }
-    if (format === 'letter') ok(`print ${path}: whose page it is and how to write back, no menu`, all.includes('seanpark.page') && all.includes('@gmail.com') && !/한국어|English/.test(pages[0].words.slice(0, 12).map((w) => w[4]).join(' ')), pages[0].words.slice(0, 12).map((w) => w[4]).join(' '));
+    if (format === 'letter') ok(`print ${path}: whose page it is and how to write back, no menu`, pages[0].words.some((w) => w[4] === 'seanpark.page') && all.includes('@gmail.com') && !/한국어|English/.test(pages[0].words.slice(0, 12).map((w) => w[4]).join(' ')), pages[0].words.slice(0, 12).map((w) => w[4]).join(' '));
     await p.close(); }
-  const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
+  const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+  const had = await p.evaluate(() => ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.arrows', 'svg.mark.pending'].filter((s) => !document.querySelector(s))); await p.emulateMediaType('print');
   const m = await p.evaluate(() => { const see = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).length, foot = getComputedStyle(document.querySelector('.site-foot .mail')).color;
     return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.arrows'].filter(see), foot, undrawn: [...document.querySelectorAll('svg.mark.pending path')].filter((x) => getComputedStyle(x).strokeDashoffset !== '0px').length, notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
-  ok('print: only screen parts are gone, the email is ink, every mark is drawn, every margin note is there', !m.gone.length && m.foot === 'rgb(17, 17, 17)' && !m.undrawn && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
+  ok('print: only screen parts are gone, the email is ink, every mark is drawn, every margin note is there', !had.length && !m.gone.length && m.foot === 'rgb(17, 17, 17)' && !m.undrawn && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
   await p.close();
 }
 

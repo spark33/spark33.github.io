@@ -65,9 +65,9 @@ assembled from those two files; never edit a token there by hand, change the des
 16. **A day is drawn to scale** (`.day`, 2026-12-25): one gray bar from the first time to the last, ink where the source gives a time, and that time in the label.
    Only times the piece or its source gives; across from a 680px figure up, down below it.
 17. **On paper a page is a document** (`src/styles/print.css`, 2026-12-26). Printed or saved as a PDF, a piece keeps its two edges (headings on column 1,
-   text on column 4) in pt, as plain blocks, because a grid breaks across pages badly. The head keeps the name and the address, the foot the email. The menu,
-   buttons, play buttons and Keep reading stay on the screen, and so do the hand's arrows, which are drawn for the window. Margin notes sit under their
-   paragraph, a figure never splits from its caption, demos show their finished state. `tests/e2e.mjs`, "print", reads the PDFs.
+   text on column 4), its type in pt, as plain blocks, because a grid breaks across pages badly. The head keeps the name and the address, the foot the email. The menu,
+   buttons, play buttons, Keep reading and the case study's closing links stay on the screen, and so do the hand's arrows, which are drawn for the window. A margin note sits under its
+   paragraph and on the same page, a figure never splits from its caption, demos show their finished state. `tests/e2e.mjs`, "print", reads the PDFs.
 
 ## Nothing unfinished shows (2026-11-22)
 
