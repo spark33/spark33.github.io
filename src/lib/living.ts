@@ -10,7 +10,7 @@ const spark = `<span class="lspk"><svg viewBox="0 0 16 16"><path d="${SPARK}"/><
 // The floats sit inside .lt and are placed against the host by src/scripts/living.ts; they never take up room.
 const pill = (who: string, txt: string, cls = '') => `<span class="pill${cls}"><span class="who">${who}</span> <span class="tx">${txt}</span></span>`;
 const cellTag = `<span class="fl pill cv"><span class="tx"></span> <span class="who">GitHub</span></span>`; // GitHub, as a sheet names the last editor
-const PALIMG = ['/writing/palette/mindlogic-2023.webp', '/writing/palette/factchat-2026.webp', '/writing/palette/baze-co.webp'];
+const PALIMG = ['/writing/palette/mindlogic-2023-1200.webp', '/writing/palette/factchat-2026-1200.webp', '/writing/palette/baze-co-1200.webp'];
 const palFloats = `<span class="fl swt"><i></i><span class="hex num"></span><span class="nm"></span></span><span class="fl thumb">${PALIMG.map((u) => `<img data-src="${u}" alt="" width="1440" height="900" decoding="async">`).join('')}</span>`;
 const agent = (src: string[]) => `<span class="fl pill stat num"><span class="tx"></span></span><span class="fl cites">${src.map((x) => `<span>${x}</span>`).join('')}</span>`;
 const day = (pings: string[], morning: string, inbox: [string, string]) => `<span class="fl stk">${pings.map((x) => pill('sola', x, ' pg')).join('')}${pill('sola · 09:17', morning, ' pg mg')}</span><span class="fl pill rcp"><span class="who">${inbox[0]}</span> ${inbox[1]}</span>`;

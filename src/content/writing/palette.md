@@ -24,7 +24,7 @@ The codebase that became Baze started as a console for building chatbots, and it
 
 <figure>
 <img src="/writing/palette/mindlogic-2023.webp" alt="mindlogic.ai in November 2023: white and mint type on a dark navy page that reads ‘Tell us your chatbot needs!’" loading="lazy" width="2880" height="1280" data-small="1200">
-<figcaption>mindlogic.ai, November 2023, from the Wayback Machine.</figcaption>
+<figcaption>The headline of mindlogic.ai in November 2023, from the Wayback Machine.</figcaption>
 </figure>
 
 The mint didn't last. In mid-2024 I reorganized the console's components the way MongoDB's LeafyGreen is organized, a system I'd worked on. I built that first version almost single-handedly. Other teammates helped out after that. Its blue became FactChat's color when the chat product arrived in January 2025.

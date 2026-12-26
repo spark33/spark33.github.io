@@ -27,15 +27,19 @@ assembled from those two files; never edit a token there by hand, change the des
 5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
    other language is the same page under /ko/ (or without it), and switching keeps your place.
 6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
-   dialog: Esc, Close or a click beside the picture closes it. It opens at the capture's own width, bigger than the window or not (2026-12-27: at 1440 a lead used to
-   open at the size it already had), a 2x capture at one and a half windows at most, with the spot you clicked still under the pointer; a scroll, a drag or the arrow keys move it, and Close and the caption stay off it. On phones the picture is
+   dialog: Esc, Close or a click off the picture (over or under a wide one) closes it. From 768px up, a phone on its side included, it opens at the capture's own width, bigger than the window or not
+   (2026-12-27: at 1440 a lead used to open at the size it already had). A file over 1600px stops at one and a half windows. The spot you clicked stays under the pointer; a scroll, a drag or
+   the arrow keys move it, between Close and the caption, which stay off it. On phones the picture is
    at least twice the screen's width and pans. A figure that already shows the capture nearly that big (under 1.2 times) has no link and no zoom cursor. The only
-   hover cue is the cursor; nothing moves. A picture is never drawn past its own pixels, and a page that's still up is captured at 2x, with a 1200px copy for phones (`data-small`). A page that has changed since keeps its old picture and its old date. A capture too wide to read on a phone gets a phone cut: a part of the same file, never
+   hover cue is the cursor; nothing moves. A capture too wide to read on a phone gets a phone cut: a part of the same file, never
    redrawn (`phone` in `Zoom.astro`, up to 767px; `data-phone` in a piece, up to 560px). At 350 wide the titles in it are at least
    9px. It keeps what the figure is there to show and ends on the capture's own edges (a gap between cards, a grid line), unless two
    things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds
    what's around it and never makes it smaller. A capture with its own baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
    with one play button in ink (`.vplay`, `src/lib/figures.ts`), in the middle, or lower when the middle has words on it (`data-play`), never under the browser's control bar; the bar comes with the first play. The case study's film waits on an answer, where the button in the middle covers no words, on a phone too.
+   From a tablet up, a picture in a page is never wider, in CSS pixels, than its file. A page that still shows what the piece says is captured at 2x and its caption gets the new month, with a 1200px copy for phones (`data-small`), as lossless WebP: lossy files shift a flat color by a step or two, and the color essay is about those colors. When the
+   piece is about how a page looked then (the login page's teal, October 2026), the old capture and its date stay. An archived page is shown only as far as the archive kept it: mindlogic.ai's 2023 logo is a file from 2025
+   there, so the picture is cut to the headline and the caption says so.
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes

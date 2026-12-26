@@ -96,12 +96,12 @@ function fitArrow(note: El) {
 const fitAll = () => {
   document.querySelectorAll<El>('.mk[data-mark]').forEach(fitMark);
   document.querySelectorAll<El>('[data-arrow-to]').forEach(fitArrow);
-  document.querySelectorAll<HTMLElement>('a.zoom').forEach(offer);
+  if (!viewer?.open) document.querySelectorAll<HTMLElement>('a.zoom').forEach(offer); // the open one's link stays, for focus to come back to
   pans();
 };
 
 // ── expandable figures (2026-12-22): a.zoom opens the picture at full size in a native <dialog>, with the figure's caption.
-// Esc, Close or a click beside the picture closes it, and focus goes back to the figure. It opens at the capture's own width, not at
+// Esc, Close or a click off the picture (over or under it, when it's as wide as the window) closes it, and focus goes back to the figure. It opens at the capture's own width, not at
 // the window's (v2-bridge.css, 3g3), and pans when that's more than fits: by scrolling, dragging or the arrow keys. The spot you clicked
 // stays under the pointer. On phones it's twice as wide as the screen (v2.css). A click with a modifier key, or no <dialog>, follows
 // the link to the file instead. A figure that already shows the capture about as big as the viewer would isn't a link (offer).
@@ -188,13 +188,14 @@ function openViewer(a: HTMLAnchorElement, at?: { clientX: number; clientY: numbe
       const [left, top] = KEYS[e.key], s = pane();
       if (left ? s.scrollWidth > s.clientWidth : s.scrollHeight > s.clientHeight) { e.preventDefault(); s.scrollBy({ left, top }); }
     });
-    const im = v.querySelector('img')!; im.draggable = false; im.addEventListener('pointerdown', grab);
     v.addEventListener('cancel', leaveViewer); // the back gesture on Android
-    v.addEventListener('close', () => { root.classList.remove('viewing'); from?.focus({ preventScroll: true }); });
+    v.addEventListener('close', () => { root.classList.remove('viewing'); from?.focus({ preventScroll: true }); document.querySelectorAll<HTMLElement>('a.zoom').forEach(offer); });
     document.body.appendChild(v);
   }
   const start = from === a ? midway() : null; land(); // still on its way back to this figure: turn it around
-  const src = a.querySelector('img')!, img = viewer.querySelector('img')!, cap = a.closest('figure')?.querySelector('figcaption');
+  const src = a.querySelector('img')!, img = new Image(), cap = a.closest('figure')?.querySelector('figcaption');
+  viewer.querySelector('img')!.replaceWith(img); // a new one each time: with a new file, a used one keeps showing the last picture until it loads
+  img.draggable = false; img.addEventListener('pointerdown', grab);
   img.decoding = 'sync'; img.src = a.href; img.alt = src.alt;
   for (const k of ['width', 'height']) img.setAttribute(k, src.getAttribute(k) || '');
   img.style.cssText = src.style.cssText; // its corners

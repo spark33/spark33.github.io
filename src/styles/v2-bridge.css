@@ -546,10 +546,11 @@ header.wrap{ position:relative; z-index:2; }
 .zoom:not([href]) .sr-only{ display:none; }
 @media (min-width:48em){
   .viewer{ --w:min(calc(var(--nw) * 1px), max(150vw, 1600px)); padding-inline:0; color-scheme:dark; }
-  .viewer .vscroll{ display:block; flex:0 1 auto; min-height:min(60dvh, calc(var(--w) * var(--ar))); overflow:auto; overscroll-behavior:contain; }
+  .viewer .vscroll{ display:block; flex:0 1 auto; min-height:min(60dvh, calc(var(--w) * var(--ar))); overflow:auto; overscroll-behavior-x:contain; }
   .viewer .vscroll img{ display:block; width:var(--w); max-width:none; margin-inline:auto; }
   .viewer .vcap{ max-width:calc(var(--measure) + 2 * var(--m)); padding-inline:var(--m); }
 }
+@media (min-width:48em) and (max-height:30em){ .viewer .vclose{ background:#111; } }   /* a phone on its side: the caption may scroll the pane up under it */
 .viewer.pans img{ cursor:grab; }
 .viewer.pans img.held{ cursor:grabbing; }
 

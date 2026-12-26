@@ -20,7 +20,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 <figure>
 <img src="/writing/palette/mindlogic-2023.webp" alt="2023년 11월의 mindlogic.ai. 짙은 남색 바탕에 흰색과 민트색 글자로 “Tell us your chatbot needs!”라고 적혀 있다" loading="lazy" width="2880" height="1280" data-small="1200">
-<figcaption>mindlogic.ai, 2023년 11월. 웨이백 머신 캡처.</figcaption>
+<figcaption>mindlogic.ai 첫 화면의 제목, 2023년 11월. 웨이백 머신 캡처.</figcaption>
 </figure>
 
 민트는 오래가지 않았다. 2024년 중반에 나는 콘솔의 컴포넌트를 MongoDB의 LeafyGreen처럼 다시 정리했다. 예전에 내가 직접 작업했던 시스템이다. 첫 버전은 거의 혼자 만들었고 다른 동료들이 그 뒤에 손을 보탰다. 2025년 1월 채팅 제품이 들어오면서 이 시스템의 파란색이 팩트챗의 색이 됐다.
