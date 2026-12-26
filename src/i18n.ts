@@ -62,7 +62,7 @@ export const UI = {
     hero: ['Interfaces I’ve worked on: Baze, and MongoDB’s docs chatbot.', 'What I’m building now, and how it’s going'],
     // real screens, from baze.co (public/work/baze/)
     shot: {
-      film: ['From Baze’s product film: pick any model, or hand Super Agent the whole job, from a trip plan to an app, a video or a deck.', 'Clips from Baze’s product film: the model picker; Super Agent turning one request into a Kilimanjaro trip plan; vibe coding building a budget dashboard, then recoloring it; an image becoming a video; slides made from an uploaded file.'],
+      film: ['From Baze’s product film, in Korean: pick any model, or hand Super Agent the whole job, from a trip plan to an app, a video or a deck.', 'Clips from Baze’s product film: the model picker; Super Agent turning one request into a Kilimanjaro trip plan; vibe coding building a budget dashboard, then recoloring it; an image becoming a video; slides made from an uploaded file.'],
       picker: ['One account, every major model: the model picker in Baze.', 'Baze’s model picker: Super Agent at the top, then every model grouped by provider: OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek and more.'],
       agent: ['Super Agent: one request instead of four. It searches, makes the video and the deck, and picks the model for each step.'],
       oneRequest: 'Four separate requests (search, image, compare, PPT) beside one request that runs them all, for fewer credits.',

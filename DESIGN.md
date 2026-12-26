@@ -33,7 +33,7 @@ assembled from those two files; never edit a token there by hand, change the des
    9px. It keeps what the figure is there to show and ends on the capture's own edges (a gap between cards, a grid line), unless two
    things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds
    what's around it and never makes it smaller. A capture with its own baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
-   with one play button in ink (`.vplay`, `src/lib/figures.ts`), never under the browser's control bar; the bar comes with the first play.
+   with one play button in ink (`.vplay`, `src/lib/figures.ts`), never under the browser's control bar; the bar comes with the first play. The case study's film waits on an answer, where the button in the middle covers no words, on a phone too.
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
