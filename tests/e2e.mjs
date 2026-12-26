@@ -1290,7 +1290,7 @@ if (run('paints')) { phase = 'paints';
   }
 }
 
-// ── sola's day opens its piece, to scale (2026-12-26): each mark is at its message's minute, each line ends on its own column, and all of it is there before any script
+// ── sola's day opens its piece, to scale (2026-12-26): each mark is at its message's minute, each line ends on its own column, and all of it is there without a script
 if (run('records')) { phase = 'sday';
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/sola/', { waitUntil: 'networkidle0' });
@@ -1298,13 +1298,13 @@ if (run('records')) { phase = 'sday';
       const f = document.querySelector('.sday'), ol = f.querySelector('ol'), O = ol.getBoundingClientRect(), H = document.querySelector('.page-head').getBoundingClientRect(), px = parseFloat;
       const text = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
       const items = [...ol.children].map((li) => { const t = li.querySelector('time').textContent.trim(), [hh, mm] = t.split(':').map(Number), b = getComputedStyle(li, '::before'), a = getComputedStyle(li, '::after'), r = li.getBoundingClientRect(), x = text(li);
-        return { t, off: +(px(b.left) - (hh * 60 + mm) / 1440 * O.width).toFixed(1), mark: px(b.width) * px(b.height), line: a.content !== 'none', from: +(px(a.left) - (r.left - O.left)).toFixed(1), to: +(px(a.left) + px(a.width) - px(b.left) - px(b.width)).toFixed(1), foot: px(a.top) + px(a.height), top: r.top - O.top + px(getComputedStyle(li).paddingTop), text: x.top - O.top, over: x.right > r.right + 1, see: getComputedStyle(li).opacity === '1' }; });
+        return { t, off: +(px(b.left) - (hh * 60 + mm) / 1440 * O.width).toFixed(1), mark: b.top === '0px' && px(b.width) === 4 && b.height === getComputedStyle(ol, '::before').height && b.backgroundColor === 'rgb(17, 17, 17)', kind: li.querySelector('.when span').textContent, line: a.content !== 'none', from: +(px(a.left) - (r.left - O.left)).toFixed(1), to: +(px(a.left) + px(a.width) - px(b.left) - px(b.width)).toFixed(1), foot: px(a.top) + px(a.height), top: r.top - O.top + px(getComputedStyle(li).paddingTop), text: x.top - O.top, over: x.right > r.right + 1, see: getComputedStyle(li).opacity === '1' }; });
       const hrs = [...f.querySelectorAll('.hours span')].map((e) => { const r = text(e); return { s: e.textContent, l: r.left - O.left, r: r.right - O.left }; });
-      return { items, hrs, W: O.width, full: Math.abs(O.left - H.left - px(getComputedStyle(document.querySelector('.page-head')).paddingLeft)), btn: f.querySelectorAll('button').length, band: px(getComputedStyle(ol, '::before').height), small: [...f.querySelectorAll('*')].some((e) => px(getComputedStyle(e).fontSize) < 14), over: document.documentElement.scrollWidth - innerWidth }; });
-    const wide = m.W >= 680, tag = `sday ${w} ${L || '/en'}`;
-    ok(`${tag}: three marks, each at its message's minute, all shown at once and nothing to press`, m.items.map((x) => x.t).join() === '07:46,09:17,20:43' && m.items.every((x) => Math.abs(x.off) <= 1 && x.mark > 200 && x.see) && !m.btn, JSON.stringify(m.items));
+      return { items, hrs, W: O.width, full: Math.abs(O.left - H.left - px(getComputedStyle(document.querySelector('.page-head')).paddingLeft)), btn: f.querySelectorAll('button, script').length, bar: Math.abs(px(getComputedStyle(ol, '::before').width) - O.width) <= 1 && !/, 0\)|255, 255, 255/.test(getComputedStyle(ol, '::before').backgroundColor), band: px(getComputedStyle(ol, '::before').height), small: [...f.querySelectorAll('*')].some((e) => px(getComputedStyle(e).fontSize) < 14), over: document.documentElement.scrollWidth - innerWidth }; });
+    const wide = m.W >= 640, tag = `sday ${w} ${L || '/en'}`;
+    ok(`${tag}: three marks, each at its message's minute, all shown at once and nothing to press`, m.items.map((x) => x.t).join() === '07:46,09:17,20:43' && m.items.every((x) => Math.abs(x.off) <= 1 && x.mark && x.see) && !m.btn && m.bar && m.items.map((x) => x.kind).join() === (L ? '메일함 영수증,아침 잔소리,저녁 전화 알림' : 'Inbox receipt,Morning reminder,Evening nudge'), JSON.stringify(m.items));
     ok(`${tag}: ${wide ? 'each line starts on its column, ends at its mark and stops above the words' : 'a list under the day, with no lines'}`, m.items.every((x) => x.line === wide && x.text > (wide ? x.foot : m.band) && (!wide || (Math.abs(x.from) <= 1 && Math.abs(x.to) <= 1))), JSON.stringify(m.items));
-    ok(`${tag}: as wide as a lead picture, hours in a row that don't touch, nothing past its column or the page`, m.full <= 1 && m.hrs.map((x) => x.s).join() === '00:00,06:00,12:00,18:00,24:00' && m.hrs.every((x, i) => x.l >= -1 && x.r <= m.W + 1 && (!i || x.l > m.hrs[i - 1].r + 4)) && !m.items.some((x) => x.over) && !m.small && m.over <= 0, JSON.stringify([m.full, m.hrs, m.over]));
+    ok(`${tag}: as wide as a lead picture, hours in a row that don't touch, nothing past its column or the page`, m.full <= 1 && m.hrs.map((x) => x.s).join() === '00:00,06:00,12:00,18:00,24:00' && m.hrs.every((x, i) => (i % 4 ? Math.abs((x.l + x.r) / 2 - i / 4 * m.W) <= 1 : Math.abs(i ? x.r - m.W : x.l) <= 2) && x.l >= -1 && x.r <= m.W + 1 && (!i || x.l > m.hrs[i - 1].r + 4)) && !m.items.some((x) => x.over) && !m.small && m.over <= 0, JSON.stringify([m.full, m.hrs, m.over]));
     await p.close();
   }
 }

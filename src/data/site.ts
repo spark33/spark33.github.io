@@ -89,11 +89,11 @@ export const BAZE = {
   releases: ['https://www.venturesquare.net/en/1120194/', 'https://www.venturesquare.net/en/1122031/'],
 };
 
-// sola's day: a real one (Fri 20 Nov 2026, from Slack), with names and two lines taken out.
+// sola's day: a real one (Fri 20 Nov 2026, from Slack), with names and a few lines taken out. k: which kind of message it is, in the piece's own words.
 export const SOLA_DAY = [
-  { t: '07:46', who: 'sola · inbox', m: "Archived 44 promos, newsletters and notices." },
-  { t: '09:17', who: 'sola · morning', m: "Two friends fly home today. Nothing planned with you. Overdue: Wednesday’s bookings block. Done, or move to Sat 09:30? Tomorrow 3pm: grandma’s birthday lunch. Venue still TBD. Where should I put it on the calendar?" },
-  { t: '20:43', who: 'sola · family', m: "Friday night, a quick call to your parents in Jeju would be nice. Even a short one counts. If they know about Grandma’s birthday lunch tomorrow, it’s an easy thing to bring up." },
+  { t: '07:46', who: 'sola · inbox', k: 'Inbox receipt', m: "Archived 44 promos, newsletters and notices." },
+  { t: '09:17', who: 'sola · morning', k: 'Morning reminder', m: "Two friends fly home today. Nothing planned with you. Overdue: Wednesday’s bookings block. Done, or move to Sat 09:30? Tomorrow 3pm: grandma’s birthday lunch. Venue still TBD. Where should I put it on the calendar?" },
+  { t: '20:43', who: 'sola · family', k: 'Evening nudge', m: "Friday night, a quick call to your parents in Jeju would be nice. Even a short one counts. If they know about Grandma’s birthday lunch tomorrow, it’s an easy thing to bring up." },
 ];
 
 // ── 한국어 (/ko/). The same facts, said in Korean. Names of roles and products stay as they are.
@@ -126,9 +126,9 @@ const BAZE_KO = {
   releases: ['https://www.venturesquare.net/1120178/', 'https://www.venturesquare.net/1122024/'],
 };
 const SOLA_DAY_KO = [
-  { t: '07:46', who: 'sola · 메일함', m: '프로모션, 뉴스레터, 공지 44통 보관했어요.' },
-  { t: '09:17', who: 'sola · 아침', m: '친구 둘이 오늘 귀국해요. 같이 잡힌 일정은 없어요. 밀린 일: 수요일에 예약하려고 비워 둔 시간. 끝내셨어요, 아니면 토요일 9시 30분으로 옮길까요? 내일 오후 3시 할머니 생신 점심, 장소는 아직 미정이에요. 캘린더에 어떻게 넣어 둘까요?' },
-  { t: '20:43', who: 'sola · 가족', m: '금요일 밤이니 제주 부모님께 잠깐 전화해 보면 좋겠어요. 짧아도 괜찮아요. 부모님도 내일 할머니 생신 점심이 있는 걸 아신다면 그 얘기를 꺼내기 좋을 거예요.' },
+  { t: '07:46', who: 'sola · 메일함', k: '메일함 영수증', m: '프로모션, 뉴스레터, 공지 44통 보관했어요.' },
+  { t: '09:17', who: 'sola · 아침', k: '아침 잔소리', m: '친구 둘이 오늘 귀국해요. 같이 잡힌 일정은 없어요. 밀린 일: 수요일에 예약하려고 비워 둔 시간. 끝내셨어요, 아니면 토요일 9시 30분으로 옮길까요? 내일 오후 3시 할머니 생신 점심, 장소는 아직 미정이에요. 캘린더에 어떻게 넣어 둘까요?' },
+  { t: '20:43', who: 'sola · 가족', k: '저녁 전화 알림', m: '금요일 밤이니 제주 부모님께 잠깐 전화해 보면 좋겠어요. 짧아도 괜찮아요. 부모님도 내일 할머니 생신 점심이 있는 걸 아신다면 그 얘기를 꺼내기 좋을 거예요.' },
 ];
 
 /** Baze's site in the page's language. */

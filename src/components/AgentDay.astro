@@ -7,15 +7,15 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 const { SOLA_DAY } = forLang(lang);
 const W = {
-  en: { aria: 'What sola sent on November 20, 2026', cap: 'A real day, midnight to midnight: Friday, November 20, 2026. Names and a few lines taken out. I didn’t type anything.' },
-  ko: { aria: '2026년 11월 20일에 sola가 보낸 메시지', cap: '실제 하루예요. 2026년 11월 20일 금요일, 자정부터 자정까지예요. 이름과 몇 줄은 지웠어요. 저는 한마디도 안 했어요.' },
+  en: { aria: 'What sola sent on November 20, 2026', cap: 'A real day, midnight to midnight: Friday, November 20, 2026. The nudge to call my parents runs three evenings a week. Names and a few lines taken out. I didn’t type anything.' },
+  ko: { aria: '2026년 11월 20일에 sola가 보낸 메시지', cap: '2026년 11월 20일 금요일, 자정부터 자정까지의 실제 하루. 부모님께 전화하라는 저녁 알림은 일주일에 세 번 온다. 이름과 몇 줄은 지웠다. 나는 한마디도 하지 않았다.' },
 }[lang];
 const at = (t: string) => { const [h, m] = t.split(':').map(Number); return +(((h * 60 + m) / 1440) * 100).toFixed(3); }; // % of the day
 ---
 <figure class="fig sday">
   <p class="hours" aria-hidden="true">{[0, 6, 12, 18, 24].map((h) => <span style={`--at:${at(`${h}:00`)}`}>{`${String(h).padStart(2, '0')}:00`}</span>)}</p>
   <ol role="list" aria-label={W.aria}>
-    {SOLA_DAY.map((l, i) => <li style={`--at:${at(l.t)};--n:${i}`}><p class="when"><time>{l.t}</time> <span>{l.who}</span></p><p>{l.m}</p></li>)}
+    {SOLA_DAY.map((l, i) => <li style={`--at:${at(l.t)};--n:${i}`}><p class="when"><time>{l.t}</time> <span>{l.k}</span></p><p>{l.m}</p></li>)}
   </ol>
   <figcaption>{W.cap}</figcaption>
 </figure>
