@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // Writing. The title says what the piece covers, so a reader knows what they'll get before opening it;
 // the dek adds the argument (and shouldn't repeat the title).

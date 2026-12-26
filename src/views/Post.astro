@@ -23,7 +23,7 @@ import { UI, loc, type Lang } from '../i18n';
 interface Props { lang: Lang; post: Piece }
 const { lang, post } = Astro.props;
 const t = UI[lang];
-const { Content } = await render(post.entry as any);
+const { Content } = await render(post.entry);
 const d = post.data, body = plain(post.entry.body);
 const words = body.split(/\s+/).filter(Boolean).length, mins = readMins(post, lang);
 const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: SiteSystem } as const;
@@ -77,12 +77,13 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
     const prose = document.querySelector<HTMLElement>('.post .prose'); if (!prose) return;
     const L = client();
     const url = () => location.origin + location.pathname;
+    const back = new WeakMap<HTMLElement, number>(); // per button, the timer that puts its label back
     // the # buttons say "Copied" beside themselves (CSS); the others swap their label for a moment
     const copied = (el: HTMLElement, ok: boolean) => {
       const o = (el.dataset.label ??= el.textContent || ''); // the real label, even if clicked again while it says "Copied"
       if (!el.matches('.anc')) el.style.minWidth = Math.max(el.getBoundingClientRect().width, parseFloat(el.style.minWidth) || 0) + 'px'; // the shorter word keeps the room, so nothing beside it moves
       el.dataset.done = ok ? L.copied : L.pressC; if (!el.matches('.anc')) el.textContent = el.dataset.done;
-      clearTimeout((el as any)._t); (el as any)._t = setTimeout(() => { delete el.dataset.done; if (!el.matches('.anc')) el.textContent = o; }, 1400);
+      clearTimeout(back.get(el)); back.set(el, window.setTimeout(() => { delete el.dataset.done; if (!el.matches('.anc')) el.textContent = o; }, 1400));
     };
     const copy = (el: HTMLElement, text: string) => navigator.clipboard ? navigator.clipboard.writeText(text).then(() => copied(el, true), () => copied(el, false)) : copied(el, false);
     const hs = [...prose.querySelectorAll<HTMLElement>('h2[id]')];

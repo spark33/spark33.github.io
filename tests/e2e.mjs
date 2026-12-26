@@ -361,7 +361,7 @@ if (run('paper')) { phase = 'paper';
 // ── 6. copy button, no hover cards, keyboard
 if (run('copy')) { phase = 'copy';
   const p = await mk();
-  const ctx = browser.defaultBrowserContext(); await ctx.overridePermissions(B, ['clipboard-read', 'clipboard-write', 'clipboard-sanitized-write']);
+  const ctx = browser.defaultBrowserContext(); await ctx.setPermission(B, ...['clipboard-read', 'clipboard-write'].map((name) => ({ permission: { name }, state: 'granted' })));
   await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(300);
   const btn = '[data-copylink]';
   await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), btn); await sleep(200);

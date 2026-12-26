@@ -302,6 +302,5 @@ export function initHand() {
     requestAnimationFrame(fitAll);
     document.fonts.ready.then(() => requestAnimationFrame(fitAll));
     if (!still()) document.querySelectorAll('.mk[data-mark]:not([data-seq]), [data-arrow-to]:not([data-seq])').forEach((h) => io.observe(h));
-    (window as any).__site = { fitAll, still: still() };
   });
 }

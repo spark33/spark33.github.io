@@ -18,7 +18,7 @@ export const onLeave = (f: () => void) => { leaving.push(f); };
 // a script first loaded by a later page can arrive after that page's astro:page-load, so it also runs right away
 export const everyPage = (f: () => void) => { document.addEventListener('astro:page-load', f); if (loaded) f(); };
 document.addEventListener('astro:page-load', () => { loaded = true; document.documentElement.style.scrollBehavior = ''; });
-document.addEventListener('astro:before-swap', (e: any) => {
+document.addEventListener('astro:before-swap', (e) => {
   leaving.splice(0).forEach((f) => f()); loaded = false;
   const h = e.newDocument.documentElement;
   if (document.documentElement.classList.contains('still')) h.classList.add('still');
@@ -30,15 +30,15 @@ document.addEventListener('astro:before-swap', (e: any) => {
 export const slugOf = (path: string) => path.match(/^(?:\/ko)?\/writing\/([^/]+)\/?$/)?.[1] || '';
 let trip = '';
 const titleOf = (doc: Document, s: string) => doc.querySelector<HTMLElement>(`.ptitle[data-s="${s}"]`) || doc.querySelector<HTMLElement>(`.rows [data-s="${s}"] .tt`);
-document.addEventListener('astro:before-preparation', (e: any) => {
+document.addEventListener('astro:before-preparation', (e) => {
   $$('.tt, .ptitle').forEach((el) => (el.style.viewTransitionName = '')); trip = '';
   if (RM() || document.documentElement.classList.contains('still')) return;
   const here = $('.ptitle')?.dataset.s, to = slugOf(e.to.pathname);
   if (here) { if (e.direction === 'back' && /^(\/ko)?\/(writing\/)?$/.test(e.to.pathname)) trip = here; }
-  else if (to && (e.sourceElement as Element | undefined)?.closest?.(`.rows [data-s="${to}"]`)) trip = to;
+  else if (to && e.sourceElement?.closest(`.rows [data-s="${to}"]`)) trip = to;
   const el = trip && titleOf(document, trip); if (el) el.style.viewTransitionName = 'piece-title';
 });
-document.addEventListener('astro:before-swap', (e: any) => {
+document.addEventListener('astro:before-swap', (e) => {
   const el = trip && titleOf(e.newDocument, trip); if (el) el.style.viewTransitionName = 'piece-title'; trip = '';
 });
 
@@ -47,10 +47,11 @@ export function initSite() {
   if (started) return; started = true;
 
   // ── copy buttons
+  const back = new WeakMap<HTMLElement, number>(); // per button, the timer that puts its label back
   document.addEventListener('click', (e) => {
     const c = (e.target as HTMLElement).closest('[data-copy]') as HTMLElement | null; if (!c) return;
     const label = (c.dataset.label ??= c.textContent || ''); // the real label, kept even if clicked again while it says "Copied"
-    const done = (ok: boolean) => { c.dataset.done = ''; c.textContent = ok ? client().copied : client().pressC; clearTimeout((c as any)._t); (c as any)._t = setTimeout(() => { delete c.dataset.done; c.textContent = label; }, 1400); };
+    const done = (ok: boolean) => { c.dataset.done = ''; c.textContent = ok ? client().copied : client().pressC; clearTimeout(back.get(c)); back.set(c, window.setTimeout(() => { delete c.dataset.done; c.textContent = label; }, 1400)); };
     navigator.clipboard ? navigator.clipboard.writeText(c.dataset.copy!).then(() => done(true), () => done(false)) : done(false);
   });
 
@@ -69,6 +70,7 @@ export function initSite() {
 // ── the other language: the nav's link (a.langto) goes to this page's twin (on a 404, the other home). Switching reloads the page, and you land
 // on the same spot: the block at the top of the screen is found again by its position among the page's blocks,
 // which line up one to one between the two languages.
+type Spot = { to: string; i: number; dy: number; f: number }; // the path, the block's position, its distance from the top, and how far down the page (0–1) if it's gone
 const BLOCKS = 'main :is(h1,h2,h3,p,li,tr,figure,pre,blockquote,dl)';
 function initLang() {
   const KEY = 'sp-lang-spot';
@@ -78,10 +80,10 @@ function initLang() {
     const a = (e.target as HTMLElement).closest('a.langto[data-lang]') as HTMLAnchorElement | null; if (!a) return;
     a.href = target();
     const bs = $$(BLOCKS), i = bs.findIndex((b) => b.getBoundingClientRect().bottom > 8);
-    if (scrollY > 40 && i >= 0) sessionStorage.setItem(KEY, JSON.stringify({ to: new URL(a.href).pathname, i, dy: bs[i].getBoundingClientRect().top, f: scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) }));
+    if (scrollY > 40 && i >= 0) sessionStorage.setItem(KEY, JSON.stringify({ to: new URL(a.href).pathname, i, dy: bs[i].getBoundingClientRect().top, f: scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) } satisfies Spot));
   }, true);
   // arriving from the switch: find the same block and put it where it was
-  let spot: any = null; try { spot = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  let spot: Spot | null = null; try { spot = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
   sessionStorage.removeItem(KEY);
   if (spot && spot.to === location.pathname && !location.hash) {
     const go = () => {
