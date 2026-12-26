@@ -92,7 +92,7 @@ Third, the Update column is empty on every relationship row. Relationships are b
 
 The grid is most useful where it's blank. Every dot is a question: is this empty because it makes no sense, or because nobody's built it?
 
-Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year it was my most-played. The weekly listening stats mostly show rankings. The 2026 Wrapped goes further: for your top three songs, it says how many times you played each one and when you first discovered it.[^4] But that's only the songs at the top, and only once a year. I haven't found a screen that shows it for any one song, any day: when this song came into my life and what it was doing there. That's a feature, and I found it by looking at an empty box on a line.
+Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year I played it most. The weekly listening stats mostly show rankings. The 2026 Wrapped goes further: for your top three songs, it says how many times you played each one and when you first discovered it.[^4] But that's only the songs at the top, and only once a year. I haven't found a screen that shows it for any one song, any day: when this song came into my life and what it was doing there. That's a feature, and I found it by looking at an empty box on a line.
 
 <figure class="song">
 <div class="song-both mk-layer">
