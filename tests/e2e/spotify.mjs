@@ -1,6 +1,6 @@
 import { B, ok, mk } from '../helpers.mjs';
 
-// Data-model: Wrapped's own numbers open the piece, and four relationship rows are shown as Spotify's own screens (2026-12-26)
+// The data-model essay: Wrapped's own numbers open the piece, and four relationship rows are shown as Spotify's own screens (2026-12-26)
 export default async () => {
   const N = { '': { 'liked-songs': 'Liked Songs', 'collaborative-playlist': 'Collaborative playlist', jam: 'Jam', blend: 'Blend' }, '/ko': { 'liked-songs': '좋아요 표시한 곡', 'collaborative-playlist': '공유 플레이리스트', jam: 'Jam', blend: 'Blend' } };
   const ROW = { '': ['User likes Track', 'User edits Playlist', 'User is in Session', 'User + User, via Plays'], '/ko': ['사용자가 곡을 좋아함', '사용자가 플레이리스트를 편집함', '사용자가 세션에 있음', '사용자 + 사용자, 재생으로'] };

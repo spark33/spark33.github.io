@@ -85,7 +85,8 @@ export const audit = () => {
   return { sw: document.documentElement.scrollWidth, W, over: out.slice(0, 6), n: out.length };
 };
 
-// in the page: the left edge of column n (1-based) of the grid at this width, from the nav's .wrap
+// in the page: the left edge of column n (1-based) of the grid at this width, from the nav's .wrap. The checks send it
+// to the page as text, so it can't use anything outside itself
 export const colLeft = (n) => {
   const w = document.querySelector('header.wrap'), cs = getComputedStyle(w), root = getComputedStyle(document.documentElement);
   const L = w.getBoundingClientRect().left + parseFloat(cs.paddingLeft), W = w.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);

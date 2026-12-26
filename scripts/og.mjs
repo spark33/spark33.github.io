@@ -3,7 +3,7 @@
 // colors and the message come from the site's own sources (imported below), so nothing is typed twice. The fonts are the
 // site's: {{fonts}} gets the @font-face rules from src/styles/v2.css, and a small local server over public/ serves them.
 // Run it again whenever a title, a dek, the home claim, or a resume's line or jobs change, or a piece is added. Each run writes what
-// the cards say to scripts/og-cards.json, and tests/e2e.mjs fails when that no longer matches the site.
+// the cards say to scripts/og-cards.json, and tests/e2e/screens.mjs and resume.mjs fail when that no longer matches the site.
 // Needs `npm ci` and Chrome at /usr/bin/google-chrome: node scripts/og.mjs
 import puppeteer from 'puppeteer-core';
 import { registerHooks } from 'node:module';

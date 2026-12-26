@@ -1,6 +1,6 @@
 import { B, ok, setPhase, mk } from '../helpers.mjs';
 
-// Sola's day opens its piece, to scale (2026-12-26): each mark is at its message's minute, each line ends on its own column, and all of it is there without a script
+// sola's day opens its piece, to scale (2026-12-26): each mark is at its message's minute, each line ends on its own column, and all of it is there without a script
 const day = async () => {
   setPhase('sday');
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
@@ -20,9 +20,10 @@ const day = async () => {
   }
 };
 
-// Sola's records, drawn (2026-12-25): the timetable keeps each name in its column and closes four messages into one, the mail tools' new
+// sola's records, drawn (2026-12-25): the timetable keeps each name in its column and closes four messages into one, the mail tools' new
 // fields are only in After, and the replays add up to what the text and the glance card say
 const records = async () => {
+  setPhase('records');
   const R = { '': { mail: 'Sorts the mail', four: 'Money tasks,Tonight,Key dates,Overdue', ba: 'Before,After', v: ['Pass', 'Partial'], glance: '9 replays of past mistakes: 7 pass, 2 partial' },
     '/ko': { mail: '메일 정리', four: '돈 관련 할 일,오늘 저녁,기념일,밀린 일', ba: '고치기 전,고친 뒤', v: ['통과', '부분 통과'], glance: '지난 실수 재현 테스트 9개: 통과 7, 부분 통과 2' } };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {

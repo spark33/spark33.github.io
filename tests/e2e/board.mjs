@@ -1,6 +1,6 @@
 import { B, ok, mk } from '../helpers.mjs';
 
-// Redesign-skill: the board of references and the day to scale (2026-12-25)
+// The redesign essay: the board of references and the day to scale (2026-12-25)
 export default async () => {
   const N = { github: 'GitHub', spaces: 'Hugging Face Spaces', 'app-store': 'App Store Connect', polaris: 'Shopify Polaris' };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {

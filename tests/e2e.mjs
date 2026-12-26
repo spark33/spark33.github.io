@@ -17,7 +17,7 @@ const GROUPS = [
   // on paper, and at the reader's own text size
   'print', 'textsize',
 ];
-const WITH = { spotify: ['song'] }; // the drawn screen sits among Spotify's own, so asking for one checks both
+const WITH = { spotify: ['song'] }; // the drawn screen sits among Spotify's own, so asking for spotify checks it too
 
 const PART = process.env.PART || 'all';
 const asked = PART === 'all' ? GROUPS : PART.split(',').flatMap((k) => [k, ...(WITH[k] || [])]);
@@ -25,15 +25,17 @@ const asked = PART === 'all' ? GROUPS : PART.split(',').flatMap((k) => [k, ...(W
 const stop = (why) => { console.log(`FAIL ${why}`); process.exit(1); };
 const unknown = asked.filter((k) => !GROUPS.includes(k));
 if (unknown.length) stop(`no such group: ${unknown.join(', ')}. There are: ${GROUPS.join(', ')}`);
-const unlisted = fs.readdirSync(new URL('./e2e/', import.meta.url)).filter((f) => !GROUPS.includes(f.replace(/\.mjs$/, '')));
+const unlisted = fs.readdirSync(new URL('./e2e/', import.meta.url)).filter((f) => f.endsWith('.mjs') && !GROUPS.includes(f.slice(0, -4)));
 if (unlisted.length) stop(`not in GROUPS, so it never runs: ${unlisted.join(', ')}`);
+
+// all of them load first, so one with a broken import stops every run, not only the one that asks for it
+const groups = Object.fromEntries(await Promise.all(GROUPS.map(async (k) => [k, (await import(`./e2e/${k}.mjs`)).default])));
 
 fs.mkdirSync(OUT + '/shots', { recursive: true });
 await openBrowser();
 for (const name of GROUPS.filter((k) => asked.includes(k))) {
-  const { default: group } = await import(`./e2e/${name}.mjs`);
   setPhase(name);
-  await group();
+  await groups[name]();
 }
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
 console.log(`\n${passes} passing, ${fails} failing`);
