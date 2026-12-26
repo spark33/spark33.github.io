@@ -56,7 +56,7 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
 // a link to the file (like a picture's; without script it just opens), as big as the picture; src/scripts/hand.ts plays the
 // video in place and hands over to the browser's own controls. The Markdown keeps plain <video controls>. The video is hidden
 // from screen readers until it plays, because the button already says what it shows. (Not .play: that's the whiteboard's.)
-// data-play="70" on the video puts the button 70% of the way down on phones, for a poster with words in its middle.
+// data-play="70" on the video puts the button 70% of the way down, for a poster with words in its middle.
 export const playLink = (src: string, name: string, down?: string) =>
   `<a class="vplay" href="${src}"${down ? ` style="--play:${down}%"` : ''} role="button" data-astro-reload><span class="sr-only">${name}</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25.5 20.5v23L45 32z"/></svg></a>`;
 export const playable = (html: string, play: string) => html.replace(/<video\b((?:"[^"]*"|[^">])*)>([\s\S]*?)<\/video>/g, (all, attrs, inner) => {
