@@ -1,16 +1,40 @@
-# One CI job (Ubuntu with Chrome): run it with bash from an empty folder that holds the repo as ./site. Results land in ./out.
-# PART=a / PART=b runs half the e2e suite each (the full suite takes ~35 minutes); see tests/e2e.mjs.
-set -x
-mkdir -p out/shots
-# the stand-in fonts the slow-font checks need
-sudo timeout 150 apt-get install -y fonts-liberation fonts-noto-cjk poppler-utils >out/apt.txt 2>&1; fc-list | grep -q LiberationSans-Bold && fc-list | grep -q NotoSansCJK-Bold || { echo "fonts=missing" >> out/summary.txt; exit 1; }
-TESTHASH=$(printf testkey | sha256sum | cut -d' ' -f1)
-sed -i "s/PREVIEW_HASH = '[0-9a-f]*'/PREVIEW_HASH = '$TESTHASH'/" site/src/data/site.ts
-cd site && npm install --no-audit --no-fund >../out/npm.txt 2>&1 && npx astro build >../out/build.txt 2>&1; echo "build=$?" >> ../out/summary.txt
-(bash scripts/resume-pdf.sh > ../out/resume-pdf.txt 2>&1; echo "resumepdf=$?" >> ../out/summary.txt) # the resume PDFs, as the deploy prints them
-(node tests/tokens.mjs > ../out/tokens.txt 2>&1; echo "tokens=$?" >> ../out/summary.txt) # already in site/
-(npm i -D --no-audit --no-fund @astrojs/check typescript >/dev/null 2>&1 && npx astro check >../out/check.txt 2>&1) || true
-cd ..
-(cd site/dist && python3 -m http.server 4321 >/dev/null 2>&1 &)
-mkdir -p t && cd t && npm init -y >/dev/null && npm pkg set overrides.netmask=2.0.2 && npm install --no-audit --no-fund puppeteer-core@23 >/dev/null 2>&1
-cp ../site/tests/e2e.mjs test.mjs && PART="${PART:-all}" H="$TESTHASH" node test.mjs > ../out/test.txt 2>&1; echo "test=$?" >> ../out/summary.txt; 
+#!/usr/bin/env bash
+# The browser tests: build the site with a throwaway preview key, print the resume PDFs as the deploy does, then run
+# tests/e2e.mjs against the build. Needs `npm ci`, python3, and Ubuntu with Google Chrome (any GitHub runner has both).
+#   npm run test:e2e                      all groups, about 35 minutes
+#   PART=layout,nav npm run test:e2e      only these groups
+# Output goes to test-results/ (or $OUT): each step's log, summary.txt and the screenshots. Exits 1 if any step fails.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export OUT=${OUT:-$PWD/test-results}
+mkdir -p "$OUT/shots"
+
+# the stand-in fonts the slow-font checks need, and pdftotext for the print checks
+fonts() { fc-list | grep -q LiberationSans-Bold && fc-list | grep -q NotoSansCJK-Bold; }
+if [ -n "${CI:-}" ]; then sudo timeout 150 apt-get install -y fonts-liberation fonts-noto-cjk poppler-utils > "$OUT/apt.txt" 2>&1; fi
+fonts || { echo "fonts=missing" | tee -a "$OUT/summary.txt"; exit 1; }
+
+failed=0
+step() { # step <name> <command>...: log to <name>.txt, note the exit code, and show the end of the log if it failed
+  local name=$1 code; shift
+  "$@" > "$OUT/$name.txt" 2>&1; code=$?
+  echo "$name=$code" | tee -a "$OUT/summary.txt"
+  [ $code = 0 ] || { failed=1; tail -40 "$OUT/$name.txt"; }
+  return $code
+}
+
+# the tests know this key; the real one's hash goes back into the source on the way out
+SITE=src/data/site.ts KEEP=$(mktemp)
+cp "$SITE" "$KEEP"
+H=$(printf testkey | sha256sum | cut -d' ' -f1); export H
+sed -i "s/PREVIEW_HASH = '[0-9a-f]*'/PREVIEW_HASH = '$H'/" "$SITE"
+step build npm run build; built=$?
+cp "$KEEP" "$SITE"; rm "$KEEP"
+[ $built = 0 ] || exit 1
+
+step resume-pdf bash scripts/resume-pdf.sh
+python3 -m http.server 4321 --directory dist > /dev/null 2>&1 & server=$!
+trap 'kill $server' EXIT
+step test node tests/e2e.mjs
+grep '^FAIL' "$OUT/test.txt"; tail -1 "$OUT/test.txt"
+exit $failed

@@ -1,23 +1,24 @@
-// End-to-end checks for the site, both languages (2026-10-26; rewritten for site v2 on 2026-12-21). Run via the bot's
-// offload job (CI): build with a throwaway preview key (PREVIEW_HASH = sha256('testkey')), serve dist/ on :4321, then:
-// H=<that hash> node tests/e2e.mjs (needs puppeteer-core and Chrome at /usr/bin/google-chrome). See tests/run.sh.
-// PART=a or PART=b runs half the suite (the full run is ~35 minutes); PART unset runs everything.
+// End-to-end checks for the site, both languages, in Chrome. Run them with `npm run test:e2e`: tests/run.sh builds with a
+// throwaway preview key (its hash is H), serves dist/ on :4321 and starts this file. Screenshots go to $OUT/shots.
+// PART=layout,nav runs only those groups; the full run is ~35 minutes. Exits 1 if a check fails.
 // Site v2 replaced the rail, the moonrise, the dark theme, hover cards, living titles, the greeting line and the jobs
 // table. Their checks became checks of what replaced them: the nav and footer, one white paper, the hand marks, the
 // whiteboard, the writing rows, /writing/ and /about/. The picture viewer replaced the lens on 2026-12-24.
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
-const B = 'http://localhost:4321', H = process.env.H, PART = process.env.PART || 'all';
-const A_PART = ['layout', 'widths', 'post', 'cls', 'styles', 'nav', 'paper', 'copy', 'touch', 'mock', 'reduced', 'firstvisit', 'gate'];
-const run = (k) => PART === 'all' || (PART === 'a' ? A_PART.includes(k) : PART === 'b' ? !A_PART.includes(k) : PART.split(',').includes(k));
-// what each share card says, by its path (written by scripts/og.mjs with the pictures); this file runs from the repo or beside it
-const CARDS = JSON.parse(fs.readFileSync(['../scripts/', '../site/scripts/'].map((d) => new URL(d + 'og-cards.json', import.meta.url)).find((f) => fs.existsSync(f)), 'utf8'));
+const B = 'http://localhost:4321', H = process.env.H, PART = process.env.PART || 'all', OUT = process.env.OUT || 'test-results', CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const ROOT = new URL('../', import.meta.url).pathname; // the repo
+fs.mkdirSync(OUT + '/shots', { recursive: true });
+const groups = new Set(); // every group there is, so a typo in PART can't pass by running nothing
+const run = (k) => { groups.add(k); return PART === 'all' || PART.split(',').includes(k); };
+// what each share card says, by its path (written by scripts/og.mjs with the pictures)
+const CARDS = JSON.parse(fs.readFileSync(ROOT + 'scripts/og-cards.json', 'utf8'));
 // a card's file: '1200x630' when it's there and the right size
 const size = async (u) => { const r = await fetch(B + u), b = r.ok ? new DataView(await r.arrayBuffer()) : null; if (!b) return `${u} ${r.status}`; if (b.getUint32(0) === 0x89504e47) return `${b.getUint32(16)}x${b.getUint32(20)}`; if (b.getUint16(0) !== 0xffd8) return 'not a picture'; for (let i = 2; i < b.byteLength;) { const m = b.getUint8(i + 1); if (m >= 0xc0 && m <= 0xc3) return `${b.getUint16(i + 7)}x${b.getUint16(i + 5)}`; i += 2 + b.getUint16(i + 2); } return 'no size'; };
 // everything the picture on a card shows in words or colors is still on the page
 const gone = (card, p) => p.evaluate((shows) => { const flat = (s) => s.replace(/[\s\u2060]+/g, ''), m = document.querySelector('main'), t = flat(m.textContent), h = m.innerHTML; return shows.filter((s) => !t.includes(flat(s)) && !h.includes('--c:' + s)); }, card.shows || []);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'], headless: 'new' });
+const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox', '--font-render-hinting=none'], headless: 'new' });
 let fails = 0, passes = 0;
 const ok = (name, cond, extra = '') => { if (!cond) fails++; else passes++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : '')); };
 const errors = []; let phase = '';
@@ -64,7 +65,7 @@ if (run('layout')) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768,
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await sleep(400);
     const a = await p.evaluate(audit);
     ok(`layout ${w} ${path}: no horizontal overflow`, a.sw <= a.W + 1 && a.n === 0, `sw=${a.sw} W=${a.W} ${a.over.join(' | ')}`);
-    await p.screenshot({ path: `../out/shots/${w}-${path.replace(/\W+/g, '_') || 'home'}.png`, fullPage: true });
+    await p.screenshot({ path: `${OUT}/shots/${w}-${path.replace(/\W+/g, '_') || 'home'}.png`, fullPage: true });
     const f = await p.evaluate(() => ({ vis: getComputedStyle(document.body).visibility, nav: document.querySelectorAll('.snav .links a').length, mail: !!document.querySelector('.snav a.action[href^="mailto:"]'), other: !!document.querySelector('.snav a.langto'), foot: !!document.querySelector('footer.site-foot .mail'), h1: document.querySelectorAll('h1').length }));
     ok(`frame ${w} ${path}: visible with the key; nav (3 links, Email, other language) and the footer field; one h1`, f.vis === 'visible' && f.nav === 3 && f.mail && f.other && f.foot && f.h1 === 1, JSON.stringify(f));
   }
@@ -160,7 +161,7 @@ if (run('post')) {
     const p = await mk({ w, h: 900 });
     for (const path of ['/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/sola/', '/writing/data-model/', '/ko/writing/the-sheet/', '/ko/writing/palette/', '/ko/writing/sola/']) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
-      const g = await p.evaluate((colLeft) => { const cl = eval(colLeft); const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const d = r('.post .dek'), m = r('.post .pside'), gl = r('.post .glance'), body = r('.pbody') || r('.pspec');
+      const g = await p.evaluate((colLeft) => { const cl = eval(colLeft); const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const d = r('.post .dek'), m = r('.post .pside'), gl = r('.post .glance');
         const first = document.querySelector('.pspec, .pbody').getBoundingClientRect();
         return { dekL: Math.round(d.left), metaL: Math.round(m.left), metaT: Math.round(m.top - d.bottom), col9: Math.round(cl(9)), gl: gl ? { l: Math.round(gl.left), t: Math.round(gl.top), b: Math.round(gl.bottom), dekR: Math.round(d.right) } : null, headB: Math.round(Math.max(m.bottom, gl ? gl.bottom : 0)), next: Math.round(first.top) }; }, colLeft.toString());
       ok(`${w} ${path}: the facts line sits under the dek, on the dek's edge`, Math.abs(g.metaL - g.dekL) <= 1 && g.metaT >= 0 && g.metaT < 80, JSON.stringify(g));
@@ -523,6 +524,12 @@ if (run('links')) { phase = 'links';
   const ext = [...hrefs].filter((h) => !h.startsWith(B) && !h.startsWith('mailto:'));
   console.log('external links: ' + ext.join(' '));
   ok('no internal-only links (Mindlogic tools, trackers, PRs) on the public pages', !ext.some((h) => /notion\.so|atlassian|slack\.com|linear\.app|figma\.com\/file|\/pull\/\d+/.test(h)), ext.filter((h) => /notion|atlassian|slack|linear|pull/.test(h)).join(' '));
+  // a page only says it has a twin in the other language, in its head or in the nav, when that page is there
+  const lost = [], twins = {};
+  for (const path of [...PAGES, '/lab/hero/', '/ko/lab/hero/', '/lab/glance/', '/lab/popovers/']) { const html = await (await fetch(B + path)).text();
+    twins[path] = await p.evaluate((html) => [...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('link[rel=alternate][hreflang], a.langto')].map((a) => new URL(a.getAttribute('href'), location.origin).pathname), html);
+    for (const x of new Set(twins[path])) if ((await fetch(B + x)).status !== 200) lost.push(`${path} → ${x}`); }
+  ok('every link to the other language, in the head and in the nav, goes to a page that exists', !lost.length && twins['/'].length === 4 && twins['/404.html'].join() === '/ko/' && !twins['/lab/glance/'].length && !twins['/lab/popovers/'].length, lost.join(', ') || JSON.stringify(twins['/404.html']));
   for (const ep of ['/robots.txt', '/sitemap.xml', '/rss.xml', '/llms.txt', '/llms-full.txt', '/og.png', '/og-ko.png', '/favicon.svg']) {
     const r = await fetch(B + ep); ok(`endpoint ${ep}`, r.status === 200, String(r.status));
   }
@@ -646,7 +653,7 @@ if (run('home')) { phase = 'home';
     const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
     ok(`home ${tag}: the Super Agent screen loads when you reach it, in the page's language`, sa.n === 1056 && sa.h > 150 && sa.src.endsWith(L ? '-ko.webp' : '-en.webp'), JSON.stringify(sa));
     await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    if (!mobile) await p.screenshot({ path: `../out/shots/home-${L ? 'ko' : 'en'}-${w}-first.png` });
+    if (!mobile) await p.screenshot({ path: `${OUT}/shots/home-${L ? 'ko' : 'en'}-${w}-first.png` });
     await p.close();
   }
   // h1 sizes: display (64) is the home's; every other page's h1 is title size (48), and so is the footer's email
@@ -696,7 +703,7 @@ if (run('home')) { phase = 'home';
     const p = await mk({ w, h, mobile });
     await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(500);
     const r = await p.evaluate(() => { const q = (s) => [...document.querySelectorAll(s)], bx = (e) => e.getBoundingClientRect();
-      return { sw: document.documentElement.scrollWidth, notes: q('.mnote').map((m) => { const t = bx(m.querySelector('span')), im = bx(m.parentElement.querySelector('img')), pa = m.parentElement.querySelector('svg.arrows path'), ab = pa ? bx(pa) : null, up = m.closest('.essay-block, .prose, .lead'), cap = m.closest('figure').previousElementSibling, pb = cap ? bx(cap) : null;
+      return { sw: document.documentElement.scrollWidth, notes: q('.mnote').map((m) => { const t = bx(m.querySelector('span')), im = bx(m.parentElement.querySelector('img')), pa = m.parentElement.querySelector('svg.arrows path'), ab = pa ? bx(pa) : null, cap = m.closest('figure').previousElementSibling, pb = cap ? bx(cap) : null;
           return { words: m.textContent.trim(), on: t.right > im.left + 1 && t.left < im.right - 1 && t.bottom > im.top + 1 && t.top < im.bottom - 1, left: Math.round(t.left), right: Math.round(t.right), clearOfText: !pb || !(t.top < pb.bottom && t.bottom > pb.top && t.left < pb.right && t.right > pb.left), arrow: ab ? Math.round(Math.max(ab.width, ab.height)) : 0, above: t.bottom <= im.top, arrowIn: ab ? Math.round(ab.bottom - im.top) : 0 }; }),
         strikes: q('.mk[data-mark="strike"] > svg.mark').length, circles: q('.hlist .mk[data-mark="circle"] > svg.mark').length, hlist: q('.hlist').map((e) => Math.round(Math.max(...[...e.children].map((c) => bx(c).right)))) }; });
     const tag = `hand ${w} ${L}${path}`;
@@ -863,7 +870,7 @@ if (run('lab')) { phase = 'lab-hero';
       return { left: Math.round(c.left - col.left), hlead: Math.round(c.left - hl.left), w: Math.round(c.width), exp: Math.round(exp), bar: Math.round(bar.right - c.right), ratio: +(c.width / c.height).toFixed(2), peek: Math.round(document.documentElement.clientWidth - n.left), viewR: Math.round(view.right - document.documentElement.clientWidth), sw: document.documentElement.scrollWidth - document.documentElement.clientWidth, robots: document.querySelector('meta[name=robots]').content, wall: !!document.querySelector('.hero[data-mode=wall][hidden]') };
     });
     ok(`lab hero ${w}: filmstrip by default; the screen sits on the text column, as wide as it but no taller than the wall, 3:2, its caption and controls under it; the next one peeks in up to the window's edge; no sideways scroll; noindex`, g.wall && Math.abs(g.left) <= 1 && Math.abs(g.hlead) <= 1 && Math.abs(g.w - g.exp) <= 2 && Math.abs(g.bar) <= 1 && g.ratio === 1.5 && g.peek >= 48 && g.peek < g.w / 2 && Math.abs(g.viewR) <= 1 && g.sw <= 0 && /noindex/.test(g.robots), JSON.stringify(g));
-    await p.screenshot({ path: `../out/shots/lab-hero-film-${w}.png` });
+    await p.screenshot({ path: `${OUT}/shots/lab-hero-film-${w}.png` });
     if (w === 1920) { await p.close(); continue; }
     // the clip in front plays at normal speed over its still
     await p.mouse.move(5, h - 5); await sleep(1400);
@@ -912,7 +919,7 @@ if (run('lab')) { phase = 'lab-hero';
     await p.click('.labsw button[data-mode=wall]'); await sleep(400);
     const wl = await p.evaluate(() => { const r = document.querySelector('.reel').getBoundingClientRect(), col = document.querySelector('.lede').getBoundingClientRect(); return { film: !!document.querySelector('.hero[data-mode=film][hidden]'), left: Math.round(r.left - col.left), right: Math.round(r.right - document.documentElement.clientWidth), h: Math.round(r.height), hash: location.hash, pressed: document.querySelector('.labsw [aria-pressed=true]').dataset.mode, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
     ok('lab hero: the switch shows the wall instead, from the text column to the window\'s edge, and keeps the pick in the address', wl.film && Math.abs(wl.left) <= 1 && Math.abs(wl.right) <= 1 && wl.h >= 440 && wl.hash === '#wall' && wl.pressed === 'wall' && wl.sw <= 0, JSON.stringify(wl));
-    await p.screenshot({ path: `../out/shots/lab-hero-wall-${w}.png` });
+    await p.screenshot({ path: `${OUT}/shots/lab-hero-wall-${w}.png` });
     await p.reload({ waitUntil: 'networkidle0' }); await sleep(300);
     ok('lab hero: a reload keeps the wall', await p.evaluate(() => !document.querySelector('.hero[data-mode=wall]').hidden && !!document.querySelector('.hero[data-mode=film]').hidden));
     await p.close();
@@ -932,14 +939,14 @@ if (run('lab')) { phase = 'lab-hero';
     await swipe(300, 80); const s1 = await p.evaluate(st); await swipe(80, 330); await swipe(80, 330); const s2 = await p.evaluate(st);
     const a = await p.evaluate(audit), g = await p.evaluate(() => { const f = document.querySelector('.filmstrip'), c = f.getBoundingClientRect(), lis = [...f.querySelectorAll('.fi')], k = lis.findIndex((li) => Math.abs(li.getBoundingClientRect().left - c.left) < 2), n = lis[k + 1].getBoundingClientRect(); return { peek: Math.round(document.documentElement.clientWidth - n.left), w: Math.round(lis[k].getBoundingClientRect().width) }; });
     ok('lab hero 390: swipe left for the next screen, right for the one before (round the start); the next one peeks in; no sideways scroll', s1.num === '2 / 5' && s2.num === '5 / 5' && s2.url === '/lab/hero/' && g.peek >= 24 && g.peek < g.w / 3 && a.sw <= a.W + 1 && a.n === 0, JSON.stringify({ s1: s1.num, s2: s2.num, g, over: a.over }));
-    await p.screenshot({ path: '../out/shots/lab-hero-film-390.png' });
+    await p.screenshot({ path: `${OUT}/shots/lab-hero-film-390.png` });
     await p.close(); }
   // Korean: the same strip in Korean, linking to the Korean case study
   { const p = await mk();
     await p.goto(B + '/ko/lab/hero/', { waitUntil: 'networkidle0' });
     const k = await p.evaluate(() => ({ href: document.querySelector('.filmstrip .fi a').getAttribute('href'), cap: document.querySelector('.fcap>span:not([hidden])').textContent, alt: document.querySelector('.filmstrip .fi img').alt, btn: document.querySelector('.filmstrip .fnext').getAttribute('aria-label') }));
     ok('lab hero /ko/: Korean captions, alt text and controls; screens open the Korean case study', k.href === '/ko/work/baze/' && /[가-힣]/.test(k.cap) && /[가-힣]/.test(k.alt) && /[가-힣]/.test(k.btn), JSON.stringify(k));
-    await p.screenshot({ path: '../out/shots/lab-hero-film-ko-1440.png' });
+    await p.screenshot({ path: `${OUT}/shots/lab-hero-film-ko-1440.png` });
     await p.close(); }
 }
 
@@ -972,7 +979,7 @@ if (run('resume')) { phase = 'resume';
           const col = (c.width - 11 * 24) / 12, c10 = c.left + 9 * (col + 24);
           return { c10: Math.round(t.left - c10), dy: Math.round((base(w) - base(b)) * 10) / 10, under: t.top >= o.bottom - 1, left: Math.round(t.left - c.left) }; }));
         ok(`resume ${r.path} ${w} ${theme}: dates line up`, d.length === 4 && d.every((x) => w > 767 ? x.c10 === 0 && Math.abs(x.dy) <= 0.5 : x.under && x.left === 0), JSON.stringify(d));
-        await p.screenshot({ path: `../out/shots/resume${r.path.replace(/\W+/g, '_')}${w}-${theme}.png`, fullPage: true });
+        await p.screenshot({ path: `${OUT}/shots/resume${r.path.replace(/\W+/g, '_')}${w}-${theme}.png`, fullPage: true });
         await p.close();
       }
     }
@@ -1099,7 +1106,7 @@ if (run('travel')) { phase = 'travel';
     ok('viewer: a drag let go outside the picture ends there and leaves it open', a[0] && a[1] === 240 && !a[2] && JSON.stringify(a) === JSON.stringify(b), JSON.stringify([a, b])); await p.close(); }
   // a figure that already shows the capture about as big as the viewer would has no link; it comes back when the figure gets smaller
   { const p = await mk(); await p.goto(B + '/writing/data-model/?still=1', { waitUntil: 'networkidle0' });
-    const q = () => p.evaluate(() => { const a = document.querySelector('.pbody > .lead a.zoom'), i = a.querySelector('img'), r = i.getBoundingClientRect(), t = r.top; a.querySelector('img').click(); const open = !!document.querySelector('dialog.viewer')?.open; if (open) document.querySelector('.vclose').click(); return { href: a.getAttribute('href'), pop: a.getAttribute('aria-haspopup'), cur: getComputedStyle(a).cursor, said: getComputedStyle(a.querySelector('.sr-only')).display !== 'none', tab: (a.focus({ preventScroll: true }), document.activeElement === a), open, gain: +i.getAttribute('width') / r.width }; });
+    const q = () => p.evaluate(() => { const a = document.querySelector('.pbody > .lead a.zoom'), i = a.querySelector('img'), r = i.getBoundingClientRect(); a.querySelector('img').click(); const open = !!document.querySelector('dialog.viewer')?.open; if (open) document.querySelector('.vclose').click(); return { href: a.getAttribute('href'), pop: a.getAttribute('aria-haspopup'), cur: getComputedStyle(a).cursor, said: getComputedStyle(a.querySelector('.sr-only')).display !== 'none', tab: (a.focus({ preventScroll: true }), document.activeElement === a), open, gain: +i.getAttribute('width') / r.width }; });
     const wide = await q(); await p.setViewport({ width: 1024, height: 768 }); await sleep(400); const small = await q(); await p.evaluate(() => document.querySelector('.pbody > .lead a.zoom').click()); await p.setViewport({ width: 1440, height: 900 }); await sleep(400);
     const kept = await p.evaluate(() => { document.querySelector('.vclose').click(); return document.querySelector('dialog.viewer').open === false; }); await sleep(200); const back = await q();
     ok('viewer: no zoom where the figure already shows about all there is, and it is offered again in a smaller window', wide.gain < 1.2 && !wide.href && !wide.pop && wide.cur !== 'zoom-in' && !wide.said && !wide.tab && !wide.open && /wrapped\.webp$/.test(small.href) && small.pop === 'dialog' && small.cur === 'zoom-in' && small.said && small.tab && small.open && kept && JSON.stringify(back) === JSON.stringify(wide), JSON.stringify([wide, small, back])); await p.close(); }
@@ -1564,7 +1571,7 @@ if (run('english')) { phase = 'english';
 
 // ── Korean captures in English (2026-12-26): one switch under each, all of them together, only the words change, nothing moves
 if (run('swap')) { phase = 'swap';
-  const fs = await import('node:fs'), crypto = await import('node:crypto'), of = (f) => JSON.parse(fs.readFileSync('../site/scripts/' + f, 'utf8')), spec = of('translate-shots.json'), lock = of('translate-shots.lock.json');
+  const crypto = await import('node:crypto'), of = (f) => JSON.parse(fs.readFileSync(ROOT + 'scripts/' + f, 'utf8')), spec = of('translate-shots.json'), lock = of('translate-shots.lock.json');
   const sha = (x) => crypto.createHash('sha256').update(x).digest('hex').slice(0, 16);
   // every picture that has a translation (the project card's figure holds two), with its figure's one switch
   const state = (p) => p.evaluate(async () => { const o = [];
@@ -1594,7 +1601,7 @@ if (run('swap')) { phase = 'swap';
   const p = await mk({ w: 1440, h: 900 });
   await p.goto(B + '/ko/writing/the-sheet/', { waitUntil: 'load' }); ok('swap: the Korean page has none', await p.evaluate(() => !document.querySelector('.swap')));
   for (const [name, s] of Object.entries(spec)) { // the files were drawn from these words; outside the listed boxes the two are the same picture, inside each they differ
-    const en = '../site/public/' + s.file.replace(/\.\w+$/, '-en'), l = lock[name], is = [l.words === sha(JSON.stringify(s)), l.all === sha(fs.readFileSync(en + '.webp')), !s.phone || l.phone === sha(fs.readFileSync(en + '-phone.webp'))];
+    const en = ROOT + 'public/' + s.file.replace(/\.\w+$/, '-en'), l = lock[name], is = [l.words === sha(JSON.stringify(s)), l.all === sha(fs.readFileSync(en + '.webp')), !s.phone || l.phone === sha(fs.readFileSync(en + '-phone.webp'))];
     ok(`swap ${name}: the English files are as new as their words (node scripts/translate-shots.mjs)`, is.every(Boolean), is.join());
     const r = await p.evaluate(async (file, boxes) => { const load = async (u) => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
       const a = await load('/' + file), b = await load('/' + file.replace(/\.\w+$/, '-en.webp')), W = a.width, H = a.height, inBox = new Uint8Array(W * H);
@@ -1658,7 +1665,7 @@ if (run('textsize')) { phase = 'textsize';
     return [...new Set(out)].slice(0, 5); };
   const at = async (p, path) => { await p.goto(B + path + '?still=1', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await sleep(150); };
   await Promise.all([[24, 1920, 1080, false], [24, 1440, 900, false], [32, 1440, 900, false], [20, 390, 844, true]].map(async ([size, w, h, mobile]) => {
-    const big = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none', `--blink-settings=defaultFontSize=${size}`], headless: 'new' }), k = size / 16;
+    const big = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox', '--font-render-hinting=none', `--blink-settings=defaultFontSize=${size}`], headless: 'new' }), k = size / 16;
     const p = await mk({ w, h, mobile, ctx: big }), q = await mk({ w: Math.round(w / k), h: Math.round(h / k), mobile });
     for (const path of all) { await at(p, path); await at(q, path);
       // the same page in a window that much smaller is what zooming in shows, so the type has to match it
@@ -1669,5 +1676,7 @@ if (run('textsize')) { phase = 'textsize';
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
+for (const k of PART.split(',')) if (k !== 'all' && !groups.has(k)) ok(`PART: there is a group called ${k}`, false, [...groups].join(' '));
 console.log(`\n${passes} passing, ${fails} failing`);
 await browser.close();
+process.exit(fails ? 1 : 0);
