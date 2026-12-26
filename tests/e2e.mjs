@@ -1422,6 +1422,7 @@ if (run('swap')) { phase = 'swap';
     ok(`swap ${w}: nothing moves`, y0 === y1 && a.h === b.h && b.o.every((x, i) => x.box === a.o[i].box && x.top === a.o[i].top), JSON.stringify([a.h, b.h, y0, y1, a.o.map((x) => x.top + ' ' + x.box), b.o.map((x) => x.top + ' ' + x.box)]));
     const v = await p.evaluate(async () => { const a = document.querySelectorAll('.swap')[1].closest('figure').querySelector('a.zoom'); a.click(); const i = document.querySelector('.viewer img'); await i.decode(); const o = { src: new URL(i.src).pathname, nat: i.naturalWidth === +i.getAttribute('width'), cap: document.querySelector('.vcap').textContent }; document.querySelector('.vclose').click(); return o; });
     ok(`swap ${w}: the viewer opens the English one and says it's translated`, /-en\.webp$/.test(v.src) && v.nat && v.cap.startsWith('Words translated. '), JSON.stringify(v));
+    await sleep(400); // the viewer hands focus back to its picture first
     await p.evaluate(() => document.querySelectorAll('.swap a')[2].focus()); await p.keyboard.press('Space'); await sleep(700); const c = await state(p);
     ok(`swap ${w}: Space on another one brings the originals back, focus stays`, JSON.stringify(c.o) === JSON.stringify(a.o) && await p.evaluate(() => document.activeElement === document.querySelectorAll('.swap a')[2]), JSON.stringify(c.o));
     await p.close();

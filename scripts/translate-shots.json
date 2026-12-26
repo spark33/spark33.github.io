@@ -10,7 +10,7 @@
     [552,542,157,34,"Map CSV export: block\nrunning formulas"], [552,607,157,34,"Custom-domain tenants:\npayment relay page"], [551,681,70,35,"Admin bot\nmgmt, e…"], [640,681,69,35,"School\n→BAZE…"],
     [1087,151,157,34,"Copied AI answers: fix\nmid-sentence breaks"],
     [197,223,156,18,"ZDR routing by tenant"], [197,290,156,34,"Match delete wording\nto actual soft delete"], [197,354,156,18,"Group-admin bot approval",{"s":13}], [197,420,156,35,"Embed widget bubble\ntext (tooltipText)"],
-    [731,223,400,18,"Choose which purchase granted org credits come from"], [731,288,400,18,"Group credits for a set period"], [731,353,400,18,"Grant wallet credits from a parent group to a subgroup"],
+    [731,223,400,18,"Pick the purchase that org credits come from"], [731,288,400,18,"Group credits for a set period"], [731,353,400,18,"Grant wallet credits from a parent group to a subgroup"],
     [731,418,400,18,"First-visit onboarding, tailored start screen"], [731,484,400,18,"Take back granted credits"], [731,549,400,18,"Redistribute credits between members"],
     [731,614,400,18,"Set an expiry date on granted credits"], [731,679,400,18,"Pick members by condition, grant in bulk"],
     ["tag",202,246,103,14,"R30 · out 11/27"], ["tag",202,376,103,14,"R30 · out 11/27"],
