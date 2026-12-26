@@ -41,9 +41,11 @@ restore
 
 step resume-pdf bash scripts/resume-pdf.sh
 export PORT=4390 # not the dev server's 4321, which may be running
+up() { curl -s -o /dev/null "http://localhost:$PORT/"; }
+if up; then echo "Port $PORT is in use, so the tests would read another site"; exit 1; fi
 python3 -m http.server $PORT --directory dist > "$OUT/server.txt" 2>&1 & SERVER=$!
-until curl -sf -o /dev/null "http://localhost:$PORT/"; do
-  kill -0 $SERVER 2> /dev/null || { echo "Nothing to test: the server on port $PORT didn't start"; SERVER=''; exit 1; }
+until up; do
+  kill -0 $SERVER 2> /dev/null || { cat "$OUT/server.txt"; SERVER=''; exit 1; }
   sleep .2
 done
 step test node tests/e2e.mjs
