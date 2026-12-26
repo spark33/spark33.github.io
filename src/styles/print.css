@@ -39,6 +39,10 @@
   .pbody .prose > :is(figure, p.slot, p:has(> img:only-child)), .pbody > .lead figure{ width:auto; }   /* on the screen they reach into the margin; here there is none */
   .pbody > .prose > h2{ margin-left:0; }
   .prose > h2 + *, .case .essay-block > .col-head + *{ margin-top:var(--gap-in); }
+  /* the grid of use cases needs the whole width for its last two columns: paper doesn't scroll */
+  .pbody > .prose > .crrud{ margin-left:0; }
+  .prose .crrud table{ min-width:0; width:100%; }
+  .prose .crrud .scroll{ overflow:visible; background:none; }
   .post .sn{ display:block !important; float:none; width:auto; margin:4px 0 8px; padding-left:0; border:0; break-inside:avoid; }
   :is(h2, h3, .sec-head){ break-after:avoid; }
   :is(figure, .figbox, .glance, pre, .todo, .slot, .towrite, .rows > li, .hlist, .wb){ break-inside:avoid; }
@@ -50,6 +54,8 @@
   .mnote, .pbody > .lead .mnote{ position:static; translate:none; width:auto; margin:0 0 6px; padding:0; text-align:left; }
   /* marks and asks you haven't scrolled to yet are there too */
   svg.mark.pending path{ stroke-dasharray:none; stroke-dashoffset:0; }
+  /* the circle was drawn around the answer at 64px, 28px of room on each side: the same in em, so it shrinks with the words */
+  .wb .answer .mk > svg.mark{ left:-.4375em !important; top:-.4375em !important; width:calc(100% + .875em); height:calc(100% + .875em); }
   .wb.armed .ask{ opacity:1; }
   .agent .log li{ opacity:1; translate:none; }
   .figrow, .fig.shot.two{ align-items:end; }   /* the note over one picture doesn't push it below the other */
