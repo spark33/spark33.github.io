@@ -36,7 +36,7 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
     <meta property="og:image:height" content={String(OG_IMAGE.height)} />
     <meta property="og:image:alt" content={OG_IMAGE.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(holdingLd())} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(holdingLd())} />
     <Analytics />
     <link rel="preload" href="/fonts/v2/host-latin-a0e7a9.woff2" as="font" type="font/woff2" crossorigin />
     <style>

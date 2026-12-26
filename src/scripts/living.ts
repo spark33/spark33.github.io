@@ -140,7 +140,7 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
     if (x >= rw + 12) lift(el, rc, x - rw - 12); else if (x + sw + 12 + rw <= room) lift(el, rc, x + sw + 12); else rc.classList.add('no');
     if (RM()) { rc.classList.add('in'); say(mg, live, false); return mg.classList.add('d0'); }
     after(el, 0, () => rc.classList.add('in'));
-    pgs.forEach((p, i) => after(el, 200 + i * 250, () => pgs.slice(0, i + 1).forEach((q, k) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('d' + (i - k)); q.style.translate = `${k * 10}px 0`; })));
+    pgs.forEach((_, i) => after(el, 200 + i * 250, () => pgs.slice(0, i + 1).forEach((q, k) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('d' + (i - k)); q.style.translate = `${k * 10}px 0`; })));
     after(el, 1300, () => { pgs.forEach((q) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('gone'); q.style.translate = ''; }); mg.classList.add('d0'); });
     after(el, 2100, () => say(mg, live));
   },

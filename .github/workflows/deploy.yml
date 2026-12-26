@@ -1,7 +1,4 @@
-# Build the Astro site and deploy it to GitHub Pages — entirely on GitHub's
-# runners (several GB of RAM), NEVER on the personal-assistant worker (512 MB,
-# where the local `npm install` OOM-killed the process). This is the fix: the
-# heavy install/build happens here in CI.
+# Builds the site and deploys it to GitHub Pages on every push to main.
 name: Deploy to GitHub Pages
 
 on:
@@ -26,27 +23,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Configure Pages
-        # enablement:true makes the workflow's own GITHUB_TOKEN (pages:write)
-        # turn ON Pages and set it to "GitHub Actions" (workflow) build mode —
-        # even if it was auto-enabled in legacy/branch mode. This is why no repo
-        # admin / PAT change is needed to switch the Pages source.
+        # enablement: Pages is switched on, with this workflow as its source, if it isn't already
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      # The same steps withastro/action@v3 ran (Node 20, npm install, astro build, upload dist/), spelled out so the
-      # resume PDFs can be printed from the built pages before the upload (2026-12-15).
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Install
-        # No lockfile is committed, so this is a plain npm install.
-        run: npm install --no-audit --no-fund
+        # exactly what package-lock.json says, so the same commit always builds the same site
+        run: npm ci --no-audit --no-fund
       - name: Build with Astro
         run: npm run build
       - name: Print the resume PDFs
-        # Chrome (preinstalled on ubuntu-latest) prints /resume/ and /resume/pm/ to PDF, served from dist/; the
-        # script fails the deploy unless each is one Letter page with extractable text.
+        # Chrome prints /resume/ and /resume/pm/ into dist/. The script fails the deploy unless each PDF is one Letter
+        # page with text that can be selected.
         run: bash scripts/resume-pdf.sh
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

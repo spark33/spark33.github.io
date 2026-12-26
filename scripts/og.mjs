@@ -4,8 +4,7 @@
 // site's: {{fonts}} gets the @font-face rules from src/styles/v2.css, and a small local server over public/ serves them.
 // Run it again whenever a title, a dek, the home claim, or a resume's line or jobs change, or a piece is added. Each run writes what
 // the cards say to scripts/og-cards.json, and tests/e2e.mjs fails when that no longer matches the site.
-// Needs `npm install` (for esbuild, which Astro brings), puppeteer-core and Chrome at /usr/bin/google-chrome, so run it on
-// CI (the bot's offload job): node scripts/og.mjs
+// Needs `npm ci` and Chrome at /usr/bin/google-chrome: node scripts/og.mjs
 import puppeteer from 'puppeteer-core';
 import { build } from 'esbuild';
 import fs from 'node:fs';
@@ -32,10 +31,10 @@ const all = (md, re, n) => { const m = [...md.matchAll(re)]; if (m.length !== n)
 const ART = {
   home: () => [shot('/work/baze/picker.webp', 1800, 345, 0)],
   baze: () => ['<div class="full" style="background-image:url(/work/baze/decks.webp)"></div>'],
-  'the-sheet': (lang, md) => { const m = all(md.match(/<figure class="flow">[\s\S]*?<\/figure>/)[0], /<li( class="gh")?>([^<]+)<small>([^<]+)<\/small><\/li>/g, 6); return [`<div class="flow">${m.map(([, gh, b, s]) => `<div${gh || ''}><b>${b}</b><span>${s}</span></div>`).join('')}</div>`, m.flatMap((x) => [x[2], x[3]])]; },
-  palette: (lang, md) => { const m = all(md, /<li style="--c:(#[0-9A-F]{6})">/g, 9); return [`<div class="paints">${m.map((x) => `<i style="background:${x[1]}"></i>`).join('')}</div>`, m.map((x) => x[1])]; },
+  'the-sheet': (_, md) => { const m = all(md.match(/<figure class="flow">[\s\S]*?<\/figure>/)[0], /<li( class="gh")?>([^<]+)<small>([^<]+)<\/small><\/li>/g, 6); return [`<div class="flow">${m.map(([, gh, b, s]) => `<div${gh || ''}><b>${b}</b><span>${s}</span></div>`).join('')}</div>`, m.flatMap((x) => [x[2], x[3]])]; },
+  palette: (_, md) => { const m = all(md, /<li style="--c:(#[0-9A-F]{6})">/g, 9); return [`<div class="paints">${m.map((x) => `<i style="background:${x[1]}"></i>`).join('')}</div>`, m.map((x) => x[1])]; },
   'data-model': (lang) => [`<div class="model">${models('<figure class="model"></figure>', lang).match(/<svg class="m-wide"[\s\S]*?<\/svg>/)[0].replace(/viewBox="[^"]*"/, 'viewBox="178 168 700 218" preserveAspectRatio="xMidYMid slice"')}</div>`],
-  'redesign-skill': (lang, md) => { const m = all(md, /--h:(\d+)px"><span>([^<]+)</g, 2); return [`<div class="screens">${m.map((x) => `<div><b style="height:${x[1] * .8}px">${x[2]}</b><i></i></div>`).join('')}</div>`, m.map((x) => x[2])]; },
+  'redesign-skill': (_, md) => { const m = all(md, /--h:(\d+)px"><span>([^<]+)</g, 2); return [`<div class="screens">${m.map((x) => `<div><b style="height:${x[1] * .8}px">${x[2]}</b><i></i></div>`).join('')}</div>`, m.map((x) => x[2])]; },
   sola: (lang) => { const l = forLang(lang).SOLA_DAY.find((x) => x.t === '09:17'), [ask] = all(l.m, lang === 'ko' ? /밀린 일:.*?\?/g : /Overdue:.*?\?/g, 1)[0]; return [`<div class="msg"><time>${l.t}</time><div><span>${l.who.split(' · ')[0]}</span><q>${esc(ask)}</q></div></div>`, [l.t, ask]]; },
   resume: (r) => { const m = r.experience.map((j) => [j.org, j.role.replace(/ \(.*/, ''), j.when]); return [`<div class="jobs">${m.map(([o, ...x]) => `<div><b>${esc(o)}</b>${x.map((y) => `<span>${esc(y)}</span>`).join('')}</div>`).join('')}</div>`, m.flat()]; },
 };

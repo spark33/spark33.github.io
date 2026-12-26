@@ -48,9 +48,15 @@ export const LINKS = {
   onieum: 'https://news.mtn.co.kr/news-detail/2026090316001994138',
 };
 
+interface Place {
+  company: string; url: string; where: string; role: string; years: string; did: string;
+  art?: [label: string, url: string][];
+}
+interface Job extends Place { card: string; line?: string }
+
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is a shorter version (only /lab/ shows it).
 // `art` = public things you can open from that job, [label, url]; only where one exists (Deloitte was client work, so none).
-export const EXPERIENCE = [
+export const EXPERIENCE: Job[] = [
   { company: 'Mindlogic', url: LINKS.mindlogicEn, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',
     did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span>: UX, direction, architecture, frontend. Grew with it from 28 to 100+ universities and 750K users; 2,500+ PRs.',
     art: [['mindlogic.ai', LINKS.mindlogicEn], ['Baze docs', 'https://docs.mindlogic.ai']] },
@@ -68,7 +74,7 @@ export const EXPERIENCE = [
 export const PHOTO = { src: '', width: 600, height: 750 };
 
 // Education: the last row of the jobs table, below the jobs (Sean, 2026-11-30: About is for the personal story, not the degree).
-export const EDUCATION = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems + HCI', years: '2015–2019',
+export const EDUCATION: Place = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems + HCI', years: '2015–2019',
   did: 'TA’d two programming courses, <span style="white-space:nowrap">15-112</span> and <span style="white-space:nowrap">67-272</span>.' };
 
 // The one project shown in depth.
@@ -97,7 +103,7 @@ export const SOLA_DAY = [
 ];
 
 // ── 한국어 (/ko/). The same facts, said in Korean. Names of roles and products stay as they are.
-const EXPERIENCE_KO = [
+const EXPERIENCE_KO: Job[] = [
   { ...EXPERIENCE[0], company: '마인드로직', url: LINKS.mindlogic, where: '서울', years: '2024–현재',
     did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. <span class="nowrap">PR 2,500개 이상.</span>',
     art: [['mindlogic.ai', LINKS.mindlogic], ['베이즈 문서', 'https://docs.mindlogic.ai']] },
@@ -109,7 +115,7 @@ const EXPERIENCE_KO = [
     did: '통신사와 교육 플랫폼 클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일했어요. 개발자 여섯 명에게 React, TypeScript, Next.js를 멘토링했어요.',
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
 ];
-const EDUCATION_KO = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: '정보시스템·HCI 학사',
+const EDUCATION_KO: Place = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: '정보시스템·HCI 학사',
   did: '프로그래밍 수업 두 개(<span style="white-space:nowrap">15-112</span>, <span style="white-space:nowrap">67-272</span>)에서 조교를 했어요.' };
 const BAZE_KO = {
   ...BAZE,
