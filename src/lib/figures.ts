@@ -42,7 +42,7 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
       after = `<span class="target" id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%${phone}" aria-hidden="true"></span>`;
     }
     const src = attr(img, 'src')!, whole = img.replace(/ data-phone="[^"]*"/, '').replace(EN, ''), en = EN.test(img);
-    const pic = box ? `<picture><source media="(max-width:560px)" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
+    const pic = box ? `<picture><source media="(max-width:35em)" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
     return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}" aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>${en ? `<div class="swap"><span class="sw-note" hidden>${swap.note} </span><a class="link" href="${src.replace(/\.\w+$/, '-en.webp')}" role="button" data-hide="${swap.hide}" data-astro-reload>${swap.show}</a></div>` : ''}`;
   });
   if (!zoomed) return fig;

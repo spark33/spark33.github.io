@@ -1413,8 +1413,35 @@ if (run('spotify')) { phase = 'spotify';
     const tag = `spotify ${w} ${L || '/en'}`, c = m.cells, two = w >= 768, near = (x, y, d = 1) => Math.abs(x - y) <= d;
     ok(`${tag}: Wrapped's numbers open the piece, whole on a big screen, the top songs alone on a phone, the same pixels`, m.lead.phone === (w <= 560) && m.lead.shape && m.lead.cutSize && m.lead.diff < 3 && (w > 560 ? m.lead.natW >= m.lead.w : m.lead.w / m.lead.natW < 1.3) && /74/.test(m.lead.alt) && /(own|매긴다)\.$/.test(m.lead.words), JSON.stringify(m.lead)); // the viewer drops a caption's links: what's left still ends as a sentence
     ok(`${tag}: four screens in the grid's order, each named, each under the row it stands for, unstretched, one size, sharp at 2x`, c.map((x) => x.src).join() === Object.keys(N[L]).join() && c.every((x, i) => x.name === N[L][x.src] && x.line.includes(ROW[L][i]) && m.rows.includes(ROW[L][i]) && near(x.nat, x.w / x.h, .02) && near(x.w, c[0].w) && x.natW >= x.w * 1.9 && x.alt > 40 && x.textT > x.b && x.textR <= x.r + 1), JSON.stringify([c, m.rows]));
-    ok(`${tag}: ${two ? 'two by two' : 'one under another'}, all five sources linked, five boxes left to fill, nothing past the page`, (two ? near(c[0].t, c[1].t) && near(c[2].t, c[3].t) && c[2].t > c[0].b && c[1].l > c[0].r : c.every((x, i) => !i || x.t > c[i - 1].b)) && m.links.length === 5 && m.links.every((x) => x === 'newsroom.spotify.com') && m.notes === 1 && m.slots === 5 && m.over <= 0, JSON.stringify([m.links, m.notes, m.slots, m.over]));
+    ok(`${tag}: ${two ? 'two by two' : 'one under another'}, all five sources linked, four boxes left to fill, nothing past the page`, (two ? near(c[0].t, c[1].t) && near(c[2].t, c[3].t) && c[2].t > c[0].b && c[1].l > c[0].r : c.every((x, i) => !i || x.t > c[i - 1].b)) && m.links.length === 5 && m.links.every((x) => x === 'newsroom.spotify.com') && m.notes === 1 && m.slots === 4 && m.over <= 0, JSON.stringify([m.links, m.notes, m.slots, m.over]));
     ok(`${tag}: the grid uses the names the app has now`, (L ? ['플러스 버튼', '청취 활동'] : ['The plus button', 'Listening Activity']).every((x) => m.table.includes(x)) && !/The heart|Friend Activity|하트|친구 활동/.test(m.table));
+    await p.close();
+  }
+}
+
+// ── the missing screen (2026-12-26): the grid's own row, its empty cell, and an arrow from it to a sketch whose numbers agree with each other
+if (run('spotify') || run('song')) { phase = 'song';
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
+    const p = await mk({ w, h, mobile }), tag = `song ${w} ${L || '/en'}`; await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
+    await p.evaluate(() => document.querySelector('.song').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(900);
+    const m = await p.evaluate(async () => { await document.fonts.ready;
+      const f = document.querySelector('.song'), F = f.getBoundingClientRect(), scr = f.querySelector('.song-screen'), S = scr.getBoundingClientRect(), R = f.querySelector('.song-row').getBoundingClientRect(), q = f.querySelector('.ask-me [data-arrow-to]').getBoundingClientRect(), t = (e) => [...e.childNodes].filter((n) => n.className !== 'sr-only').map((n) => n.textContent).join('').trim();
+      const bad = [], ink = []; const walk = document.createTreeWalker(f, 4); while (walk.nextNode()) { const n = walk.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest('.sr-only')) continue; const r = document.createRange(); r.selectNodeContents(n); const inS = scr.contains(e);
+        for (const b of r.getClientRects()) { if (b.right > (inS ? S.right - 12 : F.right + 1) || b.left < (inS ? S.left + 12 : F.left - 1)) bad.push(n.data); if (!e.closest('figcaption')) ink.push([n.data, b.left, b.top, b.right, b.bottom]); } if (parseFloat(getComputedStyle(e).fontSize) < 14) bad.push('small ' + n.data); }
+      const path = f.querySelector('svg.arrows path'), len = path.getTotalLength(), M = path.getScreenCTM(), seg = path.getAttribute('d').split('M')[1], one = document.createElementNS('http://www.w3.org/2000/svg', 'path'); one.setAttribute('d', 'M' + seg); const L1 = one.getTotalLength(), pt = (d) => { const a = one.getPointAtLength(d).matrixTransform(M); return [a.x, a.y]; }, crossed = [];
+      for (let d = 0; d <= L1; d += 3) { const [x, y] = pt(d); for (const [n, l, tt, r, b] of ink) if (x > l && x < r && y > tt + 3 && y < b - 3) crossed.push(n); }
+      const row = [...document.querySelectorAll('.crrud tbody tr')].find((r) => r.querySelector('.gap')), heads = [...document.querySelectorAll('.crrud thead th')].slice(1).map((e) => e.textContent), bars = [...f.querySelectorAll('.song-screen li')].map((e) => ({ y: +t(e.lastElementChild), n: +t(e.querySelector('b')), h: e.querySelector('i').getBoundingClientRect().height, w: e.getBoundingClientRect().width, yw: e.lastElementChild.getBoundingClientRect().width, most: e.className === 'most' }));
+      return { bad, crossed: [...new Set(crossed)], side: S.left > R.right, under: S.top > R.bottom, start: [pt(0)[0] - q.right, pt(0)[1] - (q.top + q.height / 2)], end: pt(L1), S: [S.left, S.top, S.right, S.bottom], len,
+        same: f.querySelector('.song-row b').textContent === row.querySelector('th').textContent && [...f.querySelectorAll('.song-row dt')].map(t).join() === heads.join() && [...f.querySelectorAll('.song-row dd')].map((e) => e.textContent).join() === [...row.querySelectorAll('td')].map((e) => e.textContent).join(),
+        bars, stats: [...f.querySelectorAll('.song-screen dd')].map((e) => e.textContent), most: f.querySelector('.song-most').textContent, cap: f.querySelector('figcaption').textContent, over: document.documentElement.scrollWidth - innerWidth }; });
+    const top = m.bars.reduce((a, b) => (b.n > a.n ? b : a), { n: 0 }), wide = w >= 768;
+    ok(`${tag}: the row is the grid's, word for word, ${wide ? 'beside' : 'over'} the screen`, m.same && (wide ? m.side : m.under), JSON.stringify([m.same, m.side, m.under]));
+    ok(`${tag}: an arrow from the question mark to the edge of the screen, over no word`, m.len > 40 && Math.abs(m.start[0] - 8) < 2 && Math.abs(m.start[1]) < 2 && !m.crossed.length && (wide ? Math.abs(m.end[0] - m.S[0] + 10) < 2 : Math.abs(m.end[1] - m.S[1] + 10) < 2 && m.end[0] > m.S[0] && m.end[0] < m.S[2]), JSON.stringify([m.start, m.end, m.S, m.crossed]));
+    ok(`${tag}: the made-up numbers add up, the tallest year is the one it names, and the caption says they're made up`, m.bars.reduce((a, b) => a + b.n, 0) === parseInt(m.stats[1]) && m.stats[0].includes(m.bars[0].y) && m.bars.every((x, i) => !i || x.y === m.bars[i - 1].y + 1) && m.bars.every((x) => Math.abs(x.h / x.n - top.h / top.n) < .02 && x.most === (x === top)) && m.most.includes(top.y) && /made up|지어낸/.test(m.cap), JSON.stringify([m.bars, m.stats, m.most]));
+    ok(`${tag}: nothing under 14px, out of its box or past the page; each year keeps to its bar`, !m.bad.length && m.over <= 0 && m.bars.every((x) => x.yw <= x.w + .5), JSON.stringify([m.bad, m.over, m.bars.map((x) => [x.yw, x.w])]));
+    if (w === 1440) { const c = await p.createCDPSession(); await c.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }, { name: 'prefers-color-scheme', value: 'dark' }] });
+      const g = await p.evaluate(() => [matchMedia('(forced-colors:active)').matches, ...['.most i', 'li:not(.most) i'].map((q) => getComputedStyle(document.querySelector('.song-screen ' + q)).backgroundColor), getComputedStyle(document.body).backgroundColor]);
+      ok(`${tag}: the bars still show when the system picks the colors`, g[0] && g[1] !== g[2] && !g.slice(1, 3).some((x) => x === g[3] || /17, 17, 17/.test(x)), g.join(' | ')); }
     await p.close();
   }
 }
@@ -1515,6 +1542,29 @@ if (run('print')) { phase = 'print';
     return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.arrows'].filter(see), foot, undrawn: [...document.querySelectorAll('svg.mark.pending path')].filter((x) => getComputedStyle(x).strokeDashoffset !== '0px').length, notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
   ok('print: only screen parts are gone, the email is ink, every mark is drawn, every margin note is there', !had.length && !m.gone.length && m.foot === 'rgb(17, 17, 17)' && !m.undrawn && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
   await p.close();
+}
+
+// ── the reader's own text size (2026-12-26): a browser set to larger text gets larger type on every page, and the layout for that much room
+if (run('textsize')) { phase = 'textsize';
+  const all = [...PAGES, '/resume/', '/under-construction/'], font = (p) => p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('main p') || document.body).fontSize));
+  // lines of text whose letters cross, and names wider than their box in the model drawing
+  const crossed = () => { const R = [], out = [], w = document.createTreeWalker(document.body, 4);
+    while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest('.sr-only, script, style, noscript, [hidden], .skip, sup, dialog')) continue; const c = getComputedStyle(e); if (c.visibility === 'hidden' || +c.opacity === 0) continue;
+      const g = document.createRange(), s = parseFloat(c.fontSize) * .35; g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.width > 2) { const y = (q.top + q.bottom) / 2; R.push([q.left, y - s, q.right, y + s, n]); } }
+    for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) { const [a, b] = [R[i], R[j]]; if (a[4] !== b[4] && Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 3 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 3) out.push(`${a[4].data.trim().slice(0, 20)} × ${b[4].data.trim().slice(0, 20)}`); }
+    for (const s of document.querySelectorAll('.model svg')) { const r = [...s.querySelectorAll('.nouns rect')]; [...s.querySelectorAll('.nouns text')].forEach((t, i) => { const a = t.getBoundingClientRect(), b = r[i].getBoundingClientRect(); if (a.width && (a.left < b.left + 2 || a.right > b.right - 2)) out.push(t.textContent + ' fills its box'); }); }
+    const band = document.querySelector('.sday ol'); if (band) for (const h of document.querySelectorAll('.sday .hours span')) { const q = h.getBoundingClientRect(), s = parseFloat(getComputedStyle(h).fontSize) * .35; if ((q.top + q.bottom) / 2 + s > band.getBoundingClientRect().top) out.push(h.textContent + ' under the bar'); }
+    return [...new Set(out)].slice(0, 5); };
+  const at = async (p, path) => { await p.goto(B + path + '?still=1', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await sleep(150); };
+  await Promise.all([[24, 1920, 1080, false], [24, 1440, 900, false], [32, 1440, 900, false], [20, 390, 844, true]].map(async ([size, w, h, mobile]) => {
+    const big = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none', `--blink-settings=defaultFontSize=${size}`], headless: 'new' }), k = size / 16;
+    const p = await mk({ w, h, mobile, ctx: big }), q = await mk({ w: Math.round(w / k), h: Math.round(h / k), mobile });
+    for (const path of all) { await at(p, path); await at(q, path);
+      // the same page in a window that much smaller is what zooming in shows, so the type has to match it
+      const [a, b, o] = [await font(p), await font(q), await p.evaluate(audit)];
+      const hit = await p.evaluate(crossed);
+      ok(`text at ${size}px, ${w} wide, ${path}: the type grows with it, nothing runs off the page and no words cross`, Math.abs(a - b * k) < .6 && o.sw <= o.W + 1 && !o.n && !hit.length, JSON.stringify({ type: a, zoomed: +(b * k).toFixed(1), over: o.over, hit })); }
+    await big.close(); await q.close(); }));
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));

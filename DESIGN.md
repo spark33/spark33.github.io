@@ -48,6 +48,9 @@ assembled from those two files; never edit a token there by hand, change the des
    the piece is about the lines. It shows only what the piece already names or rests on: every direct relationship in its grid, plus the
    lines its text describes. The verbs are labels on one drawing, so they count as one hand moment (rule 4). An inferred line is dashed. One marker circle at most, on the noun the next sentence is about. Two layouts, never one
    squeezed: wide from a 680px figure up, tall below it. Names stay at about 13px or more, and no line or verb touches another's box.
+   The screen its grid finds missing (`.song`, 2026-12-26) is a sketch of a thing that doesn't exist, so there is nothing to capture: the grid's own row, word for word, and
+   an arrow from the empty cell to the screen. It has the model's ink outline, a gray square for the cover and no brand, so nobody takes it for Spotify's. It shows only the three facts the paragraph over it names. Its numbers
+   are made up, agree with each other, and the caption says they're made up.
 12. **Colors a piece is about** (`.paints`, 2026-12-25) are one strip, with no gaps, as wide as a figure: name and hex under each, beside it on phones. The same
    piece shows a contrast claim as the two pairs themselves (`.sends`), on the color, with the measured ratio under each. Neither draws a
    control the captures don't show.
@@ -104,6 +107,10 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run
 - **The parts inside a piece** (the prose and its figures, the demos, the Baze mock) were built on an earlier set of names. `src/styles/v2-bridge.css` points
   those at the design system (`--t-*` for type, `--fg`, `--soft`, `--rule` and `--acc` for color), so nothing has two values. Their spacing
   (`--s-4` to `--s-160`) and motion (`--t-press`, `--t-move`, `--t-reveal`) are at the top of `src/styles/global.css`.
+- **Type follows the reader** (2026-12-26). Type sizes and the page's widest width are in rem, breakpoints in em (container queries in rem), and `html` has no font size,
+  so a browser set to larger text gets larger type on every page, in the layout for that much room. At the usual 16px it all comes to the same px as before.
+  Spacing, lines and pictures stay in px; a height that has to hold text is in rem. A drawing's own text is sized in the drawing's units, and the drawing grows.
+  Paired breakpoints end on .99em, so no window falls between them. `tests/e2e.mjs`, "textsize", reads every page outside `/lab/` at 150% and 200%, and at 125% on a phone.
 - Allowed raw values: em (sup, code and list markers scale with their text), 0, 1–3px optical nudges in spacing, pt in print. A new size or step
   means adding a token first, never a one-off.
 

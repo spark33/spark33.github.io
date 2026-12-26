@@ -75,12 +75,12 @@ function fitArrow(note: El) {
   if (!a.width || !b.width) { g.style.display = 'none'; return; }
   g.style.display = '';
   const side = (rc: DOMRect, sd: string, gap: number) => ({ left: [rc.left - gap, rc.top + rc.height / 2], right: [rc.right + gap, rc.top + rc.height / 2], top: [rc.left + rc.width / 2, rc.top - gap], bottom: [rc.left + rc.width / 2, rc.bottom + gap] } as Record<string, number[]>)[sd];
-  const ph = matchMedia('(max-width:767px)').matches;
+  const ph = matchMedia('(max-width:47.99em)').matches;
   const [x0, y0] = side(a, (ph && note.dataset.fromPhone) || note.dataset.from || 'left', 8), [x1, y1t] = side(b, (ph && note.dataset.atPhone) || note.dataset.at || 'right', 10);
   // a note above its figure (phones; an essay's lead picture at every width, data-frame): the arrow stops on the frame's top
   // edge over the target instead of crossing the picture
   const onFrame = 'frame' in note.dataset || (ph && note.dataset.atPhone === 'top');
-  const y1 = onFrame ? (target.parentElement!.querySelector('img, video') || layer).getBoundingClientRect().top - 10 : y1t;
+  const pic = onFrame && target.parentElement!.querySelector('img, video'), y1 = pic ? pic.getBoundingClientRect().top - 10 : y1t; // no picture: the target is a thing itself, not a spot on one
   const sx = x0 - L.left, sy = y0 - L.top, ex = x1 - L.left, ey = y1 - L.top;
   const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1, bend = (+(note.dataset.bend || 1)) * .22 * len;
   const cx = (sx + ex) / 2 - dy / len * bend, cy = (sy + ey) / 2 + dx / len * bend;
