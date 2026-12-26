@@ -695,7 +695,7 @@ sup.fnref a{ display:inline-block; min-width:24px; min-height:24px; text-align:c
 .fig.two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--gutter); row-gap:var(--gap-in); align-items:start; }
 .fig.two figcaption{ grid-column:1 / -1; margin-top:0; }
 @media (max-width:767px){ .fig.two{ grid-template-columns:1fr; } }
-.glance a.link{ display:inline-flex; align-items:center; min-height:44px; color:var(--ink); }   /* blue on the tinted card is 4.26:1 */
+.glance a.link{ display:inline-flex; align-items:center; min-height:44px; margin-block:-12px; color:var(--ink); }   /* blue on the tinted card is 4.26:1 */
 @media (pointer:coarse){
   sup.fnref a, .fns .back{ position:relative; }
   sup.fnref a::after, .fns .back::after{ content:""; position:absolute; inset:-10px; }   /* 44px hit area, same ink */
