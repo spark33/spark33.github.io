@@ -111,8 +111,8 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run
 
 Sean: rows that opened on hover pushed the list around. So a row is a title with its dek beside it (under it on a phone), the whole row is the link, and
 pointing at it only underlines the title. `tests/e2e.mjs` checks that every row's box stays the same on pointer and keyboard.
-Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, the home and Keep reading included, so a dek never sits closer to
-the next title than to its own (2026-12-26). The same check measures it.
+Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, the home and Keep reading included, so a dek
+clearly belongs to its own title (2026-12-26). The home's list of places has the same gap over and under it. Both are measured in the `rows` group.
 
 ## Tried and cut
 

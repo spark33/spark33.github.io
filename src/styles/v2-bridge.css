@@ -185,10 +185,10 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3b. the writing index and Keep reading: rows with a facts line ---- */
 .rows .row .ti{ text-wrap:balance; }
-/* a group gap between pieces everywhere: `.block .col-body > * + *` (paragraphs, 24) used to win on the home and in Keep reading,
-   so one piece's dek sat as close to the next title as to its own */
+/* a group gap between pieces on every page: `.block .col-body > * + *` (the gap between paragraphs, 24) used to win on the home
+   and in Keep reading, and five pieces ran together */
 .rows.col-body > li + li{ margin-top:var(--gap-group); }
-.block .col-body > .cv + .links{ margin-top:var(--gap-group); }   /* same rule, same slip: the link under the places read as one more place */
+.block .col-body > :is(p + .cv, .cv + .links){ margin-top:var(--gap-group); }   /* the home's places: the same slip, over and under them */
 .rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without its facts line */
 /* one title travels, not two crossing: the row and the h1 can break into different lines, so only the arriving one shows */
 ::view-transition-old(piece-title){ display:none; }
