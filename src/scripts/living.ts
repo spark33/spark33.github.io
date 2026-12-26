@@ -26,8 +26,11 @@ const conn = (el: HTMLElement) => { // the "has many" line between the two entit
 
 // ── titles that show the work. Their floats live inside .lt and are placed against the host (the list row or the
 // piece's h1): one row of them above the title's first line, at their word's x, never wider than the host.
-const after = (el: any, ms: number, f: () => void) => (el._tt ||= []).push(window.setTimeout(f, ms));
-const halt = (el: any) => { (el._tt || []).forEach(clearTimeout); el._tt = []; };
+/** A title that performs, with its own timers: one-shot steps, a repeating one, and the last pointer that pressed it. */
+type Host = HTMLElement & { _tt?: number[]; _t?: number; _pt?: string | null };
+const part = (r: ParentNode, s: string) => r.querySelector<HTMLElement>(s)!; // a piece of the title's own markup (src/lib/living.ts), so it's there
+const after = (el: Host, ms: number, f: () => void) => (el._tt ||= []).push(window.setTimeout(f, ms));
+const halt = (el: Host) => { (el._tt || []).forEach(clearTimeout); el._tt = []; };
 const fadeIn = (el: HTMLElement) => { if (!RM()) el.animate([{ opacity: 0, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], { duration: T.move, easing: EASE }); };
 // put a float above the first line of the title, left edge at x (kept inside the host); returns the x it got
 const lift = (h: HTMLElement, f: HTMLElement, x: number) => {
@@ -57,12 +60,12 @@ const PAL = [['mint', '#45EC88'], ['blue', '#1751D0'], ['coral', '#DA483E']];
 const isKo = (h: HTMLElement) => document.documentElement.lang === 'ko' && !h.closest('[lang=en]') && !h.querySelector('.lt[lang=en]');
 const nextIn = () => nextSola().replace(/^sola · 09:17 · /, '');
 
-const ENACT: Record<string, (el: any, on: boolean) => void> = {
+const ENACT: Record<string, (el: Host, on: boolean) => void> = {
   // the-sheet: Jira is struck, the board is a spreadsheet cell, and the cell's value changes itself, GitHub as its editor
   'the-sheet'(el, on) {
     halt(el); el.classList.remove('drawn', 'sel', 'val'); strike(el, on); if (!on) return;
-    const tag = el.querySelector('.cv'), st = STEPS[isKo(el) ? 'ko' : 'en'];
-    widest(tag, st); lift(el, tag, xOf(el, el.querySelector('.cell')) - 2); // placed for its widest status, on the cell's left edge
+    const tag = part(el, '.cv'), st = STEPS[isKo(el) ? 'ko' : 'en'];
+    widest(tag, st); lift(el, tag, xOf(el, part(el, '.cell')) - 2); // placed for its widest status, on the cell's left edge
     void el.offsetWidth;
     if (RM()) { say(tag, st[2], false); return el.classList.add('drawn', 'sel', 'val'); }
     say(tag, st[0], false);
@@ -72,15 +75,15 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
   // palette: one swatch through the palette's real history (2023 mint, FactChat blue, Baze coral), the real screen from
   // each step beside it, and the tinted words change with it
   palette(el, on) {
-    halt(el); const sw = el.querySelector('.swt'), th = el.querySelector('.thumb'), imgs = [...th.querySelectorAll('img')] as HTMLImageElement[], names = client().pal;
+    halt(el); const sw = part(el, '.swt'), th = part(el, '.thumb'), imgs = [...th.querySelectorAll('img')] as HTMLImageElement[], names = client().pal;
     th.classList.remove('ok'); if (!on) return after(el, T.move + 40, () => th.classList.remove('sh'));
-    const step = (i: number) => { el.dataset.c = PAL[i][0]; sw.querySelector('.hex').textContent = PAL[i][1]; sw.querySelector('.nm').textContent = names[i]; imgs.forEach((m, k) => m.classList.toggle('cur', k === i)); };
+    const step = (i: number) => { el.dataset.c = PAL[i][0]; part(sw, '.hex').textContent = PAL[i][1]; part(sw, '.nm').textContent = names[i]; imgs.forEach((m, k) => m.classList.toggle('cur', k === i)); };
     imgs.forEach((m) => { if (!m.getAttribute('src')) m.src = m.dataset.src!; }); // fetched the first time it performs
     let ww = 0, wi = 0; PAL.forEach((_, i) => { step(i); if (sw.offsetWidth > ww) { ww = sw.offsetWidth; wi = i; } });
-    step(wi); lift(el, sw, xOf(el, el.querySelector('.tok'))); step(0); // placed for its widest name
+    step(wi); lift(el, sw, xOf(el, part(el, '.tok'))); step(0); // placed for its widest name
     // the screen goes where there's room without covering anything: beside the title on a piece; in Keep reading, under
     // the date in the meta column if the row is tall enough. Home (dates in the pane) and phones: the swatch and the words alone
-    const r = el.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(el.querySelector('.lt'));
+    const r = el.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(part(el, '.lt'));
     const ink = Math.max(...[...rg.getClientRects()].map((q) => q.right)) - r.left, m = el.querySelector(':scope .m') as HTMLElement | null;
     let w = 0, x = 0, y = 0;
     if (m) {
@@ -97,28 +100,28 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
   // redesign-skill: the agent at work. One status line reads each source (its chip settles in beside it, where there's
   // room), then counts the variants and pages it draws while "redesigns a UI" inks in, and ends on what the pass took
   'redesign-skill'(el, on) {
-    halt(el); const st = el.querySelector('.stat'), ci = el.querySelector('.cites'), cs = [...ci.querySelectorAll('span')], C = client();
+    halt(el); const st = part(el, '.stat'), ci = part(el, '.cites'), cs = [...ci.querySelectorAll('span')], C = client();
     cs.forEach((c) => c.classList.remove('in')); st.classList.remove('in'); el.classList.remove('wait'); if (!on) return;
     const src = cs.map((c) => c.textContent!), wide = C.rsDraw(20, 7);
     widest(st, [wide, C.rsEnd, ...src.map(C.rsRead)]); ci.classList.remove('no'); // placed for the longest thing it says (in Korean, the ending)
     const gw = st.offsetWidth + 8 + ci.offsetWidth, room = el.getBoundingClientRect().width;
-    const x = lift(el, st, Math.min(xOf(el, el.querySelector('.rs')), room - (gw <= room ? gw : st.offsetWidth)));
+    const x = lift(el, st, Math.min(xOf(el, part(el, '.rs')), room - (gw <= room ? gw : st.offsetWidth)));
     ci.classList.toggle('no', gw > room); if (gw <= room) { lift(el, ci, x + st.offsetWidth + 8); }
     if (RM()) { cs.forEach((c) => c.classList.add('in')); say(st, C.rsEnd, false); return st.classList.add('in'); }
     el.classList.add('wait'); say(st, C.rsRead(src[0]), false); st.classList.add('in');
     src.forEach((s, i) => { if (i) after(el, i * 420, () => say(st, C.rsRead(s))); after(el, i * 420 + 280, () => cs[i].classList.add('in')); });
-    const t1 = 1250, tx = st.querySelector('.tx');
+    const t1 = 1250, tx = part(st, '.tx');
     after(el, t1, () => { say(st, wide); tx.textContent = C.rsDraw(1, 1); }); after(el, t1 + 150, () => el.classList.remove('wait'));
     for (let n = 2; n <= 20; n++) after(el, t1 + 200 + (n - 2) * 35, () => (tx.textContent = C.rsDraw(n, Math.ceil((n * 7) / 20))));
     after(el, t1 + 200 + 18 * 35 + 170, () => say(st, C.rsEnd));
   },
   attention(el, on) {
-    const lt = el.querySelector('.lt'), ws = [...lt.querySelectorAll('.w')]; clearInterval(el._t); lt.classList.toggle('sweep', on && !RM()); ws.forEach((w) => w.classList.remove('lit'));
-    if (!on || RM()) return; let i = 0; const tick = () => { ws.forEach((w, k) => w.classList.toggle('lit', k === i || k === i + 1)); i = (i + 1) % (ws.length + 1); }; tick(); el._t = setInterval(tick, 420);
+    const lt = part(el, '.lt'), ws = [...lt.querySelectorAll('.w')]; clearInterval(el._t); lt.classList.toggle('sweep', on && !RM()); ws.forEach((w) => w.classList.remove('lit'));
+    if (!on || RM()) return; let i = 0; const tick = () => { ws.forEach((w, k) => w.classList.toggle('lit', k === i || k === i + 1)); i = (i + 1) % (ws.length + 1); }; tick(); el._t = window.setInterval(tick, 420);
   },
   sparkle(el, on) {
-    const g = el.querySelector('.guess'); el.querySelector('.lspk').classList.toggle('loop', on); clearInterval(el._t); if (!on) return;
-    const G = client().guess; let i = 0; g.textContent = G[0]; if (!RM()) el._t = setInterval(() => (g.textContent = G[(i = (i + 1) % G.length)]), 800);
+    const g = part(el, '.guess'); part(el, '.lspk').classList.toggle('loop', on); clearInterval(el._t); if (!on) return;
+    const G = client().guess; let i = 0; g.textContent = G[0]; if (!RM()) el._t = window.setInterval(() => (g.textContent = G[(i = (i + 1) % G.length)]), 800);
   },
   'data-model'(el, on) { el.querySelector(':scope>.conn')?.remove(); if (on) conn(el); },
   chemistry(el, on) {
@@ -129,14 +132,14 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
   // sola: the separate morning pings stack up, fold into the one 09:17 message, which then says when the next one is.
   // The inbox receipt keeps its own slot beside them (work doesn't merge), where there's room
   sola(el, on) {
-    halt(el); const stk = el.querySelector('.stk'), pgs = [...stk.querySelectorAll('.pg:not(.mg)')] as HTMLElement[], mg = stk.querySelector('.mg'), rc = el.querySelector('.rcp');
+    halt(el); const stk = part(el, '.stk'), pgs = [...stk.querySelectorAll('.pg:not(.mg)')] as HTMLElement[], mg = part(stk, '.mg'), rc = part(el, '.rcp');
     [...pgs, mg].forEach((p) => p.classList.remove('d0', 'd1', 'd2', 'gone')); rc.classList.remove('in'); if (!on) return;
-    const morn = mg.dataset.m ||= mg.querySelector('.tx').textContent, live = nextIn();
+    const morn = mg.dataset.m ||= part(mg, '.tx').textContent!, live = nextIn();
     pgs.forEach((p) => (p.style.width = '')); const pw = Math.max(...pgs.map((p) => p.offsetWidth)); pgs.forEach((p) => (p.style.width = pw + 'px')); // one card size
     say(mg, live, false); const lw = mg.offsetWidth; say(mg, morn, false);
     stk.style.width = Math.max(pw + 20, lw, mg.offsetWidth) + 'px'; stk.style.height = mg.offsetHeight + 'px';
     rc.classList.remove('no'); // measured as shown, even if it had no room last time
-    const x = lift(el, stk, xOf(el, el.querySelector('.once'))), room = el.getBoundingClientRect().width, sw = stk.offsetWidth, rw = rc.offsetWidth;
+    const x = lift(el, stk, xOf(el, part(el, '.once'))), room = el.getBoundingClientRect().width, sw = stk.offsetWidth, rw = rc.offsetWidth;
     if (x >= rw + 12) lift(el, rc, x - rw - 12); else if (x + sw + 12 + rw <= room) lift(el, rc, x + sw + 12); else rc.classList.add('no');
     if (RM()) { rc.classList.add('in'); say(mg, live, false); return mg.classList.add('d0'); }
     after(el, 0, () => rc.classList.add('in'));
@@ -144,10 +147,10 @@ const ENACT: Record<string, (el: any, on: boolean) => void> = {
     after(el, 1300, () => { pgs.forEach((q) => { q.classList.remove('d0', 'd1', 'd2'); q.classList.add('gone'); q.style.translate = ''; }); mg.classList.add('d0'); });
     after(el, 2100, () => say(mg, live));
   },
-  'this-site'(el, on) { bleed(el.querySelector('.lt'), on); },
+  'this-site'(el, on) { bleed(part(el, '.lt'), on); },
 };
 
-export const perform = (host: any, on: boolean) => { host.classList.toggle('on', on); ENACT[host.dataset.s]?.(host, on); };
+export const perform = (host: Host, on: boolean) => { host.classList.toggle('on', on); ENACT[host.dataset.s!]?.(host, on); };
 
 // tonight's moon in the o's of "moon", wherever the title appears
 everyPage(() => {
@@ -160,14 +163,14 @@ everyPage(() => {
 everyPage(() => {
   const wrap = document.querySelector('.livew') as HTMLElement, list = wrap?.querySelector('.livel') as HTMLElement;
   if (!list) return;
-  const rows = [...list.querySelectorAll(':scope>li')] as any[], pane = [...wrap.querySelectorAll('.lpane>.pi')] as HTMLElement[];
-  const select = (li: any) => {
+  const rows = [...list.querySelectorAll(':scope>li')] as Host[], pane = [...wrap.querySelectorAll('.lpane>.pi')] as HTMLElement[];
+  const select = (li: Host) => {
     if (!pane.length) return;
     rows.forEach((r) => r.classList.toggle('picked', r === li)); pane.forEach((p) => p.classList.toggle('on', p.dataset.s === li.dataset.s));
     list.classList.add('met');
   };
-  let cur: any = null;
-  const set = (li: any) => {
+  let cur: Host | null = null;
+  const set = (li: Host | null) => {
     if (cur === li) return;
     if (cur) perform(cur, false);
     cur = li; list.classList.toggle('has', !!li);
@@ -199,12 +202,12 @@ everyPage(() => {
 let morph = '';
 const NAME = (s: string) => 'lt-' + s;
 const lt = (doc: Document, s: string) => doc.querySelector<HTMLElement>(`.ptitle[data-s="${s}"] .lt`) || doc.querySelector<HTMLElement>(`.livel [data-s="${s}"] .lt`);
-document.addEventListener('astro:before-preparation', (e: any) => {
+document.addEventListener('astro:before-preparation', (e) => {
   document.querySelectorAll<HTMLElement>('.lt').forEach((el) => (el.style.viewTransitionName = ''));
   const to = e.to.pathname.match(/^(?:\/ko)?\/writing\/([^/.]+)\/?$/), here = document.querySelector<HTMLElement>('.ptitle')?.dataset.s;
   morph = to ? to[1] : here && /^(\/ko)?\/$/.test(e.to.pathname) ? here : '';
   const el = morph && lt(document, morph); if (el) el.style.viewTransitionName = NAME(morph); else morph = '';
 });
-document.addEventListener('astro:before-swap', (e: any) => {
+document.addEventListener('astro:before-swap', (e) => {
   const el = morph && lt(e.newDocument, morph); if (el) el.style.viewTransitionName = NAME(morph); morph = '';
 });

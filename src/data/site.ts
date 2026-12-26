@@ -52,7 +52,7 @@ interface Place {
   company: string; url: string; where: string; role: string; years: string; did: string;
   art?: [label: string, url: string][];
 }
-interface Job extends Place { card: string; line?: string }
+export interface Job extends Place { card: string; line?: string }
 
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is a shorter version (only /lab/ shows it).
 // `art` = public things you can open from that job, [label, url]; only where one exists (Deloitte was client work, so none).

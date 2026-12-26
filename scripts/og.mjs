@@ -1,20 +1,21 @@
 // Share cards, all 1200×630 from one template (scripts/og-card.html): the home page (public/og.png, og-ko.png), and in
 // public/og/ (Korean in public/og/ko/) every piece, the Baze case study and the two resumes. The words, the drawing, the
-// colors and the message come from the site's own sources (bundled below), so nothing is typed twice. The fonts are the
+// colors and the message come from the site's own sources (imported below), so nothing is typed twice. The fonts are the
 // site's: {{fonts}} gets the @font-face rules from src/styles/v2.css, and a small local server over public/ serves them.
 // Run it again whenever a title, a dek, the home claim, or a resume's line or jobs change, or a piece is added. Each run writes what
 // the cards say to scripts/og-cards.json, and tests/e2e.mjs fails when that no longer matches the site.
 // Needs `npm ci` and Chrome at /usr/bin/google-chrome: node scripts/og.mjs
 import puppeteer from 'puppeteer-core';
-import { build } from 'esbuild';
+import { registerHooks } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-const out = await build({ stdin: { contents: `export { UI } from './src/i18n'; export { forLang } from './src/data/site'; export { resumeFor } from './src/data/resume'; export { models } from './src/lib/model';`, resolveDir: root, loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' });
-const { UI, forLang, resumeFor, models } = await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'));
+// Node runs the site's TypeScript as it is; its imports only need the .ts they leave out
+registerHooks({ resolve: (id, context, next) => next(/^\.{1,2}\/[^.]+$/.test(id) ? id + '.ts' : id, context) });
+const [{ UI }, { forLang }, { resumeFor }, { models }] = await Promise.all(['i18n', 'data/site', 'data/resume', 'lib/model'].map((f) => import(`../src/${f}.ts`)));
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const front = (md) => {
