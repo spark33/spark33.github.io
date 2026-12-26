@@ -6,7 +6,7 @@ keywords: ["디자인 시스템 리브랜딩", "테넌트별 테마", "시맨틱
 tldr: "다크 모드와 고객사별 색상을 넣으려고 팩트챗을 단단히 다져 놨다. 고객사에 색상 기능을 주지 않기로 하자 과한 일처럼 보였다. 그런데 바로 그 작업 덕분에 브랜드 전체를 베이즈로 한곳에서 바꿀 수 있었다. 바뀌지 않은 건 위계였다. 그동안 위계를 잡는 일을 색이 대신하고 있었다."
 glance: [["만든 것", "시맨틱 색 역할로 만든 다크 모드, 그 위에 고객별 테마"], ["내 역할", "2024년 첫 시스템을 거의 혼자 만들고, 테마를 출시하고, 앱을 베이즈로 바꿨다"], ["팀", "라이브러리는 팀원들, 베이즈는 디자이너와 브랜드 팀"], ["결과", "리브랜딩은 재작성 없이 PR 몇 개로 끝났다. 위계는 아직 고치는 중"]]
 figure: ["2024–26", "디자인 시스템 하나로 팩트챗에서 베이즈까지"]
-lead: /writing/palette/baze-co.jpg
+lead: /writing/palette/baze-co.webp
 links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://baze.co"]]
 ---
 
@@ -19,8 +19,8 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 베이즈가 된 코드베이스는 챗봇을 만드는 콘솔로 출발했고 색도 마인드로직이 2023년부터 운영하던 콘솔에서 물려받았다. 어두운 슬레이트 위의 민트, `#45EC88`이다. 당시 마인드로직 웹사이트도 같은 민트를 썼다.
 
 <figure>
-<img src="/writing/palette/mindlogic-2023.jpg" alt="2023년 11월의 mindlogic.ai. 짙은 남색 바탕에 흰색과 민트색 글자로 “Tell us your chatbot needs!”라고 적혀 있다" loading="lazy" width="1440" height="900">
-<figcaption>mindlogic.ai, 2023년 11월. 웨이백 머신 캡처.</figcaption>
+<img src="/writing/palette/mindlogic-2023.webp" alt="2023년 11월의 mindlogic.ai. 짙은 남색 바탕에 흰색과 민트색 글자로 “Tell us your chatbot needs!”라고 적혀 있다" loading="lazy" width="2880" height="1280" data-small="1200">
+<figcaption>mindlogic.ai 첫 화면의 제목, 2023년 11월. 웨이백 머신 캡처.</figcaption>
 </figure>
 
 민트는 오래가지 않았다. 2024년 중반에 나는 콘솔의 컴포넌트를 MongoDB의 LeafyGreen처럼 다시 정리했다. 예전에 내가 직접 작업했던 시스템이다. 첫 버전은 거의 혼자 만들었고 다른 동료들이 그 뒤에 손을 보탰다. 2025년 1월 채팅 제품이 들어오면서 이 시스템의 파란색이 팩트챗의 색이 됐다.
@@ -40,7 +40,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 </figure>
 
 <figure>
-<img src="/writing/palette/factchat-2026.jpg" alt="2026년 4월의 팩트챗 홈페이지. 흰 바탕에 큰 검은색 FactChat 워드마크와 파란 Contact 버튼이 있고 주위에 모델 로고들이 떠 있다" loading="lazy" width="1440" height="900">
+<img src="/writing/palette/factchat-2026.webp" alt="2026년 4월의 팩트챗 홈페이지. 흰 바탕에 큰 검은색 FactChat 워드마크와 파란 Contact 버튼이 있고 주위에 모델 로고들이 떠 있다" loading="lazy" width="2880" height="1800" data-small="1200">
 <figcaption>factchat.bot, 2026년 4월. 웨이백 머신 캡처. 거의 모든 걸 파란색이 떠맡는다.</figcaption>
 </figure>
 
@@ -92,8 +92,8 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 </figure>
 
 <figure>
-<img src="/writing/palette/baze-co.jpg" alt="2026년 10월의 baze.co. 크림색 바탕에 “80개의 AI, 하나의 베이스캠프”라는 제목과 채팅 입력창, 검은 마름모 도형이 있다" loading="lazy" width="1424" height="890">
-<figcaption>baze.co, 2026년 10월. 크림과 잉크, 그리고 단어 하나 뒤에 깐 코랄.</figcaption>
+<img src="/writing/palette/baze-co.webp" alt="2026년 12월의 baze.co. 크림색 바탕에 “80+개의 AI, 하나의 베이스캠프”라는 제목과 채팅 입력창, 검은 마름모 도형이 있다" loading="lazy" width="2880" height="1800" data-small="1200">
+<figcaption>baze.co, 2026년 12월. 크림과 잉크, 그리고 단어 하나 뒤에 깐 코랄.</figcaption>
 </figure>
 
 9월 말부터 앱을 화면 하나씩 옮기고 있다. 알약 모양 버튼, 빈 상태 화면, 그라데이션 카드를 평평하게 만들었다. 그라데이션과 색 카드가 있던 자리는 콜라주 일러스트 서른세 점이 채운다. 로그인 배너, 요금제 카드, 크레딧 구매 코인 같은 것들이다. 강조는 이제 크기와 굵기, 여백으로 해야 한다.
@@ -105,7 +105,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 </figure>
 
 <figure>
-<img src="/writing/palette/baze-login.jpg" alt="베이즈 로그인 화면. 왼쪽에는 단순한 입력 폼, 오른쪽에는 산 사이에서 노트북으로 일하는 여성과 파란 마름모, 가리키는 손이 있는 콜라주가 있다" loading="lazy" width="1440" height="760">
+<img src="/writing/palette/baze-login.jpg" alt="베이즈 로그인 화면. 왼쪽에는 단순한 입력 폼, 오른쪽에는 산 사이에서 노트북으로 일하는 여성과 파란 마름모, 가리키는 손이 있는 콜라주가 있다" loading="lazy" width="1440" height="760" data-small="1200">
 <figcaption>app.baze.co, 2026년 10월. 분위기는 콜라주가 맡고 폼은 단순하게 둔다. 청록색 링크와 체크박스는 아직 남아 있던 9월 토큰이다. 12월에 보니 링크는 브랜드 가이드의 #48607A로 바뀌어 있었다.</figcaption>
 </figure>
 

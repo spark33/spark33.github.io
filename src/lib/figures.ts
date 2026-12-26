@@ -10,6 +10,8 @@
 // data-phone is where the cut sits in the capture, in px: left, top, width, height. The viewer still opens the whole capture.
 // Above 560px the cut would be drawn past its own size, so the whole capture is back. data-target-phone (on the figure, in % of
 // the whole capture like data-target) points the note at something in the cut, far enough from the note for an arrow.
+// data-small="1200" is for a big capture a phone can show whole: a copy that many px wide, <file>-1200.webp, which the browser takes when it's
+// all the figure needs. The viewer still opens the file itself.
 // data-cut is the same thing at every width: the figure shows one part, and the viewer opens the whole of it.
 // A capture in Korean, on an English page, shows with its words translated, and a line under it brings the original back
 // (scripts/translate-shots.mjs writes <file>-en.webp and <file>-en-phone.webp):
@@ -17,6 +19,7 @@
 // The switch is one per figure, a link to the original file; src/scripts/hand.ts makes it a button for every such figure on the page.
 // It's a div, not a p: the language switch finds your place by counting blocks, and the Korean page has no such line (site.ts, BLOCKS).
 const MIN = 480; // px: narrower captures don't open
+const SIZES = '(max-width:47.99em) calc(100vw - 40px), (max-width:88em) calc(100vw - 96px), 82rem'; // a figure is never wider than this
 const EN = / data-en(="")?(?=[\s/>])/; // the Markdown pass writes it as data-en=""
 const attr = (tag: string, k: string) => tag.match(new RegExp(` ${k}="([^"]*)"`))?.[1];
 const n1 = (x: number) => String(Math.round(x * 10) / 10);
@@ -42,7 +45,8 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
       if (box) { const [x, y, cw, ch] = box, [pl, pt, pw, ph] = nums(attr(tag, 'data-target-phone') || wide); phone = `;--pl:${n1((pl * W / 100 - x) / cw * 100)}%;--pt:${n1((pt * H / 100 - y) / ch * 100)}%;--pw:${n1(pw * W / cw)}%;--ph:${n1(ph * H / ch)}%`; }
       after = `<span class="target" id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%${phone}" aria-hidden="true"></span>`;
     }
-    const file = attr(img, 'src')!, en = EN.test(img), src = en ? file.replace(/\.\w+$/, '-en.webp') : file, whole = img.replace(/ data-(phone|cut)="[^"]*"/, '').replace(EN, '').replace(file, src);
+    const file = attr(img, 'src')!, en = EN.test(img), src = en ? file.replace(/\.\w+$/, '-en.webp') : file, small = attr(img, 'data-small'),
+      whole = img.replace(/ data-(phone|cut)="[^"]*"/, '').replace(/ data-small="[^"]*"/, small ? ` srcset="${src.replace(/\.\w+$/, `-${small}.webp`)} ${small}w, ${src} ${W}w" sizes="${SIZES}"` : '').replace(EN, '').replace(file, src);
     if (en) original ||= file;
     const pic = box ? `<picture><source media="${always ? 'all' : '(max-width:35em)'}" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
     return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}"${en ? ` data-other="${file}"` : ''} aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>`;

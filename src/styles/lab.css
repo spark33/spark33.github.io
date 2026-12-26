@@ -61,7 +61,7 @@
 .lt .thumb:not(.sh){display:none} /* no room for it (phones): no box at all, even unseen */
 .lt .thumb{width:200px;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;background:var(--frame);opacity:0;transition:opacity var(--t-move) var(--ease-out)}
 .lhost.on .thumb.ok{opacity:1}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity var(--t-reveal) var(--ease-out)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity var(--t-reveal) var(--ease-out)}
 .thumb img.cur{opacity:1}
 .lhost :is(.fc,.bz){text-decoration:underline 2px transparent;text-underline-offset:.18em;transition:color var(--t-move) var(--ease-out),text-decoration-color var(--t-move) var(--ease-out)}
 [data-c=mint] .swt i{background:#45EC88}[data-theme=light] [data-c=mint] .swt i{box-shadow:0 0 0 1px var(--rule)}

@@ -223,7 +223,7 @@ if (run('post')) {
   // the lead picture: the frontmatter's lead (or the first picture) opens the page across the grid, after the head, and
   // isn't repeated in the body; a piece without a picture (or one that opens with its live demo) has none
   { const p = await mk({ w: 1440, h: 900 });
-    for (const [path, src] of [['/writing/the-sheet/', 'timeline-en.webp'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co-en.jpg'], ['/ko/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
+    for (const [path, src] of [['/writing/the-sheet/', 'timeline-en.webp'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co-en.webp'], ['/ko/writing/palette/', 'baze-co.webp'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const l = await p.evaluate((src) => { const lead = document.querySelector('.pbody > .lead'), head = document.querySelector('.essay-head'), pr = document.querySelector('.post .prose');
         return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && [src, src.replace('-en.webp', '.jpg')].some((s) => pr.querySelector(`img[src*="${s}"]`)), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
@@ -670,12 +670,12 @@ if (run('home')) { phase = 'home';
     const y0 = await p.evaluate(() => scrollY);
     await p.click(sel); await sleep(400);
     const o = await st();
-    ok(`viewer ${path}: a click opens the full-size picture with its caption, named, on Close, in the page's language`, o.open && o.src === o.want && o.nat > 0 && o.w >= Math.min(o.nat, 1300) - 1 && o.cap.length > 20 && o.name && o.focus && o.lock === 'hidden' && o.close === (ko ? '닫기' : 'Close'), JSON.stringify(o));
+    ok(`viewer ${path}: a click opens the full-size picture with its caption, named, on Close, in the page's language`, o.open && o.src === o.want && o.nat > 0 && Math.abs(o.w - Math.min(o.nat, 2160)) <= 1 && o.cap.length > 20 && o.name && o.focus && o.lock === 'hidden' && o.close === (ko ? '닫기' : 'Close'), JSON.stringify(o));
     await p.keyboard.press('Escape'); await sleep(300);
     const c1 = await st(); ok(`viewer ${path}: Esc closes it; focus returns to the picture and the page hasn't moved`, !c1.open && c1.focus && c1.lock !== 'hidden' && c1.y === y0, JSON.stringify(c1));
     await p.keyboard.press('Enter'); await sleep(400); const o2 = await st(); await p.keyboard.press('Enter'); await sleep(300); const c2 = await st();
     ok(`viewer ${path}: Enter opens it, Enter on Close closes it`, o2.open && !c2.open && c2.focus, JSON.stringify([o2.open, c2]));
-    await p.click(sel); await sleep(400); await p.mouse.click(8, 450); await sleep(300); const c3 = await st();
+    await p.click(sel); await sleep(400); await p.mouse.click(700, 20); await sleep(300); const c3 = await st();
     ok(`viewer ${path}: a click beside the picture closes it`, !c3.open && c3.focus, JSON.stringify(c3));
     const mod = await p.evaluate((s) => { let kept = null; const f = (e) => { kept = !e.defaultPrevented; e.preventDefault(); }; addEventListener('click', f); document.querySelector(s).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true })); removeEventListener('click', f); return { kept, open: !!document.querySelector('dialog.viewer')?.open }; }, sel);
     ok(`viewer ${path}: a Ctrl-click is left to the browser (new tab)`, mod.kept === true && !mod.open, JSON.stringify(mod));
@@ -1045,7 +1045,7 @@ if (run('travel')) { phase = 'travel';
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(400);
     const thumb = await p.evaluate(rect, sel + ' img');
     const up = await p.evaluate(`(() => { document.querySelector('${sel}').click(); const o = (${frames})(); return { ...o, open: document.querySelector('dialog.viewer').open }; })()`); await sleep(150);
-    const full = await p.evaluate(rect, '.viewer .vscroll img');
+    const full = await p.evaluate(() => { const r = document.querySelector('.viewer .vscroll img').getBoundingClientRect(), s = document.querySelector('.vscroll').getBoundingClientRect(), l = Math.max(r.left, s.left), t = Math.max(r.top, s.top); return [l, t, Math.min(r.right, s.right) - l, Math.min(r.bottom, s.bottom) - t]; }); // the part its pane shows
     ok(`${tag}: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms`, up.open && up.d === 250 && up.n === 1 && up.inDialog && near(up.a.box, thumb) && near(up.b.box, full) && !near(up.m.box, up.a.box, .5) && up.a.dark === 0 && up.b.dark === 1, JSON.stringify([thumb, up, full]));
     ok(`${tag}: landed, the copy is gone and the viewer shows the whole capture`, await p.evaluate(() => { const i = document.querySelector('.viewer img'); return !document.querySelector('.vfly') && !document.querySelector('.viewer.flying') && getComputedStyle(i).opacity === '1' && i.naturalWidth === +i.getAttribute('width'); }));
     const down = await p.evaluate(`(() => { document.querySelector('.vclose').click(); const live = { open: document.querySelector('dialog.viewer').open, lock: document.documentElement.classList.contains('viewing') }; return { ...(${frames})(), ...live }; })()`); await sleep(150);
@@ -1067,6 +1067,42 @@ if (run('travel')) { phase = 'travel';
     }
     await p.close();
   }
+  // bigger than the window (2026-12-27): it opens at the capture's own width on the spot you clicked, in a pane between Close and the caption, and a
+  // mouse, a finger or the arrow keys move it
+  for (const [w, h, touch] of [[1440, 900], [820, 1180, true], [844, 390, true]]) for (const path of ['/writing/palette/', '/ko/writing/the-sheet/']) {
+    const p = await mk({ w, h, mobile: !!touch }), sel = '.pbody > .lead a.zoom', tag = `pan ${w} ${path}`; await p.goto(B + path + '?still=1', { waitUntil: 'networkidle0' });
+    await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(300);
+    const at = await p.evaluate((s) => { const r = document.querySelector(s + ' img').getBoundingClientRect(); return { x: Math.round(r.left + r.width * .6), y: Math.round(Math.max(r.top, 60) + Math.min(r.height, innerHeight - 90) * .55), l: r.left, t: r.top, w: r.width, h: r.height }; }, sel);
+    if (touch) await p.touchscreen.tap(at.x, at.y); else await p.mouse.click(at.x, at.y); await sleep(500);
+    const read = () => p.evaluate(() => { const v = document.querySelector('.viewer'), s = v.querySelector('.vscroll'), i = v.querySelector('img'), r = i.getBoundingClientRect(), b = s.getBoundingClientRect(), c = v.querySelector('.vclose').getBoundingClientRect(), k = v.querySelector('.vcap').getBoundingClientRect(); return { open: v.open, w: Math.round(r.width), nat: +i.getAttribute('width'), l: r.left, t: r.top, h: r.height, x: s.scrollLeft, y: s.scrollTop, mx: s.scrollWidth - s.clientWidth, my: s.scrollHeight - s.clientHeight, pane: [b.top, b.height], close: c.bottom, cap: k.top, side: v.scrollWidth - v.clientWidth, cur: getComputedStyle(i).cursor }; });
+    let v = await read(); const under = [(at.x - at.l) / at.w * v.w + v.l - at.x, (at.y - at.t) / at.h * v.h + v.t - at.y], edge = (n, m) => n <= 1 || n >= m - 1;
+    ok(`${tag}: opens at the capture's own width (a 2x one at 1.5 windows at most), on the spot you pressed`, v.open && Math.abs(v.w - Math.min(v.nat, Math.max(1.5 * w, 1600))) <= 1 && v.mx > 0 && (Math.abs(under[0]) <= 1.5 || edge(v.x, v.mx)) && (Math.abs(under[1]) <= 1.5 || edge(v.y, v.my)), JSON.stringify([v, under]));
+    ok(`${tag}: Close sits over the pane and the caption under it, never on the picture`, v.close <= v.pane[0] + 1 && v.cap >= v.pane[0] + v.pane[1] && v.side <= 0 && v.pane[1] >= Math.min(v.h, .59 * h), JSON.stringify(v));
+    // the arrow keys, from Close
+    await p.evaluate(() => document.querySelector('.vscroll').scrollTo(0, 0)); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowDown'); await sleep(200); v = await read();
+    ok(`${tag}: the arrow keys move it`, v.open && v.x === Math.min(80, v.mx) && v.y === Math.min(80, v.my), JSON.stringify(v));
+    if (!touch) { // a mouse drags it, and letting go doesn't close it
+      await p.evaluate(() => document.querySelector('.vscroll').scrollTo(100, 0)); await p.mouse.move(700, 400); await p.mouse.down(); await p.mouse.move(640, 380, { steps: 4 }); const held = (await read()).cur; await p.mouse.up(); await sleep(150); v = await read();
+      ok(`${tag}: a mouse drags it, with a hand for a cursor, and it stays open`, v.open && v.x === Math.min(160, v.mx) && v.y === Math.min(20, v.my) && v.cur === 'grab' && held === 'grabbing', JSON.stringify([held, v]));
+      await p.mouse.move(500, 300); await sleep(80); ok(`${tag}: let go, it stays where it is`, (await read()).x === v.x);
+      await p.keyboard.press('Escape'); await p.keyboard.press('Enter'); await sleep(300); v = await read(); ok(`${tag}: opened from the keyboard it starts at its top left`, v.open && v.x === 0 && v.y === 0, JSON.stringify(v)); }
+    await p.close();
+  }
+  // a second picture on a slow line: its own small copy waits in its place, never the last picture; and a drag let go off the picture ends there
+  { const p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + '/writing/palette/?still=1', { waitUntil: 'networkidle0' }); await p.setRequestInterception(true); const held = [];
+    p.on('request', (r) => { if (/factchat-2026\.webp/.test(r.url())) held.push(r); else r.continue(); });
+    const r = await p.evaluate(async () => { const z = [...document.querySelectorAll('.post a.zoom')], im = () => document.querySelector('.viewer img'); z[0].click(); await im().decode(); const one = im().naturalWidth; document.querySelector('.vclose').click();
+      const two = z.find((a) => /factchat-2026/.test(a.href)), i = two.querySelector('img'); i.loading = 'eager'; await i.decode(); two.click(); await new Promise((r) => setTimeout(r, 300)); return { one, nat: im().naturalWidth, back: im().style.background, w: Math.round(im().getBoundingClientRect().width), n: document.querySelectorAll('.viewer img').length }; });
+    ok('viewer: a second picture that is slow to load waits as its own small copy, not as the last picture', r.one === 2880 && held.length === 1 && r.nat === 0 && /factchat-2026-1200\.webp/.test(r.back) && r.w === 780 && r.n === 1, JSON.stringify(r)); held.forEach((x) => x.continue()); await p.close(); }
+  { const p = await mk(); await p.goto(B + '/writing/palette/?still=1', { waitUntil: 'networkidle0' }); await p.click('.pbody > .lead a.zoom'); await sleep(300); await p.evaluate(() => document.querySelector('.vscroll').scrollTo(200, 100));
+    await p.mouse.move(700, 300); await p.mouse.down(); await p.mouse.move(660, 20, { steps: 4 }); await p.mouse.up(); await sleep(100); const at = () => p.evaluate(() => [document.querySelector('.viewer').open, document.querySelector('.vscroll').scrollLeft, !!document.querySelector('.viewer .held')]); const a = await at(); await p.mouse.move(500, 400); await sleep(100); const b = await at();
+    ok('viewer: a drag let go outside the picture ends there and leaves it open', a[0] && a[1] === 240 && !a[2] && JSON.stringify(a) === JSON.stringify(b), JSON.stringify([a, b])); await p.close(); }
+  // a figure that already shows the capture about as big as the viewer would has no link; it comes back when the figure gets smaller
+  { const p = await mk(); await p.goto(B + '/writing/data-model/?still=1', { waitUntil: 'networkidle0' });
+    const q = () => p.evaluate(() => { const a = document.querySelector('.pbody > .lead a.zoom'), i = a.querySelector('img'), r = i.getBoundingClientRect(), t = r.top; a.querySelector('img').click(); const open = !!document.querySelector('dialog.viewer')?.open; if (open) document.querySelector('.vclose').click(); return { href: a.getAttribute('href'), pop: a.getAttribute('aria-haspopup'), cur: getComputedStyle(a).cursor, said: getComputedStyle(a.querySelector('.sr-only')).display !== 'none', tab: (a.focus({ preventScroll: true }), document.activeElement === a), open, gain: +i.getAttribute('width') / r.width }; });
+    const wide = await q(); await p.setViewport({ width: 1024, height: 768 }); await sleep(400); const small = await q(); await p.evaluate(() => document.querySelector('.pbody > .lead a.zoom').click()); await p.setViewport({ width: 1440, height: 900 }); await sleep(400);
+    const kept = await p.evaluate(() => { document.querySelector('.vclose').click(); return document.querySelector('dialog.viewer').open === false; }); await sleep(200); const back = await q();
+    ok('viewer: no zoom where the figure already shows about all there is, and it is offered again in a smaller window', wide.gain < 1.2 && !wide.href && !wide.pop && wide.cur !== 'zoom-in' && !wide.said && !wide.tab && !wide.open && /wrapped\.webp$/.test(small.href) && small.pop === 'dialog' && small.cur === 'zoom-in' && small.said && small.tab && small.open && kept && JSON.stringify(back) === JSON.stringify(wide), JSON.stringify([wide, small, back])); await p.close(); }
   for (const [q, reduced] of [['', true], ['?still=1', false]]) {
     const p = await mk({ reduced }); await p.goto(B + '/' + q, { waitUntil: 'networkidle0' }); await sleep(300);
     const r = await p.evaluate(() => { const o = []; document.querySelector('main a.zoom').click(); const d = document.querySelector('dialog.viewer'); o.push(d.open, !document.querySelector('.vfly'), getComputedStyle(d.querySelector('img')).opacity === '1'); document.querySelector('.vclose').click(); o.push(!d.open, !document.querySelector('.vfly')); return o; });
@@ -1157,7 +1193,7 @@ if (run('passes')) { phase = 'passes';
     ok(`passes 768 ${L || '/en'}: hello > title > section heading`, home.h1 > ab[0] && ab[0] > ab[1], [home.h1, ...ab].join(' > '));
     await p.close();
     p = await open(L + '/work/baze/', 1440, 900); ok(`passes ${L || '/en'}: the mock's model button doesn't promise a listbox`, await p.evaluate(() => { const b = document.querySelector('.mbtn'); return !b.hasAttribute('aria-haspopup') && b.hasAttribute('aria-expanded'); })); await p.close();
-    p = await open(L + '/writing/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src*="/palette/baze-co"]'); i.loading = 'eager'; await i.decode(); return [i.naturalWidth, i.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture ends before the capture's scrollbar`, im[0] === 1424 && im[1] === 890 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();
+    p = await open(L + '/writing/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src*="/palette/baze-co"]'), f = new Image(); f.src = i.src; await f.decode(); return [f.naturalWidth, f.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture is a sharp one, twice the pixels it's drawn at on the page`, im[0] >= 2600 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();
   }
   for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }), out = []; p.on('request', (r) => { if (!r.url().startsWith(B) && !/cloudflareinsights|goatcounter|googletagmanager/.test(r.url())) out.push(r.url()); });
@@ -1204,6 +1240,18 @@ if (run('play')) { phase = 'play wb';
   }
 }
 
+// ── the color essay's pictures (2026-12-27): sharp on a 2x screen, small on a phone, and no picture drawn past its own pixels
+if (run('cuts')) for (const L of ['', '/ko']) for (const [w, h, mobile, dpr] of [[1440, 900, false, 1], [1440, 900, false, 2], [820, 1180, true, 2], [390, 844, true, 3], [390, 844, true, 2]]) { phase = 'cuts';
+  const p = await mk({ w, h, mobile }); await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: dpr }); await p.goto(B + L + '/writing/palette/?still=1', { waitUntil: 'networkidle0' });
+  const m = await p.evaluate(async () => { const o = []; for (const i of document.querySelectorAll('.post img')) { i.loading = 'eager'; i.scrollIntoView({ block: 'center', behavior: 'instant' }); await i.decode(); const f = new Image(); f.src = i.currentSrc; await f.decode(); const b = i.getBoundingClientRect();
+      o.push({ f: new URL(i.currentSrc).pathname.split('/').at(-1), w: Math.round(b.width), nat: f.naturalWidth, top: Math.round(b.top + scrollY), left: Math.round(b.left), kb: Math.round((await (await fetch(i.currentSrc)).blob()).size / 1024) }); } return o; });
+  const big = m.filter((x) => /^(baze-co|mindlogic|factchat-2026)/.test(x.f)), modal = m.filter((x) => /^modal/.test(x.f)), btn = m.filter((x) => /^factchat-buttons/.test(x.f));
+  ok(`pictures ${w}@${dpr} ${L || '/en'}: three pages with enough pixels for the screen${mobile && w < 768 ? ', from the small files' : ''}`, big.length === 3 && big.every((x) => x.nat >= Math.min(x.w * dpr, 2624) - 1 && (w > 767 || /-1200\.webp$/.test(x.f))) && btn.length === 2 && btn.every((x) => x.nat === 952), JSON.stringify(big.concat(btn)));
+  ok(`pictures ${w}@${dpr} ${L || '/en'}: the two dialogs side by side, at most their own size`, modal.length === 2 && modal.every((x) => x.w <= 368) && modal[0].top === modal[1].top && modal[1].left > modal[0].left + modal[0].w, JSON.stringify(modal));
+  if (w < 768) ok(`pictures ${w}@${dpr} ${L || '/en'}: all of them come to less than 230KB`, m.reduce((n, x) => n + x.kb, 0) < 230, m.map((x) => x.f + ' ' + x.kb).join());
+  if (w < 768) { const v = await p.evaluate(async () => { document.querySelector('.pbody > .lead a.zoom').click(); const i = document.querySelector('.viewer img'), o = [/-1200\.webp/.test(i.style.background)]; await i.decode(); o.push(/baze-co(-en)?\.webp$/.test(i.currentSrc), i.naturalWidth === 2880); return o; }); ok(`pictures ${w}@${dpr} ${L || '/en'}: the viewer opens the big file, with the small one in its place until it's there`, v.every(Boolean), v.join()); }
+  await p.close();
+}
 // ── phone cuts (2026-12-25): on a phone a wide capture in a piece shows a readable part of itself; the viewer opens the whole of it
 if (run('cuts')) { phase = 'cuts';
   for (const L of ['', '/ko']) {
@@ -1420,7 +1468,7 @@ if (run('spotify')) { phase = 'spotify';
     const m = await p.evaluate(async () => { await document.fonts.ready;
       const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY, w: r.width, h: r.height }; }, ink = (e) => { const r = document.createRange(); r.selectNodeContents(e); return box(r); };
       const cells = []; for (const e of document.querySelectorAll('.refs li')) { const i = e.querySelector('img'); i.loading = 'eager'; await i.decode(); cells.push({ name: e.querySelector('b').textContent, line: e.querySelector('p').textContent, src: i.currentSrc.match(/([^/]+)\.webp/)[1], alt: i.alt.length, nat: i.naturalWidth / i.naturalHeight, natW: i.naturalWidth, ...box(i), textT: ink(e.querySelector('p')).t, textR: ink(e.querySelector('p')).r }); }
-      const li = document.querySelector('.pbody > .lead img'), a = li.closest('a.zoom'), s = a.querySelector('source'); await li.decode(); const all = new Image(), cut = new Image(); all.src = a.href; cut.src = s.srcset; await Promise.all([all.decode(), cut.decode()]);
+      const li = document.querySelector('.pbody > .lead img'), a = li.closest('a.zoom'), s = a.querySelector('source'); await li.decode(); const all = new Image(), cut = new Image(); all.src = a.getAttribute('href') || a.dataset.file; cut.src = s.srcset; await Promise.all([all.decode(), cut.decode()]);
       const [x, y, cw, ch] = s.dataset.crop.split(' ').map(Number), c = cut.naturalWidth, d = cut.naturalHeight, px = (im, ...from) => { const v = document.createElement('canvas'); v.width = c >> 1; v.height = d >> 1; const g = v.getContext('2d'); g.drawImage(im, ...from, 0, 0, v.width, v.height); return g.getImageData(0, 0, v.width, v.height).data; };
       const P = px(cut, 0, 0, c, d), Q = px(all, x * all.naturalWidth, y * all.naturalHeight, c, d); let diff = 0; for (let k = 0; k < P.length; k++) diff += Math.abs(P[k] - Q[k]);
       const rows = [...document.querySelectorAll('.crrud tbody th[scope=row]')].map((e) => e.textContent), table = document.querySelector('.crrud').textContent, notes = [...document.querySelectorAll('a[href*="2026-wrapped-user-experience"]')].length;

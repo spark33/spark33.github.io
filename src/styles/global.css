@@ -248,7 +248,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose .split .key{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-24);font-size:var(--t-sm);color:var(--soft);margin-top:var(--s-12)}
 .prose .split .key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:var(--r-sm);background:var(--fg);margin-right:var(--s-8)}
 .prose .split .key span:nth-child(2)::before{opacity:.45}.prose .split .key span:nth-child(3)::before{opacity:.2}
-.prose figure.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-12)}.prose figure.two figcaption{grid-column:1 / -1;margin-top:0}
+.prose figure.two{display:grid;grid-template-columns:repeat(2,minmax(0,368px));gap:var(--s-12) var(--s-24)}.prose figure.two figcaption{grid-column:1 / -1;margin-top:0}
 /* data-model: the CRRUD grid; row heads are entities and relationships, a dot is an empty cell, .gap is the one to build */
 .prose figure.crrud{width:calc(100% + var(--margin))}
 .prose .crrud table{font-size:var(--t-sm);min-width:640px}
