@@ -18,6 +18,18 @@ export default async () => {
   await p.click('.mock .replay'); await sleep(300); await p.click('.mock .replay'); await sleep(6500);
   ok('mock: double Replay ends cleanly on Baze', (await p.$eval('.mock .mname', (e) => e.textContent)) === 'Baze', await p.$eval('.mock .mname', (e) => JSON.stringify(e.textContent)));
   ok('mock: page did not scroll by itself', Math.abs((await p.evaluate(() => scrollY)) - y) < 5);
+  // the demo plays by itself, and stops the moment you use it: your pick stays, by mouse and by keyboard
+  for (const how of ['mouse', 'keyboard']) {
+    await p.goto('about:blank'); await p.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
+    await p.evaluate(() => document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(1200); // it's still typing the old name
+    const shape = () => p.$eval('.mbtn', (b) => getComputedStyle(b).borderRadius), pill = await shape();
+    if (how === 'mouse') { await p.click('.mock .mbtn'); await p.click('.mmenu li:nth-child(4) button'); }
+    else { await p.focus('.mock .mbtn'); await p.keyboard.press('Enter'); for (let i = 0; i < 3; i++) await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); }
+    await sleep(6000); // the demo would have opened the menu and picked three models by now
+    const u = await p.evaluate(() => ({ btn: document.querySelector('.mbtn').textContent, want: document.querySelector('.mmenu li:nth-child(4) button').textContent, name: document.querySelector('.mock .mname').textContent, shut: document.querySelector('.mmenu').hidden, focus: document.activeElement.className }));
+    ok(`mock: using the menu by ${how} stops the demo, keeps your pick and the focus`, u.btn.startsWith(u.want) && u.name === 'Baze' && u.shut && u.focus === 'mbtn', JSON.stringify(u));
+    if (how === 'keyboard') ok('mock: the focused model button is still a pill', await p.evaluate(() => document.activeElement.matches(':focus-visible')) && (await shape()) === pill && parseFloat(pill) > 20, `${pill} ${await shape()}`);
+  }
   // system specimen run
   await p.goto(B + '/writing/this-site/', { waitUntil: 'networkidle0' });
   await p.click('.system .run'); await sleep(600);
