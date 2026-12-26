@@ -238,10 +238,10 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 @media (max-width:40em){.prose .rules li{grid-template-columns:1fr}.prose .rules time{padding:0}}
 /* a screen recording in a piece: shaped like a screenshot, never autoplays */
 .prose figure video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-sm);background:var(--frame)}
-/* the-sheet: a card as it was beside the prototype option; the columns follow each image's shape so their tops and bottoms line up */
-.prose figure.ba{display:grid;grid-template-columns:1143fr 1460fr;gap:var(--s-12);align-items:start}
+/* the-sheet: one card before and after, both cards drawn the same width and neither wider than its own pixels (the after is a 390px cut) */
+.prose figure.ba{display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:var(--s-12) var(--s-24);align-items:start}
 .prose figure.ba figcaption{grid-column:1 / -1;margin-top:0}
-@media (max-width:40em){.prose figure.ba{grid-template-columns:1fr}}
+@media (max-width:40em){.prose figure.ba{grid-template-columns:minmax(0,390px)}}
 .prose .split .bar{display:flex;gap:2px;height:22px}
 .prose .split i{flex:0 0 calc(var(--w) - 2px);background:var(--fg);border-radius:var(--r-sm)}
 .prose .split i:nth-child(2){opacity:.45}.prose .split i:nth-child(3){opacity:.2}

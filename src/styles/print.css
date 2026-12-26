@@ -12,7 +12,7 @@
   p, li, dd, figcaption{ orphans:3; widows:3; }
 
   /* the frame: whose page it is and where it lives; the menu, the buttons and the next pieces are for the screen */
-  .skip, .snav .links, .snav .acts, .keep, .pfoot, .case .links.more, .vplay, .swap a, .anc, .cp, .copy, .specimen .row, .mctl button, .prose .tint{ display:none !important; }
+  .skip, .snav .links, .snav .acts, .keep, .pfoot, .case .more .links, .vplay, .swap a, .anc, .cp, .copy, .specimen .row, .mctl button, .prose .tint{ display:none !important; }
   .snav{ min-height:0; padding:0; flex-wrap:nowrap; }
   .snav .name{ min-height:0; }
   .snav::after{ content:"seanpark.page"; font-size:var(--fs-small); color:var(--muted); }

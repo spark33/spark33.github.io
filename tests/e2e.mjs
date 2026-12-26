@@ -316,6 +316,7 @@ if (run('nav')) { phase = 'nav';
   ok('browser Back → home, content matches', new URL(p.url()).pathname === '/' && !!(await p.$('.page-head .expand a.zoom')) && await alive());
   await p.goForward(); await sleep(900);
   ok('browser Forward → case, content matches', !!(await p.$('.case h1')) && await alive());
+  ok('case: the pieces about Baze are linked after the result, not under the bet', await p.evaluate(() => { const a = [...document.querySelectorAll('.case a[href*="/writing/"]')], end = document.querySelector('#result'); return a.length >= 2 && a.every((x) => end.compareDocumentPosition(x) === Node.DOCUMENT_POSITION_FOLLOWING); }));
   await p.evaluate(() => document.querySelector('.case .argued a').click()); await sleep(900);
   ok('case → linked piece', /\/writing\//.test(p.url()));
   // post → next post (Keep reading) → the nav's Writing → the writing index
@@ -781,7 +782,9 @@ if (run('screens')) { phase = 'screens';
     ok(`screens ${lang || '/'}: the film sits in the head, in the first screen, beside the glance card`, !!fp && fp.top < 900 && Math.abs(fp.left - cs.c1) <= 1 && fp.right <= fp.g && fp.n === 1, JSON.stringify(fp));
     ok(`screens ${lang || '/'}: the case study shows Baze's film as its poster, no control bar over it`, !film.controls && film.poster && film.label > 40 && /film\.mp4$/.test(film.src), JSON.stringify(film));
     const rows = await p.evaluate(() => { const top = (e) => { const t = document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode(), r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect().top; }; return [...document.querySelectorAll('.case .g-list > div')].map((d) => Math.round(top(d.querySelector('dd')) - top(d.querySelector('dt')))); });
-    ok(`screens ${lang || '/'}: every fact on the glance card sits the same distance under its label, the link too`, rows.length === 5 && Math.max(...rows) - Math.min(...rows) <= 1, JSON.stringify(rows));
+    ok(`screens ${lang || '/'}: every fact on the glance card sits the same distance under its label, the link too`, rows.length === 6 && Math.max(...rows) - Math.min(...rows) <= 1, JSON.stringify(rows));
+    const mine = await p.$eval('.case .g-list > div:nth-child(2) dd', (e) => e.textContent), home = await (await fetch(B + lang + '/')).text();
+    ok(`screens ${lang || '/'}: the card says Sean's part, in the home page's words`, mine.length > 40 && home.includes(mine), mine);
     ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
     ok(`screens ${lang || '/'}: copy still to be written shows as To write slots, never as invented text`, cs.tw <= 3, JSON.stringify(cs));
@@ -1159,7 +1162,9 @@ if (run('passes')) { phase = 'passes';
   for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }), out = []; p.on('request', (r) => { if (!r.url().startsWith(B) && !/cloudflareinsights|goatcounter|googletagmanager/.test(r.url())) out.push(r.url()); });
     await p.goto(B + '/under-construction/', { waitUntil: 'networkidle0' });
-    const u = await p.evaluate(async () => { await document.fonts.ready; const c = getComputedStyle(document.body), h1 = document.querySelector('h1'), t = document.querySelector('main p'); return { bg: c.backgroundColor, host: document.fonts.check('600 40px "Host Grotesk"') && /Host Grotesk/.test(c.fontFamily), over: document.documentElement.scrollWidth - innerWidth, fs: parseFloat(getComputedStyle(h1).fontSize), left: Math.round(t.getBoundingClientRect().left - h1.getBoundingClientRect().left), tall: document.documentElement.scrollHeight - innerHeight, anim: document.getAnimations().length, theme: document.querySelector('meta[name=theme-color]')?.content }; });
+    const u = await p.evaluate(async () => { await document.fonts.ready; const c = getComputedStyle(document.body), h1 = document.querySelector('h1'), t = document.querySelector('main p'); return { bg: c.backgroundColor, host: document.fonts.check('600 40px "Host Grotesk"') && /Host Grotesk/.test(c.fontFamily), over: document.documentElement.scrollWidth - innerWidth, fs: parseFloat(getComputedStyle(h1).fontSize), left: Math.round(t.getBoundingClientRect().left - h1.getBoundingClientRect().left), tall: document.documentElement.scrollHeight - innerHeight, anim: document.getAnimations().length, theme: document.querySelector('meta[name=theme-color]')?.content,
+      loose: [...document.body.children].filter((e) => !e.matches('header, main, footer, script, style')).length, marks: ['header', 'main', 'footer'].map((t) => document.querySelectorAll('body > ' + t).length).join() }; });
+    ok(`passes ${w}: everything on the holding page is inside a landmark`, u.loose === 0 && u.marks === '1,1,1', JSON.stringify(u));
     ok(`passes ${w}: the holding page wears the site's look, from this site only`, u.bg === 'rgb(255, 255, 255)' && u.host && u.over <= 0 && u.tall <= 0 && u.anim === 0 && u.theme === '#ffffff' && out.length === 0 && (w === 1440 ? Math.abs(u.fs - 48) < .1 : u.fs >= 26) && (w > 767 ? u.left > 100 : u.left === 0), JSON.stringify({ ...u, out }));
     await p.close();
   }
@@ -1168,14 +1173,17 @@ if (run('passes')) { phase = 'passes';
 // ── recordings (2026-12-25): at rest a poster and one play button, no browser bar; a click or Enter plays it in place
 if (run('play')) { phase = 'play';
   for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) for (const L of ['', '/ko']) for (const path of ['/work/baze/', '/writing/the-sheet/']) {
-    const p = await mk({ w, h, mobile }), tag = `play ${w} ${L}${path}`;
+    const p = await mk({ w, h, mobile }), tag = `play ${w} ${L}${path}`, low = mobile && /the-sheet/.test(path); // its poster has a card in the middle, so on a phone the button goes lower
     await p.goto(B + L + path, { waitUntil: 'networkidle0' });
-    const state = () => p.evaluate(() => { const v = document.querySelector('main video[poster]:not(.vid)'), f = v.closest('figure'), a = f.querySelector('a.vplay'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); };
+    const state = () => p.evaluate((down) => { const v = document.querySelector('main video[poster]:not(.vid)'), f = v.closest('figure'), a = f.querySelector('a.vplay'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); };
       const s = a?.querySelector('svg').getBoundingClientRect(), b = v.getBoundingClientRect();
-      return { controls: v.controls, paused: v.paused, t: v.currentTime, video: r(v), link: a && r(a), name: a?.textContent || '', hush: v.getAttribute('aria-hidden'), tab: v.getAttribute('tabindex'), href: a?.getAttribute('href') || '', off: s && Math.max(Math.abs(s.left + s.width / 2 - b.left - b.width / 2), Math.abs(s.top + s.height / 2 - b.top - b.height / 2)), disc: s?.width, focus: document.activeElement === v, cap: r(f.querySelector('figcaption')) }; });
+      return { controls: v.controls, paused: v.paused, t: v.currentTime, video: r(v), link: a && r(a), name: a?.textContent || '', hush: v.getAttribute('aria-hidden'), tab: v.getAttribute('tabindex'), href: a?.getAttribute('href') || '', off: s && Math.max(Math.abs(s.left + s.width / 2 - b.left - b.width / 2), Math.abs(s.top + s.height / 2 - b.top - b.height * down)), disc: s?.width, focus: document.activeElement === v, cap: r(f.querySelector('figcaption')) }; }, low ? .7 : .5);
     await p.evaluate(() => document.querySelector('a.vplay').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
     const a = await state();
-    ok(`${tag}: at rest it's the poster with one play button in the middle, as big as the picture, no browser bar`, !a.controls && a.paused && a.link?.join() === a.video.join() && a.off <= 1 && a.disc >= 44 && a.name.length > 40 && a.hush === 'true' && a.tab === '-1' && /\.mp4$/.test(a.href), JSON.stringify(a));
+    ok(`${tag}: at rest it's the poster with one play button ${low ? 'below the board' : 'in the middle'}, as big as the picture, no browser bar`, !a.controls && a.paused && a.link?.join() === a.video.join() && a.off <= 1 && a.disc >= 44 && a.name.length > 40 && a.hush === 'true' && a.tab === '-1' && /\.mp4$/.test(a.href), JSON.stringify(a));
+    if (/the-sheet/.test(path)) { const n = await p.evaluate(async () => { const v = document.querySelector('main video[poster]:not(.vid)'), i = new Image(); i.src = v.poster; await i.decode(); const b = v.getBoundingClientRect(), s = document.querySelector('a.vplay svg').getBoundingClientRect(), k = i.naturalWidth / b.width, c = document.createElement('canvas'); c.width = Math.round(s.width * k); c.height = Math.round(s.height * k);
+      const g = c.getContext('2d'); g.drawImage(i, (s.left - b.left) * k, (s.top - b.top) * k, c.width, c.height, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data; let ink = 0; for (let j = 0; j < d.length; j += 4) { const x = j / 4 % c.width - c.width / 2, y = Math.floor(j / 4 / c.width) - c.height / 2; if (Math.hypot(x, y) < c.width / 2 && d[j] + d[j + 1] + d[j + 2] < 480) ink++; } return ink; });
+      ok(`${tag}: the button covers none of the poster's words`, n === 0, String(n)); }
     if (mobile) await p.tap('a.vplay'); else if (L) { await p.focus('a.vplay'); await p.keyboard.press(w === 768 ? 'Space' : 'Enter'); } else await p.click('a.vplay');
     await p.waitForFunction(() => document.querySelector('main video[poster]:not(.vid)').currentTime > .1, { timeout: 8000 }).catch(() => {});
     const z = await state();
@@ -1213,14 +1221,21 @@ if (run('cuts')) { phase = 'cuts';
     for (let k = 0; k < c.length; k++) { const v = await p.evaluate(async (k) => { const a = [...document.querySelectorAll('.post a.zoom')].filter((x) => x.querySelector('source[data-crop]'))[k]; a.click(); const i = document.querySelector('.viewer img'); await i.decode(); const f = a.querySelector('img').getBoundingClientRect(), [x, , cw] = a.querySelector('source').dataset.crop.split(' ').map(Number), v = i.getBoundingClientRect();
       const o = [new URL(i.src).pathname === a.getAttribute('href'), i.naturalWidth === +i.getAttribute('width'), !/-phone/.test(i.src), Math.abs(v.width * cw - f.width) <= 1, Math.abs(v.left + x * v.width - f.left) <= 1]; document.querySelector('.vclose').click(); return o; }, k); ok(`cuts 390 ${L || '/en'}: picture ${k + 1} opens whole, the cut's part of it at the same size and place`, v.every(Boolean), v.join()); }
     // turned on its side and back, and reached by a link instead of a load (the page swap)
-    const where = () => p.evaluate(() => [...document.querySelectorAll('.post a.zoom')].filter((a) => a.querySelector('source[data-crop]')).map((a) => { const i = a.querySelector('img').getBoundingClientRect(), t = a.closest('.figbox').querySelector('.target')?.getBoundingClientRect(), g = a.closest('.figbox').querySelector('svg.mark--arrow path')?.getAttribute('d'); return [/-phone/.test(a.querySelector('img').currentSrc), Math.round(i.height), t ? Math.round(t.left - i.left) : null, g || null]; }));
+    const where = () => p.evaluate(() => [...document.querySelectorAll('.post a.zoom')].filter((a) => a.querySelector('source[data-crop]:not([media=all])')).map((a) => { const i = a.querySelector('img').getBoundingClientRect(), t = a.closest('.figbox').querySelector('.target')?.getBoundingClientRect(), g = a.closest('.figbox').querySelector('svg.mark--arrow path')?.getAttribute('d'); return [/-phone/.test(a.querySelector('img').currentSrc), Math.round(i.height), t ? Math.round(t.left - i.left) : null, g || null]; }));
     const one = await where(); await p.setViewport({ width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }); await sleep(500); const side = await where(); await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }); await sleep(500); const back = await where();
     ok(`cuts ${L || '/en'}: turned on its side the whole capture is back, and upright again the cut and its arrow are where they were`, one.every((x) => x[0]) && side.every((x) => !x[0]) && JSON.stringify(back) === JSON.stringify(one), JSON.stringify([one, side, back]));
     await p.goto(B + L + '/writing/', { waitUntil: 'networkidle0' }); await p.evaluate(() => { window.__same = 1; document.querySelector('.rows a[href$="/writing/the-sheet/"]').click(); }); await sleep(1500); c = await read(p); await sleep(900); c = await read(p);
     ok(`cuts ${L || '/en'}: the same after an in-site page change`, await p.evaluate(() => window.__same === 1) && c.length === 4 && c.every((x) => /-phone\.webp$/.test(x.src) && x.shape && x.target && x.arrow), JSON.stringify(c));
     await p.close();
     for (const w of [600, 768]) { p = await mk({ w, h: 1024 }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); c = await read(p);
-      ok(`cuts ${w} ${L || '/en'}: anything wider than a phone keeps the whole capture`, c.length === 4 && c.every((x) => /\.jpg$/.test(x.src) && x.shape && x.target), JSON.stringify(c)); await p.close(); }
+      ok(`cuts ${w} ${L || '/en'}: anything wider than a phone keeps the whole capture, but for the one card cut out at every width`, c.length === 4 && c.every((x) => /^option-b/.test(x.src) === /-phone\.webp$/.test(x.src) && x.shape && x.target), JSON.stringify(c)); await p.close(); }
+    // the project card before and after: one card each, the same width on the page, neither past its own pixels; the after opens the page it's from
+    for (const [w, h, mobile] of [[1440, 900], [1024, 768], [820, 1180], [390, 844, true], [320, 640, true]]) { p = await mk({ w, h, mobile: !!mobile }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' });
+      const v = await p.evaluate(async () => { const f = document.querySelector('.post figure.ba'), o = []; f.scrollIntoView({ block: 'center', behavior: 'instant' });
+        for (const [k, i] of [...f.querySelectorAll('a.zoom img')].entries()) { i.loading = 'eager'; await i.decode(); const b = i.getBoundingClientRect(), n = new Image(); n.src = i.currentSrc; await n.decode(); o.push({ card: +(b.width * (k ? 372 / 390 : 530 / 560)).toFixed(1), over: +(b.width / n.naturalWidth).toFixed(3), top: Math.round(b.top), left: Math.round(b.left) }); }
+        f.querySelectorAll('a.zoom')[1].click(); const im = document.querySelector('.viewer img'); await im.decode(); const b = im.getBoundingClientRect(), all = [im.naturalWidth, Math.round(b.width)]; document.querySelector('.vclose').click();
+        return { o, all, sw: document.documentElement.scrollWidth - innerWidth }; });
+      const [x, y] = v.o; ok(`cuts ${w} ${L || '/en'}: the project card before and after are one size, ${mobile ? 'one over the other' : 'side by side'}, at most their own pixels, and the after opens its whole page`, Math.abs(x.card / y.card - 1) < .02 && x.over <= 1.001 && y.over <= 1.001 && (mobile ? x.left === y.left && y.top > x.top + 100 : x.top === y.top && y.left > x.left + 100) && v.all[0] === 1194 && v.all[1] > y.card * 1.5 && v.sw <= 0, JSON.stringify(v)); await p.close(); }
   }
 }
 
@@ -1476,23 +1491,29 @@ if (run('english')) { phase = 'english';
 if (run('swap')) { phase = 'swap';
   const fs = await import('node:fs'), crypto = await import('node:crypto'), of = (f) => JSON.parse(fs.readFileSync('../site/scripts/' + f, 'utf8')), spec = of('translate-shots.json'), lock = of('translate-shots.lock.json');
   const sha = (x) => crypto.createHash('sha256').update(x).digest('hex').slice(0, 16);
+  // every picture that has a translation (the project card's figure holds two), with its figure's one switch
   const state = (p) => p.evaluate(async () => { const o = [];
-    for (const s of document.querySelectorAll('.swap')) { const f = s.closest('figure'), a = f.querySelector('a.zoom'), i = a.querySelector('img'), c = a.querySelector('source'); i.loading = 'eager'; await new Promise((r) => setTimeout(r, 60)); await i.decode();
-      const l = s.querySelector('a'), n = s.querySelector('.sw-note');
-      o.push({ shown: new URL(i.currentSrc).pathname.split('/').at(-1), src: i.getAttribute('src'), open: a.getAttribute('href'), other: l.getAttribute('href'), cut: c?.srcset || '', label: l.textContent, note: n.hidden ? '' : n.textContent.trim(), box: [i.getBoundingClientRect().width, i.getBoundingClientRect().height].map(Math.round).join('x'), top: Math.round(f.getBoundingClientRect().top + scrollY), line: Math.round(s.getBoundingClientRect().height) }); }
-    return { o, h: document.documentElement.scrollHeight }; });
+    for (const s of document.querySelectorAll('.swap')) { const f = s.closest('figure'), l = s.querySelector('a'), n = s.querySelector('.sw-note');
+      for (const a of f.querySelectorAll('a.zoom')) { const i = a.querySelector('img'), c = a.querySelector('source'); i.loading = 'eager'; await new Promise((r) => setTimeout(r, 60)); await i.decode();
+        o.push({ shown: new URL(i.currentSrc).pathname.split('/').at(-1), src: i.getAttribute('src'), open: a.getAttribute('href'), other: a.dataset.other, link: l.getAttribute('href'), cut: c?.srcset || '', always: c?.media === 'all', label: l.textContent, note: n.hidden ? '' : n.textContent.trim(), box: [i.getBoundingClientRect().width, i.getBoundingClientRect().height].map(Math.round).join('x'), top: Math.round(i.getBoundingClientRect().top + scrollY), line: Math.round(s.getBoundingClientRect().height) }); } }
+    return { o, n: document.querySelectorAll('.swap').length, h: document.documentElement.scrollHeight }; });
+  const stem = (x) => x.other.replace(/(-en)?\.\w+$/, '');
   for (const [w, h, mobile] of [[1440, 900, false], [820, 1100, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); const a = await state(p), phone = w <= 560;
-    ok(`swap ${w}: four Korean captures, the original first, each with its switch on one line`, a.o.length === 4 && a.o.every((x) => /\.jpg$/.test(x.src) && x.open === x.src && !/-en/.test(x.shown) && x.label === 'Show in English' && !x.note && x.line < 40), JSON.stringify(a.o));
+    const en = (x) => x.src === stem(x) + '-en.webp' && x.open === x.src && x.other === stem(x) + '.jpg' && /-en(-phone)?\.webp$/.test(x.shown) && (!x.cut || (x.cut === stem(x) + '-en-phone.webp' && /-en-phone/.test(x.shown) === (phone || x.always))) && x.label === 'Show the original' && x.note === 'Words translated.' && x.line < 40;
+    const ko = (x) => x.src === stem(x) + '.jpg' && x.open === x.src && x.other === stem(x) + '-en.webp' && !/-en/.test(x.shown) && (!x.cut || (x.cut === stem(x) + '-phone.webp' && /-phone/.test(x.shown) === (phone || x.always))) && x.label === 'Show in English' && !x.note && x.line < 40;
+    ok(`swap ${w}: six Korean captures in five figures, in English first, each figure saying so with one switch on one line`, a.n === 5 && a.o.length === 6 && a.o.every((x) => en(x) && x.link.endsWith('.jpg')), JSON.stringify(a.o));
+    const open = () => p.evaluate(async () => { const a = document.querySelectorAll('.swap')[1].closest('figure').querySelector('a.zoom'); a.click(); const i = document.querySelector('.viewer img'); await i.decode(); const o = { src: new URL(i.src).pathname, nat: i.naturalWidth === +i.getAttribute('width'), cap: document.querySelector('.vcap').textContent }; document.querySelector('.vclose').click(); return o; });
+    let v = await open(); await sleep(400);
+    ok(`swap ${w}: the viewer opens the English one and says it's translated`, /-en\.webp$/.test(v.src) && v.nat && v.cap.startsWith('Words translated. '), JSON.stringify(v));
     await p.evaluate(() => document.querySelectorAll('.swap a')[1].scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
     const y0 = await p.evaluate(() => scrollY), b1 = (await p.$$('.swap a'))[1]; if (mobile) await b1.tap(); else await b1.click(); await sleep(700); const y1 = await p.evaluate(() => scrollY), b = await state(p);
-    ok(`swap ${w}: one press puts all four in English, the figure, its phone cut and what opens, and says so`, b.o.every((x, i) => x.src === a.o[i].other && x.open === x.src && x.other === a.o[i].src && /-en(-phone)?\.webp$/.test(x.shown) && (!x.cut || (/-en-phone\.webp$/.test(x.cut) && /-en-phone/.test(x.shown) === phone)) && x.label === 'Show the original' && x.note === 'Words translated.'), JSON.stringify(b.o));
+    ok(`swap ${w}: one press brings all six originals back, the figure, its cut and what opens`, b.o.length === 6 && b.o.every((x) => ko(x) && x.link.endsWith('-en.webp')), JSON.stringify(b.o));
     ok(`swap ${w}: nothing moves`, y0 === y1 && a.h === b.h && b.o.every((x, i) => x.box === a.o[i].box && x.top === a.o[i].top), JSON.stringify([a.h, b.h, y0, y1, a.o.map((x) => x.top + ' ' + x.box), b.o.map((x) => x.top + ' ' + x.box)]));
-    const v = await p.evaluate(async () => { const a = document.querySelectorAll('.swap')[1].closest('figure').querySelector('a.zoom'); a.click(); const i = document.querySelector('.viewer img'); await i.decode(); const o = { src: new URL(i.src).pathname, nat: i.naturalWidth === +i.getAttribute('width'), cap: document.querySelector('.vcap').textContent }; document.querySelector('.vclose').click(); return o; });
-    ok(`swap ${w}: the viewer opens the English one and says it's translated`, /-en\.webp$/.test(v.src) && v.nat && v.cap.startsWith('Words translated. '), JSON.stringify(v));
+    v = await open(); ok(`swap ${w}: the viewer opens the original, and doesn't call it translated`, /\.jpg$/.test(v.src) && v.nat && !/translated/.test(v.cap), JSON.stringify(v));
     await sleep(400); // the viewer hands focus back to its picture first
     await p.evaluate(() => document.querySelectorAll('.swap a')[2].focus()); await p.keyboard.press('Space'); await sleep(700); const c = await state(p);
-    ok(`swap ${w}: Space on another one brings the originals back, focus stays`, JSON.stringify(c.o) === JSON.stringify(a.o) && await p.evaluate(() => document.activeElement === document.querySelectorAll('.swap a')[2]), JSON.stringify(c.o));
+    ok(`swap ${w}: Space on another one brings the English back, focus stays`, JSON.stringify(c.o) === JSON.stringify(a.o) && await p.evaluate(() => document.activeElement === document.querySelectorAll('.swap a')[2]), JSON.stringify(c.o));
     await p.close();
   }
   const p = await mk({ w: 1440, h: 900 });
@@ -1508,6 +1529,11 @@ if (run('swap')) { phase = 'swap';
       let off = 0; if (b.width === W && b.height === H) for (let k = 0; k < W * H; k++) if (!inBox[k] && Math.abs(a.data[k * 4] - b.data[k * 4]) + Math.abs(a.data[k * 4 + 1] - b.data[k * 4 + 1]) + Math.abs(a.data[k * 4 + 2] - b.data[k * 4 + 2]) > 150) off++;
       return { same: b.width === W && b.height === H, off, kept }; }, s.file, s.boxes);
     ok(`swap ${name}: outside the translated words the picture is the original, and every box is translated`, r.same && r.off < 60 && !r.kept.length, JSON.stringify(r)); }
+  // six titles on the R31 board stay blurred in every version of it until Sean has said they can be read (2026-12-27): no edge as sharp as a letter's
+  for (const [file, x0] of [['timeline.jpg', 0], ['timeline-en.webp', 0], ['timeline-phone.webp', 539], ['timeline-en-phone.webp', 539]]) {
+    const top = await p.evaluate(async (file, x0) => { const i = new Image(); i.src = '/writing/the-sheet/' + file; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+      return [151, 216, 281, 346, 411, 477, 542].map((y) => { const d = g.getImageData(556 - x0, y + 3, 152, 30).data; let m = 0; for (let k = 4; k < d.length; k += 4) if (k / 4 % 152) m = Math.max(m, Math.abs(d[k] - d[k - 4])); return m; }); }, file, x0);
+    ok(`swap ${file}: the six blurred titles can't be read, the one over them can`, top[0] > 100 && top.slice(1).every((m) => m < 40), top.join()); }
   await p.close();
 }
 

@@ -15,6 +15,11 @@ export const loc = (path: string, l: Lang) => (l === 'ko' ? '/ko' + path : path)
 /** The same page in the other language. */
 export const counterpart = (path: string) => loc(strip(path), other(langOf(path)));
 
+// Sean's part in Baze, in his words: said on the home page and on the case study's glance card, kept once
+const PART = {
+  en: 'UX and product direction, much of the architecture, and the key frontend features, which I still build myself.',
+  ko: 'UX와 제품 방향, 아키텍처의 많은 부분을 맡고, 핵심 프론트엔드 기능은 지금도 직접 만들어요.',
+};
 
 export const UI = {
   en: {
@@ -103,7 +108,7 @@ export const UI = {
       baze: { h: 'Baze', meta: ['Product & Frontend Lead', 'January 2025 to now'],
         lead: 'The best model keeps changing, and most people can’t pay for all of them. So we give them one place with every model.',
         body: ['Today that’s 100+ universities, 120,000 high schoolers through a Ministry of Education program, and anyone else for about $4 a month. We launched it for universities as FactChat in March 2025 and renamed it Baze in October 2026.',
-          'My part: UX and product direction, much of the architecture, and the key frontend features, which I still build myself.'] },
+          `My part: ${PART.en}`] },
       ask: { alt: 'Baze Super Agent: the request “Look up a trip to Sydney and make a short video and a slide deck about it.” splits into Web search, Video and PPT, each marked Done.',
         cap: 'Super Agent in Baze, as shipped: one request, split into a web search, a video and a slide deck.', note: 'one ask, three jobs' },
       readCase: 'Read the Baze case study', allWriting: 'All writing',
@@ -111,7 +116,7 @@ export const UI = {
       aboutLead: 'I work across backend architecture, UI and UX design, and frontend, and I can lead all three in the same meeting.',
       aboutShort: 'I grew up in Singapore and live in Seoul now, where I get to see my grandparents every month. I also write songs.',
       moreAbout: 'More about me', aboutTitle: 'About · Sean Park', aboutDesc: 'Sean Park: where I grew up, where I’ve worked, and how I got to Seoul.',
-      writingTitle: 'Writing · Sean Park', places: 'Where I’ve worked', glance: 'At a glance', caseFig: ['750K', 'people have used it'], tldr: 'TL;DR', toWrite: 'To write: ',
+      writingTitle: 'Writing · Sean Park', places: 'Where I’ve worked', glance: 'At a glance', caseFig: ['750K', 'people have used it'], part: ['My part', PART.en], tldr: 'TL;DR', toWrite: 'To write: ',
       tw: { tldr: 'TL;DR', bet: 'the bet', call: 'the call', how: 'how I work' }, from: 'Where I’m from', how: 'How I work', caseRead: 'The Baze case study',
     },
   },
@@ -189,7 +194,7 @@ export const UI = {
       baze: { h: '베이즈', meta: ['프로덕트·프론트엔드 리드', '2025년 1월부터 지금까지'],
         lead: '제일 좋은 모델은 계속 바뀌는데, 모델마다 따로 구독할 수 있는 사람은 많지 않아요. 그래서 모든 모델을 한곳에 모았어요.',
         body: ['지금은 100곳 넘는 대학과, 교육부·한국장학재단의 AI 온이음 사업에 참여하는 고등학생 12만 명이 쓰고 있고, 개인도 월 5,900원이면 쓸 수 있어요. 2025년 3월 대학용 팩트챗으로 시작해 2026년 10월 베이즈로 이름을 바꿨어요.',
-          '저는 UX와 제품 방향, 아키텍처의 많은 부분을 맡고, 핵심 프론트엔드 기능은 지금도 직접 만들어요.'] },
+          `저는 ${PART.ko}`] },
       ask: { alt: '베이즈 Super Agent: 시드니 여행 정보를 찾아 영상과 PPT를 만들어 달라는 요청 하나가 웹 검색, 영상, PPT로 나뉘어 모두 완료된 화면.',
         cap: '출시된 베이즈 Super Agent. 요청 하나를 웹 검색, 영상, 슬라이드로 나눠 처리해요.', note: '요청 하나, 일 세 개' },
       readCase: '베이즈 케이스 스터디 읽기', allWriting: '글 전체 보기',
@@ -197,7 +202,7 @@ export const UI = {
       aboutLead: '백엔드 아키텍처, UI·UX 디자인, 프론트엔드를 오가며 일하고, 한 회의에서 세 분야를 다 이끌 수 있어요.',
       aboutShort: '싱가포르에서 자랐고 지금은 서울에 살아요. 덕분에 조부모님을 매달 찾아뵙고 있어요. 노래도 만들어요.',
       moreAbout: '더 알아보기', aboutTitle: '소개 · 박상현', aboutDesc: '박상현: 어디서 자랐고, 어디서 일했고, 어떻게 서울에 왔는지.',
-      writingTitle: '글 · 박상현', places: '일해 온 곳', glance: '한눈에 보기', caseFig: ['75만', '명이 써 봤어요'], tldr: 'TL;DR', toWrite: '작성 예정: ',
+      writingTitle: '글 · 박상현', places: '일해 온 곳', glance: '한눈에 보기', caseFig: ['75만', '명이 써 봤어요'], part: ['하는 일', PART.ko], tldr: 'TL;DR', toWrite: '작성 예정: ',
       tw: { tldr: '한 줄 요약', bet: '무엇에 걸었나', call: '가장 어려웠던 결정', how: '일하는 방식' }, from: '어디서 왔나', how: '일하는 방식', caseRead: '베이즈 케이스 스터디 읽기',
     },
   },

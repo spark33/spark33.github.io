@@ -151,6 +151,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose figure video{ border-radius:var(--r-figure); }   /* global.css gives a recording the control radius, with more weight */
 .prose figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
 /* a Korean capture's switch (src/lib/figures.ts, data-en): right under the picture, and the caption follows it closely. Its tap area is 44px */
+.prose figure.ba .swap{ grid-column:1 / -1; margin-top:0; }
 :is(.prose, .pbody > .lead) .swap{ margin:var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .swap .link{ position:relative; white-space:nowrap; }
 .swap .link::after{ content:""; position:absolute; inset:-12px -8px; }
@@ -231,11 +232,13 @@ header.wrap{ position:relative; z-index:2; }
 .vplay svg{ width:64px; height:64px; fill:var(--ink); transition:transform var(--dur-feedback) var(--ease-out); }
 .vplay path{ fill:var(--ground); }
 .vplay:active svg{ transform:scale(.97); }
-@media (max-width:47.99em){ .vplay svg{ width:48px; height:48px; } }   /* the picture is ~195px tall there */
+/* the picture is ~195px tall there, so the button can cover words it clears on a wider screen: data-play says how far down it goes instead */
+@media (max-width:47.99em){ .vplay svg{ width:48px; height:48px; } .vplay[style]{ place-items:start center; } .vplay[style] svg{ position:relative; top:var(--play); translate:0 -50%; } }
 .expand figcaption .link:not(:last-child){ margin-right:var(--s4); }   /* two links after a caption: read the story, try the product */
 @media (max-width:47.99em){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
-.case .col-body > .argued{ color:var(--muted); }
+.case .argued{ color:var(--muted); }
+.case .argued + .links{ margin-top:var(--s3); }
 .case .mock{ border-radius:var(--r-figure); }
 /* the head ends with the film and the glance card, so the first block starts a block gap under it, not a group gap */
 .case > .essay{ margin-top:var(--gap-block); }

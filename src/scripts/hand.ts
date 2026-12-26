@@ -216,13 +216,16 @@ export function initHand() {
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('.swap a');
     if (!b || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); const on = !b.dataset.show;
+    e.preventDefault();
     document.querySelectorAll<HTMLAnchorElement>('.swap a').forEach((s) => {
-      const z = s.closest('figure')!.querySelector<HTMLAnchorElement>('a.zoom')!, img = z.querySelector('img')!, cut = z.querySelector('source');
-      const other = s.getAttribute('href')!; s.setAttribute('href', z.getAttribute('href')!); z.setAttribute('href', other); img.setAttribute('src', other);
-      if (cut) { const was = cut.dataset.other || other.replace(/\.\w+$/, '-phone.webp'); cut.dataset.other = cut.srcset; cut.srcset = was; }
-      if (on) { s.dataset.show = s.textContent!; s.textContent = s.dataset.hide!; } else { s.textContent = s.dataset.show!; delete s.dataset.show; }
-      s.parentElement!.querySelector<HTMLElement>('.sw-note')!.hidden = !on;
+      const all = [...s.closest('figure')!.querySelectorAll<HTMLAnchorElement>('a.zoom[data-other]')], label = s.textContent!;
+      for (const z of all) {
+        const other = z.dataset.other!, cut = z.querySelector('source');
+        z.dataset.other = z.getAttribute('href')!; z.setAttribute('href', other); z.querySelector('img')!.setAttribute('src', other);
+        if (cut) cut.srcset = other.replace(/\.\w+$/, '-phone.webp');
+      }
+      s.setAttribute('href', all[0].dataset.other!); s.textContent = s.dataset.label!; s.dataset.label = label;
+      const note = s.parentElement!.querySelector<HTMLElement>('.sw-note')!; note.hidden = !note.hidden;
     });
   }, true);
   // a recording: play it where it is, and hand over to the browser's own controls (src/lib/figures.ts)

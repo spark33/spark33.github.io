@@ -33,7 +33,7 @@ assembled from those two files; never edit a token there by hand, change the des
    9px. It keeps what the figure is there to show and ends on the capture's own edges (a gap between cards, a grid line), unless two
    things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds
    what's around it and never makes it smaller. A capture with its own baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
-   with one play button in ink (`.vplay`, `src/lib/figures.ts`), never under the browser's control bar; the bar comes with the first play. The case study's film waits on an answer, where the button in the middle covers no words, on a phone too.
+   with one play button in ink (`.vplay`, `src/lib/figures.ts`), in the middle, or lower on a phone when the middle has words on it (`data-play`), never under the browser's control bar; the bar comes with the first play. The case study's film waits on an answer, where the button in the middle covers no words, on a phone too.
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
@@ -82,11 +82,14 @@ assembled from those two files; never edit a token there by hand, change the des
    slices it took about 20 files, and on a slow phone the text changed shape for five seconds. After adding Korean copy, run `scripts/ko-font.py`; until then a new
    character comes from a slice, and `tests/e2e.mjs`, "ko", fails at more than one. The Korean hand can't be cut (its license), so it loads after the page.
 
-19. **A Korean screen can be read in English** (`data-en`, 2026-12-26). On an English page the original capture shows first, and one line under it,
-   "Show in English", swaps in the same capture with its words translated; one press does it for every such screen on the page, and the
-   line says "Words translated.", as does the viewer, which opens whichever version the page shows. The translations are listed box by box in `scripts/translate-shots.json` and drawn by `scripts/translate-shots.mjs`. Only words
-   change: nothing is moved, added or unblurred, and `tests/e2e.mjs`, "swap", compares the two pictures outside the boxes
-   and checks that the files are as new as the words.
+19. **An English page shows its Korean screens in English** (`data-en`, 2026-12-27). The capture with its words translated comes first, and one line under it says
+   so: "Words translated. Show the original." One press brings back the original of every such screen on the page, and the viewer opens, and says, whichever version the page shows.
+   It was the other way round for a day, the original first. Two people reading the Jira piece fresh stopped at a screen they couldn't read and didn't see the small link under it.
+   The Korean page shows the originals and has no switch. The translations are listed box by box in `scripts/translate-shots.json` and drawn by `scripts/translate-shots.mjs`. Only words
+   change: nothing is moved, added or unblurred, words too small to read in the capture stay as they are, and `tests/e2e.mjs`, "swap", compares the two pictures outside the boxes
+   and checks that the files are as new as the words. What the capture blurs is blurred in both.
+20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels. When the after
+   comes from a bigger page, it's cut out of it (`data-cut`, the phone cut at every width), the caption says so, and the viewer opens the whole page.
 
 ## Nothing unfinished shows (2026-11-22)
 

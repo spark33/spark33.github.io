@@ -10,10 +10,11 @@
 // data-phone is where the cut sits in the capture, in px: left, top, width, height. The viewer still opens the whole capture.
 // Above 560px the cut would be drawn past its own size, so the whole capture is back. data-target-phone (on the figure, in % of
 // the whole capture like data-target) points the note at something in the cut, far enough from the note for an arrow.
-// A capture in Korean, on an English page, gets a line under it that swaps in the same capture with its words translated
+// data-cut is the same thing at every width: the figure shows one part, and the viewer opens the whole of it.
+// A capture in Korean, on an English page, shows with its words translated, and a line under it brings the original back
 // (scripts/translate-shots.mjs writes <file>-en.webp and <file>-en-phone.webp):
 //   <img src="/writing/the-sheet/timeline.jpg" data-en …>
-// The original shows first. The switch is a link to the translated file; src/scripts/hand.ts makes it a button for every such figure on the page.
+// The switch is one per figure, a link to the original file; src/scripts/hand.ts makes it a button for every such figure on the page.
 // It's a div, not a p: the language switch finds your place by counting blocks, and the Korean page has no such line (site.ts, BLOCKS).
 const MIN = 480; // px: narrower captures don't open
 const EN = / data-en(="")?(?=[\s/>])/; // the Markdown pass writes it as data-en=""
@@ -25,11 +26,11 @@ export const cropAttr = (w: number, h: number, [x, y, cw, ch]: number[]) => [x /
 
 export const expand = (html: string, open: string, swap: { show: string; hide: string; note: string }) => html.replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/g, (fig) => {
   const tag = fig.match(/^<figure\b[^>]*>/)![0], note = attr(tag, 'data-note');
-  let used = false, zoomed = false;
+  let used = false, zoomed = false, original = '';
   const body = fig.slice(tag.length).replace(/<img\b[^>]*>/g, (img) => {
     const W = +(attr(img, 'width') || 0), H = +(attr(img, 'height') || 0);
     if (W < MIN) return img;
-    const cut = attr(img, 'data-phone'), box = cut && nums(cut);
+    const always = attr(img, 'data-cut'), cut = always || attr(img, 'data-phone'), box = cut && nums(cut);
     zoomed = true;
     let before = '', after = '', layer = '';
     if (note && !used) {
@@ -41,10 +42,11 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
       if (box) { const [x, y, cw, ch] = box, [pl, pt, pw, ph] = nums(attr(tag, 'data-target-phone') || wide); phone = `;--pl:${n1((pl * W / 100 - x) / cw * 100)}%;--pt:${n1((pt * H / 100 - y) / ch * 100)}%;--pw:${n1(pw * W / cw)}%;--ph:${n1(ph * H / ch)}%`; }
       after = `<span class="target" id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%${phone}" aria-hidden="true"></span>`;
     }
-    const src = attr(img, 'src')!, whole = img.replace(/ data-phone="[^"]*"/, '').replace(EN, ''), en = EN.test(img);
-    const pic = box ? `<picture><source media="(max-width:35em)" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
-    return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}" aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>${en ? `<div class="swap"><span class="sw-note" hidden>${swap.note} </span><a class="link" href="${src.replace(/\.\w+$/, '-en.webp')}" role="button" data-hide="${swap.hide}" data-astro-reload>${swap.show}</a></div>` : ''}`;
-  });
+    const file = attr(img, 'src')!, en = EN.test(img), src = en ? file.replace(/\.\w+$/, '-en.webp') : file, whole = img.replace(/ data-(phone|cut)="[^"]*"/, '').replace(EN, '').replace(file, src);
+    if (en) original ||= file;
+    const pic = box ? `<picture><source media="${always ? 'all' : '(max-width:35em)'}" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
+    return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}"${en ? ` data-other="${file}"` : ''} aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>`;
+  }).replace(/(?=<figcaption)/, () => original && `<div class="swap"><span class="sw-note">${swap.note} </span><a class="link" href="${original}" role="button" data-label="${swap.show}" data-astro-reload>${swap.hide}</a></div>\n`);
   if (!zoomed) return fig;
   const clean = tag.replace(/ data-(note|target|target-phone|bend|seed)="[^"]*"/g, '');
   return (/ class="/.test(clean) ? clean.replace(/ class="/, ' class="expand ') : clean.replace('<figure', '<figure class="expand"')) + body;
@@ -54,9 +56,10 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
 // a link to the file (like a picture's; without script it just opens), as big as the picture; src/scripts/hand.ts plays the
 // video in place and hands over to the browser's own controls. The Markdown keeps plain <video controls>. The video is hidden
 // from screen readers until it plays, because the button already says what it shows. (Not .play: that's the whiteboard's.)
-export const playLink = (src: string, name: string) =>
-  `<a class="vplay" href="${src}" role="button" data-astro-reload><span class="sr-only">${name}</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25.5 20.5v23L45 32z"/></svg></a>`;
+// data-play="70" on the video puts the button 70% of the way down on phones, for a poster with words in its middle.
+export const playLink = (src: string, name: string, down?: string) =>
+  `<a class="vplay" href="${src}"${down ? ` style="--play:${down}%"` : ''} role="button" data-astro-reload><span class="sr-only">${name}</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25.5 20.5v23L45 32z"/></svg></a>`;
 export const playable = (html: string, play: string) => html.replace(/<video\b((?:"[^"]*"|[^">])*)>([\s\S]*?)<\/video>/g, (all, attrs, inner) => {
-  const src = attr(all, 'src'), rest = attrs.replace(/ controls(="[^"]*")?(?=\s|$)/, '');
-  return src && rest !== attrs ? `<div class="figbox"><video${rest} aria-hidden="true" tabindex="-1">${inner}</video>${playLink(src, play + (attr(all, 'aria-label') || ''))}</div>` : all;
+  const src = attr(all, 'src'), bare = attrs.replace(/ controls(="[^"]*")?(?=\s|$)/, ''), rest = bare.replace(/ data-play="[^"]*"/, '');
+  return src && bare !== attrs ? `<div class="figbox"><video${rest} aria-hidden="true" tabindex="-1">${inner}</video>${playLink(src, play + (attr(all, 'aria-label') || ''), attr(all, 'data-play'))}</div>` : all;
 });
