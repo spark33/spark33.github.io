@@ -200,7 +200,7 @@ export function initHand() {
   let rt = 0;
   // the Korean hand (two files from a CDN, 560KB) waits for the page: text and pictures first, then the notes (v2-bridge.css, 0)
   const handIn = () => document.documentElement.classList.add('hand-in');
-  if (still() || document.readyState === 'complete') handIn(); else addEventListener('load', handIn, { once: true });
+  if (new URLSearchParams(location.search).has('still') || document.readyState === 'complete') handIn(); else addEventListener('load', handIn, { once: true });
   document.addEventListener('astro:after-swap', handIn); // the next page starts with it
   addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(fitAll, 120); });
   document.fonts.addEventListener?.('loadingdone', () => requestAnimationFrame(fitAll));

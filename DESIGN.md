@@ -70,8 +70,8 @@ assembled from those two files; never edit a token there by hand, change the des
    paragraph and on the same page, a figure never splits from its caption, demos show their finished state. `tests/e2e.mjs`, "print", reads the PDFs.
 
 18. **Korean text arrives once** (2026-12-26). A Korean page gets its Hangul in one 92KB file with only the characters the site uses. In Pretendard's
-   slices it took up to 20 files, and on a slow phone the text changed shape for five seconds. After adding Korean copy, run `scripts/ko-font.py`; until then a new
-   character comes from a slice, and `tests/e2e.mjs`, "ko", fails at more than two. The Korean hand can't be cut (its license), so it loads after the page.
+   slices it took about 20 files, and on a slow phone the text changed shape for five seconds. After adding Korean copy, run `scripts/ko-font.py`; until then a new
+   character comes from a slice, and `tests/e2e.mjs`, "ko", fails at more than one. The Korean hand can't be cut (its license), so it loads after the page.
 
 ## Nothing unfinished shows (2026-11-22)
 

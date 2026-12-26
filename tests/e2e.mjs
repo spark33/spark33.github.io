@@ -587,7 +587,17 @@ if (run('ko')) { phase = 'ko';
     ok(`ko ${path}: a fresh visit starts at the top`, (await p.evaluate(() => scrollY)) === 0);
     ok(`ko ${path}: every internal link stays in Korean`, m.leak.length === 0, m.leak.join(' '));
     ok(`ko ${path}: English goes to the same page in English; the nav is Korean`, m.sw === path.slice(3) && m.nav === '작업 글 소개 이메일', `${m.sw} ${m.nav}`);
-    ok(`ko ${path}: its Hangul is in the one file (over two slices of Pretendard: run scripts/ko-font.py)`, m.font && m.slices <= 2, `loaded=${m.font} slices=${m.slices}`);
+    ok(`ko ${path}: its Hangul is in the one file (over one slice of Pretendard: run scripts/ko-font.py)`, m.font && m.slices <= 1, `loaded=${m.font} slices=${m.slices}`);
+  }
+  { // the hand waits for the page, then comes in (IM혜민체, v2-bridge.css 0 and hand.ts)
+    const q = await mk(), seen = [];
+    await q.evaluateOnNewDocument(() => { addEventListener('load', () => { window.__early = document.documentElement.classList.contains('hand-in') || performance.getEntriesByType('resource').some((r) => /Hyemin/.test(r.name)); }, true); });
+    q.on('request', (r) => { if (/Hyemin/.test(r.url())) seen.push(r.url()); });
+    await q.goto(B + '/ko/', { waitUntil: 'networkidle0' }); await q.evaluate(() => document.fonts.ready);
+    const m = await q.evaluate(() => ({ early: window.__early, on: document.documentElement.classList.contains('hand-in'), face: [...document.fonts].some((f) => /IMHyemin/.test(f.family) && f.status === 'loaded'),
+      stack: getComputedStyle(document.querySelector('.t-pen')).fontFamily }));
+    ok('ko home: the pen notes get their Korean hand, after the page has loaded', m.early === false && m.on && m.face && seen.length > 0 && /IMHyemin.*Site Hangul/.test(m.stack), JSON.stringify(m));
+    await q.close();
   }
   // English pages point 한국어 at their Korean twin, and keep it current across soft navigation
   await p.goto(B + '/', { waitUntil: 'networkidle0' });
