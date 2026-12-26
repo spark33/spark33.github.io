@@ -93,7 +93,7 @@ export const UI = {
       lead: 'Baze puts 80+ AI models in one account. I’ve led it at Mindlogic in Seoul since January 2025, and 750,000 people have used it.',
       openFull: 'Open at full size: ', play: 'Play the video: ', wasNamed: 'FactChat', asksNote: 'four asks become one',
       picker: {
-        alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models grouped by maker: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, DeepSeek, Upstage and more.',
+        alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models grouped by maker: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud and more.',
         cap: 'Baze’s model picker in December 2026: Super Agent first, then the models grouped by maker.', try: 'Try it at baze.co',
       },
       wb: { teams: ['product', 'design', 'eng'], asks: ['Which model do we bet on?', '80 models in one menu?', 'Every maker’s API is different.'],
@@ -178,7 +178,7 @@ export const UI = {
       lead: '베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요. 2025년 1월부터 서울 마인드로직에서 이끌고 있고, 지금까지 75만 명이 썼어요.',
       openFull: '원본 크기로 보기: ', play: '영상 재생: ', wasNamed: '팩트챗', asksNote: '요청 네 번이 한 번으로',
       picker: {
-        alt: '베이즈 모델 선택 화면: 맨 위에 Super Agent와 Super Agent Lite, 그 아래로 OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, DeepSeek, Upstage 등 회사별 모델.',
+        alt: '베이즈 모델 선택 화면: 맨 위에 Super Agent와 Super Agent Lite, 그 아래로 OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud 등 회사별 모델.',
         cap: '2026년 12월의 베이즈 모델 선택 화면이에요. Super Agent가 맨 위에 있고, 그 아래로 모델을 회사별로 묶었어요.', try: 'baze.co에서 써 보기',
       },
       wb: { teams: ['프로덕트', '디자인', '개발'], asks: ['어느 모델에 걸죠?', '메뉴 하나에 모델 80개?', 'API가 회사마다 달라요.'],

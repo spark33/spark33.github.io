@@ -11,7 +11,7 @@ const ph = (s: string) => s.includes('[') || s.startsWith('Placeholder');
 export const facts = () => [
   `- Name: ${PERSON.name} (also ${PERSON.alternateName.join(', ')})`,
   `- Role: ${PERSON.jobTitle} at ${PERSON.employer.name} (${PERSON.employer.url}), ${PERSON.city}, South Korea`,
-  `- Works on: ${BAZE.title} (${LINKS.baze}), ${BAZE.aka}. ${BAZE.blurb}`,
+  `- Works on: ${BAZE.title} (${LINKS.bazeEn}), ${BAZE.aka}. ${BAZE.blurb}`,
   `- Owns: UX, product direction, much of the architecture, and the frontend for key features`,
   `- Before: ${EXPERIENCE.slice(1).map((e) => `${e.company} (${e.where}${ph(e.role) ? '' : ', ' + e.role}${ph(e.years) ? '' : ', ' + e.years})`).join('; ')}`,
   `- Studied: Information Systems and Human-Computer Interaction (BS) at Carnegie Mellon University, ${EDUCATION.where}, ${EDUCATION.years}`,

@@ -95,7 +95,7 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 
 <figure>
 <img src="/writing/palette/baze-co-en.jpg" alt="baze.co in December 2026: a cream page with the headline ‘80+ AI models, one basecamp’, a chat input, and black diamond shapes" loading="lazy" width="1424" height="890">
-<figcaption>baze.co, December 2026. Cream, ink, and coral used once, behind a single word.</figcaption>
+<figcaption>baze.co, December 2026. Cream and ink, with coral behind a single word.</figcaption>
 </figure>
 
 Since late September we've been moving the app over screen by screen. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin. Emphasis has to come from size, weight and spacing instead.

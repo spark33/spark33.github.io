@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 const out = path.join(import.meta.dirname, '../public/work/baze/'), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// in CSS px, from inside the window's own 1px line (the page draws the frame): the whole picture, and the part a phone gets (the OpenAI and Claude columns, down to the gap
-// after their second-row makers). src/views/Home.astro has the same numbers times SCALE.
+// in CSS px, from inside the window's own 1px line (the page draws the frame): the whole picture, and the part a phone gets
+// (the OpenAI and Claude columns, down to the gap after Grok 4.6 and Gemma 4). src/views/Home.astro has the same numbers times SCALE.
 const SCALE = 3, FULL = { x: 0, y: 0, width: 761, height: 441 }, PHONE = { x: 145, y: 0, width: 262, height: 374 };
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'] });
 const page = await browser.newPage();
