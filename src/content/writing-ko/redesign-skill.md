@@ -81,7 +81,7 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 <li><img src="/writing/redesign-skill/app-store.webp" alt="Apple 도움말. 빨간 표시는 배포 전에 직접 할 일이 있다는 뜻, 노란 표시는 아직 진행 중, 초록 표시는 배포 준비가 끝났다는 뜻이라고 적혀 있다" loading="lazy" width="476" height="252"><p><b>App Store Connect</b> 노랑은 아직 진행 중, 빨강은 내가 나설 차례.</p></li>
 <li><img src="/writing/redesign-skill/polaris.webp" alt="Shopify의 상태 배지. Active와 In stock은 초록, Scheduled와 Low stock은 주황, Archived와 Out of stock은 빨강" loading="lazy" width="476" height="252"><p><b>Shopify Polaris</b> 반례. 배지를 통째로 색칠한다.</p></li>
 </ul>
-<figcaption>레퍼런스 중 네 개. 리서치는 10월에 했고 이 캡처는 2026년 12월에 새로 떴다. App Store Connect는 로그인해야 볼 수 있어서 <a href="https://developer.apple.com/help/app-store-connect/reference/app-and-submission-statuses/">Apple 도움말</a>로 대신했다. Polaris는 <a href="https://shopify.dev/docs/api/app-home/polaris-web-components/feedback-and-status-indicators/badge">배지 가이드</a>에서 가져왔다.</figcaption>
+<figcaption>레퍼런스 중 네 개. 리서치는 10월에 했고 이 캡처는 2026년 12월에 새로 떴다. App Store Connect는 로그인해야 볼 수 있어서 <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-submission-statuses/">Apple 도움말</a>로 대신했다. Polaris는 <a href="https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/badge">배지 가이드</a>에서 가져왔다.</figcaption>
 </figure>
 
 이 리서치에서 우리 제품의 진짜 버그가 하나 나왔다. 소유자가 꼭 알아야 하는 상태 하나가 정작 소유자에게 안 보였다. 비슷한 제품은 전부 그 상태를 보여 준다. 우리 레이아웃만 옮겼다면 절대 못 찾았을 거다. 다른 제품이 같은 상태를 어떻게 다루는지 읽어 보니까 찾았다.

@@ -4,15 +4,14 @@
 // one the first design shipped (Card) is styled in lab.css, the others only here. The essays now draw their own (src/views/Post.astro). Gated and noindex, not in the sitemap or any list.
 import '../../styles/lab.css'; // first, so v2 wins where both speak
 import Base from '../../layouts/Base.astro';
-import Glance from '../../components/Glance.astro';
+import GlanceCard from '../../components/Glance.astro';
 import { getPosts } from '../../lib/posts';
 const en = await getPosts('en'), ko = await getPosts('ko');
 const pick = (l: 'en' | 'ko', s: string) => (l === 'en' ? en : ko).find((p) => p.id === s)!;
 const PIECES: ['en' | 'ko', string][] = [['en', 'the-sheet'], ['en', 'sola'], ['ko', 'redesign-skill']];
 const DIRS: [string, string][] = [['card', 'Card'], ['plate', 'Plate'], ['figure', 'Figure'], ['label', 'Label']];
-const hangul = PIECES.filter(([l]) => l === 'ko').map(([l, s]) => { const d = pick(l, s).data; return d.dek + JSON.stringify([d.glance, d.links, d.figure]); }).join('');
 ---
-<Base page="lab" title="At a glance · Lab" description="The at-a-glance box, in each direction tried." noindex hangul={hangul}>
+<Base page="lab" title="At a glance · Lab" description="The at-a-glance box, in each direction tried." noindex oneLanguage>
   <article class="lab glab">
     <h1>At a glance</h1>
     {DIRS.map(([v, name]) => <>
@@ -21,7 +20,7 @@ const hangul = PIECES.filter(([l]) => l === 'ko').map(([l, s]) => { const d = pi
         <section class="spec">
           <div class="pair">{['light', 'dark'].map((th) => <div class="pane" data-theme={th} lang={l}>
             <p class="dk">{d.dek}</p>
-            <Glance lang={l} glance={d.glance} links={d.links} figure={d.figure} v={v} />
+            <GlanceCard lang={l} glance={d.glance} links={d.links} figure={d.figure} v={v} />
           </div>)}</div>
         </section>); })}
     </>)}

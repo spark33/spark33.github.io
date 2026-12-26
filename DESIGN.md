@@ -114,7 +114,7 @@ The site goes live only when everything on it is real (Sean: "I want all the rea
 ## Tokens (2026-11-23)
 
 Sean asked whether the site runs on a strict system. It didn't: there were 27 font sizes, 19 line heights, about 35 spacing values and 10 radii.
-Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run.sh`) fails on anything else in the stylesheets written by hand, and on any other font size in `v2.css`.
+Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`) fails on anything else in the stylesheets written by hand, and on any other font size in `v2.css`.
 
 - **Type, color, fonts and the page's spacing** are the design system's, in `src/styles/v2.css` (`--fs-*`, `--lh-*`, `--ink`, `--link`, `--s1` to `--s13`, `--gap-*`).
 - **The parts inside a piece** (the prose and its figures, the demos, the Baze mock) were built on an earlier set of names. `src/styles/v2-bridge.css` points

@@ -1,0 +1,42 @@
+# Checks every pull request: types, design tokens, the build, the resume PDFs, and a short part of the browser tests.
+# The full suite takes about 35 minutes (`npm run test:e2e`), so it isn't run here.
+name: Tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push replaces the run it makes out of date.
+concurrency:
+  group: tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20 # as in deploy.yml
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Types and design tokens
+        run: npm test
+      - name: Build and browser tests
+        run: npm run test:e2e
+        timeout-minutes: 12 # shorter than the job's, so a run that hangs still leaves its logs
+        env:
+          PART: layout,links,nav,gate
+      - name: Keep the logs and screenshots of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7

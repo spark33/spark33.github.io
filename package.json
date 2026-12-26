@@ -7,9 +7,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "npm run check && node tests/tokens.mjs",
+    "test:e2e": "bash tests/run.sh"
   },
   "dependencies": {
     "astro": "^5.6.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "puppeteer-core": "^23.11.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "~2.16.16"
   }
 }
