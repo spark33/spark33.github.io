@@ -123,12 +123,12 @@
 .rc video.on{opacity:1}
 @keyframes drift{to{translate:-50% 0}}
 /* desktop: two rows of big screens, so one can be read (Sean picked it, 2026-12-01); phones keep all three rows, small */
-@media (min-width:56.3125em){.rrow.r2{display:none}}
+@media (min-width:56.26em){.rrow.r2{display:none}}
 /* desktop: the wall bleeds off the right edge of the screen (Sean, 2026-12-06: boxed in the text column it read like an
    embedded video). Its left edge stays on the text, the right edge loses its frame, and it's a set height, not 16:9.
    It doesn't go under the rail, which is fixed and would sit on top of it. --sb is the scrollbar's width (WorkReel.astro
    sets it), so the wall ends at the scrollbar, not under it; until the script runs, the page clips what pokes under it. */
-@media (min-width:56.3125em){
+@media (min-width:56.26em){
   body:has(.hero .reel){overflow-x:clip}
   .hero .reel{width:calc(100vw - var(--sb,0px) - var(--gut) - var(--rail));aspect-ratio:auto;height:clamp(440px,34vw,620px);border-right:0;border-radius:var(--r-md) 0 0 var(--r-md)}
 }
@@ -205,7 +205,7 @@
    covers the page, and the page inks in, top to bottom. Under the grain (z 90) so the paper texture never changes. */
 /* under 1272px the columns get narrow, so the meta column starts one column earlier (9–12) */
 .livel{border-top:1px solid var(--rule)}
-@media (min-width:56.3125em){
+@media (min-width:56.26em){
   .lede,.livel a{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap)}
   .lede-wrap{max-width:none;padding-bottom:0}
   .lede>p{grid-column:1/9}
@@ -276,7 +276,7 @@
 /* the wall and the filmstrip measure themselves against the old rail and centring, so the lab keeps that geometry inside
    the new nav and footer */
 [data-page=lab] main{ --cols:repeat(12,minmax(0,1fr)); padding:0 var(--m); }
-@media (min-width:56.3125em){
+@media (min-width:56.26em){
   [data-page=lab]{ --rail:272px; --gut:max(0px, (100vw - 1272px) / 2); }
   [data-page=lab] main{ margin-left:calc(var(--gut) + var(--rail)); padding:0 var(--s-48) 0 0; max-width:1000px; }
 }

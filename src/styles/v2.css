@@ -221,7 +221,7 @@
   --gap-hero:var(--s9);     /* air above the claim: 96 */
 
   /* grid */
-  --cols:12; --m:64px; --gutter:24px; --maxw:1440px;
+  --cols:12; --m:64px; --gutter:24px; --maxw:90rem;
 
   /* radii */
   --r-control:6px; --r-figure:12px;
@@ -249,8 +249,8 @@
   --h2-font:var(--sans); --h2-w:var(--sans-w-strong); --h2-track:-.01em; --h2-scale:1;
   --display-vs:normal; --h2-vs:normal;
 }
-@media (max-width:74.9375em){ :root{ --m:48px; } }
-@media (max-width:47.9375em){
+@media (max-width:74.99em){ :root{ --m:48px; } }
+@media (max-width:47.99em){
   :root{ --cols:4; --m:20px; --gutter:16px;
     --fs-display:clamp(1.75rem, 8.7vw, 2.125rem);  /* 34px at 390, 28px at 320 */
     --fs-title:clamp(1.625rem, 8.2vw, 2rem);    /* 32px at 390 */
@@ -321,7 +321,7 @@ button,select,input{ font:inherit; color:inherit; }
 .col-all{ grid-column:1 / -1; }
 .col-head{ grid-column:1 / span 3; }
 .col-body{ grid-column:4 / -1; }
-@media (max-width:47.9375em){ .col-head, .col-body{ grid-column:1 / -1; } }
+@media (max-width:47.99em){ .col-head, .col-body{ grid-column:1 / -1; } }
 
 /* ---------------------------------------------------------------------
    9. Links, the primary action, focus
@@ -382,7 +382,7 @@ svg.mark.pending path{ stroke-dasharray:1; stroke-dashoffset:1; }
 .rows .row .de{ grid-column:6 / span 4; color:var(--muted); }
 @media (hover:hover){ .rows .row:hover .ti{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.16em; text-decoration-color:var(--link); } }
 .rows .row.is-hover .ti{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.16em; text-decoration-color:var(--link); }
-@media (max-width:63.9375em){ .rows .row{ grid-template-columns:1fr; } .rows .row .ti, .rows .row .de{ grid-column:1; } .rows .row .de{ margin-top:var(--s3); } }
+@media (max-width:63.99em){ .rows .row{ grid-template-columns:1fr; } .rows .row .ti, .rows .row .de{ grid-column:1; } .rows .row .de{ margin-top:var(--s3); } }
 
 /* ---- figure + caption ---- */
 .fig img{ width:100%; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; }
@@ -408,7 +408,7 @@ html.viewing{ overflow:hidden; }
 .viewer .vclose{ position:fixed; top:var(--s3); right:var(--m); min-height:44px; min-width:44px; padding:0 var(--s3); background:none; border:0; color:#fff; cursor:pointer; font-weight:var(--sans-w-strong); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em; }
 .viewer :focus-visible{ outline-color:#fff; }
 .viewer img[style*="--cx"]{ border-radius:var(--cx) / var(--cy); }
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   .viewer{ padding:var(--s9) 0 var(--s6); }
   .viewer[open]{ display:block; }
   .viewer .vscroll{ display:block; place-items:normal; margin-top:0; overflow-x:auto; overscroll-behavior-x:contain; padding-inline:var(--m); }   /* place-items:center would centre the 2x image in block layout too, past the left scroll edge */
@@ -426,7 +426,7 @@ html.viewing{ overflow:hidden; }
   width:calc(3 * (min(100vw, var(--maxw)) - 2 * var(--m) - (var(--cols) - 1) * var(--gutter)) / var(--cols) + 2 * var(--gutter));
   text-align:right; text-wrap:balance; }
 .mnote > span{ display:inline-block; }
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   /* above the figure, but out of the figbox's flow so the targets' % still measure the screen alone (one line, 2-8 words) */
   .figbox.mk-layer:has(> .mnote){ margin-top:calc(var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); }
   .mnote{ top:auto; bottom:calc(100% + var(--s6)); left:0; right:0; translate:none; width:auto; padding-right:var(--s7); text-align:left; }
@@ -437,7 +437,7 @@ html.viewing{ overflow:hidden; }
 .hlist{ display:grid; grid-template-columns:repeat(3, max-content); column-gap:var(--s7); row-gap:var(--s2); align-items:baseline; }
 .hlist .why{ grid-column:1 / span 2; grid-row:2; justify-self:center; }
 .hlist .chose{ grid-column:3; grid-row:1; }
-@media (max-width:47.9375em){ .hlist{ column-gap:var(--s5); margin-bottom:var(--s6); } }
+@media (max-width:47.99em){ .hlist{ column-gap:var(--s5); margin-bottom:var(--s6); } }
 
 /* ---- the whiteboard moment: asks from product, design and eng resolve into one answer ---- */
 .wb{ position:relative; }
@@ -459,7 +459,7 @@ html.viewing{ overflow:hidden; }
 .wb .answer .mk{ white-space:nowrap; }
 .wb .answer .anchors{ position:relative; display:inline-block; }
 .wb .answer .anc{ position:absolute; top:-6px; width:1px; height:1px; }
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   .wb .ask:nth-child(n){ grid-column:1 / -1; justify-self:start; margin-top:var(--s5); }
   .wb .ask:nth-child(2){ justify-self:center; } .wb .ask:nth-child(3){ justify-self:end; }
   .wb .answer{ margin-top:var(--s9); }
@@ -477,7 +477,7 @@ html.viewing{ overflow:hidden; }
 .field .foot{ grid-column:1 / -1; margin-top:var(--s10); display:flex; flex-wrap:wrap; gap:0 var(--s6); }
 .field .foot a{ color:inherit; min-height:44px; display:inline-flex; align-items:center; }
 .field :focus-visible{ outline-color:var(--spec-on); }
-@media (max-width:47.9375em){ .field .mail{ text-decoration-thickness:2px; } .field .inner-pad{ padding-top:var(--s10); } .field .foot{ margin-top:var(--s9); } }
+@media (max-width:47.99em){ .field .mail{ text-decoration-thickness:2px; } .field .inner-pad{ padding-top:var(--s10); } .field .foot{ margin-top:var(--s9); } }
 
 /* reduced motion: every sequence shows its end state */
 @media (prefers-reduced-motion:reduce){
@@ -516,7 +516,7 @@ main{ overflow-x:clip; }
 @media (hover:hover){ .snav .links a:hover, .snav .langto:hover{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.3em; } }
 .snav .action{ min-height:44px; padding:0 18px; }
 .snav .acts{ gap:var(--s5); }
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   .snav{ column-gap:var(--s4); padding-top:var(--s2); }
   .snav .links{ order:3; flex-basis:100%; gap:var(--s5); }
   .snav .acts{ gap:var(--s4); }
@@ -535,32 +535,32 @@ main{ overflow-x:clip; }
 /* the case study's product film sits under the lead, beside the glance card, so the product is in the first screen */
 .page-head > .fig.headfig{ grid-column:1 / span 8; grid-row:3; margin-top:var(--s5); }
 .page-head:has(> .headfig) .glance{ grid-row:2 / span 2; align-self:start; margin-top:var(--s2); }
-@media (max-width:63.9375em){ .page-head .lead{ grid-column:4 / span 6; } }
-@media (max-width:47.9375em){
+@media (max-width:63.99em){ .page-head .lead{ grid-column:4 / span 6; } }
+@media (max-width:47.99em){
   .page-head{ padding-top:var(--gap-hero); row-gap:var(--s6); }
   .page-head .lead{ grid-column:1 / -1; font-size:var(--fs-body); line-height:var(--lh-body); }
   .page-head .lead p:lang(ko){ line-height:1.7; }   /* beats the Korean heading-size rule (1.4) in ds.css */
   .page-head > .fig{ margin-top:var(--s5); }
 }
 /* below 1024 the card has its own row (v2-bridge.css): the film comes before it, so the product is on the first screen */
-@media (max-width:63.9375em){
+@media (max-width:63.99em){
   .page-head > .fig.headfig{ grid-column:4 / -1; grid-row:auto; }
   .page-head:has(> .headfig) .glance{ grid-row:auto; order:1; }
 }
-@media (max-width:47.9375em){ .page-head > .fig.headfig{ grid-column:1 / -1; } }
+@media (max-width:47.99em){ .page-head > .fig.headfig{ grid-column:1 / -1; } }
 
 /* ---- sections: 224 apart on desktop, 112 on phones; blocks 128 / 80; groups 64 / 48; inside a group 24 / 16 ---- */
 .sec{ margin-top:var(--gap-section); }
 .sec-head{ align-items:baseline; }
 .sec-head .dek{ grid-column:4 / -1; max-width:var(--measure); color:var(--muted); }
-@media (max-width:47.9375em){ .sec-head .dek{ grid-column:1 / -1; margin-top:var(--s3); } }
+@media (max-width:47.99em){ .sec-head .dek{ grid-column:1 / -1; margin-top:var(--s3); } }
 .sec > .sec-head + *{ margin-top:var(--gap-group); }
 .block{ margin-top:var(--gap-block); row-gap:var(--gap-in); }
 .block > .col-head p{ margin-top:var(--s2); }
 .block .col-body > * + *{ margin-top:var(--gap-in); }
 .block .col-body > .t-h2-plain + p{ margin-top:var(--s6); }
 .block .col-body > p + .links{ margin-top:var(--s6); }
-@media (max-width:47.9375em){ .sec-head h2 + .dek{ margin-top:var(--s4); } }
+@media (max-width:47.99em){ .sec-head h2 + .dek{ margin-top:var(--s4); } }
 .more{ margin-top:var(--gap-group); }
 
 /* ---- the whiteboard on the site: asks hang on the three text edges (columns 1, 4, 9) ---- */
@@ -570,7 +570,7 @@ main{ overflow-x:clip; }
 .wb .ask .t-pen{ display:inline-block; }
 .wbcap{ margin-top:var(--gap-group); }
 .wb .answer{ line-height:1.12; }   /* room for the decision circle between the answer's two lines */
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   .wb .ask:nth-child(n){ grid-column:1 / -1; justify-self:start; margin-top:var(--s5); }
   .wb .ask:nth-child(2){ padding-left:var(--s7); } .wb .ask:nth-child(3){ padding-left:var(--s4); }
   .wb > svg.arrows{ display:none; }
@@ -583,14 +583,14 @@ main{ overflow-x:clip; }
 .figrow > .fnote{ grid-column:9 / span 4; justify-self:start; margin-top:var(--s10); }
 .figbox{ position:relative; }
 .figbox .target{ position:absolute; pointer-events:none; }
-@media (max-width:47.9375em){ .figrow > .fig, .figrow > .fnote{ grid-column:1 / -1; } .figrow > .fnote{ grid-row:1; margin:0 0 var(--s6); justify-self:end; } }
+@media (max-width:47.99em){ .figrow > .fig, .figrow > .fnote{ grid-column:1 / -1; } .figrow > .fnote{ grid-row:1; margin:0 0 var(--s6); justify-self:end; } }
 
 /* ---- a short list of places (About) ---- */
 .cv > li{ display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); column-gap:var(--gutter); align-items:baseline; }
 .cv > li + li{ margin-top:var(--s5); }
 .cv .org{ grid-column:1 / span 5; font-weight:var(--sans-w-strong); }
 .cv .what{ grid-column:6 / span 4; color:var(--muted); }
-@media (max-width:63.9375em){ .cv > li{ grid-template-columns:1fr; } .cv .org, .cv .what{ grid-column:1; } }
+@media (max-width:63.99em){ .cv > li{ grid-template-columns:1fr; } .cv .org, .cv .what{ grid-column:1; } }
 
 /* ---- To write: a slot for copy Sean hasn't written yet. Never filled with invented text. ---- */
 .towrite{ border:1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); border-radius:var(--r-figure); padding:var(--s6); max-width:var(--measure); }
@@ -602,7 +602,7 @@ main{ overflow-x:clip; }
 .site-foot .foot{ align-items:center; }
 .site-foot .tonight{ display:inline-flex; align-items:center; gap:var(--s2); min-height:44px; }
 .site-foot .built{ margin-left:auto; display:inline-flex; align-items:center; min-height:44px; }
-@media (max-width:47.9375em){ .site-foot .built{ margin-left:0; flex-basis:100%; } }
+@media (max-width:47.99em){ .site-foot .built{ margin-left:0; flex-basis:100%; } }
 
 /* a lead set at heading size keeps a shorter measure (about 45-50 characters) */
 .t-h2-plain.measure, .sec-head .dek.t-h2-plain{ max-width:24em; color:var(--ink); }
@@ -638,8 +638,8 @@ sup.fnref a{ display:inline-block; min-width:24px; min-height:24px; text-align:c
 .glance .g-list{ margin-top:var(--s6); display:grid; gap:var(--s4); }
 .glance dt{ font-weight:var(--sans-w-strong); }
 .glance dd{ margin:0; color:var(--muted); }
-@media (max-width:63.9375em){ .page-head .glance{ grid-column:7 / span 6; } }
-@media (max-width:47.9375em){ .page-head .glance{ grid-column:1 / -1; grid-row:auto; margin-top:var(--s4); } }
+@media (max-width:63.99em){ .page-head .glance{ grid-column:7 / span 6; } }
+@media (max-width:47.99em){ .page-head .glance{ grid-column:1 / -1; grid-row:auto; margin-top:var(--s4); } }
 
 /* the pipeline: six statuses; the outlined ones move by themselves */
 .fig.flow ol{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--s2); }
@@ -648,7 +648,7 @@ sup.fnref a{ display:inline-block; min-width:24px; min-height:24px; text-align:c
 .fig.flow li small{ display:block; margin-top:var(--s2); font-weight:var(--sans-w); color:var(--muted); font-size:var(--fs-small); }
 .fig.flow .loop{ margin-top:var(--s4); font-size:var(--fs-small); color:var(--muted); }
 .fig.flow figcaption{ margin-top:var(--s4); }
-@media (max-width:47.9375em){ .fig.flow ol{ grid-template-columns:1fr 1fr; } }
+@media (max-width:47.99em){ .fig.flow ol{ grid-template-columns:1fr 1fr; } }
 
 /* one loop: four calls are mine (filled), the rest is the agent's */
 .fig.lanes .key{ display:flex; gap:var(--s6); font-size:var(--fs-small); margin-bottom:var(--s4); }
@@ -659,7 +659,7 @@ sup.fnref a{ display:inline-block; min-width:24px; min-height:24px; text-align:c
 .fig.lanes li.me{ grid-column:1; background:var(--ink); color:var(--ground); border-color:var(--ink); }
 .fig.lanes li.ag{ grid-column:2; }
 .fig.lanes figcaption{ margin-top:var(--s4); }
-@media (max-width:47.9375em){ .fig.lanes ol{ column-gap:var(--s4); } }
+@media (max-width:47.99em){ .fig.lanes ol{ column-gap:var(--s4); } }
 
 /* things I typed to the agent, and what each became */
 .fig.rules ol{ display:grid; }
@@ -669,12 +669,12 @@ sup.fnref a{ display:inline-block; min-width:24px; min-height:24px; text-align:c
 .fig.rules q{ quotes:"“" "”"; }
 .fig.rules li span{ font-weight:var(--sans-w-strong); }
 .fig.rules figcaption{ margin-top:var(--s4); }
-@media (max-width:47.9375em){ .fig.rules li{ grid-template-columns:1fr; row-gap:var(--s2); } }
+@media (max-width:47.99em){ .fig.rules li{ grid-template-columns:1fr; row-gap:var(--s2); } }
 
 /* before and after */
 .fig.ba{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); column-gap:var(--gutter); row-gap:var(--s4); align-items:start; }
 .fig.ba figcaption{ grid-column:1 / -1; }
-@media (max-width:47.9375em){ .fig.ba{ grid-template-columns:1fr; } }
+@media (max-width:47.99em){ .fig.ba{ grid-template-columns:1fr; } }
 
 /* the double diamond */
 .fig.dd svg{ width:100%; max-width:520px; height:auto; display:block; }
@@ -685,7 +685,7 @@ sup.fnref a{ display:inline-block; min-width:24px; min-height:24px; text-align:c
 .fig.dd li{ font-weight:var(--sans-w-strong); font-size:var(--fs-small); }
 .fig.dd li small{ font-size:var(--fs-small); display:block; margin-top:var(--s1); font-weight:var(--sans-w); color:var(--muted); }
 .fig.dd figcaption{ margin-top:var(--s5); }
-@media (max-width:47.9375em){ .fig.dd ol{ grid-template-columns:1fr 1fr; row-gap:var(--s4); } }
+@media (max-width:47.99em){ .fig.dd ol{ grid-template-columns:1fr 1fr; row-gap:var(--s4); } }
 
 /* writing index rows get a meta line */
 .rows .row .me{ display:block; margin-top:var(--s3); color:var(--muted); font-size:var(--fs-small); line-height:var(--lh-small); letter-spacing:0; font-weight:var(--sans-w); }
@@ -694,7 +694,7 @@ sup.fnref a{ display:inline-block; min-width:24px; min-height:24px; text-align:c
 /* two real screens side by side (Baze: four requests vs one) */
 .fig.two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--gutter); row-gap:var(--gap-in); align-items:start; }
 .fig.two figcaption{ grid-column:1 / -1; margin-top:0; }
-@media (max-width:47.9375em){ .fig.two{ grid-template-columns:1fr; } }
+@media (max-width:47.99em){ .fig.two{ grid-template-columns:1fr; } }
 .glance a.link{ display:inline-flex; align-items:center; min-height:44px; color:var(--ink); }   /* blue on the tinted card is 4.26:1 */
 .glance dd a.link{ margin-block:-12px; }   /* the case study's one link: its tap area doesn't push its row apart */
 @media (pointer:coarse){

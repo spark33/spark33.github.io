@@ -75,7 +75,7 @@ function fitArrow(note: El) {
   if (!a.width || !b.width) { g.style.display = 'none'; return; }
   g.style.display = '';
   const side = (rc: DOMRect, sd: string, gap: number) => ({ left: [rc.left - gap, rc.top + rc.height / 2], right: [rc.right + gap, rc.top + rc.height / 2], top: [rc.left + rc.width / 2, rc.top - gap], bottom: [rc.left + rc.width / 2, rc.bottom + gap] } as Record<string, number[]>)[sd];
-  const ph = matchMedia('(max-width:47.9375em)').matches;
+  const ph = matchMedia('(max-width:47.99em)').matches;
   const [x0, y0] = side(a, (ph && note.dataset.fromPhone) || note.dataset.from || 'left', 8), [x1, y1t] = side(b, (ph && note.dataset.atPhone) || note.dataset.at || 'right', 10);
   // a note above its figure (phones; an essay's lead picture at every width, data-frame): the arrow stops on the frame's top
   // edge over the target instead of crossing the picture

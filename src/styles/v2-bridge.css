@@ -83,12 +83,12 @@ header.wrap{ position:relative; z-index:2; }
 .essay-head .glance .g-links{ margin-top:var(--s5); display:flex; flex-wrap:wrap; column-gap:var(--s5); }
 .glance dd a{ color:var(--link); }
 /* below 1024 the prototype puts the card on columns 7-12 beside a lead on 4-9; it gets its own row instead */
-@media (max-width:63.9375em){ .page-head .glance{ grid-column:4 / -1; grid-row:auto; align-self:start; max-width:40em; } }
+@media (max-width:63.99em){ .page-head .glance{ grid-column:4 / -1; grid-row:auto; align-self:start; max-width:40em; } }
 /* the case study's facts are two or three words each: two columns there, not a list down the edge of an empty card (a piece's facts are sentences and keep the width) */
-@media (min-width:48em) and (max-width:63.9375em){ .case .glance .g-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:var(--gutter); } }
+@media (min-width:48em) and (max-width:63.99em){ .case .glance .g-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:var(--gutter); } }
 /* tablets: with the card on its own row nothing sits beside the lead, so the lead takes all of the body columns */
-@media (min-width:48em) and (max-width:63.9375em){ .page-head .lead{ grid-column:4 / -1; } }
-@media (max-width:47.9375em){ .page-head .glance{ grid-column:1 / -1; } }
+@media (min-width:48em) and (max-width:63.99em){ .page-head .lead{ grid-column:4 / -1; } }
+@media (max-width:47.99em){ .page-head .glance{ grid-column:1 / -1; } }
 
 .pspec{ margin-top:var(--gap-block); }
 .pspec > .wide{ grid-column:4 / -1; width:auto; margin:0; }
@@ -97,7 +97,7 @@ header.wrap{ position:relative; z-index:2; }
 /* sola's day, to scale (AgentDay.astro). --at is a time in % of the day, --n the message's place in the row. Wide: a line runs from each
    message's moment down to its column. Narrow: the columns become a list in the same order, and the lines go */
 .sday{ container-type:inline-size; --band:var(--s8); }
-.sday .hours{ position:relative; height:var(--s5); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
+.sday .hours{ position:relative; height:1.5rem; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
 .sday .hours span{ position:absolute; left:calc(var(--at) * 1%); translate:-50% 0; }
 .sday .hours span:first-child{ translate:0 0; }
 .sday .hours span:last-child{ translate:-100% 0; }
@@ -167,7 +167,7 @@ header.wrap{ position:relative; z-index:2; }
   /* the caption's last baseline on the diagram's bottom edge: 6.7px of its 14px (×1.5) line sits under the baseline */
   .prose :is(figure.dd, figure.split, figure.pxs, figure.kept, figure.rules) > figcaption{ left:calc(100% + var(--gutter)); width:calc(var(--margin) - var(--gutter)); bottom:-.476em; }
 }
-@media (max-width:74.9375em){
+@media (max-width:74.99em){
   .pbody > .prose{ --margin:0px; }
   .prose > *{ grid-column:4 / -1; max-width:var(--measure); }
   .prose > :is(figure, p.slot, p:has(> img:only-child), .crrud){ max-width:none; }
@@ -175,11 +175,11 @@ header.wrap{ position:relative; z-index:2; }
   .prose > h2{ grid-column:1 / -1; max-width:none; }
   .prose > h2 + *, .prose > h2:first-child + *{ margin-top:var(--gap-in); }
 }
-@media (min-width:48em) and (max-width:74.9375em){   /* Keep reading, at the foot of a piece, goes above its line as well */
+@media (min-width:48em) and (max-width:74.99em){   /* Keep reading, at the foot of a piece, goes above its line as well */
   .keep .sec-head .col-head{ grid-column:1 / -1; }
   .keep .sec-head .dek{ margin-top:var(--gap-in); }
 }
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   .prose > *, .prose > h2{ grid-column:1 / -1; }
   .pspec > .wide{ grid-column:1 / -1; }
 }
@@ -187,8 +187,8 @@ header.wrap{ position:relative; z-index:2; }
 .pfoot > .pend{ grid-column:4 / span 6; margin:0; padding-top:var(--s5); border-top:1px solid var(--line); color:var(--muted); font-size:var(--fs-body); }
 .pend .acts{ gap:var(--s5); }
 .pend .acts :is(a, .copy){ min-height:44px; display:inline-flex; align-items:center; color:var(--link); text-decoration:underline; text-decoration-color:currentColor; }
-@media (max-width:74.9375em){ .pfoot > .pend{ grid-column:4 / -1; max-width:var(--measure); } }
-@media (max-width:47.9375em){ .pfoot > .pend{ grid-column:1 / -1; } }
+@media (max-width:74.99em){ .pfoot > .pend{ grid-column:4 / -1; max-width:var(--measure); } }
+@media (max-width:47.99em){ .pfoot > .pend{ grid-column:1 / -1; } }
 .endmark{ color:var(--ink); }
 .endmark circle{ fill:none; stroke:currentColor; stroke-width:1.25px; }
 .endmark path{ fill:currentColor; }
@@ -231,9 +231,9 @@ header.wrap{ position:relative; z-index:2; }
 .vplay svg{ width:64px; height:64px; fill:var(--ink); transition:transform var(--dur-feedback) var(--ease-out); }
 .vplay path{ fill:var(--ground); }
 .vplay:active svg{ transform:scale(.97); }
-@media (max-width:47.9375em){ .vplay svg{ width:48px; height:48px; } }   /* the picture is ~195px tall there */
+@media (max-width:47.99em){ .vplay svg{ width:48px; height:48px; } }   /* the picture is ~195px tall there */
 .expand figcaption .link:not(:last-child){ margin-right:var(--s4); }   /* two links after a caption: read the story, try the product */
-@media (max-width:47.9375em){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
+@media (max-width:47.99em){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }   /* global.css loses its own phone rule to a later one */
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--frame); }
 .case .col-body > .argued{ color:var(--muted); }
 .case .mock{ border-radius:var(--r-figure); }
@@ -258,7 +258,7 @@ header.wrap{ position:relative; z-index:2; }
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; }
 .nf h1{ font-size:var(--fs-title); line-height:var(--lh-title); letter-spacing:var(--sans-title-track); font-weight:var(--sans-w-strong); grid-column:1 / -1; text-wrap:balance; }
 .nf p{ grid-column:4 / -1; margin-top:var(--s7); font-size:var(--fs-body); }
-@media (max-width:47.9375em){ .nf p{ grid-column:1 / -1; } }   /* four columns there: column 4 is a sliver at the right edge */
+@media (max-width:47.99em){ .nf p{ grid-column:1 / -1; } }   /* four columns there: column 4 is a sliver at the right edge */
 .nf .link{ display:inline-flex; align-items:center; min-height:44px; }
 
 .cv .did a{ color:var(--link); }
@@ -266,14 +266,14 @@ header.wrap{ position:relative; z-index:2; }
 /* ---- 3g. line breaks: no last line of one word, no year or hyphenated word cut in two ---- */
 .nowrap{ white-space:nowrap; }
 .wb .ask .t-pen{ text-wrap:balance; }
-@media (max-width:47.9375em){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
+@media (max-width:47.99em){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
 
 /* a hand note in the margin: no last line of one word */
 .figrow > .fnote{ text-wrap:balance; }
 /* tablets: a page's title was the size of its section headings there (30/30). 36, and the home's hello 42, keep the order */
 @media (min-width:48em) and (max-width:67.5em){ :root{ --fs-title:max(2.25rem, 3.33vw); --fs-display:max(2.625rem, 4.44vw); } }
 /* tablets: the design ask takes two lines, and a highlighter follows each line instead of filling the box around both */
-@media (min-width:48em) and (max-width:63.9375em){
+@media (min-width:48em) and (max-width:63.99em){
   .wb .tone-design .t-pen{ background:none; padding:0; }
   .wb .tone-design .t-pen > span{ background:var(--iface-chip); padding:0 .15em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 }
@@ -293,7 +293,7 @@ header.wrap{ position:relative; z-index:2; }
 /* a verb sits on its line, which opens for it */
 .model .verbs rect{ fill:var(--ground); }
 .model .verbs text{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); fill:var(--mark-note); text-anchor:middle; }   /* sizes are the drawing's own (model.ts), so its names always fit its boxes; the drawing itself grows with the text around it */
-@media (max-width:47.9375em){ .model .nouns text{ font-size:.94445em; } .model .verbs text{ font-size:.91667em; } }   /* 17 and 22, the phone sizes */
+@media (max-width:47.99em){ .model .nouns text{ font-size:.94445em; } .model .verbs text{ font-size:.91667em; } }   /* 17 and 22, the phone sizes */
 .model .ring{ fill:none; stroke:var(--mark-decision); stroke-width:var(--stroke-circle); stroke-linecap:round; }
 
 /* data-model: the empty cell and the screen that would fill it. The row is the grid's own; the screen is a sketch, so it has the model's ink
@@ -325,11 +325,11 @@ header.wrap{ position:relative; z-index:2; }
 .prose .song-screen li i{ display:block; height:calc(var(--n) * 1px); margin:var(--s1) 0 var(--s2); background:var(--line); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .prose .song-screen .most, .prose .song-screen .most b{ color:var(--ink); font-weight:var(--sans-w-strong); }
 .prose .song-screen .most i{ background:var(--ink); }
-@container (min-width:440px){
-  .prose .song-both{ grid-template-columns:minmax(0, 1fr) minmax(276px, 43%); gap:clamp(var(--s5), 15cqw - var(--s7), var(--s9)); align-items:center; }
+@container (min-width:27.5rem){
+  .prose .song-both{ grid-template-columns:minmax(0, 1fr) minmax(17.25rem, 43%); gap:clamp(var(--s5), 15cqw - var(--s7), var(--s9)); align-items:center; }
   #song-edge{ inset:0; }
 }
-@container (min-width:760px){ .prose .song-screen{ padding:var(--s5); } }
+@container (min-width:47.5rem){ .prose .song-screen{ padding:var(--s5); } }
 @media (forced-colors:active){ .prose .song-screen li i{ background:GrayText; } .prose .song-screen .most i{ background:CanvasText; } }
 
 /* palette: the piece's colors, big enough to judge. One strip with no gaps, the way they meet on a screen; name and hex under each.
@@ -353,7 +353,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose .send i{ width:128px; height:128px; background:var(--a); -webkit-mask:var(--arrow) center / contain no-repeat; mask:var(--arrow) center / contain no-repeat;
   --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4M5 11l7-7 7 7'/%3E%3C/svg%3E"); }
 .prose .send i + i{ width:24px; height:24px; }
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   .prose .paints ul{ grid-auto-flow:row; }
   .prose .paints li{ display:grid; grid-template-columns:minmax(0, 1fr) 8.5em; column-gap:var(--s4); align-content:center; padding:0; }
   .prose .paints li::before{ grid-row:1 / span 2; height:72px; margin:0; }
@@ -441,8 +441,8 @@ header.wrap{ position:relative; z-index:2; }
 .prose .drained img + img{ margin-top:var(--s2); }   /* palette: the same crop in color, then in gray */
 .prose .refs p{ margin:var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); text-wrap:pretty; }
 .prose .refs p b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
-@media (max-width:47.9375em){ .prose .refs ul{ grid-template-columns:minmax(0, 1fr); } }
-@media (max-width:63.9375em){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
+@media (max-width:47.99em){ .prose .refs ul{ grid-template-columns:minmax(0, 1fr); } }
+@media (max-width:63.99em){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
 
 /* redesign-skill: the day it was built, to scale. --a and --b are where a stretch starts and ends, in % of 10:52 to 18:25. Wide: the day
    runs across and each label starts at its stretch (the last one ends at the day's end). Narrow: it runs down, labels to the right */
@@ -475,7 +475,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose pre .cp{ position:relative; right:auto; top:auto; min-width:3.6em; text-align:right; }   /* room for "Copied", so the command doesn't rewrap */
 .prose pre .cp::after{ content:""; position:absolute; inset:50% 0 auto; height:44px; translate:0 -50%; }
 /* phones and tablets: Copy goes under the command, which then fits without breaking "--skill" in two */
-@media (max-width:63.9375em){ .prose pre{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s3); } .prose pre .cp{ justify-self:start; text-align:left; } }
+@media (max-width:63.99em){ .prose pre{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s3); } .prose pre .cp{ justify-self:start; text-align:left; } }
 /* the 104px header band is 21px tall at 1:5: its label sits inside it, above the line */
 .prose .px i span{ line-height:var(--lh-solid); }
 /* the CRRUD table scrolls in its own box (keyboard too), its caption stays put, and an edge shade says there is more that way.
@@ -486,16 +486,16 @@ header.wrap{ position:relative; z-index:2; }
   linear-gradient(to right, color-mix(in srgb, var(--ink) 16%, transparent), transparent) left / 12px 100% no-repeat scroll,
   linear-gradient(to left, color-mix(in srgb, var(--ink) 16%, transparent), transparent) right / 12px 100% no-repeat scroll; }
 /* the statuses: three to a row on a tablet, two on a phone like the lanes, an arrow only between neighbours */
-@media (min-width:48em) and (max-width:74.9375em){
+@media (min-width:48em) and (max-width:74.99em){
   .prose .flow ol{ display:grid; grid-template-columns:repeat(3, 1fr); }
   .prose .flow li:nth-child(3n)::after{ content:none; }
 }
-@media (max-width:47.9375em){
+@media (max-width:47.99em){
   .prose .flow ol{ display:grid; grid-template-columns:1fr 1fr; }
   .prose .flow li:nth-child(even)::after{ content:none; }
 }
 .prose .rules time{ white-space:nowrap; }
-@media (min-width:40.0625em){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
+@media (min-width:40.01em){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
 
 /* ---- 3h. the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
    viewer's own backdrop and picture wait until it lands ---- */

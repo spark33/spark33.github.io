@@ -126,7 +126,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
    the facts line on the dek's first baseline, a note on its reference line's baseline, a diagram's caption with its last
    baseline on the diagram's bottom edge. A figure that spans text and margin has its caption under it, on the text edge. */
 [data-page=post] main{--margin:0px}
-@media (min-width:56.3125em){
+@media (min-width:56.26em){
   [data-page=post]{--avail:calc(100vw - var(--gut) - var(--rail))}
   [data-page=post] main{max-width:none;padding-right:0}
   [data-page=post] :is(.post,.more){--blk:calc(640px + var(--margin));margin-left:max(0px,(var(--avail) - var(--blk)) / 2)}
@@ -223,7 +223,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .prose .lanes li::before{position:static;display:block;font-size:var(--t-xs);color:var(--faint);margin-bottom:var(--s-4)}
 .prose .lanes li:nth-child(2){grid-column:2}.prose .lanes li:nth-child(3){grid-column:3}.prose .lanes li:nth-child(4){grid-column:4}.prose .lanes li:nth-child(5){grid-column:5}
 .prose .lanes li:nth-child(6){grid-column:6}.prose .lanes li:nth-child(7){grid-column:7}.prose .lanes li:nth-child(8){grid-column:8}
-@media (max-width:74.9375em){
+@media (max-width:74.99em){
   .prose .lanes ol{display:flex;flex-direction:column;gap:var(--s-8)}
   .prose .lanes li{width:62%}.prose .lanes li.ag{align-self:flex-end}
   .prose .lanes li::before{display:inline;margin:0 var(--s-8) 0 0}
@@ -301,7 +301,7 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .pend .acts{display:flex;gap:var(--s-20);font-size:var(--t-sm)}
 .pend .acts a,.pend .acts .copy{color:var(--soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em}
 .more{margin-top:var(--s-120)}
-@media (max-width:74.9375em){
+@media (max-width:74.99em){
   .post{--margin:0px}
   .snref{cursor:pointer}.snref sup{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.15em}
   .sn{display:none;float:none;width:auto;margin:.5em 0 .7em;padding-left:var(--s-12);border-left:1px solid var(--rule)}

@@ -6,7 +6,7 @@
    The strip moves by `translate` on the track; the slide itself is the move token (T.move, EASE in site.ts). */
 .filmstrip{container-type:inline-size;--fgap:var(--s-24);--iw:min(100cqw,clamp(440px,34vw,620px) * 1.5)}
 .fview{width:calc(100vw - var(--sb,0px) - var(--gut) - var(--rail));overflow:hidden;touch-action:pan-y}
-@media (min-width:56.3125em){body:has(.filmstrip){overflow-x:clip}} /* until the script has measured the scrollbar */
+@media (min-width:56.26em){body:has(.filmstrip){overflow-x:clip}} /* until the script has measured the scrollbar */
 .ftrack{list-style:none;display:flex;gap:var(--fgap);width:max-content}
 .fi{width:var(--iw);flex-shrink:0}
 .fs{display:block;position:relative;border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;background:var(--bg);filter:var(--vid);-webkit-user-drag:none;user-select:none}

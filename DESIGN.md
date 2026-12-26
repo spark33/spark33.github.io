@@ -104,9 +104,10 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run
 - **The parts inside a piece** (the prose and its figures, the demos, the Baze mock) were built on an earlier set of names. `src/styles/v2-bridge.css` points
   those at the design system (`--t-*` for type, `--fg`, `--soft`, `--rule` and `--acc` for color), so nothing has two values. Their spacing
   (`--s-4` to `--s-160`) and motion (`--t-press`, `--t-move`, `--t-reveal`) are at the top of `src/styles/global.css`.
-- **Type follows the reader** (2026-12-26). Sizes are in rem and page widths in em (container widths in rem), and `html` has no font size, so a browser set to larger text gets larger type on every page,
-  in the layout for that much room, as zooming in would. At the usual 16px nothing differs from px. Spacing, lines and pictures stay in px; a box that holds text gets its height in rem.
-  A drawing's own text is sized in the drawing's units, and the drawing grows. `tests/e2e.mjs`, "textsize", reads every page at 150% and 200%, and at 125% on a phone.
+- **Type follows the reader** (2026-12-26). Type sizes and the page's widest width are in rem, breakpoints in em (container queries in rem), and `html` has no font size,
+  so a browser set to larger text gets larger type on every page, in the layout for that much room. At the usual 16px it all comes to the same px as before.
+  Spacing, lines and pictures stay in px; a height that has to hold text is in rem. A drawing's own text is sized in the drawing's units, and the drawing grows.
+  Paired breakpoints end on .99em, so no window falls between them. `tests/e2e.mjs`, "textsize", reads every page outside `/lab/` at 150% and 200%, and at 125% on a phone.
 - Allowed raw values: em (sup, code and list markers scale with their text), 0, 1–3px optical nudges in spacing, pt in print. A new size or step
   means adding a token first, never a one-off.
 

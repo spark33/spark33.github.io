@@ -24,9 +24,12 @@ for (const [prop, val] of decls) {
   if (prop === 'border-radius' && !/^(var\(--r-\w+\)|50%|0)( (var\(--r-\w+\)|50%|0))*$/.test(val)) bad.push(`${prop}:${val}`);
 }
 // type follows the text size set in the reader's browser (2026-12-26): sizes in rem, page widths in em, and nothing resets what a rem is
-const all = readdirSync('src/styles').filter((f) => f.endsWith('.css')).map((f) => strip(readFileSync(join('src/styles', f), 'utf8'))).join('\n') + strip(readFileSync('src/pages/under-construction.astro', 'utf8'));
-for (const m of all.matchAll(/--fs-[\w-]+\s*:\s*[^;}]*\dpx[^;}]*|@(?:media|container)[^{]*width:\s*[\d.]+px[^{]*/g)) bad.push(`px, not rem or em: ${m[0].trim()}`);
-for (const m of all.matchAll(/(?:^|[},\s])(?:html|:root)(?:[:[][^{,]*)?\{[^}]*[;{\s]font(?:-size)?\s*:[^;}]+/g)) bad.push(`a font size on html changes every rem: ${m[0].trim().slice(0, 80)}`);
+const page = strip(readFileSync('src/pages/under-construction.astro', 'utf8')), all = readdirSync('src/styles').filter((f) => f.endsWith('.css')).map((f) => strip(readFileSync(join('src/styles', f), 'utf8'))).join('\n') + page;
+for (const m of all.matchAll(/--(?:fs-[\w-]+|maxw)\s*:\s*[^;}]*\dpx[^;}]*/g)) bad.push(`px, not rem: ${m[0].trim()}`);
+for (const m of page.matchAll(/font(?:-size)?\s*:\s*[^;}]*\dpx[^;}]*/g)) bad.push(`under-construction, px, not rem: ${m[0].trim()}`);
+for (const m of all.matchAll(/(?:^|[},;\s])(?:html|:root)(?:[.:[][^{},\s]*)?\s*(?:,[^{}]*)?\{[^{}]*?(?<![-\w])font(?:-size)?\s*:[^;}]+/g)) bad.push(`a font size on html changes every rem: ${m[0].trim().slice(0, 80)}`);
+const every = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? every(join(d, f)) : [join(d, f)]));
+for (const f of every('src').filter((f) => /\.(css|astro|ts)$/.test(f))) for (const m of readFileSync(f, 'utf8').matchAll(/(?:@(?:media|container)[^{]*|(?:matchMedia\(|media=)[^)]*)width\s*[:<>=]+\s*[\d.]+px/g)) bad.push(`${f}: a page width in px, not em: ${m[0].slice(0, 80)}`);
 // inline styles in templates may not set type or spacing either
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 for (const f of walk('src').filter((f) => /\.(astro|ts|md)$/.test(f) && !/under-construction/.test(f)))

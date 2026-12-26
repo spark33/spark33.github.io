@@ -1521,9 +1521,10 @@ if (run('textsize')) { phase = 'textsize';
       const g = document.createRange(), s = parseFloat(c.fontSize) * .35; g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.width > 2) { const y = (q.top + q.bottom) / 2; R.push([q.left, y - s, q.right, y + s, n]); } }
     for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) { const [a, b] = [R[i], R[j]]; if (a[4] !== b[4] && Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 3 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 3) out.push(`${a[4].data.trim().slice(0, 20)} × ${b[4].data.trim().slice(0, 20)}`); }
     for (const s of document.querySelectorAll('.model svg')) { const r = [...s.querySelectorAll('.nouns rect')]; [...s.querySelectorAll('.nouns text')].forEach((t, i) => { const a = t.getBoundingClientRect(), b = r[i].getBoundingClientRect(); if (a.width && (a.left < b.left + 2 || a.right > b.right - 2)) out.push(t.textContent + ' fills its box'); }); }
+    const band = document.querySelector('.sday ol'); if (band) for (const h of document.querySelectorAll('.sday .hours span')) { const q = h.getBoundingClientRect(), s = parseFloat(getComputedStyle(h).fontSize) * .35; if ((q.top + q.bottom) / 2 + s > band.getBoundingClientRect().top) out.push(h.textContent + ' under the bar'); }
     return [...new Set(out)].slice(0, 5); };
   const at = async (p, path) => { await p.goto(B + path + '?still=1', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await sleep(150); };
-  await Promise.all([[24, 1440, 900, false], [32, 1440, 900, false], [20, 390, 844, true]].map(async ([size, w, h, mobile]) => {
+  await Promise.all([[24, 1920, 1080, false], [24, 1440, 900, false], [32, 1440, 900, false], [20, 390, 844, true]].map(async ([size, w, h, mobile]) => {
     const big = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none', `--blink-settings=defaultFontSize=${size}`], headless: 'new' }), k = size / 16;
     const p = await mk({ w, h, mobile, ctx: big }), q = await mk({ w: Math.round(w / k), h: Math.round(h / k), mobile });
     for (const path of all) { await at(p, path); await at(q, path);
