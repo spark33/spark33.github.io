@@ -171,7 +171,7 @@ function openViewer(a: HTMLAnchorElement) {
   const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
   const note = a.closest('figure')?.querySelector('.sw-note:not([hidden])')?.textContent || ''; // its words are translated: say so here too
   viewer.querySelector('.vcap')!.textContent = note + words;
-  viewer.setAttribute('aria-label', words || src.alt); // named by its caption: the picture says its own alt
+  viewer.setAttribute('aria-label', words ? note + words : src.alt); // named by its caption: the picture says its own alt
   from = a; root.classList.add('viewing');
   viewer.showModal();
   viewer.scrollTop = 0; viewer.querySelector('.vscroll')!.scrollLeft = crop ? crop[0] * img.getBoundingClientRect().width : 0; // phones: start at the left edge, or where the figure's part is, and pan

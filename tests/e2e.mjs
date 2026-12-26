@@ -1407,7 +1407,8 @@ if (run('english')) { phase = 'english';
 
 // ── Korean captures in English (2026-12-26): one switch under each, all of them together, only the words change, nothing moves
 if (run('swap')) { phase = 'swap';
-  const fs = await import('node:fs'), spec = JSON.parse(fs.readFileSync('../site/scripts/translate-shots.json', 'utf8'));
+  const fs = await import('node:fs'), crypto = await import('node:crypto'), of = (f) => JSON.parse(fs.readFileSync('../site/scripts/' + f, 'utf8')), spec = of('translate-shots.json'), lock = of('translate-shots.lock.json');
+  const sha = (x) => crypto.createHash('sha256').update(x).digest('hex').slice(0, 16);
   const state = (p) => p.evaluate(async () => { const o = [];
     for (const s of document.querySelectorAll('.swap')) { const f = s.closest('figure'), a = f.querySelector('a.zoom'), i = a.querySelector('img'), c = a.querySelector('source'); i.loading = 'eager'; await new Promise((r) => setTimeout(r, 60)); await i.decode();
       const l = s.querySelector('a'), n = s.querySelector('.sw-note');
@@ -1429,13 +1430,17 @@ if (run('swap')) { phase = 'swap';
   }
   const p = await mk({ w: 1440, h: 900 });
   await p.goto(B + '/ko/writing/the-sheet/', { waitUntil: 'load' }); ok('swap: the Korean page has none', await p.evaluate(() => !document.querySelector('.swap')));
-  for (const [name, s] of Object.entries(spec)) { // outside the listed boxes the two files are the same picture
+  for (const [name, s] of Object.entries(spec)) { // the files were drawn from these words; outside the listed boxes the two are the same picture, inside each they differ
+    const en = '../site/public/' + s.file.replace(/\.\w+$/, '-en'), l = lock[name], is = [l.words === sha(JSON.stringify(s)), l.all === sha(fs.readFileSync(en + '.webp')), !s.phone || l.phone === sha(fs.readFileSync(en + '-phone.webp'))];
+    ok(`swap ${name}: the English files are as new as their words (node scripts/translate-shots.mjs)`, is.every(Boolean), is.join());
     const r = await p.evaluate(async (file, boxes) => { const load = async (u) => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
       const a = await load('/' + file), b = await load('/' + file.replace(/\.\w+$/, '-en.webp')), W = a.width, H = a.height, inBox = new Uint8Array(W * H);
       for (const q of boxes) { const [x, y, w, h] = q[0] === 'tag' ? q.slice(1) : q; for (let j = Math.max(0, y - 2); j < Math.min(H, y + h + 2); j++) inBox.fill(1, j * W + Math.max(0, x - 2), j * W + Math.min(W, x + w + 2)); }
+      const far = (k) => Math.abs(a.data[k * 4] - b.data[k * 4]) + Math.abs(a.data[k * 4 + 1] - b.data[k * 4 + 1]) + Math.abs(a.data[k * 4 + 2] - b.data[k * 4 + 2]) > 60;
+      const kept = b.width !== W ? ['size'] : boxes.map((q) => (q[0] === 'tag' ? q.slice(1) : q)).filter(([x, y, w, h]) => { let n = 0; for (let j = y; j < Math.min(H, y + h); j++) for (let i = x; i < Math.min(W, x + w); i++) if (far(j * W + i)) n++; return n < 12; }).map((q) => q[4]);
       let off = 0; if (b.width === W && b.height === H) for (let k = 0; k < W * H; k++) if (!inBox[k] && Math.abs(a.data[k * 4] - b.data[k * 4]) + Math.abs(a.data[k * 4 + 1] - b.data[k * 4 + 1]) + Math.abs(a.data[k * 4 + 2] - b.data[k * 4 + 2]) > 150) off++;
-      return { same: b.width === W && b.height === H, off }; }, s.file, s.boxes);
-    ok(`swap ${name}: outside the translated words the picture is the original`, r.same && r.off < 60, JSON.stringify(r)); }
+      return { same: b.width === W && b.height === H, off, kept }; }, s.file, s.boxes);
+    ok(`swap ${name}: outside the translated words the picture is the original, and every box is translated`, r.same && r.off < 60 && !r.kept.length, JSON.stringify(r)); }
   await p.close();
 }
 

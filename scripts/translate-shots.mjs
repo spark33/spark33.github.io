@@ -1,16 +1,20 @@
-// The English version of a Korean screen in a piece: the same capture with the words on it translated, for readers who press "Show the screens
-// in English" (src/lib/figures.ts, data-en). Run `node scripts/translate-shots.mjs [name…]` after changing translate-shots.json; it writes
-// <file>-en.webp, and <file>-en-phone.webp when the capture has a phone cut. Needs puppeteer-core and Chrome.
+// The English version of a Korean screen in a piece: the same capture with the words on it translated, for readers who press "Show in
+// English" (src/lib/figures.ts, data-en). Run `node scripts/translate-shots.mjs [name…]` after changing translate-shots.json; it writes
+// <file>-en.webp, and <file>-en-phone.webp when the capture has a phone cut, and notes in translate-shots.lock.json which words each file was
+// drawn from, so the tests catch a picture that is older than its words. Needs puppeteer-core and Chrome.
 // Only words change: each box is filled with the color already behind it, and the translation is set in the color the Korean had. Nothing is
 // moved, added or unblurred. A box is [x, y, width, height, words, options] in the capture's px; ["tag", …] is a task's small release tag.
 // Options: s size, b weight, a align, clip "top" for a line the capture itself cuts, g the ground when it can't be read off the box. The run fails when words don't fit their box.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 const pub = path.join(import.meta.dirname, '../public/'), all = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'translate-shots.json'), 'utf8'));
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(all);
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'] });
 let bad = 0;
+const lockFile = path.join(import.meta.dirname, 'translate-shots.lock.json'), lock = fs.existsSync(lockFile) ? JSON.parse(fs.readFileSync(lockFile, 'utf8')) : {};
+const sha = (x) => crypto.createHash('sha256').update(x).digest('hex').slice(0, 16);
 for (const name of names) {
   const shot = all[name], file = pub + shot.file, page = await browser.newPage();
   await page.setContent(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -46,8 +50,10 @@ for (const name of names) {
   }, `data:image/jpeg;base64,${fs.readFileSync(file).toString('base64')}`, shot);
   const stem = file.replace(/\.\w+$/, '-en');
   fs.writeFileSync(stem + '.webp', Buffer.from(res.all, 'base64')); if (res.phone) fs.writeFileSync(stem + '-phone.webp', Buffer.from(res.phone, 'base64'));
+  lock[name] = { words: sha(JSON.stringify(shot)), all: sha(Buffer.from(res.all, 'base64')), ...(res.phone && { phone: sha(Buffer.from(res.phone, 'base64')) }) };
   if (res.fails.length) { bad += res.fails.length; console.log(name, 'does not fit:', res.fails.join(' | ')); } else console.log(name, 'ok');
   await page.close();
 }
+fs.writeFileSync(lockFile, JSON.stringify(lock, null, 1) + '\n');
 await browser.close();
 process.exit(bad ? 1 : 0);
