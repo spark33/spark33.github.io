@@ -92,6 +92,27 @@ header.wrap{ position:relative; z-index:2; }
 
 .pspec{ margin-top:var(--gap-block); }
 .pspec > .wide{ grid-column:4 / -1; width:auto; margin:0; }
+.pspec > .wide:has(> .sday){ grid-column:1 / -1; }   /* it opens the piece, so it's as wide as a lead picture */
+
+/* sola's day, to scale (AgentDay.astro). --at is a time in % of the day, --n the message's place in the row. Wide: a line runs from each
+   message's moment down to its column. Narrow: the columns become a list in the same order, and the lines go */
+.sday{ container-type:inline-size; --band:var(--s8); }
+.sday .hours{ position:relative; height:var(--s5); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
+.sday .hours span{ position:absolute; left:calc(var(--at) * 1%); translate:-50% 0; }
+.sday .hours span:first-child{ translate:0 0; }
+.sday .hours span:last-child{ translate:-100% 0; }
+.sday ol{ position:relative; display:grid; gap:var(--s6) var(--gutter); margin:0; padding:calc(var(--band) + var(--s6)) 0 0; list-style:none; }
+.sday ol::before{ content:""; position:absolute; inset:0 0 auto; height:var(--band); border-radius:var(--r-figure); background:var(--card); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.sday li::before{ content:""; position:absolute; top:0; left:calc(var(--at) * 1%); width:var(--s1); height:var(--band); background:var(--ink); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.sday .when{ margin-bottom:var(--s2); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
+.sday time{ margin-right:var(--s2); font-size:var(--fs-h2); line-height:var(--lh-h2); color:var(--ink); font-variant-numeric:tabular-nums lining-nums; }
+.sday li > p + p{ text-wrap:pretty; }
+@container (min-width:680px){
+  .sday ol{ --band:var(--s9); grid-template-columns:repeat(3, minmax(0, 1fr)); padding-top:calc(var(--band) + var(--s7)); }
+  .sday li::after{ --from:calc((100% + var(--gutter)) / 3 * var(--n)); content:""; position:absolute; box-sizing:border-box; top:var(--band); left:var(--from); width:calc(var(--at) * 1% + var(--s1) - var(--from)); height:var(--s5); border:solid var(--ink); border-width:0 1.5px 1.5px 0; }
+  .sday time{ display:block; margin:0; }
+}
+@media (forced-colors:active){ .sday ol::before{ border:1px solid CanvasText; } .sday li::before{ background:CanvasText; } }
 .pbody{ margin-top:var(--gap-block); align-items:start; }
 .pbody > .lead{ grid-column:1 / -1; margin:0 0 var(--gap-block); }
 .pbody > .lead figure{ width:auto; margin:0; }

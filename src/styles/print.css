@@ -12,7 +12,7 @@
   p, li, dd, figcaption{ orphans:3; widows:3; }
 
   /* the frame: whose page it is and where it lives; the menu, the buttons and the next pieces are for the screen */
-  .skip, .snav .links, .snav .acts, .keep, .pfoot, .case .links.more, .vplay, .swap a, .anc, .cp, .copy, .specimen .row, .mctl button, .runs button{ display:none !important; }
+  .skip, .snav .links, .snav .acts, .keep, .pfoot, .case .links.more, .vplay, .swap a, .anc, .cp, .copy, .specimen .row, .mctl button{ display:none !important; }
   .snav{ min-height:0; padding:0; flex-wrap:nowrap; }
   .snav .name{ min-height:0; }
   .snav::after{ content:"seanpark.page"; font-size:var(--fs-small); color:var(--muted); }
@@ -58,7 +58,6 @@
   /* the circle was drawn around the answer at 64px, 28px of room on each side: the same in em, so it shrinks with the words */
   .wb .answer .mk > svg.mark{ left:-.4375em !important; top:-.4375em !important; width:calc(100% + .875em); height:calc(100% + .875em); }
   .wb.armed .ask{ opacity:1; }
-  .agent .log li{ opacity:1; translate:none; }
   .figrow, .fig.shot.two{ align-items:end; }   /* the note over one picture doesn't push it below the other */
   /* the gray bars over private words, and the fills a figure is read by */
   .hits .bar, .hits dl, .mornings ul span, .specimen, .medium, .prose .px i, .prose .px i span, .mmsg.u{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }

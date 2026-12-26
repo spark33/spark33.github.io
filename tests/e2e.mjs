@@ -285,7 +285,7 @@ if (run('cls')) {
 if (run('styles')) {
   phase = 'styles';
   const p = await mk(); const reqs = []; p.on('request', (r) => reqs.push(r.url()));
-  await p.goto(B + '/writing/sola/', { waitUntil: 'networkidle0' });
+  await p.goto(B + '/writing/this-site/', { waitUntil: 'networkidle0' });
   const m = await p.$eval('.medium', (e) => getComputedStyle(e).paddingTop);
   ok('specimen frame (.medium) is styled', m === '24px', m); // --s-24 since the spacing tokens (2026-11-23)
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(400);
@@ -436,13 +436,6 @@ if (run('mock')) { phase = 'mock';
   await p.click('.mock .replay'); await sleep(300); await p.click('.mock .replay'); await sleep(6500);
   ok('mock: double Replay ends cleanly on Baze', (await p.$eval('.mock .mname', (e) => e.textContent)) === 'Baze', await p.$eval('.mock .mname', (e) => JSON.stringify(e.textContent)));
   ok('mock: page did not scroll by itself', Math.abs((await p.evaluate(() => scrollY)) - y) < 5);
-  // sola day replay
-  await p.goto(B + '/writing/sola/', { waitUntil: 'networkidle0' });
-  await p.evaluate(() => document.querySelector('.medium.agent').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(6000);
-  const n = await p.$$eval('.log li', (l) => l.length), on = await p.$$eval('.log li.on', (l) => l.length);
-  ok('sola day plays to the end', on === n, `${on}/${n}`);
-  await p.click('.medium.agent .replay'); await sleep(300);
-  ok('sola replay restarts', (await p.$$eval('.log li.on', (l) => l.length)) < n);
   // system specimen run
   await p.goto(B + '/writing/this-site/', { waitUntil: 'networkidle0' });
   await p.click('.system .run'); await sleep(600);
@@ -1145,10 +1138,6 @@ if (run('passes')) { phase = 'passes';
       return { n: li.length, out: li.filter((e) => e.getBoundingClientRect().right > ol.right + 1).length, ends, t }; });
     ok(`${tag}: the statuses keep their arrows between neighbours, and every date is on one line`, sh.n === 6 && sh.out === 0 && sh.ends === 0 && sh.t.length > 0 && sh.t.every((n) => n === 1), JSON.stringify(sh));
     await p.close();
-    p = await open(L + '/writing/sola/', w, h, mobile);
-    const tm = await p.evaluate(() => [...document.querySelectorAll('.log li')].map((l) => Math.round(l.querySelector('time').getBoundingClientRect().top - l.querySelector('.who').getBoundingClientRect().top)));
-    ok(`${tag}: a message's time is level with its sender`, tm.length === 3 && tm.every((n) => Math.abs(n) <= 2), tm.join());
-    await p.close();
     // GitHub Pages serves 404.html at the missing path itself, so its script reads the language from there
     p = await mk({ w, h, mobile }); const html = await (await fetch(B + '/404.html')).text();
     await p.setRequestInterception(true); p.on('request', (r) => (r.url().endsWith('/nope/') ? r.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: html }) : r.continue()));
@@ -1297,6 +1286,25 @@ if (run('paints')) { phase = 'paints';
     ok(`paints ${w} ${L || '/en'}: the arrow on the same coral in white and in ink, large and at 24px, with the ratio those two colors give`, m.sends.map((s) => s.a + s.g).join() === '#FFFFFF#FF8680,#252525#FF8680' && m.sends.every((s) => s.said === s.is && s.sizes[1] === 24 && s.sizes[0] >= 64 && s.in && s.drawn) && m.sends.map((s) => s.label).join(' | ') === (L ? '흰 화살표, 3:1 미만 | 잉크 화살표, 3:1 이상' : 'White arrow, below 3:1 | Ink arrow, above 3:1') && m.sends[0].top === m.sends[1].top && !m.slots, JSON.stringify(m.sends));
     const [f, z] = m.drained;
     ok(`paints ${w} ${L || '/en'}: two crops, each in color with the same crop in gray under it, side by side from 1024, stacked below it at no more than their own size`, m.drained.length === 2 && m.drained.every((x) => x.n === 2 && x.color > 60 && x.gray <= 6 && x.off < 3 && x.under && x.fit && x.alt && x.text) && (w >= 1024 ? f.t === z.t && z.l > f.r : f.l === z.l && z.t > f.end && f.r - f.l <= 476.5), JSON.stringify(m.drained));
+    await p.close();
+  }
+}
+
+// ── sola's day opens its piece, to scale (2026-12-26): each mark is at its message's minute, each line ends on its own column, and all of it is there before any script
+if (run('records')) { phase = 'sday';
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
+    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/sola/', { waitUntil: 'networkidle0' });
+    const m = await p.evaluate(async () => { await document.fonts.ready;
+      const f = document.querySelector('.sday'), ol = f.querySelector('ol'), O = ol.getBoundingClientRect(), H = document.querySelector('.page-head').getBoundingClientRect(), px = parseFloat;
+      const text = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+      const items = [...ol.children].map((li) => { const t = li.querySelector('time').textContent.trim(), [hh, mm] = t.split(':').map(Number), b = getComputedStyle(li, '::before'), a = getComputedStyle(li, '::after'), r = li.getBoundingClientRect(), x = text(li);
+        return { t, off: +(px(b.left) - (hh * 60 + mm) / 1440 * O.width).toFixed(1), mark: px(b.width) * px(b.height), line: a.content !== 'none', from: +(px(a.left) - (r.left - O.left)).toFixed(1), to: +(px(a.left) + px(a.width) - px(b.left) - px(b.width)).toFixed(1), foot: px(a.top) + px(a.height), top: r.top - O.top + px(getComputedStyle(li).paddingTop), text: x.top - O.top, over: x.right > r.right + 1, see: getComputedStyle(li).opacity === '1' }; });
+      const hrs = [...f.querySelectorAll('.hours span')].map((e) => { const r = text(e); return { s: e.textContent, l: r.left - O.left, r: r.right - O.left }; });
+      return { items, hrs, W: O.width, full: Math.abs(O.left - H.left - px(getComputedStyle(document.querySelector('.page-head')).paddingLeft)), btn: f.querySelectorAll('button').length, band: px(getComputedStyle(ol, '::before').height), small: [...f.querySelectorAll('*')].some((e) => px(getComputedStyle(e).fontSize) < 14), over: document.documentElement.scrollWidth - innerWidth }; });
+    const wide = m.W >= 680, tag = `sday ${w} ${L || '/en'}`;
+    ok(`${tag}: three marks, each at its message's minute, all shown at once and nothing to press`, m.items.map((x) => x.t).join() === '07:46,09:17,20:43' && m.items.every((x) => Math.abs(x.off) <= 1 && x.mark > 200 && x.see) && !m.btn, JSON.stringify(m.items));
+    ok(`${tag}: ${wide ? 'each line starts on its column, ends at its mark and stops above the words' : 'a list under the day, with no lines'}`, m.items.every((x) => x.line === wide && x.text > (wide ? x.foot : m.band) && (!wide || (Math.abs(x.from) <= 1 && Math.abs(x.to) <= 1))), JSON.stringify(m.items));
+    ok(`${tag}: as wide as a lead picture, hours in a row that don't touch, nothing past its column or the page`, m.full <= 1 && m.hrs.map((x) => x.s).join() === '00:00,06:00,12:00,18:00,24:00' && m.hrs.every((x, i) => x.l >= -1 && x.r <= m.W + 1 && (!i || x.l > m.hrs[i - 1].r + 4)) && !m.items.some((x) => x.over) && !m.small && m.over <= 0, JSON.stringify([m.full, m.hrs, m.over]));
     await p.close();
   }
 }

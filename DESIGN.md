@@ -58,6 +58,8 @@ assembled from those two files; never edit a token there by hand, change the des
    tools return, and its replay log. Nothing in them is made up; they may be cut to the fields that matter, and what's private is a gray bar, and the caption says both. In the timetable black is
    work and gray is a reminder, and a name keeps its column in every row, so four boxes closing into one is the picture. In the replays a full dot is a pass and a
    half dot a partial, with the grader's reason under it. The counts match the piece's text and its glance card.
+   The piece opens on a real day of its messages (`.sday`, 2026-12-26): the whole day as one bar, a mark at each message's minute, a line down to what it said. The
+   empty part of the bar is the point. It was a box that typed the messages in when you reached it, blank until then. A demo may still play, but what it says is readable before it does.
 15. **References are shown, not listed** (`.refs`, 2026-12-25): one crop of each product's public page, all the same size, with one line under it saying what
    it does. The caption says when they were captured and which ones are a help page or a guide. The line under a crop says only what the crop shows. Nothing is redrawn. It never opens a piece.
    Phone screens are cropped 4:3 (data-model: Spotify's own announcement videos, each line naming the row of the grid it shows). When a product
