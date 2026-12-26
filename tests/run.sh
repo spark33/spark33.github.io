@@ -3,7 +3,7 @@
 set -x
 mkdir -p out/shots
 # the stand-in fonts the slow-font checks need
-sudo timeout 150 apt-get install -y fonts-liberation fonts-noto-cjk >out/apt.txt 2>&1; fc-list | grep -q LiberationSans-Bold && fc-list | grep -q NotoSansCJK-Bold || { echo "fonts=missing" >> out/summary.txt; exit 1; }
+sudo timeout 150 apt-get install -y fonts-liberation fonts-noto-cjk poppler-utils >out/apt.txt 2>&1; fc-list | grep -q LiberationSans-Bold && fc-list | grep -q NotoSansCJK-Bold || { echo "fonts=missing" >> out/summary.txt; exit 1; }
 TESTHASH=$(printf testkey | sha256sum | cut -d' ' -f1)
 sed -i "s/PREVIEW_HASH = '[0-9a-f]*'/PREVIEW_HASH = '$TESTHASH'/" site/src/data/site.ts
 cd site && npm install --no-audit --no-fund >../out/npm.txt 2>&1 && npx astro build >../out/build.txt 2>&1; echo "build=$?" >> ../out/summary.txt

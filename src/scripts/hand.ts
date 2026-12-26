@@ -210,7 +210,7 @@ export function initHand() {
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.vplay'), v = a?.parentElement?.querySelector('video');
     if (!a || !v || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); v.controls = true; v.removeAttribute('aria-hidden'); v.focus({ preventScroll: true }); a.remove();
+    e.preventDefault(); v.controls = true; v.removeAttribute('aria-hidden'); v.removeAttribute('tabindex'); v.focus({ preventScroll: true }); a.remove();
     if (v.error || v.networkState === v.NETWORK_NO_SOURCE) v.load(); // Firefox gives up on a video that came in with a page swap; ask again
     v.play().catch(() => {}); // refused: the controls are there to press
   }, true);
