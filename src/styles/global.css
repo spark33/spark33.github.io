@@ -33,20 +33,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-width:1000px} /* the page's own layout is in v2-bridge.css, which resets this; the lab's is in lab.css */
 
-/* live demos inside a piece: sola's day, this site's own system */
+/* a live demo inside a piece: this site's own system */
 .medium{background:var(--frame);border-radius:var(--r-sm);background-image:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 11px);padding:var(--s-24) var(--s-24)}
 .medium .in{background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-sm);padding:var(--s-20) var(--s-24)}
 .medium .cap{font-size:var(--t-xs);margin-top:var(--s-12)}
-.agent .in{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:0 var(--s-32)}
-.log{list-style:none;display:flex;flex-direction:column;gap:var(--s-16)}
-.log li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s-16);opacity:0;translate:0 6px;transition:opacity var(--t-move) var(--ease-out),translate var(--t-move) var(--ease-out)}
-.log li.on{opacity:1;translate:0 0}
-.log time{font-size:var(--t-sm);color:var(--faint);line-height:var(--lh-ui)}
-.log .who{display:block;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);line-height:var(--lh-ui)}
-.log .msg{font-size:var(--t-md);line-height:var(--lh-ui)}
-.log li.me .msg{color:var(--soft);font-style:italic}
-.runs{font-size:var(--t-sm);line-height:var(--lh-ui);color:var(--soft);border-left:1px solid var(--rule);padding-left:var(--s-20);display:flex;flex-direction:column;gap:var(--s-12)}
-.runs b{font-weight:500;color:var(--fg)}
 .medium button{align-self:flex-start;font-size:var(--t-sm);color:var(--fg);border:1px solid var(--rule);border-radius:var(--r-pill);padding:1px var(--s-12);margin-top:auto;transition:scale var(--t-press) var(--ease-out),border-color var(--t-press) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.medium button:hover{border-color:var(--fg)}}
 .medium button:active{scale:.97}
@@ -346,7 +336,6 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
   .post{padding-top:var(--s-48)}.ptitle{max-width:100%}.post .dek{font-size:var(--t-lg)}.prose{font-size:var(--t-md)}
   .mock{padding:var(--s-12)}.mbody{grid-template-columns:1fr}.mside{display:none}.mmsg{max-width:92%}
   .specimen{padding:var(--s-12)}.specimen .in,.specimen.doors .in{grid-template-columns:1fr}.door{min-height:132px}
-  .agent .in{grid-template-columns:1fr}.runs{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:var(--s-16);margin-top:var(--s-16)}
   .system .in{grid-template-columns:1fr 1fr}.system .cell:nth-child(3){border-left:0}.system .cell:nth-child(n+3){border-top:1px solid var(--rule)}
 }
 /* ── 한국어. Lines break between words, never inside one; Hangul needs a little more leading than Latin; and there's no

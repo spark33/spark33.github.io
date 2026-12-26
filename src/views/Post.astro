@@ -50,7 +50,7 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
       <p class="sr-only">{t.by} <a href={loc('/', lang)} rel="author">{t.name}</a></p>
     </header>
     {Spec && <div class="wrap grid pspec"><div class="wide"><Spec lang={lang} /></div></div>}
-    {/* the lead picture (frontmatter lead, else the first picture in the piece) opens the page; pieces with a live demo open with that instead */}
+    {/* the lead picture (frontmatter lead, else the first picture in the piece) opens the page; a piece with a specimen (a demo, or sola's day) opens with that instead */}
     <div class="wrap grid pbody"><LeadSplit lead={Spec ? false : d.lead} where={d.title} lang={textLang} ui={lang}><Content /></LeadSplit></div>
     <footer class="wrap grid pfoot">
       <div class="pend">
