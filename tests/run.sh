@@ -2,7 +2,7 @@
 # The browser tests: build the site with a throwaway preview key, print the resume PDFs as the deploy does, then run
 # tests/e2e.mjs against the build. Needs `npm ci`, and Ubuntu with Google Chrome, python3 and the packages below.
 #   npm run test:e2e                      all groups, about 35 minutes
-#   PART=layout,nav npm run test:e2e      only these groups
+#   PART=layout,nav npm run test:e2e      only these groups (the files in tests/e2e/)
 # Output goes to test-results/ (or $OUT): each step's log, summary.txt and the screenshots. Exits 1 if any step fails.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."

@@ -1,0 +1,65 @@
+import { B, CARDS, EN, KO, size, gone, sleep, ok, mk, audit, colLeft } from '../helpers.mjs';
+
+// Real Baze screens, the case study's edges, tonight's moon, share cards per piece
+export default async () => {
+  for (const lang of ['', '/ko']) {
+    const p = await mk();
+    await p.goto(B + lang + '/work/baze/', { waitUntil: 'networkidle0' });
+    const cs = await p.evaluate(async (colLeft) => {
+      const cl = eval(colLeft);
+      const imgs = [...document.querySelectorAll('.case .shot img')];
+      for (const i of imgs) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 250)); }
+      const L = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
+      return { n: imgs.length, loaded: imgs.every((i) => i.complete && i.naturalWidth > 0), srcs: imgs.map((i) => i.getAttribute('src')), c1: Math.round(cl(1)), c4: Math.round(cl(4)), c9: Math.round(cl(9)), h1: L('.case h1'), h2: L('.case .essay-block h2'), lead: L('.case .lead'), p: L('.case .col-body p.measure'), fig: L('.case .col-body .fig'), glance: L('.case .glance'), tw: document.querySelectorAll('.case .towrite').length };
+    }, colLeft.toString());
+    const film = await p.evaluate(() => { const v = document.querySelector('.case video.film'); return { controls: v.controls, poster: !!v.poster, label: (v.getAttribute('aria-label') || '').length, src: v.getAttribute('src') }; });
+    const fp = await p.evaluate(() => { scrollTo(0, 0); const f = document.querySelector('.page-head .headfig'), v = f?.querySelector('video').getBoundingClientRect(), g = document.querySelector('.page-head .glance').getBoundingClientRect(); return f ? { top: Math.round(v.top), left: Math.round(v.left), right: Math.round(v.right), g: Math.round(g.left), n: document.querySelectorAll('.case video.film').length } : null; });
+    ok(`screens ${lang || '/'}: the film sits in the head, in the first screen, beside the glance card`, !!fp && fp.top < 900 && Math.abs(fp.left - cs.c1) <= 1 && fp.right <= fp.g && fp.n === 1, JSON.stringify(fp));
+    ok(`screens ${lang || '/'}: the case study shows Baze's film as its poster, no control bar over it`, !film.controls && film.poster && film.label > 40 && /film\.mp4$/.test(film.src), JSON.stringify(film));
+    const rows = await p.evaluate(() => { const top = (e) => { const t = document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode(), r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect().top; }; return [...document.querySelectorAll('.case .g-list > div')].map((d) => Math.round(top(d.querySelector('dd')) - top(d.querySelector('dt')))); });
+    ok(`screens ${lang || '/'}: every fact on the glance card sits the same distance under its label, the link too`, rows.length === 6 && Math.max(...rows) - Math.min(...rows) <= 1, JSON.stringify(rows));
+    const mine = await p.$eval('.case .g-list > div:nth-child(2) dd', (e) => e.textContent), home = await (await fetch(B + lang + '/')).text();
+    ok(`screens ${lang || '/'}: the card says Sean's part, in the home page's words`, mine.length > 40 && home.includes(mine), mine);
+    ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
+    ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
+    ok(`screens ${lang || '/'}: copy still to be written shows as To write slots, never as invented text`, cs.tw <= 3, JSON.stringify(cs));
+    await p.close();
+  }
+  // the footer's moon: tonight's phase, lit side filled in the field's colour
+  { const p = await mk();
+    await p.goto(B + '/', { waitUntil: 'networkidle0' });
+    const m = await p.evaluate(() => { const s = document.querySelector('.site-foot svg.moon'), c = s.querySelector('circle'), pth = s.querySelector('path'); return { d: pth.getAttribute('d'), lit: getComputedStyle(pth).fill, ring: getComputedStyle(c).stroke, dark: getComputedStyle(c).fill, field: getComputedStyle(document.querySelector('.site-foot')).backgroundColor }; });
+    ok('moon: the footer moon draws tonight\'s lit side in the field\'s ink, the rest open', /^M /.test(m.d) && m.lit === 'rgb(255, 255, 255)' && m.dark === 'none' && m.field === 'rgb(0, 120, 191)', JSON.stringify(m));
+    await p.close(); }
+  // every piece has its own share card, in its language, and the file is there; so do the case study and the resumes
+  // what each card says (scripts/og-cards.json, written with the pictures) is still what its page says
+  const p = await mk();
+  for (const path of [...EN, ...KO].filter((x) => /\/writing\/[a-z]/.test(x))) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const og = await p.evaluate(() => ({ img: document.querySelector('meta[property="og:image"]').content, tw: document.querySelector('meta[name="twitter:image"]').content, alt: document.querySelector('meta[property="og:image:alt"]').content, ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find((n) => n['@type'] === 'BlogPosting')?.image, title: document.querySelector('meta[property="og:title"]').content.split(' · ')[0], dek: document.querySelector('meta[name=description]').content }));
+    const slug = path.split('/').filter(Boolean).pop(), want = `/og/${path.startsWith('/ko/') ? 'ko/' : ''}${slug}.jpg`;
+    const lost = await gone(CARDS[want], p), r = await fetch(B + want), bytes = r.ok ? (await r.arrayBuffer()).byteLength : 0;
+    ok(`share card ${path}: its own image, file present`, new URL(og.img).pathname === want && og.tw === og.img && og.ld === og.img && og.alt.length > 10 && CARDS[want].title === og.title && [undefined, og.dek].includes(CARDS[want].dek) && !lost.length && await size(want) === '1200x630' && r.status === 200 && /jpeg/.test(r.headers.get('content-type') || '') && bytes > 10000, JSON.stringify({ ...og, status: r.status, bytes, card: CARDS[want], lost }));
+  }
+  for (const [path, want] of [['/', '/og.png'], ['/ko/', '/og-ko.png'], ['/work/baze/', '/og/baze.jpg'], ['/ko/work/baze/', '/og/ko/baze.jpg']]) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const og = await p.evaluate(() => ({ img: document.querySelector('meta[property="og:image"]').content, tw: document.querySelector('meta[name="twitter:image"]').content, h1: document.querySelector('h1').innerText, alt: document.querySelector('meta[property="og:image:alt"]').content, lead: document.querySelector('.lead .dek')?.innerText || '' }));
+    const { title, dek = '' } = CARDS[want], flat = (s) => s.replace(/[\s\u2060]+/g, '');
+    ok(`share card ${path}: its own image, and the card says what the page says`, og.img.endsWith(want) && og.tw === og.img && (dek ? flat(og.h1).endsWith(flat(title)) && flat(og.lead).endsWith(flat(dek)) : og.alt === title) && await size(want) === '1200x630', JSON.stringify({ ...og, card: CARDS[want] }));
+  }
+  // /ko/ pages describe themselves in Korean to search and link previews (meta, og, twitter, JSON-LD) and share the Korean card
+  for (const path of ['/ko/', '/ko/work/baze/']) {
+    await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const k = await p.evaluate(() => { const c = (s) => document.querySelector(s)?.content || ''; const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find((n) => /ProfilePage|Article/.test(n['@type'])); return { d: c('meta[name=description]'), og: c('meta[property="og:description"]'), tw: c('meta[name="twitter:description"]'), alt: c('meta[property="og:image:alt"]'), twAlt: c('meta[name="twitter:image:alt"]'), img: c('meta[property="og:image"]'), ld: ld?.description || '' }; });
+    const ko = (s) => /[가-힣]/.test(s);
+    ok(`ko meta ${path}: description, og, twitter, image alt and JSON-LD are Korean; Korean card`, [k.d, k.og, k.tw, k.alt, k.twAlt, k.ld].every(ko) && /\/og-ko\.png$|\/og\/ko\/baze\.jpg$/.test(k.img), JSON.stringify(k));
+  }
+  await p.close();
+  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
+    const s = await mk({ w, h, mobile });
+    await s.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
+    await s.evaluate(async () => { for (const i of document.querySelectorAll('.case .shot img')) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 200)); } scrollTo(0, 0); }); await sleep(400);
+    const a = await s.evaluate(audit); ok(`screens ${w}: case study has no overflow`, a.sw <= a.W + 1 && a.n === 0, a.over.join(' | '));
+    await s.close();
+  }
+};
