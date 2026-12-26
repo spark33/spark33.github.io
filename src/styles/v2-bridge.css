@@ -107,6 +107,7 @@ header.wrap{ position:relative; z-index:2; }
 .sday .when{ margin-bottom:var(--s2); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .sday time{ margin-right:var(--s2); font-size:var(--fs-h2); line-height:var(--lh-h2); color:var(--ink); font-variant-numeric:tabular-nums lining-nums; }
 .sday li > p + p{ text-wrap:pretty; }
+.sday figcaption{ margin-top:var(--s6); }   /* as far as one message from the next, so it isn't read as the last one's */
 @container (min-width:680px){
   .sday ol{ --band:var(--s9); grid-template-columns:repeat(3, minmax(0, 1fr)); padding-top:calc(var(--band) + var(--s7)); }
   .sday li::after{ --from:calc((100% + var(--gutter)) / 3 * var(--n)); content:""; position:absolute; box-sizing:border-box; top:var(--band); left:var(--from); width:calc(var(--at) * 1% + var(--s1) - var(--from)); height:var(--s5); border:solid var(--ink); border-width:0 1.5px 1.5px 0; }
