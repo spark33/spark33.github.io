@@ -1290,6 +1290,38 @@ if (run('paints')) { phase = 'paints';
   }
 }
 
+// ── one color, the whole page (2026-12-26): a choice in the color piece changes the real menu button, links, notes and footer, and the parts shown under it
+if (run('paints')) { phase = 'tint';
+  const WANT = [['site', 'rgb(0, 120, 191)'], ['factchat', 'rgb(23, 81, 208)'], ['violet', 'rgb(145, 23, 208)'], ['ink', 'rgb(17, 17, 17)']];
+  const paint = () => { const g = (q, k) => { const e = document.querySelector(q); return e ? getComputedStyle(e)[k] : 'none'; };
+    return { real: [g('.snav .action', 'backgroundColor'), g('.site-foot', 'backgroundColor'), g('.pend .acts a', 'color')], shown: [g('.tp-nav i', 'backgroundColor'), g('.tp-links u', 'color'), g('.tp-foot', 'backgroundColor')] }; };
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
+    const tag = `tint ${w} ${L || '/en'}`, p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
+    const m = await p.evaluate(async () => { await document.fonts.ready; const f = document.querySelector('.tint'), P = f.querySelector('.tint-page').getBoundingClientRect(), bad = [];
+      const walk = document.createTreeWalker(f, 4); while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (!walk.currentNode.data.trim() || e.closest('.sr-only') || getComputedStyle(e).display === 'none') continue; const r = document.createRange(); r.selectNodeContents(walk.currentNode); const inPage = e.closest('.tint-page');
+        for (const b of r.getClientRects()) if (b.right > (inPage ? P.right - 8 : f.getBoundingClientRect().right + 1) || b.left < (inPage ? P.left + 8 : f.getBoundingClientRect().left - 1)) bad.push(walk.currentNode.data); if (parseFloat(getComputedStyle(e).fontSize) < 14) bad.push('small ' + walk.currentNode.data); }
+      const labels = [...f.querySelectorAll('label')].map((e) => { const b = e.getBoundingClientRect(); return { h: b.height, t: b.top, l: b.left, r: b.right, b: b.bottom, one: b.height < 46 && e.querySelector('.chip').getBoundingClientRect().width === 32, c: getComputedStyle(e.querySelector('.chip')).backgroundColor }; });
+      return { bad, labels, legend: f.querySelector('legend').textContent.length > 3, hidden: f.querySelector('.tint-page').getAttribute('aria-hidden') === 'true' && !f.querySelector('.tint-page :is(a, button, input, [tabindex])'), over: document.documentElement.scrollWidth - innerWidth, slot: [...document.querySelectorAll('.slot')].some((e) => /tenant theming/.test(e.textContent)) }; });
+    ok(`${tag}: four choices, each a finger tall, in their own colors, clear of each other`, m.legend && m.labels.map((x) => x.c).join('|') === WANT.map((x) => x[1]).join('|') && new Set(m.labels.map((x) => Math.round(x.t))).size === (w >= 768 ? 1 : 2) && m.labels.every((x, i) => x.h >= 44 && x.one && m.labels.every((y, j) => i === j || x.r <= y.l || y.r <= x.l || x.b <= y.t || y.b <= x.t)), JSON.stringify(m.labels));
+    ok(`${tag}: the parts under it fit their frame, 14px or more, and are a picture to a screen reader`, !m.bad.length && m.hidden && m.over <= 0 && !m.slot, JSON.stringify([m.bad, m.hidden, m.over, m.slot]));
+    const size = () => p.evaluate(() => [document.documentElement.scrollHeight, ...[...document.querySelectorAll('.tint, .tint label')].flatMap((e) => { const b = e.getBoundingClientRect(); return [b.left, b.width, b.height]; })].map((v) => Math.round(v)).join());
+    const left = () => p.evaluate(() => { const o = []; for (const e of document.querySelectorAll('body *')) { if (e.closest('.tint-set')) continue; for (const q of [null, '::before', '::after']) { const c = getComputedStyle(e, q); for (const k of ['color', 'backgroundColor', 'borderTopColor', 'borderBottomColor', 'textDecorationColor', 'fill', 'stroke', 'outlineColor']) if (c[k] === 'rgb(0, 120, 191)') o.push(e.tagName + '.' + (e.getAttribute('class') || '') + (q || '') + ' ' + k); } } return o; });
+    const before = (await left()).length, seen = [], sizes = new Set(); let blue = [];
+    for (const [k] of WANT) { await p.evaluate((k) => document.querySelector(`.tint-${k}`).scrollIntoView({ block: 'center', behavior: 'instant' }), k); await p.click(`.tint-${k}`); await new Promise((r) => setTimeout(r, 260)); seen.push(await p.evaluate(paint)); sizes.add(await size()); if (k !== 'site') blue.push(...await left()); }
+    ok(`${tag}: every element that was the site's blue took the choice, none was missed`, before > 20 && !blue.length, JSON.stringify([before, blue.slice(0, 8)]));
+    ok(`${tag}: a click recolors the real menu button, links and footer, and the parts, all alike; nothing moves`, seen.every((s, i) => [...s.real, ...s.shown].every((c) => c === WANT[i][1])) && sizes.size === 1, JSON.stringify([seen, [...sizes]]));
+    if (w === 1440) {
+      await p.focus('.tint-ink input'); await p.keyboard.press('ArrowLeft'); await new Promise((r) => setTimeout(r, 260));
+      ok(`${tag}: arrow keys choose too, with a ring around the choice`, (await p.evaluate(paint)).real[0] === WANT[2][1] && await p.evaluate(() => getComputedStyle(document.querySelector('.tint-violet')).outlineStyle === 'solid'));
+      await p.emulateMediaType('print'); const pr = await p.evaluate(() => [getComputedStyle(document.querySelector('.tint')).display, getComputedStyle(document.querySelector('.pend .acts a')).color]); await p.emulateMediaType('screen');
+      ok(`${tag}: paper keeps the page's own blue and leaves the choice out`, pr[0] === 'none' && pr[1] === WANT[0][1], pr.join());
+      await p.evaluate(() => document.querySelector('.snav .links a[href*="about"]').click()); await p.waitForFunction(() => /about/.test(location.pathname) && document.querySelector('.cv')); await new Promise((r) => setTimeout(r, 400));
+      ok(`${tag}: the next page is blue again`, await p.evaluate(() => getComputedStyle(document.querySelector('.site-foot')).backgroundColor) === WANT[0][1]);
+    }
+    await p.close();
+  }
+}
+
 // ── sola's day opens its piece, to scale (2026-12-26): each mark is at its message's minute, each line ends on its own column, and all of it is there without a script
 if (run('records')) { phase = 'sday';
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
