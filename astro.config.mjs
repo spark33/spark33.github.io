@@ -15,7 +15,7 @@ export default defineConfig({
   site: 'https://seanpark.page',
   // keep the space between two inline elements that sit on separate lines; Astro 7 drops it by default, as JSX does
   compressHTML: true,
-  // the oldest browsers the layout works in (subgrid). Without this, media queries come out as (width >= 48em), which Safari 16.0 to 16.3 can't read
+  // the oldest browsers with subgrid and :has(), which the layout needs. The default writes media queries as (width >= 48em), which Safari before 16.4 can't read
   vite: { build: { cssTarget: ['chrome117', 'firefox121', 'safari16'] } },
   // writing: footnotes become margin notes, outside links open in a new tab; "[Sean: …]" paragraphs show as to-dos
   markdown: { processor: unified({ rehypePlugins: [sidenotes, todo] }), shikiConfig: { themes: { light: 'min-light', dark: 'min-dark' } } },

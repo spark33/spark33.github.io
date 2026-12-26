@@ -2,7 +2,7 @@
 import { labWords as client, type LabPost, type SiteData } from './lab-words';
 import { moonPath } from '../lib/moon';
 import { slugOf } from './site';
-const data = (): SiteData => JSON.parse(document.getElementById('site-data')!.textContent || '{}');
+const data = (): SiteData => JSON.parse(document.getElementById('site-data')!.textContent!);
 
 // how far you've read each piece (0–1), kept in this browser only (the cards show it as a moon)
 const READ = 'sp-read';

@@ -1,7 +1,7 @@
 # seanpark.page
 
 Sean Park's portfolio: a home page, one case study, essays, and an about page, in English and Korean, and a resume in English.
-Built with [Astro](https://astro.build) as static HTML. The only dependencies are Astro and its Markdown package; the behaviour is a few hundred lines of TypeScript.
+Built with [Astro](https://astro.build) as static HTML. It's built with two packages, Astro and its Markdown processor (the rest of `package.json` checks and tests); the behaviour is a few hundred lines of TypeScript.
 
 Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Pull requests are type-checked, built and tested (`tests.yml`).
 
