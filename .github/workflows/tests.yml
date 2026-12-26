@@ -30,6 +30,7 @@ jobs:
         run: npm test
       - name: Build and browser tests
         run: npm run test:e2e
+        timeout-minutes: 12 # shorter than the job's, so a run that hangs still leaves its logs
         env:
           PART: layout,links,nav,gate
       - name: Keep the logs and screenshots of a failed run

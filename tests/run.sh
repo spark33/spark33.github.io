@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
 # The browser tests: build the site with a throwaway preview key, print the resume PDFs as the deploy does, then run
-# tests/e2e.mjs against the build. Needs `npm ci`, python3, and Ubuntu with Google Chrome (any GitHub runner has both).
+# tests/e2e.mjs against the build. Needs `npm ci`, and Ubuntu with Google Chrome, python3 and the packages below.
 #   npm run test:e2e                      all groups, about 35 minutes
 #   PART=layout,nav npm run test:e2e      only these groups
 # Output goes to test-results/ (or $OUT): each step's log, summary.txt and the screenshots. Exits 1 if any step fails.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export OUT=${OUT:-$PWD/test-results}
-mkdir -p "$OUT/shots"
+mkdir -p "$OUT/shots"; : > "$OUT/summary.txt"
 
-# the stand-in fonts the slow-font checks need, and pdftotext for the print checks
-fonts() { fc-list | grep -q LiberationSans-Bold && fc-list | grep -q NotoSansCJK-Bold; }
-if [ -n "${CI:-}" ]; then sudo timeout 150 apt-get install -y fonts-liberation fonts-noto-cjk poppler-utils > "$OUT/apt.txt" 2>&1; fi
-fonts || { echo "fonts=missing" | tee -a "$OUT/summary.txt"; exit 1; }
+# stand-in fonts for the slow-font checks, and pdftotext for the print checks
+PACKAGES="fonts-liberation fonts-noto-cjk poppler-utils"
+if [ -n "${CI:-}" ]; then sudo timeout 150 apt-get install -y $PACKAGES > "$OUT/apt.txt" 2>&1; fi
+have() { grep "$1" <<< "$INSTALLED" > /dev/null; }
+INSTALLED=$(fc-list)
+if ! have LiberationSans-Bold || ! have NotoSansCJK-Bold || ! command -v pdftotext > /dev/null; then
+  echo "fonts=missing" >> "$OUT/summary.txt"
+  echo "Missing packages. Run: sudo apt-get install $PACKAGES"; exit 1
+fi
 
 failed=0
 step() { # step <name> <command>...: log to <name>.txt, note the exit code, and show the end of the log if it failed
@@ -23,18 +28,24 @@ step() { # step <name> <command>...: log to <name>.txt, note the exit code, and 
   return $code
 }
 
-# the tests know this key; the real one's hash goes back into the source on the way out
-SITE=src/data/site.ts KEEP=$(mktemp)
-cp "$SITE" "$KEEP"
+# The tests know this key. The real one's hash goes back into the source after the build, or when the run is stopped.
+SITE=src/data/site.ts REAL='' SERVER=''
+restore() { [ -z "$REAL" ] || { cp "$REAL" "$SITE"; rm "$REAL"; REAL=''; }; }
+trap 'restore; [ -z "$SERVER" ] || kill $SERVER' EXIT
+trap 'exit 130' INT TERM
+REAL=$(mktemp); cp "$SITE" "$REAL"
 H=$(printf testkey | sha256sum | cut -d' ' -f1); export H
 sed -i "s/PREVIEW_HASH = '[0-9a-f]*'/PREVIEW_HASH = '$H'/" "$SITE"
-step build npm run build; built=$?
-cp "$KEEP" "$SITE"; rm "$KEEP"
-[ $built = 0 ] || exit 1
+step build npm run build || exit 1
+restore
 
 step resume-pdf bash scripts/resume-pdf.sh
-python3 -m http.server 4321 --directory dist > /dev/null 2>&1 & server=$!
-trap 'kill $server' EXIT
+export PORT=4390 # not the dev server's 4321, which may be running
+python3 -m http.server $PORT --directory dist > "$OUT/server.txt" 2>&1 & SERVER=$!
+until curl -sf -o /dev/null "http://localhost:$PORT/"; do
+  kill -0 $SERVER 2> /dev/null || { echo "Nothing to test: the server on port $PORT didn't start"; SERVER=''; exit 1; }
+  sleep .2
+done
 step test node tests/e2e.mjs
 grep '^FAIL' "$OUT/test.txt"; tail -1 "$OUT/test.txt"
 exit $failed

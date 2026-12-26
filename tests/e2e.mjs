@@ -1,13 +1,14 @@
 // End-to-end checks for the site, both languages, in Chrome. Run them with `npm run test:e2e`: tests/run.sh builds with a
-// throwaway preview key (its hash is H), serves dist/ on :4321 and starts this file. Screenshots go to $OUT/shots.
+// throwaway preview key (its hash is H), serves dist/ on $PORT and starts this file. Screenshots go to $OUT/shots.
 // PART=layout,nav runs only those groups; the full run is ~35 minutes. Exits 1 if a check fails.
 // Site v2 replaced the rail, the moonrise, the dark theme, hover cards, living titles, the greeting line and the jobs
 // table. Their checks became checks of what replaced them: the nav and footer, one white paper, the hand marks, the
 // whiteboard, the writing rows, /writing/ and /about/. The picture viewer replaced the lens on 2026-12-24.
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
-const B = 'http://localhost:4321', H = process.env.H, PART = process.env.PART || 'all', OUT = process.env.OUT || 'test-results', CHROME = process.env.CHROME || '/usr/bin/google-chrome';
-const ROOT = new URL('../', import.meta.url).pathname; // the repo
+import { fileURLToPath } from 'node:url';
+const B = `http://localhost:${process.env.PORT || 4390}`, H = process.env.H, PART = process.env.PART || 'all', OUT = process.env.OUT || 'test-results', CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const ROOT = fileURLToPath(new URL('../', import.meta.url)); // the repo
 fs.mkdirSync(OUT + '/shots', { recursive: true });
 const groups = new Set(); // every group there is, so a typo in PART can't pass by running nothing
 const run = (k) => { groups.add(k); return PART === 'all' || PART.split(',').includes(k); };

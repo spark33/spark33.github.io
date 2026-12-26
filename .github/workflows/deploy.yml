@@ -23,7 +23,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Configure Pages
-        # enablement: Pages is switched on, with this workflow as its source, if it isn't already
+        # enablement turns Pages on if the repo doesn't have it yet
         uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: 20
       - name: Install
-        # exactly what package-lock.json says, so the same commit always builds the same site
+        # exactly the versions in package-lock.json
         run: npm ci --no-audit --no-fund
       - name: Build with Astro
         run: npm run build

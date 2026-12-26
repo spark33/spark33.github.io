@@ -3,7 +3,7 @@
 Sean Park's portfolio: a home page, one case study, essays, and an about page, in English and Korean, and a resume in English.
 Built with [Astro](https://astro.build) as static HTML. The only runtime dependency is Astro; the behaviour is a few hundred lines of TypeScript.
 
-Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Every pull request is type-checked, built and tested first (`tests.yml`).
+Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Pull requests are type-checked, built and tested (`tests.yml`).
 
 ```sh
 npm ci
@@ -46,7 +46,7 @@ Three stylesheets, in this order:
   picture viewer, share cards, and whether each figure still says what its essay says
 - `scripts/resume-pdf.sh`: each resume prints to one page with text that can be selected. The e2e run and the deploy both do this
 
-The e2e run needs Ubuntu with Chrome. `tests/run.sh` builds the site with a throwaway preview key and leaves logs and screenshots in `test-results/`.
+The e2e run needs Ubuntu with Chrome and a few packages; it says which if they're missing. `tests/run.sh` builds the site with a throwaway preview key and leaves logs and screenshots in `test-results/`.
 All of it takes about 35 minutes; `PART=layout,nav npm run test:e2e` runs only those groups, and pull requests run four of them.
 
 `package.json` holds `@astrojs/language-server` at 2.16: from 2.17 on, `astro check` can't read this version of Astro's files.
