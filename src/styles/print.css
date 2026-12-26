@@ -2,7 +2,7 @@
    The screen's layout doesn't survive page breaks: Chrome pushes a picture to the next page without moving what follows it
    in the same grid, so captions landed on the text. Here a piece is plain blocks on the same two edges (headings on column 1,
    text on column 4), in pt, with what only works on a screen left out. Whatever the window was, paper gets this one layout.
-   tests/e2e.mjs, "print", reads the words back out of the PDFs and fails if any two overlap. */
+   tests/e2e/print.mjs reads the words back out of the PDFs and fails if any two overlap. */
 @media print{
   @page{ margin:16mm 18mm 18mm; }
   :root{ --m:0px; --cols:12; --gutter:16px;

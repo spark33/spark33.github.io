@@ -44,8 +44,9 @@ Three stylesheets, in this order:
 ## Tests
 
 - `npm test`: `astro check` in strict mode, then `tests/tokens.mjs`: no font size outside the type scale anywhere, and no line height, spacing or radius outside it in the stylesheets written by hand
-- `npm run test:e2e` (`tests/e2e.mjs`): the built site in Chrome, in both languages, from phone to desktop: overflow, layout shift, page swaps, keyboard and touch, reduced motion, the
-  picture viewer, share cards, and whether each figure still says what its essay says
+- `npm run test:e2e`: the built site in Chrome, in both languages, from phone to desktop: overflow, layout shift, page swaps, keyboard and touch, reduced motion, the
+  picture viewer, share cards, and whether each figure still says what its essay says. One file per group in `tests/e2e/`; `tests/e2e.mjs` lists the groups and runs them, and
+  `tests/helpers.mjs` has what they share
 - `scripts/resume-pdf.sh`: each resume prints to one page with text that can be selected. The e2e run and the deploy both do this
 
 The e2e run needs Ubuntu with Chrome and a few packages; it says which if they're missing. `tests/run.sh` builds the site with a throwaway preview key and leaves logs and screenshots in `test-results/`.

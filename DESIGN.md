@@ -83,17 +83,17 @@ assembled from those two files; never edit a token there by hand, change the des
 17. **On paper a page is a document** (`src/styles/print.css`, 2026-12-26). Printed or saved as a PDF, a piece keeps its two edges (headings on column 1,
    text on column 4), its type in pt, as plain blocks, because a grid breaks across pages badly. The head keeps the name and the address, the foot the email. The menu,
    buttons, play buttons, Keep reading and the case study's closing links stay on the screen, and so do the hand's arrows, which are drawn for the window. A margin note sits under its
-   paragraph and on the same page, a figure never splits from its caption, demos show their finished state. `tests/e2e.mjs`, "print", reads the PDFs.
+   paragraph and on the same page, a figure never splits from its caption, demos show their finished state. `tests/e2e/print.mjs` reads the PDFs.
 
 18. **Korean text arrives once** (2026-12-26). A Korean page gets its Hangul in one 92KB file with only the characters the site uses. In Pretendard's
    slices it took about 20 files, and on a slow phone the text changed shape for five seconds. After adding Korean copy, run `scripts/ko-font.py`; until then a new
-   character comes from a slice, and `tests/e2e.mjs`, "ko", fails at more than one. The Korean hand can't be cut (its license), so it loads after the page.
+   character comes from a slice, and `tests/e2e/ko.mjs` fails at more than one. The Korean hand can't be cut (its license), so it loads after the page.
 
 19. **An English page shows its Korean screens in English** (`data-en`, 2026-12-27). The capture with its words translated comes first, and one line under it says
    so: "Words translated. Show the original." One press brings back the original of every such screen on the page, and the viewer opens, and says, whichever version the page shows.
    It was the other way round for a day, the original first. Two people reading the Jira piece fresh stopped at a screen they couldn't read and didn't see the small link under it.
    The Korean page shows the originals and has no switch. The translations are listed box by box in `scripts/translate-shots.json` and drawn by `scripts/translate-shots.mjs`. Only words
-   change: nothing is moved, added or unblurred, words too small to read in the capture stay as they are, and `tests/e2e.mjs`, "swap", compares the two pictures outside the boxes
+   change: nothing is moved, added or unblurred, words too small to read in the capture stay as they are, and `tests/e2e/swap.mjs` compares the two pictures outside the boxes
    and checks that the files are as new as the words. What the capture blurs is blurred in both.
 20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels. When the after
    comes from a bigger page, it's cut out of it (`data-cut`, the phone cut at every width), the caption says so, and the viewer opens the whole page with that card no smaller than it was.
@@ -123,7 +123,7 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`
 - **Type follows the reader** (2026-12-26). Type sizes and the page's widest width are in rem, breakpoints in em (container queries in rem), and `html` has no font size,
   so a browser set to larger text gets larger type on every page, in the layout for that much room. At the usual 16px it all comes to the same px as before.
   Spacing, lines and pictures stay in px; a height that has to hold text is in rem. A drawing's own text is sized in the drawing's units, and the drawing grows.
-  Paired breakpoints end on .99em, so no window falls between them. `tests/e2e.mjs`, "textsize", reads every page outside `/lab/` at 150% and 200%, and at 125% on a phone.
+  Paired breakpoints end on .99em, so no window falls between them. `tests/e2e/textsize.mjs` reads every page outside `/lab/` at 150% and 200%, and at 125% on a phone.
 - Allowed raw values: em (sup, code and list markers scale with their text), 0, 1–3px optical nudges in spacing, pt in print. A new size or step
   means adding a token first, never a one-off.
 
@@ -133,18 +133,18 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`
 - **One summary, not three.** The dek is the summary. The TL;DR isn't shown on the page (it still goes to llms.txt and the JSON-LD abstract), because the dek, the TL;DR and the first paragraph said the same thing three times.
 - **The lead picture** is the piece's first picture (a figure with an image or a video), or the frontmatter's `lead:` (an image path in the piece) when the first one is a poor opener. It's moved up, never repeated. A piece without a picture has none, and a piece with a demo or its own opening drawing (sola's day) opens with that instead.
 - **At a glance** (`glance`, `figure` and `links` in the frontmatter): the facts behind a piece. The piece's one number set big, what I built, my part, the team, how long it took, then the key links. Facts taken from the piece, never a summary of it (that's the dek's job). It's part of the header, before the prose or the demo.
-- **Asides go in the margin.** Sources, credits, side numbers and examples are footnotes (`[^1]`), which render as margin notes, so the text column carries only the argument. A note's first baseline sits on the line that refers to it, and its paragraph holds it, so it never runs on beside the next block. A diagram's caption ends on the diagram's bottom edge. `tests/e2e.mjs` measures this. Under 1200px there's no margin, and the number opens the note in place.
-- **One hand for marks and spelling (2026-12-26).** Curly quotes and apostrophes everywhere, captions, alt text and front matter included (Markdown only curls the prose). US spelling (color, gray, labeled), "frontend" as one word. In Korean, 베이즈 for Baze and Super Agent as the product writes it. `tests/e2e.mjs` checks the marks, the spelling and Super Agent on every page but the resume and `/lab/`.
+- **Asides go in the margin.** Sources, credits, side numbers and examples are footnotes (`[^1]`), which render as margin notes, so the text column carries only the argument. A note's first baseline sits on the line that refers to it, and its paragraph holds it, so it never runs on beside the next block. A diagram's caption ends on the diagram's bottom edge. `tests/e2e/post.mjs` measures this. Under 1200px there's no margin, and the number opens the note in place.
+- **One hand for marks and spelling (2026-12-26).** Curly quotes and apostrophes everywhere, captions, alt text and front matter included (Markdown only curls the prose). US spelling (color, gray, labeled), "frontend" as one word. In Korean, 베이즈 for Baze and Super Agent as the product writes it. `tests/e2e/links.mjs` checks the marks, the spelling and Super Agent on every page but the resume and `/lab/`.
 - **At most half text (2026-11-29).** Sean: the posts are "too text heavy"; "maximum 40~50% text". Measured as height on a 1440px screen: the header and prose against figures, demos and slots. A passage that describes something you could look at (a screen, a before and after, a sequence, a drawing) is cut and replaced by the visual. The argument stays as text.
-- **Space around a figure is one group gap over it and the same under it** (64px, 48 on phones), and a block gap (128, 80) when a section starts right after. A figure, an empty frame and a code block set the gap over themselves and none under (`v2-bridge.css`), because grid margins add up instead of collapsing. Only a taller neighbor makes it more: a heading beside its text, or a long margin note. The lead picture keeps its own block gap. The `rhythm` check in `tests/e2e.mjs` measures it.
+- **Space around a figure is one group gap over it and the same under it** (64px, 48 on phones), and a block gap (128, 80) when a section starts right after. A figure, an empty frame and a code block set the gap over themselves and none under (`v2-bridge.css`), because grid margins add up instead of collapsing. Only a taller neighbor makes it more: a heading beside its text, or a long margin note. The lead picture keeps its own block gap. `tests/e2e/rhythm.mjs` measures it.
 - **A visual that doesn't exist yet is a slot**, never a stand-in. In the markdown, a paragraph that starts with `[Screenshot:`, `[Video:`, `[Diagram:`, `[Photo:` or `[Chart:` and says what the real thing has to show. The preview draws it as an empty dashed 16:9 frame across the text and the margin (`src/lib/todo.mjs`, `.prose p.slot`). Sean supplies the material; the paragraph is then replaced by a `<figure>`. Slots count as gaps in `src/lib/launch.ts`, so the site can't go live with one left, and they don't count toward reading time.
 
 ## The writing rows never move (2026-11-30)
 
 Sean: rows that opened on hover pushed the list around. So a row is a title with its dek beside it (under it on a phone), the whole row is the link, and
-pointing at it only underlines the title. `tests/e2e.mjs` checks that every row's box stays the same on pointer and keyboard.
+pointing at it only underlines the title. `tests/e2e/rows.mjs` checks that every row's box stays the same on pointer and keyboard.
 Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, the home and Keep reading included, so a dek
-clearly belongs to its own title (2026-12-26). The home's list of places has the same gap over and under it. Both are measured in the `rows` group.
+clearly belongs to its own title (2026-12-26). The home's list of places has the same gap over and under it. Both are measured there too.
 
 ## Tried and cut
 

@@ -4,7 +4,7 @@
 
 Pretendard comes in 92 slices, and a Korean piece touches about 20 of them, so its text changed shape in waves while they
 arrived. This is one file with only the characters the site uses, at the weights it uses. The slices stay behind it in
-the font stack: a character that isn't in here yet still shows, and costs one slice (tests/e2e.mjs, "ko", says when to rerun).
+the font stack: a character that isn't in here yet still shows, and costs one slice (tests/e2e/ko.mjs says when to rerun).
 Pretendard is OFL with a reserved name, so the cut has a name of its own. The hand (IM혜민체) isn't open to this: its licence
 doesn't allow changes.
 """
