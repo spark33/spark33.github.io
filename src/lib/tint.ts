@@ -1,7 +1,7 @@
 // "Set one color and the whole page follows", done on this site (the palette piece, 2026-12-26). The Markdown keeps only
 //   <figure class="tint"><figcaption>…</figcaption></figure>
 // and this adds the choice and, under it, the site's own parts (menu, button, links, contact field) in the site's own words, so the
-// change is in view where you make it. The change itself is real and page-wide: v2-bridge.css, "tint", sets --spec on :root
+// change is in view where you make it. The change itself is real and page-wide: site.css, "tint", sets --spec on :root
 // while a choice is checked, and every other name for the blue follows it. No script, so nothing flashes and leaving the page undoes it.
 // The parts are a picture of the page, not controls: hidden from screen readers, and nothing in them takes focus.
 import { EMAIL, forLang } from '../data/site';

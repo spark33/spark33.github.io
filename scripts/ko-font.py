@@ -20,7 +20,7 @@ from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = 'https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/variable/PretendardVariable.ttf'
-OUT, CSS, NAME = ROOT / 'public/fonts/v2', ROOT / 'src/styles/v2-bridge.css', 'Site Hangul'
+OUT, CSS, NAME = ROOT / 'public/fonts/v2', ROOT / 'src/styles/site.css', 'Site Hangul'
 HANGUL = [(0x1100, 0x11FF), (0x3000, 0x303F), (0x3130, 0x318F), (0xAC00, 0xD7A3),  # with the Korean brackets and marks
           (0x2190, 0x22FF), (0x2460, 0x27BF)]  # and the arrows and signs Host Grotesk doesn't have
 

@@ -1,8 +1,21 @@
 /* /lab/ only (popovers, at a glance, the hero candidates): what those pages keep of the first design, October to December 2026: paper and
    ink with a seal-red accent, a dark theme, hover cards, titles that act out their claim, and the wall of screens. Import it
    before Base.astro, so v2 still wins where both speak. */
-[data-theme=light]{--card:#e4dfd2;--card-rule:#1b1a17;--vid:none;--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#faf7f0;--acc:#a63a24;--acc-u:rgba(166,58,36,.38);--acc-t:rgba(166,58,36,.06);--inv:#12110f;--inv-moon:#2b2925;--shade:27,26,23;--blend:multiply;--grain-filter:invert(1);--tint:rgba(27,26,23,.04);--flash:rgba(27,26,23,.1)}
-[data-theme=dark]{--card:#1f1e1b;--card-rule:#a8a295;--vid:brightness(.86);--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#e9e3d4;--acc:#ec9a82;--acc-u:rgba(236,154,130,.38);--acc-t:rgba(236,154,130,.07);--inv:#eeeadf;--inv-moon:#d4cebf;--shade:0,0,0;--blend:screen;--grain-filter:none;--tint:rgba(233,227,212,.04);--flash:rgba(233,227,212,.1)}
+[data-theme=light]{--card:#e4dfd2;--card-rule:#1b1a17;--vid:none;--bg:#eeeadf;--fg:#1b1a17;--soft:#57534a;--faint:#6b665c;--rule:rgba(27,26,23,.14);--frame:#e4dfd2;--hatch:rgba(27,26,23,.07);--moon-dark:#d4cebf;--moon-lit:#faf7f0;--acc:#a63a24;--acc-u:rgba(166,58,36,.38);--inv:#12110f;--shade:27,26,23}
+[data-theme=dark]{--card:#1f1e1b;--card-rule:#a8a295;--vid:brightness(.86);--bg:#12110f;--fg:#e9e3d4;--soft:#a8a295;--faint:#888376;--rule:rgba(233,227,212,.13);--frame:#1b1a17;--hatch:rgba(233,227,212,.05);--moon-dark:#2b2925;--moon-lit:#e9e3d4;--acc:#ec9a82;--acc-u:rgba(236,154,130,.38);--inv:#eeeadf;--shade:0,0,0}
+/* These pages keep the first design's names (--fg, --t-sm, --s-12); on the page they hold the site's values. The two themes above are for the panes that show both */
+html[data-theme]{ --bg:var(--ground); --fg:var(--ink); --soft:var(--muted); --faint:var(--muted); --rule:var(--line); --frame:var(--card); --card-rule:var(--ink);
+  --moon-dark:transparent; --moon-lit:currentColor;
+  --acc:var(--link); --acc-u:color-mix(in srgb, var(--link) 40%, transparent);
+  --inv:var(--ink); --shade:17,17,17; --vid:none;
+  --font:var(--sans); --rail:0px; --top:var(--s8); --gut:max(var(--m), (100vw - var(--maxw)) / 2 + var(--m));
+  --t-sm:var(--fs-small); --t-md:var(--fs-body); --t-lg:var(--fs-body);
+  --t-xl:var(--fs-h2); --t-2xl:var(--fs-h2); --t-3xl:var(--fs-title);
+  --r-sm:var(--r-control); --r-md:var(--r-figure); --r-lg:var(--r-figure);
+  --s-4:4px; --s-8:8px; --s-12:12px; --s-16:16px; --s-20:20px; --s-24:24px; --s-32:32px; --s-48:48px; --s-72:72px; --s-120:120px; }
+:lang(ko){ --lh-display:1.25; }
+.pane .faint{ color:var(--faint); }
+.pane a{ text-decoration-color:var(--acc-u); }
 .lede a{color:var(--acc)}
 .soft{color:var(--soft)}
 .ph{color:var(--faint)}

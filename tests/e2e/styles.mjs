@@ -5,7 +5,7 @@ export default async () => {
   const p = await mk(); const reqs = []; p.on('request', (r) => reqs.push(r.url()));
   await p.goto(B + '/writing/this-site/', { waitUntil: 'networkidle0' });
   const m = await p.$eval('.medium', (e) => getComputedStyle(e).paddingTop);
-  ok('specimen frame (.medium) is styled', m === '24px', m); // --s-24 since the spacing tokens (2026-11-23)
+  ok('specimen frame (.medium) is styled', m === '24px', m); // --s5
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(400);
   const f = await p.evaluate(() => ({ body: getComputedStyle(document.body).fontFamily, h1: getComputedStyle(document.querySelector('h1')).fontWeight, pen: getComputedStyle(document.querySelector('.t-pen')).fontFamily,
     loaded: [...document.fonts].filter((x) => x.status === 'loaded').map((x) => x.family.replace(/"/g, '') + ' ' + x.weight), bg: getComputedStyle(document.body).backgroundColor, ink: getComputedStyle(document.body).color }));

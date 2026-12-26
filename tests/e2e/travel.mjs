@@ -117,7 +117,7 @@ export default async () => {
     ok(`corners ${tag}: a recording has a picture's corners`, cr.some((x) => /^VIDEO/.test(x)) && cr.every((x) => /12px/.test(x)), cr.join());
     await p.close();
   }
-  // one rule for the whole page (v2-bridge.css 3g): no last line of one word in the row descriptions, the line after a piece, the credit
+  // one rule for the whole page (site.css 3): no last line of one word in the row descriptions, the line after a piece, the credit
   // or the glance card, from a small phone to a laptop. Headings of two words or more stay on one line on a tablet
   const lastWord = (sel) => [...document.querySelectorAll(sel)].map((e) => { const k = document.createTreeWalker(e, 4), W = []; while (k.nextNode()) for (const m of k.currentNode.data.matchAll(/\S+/g)) { const g = document.createRange(); g.setStart(k.currentNode, m.index); g.setEnd(k.currentNode, m.index + m[0].length); const b = [...g.getClientRects()].at(-1); if (b) W.push([m[0], b.bottom]); }
     const y = W.at(-1)[1], on = W.filter((x) => Math.abs(x[1] - y) < 8).length; return on === 1 && W.length > 1 ? e.textContent.trim().slice(-40) : ''; }).filter(Boolean);

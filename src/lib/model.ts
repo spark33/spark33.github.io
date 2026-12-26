@@ -4,7 +4,7 @@
 // through Play), the lines its text describes (a play, a track in an album or a playlist, the inferred line it says it draws dashed),
 // and Artist makes Album, which the grid's "new releases" rests on. A new line here needs a row or a sentence there.
 // Nouns are ink; lines and verbs are the pen; the one circle is the noun the next sentence is about (DESIGN.md, rule 11).
-// Two layouts, because the lines have to stay readable: wide, and tall for phones and narrow tablets (v2-bridge.css picks one).
+// Two layouts, because the lines have to stay readable: wide, and tall for phones and narrow tablets (site.css picks one).
 import type { Lang } from '../i18n';
 
 type Pt = [number, number];
