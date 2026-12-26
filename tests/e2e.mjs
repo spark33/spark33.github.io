@@ -1495,15 +1495,16 @@ if (run('textsize')) { phase = 'textsize';
     for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) { const [a, b] = [R[i], R[j]]; if (a[4] !== b[4] && Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 3 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 3) out.push(`${a[4].data.trim().slice(0, 20)} × ${b[4].data.trim().slice(0, 20)}`); }
     for (const s of document.querySelectorAll('.model svg')) { const r = [...s.querySelectorAll('.nouns rect')]; [...s.querySelectorAll('.nouns text')].forEach((t, i) => { const a = t.getBoundingClientRect(), b = r[i].getBoundingClientRect(); if (a.width && (a.left < b.left + 2 || a.right > b.right - 2)) out.push(t.textContent + ' fills its box'); }); }
     return [...new Set(out)].slice(0, 5); };
-  for (const [size, w, h, mobile] of [[24, 1440, 900, false], [32, 1440, 900, false], [20, 390, 844, true]]) {
+  const at = async (p, path) => { await p.goto(B + path + '?still=1', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await sleep(150); };
+  await Promise.all([[24, 1440, 900, false], [32, 1440, 900, false], [20, 390, 844, true]].map(async ([size, w, h, mobile]) => {
     const big = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none', `--blink-settings=defaultFontSize=${size}`], headless: 'new' }), k = size / 16;
     const p = await mk({ w, h, mobile, ctx: big }), q = await mk({ w: Math.round(w / k), h: Math.round(h / k), mobile });
-    for (const path of all) { await p.goto(B + path + '?still=1', { waitUntil: 'networkidle0' }); await q.goto(B + path + '?still=1', { waitUntil: 'networkidle0' });
+    for (const path of all) { await at(p, path); await at(q, path);
       // the same page in a window that much smaller is what zooming in shows, so the type has to match it
       const [a, b, o] = [await font(p), await font(q), await p.evaluate(audit)];
       const hit = await p.evaluate(crossed);
       ok(`text at ${size}px, ${w} wide, ${path}: the type grows with it, nothing runs off the page and no words cross`, Math.abs(a - b * k) < .6 && o.sw <= o.W + 1 && !o.n && !hit.length, JSON.stringify({ type: a, zoomed: +(b * k).toFixed(1), over: o.over, hit })); }
-    await big.close(); await q.close(); }
+    await big.close(); await q.close(); }));
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
