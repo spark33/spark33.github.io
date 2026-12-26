@@ -101,12 +101,12 @@ Take *User likes Track*, Read details. Spotify knows when I first played a song,
 <dl>
 <div><dt>Create</dt><dd>The plus button</dd></div>
 <div><dt>Read list</dt><dd>Liked Songs</dd></div>
-<div class="ask-me"><dt>Read details</dt><dd><span class="t-pen"><span data-arrow-to="#song-screen" data-from="right" data-at="left" data-bend="-.6" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div class="ask-me"><dt>Read details</dt><dd><span class="t-pen"><span data-arrow-to="#song-edge" data-from="right" data-at="left" data-bend="-.8" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
 <div><dt>Update</dt><dd>·</dd></div>
 <div><dt>Delete</dt><dd>Unlike</dd></div>
 </dl>
 </div>
-<div class="song-screen" id="song-screen">
+<div class="song-screen"><span id="song-edge" aria-hidden="true"></span>
 <p class="song-name"><b>A song you like</b><span>Artist</span></p>
 <dl>
 <div><dt>First played</dt><dd>Mar 14, 2021</dd></div>

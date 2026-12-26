@@ -98,12 +98,12 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 <dl>
 <div><dt>생성</dt><dd>플러스 버튼</dd></div>
 <div><dt>목록 조회</dt><dd>좋아요 표시한 곡</dd></div>
-<div class="ask-me"><dt>상세 조회</dt><dd><span class="t-pen"><span data-arrow-to="#song-screen" data-from="right" data-at="left" data-bend="-.6" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div class="ask-me"><dt>상세 조회</dt><dd><span class="t-pen"><span data-arrow-to="#song-edge" data-from="right" data-at="left" data-bend="-.8" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
 <div><dt>수정</dt><dd>·</dd></div>
 <div><dt>삭제</dt><dd>좋아요 취소</dd></div>
 </dl>
 </div>
-<div class="song-screen" id="song-screen">
+<div class="song-screen"><span id="song-edge" aria-hidden="true"></span>
 <p class="song-name"><b>좋아하는 곡</b><span>아티스트</span></p>
 <dl>
 <div><dt>처음 들은 날</dt><dd>2021년 3월 14일</dd></div>
@@ -120,7 +120,7 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 </ol>
 </div>
 </div>
-<figcaption>빈칸에 들어갈 화면을 곡 하나로 그려 봤다. 숫자는 지어낸 것이다. 실제라면 셋 다 재생에서 나온다.</figcaption>
+<figcaption>빈칸에 들어갈 화면을 곡 하나로 그려 봤다. 숫자는 지어낸 것이다. 실제 화면이라면 셋 다 재생 기록에서 뽑는다.</figcaption>
 </figure>
 
 ## 사용자의 문제로 데이터를 바꾼다
