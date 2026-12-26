@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import BazeMock from '../components/BazeMock.astro';
 import Zoom from '../components/Zoom.astro';
 import { playLink } from '../lib/figures';
-import { LINKS, forLang, isPh } from '../data/site';
+import { bazeSite, forLang, isPh } from '../data/site';
 import { caseLd, postOg } from '../lib/seo';
 import { getPosts } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
@@ -37,7 +37,7 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
           <div><dt>{t.dl[1]}</dt><dd>{BAZE.team}</dd></div>
           <div><dt>{t.dl[2]}</dt><dd>{BAZE.timeline}</dd></div>
           <div><dt>{t.dl[3]}</dt><dd>{BAZE.stack}</dd></div>
-          <div><dt>{t.dl[5]}</dt><dd><a class="link" href={LINKS.baze} target="_blank" rel="noopener">baze.co</a></dd></div>
+          <div><dt>{t.dl[5]}</dt><dd><a class="link" href={bazeSite(lang)} target="_blank" rel="noopener">baze.co</a></dd></div>
         </dl>
       </aside>
       {/* cut from Baze's own product film (1080p), every shot cropped above its burned-in subtitles */}
@@ -72,7 +72,7 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
           <figure class="fig shot expand"><div class="figbox"><Zoom src="/work/baze/decks.webp" width={1900} height={573} alt={t.shot.decks[1]} lang={lang} /></div><figcaption>{t.shot.decks[0]}</figcaption></figure>
         </div>
       </div>
-      <div class="grid"><p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{t.theWriting}</a><a class="link" href={LINKS.baze}>baze.co</a></p></div>
+      <div class="grid"><p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{t.theWriting}</a><a class="link" href={bazeSite(lang)}>baze.co</a></p></div>
     </section>
   </article>
 </Base>

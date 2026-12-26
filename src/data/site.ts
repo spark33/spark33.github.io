@@ -41,7 +41,9 @@ export const siteDescription = (lang: 'en' | 'ko' = 'en') => (lang === 'ko' ? SI
 
 export const LINKS = {
   mindlogic: 'https://mindlogic.ai',
+  mindlogicEn: 'https://mindlogic.ai/en',
   baze: 'https://baze.co',
+  bazeEn: 'https://baze.co/en/', // English pages link to the two En ones: both sites open in Korean (2026-12-26)
   // the Ministry of Education / 한국장학재단 AI 온이음 contract: 120,000 high schoolers (MTN, 2026-09-03)
   onieum: 'https://news.mtn.co.kr/news-detail/2026090316001994138',
 };
@@ -49,9 +51,9 @@ export const LINKS = {
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is a shorter version (only /lab/ shows it).
 // `art` = public things you can open from that job, [label, url]; only where one exists (Deloitte was client work, so none).
 export const EXPERIENCE = [
-  { company: 'Mindlogic', url: LINKS.mindlogic, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',
+  { company: 'Mindlogic', url: LINKS.mindlogicEn, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',
     did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span>: UX, direction, architecture, frontend. Grew with it from 28 to 100+ universities and 750K users; 2,500+ PRs.',
-    art: [['mindlogic.ai', LINKS.mindlogic], ['Baze docs', 'https://docs.mindlogic.ai']] },
+    art: [['mindlogic.ai', LINKS.mindlogicEn], ['Baze docs', 'https://docs.mindlogic.ai']] },
   { company: 'MongoDB', url: 'https://www.mongodb.com', card: 'mongodb', where: 'New York', role: 'UI Engineer', years: '2022–2024',
     did: 'Led the architecture of MongoDB’s first reusable AI chatbot UI library, and of the Next.js docs site (Okta SSO, two CMS migrations).',
     line: 'Led the architecture of lg-chat, MongoDB’s first reusable AI chatbot UI library, and worked on LeafyGreen, its design system.',
@@ -96,7 +98,7 @@ export const SOLA_DAY = [
 
 // ── 한국어 (/ko/). The same facts, said in Korean. Names of roles and products stay as they are.
 const EXPERIENCE_KO = [
-  { ...EXPERIENCE[0], company: '마인드로직', where: '서울', years: '2024–현재',
+  { ...EXPERIENCE[0], company: '마인드로직', url: LINKS.mindlogic, where: '서울', years: '2024–현재',
     did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. PR 2,500개 이상.',
     art: [['mindlogic.ai', LINKS.mindlogic], ['베이즈 문서', 'https://docs.mindlogic.ai']] },
   { ...EXPERIENCE[1], where: '뉴욕',
@@ -129,6 +131,8 @@ const SOLA_DAY_KO = [
   { t: '20:43', who: 'sola · 가족', m: '금요일 밤이니 제주 부모님께 잠깐 전화해 보면 좋겠어요. 짧아도 괜찮아요. 부모님도 내일 할머니 생신 점심이 있는 걸 아신다면 그 얘기를 꺼내기 좋을 거예요.' },
 ];
 
+/** Baze's site in the page's language. */
+export const bazeSite = (lang: 'en' | 'ko') => (lang === 'ko' ? LINKS.baze : LINKS.bazeEn);
 /** Everything above that changes with the language. */
 export const forLang = (lang: 'en' | 'ko') => lang === 'ko'
   ? { EXPERIENCE: EXPERIENCE_KO, EDUCATION: EDUCATION_KO, BAZE: BAZE_KO, SOLA_DAY: SOLA_DAY_KO }

@@ -23,10 +23,10 @@ const WORDS = {
     rsEnd: '20 variants, 7 pages, ~35 min, $22',
     card: {
       baze: (D: any) => `<p><b>Baze</b>, formerly FactChat. 80+ AI models and agents in one account. Built for universities, and open to anyone since October 2026, from ₩5,900 a month.</p>
-      <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">The case study →</a></p>`,
+      <p class="acts">${ext('baze.co', D.links.bazeEn)}<a href="${D.base}/work/baze/">The case study →</a></p>`,
       caseText: '<p><b>The Baze case study.</b> The bet, the hardest call, and the result.</p>',
       mindlogic: (D: any) => `<p><b>Mindlogic</b>, Seoul, since 2019. It makes Baze, used by 750K people at 100+ universities, and Informe, the customer-service agent taking the call above. I lead product there.</p>
-      <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
+      <p class="acts">${ext('mindlogic.ai', D.links.mindlogicEn)}</p>`,
       email: (D: any, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
       writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now. The moon fills as you read.</p>`,
       moon: 'My Korean name is <span lang="ko">상현</span> (Sanghyun), and it sounds like <span lang="ko">상현달</span>, the Korean word for a half-moon. I’ve always tried to see both sides of every coin, and my story has always felt like one where my Korean and American sides sometimes clash and sometimes work together. So a moon felt like the right symbol to sit behind my portfolio.',

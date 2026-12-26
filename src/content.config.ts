@@ -48,6 +48,7 @@ const writingKo = defineCollection({
     glance: z.array(z.tuple([z.string(), z.string()])).optional(),
     links: z.array(z.tuple([z.string(), z.string()])).optional(),
     figure: z.tuple([z.string(), z.string()]).optional(),
+    lead: z.string().optional(), // only where the Korean piece opens with another file than the English one
   }),
 });
 

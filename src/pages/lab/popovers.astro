@@ -18,9 +18,9 @@ const job = (k: string) => EXPERIENCE.find((e) => e.card === k)!;
 const ext = 'target="_blank" rel="noopener"';
 // [what it is, where it's used, the trigger as it appears on the site]
 const RICH: [string, string, string][] = [
-  ['Baze', 'Home, first paragraph', `<a href="${LINKS.baze}" ${ext} data-card="baze">Baze</a>`],
+  ['Baze', 'Home, first paragraph', `<a href="${LINKS.bazeEn}" ${ext} data-card="baze">Baze</a>`],
   ['Baze case study', 'Home project row, Mindlogic row, “I tried this at Baze” notes', `<a href="/work/baze/" data-card="case">The case study</a>`],
-  ['Mindlogic', 'Home hello, experience table', `<a href="${LINKS.mindlogic}" ${ext} data-card="mindlogic">Mindlogic</a>`],
+  ['Mindlogic', 'Home hello, experience table', `<a href="${LINKS.mindlogicEn}" ${ext} data-card="mindlogic">Mindlogic</a>`],
   ['MongoDB', 'Experience table', `<a href="${job('mongodb').url}" ${ext} data-card="mongodb">MongoDB</a>`],
   ['Deloitte Digital', 'Experience table', `<a href="${job('deloitte').url}" ${ext} data-card="deloitte">Deloitte Digital</a>`],
   ['Email', 'Rail, end of every piece', `<button class="copy" data-copy="${EMAIL}" data-card="email">${EMAIL}</button>`],

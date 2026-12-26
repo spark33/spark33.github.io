@@ -223,7 +223,7 @@ if (run('post')) {
   // the lead picture: the frontmatter's lead (or the first picture) opens the page across the grid, after the head, and
   // isn't repeated in the body; a piece without a picture (or one that opens with its live demo) has none
   { const p = await mk({ w: 1440, h: 900 });
-    for (const [path, src] of [['/writing/the-sheet/', 'timeline.jpg'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
+    for (const [path, src] of [['/writing/the-sheet/', 'timeline.jpg'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co-en.jpg'], ['/ko/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const l = await p.evaluate((src) => { const lead = document.querySelector('.pbody > .lead'), head = document.querySelector('.essay-head'), pr = document.querySelector('.post .prose');
         return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && !!pr.querySelector(`img[src*="${src}"]`), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
@@ -635,7 +635,7 @@ if (run('home')) { phase = 'home';
     const tag = `${w} ${L || 'en'}`;
     ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${mobile ? 34 : 64}), ${mobile ? '≤ 5' : '≤ 2'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 2) && Math.abs(r.fs - (mobile ? 33.93 : 63.94)) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
-    ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen (a phone gets the part of it that's readable there), a named link to the full-size file`, r.pic.n === (mobile ? 568 : 1658) && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
+    ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen (a phone gets the part of it that's readable there), a named link to the full-size file`, r.pic.n === (mobile ? 786 : 2283) && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
     ok(`home ${tag}: title, description and share text match the hello`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트 리드/.test(r.title) && /^안녕하세요/.test(r.desc) : /I lead product for Baze/.test(r.title) && /^Hi, I’m Sean/.test(r.desc)), JSON.stringify([r.title, r.desc]));
     ok(`home ${tag}: the whiteboard (three asks, one marker circle), five writing rows, four places, Email in the first screen`, r.asks === 3 && /mark--circle/.test(r.circle) && /w-marker/.test(r.circle) && r.rows === 5 && r.places === 4 && r.email, JSON.stringify(r));
     const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
@@ -1136,7 +1136,7 @@ if (run('passes')) { phase = 'passes';
     ok(`passes 768 ${L || '/en'}: hello > title > section heading`, home.h1 > ab[0] && ab[0] > ab[1], [home.h1, ...ab].join(' > '));
     await p.close();
     p = await open(L + '/work/baze/', 1440, 900); ok(`passes ${L || '/en'}: the mock's model button doesn't promise a listbox`, await p.evaluate(() => { const b = document.querySelector('.mbtn'); return !b.hasAttribute('aria-haspopup') && b.hasAttribute('aria-expanded'); })); await p.close();
-    p = await open(L + '/writing/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src$="baze-co.jpg"]'); i.loading = 'eager'; await i.decode(); return [i.naturalWidth, i.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture ends before the capture's scrollbar`, im[0] === 1424 && im[1] === 890 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();
+    p = await open(L + '/writing/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src*="/palette/baze-co"]'); i.loading = 'eager'; await i.decode(); return [i.naturalWidth, i.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture ends before the capture's scrollbar`, im[0] === 1424 && im[1] === 890 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();
   }
   for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }), out = []; p.on('request', (r) => { if (!r.url().startsWith(B) && !/cloudflareinsights|goatcounter|googletagmanager/.test(r.url())) out.push(r.url()); });
@@ -1358,6 +1358,22 @@ if (run('sources')) { phase = 'sources';
     ok(`sources ${w} ${L || '/en'}: both releases are linked, in this language, neither date broken over two lines`, m.href.join() === (L ? ['1120178', '1122024'] : ['en/1120194', 'en/1122031']).map((x) => `https://www.venturesquare.net/${x}/`).join() && m.safe && m.lines.every((n) => n === 1) && m.over <= 0 && /100%/.test(m.text), JSON.stringify({ ...m, text: undefined }));
     await p.close();
   }
+}
+
+// ── an English reader gets Baze in English (2026-12-26): baze.co opens in Korean, so English pages link to baze.co/en/, Korean ones to
+// baze.co, and the same for mindlogic.ai; and the home picture's phone cut is the same pixels as the whole capture
+if (run('english')) { phase = 'english';
+  const p = await mk({ w: 1440, h: 900 });
+  for (const path of [...EN, ...EN.map((x) => '/ko' + x), '/lab/hero/', '/ko/lab/hero/']) { const r = await p.goto(B + path, { waitUntil: 'load' }); if (r.status() === 404) continue;
+    const a = await p.evaluate(() => [...document.querySelectorAll('a[href*="//baze.co"], a[href*="//mindlogic.ai"]')].map((x) => x.href)), need = /^(\/ko)?\/($|work\/baze|writing\/(palette|the-sheet))/.test(path);
+    if (need || a.length) ok(`english ${path}: baze.co and mindlogic.ai in the page's own language`, (!need || a.some((x) => /baze/.test(x))) && a.every((x) => (path.startsWith('/ko') ? ['https://baze.co/', 'https://mindlogic.ai/'] : ['https://baze.co/en/', 'https://mindlogic.ai/en']).includes(x)), a.join()); }
+  await p.goto(B + '/', { waitUntil: 'load' });
+  const m = await p.evaluate(async () => { const s = document.querySelector('.page-head a.zoom source'), all = new Image(), cut = new Image(); all.src = s.closest('a').href; cut.src = s.srcset; await Promise.all([all.decode(), cut.decode()]);
+    const [x, y, w, h] = s.dataset.crop.split(' ').map(Number), c = cut.naturalWidth, d = cut.naturalHeight, px = (im, ...f) => { const v = document.createElement('canvas'); v.width = c >> 1; v.height = d >> 1; const g = v.getContext('2d'); g.drawImage(im, ...f, 0, 0, v.width, v.height); return g.getImageData(0, 0, v.width, v.height).data; };
+    const P = px(cut, 0, 0, c, d), Q = px(all, x * all.naturalWidth, y * all.naturalHeight, c, d); let diff = 0; for (let k = 0; k < P.length; k++) diff += Math.abs(P[k] - Q[k]);
+    return { full: [all.naturalWidth, all.naturalHeight], attr: [+s.nextElementSibling.getAttribute('width'), +s.nextElementSibling.getAttribute('height')], cut: [c, d], dw: Math.abs(w * all.naturalWidth - c), dh: Math.abs(h * all.naturalHeight - d), diff: +(diff / P.length).toFixed(2) }; });
+  ok('english: the home picture has the size the page says, and its phone cut is a part of it, pixel for pixel', m.full.join() === m.attr.join() && m.dw < .1 && m.dh < .1 && m.diff < 3, JSON.stringify(m));
+  await p.close();
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
