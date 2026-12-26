@@ -11,7 +11,7 @@ tldr: "Hardening FactChat for dark mode and per-customer colors looked like over
 glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first system in 2024, almost single-handed; shipped theming; switched the app to Baze"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The rebrand took a few pull requests, not a rewrite. The hierarchy is still being fixed"]]
 figure: ["2024–26", "one design system, from FactChat to Baze"]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co/en/"]]
-lead: /writing/palette/baze-co-en.jpg
+lead: /writing/palette/baze-co-en.webp
 ---
 
 How much should a design system build for a feature that might never ship? FactChat is a good test, because no customer ever used ours and it still paid for itself. In June we built a way for each university on FactChat to recolor the product in its own school color. When I shipped it in September, we decided customers wouldn't get custom colors after all.
@@ -23,7 +23,7 @@ By then it had already done its real job. The week before, we'd used it to swap 
 The codebase that became Baze started as a console for building chatbots, and it inherited the colors of the console Mindlogic had run since 2023: a mint, `#45EC88`, on a dark slate. Mindlogic's own site used the same mint.
 
 <figure>
-<img src="/writing/palette/mindlogic-2023.jpg" alt="mindlogic.ai in November 2023: white and mint type on a dark navy page that reads ‘Tell us your chatbot needs!’" loading="lazy" width="1440" height="900">
+<img src="/writing/palette/mindlogic-2023.webp" alt="mindlogic.ai in November 2023: white and mint type on a dark navy page that reads ‘Tell us your chatbot needs!’" loading="lazy" width="2880" height="1696" data-small="1200">
 <figcaption>mindlogic.ai, November 2023, from the Wayback Machine.</figcaption>
 </figure>
 
@@ -44,7 +44,7 @@ In August 2025 we pulled FactChat's components out into their own library, logic
 </figure>
 
 <figure>
-<img src="/writing/palette/factchat-2026.jpg" alt="The FactChat homepage in April 2026: a large black FactChat wordmark on white, a blue Contact button, and model logos floating around it" loading="lazy" width="1440" height="900">
+<img src="/writing/palette/factchat-2026.webp" alt="The FactChat homepage in April 2026: a large black FactChat wordmark on white, a blue Contact button, and model logos floating around it" loading="lazy" width="2880" height="1800" data-small="1200">
 <figcaption>factchat.bot, April 2026, from the Wayback Machine. Blue does almost all the work.</figcaption>
 </figure>
 
@@ -96,7 +96,7 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 </figure>
 
 <figure>
-<img src="/writing/palette/baze-co-en.jpg" alt="baze.co in December 2026: a cream page with the headline ‘80+ AI models, one basecamp’, a chat input, and black diamond shapes" loading="lazy" width="1424" height="890">
+<img src="/writing/palette/baze-co-en.webp" alt="baze.co in December 2026: a cream page with the headline ‘80+ AI models, one basecamp’, a chat input, and black diamond shapes" loading="lazy" width="2880" height="1800" data-small="1200">
 <figcaption>baze.co, December 2026. Cream and ink, with coral behind a single word.</figcaption>
 </figure>
 
@@ -109,7 +109,7 @@ Since late September we've been moving the app over screen by screen. We flatten
 </figure>
 
 <figure>
-<img src="/writing/palette/baze-login.jpg" alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760">
+<img src="/writing/palette/baze-login.jpg" alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760" data-small="1200">
 <figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox were September’s tokens. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
 

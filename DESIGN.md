@@ -27,8 +27,10 @@ assembled from those two files; never edit a token there by hand, change the des
 5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
    other language is the same page under /ko/ (or without it), and switching keeps your place.
 6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
-   dialog: Esc, Close or a click beside the picture closes it. On phones the picture is at least twice the screen's width and pans. The only
-   hover cue is the cursor; nothing moves. A capture too wide to read on a phone gets a phone cut: a part of the same file, never
+   dialog: Esc, Close or a click beside the picture closes it. It opens at the capture's own width, bigger than the window or not (2026-12-27: at 1440 a lead used to
+   open at the size it already had), a 2x capture at one and a half windows at most, with the spot you clicked still under the pointer; a scroll, a drag or the arrow keys move it, and Close and the caption stay off it. On phones the picture is
+   at least twice the screen's width and pans. A figure that already shows the capture nearly that big (under 1.2 times) has no link and no zoom cursor. The only
+   hover cue is the cursor; nothing moves. A picture is never drawn past its own pixels, and a page that's still up is captured at 2x, with a 1200px copy for phones (`data-small`). A page that has changed since keeps its old picture and its old date. A capture too wide to read on a phone gets a phone cut: a part of the same file, never
    redrawn (`phone` in `Zoom.astro`, up to 767px; `data-phone` in a piece, up to 560px). At 350 wide the titles in it are at least
    9px. It keeps what the figure is there to show and ends on the capture's own edges (a gap between cards, a grid line), unless two
    things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds

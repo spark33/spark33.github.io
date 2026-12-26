@@ -96,11 +96,15 @@ function fitArrow(note: El) {
 const fitAll = () => {
   document.querySelectorAll<El>('.mk[data-mark]').forEach(fitMark);
   document.querySelectorAll<El>('[data-arrow-to]').forEach(fitArrow);
+  document.querySelectorAll<HTMLElement>('a.zoom').forEach(offer);
+  pans();
 };
 
 // ── expandable figures (2026-12-22): a.zoom opens the picture at full size in a native <dialog>, with the figure's caption.
-// Esc, Close or a click beside the picture closes it, and focus goes back to the figure. On phones the picture is twice as
-// wide as the screen and pans (v2.css). A click with a modifier key, or no <dialog>, follows the link to the file instead.
+// Esc, Close or a click beside the picture closes it, and focus goes back to the figure. It opens at the capture's own width, not at
+// the window's (v2-bridge.css, 3g3), and pans when that's more than fits: by scrolling, dragging or the arrow keys. The spot you clicked
+// stays under the pointer. On phones it's twice as wide as the screen (v2.css). A click with a modifier key, or no <dialog>, follows
+// the link to the file instead. A figure that already shows the capture about as big as the viewer would isn't a link (offer).
 // The picture grows out of its figure and goes back into it (2026-12-24), so you see which one opened. What moves is a copy
 // (.vfly); the dialog itself opens and closes at once, so focus, Esc and the page never wait for it, and a click or Esc halfway
 // turns it around from where it is. Reduced motion and ?still=1: no copy, it just opens.
@@ -108,7 +112,11 @@ const GROW = 250, SHRINK = 200;
 type Spot = { left: number; top: number; width: number; clip: string; dark: number }; // where the whole picture is, how much of it shows, how dark behind it
 let fly: HTMLElement | null = null;
 const land = () => { fly?.remove(); fly = null; };
-const box = (r: DOMRect, dark = 1): Spot => ({ left: r.left, top: r.top, width: r.width, clip: 'inset(0% 0% 0% 0% round 0px)', dark });
+// the whole picture as the viewer shows it: what's past the edges of its pane is cut off
+function box(r: DOMRect, dark = 1): Spot {
+  const p = viewer!.querySelector('.vscroll')!.getBoundingClientRect(), pc = (n: number, of: number) => +(Math.max(0, n) / of * 100).toFixed(3) + '%';
+  return { left: r.left, top: r.top, width: r.width, clip: `inset(${pc(p.top - r.top, r.height)} ${pc(r.right - p.right, r.width)} ${pc(r.bottom - p.bottom, r.height)} ${pc(p.left - r.left, r.width)} round 0px)`, dark };
+}
 // the part of the capture a phone figure shows (Zoom.astro, phone), as fractions: x, y, width, height
 const cropOf = (a: Element) => [...a.querySelectorAll<HTMLSourceElement>('source[data-crop]')].find((s) => matchMedia(s.media).matches)?.dataset.crop!.split(' ').map(Number);
 function inFigure(a: Element, full: DOMRect): Spot {
@@ -141,9 +149,31 @@ function leaveViewer() {
   land(); viewer.classList.remove('flying'); root.classList.remove('viewing');
   if (from && !still() && !RM()) travel(document.body, img, full, a, inFigure(from, full), SHRINK, land);
 }
+// Is there more to see than the figure shows? Its link comes and goes with the window's width (fitAll).
+const WIDE = '(min-width:48em)', MORE = 1.2;
+const fileOf = (a: Element) => a.getAttribute('href') || (a as HTMLElement).dataset.file!;
+function offer(a: HTMLElement) {
+  const im = a.querySelector('img')!, own = +im.getAttribute('width')!, drawn = im.getBoundingClientRect().width;
+  if (!drawn || !own) return;
+  const more = !!cropOf(a) || Math.min(own, matchMedia(WIDE).matches ? own : 2 * innerWidth) >= drawn * MORE;
+  if (more === a.hasAttribute('href')) return;
+  if (more) { a.setAttribute('href', a.dataset.file!); a.setAttribute('aria-haspopup', 'dialog'); delete a.dataset.file; }
+  else { a.dataset.file = a.getAttribute('href')!; a.removeAttribute('href'); a.removeAttribute('aria-haspopup'); }
+}
+// a picture bigger than its pane: a mouse drags it (a finger, a wheel and a trackpad already scroll it), and the arrow keys move it
+const pane = () => viewer!.querySelector<HTMLElement>('.vscroll')!;
+const pans = () => { if (viewer?.open) { const s = pane(); viewer.classList.toggle('pans', s.scrollWidth > s.clientWidth || s.scrollHeight > s.clientHeight); } };
+function grab(e: PointerEvent) {
+  if (e.pointerType !== 'mouse' || e.button || !viewer!.classList.contains('pans')) return;
+  const im = e.currentTarget as HTMLElement, s = pane(), x = e.clientX + s.scrollLeft, y = e.clientY + s.scrollTop, end = new AbortController(), how = { signal: end.signal };
+  im.setPointerCapture(e.pointerId); im.classList.add('held');
+  im.addEventListener('pointermove', (m) => s.scrollTo(x - m.clientX, y - m.clientY), how);
+  for (const t of ['pointerup', 'pointercancel']) im.addEventListener(t, () => { end.abort(); im.classList.remove('held'); }, how);
+}
+const STEP = 80, KEYS: Record<string, number[]> = { ArrowLeft: [-STEP, 0], ArrowRight: [STEP, 0], ArrowUp: [0, -STEP], ArrowDown: [0, STEP] };
 const closeViewer = () => { leaveViewer(); viewer?.close(); };
 let viewer: HTMLDialogElement | null = null, from: HTMLElement | null = null;
-function openViewer(a: HTMLAnchorElement) {
+function openViewer(a: HTMLAnchorElement, at?: { clientX: number; clientY: number }) {
   const root = document.documentElement;
   if (!viewer) {
     viewer = document.createElement('dialog'); viewer.className = 'viewer';
@@ -152,7 +182,13 @@ function openViewer(a: HTMLAnchorElement) {
     v.querySelector('.vclose')!.textContent = client().close;
     v.querySelector('.vclose')!.addEventListener('click', closeViewer);
     v.addEventListener('click', (e) => { if (e.target === v || (e.target as HTMLElement).classList.contains('vscroll')) closeViewer(); });
-    v.addEventListener('keydown', (e) => { if (e.key === 'Escape') leaveViewer(); }); // Esc itself stays the browser's
+    v.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') leaveViewer(); // Esc itself stays the browser's
+      if (!KEYS[e.key] || e.altKey || e.ctrlKey || e.metaKey) return;
+      const [left, top] = KEYS[e.key], s = pane();
+      if (left ? s.scrollWidth > s.clientWidth : s.scrollHeight > s.clientHeight) { e.preventDefault(); s.scrollBy({ left, top }); }
+    });
+    const im = v.querySelector('img')!; im.draggable = false; im.addEventListener('pointerdown', grab);
     v.addEventListener('cancel', leaveViewer); // the back gesture on Android
     v.addEventListener('close', () => { root.classList.remove('viewing'); from?.focus({ preventScroll: true }); });
     document.body.appendChild(v);
@@ -162,10 +198,11 @@ function openViewer(a: HTMLAnchorElement) {
   img.decoding = 'sync'; img.src = a.href; img.alt = src.alt;
   for (const k of ['width', 'height']) img.setAttribute(k, src.getAttribute(k) || '');
   img.style.cssText = src.style.cssText; // its corners
-  img.style.setProperty('--nw', src.getAttribute('width') || String(src.naturalWidth));
-  // a phone figure shows a part of the capture: that part holds its place until the whole of it has loaded
+  const [nw, nh] = [+(src.getAttribute('width') || src.naturalWidth), +(src.getAttribute('height') || src.naturalHeight)];
+  viewer.style.setProperty('--nw', String(nw)); viewer.style.setProperty('--ar', String(nh / nw));
+  // what the figure shows (a part of the capture, or a smaller copy) holds its place until the whole of it has loaded
   const crop = cropOf(a);
-  if (crop) { const [x, y, w, h] = crop, pos = (o: number, s: number) => (s < 1 ? o / (1 - s) * 100 : 0) + '%'; img.style.background = `url("${src.currentSrc}") ${pos(x, w)} ${pos(y, h)} / ${w * 100}% ${h * 100}% no-repeat`;
+  if (crop || src.currentSrc !== img.src) { const [x, y, w, h] = crop || [0, 0, 1, 1], pos = (o: number, s: number) => (s < 1 ? o / (1 - s) * 100 : 0) + '%'; img.style.background = `url("${src.currentSrc}") ${pos(x, w)} ${pos(y, h)} / ${w * 100}% ${h * 100}% no-repeat`;
     img.style.setProperty('--as-cut', src.getBoundingClientRect().width / w + 'px'); } // never smaller here than it was in the figure (v2.css)
   // the caption without its links (they would leave the page from inside the viewer)
   const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
@@ -174,7 +211,12 @@ function openViewer(a: HTMLAnchorElement) {
   viewer.setAttribute('aria-label', words ? note + words : src.alt); // named by its caption: the picture says its own alt
   from = a; root.classList.add('viewing');
   viewer.showModal();
-  viewer.scrollTop = 0; viewer.querySelector('.vscroll')!.scrollLeft = crop ? crop[0] * img.getBoundingClientRect().width : 0; // phones: start at the left edge, or where the figure's part is, and pan
+  // where it starts: on the figure's part, with all of it in view; or with the spot you clicked still under the pointer; or at the left edge
+  const sc = pane(), { width: W, height: H } = img.getBoundingClientRect(); viewer.scrollTop = 0;
+  if (crop) sc.scrollTo(crop[0] * W, (crop[1] + crop[3]) * H - sc.clientHeight);
+  else if (at && matchMedia(WIDE).matches) { const t = src.getBoundingClientRect(), p = sc.getBoundingClientRect(); sc.scrollTo((at.clientX - t.left) / t.width * W - at.clientX + p.left, (at.clientY - t.top) / t.height * H - at.clientY + p.top); }
+  else sc.scrollTo(0, 0);
+  pans();
   viewer.querySelector<HTMLElement>('.vclose')!.focus({ preventScroll: true });
   if (still() || RM()) return;
   const v = viewer, full = img.getBoundingClientRect(); v.classList.add('flying');
@@ -207,9 +249,9 @@ export function initHand() {
   document.fonts.addEventListener?.('loadingdone', () => requestAnimationFrame(fitAll));
   // capture: before Astro's router sees the click
   document.addEventListener('click', (e) => {
-    const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.zoom');
+    const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.zoom[href]');
     if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement) return;
-    e.preventDefault(); openViewer(a);
+    e.preventDefault(); openViewer(a, e.detail ? e : undefined); // no detail: the keyboard
   }, true);
   // a Korean capture's switch (src/lib/figures.ts, data-en): every such figure on the page changes together. Both files are the same
   // size, so nothing moves, and the browser keeps the old picture up until the new one is in.
@@ -221,7 +263,7 @@ export function initHand() {
       const all = [...s.closest('figure')!.querySelectorAll<HTMLAnchorElement>('a.zoom[data-other]')], label = s.textContent!;
       for (const z of all) {
         const other = z.dataset.other!, cut = z.querySelector('source');
-        z.dataset.other = z.getAttribute('href')!; z.setAttribute('href', other); z.querySelector('img')!.setAttribute('src', other);
+        z.dataset.other = fileOf(z); if (z.hasAttribute('href')) z.setAttribute('href', other); else z.dataset.file = other; z.querySelector('img')!.setAttribute('src', other);
         if (cut) cut.srcset = other.replace(/\.\w+$/, '-phone.webp');
       }
       s.setAttribute('href', all[0].dataset.other!); s.textContent = s.dataset.label!; s.dataset.label = label;

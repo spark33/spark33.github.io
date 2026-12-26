@@ -539,11 +539,19 @@ header.wrap{ position:relative; z-index:2; }
 .prose .rules time{ white-space:nowrap; }
 @media (min-width:40.01em){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
 
-/* a cut shown on a wider screen too (data-cut): the viewer never draws its part of the capture smaller than the figure did, and pans when that's wider than the screen */
+/* ---- 3g3. the viewer from a tablet up (over v2.css): the capture at its own width, whatever the window's. A 2x capture stops at one and a
+   half windows, so you still see what you're looking at. The picture is one pane that scrolls both ways, between Close and the caption, so
+   neither is ever on it; in a short window the pane keeps 60% of the height and the caption scrolls ---- */
+.zoom:not([href]){ cursor:auto; }
+.zoom:not([href]) .sr-only{ display:none; }
 @media (min-width:48em){
-  .viewer .vscroll:has(> img[style*="--as-cut"]){ grid-template-columns:minmax(0, 1fr); justify-items:safe center; overflow-x:auto; overscroll-behavior-x:contain; }
-  .viewer img[style*="--as-cut"]{ width:min(calc(var(--nw) * 1px), max(100%, var(--as-cut))); max-width:none; }
+  .viewer{ --w:min(calc(var(--nw) * 1px), max(150vw, 1600px)); padding-inline:0; color-scheme:dark; }
+  .viewer .vscroll{ display:block; flex:0 1 auto; min-height:min(60dvh, calc(var(--w) * var(--ar))); overflow:auto; overscroll-behavior:contain; }
+  .viewer .vscroll img{ display:block; width:var(--w); max-width:none; margin-inline:auto; }
+  .viewer .vcap{ max-width:calc(var(--measure) + 2 * var(--m)); padding-inline:var(--m); }
 }
+.viewer.pans img{ cursor:grab; }
+.viewer.pans img.held{ cursor:grabbing; }
 
 /* ---- 3h. the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
    viewer's own backdrop and picture wait until it lands ---- */
