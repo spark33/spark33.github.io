@@ -18,7 +18,7 @@ assembled from those two files; never edit a token there by hand, change the des
 3. **Grid:** 12 columns, 64px margins (48 under 1200, 20 and 4 columns on phones), 24px gutter. Three text edges only:
    column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
    From 768 to 1199 a piece's section headings go above their text, still on column 1: beside it they'd break over up to six lines.
-   From 768 to 1023 the glance card has its own row, so a lead takes columns 4-12.
+   From 768 to 1023 the glance card has its own row, so a lead takes columns 4-12 and the card's facts go in two columns.
 4. **The hand:** a mark or note shows a decision, a change, a rejected option or Sean's aside, and repeats what the page already
    says. Never decoration, never a note about the site itself. At most one marker moment and two hand moments per screen. Notes are
    2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
@@ -111,6 +111,8 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `tests/run
 
 Sean: rows that opened on hover pushed the list around. So a row is a title with its dek beside it (under it on a phone), the whole row is the link, and
 pointing at it only underlines the title. `tests/e2e.mjs` checks that every row's box stays the same on pointer and keyboard.
+Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, the home and Keep reading included, so a dek never sits closer to
+the next title than to its own (2026-12-26). The same check measures it.
 
 ## Tried and cut
 
