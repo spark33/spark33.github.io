@@ -36,7 +36,7 @@ s.populate(unicodes=used)
 s.subset(font)
 instancer.instantiateVariableFont(font, {'wght': (400, 400, 700)}, inplace=True)
 for n in font['name'].names:
-    if 'retendard' in n.toUnicode() and n.nameID not in (0, 13, 14):  # the copyright and licence lines stay
+    if 'retendard' in n.toUnicode() and n.nameID not in (0, 7, 13, 14):  # the copyright, trademark and licence lines stay
         font['name'].setName(n.toUnicode().replace('Pretendard Variable', NAME).replace('PretendardVariable', 'SiteHangul').replace('Pretendard', NAME), n.nameID, n.platformID, n.platEncID, n.langID)
 font.flavor = 'woff2'
 buf = io.BytesIO()
