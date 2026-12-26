@@ -91,7 +91,37 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 
 *사용자가 곡을 좋아함*의 상세 조회를 보자. 스포티파이는 내가 이 곡을 처음 들은 날, 지금까지 몇 번 들었는지, 어느 해에 제일 많이 들었는지 다 안다. 주간 청취 통계가 보여 주는 건 대개 순위다. 2026년 랩드는 한발 더 나아갔다. 가장 많이 들은 세 곡은 몇 번 들었는지, 언제 처음 만났는지까지 알려 준다.[^4] 그래도 1년에 한 번, 많이 들은 곡만 볼 수 있다. 이 곡이 언제 내 삶에 들어왔고 거기서 어떤 자리를 차지했는지, 곡 하나를 골라 언제든 볼 수 있는 화면은 아직 못 찾았다. 이거면 기능 하나다. 선 위의 빈 상자 하나를 들여다보다가 찾았다.
 
-[Diagram: Your sketch of the missing screen for one liked song: the day you first played it, how many times since, the year it was your most-played.]
+<figure class="song">
+<div class="song-both mk-layer">
+<div class="song-row">
+<p><b>사용자가 곡을 좋아함</b></p>
+<dl>
+<div><dt>생성</dt><dd>플러스 버튼</dd></div>
+<div><dt>목록 조회</dt><dd>좋아요 표시한 곡</dd></div>
+<div class="ask-me"><dt>상세 조회</dt><dd><span class="t-pen"><span data-arrow-to="#song-edge" data-from="right" data-at="left" data-bend="-.8" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div><dt>수정</dt><dd>·</dd></div>
+<div><dt>삭제</dt><dd>좋아요 취소</dd></div>
+</dl>
+</div>
+<div class="song-screen"><span id="song-edge" aria-hidden="true"></span>
+<p class="song-name"><b>좋아하는 곡</b><span>아티스트</span></p>
+<dl>
+<div><dt>처음 들은 날</dt><dd>2021년 3월 14일</dd></div>
+<div><dt>들은 횟수</dt><dd>214번</dd></div>
+</dl>
+<p class="song-most"><b>제일 많이 들은 해는 2023년</b></p>
+<ol role="list">
+<li style="--n:31"><b>31<span class="sr-only">번, </span></b><i aria-hidden="true"></i><span>2021</span></li>
+<li style="--n:18"><b>18<span class="sr-only">번, </span></b><i aria-hidden="true"></i><span>2022</span></li>
+<li class="most" style="--n:97"><b>97<span class="sr-only">번, </span></b><i aria-hidden="true"></i><span>2023</span></li>
+<li style="--n:40"><b>40<span class="sr-only">번, </span></b><i aria-hidden="true"></i><span>2024</span></li>
+<li style="--n:6"><b>6<span class="sr-only">번, </span></b><i aria-hidden="true"></i><span>2025</span></li>
+<li style="--n:22"><b>22<span class="sr-only">번, </span></b><i aria-hidden="true"></i><span>2026</span></li>
+</ol>
+</div>
+</div>
+<figcaption>빈칸에 들어갈 화면을 곡 하나로 그려 봤다. 숫자는 지어낸 것이다. 실제 화면이라면 재생 기록에서 뽑는다.</figcaption>
+</figure>
 
 ## 사용자의 문제로 데이터를 바꾼다
 
