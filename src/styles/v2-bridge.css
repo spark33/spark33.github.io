@@ -82,7 +82,6 @@ header.wrap{ position:relative; z-index:2; }
 .essay-head .glance .g-fig{ line-height:var(--lh-solid); }
 .essay-head .glance .g-links{ margin-top:var(--s5); display:flex; flex-wrap:wrap; column-gap:var(--s5); }
 .glance dd a{ color:var(--link); }
-.glance dd{ text-wrap:pretty; }
 /* below 1024 the prototype puts the card on columns 7-12 beside a lead on 4-9; it gets its own row instead */
 @media (max-width:63.99em){ .page-head .glance{ grid-column:4 / -1; grid-row:auto; align-self:start; max-width:40em; } }
 /* the case study's facts are two or three words each: two columns there, not a list down the edge of an empty card (a piece's facts are sentences and keep the width) */
@@ -107,7 +106,6 @@ header.wrap{ position:relative; z-index:2; }
 .sday li::before{ content:""; position:absolute; top:0; left:calc(var(--at) * 1%); width:var(--s1); height:var(--band); background:var(--ink); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .sday .when{ margin-bottom:var(--s2); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .sday time{ margin-right:var(--s2); font-size:var(--fs-h2); line-height:var(--lh-h2); color:var(--ink); font-variant-numeric:tabular-nums lining-nums; }
-.sday li > p + p{ text-wrap:pretty; }
 .sday figcaption{ margin-top:var(--s6); }   /* as far as one message from the next, so it isn't read as the last one's */
 @container (min-width:40rem){   /* a 768 tablet and a printed page still get the lines */
   .sday ol{ --band:var(--s9); grid-template-columns:repeat(3, minmax(0, 1fr)); padding-top:calc(var(--band) + var(--s7)); }
@@ -147,7 +145,13 @@ header.wrap{ position:relative; z-index:2; }
 .prose h3{ font-weight:var(--sans-w-strong); font-size:var(--fs-body); margin-top:var(--gap-group); }
 .prose h3 + *{ margin-top:var(--s2); }
 .prose strong{ font-weight:var(--sans-w-strong); }
-.prose blockquote{ font-style:normal; border-left:0; padding-left:0; color:var(--ink); font-size:var(--fs-h2); line-height:var(--lh-h2); }
+/* something I typed to the agent: the message as it was sent, on the card gray, at the text's size (at the headings' size it was read as one).
+   The Korean page adds a translation under it, in its own brackets, so the marks go around the message alone */
+.prose > blockquote{ justify-self:start; width:fit-content; max-width:min(100%, calc(var(--fs-body) * 34)); padding:var(--s4) var(--s5); border-radius:var(--r-figure); background:var(--card); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.prose blockquote p:first-child::before{ content:"“"; }
+.prose blockquote p:first-child::after{ content:"”"; }
+.prose blockquote p + p{ margin-top:var(--s2); color:var(--muted); }
+@media (forced-colors:active){ .prose > blockquote{ border:1px solid CanvasText; } }
 .prose :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; }
 .prose figure video{ border-radius:var(--r-figure); }   /* global.css gives a recording the control radius, with more weight */
 .prose figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
@@ -182,6 +186,8 @@ header.wrap{ position:relative; z-index:2; }
   .keep .sec-head .col-head{ grid-column:1 / -1; }
   .keep .sec-head .dek{ margin-top:var(--gap-in); }
 }
+/* the same for the blocks on About and the case study ("Where I've / worked", "가장 어려웠던 / 결정") */
+@media (min-width:48em) and (max-width:74.99em){ .essay-block > .col-head{ grid-column:1 / -1; } }
 @media (max-width:47.99em){
   .prose > *, .prose > h2{ grid-column:1 / -1; }
   .pspec > .wide{ grid-column:1 / -1; }
@@ -270,6 +276,9 @@ header.wrap{ position:relative; z-index:2; }
 .cv .did a{ color:var(--link); }
 
 /* ---- 3g. line breaks: no last line of one word, no year or hyphenated word cut in two ---- */
+:is(main, .site-foot){ text-wrap:pretty; }   /* everything inherits it; headings, titles and hand notes balance instead (v2.css) */
+.prose pre{ text-wrap-style:auto; }
+.pend p, .prose > p:has(> em:first-child):has(> .endmark){ text-wrap:balance; }   /* the two short lines that close a piece. In the credit, pretty lets "me." go when the moon is on its line */
 .nowrap{ white-space:nowrap; }
 .wb .ask .t-pen{ text-wrap:balance; }
 @media (max-width:47.99em){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */
@@ -481,7 +490,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose .refs li::before{ content:none; }
 .prose .refs img{ display:block; width:100%; height:auto; }
 .prose .drained img + img{ margin-top:var(--s2); }   /* palette: the same crop in color, then in gray */
-.prose .refs p{ margin:var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); text-wrap:pretty; }
+.prose .refs p{ margin:var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
 .prose .refs p b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
 @media (max-width:47.99em){ .prose .refs ul{ grid-template-columns:minmax(0, 1fr); } }
 @media (max-width:63.99em){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
@@ -496,7 +505,6 @@ header.wrap{ position:relative; z-index:2; }
 .prose .day li:first-child::before{ border-radius:var(--r-figure) var(--r-figure) 0 0; }
 .prose .day b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); font-variant-numeric:tabular-nums lining-nums; }
 .prose .day li:last-child{ top:auto; bottom:0; display:flex; flex-direction:column; justify-content:flex-end; }
-.prose :is(.refs, .day) figcaption{ text-wrap:pretty; }
 @container (min-width:42.5rem){
   .prose .day ol{ height:8.5rem; }
   .prose .day ol::before{ inset:0 0 auto; width:auto; height:var(--s8); border-radius:var(--r-figure) 0 0 var(--r-figure); }
@@ -521,12 +529,35 @@ header.wrap{ position:relative; z-index:2; }
 /* the 104px header band is 21px tall at 1:5: its label sits inside it, above the line */
 .prose .px i span{ line-height:var(--lh-solid); }
 /* the CRRUD table scrolls in its own box (keyboard too), its caption stays put, and an edge shade says there is more that way.
-   The two white covers travel with the table and hide the shade at the end it has reached */
+   The two white covers travel with the table and hide the shade at the end it has reached.
+   Its empty cell, the "?", is the point of the piece, so the grid fits every screen from 360: from 768 to 1023 it takes the page's full width, and on
+   a phone each name goes over its five answers, which keep their columns. Its roles are written out (src/lib/figures.ts), so it's still read
+   as a table there */
 .prose .crrud .scroll{ overflow-x:auto; background:
   linear-gradient(to right, var(--bg) 30%, transparent) left / 40px 100% no-repeat local,
   linear-gradient(to left, var(--bg) 30%, transparent) right / 40px 100% no-repeat local,
   linear-gradient(to right, color-mix(in srgb, var(--ink) 16%, transparent), transparent) left / 12px 100% no-repeat scroll,
   linear-gradient(to left, color-mix(in srgb, var(--ink) 16%, transparent), transparent) right / 12px 100% no-repeat scroll; }
+.prose .crrud tbody th{ vertical-align:baseline; }
+.prose .crrud thead th{ vertical-align:bottom; }
+@media (min-width:48em) and (max-width:63.99em){ .prose > figure.crrud{ grid-column:1 / -1; } }
+@media screen and (max-width:47.99em){
+  .prose .crrud table{ display:grid; grid-template-columns:repeat(5, auto); column-gap:var(--s2); min-width:0; }
+  .prose .crrud :is(thead, tbody){ display:contents; }
+  .prose .crrud tr{ display:grid; grid-column:1 / -1; grid-template-columns:subgrid; border-bottom:1px solid var(--rule); }
+  .prose .crrud tr > :is(th, td){ border:0; padding-inline:0; }
+  .prose .crrud tbody th{ grid-column:1 / -1; padding-bottom:0; }
+  .prose .crrud thead tr{ align-items:end; }
+  .prose .crrud td.gap{ display:grid; place-items:center; padding-block:0; }
+  .prose .crrud td.gap::after{ right:0; }
+  .prose .crrud tbody th[scope=row]{ font-weight:var(--sans-w-strong); }
+  .prose .crrud tr.grp th{ padding-bottom:var(--s-8); }
+  .prose .crrud td{ padding-top:var(--s1); }
+  .prose .crrud thead th:first-child{ position:absolute; }
+}
+@media screen and (min-width:23.4375em) and (max-width:47.99em){ .prose .crrud .scroll{ background:none; } }   /* nothing to scroll there, and the shade left a tick at each top corner */
+/* 360 to 374: the English words need 334px of the 320, so the grid reaches 12px into the right margin, where nothing lines up with it */
+@media screen and (max-width:23.375em){ .prose:not(:lang(ko)) .crrud .scroll{ margin-right:calc(-1 * var(--s3)); } .prose:not(:lang(ko)) .crrud table{ column-gap:calc(var(--s2) - 1px); } }
 /* the statuses: three to a row on a tablet, two on a phone like the lanes, an arrow only between neighbours */
 @media (min-width:48em) and (max-width:74.99em){
   .prose .flow ol{ display:grid; grid-template-columns:repeat(3, 1fr); }
