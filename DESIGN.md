@@ -73,6 +73,11 @@ assembled from those two files; never edit a token there by hand, change the des
    slices it took about 20 files, and on a slow phone the text changed shape for five seconds. After adding Korean copy, run `scripts/ko-font.py`; until then a new
    character comes from a slice, and `tests/e2e.mjs`, "ko", fails at more than one. The Korean hand can't be cut (its license), so it loads after the page.
 
+19. **A Korean screen can be read in English** (`data-en`, 2026-12-26). On an English page the original capture shows first, and one line under it,
+   "Show in English", swaps in the same capture with its words translated; one press does it for every such screen on the page, here and in the viewer, and the
+   line says "Words translated." The translations are listed box by box in `scripts/translate-shots.json` and drawn by `scripts/translate-shots.mjs`. Only words
+   change: nothing is moved, added or unblurred, and `tests/e2e.mjs`, "swap", compares the two pictures outside the boxes.
+
 ## Nothing unfinished shows (2026-11-22)
 
 The site goes live only when everything on it is real (Sean: "I want all the real content to be completed before the site is live").

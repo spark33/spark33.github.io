@@ -10,6 +10,10 @@
 // data-phone is where the cut sits in the capture, in px: left, top, width, height. The viewer still opens the whole capture.
 // Above 560px the cut would be drawn past its own size, so the whole capture is back. data-target-phone (on the figure, in % of
 // the whole capture like data-target) points the note at something in the cut, far enough from the note for an arrow.
+// A capture in Korean, on an English page, gets a line under it that swaps in the same capture with its words translated
+// (scripts/translate-shots.mjs writes <file>-en.webp and <file>-en-phone.webp):
+//   <img src="/writing/the-sheet/timeline.jpg" data-en …>
+// The original shows first. The switch is a link to the translated file; src/scripts/hand.ts makes it a button for every such figure on the page.
 const MIN = 480; // px: narrower captures don't open
 const attr = (tag: string, k: string) => tag.match(new RegExp(` ${k}="([^"]*)"`))?.[1];
 const n1 = (x: number) => String(Math.round(x * 10) / 10);
@@ -17,7 +21,7 @@ const nums = (s: string) => s.split(' ').map(Number);
 /** Where a phone cut sits in its capture, as fractions (x y width height), for the viewer to grow out of (hand.ts). */
 export const cropAttr = (w: number, h: number, [x, y, cw, ch]: number[]) => [x / w, y / h, cw / w, ch / h].map((n) => +n.toFixed(5)).join(' ');
 
-export const expand = (html: string, open: string) => html.replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/g, (fig) => {
+export const expand = (html: string, open: string, swap: { show: string; hide: string; note: string }) => html.replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/g, (fig) => {
   const tag = fig.match(/^<figure\b[^>]*>/)![0], note = attr(tag, 'data-note');
   let used = false, zoomed = false;
   const body = fig.slice(tag.length).replace(/<img\b[^>]*>/g, (img) => {
@@ -35,9 +39,9 @@ export const expand = (html: string, open: string) => html.replace(/<figure\b[^>
       if (box) { const [x, y, cw, ch] = box, [pl, pt, pw, ph] = nums(attr(tag, 'data-target-phone') || wide); phone = `;--pl:${n1((pl * W / 100 - x) / cw * 100)}%;--pt:${n1((pt * H / 100 - y) / ch * 100)}%;--pw:${n1(pw * W / cw)}%;--ph:${n1(ph * H / ch)}%`; }
       after = `<span class="target" id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%${phone}" aria-hidden="true"></span>`;
     }
-    const src = attr(img, 'src')!, whole = img.replace(/ data-phone="[^"]*"/, '');
+    const src = attr(img, 'src')!, whole = img.replace(/ data-phone="[^"]*"/, '').replace(/ data-en(?=[\s>])/, ''), en = / data-en(?=[\s>])/.test(img);
     const pic = box ? `<picture><source media="(max-width:560px)" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
-    return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}" aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>`;
+    return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}" aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>${en ? `<p class="swap"><span class="sw-note" hidden>${swap.note} </span><a class="link" href="${src.replace(/\.\w+$/, '-en.webp')}" role="button" data-hide="${swap.hide}" data-astro-reload>${swap.show}</a></p>` : ''}`;
   });
   if (!zoomed) return fig;
   const clean = tag.replace(/ data-(note|target|target-phone|bend|seed)="[^"]*"/g, '');

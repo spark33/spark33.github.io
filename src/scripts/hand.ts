@@ -169,7 +169,8 @@ function openViewer(a: HTMLAnchorElement) {
     img.style.setProperty('--as-cut', src.getBoundingClientRect().width / w + 'px'); } // never smaller here than it was in the figure (v2.css)
   // the caption without its links (they would leave the page from inside the viewer)
   const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
-  viewer.querySelector('.vcap')!.textContent = words;
+  const note = a.closest('figure')?.querySelector('.sw-note:not([hidden])')?.textContent || ''; // its words are translated: say so here too
+  viewer.querySelector('.vcap')!.textContent = note + words;
   viewer.setAttribute('aria-label', words || src.alt); // named by its caption: the picture says its own alt
   from = a; root.classList.add('viewing');
   viewer.showModal();
@@ -210,6 +211,20 @@ export function initHand() {
     if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement) return;
     e.preventDefault(); openViewer(a);
   }, true);
+  // a Korean capture's switch (src/lib/figures.ts, data-en): every such figure on the page changes together. Both files are the same
+  // size, so nothing moves, and the browser keeps the old picture up until the new one is in.
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('.swap a');
+    if (!b || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); const on = !b.dataset.show;
+    document.querySelectorAll<HTMLAnchorElement>('.swap a').forEach((s) => {
+      const z = s.closest('figure')!.querySelector<HTMLAnchorElement>('a.zoom')!, img = z.querySelector('img')!, cut = z.querySelector('source');
+      const other = s.getAttribute('href')!; s.setAttribute('href', z.getAttribute('href')!); z.setAttribute('href', other); img.setAttribute('src', other);
+      if (cut) { const was = cut.dataset.other || other.replace(/\.\w+$/, '-phone.webp'); cut.dataset.other = cut.srcset; cut.srcset = was; }
+      if (on) { s.dataset.show = s.textContent!; s.textContent = s.dataset.hide!; } else { s.textContent = s.dataset.show!; delete s.dataset.show; }
+      s.parentElement!.querySelector<HTMLElement>('.sw-note')!.hidden = !on;
+    });
+  }, true);
   // a recording: play it where it is, and hand over to the browser's own controls (src/lib/figures.ts)
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.vplay'), v = a?.parentElement?.querySelector('video');
@@ -218,8 +233,8 @@ export function initHand() {
     if (v.error || v.networkState === v.NETWORK_NO_SOURCE) v.load(); // Firefox gives up on a video that came in with a page swap; ask again
     v.play().catch(() => {}); // refused: the controls are there to press
   }, true);
-  document.addEventListener('keydown', (e) => { // Space presses it too, like any button
-    const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.vplay');
+  document.addEventListener('keydown', (e) => { // Space presses them too, like any button
+    const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.vplay, .swap a');
     if (a && e.key === ' ') { e.preventDefault(); a.click(); }
   });
   everyPage(() => {

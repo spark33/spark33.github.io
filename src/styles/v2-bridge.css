@@ -128,6 +128,11 @@ header.wrap{ position:relative; z-index:2; }
 .prose :is(img, video){ border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; }
 .prose figure video{ border-radius:var(--r-figure); }   /* global.css gives a recording the control radius, with more weight */
 .prose figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--measure); }
+/* a Korean capture's switch (src/lib/figures.ts, data-en): right under the picture, and the caption follows it closely. Its tap area is 44px */
+:is(.prose, .pbody > .lead) .swap{ margin:var(--s3) 0 0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
+.swap .link{ position:relative; white-space:nowrap; }
+.swap .link::after{ content:""; position:absolute; inset:-12px -8px; }
+:is(.prose, .pbody > .lead) .swap + figcaption{ margin-top:var(--s3); }
 .prose :is(figure, p.slot, p:has(> img:only-child)){ margin-block:var(--gap-group) 0; }   /* the gap under it is the next block's own; grid margins add up */
 .prose :is(figure, p.slot, p:has(> img:only-child)) + *{ margin-top:var(--gap-group); }
 .prose > :is(figure, p.slot, p:has(> img:only-child)) + h2{ margin-top:var(--gap-block); }   /* a section starts a block gap under a figure too */

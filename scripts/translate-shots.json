@@ -1,0 +1,61 @@
+{
+  "timeline": { "file": "writing/the-sheet/timeline.jpg", "phone": [539, 0, 534, 602], "font": "Pretendard", "size": 14, "boxes": [
+    [202,9,40,19,"Nov",{"s":13,"b":700}], [1083,9,40,19,"Dec",{"s":13,"b":700}], [12,46,60,17,"Week",{"s":12}], [12,87,80,18,"Releases",{"s":12}],
+    [190,59,60,16,"Mon 23",{"s":12}], [278,59,60,16,"Tue 24",{"s":12}], [367,59,60,16,"Wed 25",{"s":12}], [456,59,60,16,"Thu 26",{"s":12}], [545,59,60,16,"Fri 27",{"s":12}],
+    [635,59,60,16,"Mon 30",{"s":12,"b":700}], [724,59,60,16,"Tue 1",{"s":12}], [812,59,60,16,"Wed 2",{"s":12}], [901,59,60,16,"Thu 3",{"s":12}], [990,59,60,16,"Fri 4",{"s":12}],
+    [1080,59,60,16,"Mon 7",{"s":12}], [1169,59,60,16,"Tue 8",{"s":12}], [1257,59,60,16,"Wed 9",{"s":12}], [1346,59,60,16,"Thu 10",{"s":12}], [1435,59,60,16,"Fri 11",{"s":12}], [1525,59,60,16,"Mon 14",{"s":12}],
+    [588,88,39,17,"R30 out",{"s":13}], [1122,89,50,16,"R31 out",{"s":13,"b":700}],
+    [552,151,157,34,"Clear prompt and search\nhistory on logout"], [552,216,157,34,"Proxy: rebuild Origin,\nblock CSRF"], [552,281,157,34,"HWP compare: block\npath-tampered deletes"],
+    [552,346,157,34,"HWP QA report: escape\nHTML in file names"], [552,411,157,34,"CSV export: shared\nformula escaping"], [552,477,157,34,"Graph CSV export:\nblock running formulas"],
+    [552,542,157,34,"Map CSV export: block\nrunning formulas"], [552,607,157,34,"Custom-domain tenants:\npayment relay page"], [551,681,70,35,"Admin bot\nmgmt, e…"], [640,681,69,35,"School\n→BAZE…"],
+    [1087,151,157,34,"Copied AI answers: fix\nmid-sentence breaks"],
+    [197,223,156,18,"ZDR routing by tenant"], [197,290,156,34,"Match delete wording\nto actual soft delete"], [197,354,156,18,"Group-admin bot approval",{"s":13}], [197,420,156,35,"Embed widget bubble\ntext (tooltipText)"],
+    [731,223,400,18,"Choose which purchase granted org credits come from"], [731,288,400,18,"Group credits for a set period"], [731,353,400,18,"Grant wallet credits from a parent group to a subgroup"],
+    [731,418,400,18,"First-visit onboarding, tailored start screen"], [731,484,400,18,"Take back granted credits"], [731,549,400,18,"Redistribute credits between members"],
+    [731,614,400,18,"Set an expiry date on granted credits"], [731,679,400,18,"Pick members by condition, grant in bulk"],
+    ["tag",202,246,103,14,"R30 · out 11/27"], ["tag",202,376,103,14,"R30 · out 11/27"],
+    ["tag",558,189,96,14,"R31 · out 12/7"], ["tag",558,254,96,14,"R31 · out 12/7"], ["tag",558,320,96,14,"R31 · out 12/7"], ["tag",558,385,96,14,"R31 · out 12/7"], ["tag",558,450,96,14,"R31 · out 12/7"],
+    ["tag",558,515,96,14,"R31 · out 12/7"], ["tag",558,580,96,14,"R31 · out 12/7"], ["tag",558,646,96,14,"R31 · out 12/7"], ["tag",1092,189,104,14,"R32 · out 12/15"],
+    ["tag",736,246,103,14,"R32 · out 12/15"], ["tag",736,311,103,14,"R32 · out 12/15"], ["tag",736,376,103,14,"R32 · out 12/15"], ["tag",736,441,103,14,"R32 · out 12/15"], ["tag",736,507,103,14,"R32 · out 12/15"],
+    ["tag",736,572,103,14,"R32 · out 12/15"], ["tag",736,637,103,14,"R32 · out 12/15"], ["tag",736,702,103,14,"R32 · out 12/15"]
+  ] },
+  "warnings": { "file": "writing/the-sheet/warnings.jpg", "phone": [580, 513, 560, 626], "font": "Pretendard", "size": 14, "boxes": [
+    [16,63,50,17,"Fri 27",{"s":12}], [112,63,50,17,"Mon 30",{"s":12,"b":700}], [206,63,50,17,"Tue 1",{"s":12}], [301,63,50,17,"Wed 2",{"s":12}], [396,63,50,17,"Thu 3",{"s":12}], [490,63,50,17,"Fri 4",{"s":12}],
+    [586,63,50,17,"Mon 7",{"s":12}], [681,63,50,17,"Tue 8",{"s":12}], [776,63,50,17,"Wed 9",{"s":12}], [588,10,40,19,"Dec",{"s":13,"b":700}],
+    [61,94,41,17,"R30 out",{"s":13}], [631,94,53,17,"R31 out",{"s":13,"b":700}],
+    [213,119,300,16,"Limits for group purchases only",{"clip":"top"}], [213,185,400,18,"Choose the limit cycle (month, term, contract)"], [213,254,400,19,"Show the limit in effect and check sub-limits"],
+    ["tag",220,139,108,15,"R32 · out 12/15"], ["tag",220,209,108,15,"R32 · out 12/15"], ["tag",220,278,108,15,"R32 · out 12/15"],
+    [116,360,76,36,"Anonymous\nexit reasons",{"s":13}], [22,1010,169,34,"Check publish requests,\nkeep scope-change rejects",{"s":13}], [22,1080,169,34,"Custom-domain tenants:\npayment relay page"],
+    ["tag",29,1052,102,14,"R31 · out 12/7"], ["tag",29,1121,102,14,"R31 · out 12/7"],
+    [593,1088,222,19,"Newsletter: spam, event tracking"], ["tag",599,1112,108,15,"R32 · out 12/15"],
+    [878,17,400,24,"Newsletter mail: avoid spam, track events",{"s":18,"b":700}], [962,78,52,18,"Project",{"s":14}], [881,130,120,17,"Requirements",{"s":13}],
+    [881,160,695,46,"Keep newsletter mail (events, notices) out of spam folders, and track opens and clicks after\nsending so we can see how it did. Check in R31.",{"s":15.5}],
+    [903,220,305,22,"Spam: align SPF, DKIM, DMARC, add the",{"s":15.5}], [903,247,640,21,"headers and an opt-out link, label ads, check the image and link ratio",{"s":15.5}],
+    [903,275,670,46,"Event tracking: collect send, delivery, bounce, open and click events (SES configuration\nset etc.), add UTMs to links, record landings",{"s":15.5}],
+    [903,328,640,21,"Related: “Split BAZE mail by purpose” (a separate sending domain for events and notices)",{"s":15.5}],
+    [881,373,200,22,"Open questions",{"s":17,"b":700}],
+    [909,407,548,21,"Send from the news domain in “Split BAZE mail by purpose”, in this release?",{"s":15.5}], [909,436,354,21,"Where to see results (admin / dashboard / GA",{"s":15.5,"g":[250,250,250]}],
+    [913,477,190,19,"Related: Split BAZE mail…",{"s":14}], [1148,477,32,19,"Link",{"s":14}],
+    [908,583,43,19,"Plan",{"s":14,"b":600}], [881,623,150,18,"Build notes",{"s":13}], [896,670,360,19,"Add build notes · API shape, components, watch-outs",{"s":14}],
+    [881,724,150,18,"Dev checklist",{"s":13}], [892,766,200,19,"Type an item, then Enter",{"s":14}], [898,838,58,18,"Done if",{"s":13}], [898,885,100,18,"Decisions",{"s":13}], [898,932,100,18,"Linked tasks",{"s":13}],
+    [898,984,94,18,"Source, log",{"s":13}], [881,1047,80,18,"Comments",{"s":13}], [892,1084,460,20,"Leave a comment · @ to mention, Enter to post, ⇧Enter for a new line",{"s":14}]
+  ] },
+  "merged-task": { "file": "writing/the-sheet/merged-task.jpg", "font": "Pretendard", "size": 24, "boxes": [
+    [26,24,500,38,"Mail bounce page improvements",{"s":27,"b":700}], [172,130,88,28,"Project",{"s":23}], [34,218,200,26,"Requirements",{"s":21}],
+    [34,270,1200,82,"Three improvements to the mail bounce page, bundled into one task. Why: to text only the\npeople whose invitation never arrived, the count on screen has to match the number to handle.",{"s":25}],
+    [34,390,900,38,"1. Hide old bounce rows of people who have signed up",{"s":27,"b":700}],
+    [34,450,1200,82,"When someone whose invitation bounced signs up with a corrected address, the old row stays\nin the list. Drop it, so the number on screen matches the number left to handle.",{"s":25}]
+  ] },
+  "old-sheet": { "file": "writing/the-sheet/old-sheet.jpg", "phone": [0, 0, 515, 683], "font": "Lexend", "size": 17, "align": "center", "boxes": [
+    [2,31,112,22,"Key dates",{"a":"left"}], [2,68,112,22,"Epic",{"a":"left"}],
+    [1193,32,50,22,"out",{"b":700,"a":"left"}], [711,68,70,22,"deploy",{"b":700,"a":"left"}], [1137,68,70,22,"deploy",{"b":700,"a":"left"}],
+    [120,132,194,44,"Changes needed\nfor the terms",{"b":700}], [319,132,193,44,"Split chat-history\naccess rights"], [518,143,193,22,"Notices by group",{"b":700}], [717,132,192,44,"Verify name on\ninvite accept",{"b":700}], [1113,143,194,22,"Attendance challenge",{"b":700,"s":16}],
+    [120,214,194,22,"Refund policy consent",{"b":700,"s":16}], [518,214,193,22,"Terms by group",{"b":700}], [319,285,193,46,"Group admin UI:\nproposal"],
+    [120,396,194,24,"Apply BAZE colors"], [319,374,193,46,"Voice input in\nthe message box"], [1008,396,95,24,"launch prep",{"b":700,"s":15}], [1113,385,194,22,"Skills assessment",{"b":700}],
+    [120,457,194,22,"Group custom fields",{"b":700}], [319,446,193,21,"Buy group credits",{"b":700}], [518,447,193,46,"Store bot ranking /\nusage",{"b":700}],
+    [120,538,194,24,"Store posting consent",{"b":700,"s":16}], [319,528,193,22,"Allot group credits",{"b":700}], [518,538,390,24,"Better group credit purchase"],
+    [120,625,390,22,"Default MCP settings per tenant"], [518,625,390,22,"Default MCP settings per tenant"], [915,625,193,46,"Add a mode that\nblocks file uploads"], [1113,614,194,45,"IP block and\nallow lists",{"b":700}],
+    [120,706,390,24,"SOC/ISO certification"], [518,706,390,24,"SOC/ISO certification"], [915,706,390,24,"SOC/ISO certification"],
+    [120,758,194,45,"Better approval for\nfile attachments"], [1113,757,194,45,"Better CI/CD,\nVercel cleanup"]
+  ] }
+}
