@@ -260,14 +260,14 @@ if (run('cls')) {
     await s.evaluateOnNewDocument(() => { window.__cls = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
     const state = () => s.evaluate(() => ({
       box: [...document.querySelectorAll('h1, .lead p')].slice(0, 2).map((e) => Math.round(e.getBoundingClientRect().height)).join('/'),
-      loaded: [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')))].filter((f) => f === 'Host Grotesk' || f === 'Pretendard Variable'),
+      loaded: [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')))].filter((f) => f === 'Host Grotesk' || f === 'Site Hangul'),
     }));
     await s.goto(B + path, { waitUntil: 'domcontentloaded' }); await sleep(700);
     const a = await state();
     hold = false; held.forEach((r) => r.continue().catch(() => {}));
     await sleep(1500); await s.evaluate(() => document.fonts.ready); await sleep(300);
     const z = await state(), cls = await s.evaluate(() => window.__cls);
-    const real = !a.loaded.length && z.loaded.includes('Host Grotesk') && (!path.startsWith('/ko') || z.loaded.includes('Pretendard Variable'));
+    const real = !a.loaded.length && z.loaded.includes('Host Grotesk') && (!path.startsWith('/ko') || z.loaded.includes('Site Hangul'));
     // one known miss: "UI·UX" is 47px wide in Arial and 39px in Host Grotesk, so on a phone the Korean About lead shows one
     // line more until the font arrives. No width setting fixes it; the page may move by that one line there, no more.
     const known = path === '/ko/about/' && w === 390;
@@ -580,13 +580,14 @@ if (run('ko')) { phase = 'ko';
       leak: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin && !a.matches('.langto, .zoom, .vplay') && a.pathname !== '/rss.xml' && !a.pathname.startsWith('/ko/')).map((a) => a.pathname),
       sw: document.querySelector('a.langto')?.getAttribute('href'),
       nav: [...document.querySelectorAll('.snav .links a, .snav .action')].map((a) => a.textContent).join(' '),
-      font: document.fonts.check('400 20px "Pretendard Variable"', '가'),
+      font: [...document.fonts].some((f) => /Site Hangul/.test(f.family) && f.status === 'loaded'),
+      slices: performance.getEntriesByType('resource').filter((r) => /PretendardVariable\.subset/.test(r.name)).length,
     }));
     ok(`ko ${path}: lang=ko, Korean text, hreflang en+ko`, m.lang === 'ko' && m.hangul && m.alt.includes('ko ' + path) && m.alt.includes('en ' + path.slice(3)), JSON.stringify(m));
     ok(`ko ${path}: a fresh visit starts at the top`, (await p.evaluate(() => scrollY)) === 0);
     ok(`ko ${path}: every internal link stays in Korean`, m.leak.length === 0, m.leak.join(' '));
     ok(`ko ${path}: English goes to the same page in English; the nav is Korean`, m.sw === path.slice(3) && m.nav === '작업 글 소개 이메일', `${m.sw} ${m.nav}`);
-    ok(`ko ${path}: Pretendard (Hangul) loaded`, m.font);
+    ok(`ko ${path}: its Hangul is in the one file (over two slices of Pretendard: run scripts/ko-font.py)`, m.font && m.slices <= 2, `loaded=${m.font} slices=${m.slices}`);
   }
   // English pages point 한국어 at their Korean twin, and keep it current across soft navigation
   await p.goto(B + '/', { waitUntil: 'networkidle0' });

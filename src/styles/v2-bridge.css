@@ -29,6 +29,12 @@
 @font-face{font-family:"Pretendard Stand-in";font-weight:100 500;src:local("Noto Sans CJK KR"), local("NotoSansCJKkr-Regular"), local("Noto Sans KR"), local("NotoSansKR-Regular");size-adjust:93.95%;ascent-override:101.3%;descent-override:25.7%;line-gap-override:0%;unicode-range:U+3130-318F, U+AC00-D7A3}
 @font-face{font-family:"Pretendard Stand-in";font-weight:501 900;src:local("Noto Sans CJK KR Bold"), local("NotoSansCJKkr-Bold"), local("Noto Sans KR Bold"), local("NotoSansKR-Bold");size-adjust:93.95%;ascent-override:101.3%;descent-override:25.7%;line-gap-override:0%;unicode-range:U+3130-318F, U+AC00-D7A3}
 html:root{ --sans:"Host Grotesk","Host Stand-in Arial","Host Stand-in Roboto","Pretendard Variable",Pretendard,"Pretendard Stand-in",system-ui,sans-serif; }
+/* Korean pages read their Hangul from one file with only the characters the site uses (scripts/ko-font.py writes the line below), and
+   Pretendard's slices are the fallback for a character it doesn't have yet. English pages have only a word or two of Hangul, so they keep
+   to the slices. The Korean hand is two big files we may not cut (v2.css), so it waits until the page itself is in (hand.ts, .hand-in). */
+@font-face{font-family:"Site Hangul";src:none}
+html:root:lang(ko){ --sans:"Host Grotesk","Host Stand-in Arial","Host Stand-in Roboto","Site Hangul","Pretendard Variable",Pretendard,"Pretendard Stand-in",system-ui,sans-serif; }
+html:root:lang(ko):not(.hand-in){ --hand-ko:"Site Hangul","Pretendard Variable"; --hand-ko-live:var(--hand-ko); }
 
 /* ---- 1. old tokens -> v2 ---- */
 html[data-theme]{ --bg:var(--ground); --fg:var(--ink); --soft:var(--muted); --faint:var(--muted); --rule:var(--line);
