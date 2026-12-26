@@ -1,9 +1,9 @@
-// The English version of a Korean screen in a piece: the same capture with the words on it translated, for readers who press "Show in
-// English" (src/lib/figures.ts, data-en). Run `node scripts/translate-shots.mjs [name…]` after changing translate-shots.json; it writes
+// The English version of a Korean screen in a piece: the same capture with the words on it translated, which an English page shows
+// first (src/lib/figures.ts, data-en). Run `node scripts/translate-shots.mjs [name…]` after changing translate-shots.json; it writes
 // <file>-en.webp, and <file>-en-phone.webp when the capture has a phone cut, and notes in translate-shots.lock.json which words each file was
 // drawn from, so the tests catch a picture that is older than its words. Needs puppeteer-core and Chrome.
 // Only words change: each box is filled with the color already behind it, and the translation is set in the color the Korean had. Nothing is
-// moved, added or unblurred. A box is [x, y, width, height, words, options] in the capture's px; ["tag", …] is a task's small release tag.
+// moved, added or unblurred, and words too small to read in the capture itself stay as they are. A box is [x, y, width, height, words, options] in the capture's px; ["tag", …] is a task's small release tag.
 // Options: s size, b weight, a align, clip "top" for a line the capture itself cuts, g the ground when it can't be read off the box. The run fails when words don't fit their box.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -40,7 +40,7 @@ for (const name of names) {
       lines.forEach((t, i) => {
         const tw = x.measureText(t).width; if (tw > w - (align === 'center' ? 2 : 2) + .5 && !/^R30 out$/.test(t)) fails.push(`${t}: ${Math.round(tw)} in ${w}`);
         const y = o.clip === 'top' ? by + h - 2 : by + lh * i + (lh + cap) / 2;
-        x.fillText(t, align === 'center' ? bx + w / 2 : bx + 2, y);
+        x.fillText(t, align === 'center' ? bx + w / 2 : align === 'right' ? bx + w - 2 : bx + 2, y);
       });
       x.restore();
     }

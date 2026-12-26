@@ -30,7 +30,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["에이전트가 리�
 
 <figure data-note="릴리스는 따로 한 줄" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4" data-bend="-.6" data-seed="122">
 <img src="/writing/the-sheet/timeline.jpg" alt="11월 23일부터 3주를 보여 주는 도구의 타임라인. 위쪽에 날짜가 이어지고, 릴리스 줄에 R30 QA, R31 QA, 12월 7일 R31 출시가 표시돼 있다. 그 아래 한 사람의 줄에 작업 카드가 걸린 날짜만큼 늘어서 있고, 카드마다 ‘R32 · 12/15 출시’처럼 릴리스와 출시일이 붙어 있다" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
-<figcaption>도구로 옮긴 같은 격자, 2026년 11월 말. 사람마다 한 줄이고 위에는 여전히 주가 이어진다. 릴리스는 따로 한 줄을 차지하고, 작업은 걸린 날짜만큼 카드로 이어진다. 이름과 프로필 사진은 가렸다.</figcaption>
+<figcaption>도구로 옮긴 같은 격자, 2026년 11월 말. 사람마다 한 줄이고 위에는 여전히 주가 이어진다. 릴리스는 따로 한 줄을 차지하고, 작업은 걸린 날짜만큼 카드로 이어진다. 이름과 프로필 사진, 작업 제목 여섯 개는 가렸다.</figcaption>
 </figure>
 
 ## 다니는 길은 포장하고 돌아가는 길은 없앤다
@@ -42,7 +42,7 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 그래서 먼저 잘 돌던 부분을 옮겼다. 타임라인과, 작업 상세를 여는 사이드 드로어다. 그다음 불편하던 부분을 고쳤다. 작업을 이번 릴리스에서 다음 릴리스로 옮기는 일, 릴리스 일정을 바꿀 때마다 Jira와 타임라인을 오가던 일, Jira 타임라인에는 하위 작업이 없어서 한 기능의 FE 작업과 BE 작업을 따로따로 고치던 일이다.[^2]
 
 <figure>
-<video controls muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="프로젝트 보드 녹화. 기능 카드를 R32에서 R33으로 끌어 옮기고, 사이드 드로어를 열어 공통 스펙을 고친 뒤 FE와 BE 상태를 바꾼다"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
+<video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="프로젝트 보드 녹화. 기능 카드를 R32에서 R33으로 끌어 옮기고, 사이드 드로어를 열어 공통 스펙을 고친 뒤 FE와 BE 상태를 바꾼다"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
 <figcaption>녹화용 임시 데이터로 찍은 프로젝트 보드. 기능 하나를 끌어서 R32에서 R33으로 옮긴다. 이어서 사이드 드로어를 열어 FE와 BE가 같이 쓰는 스펙을 한 번 고치고, 두 작업의 상태를 차례로 바꾼다. 이름은 가렸다.</figcaption>
 </figure>
 
@@ -91,8 +91,8 @@ W3C의 [HTML 설계 원칙](https://www.w3.org/TR/html-design-principles/#pave-t
 
 <figure class="ba">
 <img src="/writing/the-sheet/card-before.jpg" alt="리디자인 전 베이즈 바이브 코딩 프로젝트 카드. 위에 카페 앱 미리보기가 있고, 아래에 흐리게 가린 프로젝트 이름, 회색 ‘쉬는 중’ 상태와 ‘20시간 전’, ‘앱 멈춤’ 표시가 세 줄로 쌓여 있다" loading="lazy" width="560" height="490">
-<img src="/writing/the-sheet/option-b.jpg" alt="프로토타입 페이지의 시안 B. 프로젝트 카드 여섯 장이 세 열로 놓여 있고, 상태는 미리보기 위 작은 칩으로 올라가 있고, 그 아래 제목, 그 밑에 앱 상태와 시간이 한 줄로 놓여 있다. 두 번째 카드는 마우스를 올린 상태로 메뉴가 열려 있다" loading="lazy" width="1194" height="818" data-phone="13 182 390 321">
-<figcaption>프로토타입 단계를 거친 베이즈 기능 하나, 2026년 11월. 원래의 바이브 코딩 프로젝트 카드와, 시안 세 개가 담긴 페이지에서 에이전트가 추천한 시안 B다. 개발 서버의 테스트 프로젝트이고 이름과 웹 주소 일부는 흐리게 가렸다.</figcaption>
+<img src="/writing/the-sheet/option-b.jpg" alt="시안 B에 있는 같은 카페 프로젝트 카드. ‘쉬는 중’ 상태는 미리보기 위 작은 칩으로 올라갔고, 흐리게 가린 프로젝트 이름 아래에 ‘앱 멈춤’과 ‘20시간 전’이 한 줄로 놓여 있다. 크게 보면 시안 페이지의 카드 여섯 장이 모두 나오고, 두 번째 카드는 마우스를 올린 상태로 메뉴가 열려 있다" loading="lazy" width="1194" height="818" data-cut="13 182 390 321">
+<figcaption>프로토타입 단계를 거친 베이즈 기능 하나, 2026년 11월. 원래의 바이브 코딩 프로젝트 카드와, 시안 세 개 가운데 에이전트가 추천한 시안 B의 같은 카드다. 시안 B 페이지에는 이런 카드가 여섯 장 있다. 개발 서버의 테스트 프로젝트이고 이름과 웹 주소 일부는 흐리게 가렸다.</figcaption>
 </figure>
 
 내가 고르면 일은 도구에 작업으로 들어간다. 제안 하나에 작업 하나가 아니라 화면 하나에 작업 하나다. 한 페이지의 작은 수정 세 개는 한 덩어리 일이고 PR도 하나다. QA 한 바퀴가 끝나면 그런 작업을 묶음째 에이전트에게 넘긴다. 완료 기준은 하나로 정해 두고 PR마다 새로 정하지 않는다. 리뷰를 통과할 것, 코멘트는 전부 고치거나 답할 것, CI가 통과할 것, 화면이 바뀌면 실제 앱에서 찍은 전후 캡처를 붙일 것.

@@ -23,7 +23,7 @@ Waterfall kept the plan in a document someone wrote up front. Agile moved it ont
 Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
 <figure data-note="typed in by hand, every one" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8" data-bend="-.5" data-seed="121">
-<img src="/writing/the-sheet/old-sheet.jpg" data-en alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week’s key dates and a row for the release stage, such as ‘R21 Dev + QA; R22 Dev’ and ‘R22 배포’ (deploy). Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824" data-phone="0 0 515 683">
+<img src="/writing/the-sheet/old-sheet.jpg" data-en alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week’s key dates and a row for the release stage, such as ‘R21 Dev + QA; R22 Dev’ and ‘R22 deploy’. Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824" data-phone="0 0 515 683">
 <figcaption>The old sheet, September 2026: a block of rows per person, the weeks across the top, and each task’s cell stretched over the days it took. The top rows hold the week’s key dates and release stage. Every Jira key was typed in by hand. Names blurred.</figcaption>
 </figure>
 
@@ -34,8 +34,8 @@ Nobody was being lazy. The team planned in one tool and reported in another, and
 <div class="hlist" role="img" aria-label="Linear and Monday, crossed out: they kept the second job. The grid, circled."><span class="t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="111">Linear</span></span><span class="t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="112">Monday</span></span><span class="t-marker chose" aria-hidden="true"><span class="mk" data-mark="circle" data-weight="marker" data-seed="113">the grid</span></span><span class="t-pen why" aria-hidden="true">kept the second job</span></div>
 
 <figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4" data-bend="-.6" data-seed="122">
-<img src="/writing/the-sheet/timeline.jpg" data-en alt="The tool’s timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person’s row below holds task cards that stretch across their days, each labeled with its release and ship date, like ‘R32 · 12/15 출시’ (out 12/15)" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
-<figcaption>The same grid in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names and avatars blurred.</figcaption>
+<img src="/writing/the-sheet/timeline.jpg" data-en alt="The tool’s timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person’s row below holds task cards that stretch across their days, each labeled with its release and ship date, like ‘R32 · out 12/15’" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
+<figcaption>The same grid in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names, avatars and six task titles blurred.</figcaption>
 </figure>
 
 ## Pave the path, obliterate the detour
@@ -47,8 +47,8 @@ The famous objection is older: "It is time to stop paving the cow paths."[^1] Pu
 So I first moved over what already worked, the timeline and the side drawer with a task's details. Then I fixed what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
 
 <figure>
-<video controls muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
-<figcaption>The project board, with throwaway test data. A feature moves from R32 to R33 with one drag. Then its side drawer opens, the spec its FE and BE tasks share gets one edit, and each half’s status changes. Names blurred.</figcaption>
+<video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
+<figcaption>The project board, in Korean, with throwaway test data. A feature moves from R32 to R33 with one drag. Then its side drawer opens, the spec its FE and BE tasks share gets one edit, and each half’s status changes. Names blurred.</figcaption>
 </figure>
 
 On top of the grid I only added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and warnings on the cards and in a task's details when the plan doesn't add up.
@@ -95,9 +95,9 @@ I built the tool, and still build it, the way I now do most of my frontend work:
 The agent researches before I form a view, and keeps what's best for the user apart from what's easy to build.[^3] Then it builds a prototype that doubles as the decision document: the current screen measured, a few real references, two or three clickable options on our real design tokens and messy data, and one recommendation. I wrote up how the agent learned that format [in another piece](/writing/redesign-skill/).
 
 <figure class="ba">
-<img src="/writing/the-sheet/card-before.jpg" alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app stopped’ tag stacked in three rows" loading="lazy" width="560" height="490">
-<img src="/writing/the-sheet/option-b.jpg" alt="Option B from the prototype page: six project cards in three columns, each with its status as a small chip on the preview, the title underneath, then app state and time on one line; the second card shows its hover menu" loading="lazy" width="1194" height="818" data-phone="13 182 390 321">
-<figcaption>The prototype step on a Baze feature, November 2026: the vibe-coding project card as it was, and option B, the agent’s recommendation from a page of three. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
+<img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app off’ tag stacked in three rows" loading="lazy" width="560" height="490">
+<img src="/writing/the-sheet/option-b.jpg" data-en alt="The same café project’s card in option B: the ‘idle’ status is a small chip on the preview, and under the blurred project name ‘app off’ and ‘20 hours ago’ share one line. At full size, all six cards on the option’s page, the second with its hover menu open" loading="lazy" width="1194" height="818" data-cut="13 182 390 321">
+<figcaption>The prototype step on a Baze feature, November 2026: one vibe-coding project card as it was, and the same card in option B, which the agent recommended out of three. It’s one of the six cards on option B’s page. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
 </figure>
 
 Once I choose, the work goes into the tool as tasks, one per screen rather than one per suggestion. Three small fixes to one page are one piece of work and one pull request. At the end of a QA round I hand the agent whole batches of them, with one definition of done that doesn't get renegotiated per PR: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
@@ -122,7 +122,7 @@ The first version needed a lot more to feel intuitive, like hotkeys and notifica
 None of the integrations needed a rulebook about what to write where, because the tool uses the words the work already produces. A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment.
 
 <figure>
-<img src="/writing/the-sheet/merged-task.jpg" data-en alt="The detail panel of a task in R28 titled 메일 반송 페이지 기능 개선, mail-bounce page improvements. Its spec opens by saying three improvements were bundled into one task and why, then begins the first section, on hiding old bounce rows for people who have since signed up" loading="lazy" width="1274" height="547">
+<img src="/writing/the-sheet/merged-task.jpg" data-en alt="The detail panel of a task in R28 titled ‘Mail-bounce page improvements’. Its spec opens by saying three improvements were bundled into one task and why, then begins the first section, on hiding old bounce rows for people who have since signed up" loading="lazy" width="1274" height="547">
 <figcaption>A teammate suggested three fixes to the mail-bounce page in Slack. I replied “do it. R28”, and the agent made three tasks, each split into FE and BE. I asked for one, since it was one screen’s work. This is the merged task, with the three fixes as sections of its spec.</figcaption>
 </figure>
 
