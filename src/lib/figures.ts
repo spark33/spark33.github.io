@@ -14,6 +14,7 @@
 // (scripts/translate-shots.mjs writes <file>-en.webp and <file>-en-phone.webp):
 //   <img src="/writing/the-sheet/timeline.jpg" data-en …>
 // The original shows first. The switch is a link to the translated file; src/scripts/hand.ts makes it a button for every such figure on the page.
+// It's a div, not a p: the language switch finds your place by counting blocks, and the Korean page has no such line (site.ts, BLOCKS).
 const MIN = 480; // px: narrower captures don't open
 const EN = / data-en(="")?(?=[\s/>])/; // the Markdown pass writes it as data-en=""
 const attr = (tag: string, k: string) => tag.match(new RegExp(` ${k}="([^"]*)"`))?.[1];
@@ -42,7 +43,7 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
     }
     const src = attr(img, 'src')!, whole = img.replace(/ data-phone="[^"]*"/, '').replace(EN, ''), en = EN.test(img);
     const pic = box ? `<picture><source media="(max-width:560px)" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
-    return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}" aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>${en ? `<p class="swap"><span class="sw-note" hidden>${swap.note} </span><a class="link" href="${src.replace(/\.\w+$/, '-en.webp')}" role="button" data-hide="${swap.hide}" data-astro-reload>${swap.show}</a></p>` : ''}`;
+    return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}" aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>${en ? `<div class="swap"><span class="sw-note" hidden>${swap.note} </span><a class="link" href="${src.replace(/\.\w+$/, '-en.webp')}" role="button" data-hide="${swap.hide}" data-astro-reload>${swap.show}</a></div>` : ''}`;
   });
   if (!zoomed) return fig;
   const clean = tag.replace(/ data-(note|target|target-phone|bend|seed)="[^"]*"/g, '');
