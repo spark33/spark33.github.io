@@ -28,7 +28,7 @@
   .page-head .lead, .page-head .glance, .page-head > .fig.headfig{ grid-column:4 / -1; grid-row:auto; max-width:none; margin-top:0; order:0; }
   .page-head .lead{ font-size:var(--fs-lead); line-height:1.4; }
   .page-head:has(> .headfig) .glance{ grid-row:auto; order:1; }
-  .glance{ background:none; padding:12px 0 0; break-inside:avoid; }
+  .page-head .glance{ background:none; padding:12px 0 0; break-inside:avoid; }
   .glance .g-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-top:12px; }
   .glance .g-list > div{ margin:0; }
 
@@ -36,11 +36,12 @@
   .pbody, .pbody > .prose, .case .essay-block{ display:block; }
   .pbody > .prose{ --margin:0px; }
   .pbody > .prose > *, .case .essay-block > .col-body{ margin-left:25%; max-width:none; }
+  .pbody .prose > :is(figure, p.slot, p:has(> img:only-child)), .pbody > .lead figure{ width:auto; }   /* on the screen they reach into the margin; here there is none */
   .pbody > .prose > h2{ margin-left:0; }
   .prose > h2 + *, .case .essay-block > .col-head + *{ margin-top:var(--gap-in); }
-  .post .sn{ display:block !important; float:none; width:auto; margin:4px 0 0; padding-left:0; border:0; break-inside:avoid; }
+  .post .sn{ display:block !important; float:none; width:auto; margin:4px 0 8px; padding-left:0; border:0; break-inside:avoid; }
   :is(h2, h3, .sec-head){ break-after:avoid; }
-  :is(figure, .figbox, .glance, pre, .todo, .slot, .towrite, .rows > li, .hlist){ break-inside:avoid; }
+  :is(figure, .figbox, .glance, pre, .todo, .slot, .towrite, .rows > li, .hlist, .wb){ break-inside:avoid; }
   figcaption{ break-before:avoid; }
 
   /* the hand: a note sits above its picture. Its arrow is drawn for the window's layout, so it stays on the screen */
@@ -50,4 +51,8 @@
   /* marks and asks you haven't scrolled to yet are there too */
   svg.mark.pending path{ stroke-dasharray:none; stroke-dashoffset:0; }
   .wb.armed .ask{ opacity:1; }
+  .agent .log li{ opacity:1; translate:none; }
+  .figrow, .fig.shot.two{ align-items:end; }   /* the note over one picture doesn't push it below the other */
+  /* the gray bars over private words, and the fills a figure is read by */
+  .hits .bar, .hits dl, .mornings ul span, .specimen, .medium{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }

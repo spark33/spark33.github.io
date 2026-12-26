@@ -1384,12 +1384,16 @@ if (run('print')) { phase = 'print';
   const { execFileSync } = await import('node:child_process'), dir = fs.mkdtempSync('/tmp/print-');
   const words = (pdf) => { const f = dir + '/p.pdf'; fs.writeFileSync(f, pdf); return execFileSync('pdftotext', ['-bbox', f, '-'], { maxBuffer: 1 << 26 }).toString().split('<page ').slice(1).map((pg) => { const [, w, h] = pg.match(/width="([\d.]+)" height="([\d.]+)"/);
     return { w: +w, h: +h, words: [...pg.matchAll(/<word xMin="([-\d.]+)" yMin="([-\d.]+)" xMax="([-\d.]+)" yMax="([-\d.]+)">([^<]*)</g)].map((m) => [+m[1], +m[2], +m[3], +m[4], m[5]]) }; }); };
-  // two words share ink when their boxes, less the leading at top and bottom, cross by more than a hair
-  const clash = (ws) => { const b = ws.map(([l, t, r, b, x]) => [l + .5, t + (b - t) * .25, r - .5, b - (b - t) * .25, x]), out = []; for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) if (Math.min(b[i][2], b[j][2]) - Math.max(b[i][0], b[j][0]) > 1 && Math.min(b[i][3], b[j][3]) - Math.max(b[i][1], b[j][1]) > 1) out.push(b[i][4] + '×' + b[j][4]); return out; };
+  // two words are on each other when they cross sideways and their middles are closer than any two lines of the page are
+  const clash = (ws) => { const b = ws.filter((w) => w[2] - w[0] > 1 && /[\p{L}\p{N}]/u.test(w[4])), out = []; for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) { const [p, q] = [b[i], b[j]]; if (Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 1 && Math.abs(p[1] + p[3] - q[1] - q[3]) / 2 < Math.min(p[3] - p[1], q[3] - q[1]) * .45) out.push(p[4] + '×' + q[4]); } return out; };
   for (const format of ['letter', 'a4']) for (const path of [...EN, ...KO]) { const p = await mk({ w: 1440, h: 900 }); await p.goto(B + path, { waitUntil: 'networkidle0' });
     const pages = words(await p.pdf({ format, preferCSSPageSize: false, printBackground: false })), all = pages.flatMap((x) => x.words.map((w) => w[4])).join(' ');
     const hit = pages.flatMap((x) => clash(x.words)), off = pages.flatMap((x) => x.words.filter((w) => w[0] < 40 || w[2] > x.w - 40 || w[1] < 30 || w[3] > x.h - 40).map((w) => w[4])), thin = pages.slice(1, -1).filter((x) => x.words.length < 12).length;
     ok(`print ${format} ${path}: no words on top of each other, none past the margins, no page left empty`, !hit.length && !off.length && !thin, JSON.stringify({ pages: pages.length, hit: hit.slice(0, 5), off: off.slice(0, 5), thin }));
+    // and what isn't words: at the paper's width, nothing reaches past the page's edges
+    if (format === 'letter') { await p.setViewport({ width: 680, height: 900 }); await p.emulateMediaType('print'); await sleep(200);
+      const wide = await p.evaluate(() => [...document.querySelectorAll('main :is(img, video, figure, table, li, dl, pre, p, svg)')].filter((e) => !e.closest('.sr-only, .mk, .arrows') && e.getClientRects().length).map((e) => [e.tagName + '.' + (e.getAttribute('class') || ''), Math.round(e.getBoundingClientRect().right)]).filter((x) => x[1] > innerWidth + 1).slice(0, 4));
+      ok(`print ${path}: figures end on the page's right edge`, !wide.length, JSON.stringify(wide)); }
     if (format === 'letter') ok(`print ${path}: whose page it is and how to write back, no menu`, all.includes('seanpark.page') && all.includes('@gmail.com') && !/한국어|English/.test(pages[0].words.slice(0, 12).map((w) => w[4]).join(' ')), pages[0].words.slice(0, 12).map((w) => w[4]).join(' '));
     await p.close(); }
   const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
