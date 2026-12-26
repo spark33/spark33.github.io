@@ -57,7 +57,7 @@ Dark mode came in June 2026. It went in as a semantic layer: every color in the 
 Per-customer colors came straight after. The pitch, at our June retro, was that a university should be able to look like itself. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first.
 
 <figure class="tint">
-<figcaption>This site keeps its blue in one place too. Pick a color and the whole page follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
+<figcaption>This page gets its blue from one place too. Pick a color and all of it follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
 </figure>
 
 That's a lot of machinery for a feature nobody ended up using. The usual objection is YAGNI, "you aren't gonna need it." Martin Fowler, who wrote the standard explanation of it, draws the line where I would: "Yagni only applies to capabilities built into the software to support a presumptive feature, it does not apply to effort to make the software easier to modify." Customer colors were the capability. Being able to recolor everything from one place without breaking anything was the second kind of effort. Michael Feathers calls that a seam: "a place where you can alter behavior in your program without editing in that place." We needed the seam within two months.

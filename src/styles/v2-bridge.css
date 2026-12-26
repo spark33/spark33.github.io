@@ -307,14 +307,15 @@ header.wrap{ position:relative; z-index:2; }
 .prose .paints li:last-child::before{ margin-right:0; border-radius:0 var(--r-figure) var(--r-figure) 0; }
 /* the colors are the content: forced colors and print keep them */
 .prose .paints li::before, .prose .send p, .prose .send i{ forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-/* tint: one choice recolors the whole page (src/lib/tint.ts). The blue has three names in v2.css (--spec, --spec-text, --note) and one value; a checked choice sets it.
+/* tint: one choice recolors the whole page (src/lib/tint.ts). v2.css writes the blue out under three names; here the other two follow --spec, so a choice sets one value.
    Every color here is at least 4.5:1 on white, as text and under white. On paper the page keeps its own blue */
+:root{ --spec-text:var(--spec); --note:var(--spec); }
 @media screen{
-  :root:has(.tint-factchat :checked){ --tint:#1751D0; }
-  :root:has(.tint-violet :checked){ --tint:#9117D0; }
-  :root:has(.tint-ink :checked){ --tint:var(--ink); }
-  :root:has(.tint-set :checked):not(:has(.tint-site :checked)){ --spec:var(--tint); --spec-text:var(--tint); --note:var(--tint); }
+  :root:has(.tint-factchat :checked){ --spec:#1751D0; }
+  :root:has(.tint-violet :checked){ --spec:#9117D0; }
+  :root:has(.tint-ink :checked){ --spec:var(--ink); }
 }
+@media (forced-colors:active){ .prose .tint{ display:none; } }   /* the system picks the colors there */
 .tint-site{ --c:#0078BF; } .tint-factchat{ --c:#1751D0; } .tint-violet{ --c:#9117D0; } .tint-ink{ --c:var(--ink); }
 .prose .tint-set{ display:flex; flex-wrap:wrap; gap:var(--s3) var(--s6); margin:0 0 var(--s5); padding:0; border:0; }
 .prose .tint-set label{ position:relative; display:inline-flex; align-items:center; gap:var(--s3); min-height:44px; font-size:var(--fs-body); line-height:var(--lh-small); cursor:pointer; }
@@ -323,7 +324,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose .tint-set :checked + .chip{ box-shadow:0 0 0 3px var(--ground), 0 0 0 5px var(--ink); }
 .prose .tint-set label:has(:checked){ font-weight:var(--sans-w-strong); }
 .prose .tint-set label:has(:focus-visible){ outline:2px solid var(--ink); outline-offset:4px; border-radius:var(--r-control); }
-.prose .tint-page{ overflow:hidden; border:1px solid var(--line); border-radius:var(--r-figure); font-size:var(--fs-small); line-height:var(--lh-small); user-select:none; }
+.prose .tint-page{ overflow:hidden; border:1px solid var(--line); border-radius:var(--r-figure); font-size:var(--fs-small); line-height:var(--lh-small); user-select:none; pointer-events:none; }
 .prose .tint-page b{ font-weight:var(--sans-w-strong); }
 .prose .tp-nav{ display:flex; align-items:center; gap:var(--s5); padding:var(--s4) var(--s6); }
 .prose .tp-nav b{ margin-right:auto; }

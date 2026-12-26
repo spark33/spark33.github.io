@@ -1294,7 +1294,7 @@ if (run('paints')) { phase = 'paints';
 if (run('paints')) { phase = 'tint';
   const WANT = [['site', 'rgb(0, 120, 191)'], ['factchat', 'rgb(23, 81, 208)'], ['violet', 'rgb(145, 23, 208)'], ['ink', 'rgb(17, 17, 17)']];
   const paint = () => { const g = (q, k) => { const e = document.querySelector(q); return e ? getComputedStyle(e)[k] : 'none'; };
-    return { real: [g('.snav .action', 'backgroundColor'), g('.prose a[target]', 'color'), g('.site-foot', 'backgroundColor'), g('.pend .acts a', 'color')], shown: [g('.tp-nav i', 'backgroundColor'), g('.tp-links u', 'color'), g('.tp-foot', 'backgroundColor')] }; };
+    return { real: [g('.snav .action', 'backgroundColor'), g('.g-links a', 'color'), g('.site-foot', 'backgroundColor'), g('.pend .acts a', 'color')], shown: [g('.tp-nav i', 'backgroundColor'), g('.tp-links u', 'color'), g('.tp-foot', 'backgroundColor')] }; };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     const tag = `tint ${w} ${L || '/en'}`, p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready; const f = document.querySelector('.tint'), P = f.querySelector('.tint-page').getBoundingClientRect(), bad = [];
@@ -1305,13 +1305,15 @@ if (run('paints')) { phase = 'tint';
     ok(`${tag}: four choices, each a finger tall, in their own colors, clear of each other`, m.legend && m.labels.map((x) => x.c).join('|') === WANT.map((x) => x[1]).join('|') && m.labels.every((x, i) => x.h >= 44 && x.one && m.labels.every((y, j) => i === j || x.r <= y.l || y.r <= x.l || x.b <= y.t || y.b <= x.t)), JSON.stringify(m.labels));
     ok(`${tag}: the parts under it fit their frame, 14px or more, and are a picture to a screen reader`, !m.bad.length && m.hidden && m.over <= 0 && !m.slot, JSON.stringify([m.bad, m.hidden, m.over, m.slot]));
     const size = () => p.evaluate(() => [document.documentElement.scrollHeight, document.querySelector('.tint').getBoundingClientRect().height].map((v) => Math.round(v)).join()); // whole px: the chosen name is bolder, nothing else may move
-    const seen = [], sizes = new Set();
-    for (const [k] of WANT) { await p.evaluate((k) => document.querySelector(`.tint-${k}`).scrollIntoView({ block: 'center', behavior: 'instant' }), k); await p.click(`.tint-${k}`); await new Promise((r) => setTimeout(r, 260)); seen.push(await p.evaluate(paint)); sizes.add(await size()); }
+    const left = () => p.evaluate(() => { const o = []; for (const e of document.querySelectorAll('body *')) { if (e.closest('.tint-set')) continue; for (const q of [null, '::before', '::after']) { const c = getComputedStyle(e, q); for (const k of ['color', 'backgroundColor', 'borderTopColor', 'borderBottomColor', 'textDecorationColor', 'fill', 'stroke', 'outlineColor']) if (c[k] === 'rgb(0, 120, 191)') o.push(e.tagName + '.' + (e.getAttribute('class') || '') + (q || '') + ' ' + k); } } return o; });
+    const before = (await left()).length, seen = [], sizes = new Set(); let blue = [];
+    for (const [k] of WANT) { await p.evaluate((k) => document.querySelector(`.tint-${k}`).scrollIntoView({ block: 'center', behavior: 'instant' }), k); await p.click(`.tint-${k}`); await new Promise((r) => setTimeout(r, 260)); seen.push(await p.evaluate(paint)); sizes.add(await size()); if (k !== 'site') blue.push(...await left()); }
+    ok(`${tag}: every element that was the site's blue took the choice, none was missed`, before > 20 && !blue.length, JSON.stringify([before, blue.slice(0, 8)]));
     ok(`${tag}: a click recolors the real menu button, links and footer, and the parts, all alike; nothing moves`, seen.every((s, i) => [...s.real, ...s.shown].every((c) => c === WANT[i][1])) && sizes.size === 1, JSON.stringify([seen, [...sizes]]));
     if (w === 1440) {
       await p.focus('.tint-ink input'); await p.keyboard.press('ArrowLeft'); await new Promise((r) => setTimeout(r, 260));
       ok(`${tag}: arrow keys choose too, with a ring around the choice`, (await p.evaluate(paint)).real[0] === WANT[2][1] && await p.evaluate(() => getComputedStyle(document.querySelector('.tint-violet')).outlineStyle === 'solid'));
-      await p.emulateMediaType('print'); const pr = await p.evaluate(() => [getComputedStyle(document.querySelector('.tint')).display, getComputedStyle(document.querySelector('.prose a[target]')).color]); await p.emulateMediaType('screen');
+      await p.emulateMediaType('print'); const pr = await p.evaluate(() => [getComputedStyle(document.querySelector('.tint')).display, getComputedStyle(document.querySelector('.g-links a')).color]); await p.emulateMediaType('screen');
       ok(`${tag}: paper keeps the page's own blue and leaves the choice out`, pr[0] === 'none' && pr[1] === WANT[0][1], pr.join());
       await p.evaluate(() => document.querySelector('.snav .links a[href*="about"]').click()); await p.waitForFunction(() => /about/.test(location.pathname) && document.querySelector('.cv')); await new Promise((r) => setTimeout(r, 400));
       ok(`${tag}: the next page is blue again`, await p.evaluate(() => getComputedStyle(document.querySelector('.site-foot')).backgroundColor) === WANT[0][1]);

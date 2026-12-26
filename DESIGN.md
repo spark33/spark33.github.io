@@ -53,7 +53,7 @@ assembled from those two files; never edit a token there by hand, change the des
    control the captures don't show.
    Its closing advice, take the color out and look, is done on its own captures (`.refs.drained`, 2026-12-26): one crop in color, the same crop in gray under
    it, and one line on what changed. The gray is computed from the crop, nothing is redrawn.
-   Its claim that one place recolors everything is done on this site (`.tint`, `src/lib/tint.ts`, 2026-12-26): a choice of four colors sets the blue on `:root`, so
+   Its claim that one place recolors everything is done on this site (`.tint`, `src/lib/tint.ts`, 2026-12-26): a choice of four colors sets `--spec` on `:root`, the one value every blue follows, so
    the real menu, links and footer change with the parts shown under it. They are this site's own parts in its own words, not a stand-in for the product. CSS only, no
    transition, gone when you leave the page. A color joins the choice only at 4.5:1 on white or more.
 13. **Tried and cut: a result drawn as counted dots** (2026-12-25, #20). Sean wasn't sure he liked it, so the case study's result is a paragraph again.
