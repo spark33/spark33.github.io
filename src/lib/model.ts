@@ -108,7 +108,7 @@ function draw(L: Layout, lang: Lang, cls: string): string {
     verbs.push(`<rect x="${f(x - vw / 2)}" y="${f(y - 14)}" width="${f(vw)}" height="28"/><text x="${f(x)}" y="${f(y)}" dy=".32em">${l.verb}</text>`);
   });
   const boxes = Object.entries(L.at).map(([k, [x, y]], _i, _all, w = L.own?.[k] ?? bw) => `<rect x="${x - w / 2}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="6"/><text x="${x}" y="${y}" dy=".35em">${NOUNS[lang][k]}</text>`);
-  return `<svg class="${cls}" viewBox="1 ${L.top} ${L.w} ${L.h}" role="img" aria-label="${SAY[lang]}"><g class="lines">${strokes.join('')}</g><g class="verbs">${verbs.join('')}</g><g class="nouns">${boxes.join('')}</g><path class="ring" d="${circle(L.at.play, bw / 2 + 11, bh / 2 + 10)}"/></svg>`;
+  return `<svg class="${cls}" viewBox="1 ${L.top} ${L.w} ${L.h}" role="img" aria-label="${SAY[lang]}"><g class="lines">${strokes.join('')}</g><g class="verbs" font-size="24">${verbs.join('')}</g><g class="nouns" font-size="18">${boxes.join('')}</g><path class="ring" d="${circle(L.at.play, bw / 2 + 11, bh / 2 + 10)}"/></svg>`;
 }
 
 /** Fills every <figure class="model"> in a piece's HTML. */
