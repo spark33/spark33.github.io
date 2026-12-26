@@ -1378,6 +1378,27 @@ if (run('english')) { phase = 'english';
   await p.close();
 }
 
+// ── on paper (2026-12-26): each page saved as a PDF from the top, nothing scrolled first. The words are read back out with their boxes
+// (pdftotext), so a caption that lands on the text, a word cut by the page's edge or a page left almost empty shows up
+if (run('print')) { phase = 'print';
+  const { execFileSync } = await import('node:child_process'), dir = fs.mkdtempSync('/tmp/print-');
+  const words = (pdf) => { const f = dir + '/p.pdf'; fs.writeFileSync(f, pdf); return execFileSync('pdftotext', ['-bbox', f, '-'], { maxBuffer: 1 << 26 }).toString().split('<page ').slice(1).map((pg) => { const [, w, h] = pg.match(/width="([\d.]+)" height="([\d.]+)"/);
+    return { w: +w, h: +h, words: [...pg.matchAll(/<word xMin="([-\d.]+)" yMin="([-\d.]+)" xMax="([-\d.]+)" yMax="([-\d.]+)">([^<]*)</g)].map((m) => [+m[1], +m[2], +m[3], +m[4], m[5]]) }; }); };
+  // two words share ink when their boxes, less the leading at top and bottom, cross by more than a hair
+  const clash = (ws) => { const b = ws.map(([l, t, r, b, x]) => [l + .5, t + (b - t) * .25, r - .5, b - (b - t) * .25, x]), out = []; for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) if (Math.min(b[i][2], b[j][2]) - Math.max(b[i][0], b[j][0]) > 1 && Math.min(b[i][3], b[j][3]) - Math.max(b[i][1], b[j][1]) > 1) out.push(b[i][4] + '×' + b[j][4]); return out; };
+  for (const format of ['letter', 'a4']) for (const path of [...EN, ...KO]) { const p = await mk({ w: 1440, h: 900 }); await p.goto(B + path, { waitUntil: 'networkidle0' });
+    const pages = words(await p.pdf({ format, preferCSSPageSize: false, printBackground: false })), all = pages.flatMap((x) => x.words.map((w) => w[4])).join(' ');
+    const hit = pages.flatMap((x) => clash(x.words)), off = pages.flatMap((x) => x.words.filter((w) => w[0] < 40 || w[2] > x.w - 40 || w[1] < 30 || w[3] > x.h - 40).map((w) => w[4])), thin = pages.slice(1, -1).filter((x) => x.words.length < 12).length;
+    ok(`print ${format} ${path}: no words on top of each other, none past the margins, no page left empty`, !hit.length && !off.length && !thin, JSON.stringify({ pages: pages.length, hit: hit.slice(0, 5), off: off.slice(0, 5), thin }));
+    if (format === 'letter') ok(`print ${path}: whose page it is and how to write back, no menu`, all.includes('seanpark.page') && all.includes('@gmail.com') && !/한국어|English/.test(pages[0].words.slice(0, 12).map((w) => w[4]).join(' ')), pages[0].words.slice(0, 12).map((w) => w[4]).join(' '));
+    await p.close(); }
+  const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
+  const m = await p.evaluate(() => { const see = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).length, foot = getComputedStyle(document.querySelector('.site-foot .mail')).color;
+    return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.arrows'].filter(see), foot, undrawn: [...document.querySelectorAll('svg.mark.pending path')].filter((x) => getComputedStyle(x).strokeDashoffset !== '0px').length, notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
+  ok('print: only screen parts are gone, the email is ink, every mark is drawn, every margin note is there', !m.gone.length && m.foot === 'rgb(17, 17, 17)' && !m.undrawn && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
+  await p.close();
+}
+
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
 console.log(`\n${passes} passing, ${fails} failing`);
 await browser.close();

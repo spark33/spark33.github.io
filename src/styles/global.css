@@ -1,5 +1,5 @@
 /* The base under v2.css and v2-bridge.css: the reset, the motion, spacing and radius tokens, and the parts that came through the
-   December 2026 redesign (the prose of a piece and its figures, the margin notes, the demos, the Baze mock, print). Colors, type
+   December 2026 redesign (the prose of a piece and its figures, the margin notes, the demos, the Baze mock). Colors, type
    sizes and fonts are the design system's: v2.css holds them and v2-bridge.css hands them to the names used here. What only
    the /lab/ pages still need is in lab.css. */
 
@@ -339,15 +339,6 @@ main{margin-left:calc(var(--gut) + var(--rail));padding-right:var(--s-48);max-wi
 .nf{display:grid}
 .nf{min-height:78vh;align-content:center;justify-items:start;gap:var(--s-16)}
 .nf p{font-size:var(--t-xl)}
-
-@media print{
-  @page{margin:18mm}
-  .more,.pend,.anc,.cp,.specimen .row{display:none!important}
-  html{background:#fff;color:#000;font-size:10.5pt}
-  main{margin:0;padding:0}
-  .post{max-width:none;--margin:0px}.post .sn{display:block!important;float:none;width:auto;font-size:9pt;color:#444;border-left:1px solid #999;padding-left:var(--s-8);margin:.4em 0 .8em}
-  a{text-decoration:none}
-}
 
 @media (max-width:900px){
   /* one column: the case study kept its desktop grid (200px + text), which squeezed tablets into the 200px track */

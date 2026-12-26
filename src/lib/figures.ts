@@ -52,5 +52,5 @@ export const playLink = (src: string, name: string) =>
   `<a class="vplay" href="${src}" role="button" data-astro-reload><span class="sr-only">${name}</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M25.5 20.5v23L45 32z"/></svg></a>`;
 export const playable = (html: string, play: string) => html.replace(/<video\b((?:"[^"]*"|[^">])*)>([\s\S]*?)<\/video>/g, (all, attrs, inner) => {
   const src = attr(all, 'src'), rest = attrs.replace(/ controls(="[^"]*")?(?=\s|$)/, '');
-  return src && rest !== attrs ? `<div class="figbox"><video${rest} aria-hidden="true">${inner}</video>${playLink(src, play + (attr(all, 'aria-label') || ''))}</div>` : all;
+  return src && rest !== attrs ? `<div class="figbox"><video${rest} aria-hidden="true" tabindex="-1">${inner}</video>${playLink(src, play + (attr(all, 'aria-label') || ''))}</div>` : all;
 });

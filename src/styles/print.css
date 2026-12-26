@@ -1,0 +1,53 @@
+/* On paper, or saved as a PDF (2026-12-26). Loaded last by Base.astro; the resume has its own print rules (resume.css).
+   The screen's layout doesn't survive page breaks: Chrome pushes a picture to the next page without moving what follows it
+   in the same grid, so captions landed on the text. Here a piece is plain blocks on the same two edges (headings on column 1,
+   text on column 4), in pt, with what only works on a screen left out. Whatever the window was, paper gets this one layout.
+   tests/e2e.mjs, "print", reads the words back out of the PDFs and fails if any two overlap. */
+@media print{
+  @page{ margin:16mm 18mm 18mm; }
+  :root{ --m:0px; --cols:12; --gutter:16px;
+    --fs-display:26pt; --fs-title:24pt; --fs-h2:15pt; --fs-lead:13pt; --fs-body:10.5pt; --fs-small:8.5pt;
+    --gap-in:12px; --gap-group:24px; --gap-block:36px; --gap-section:40px; --gap-hero:40px; }
+  html, body{ background:none; }
+  p, li, dd, figcaption{ orphans:3; widows:3; }
+
+  /* the frame: whose page it is and where it lives; the menu, the buttons and the next pieces are for the screen */
+  .skip, .snav .links, .snav .acts, .keep, .pfoot, .case .links.more, .vplay, .anc, .cp, .copy, .specimen .row, .mctl button, .runs button{ display:none !important; }
+  .snav{ min-height:0; padding:0; flex-wrap:nowrap; }
+  .snav .name{ min-height:0; }
+  .snav::after{ content:"seanpark.page"; font-size:var(--fs-small); color:var(--muted); }
+  .site-foot{ background:none; color:var(--ink); break-inside:avoid; }
+  .site-foot .inner-pad{ display:flex; align-items:baseline; gap:24px; margin-top:var(--gap-block); padding:12px 0 0; border-top:1px solid var(--line); font-size:var(--fs-small); }
+  .site-foot :is(h2, .tonight, .built){ display:none; }
+  .site-foot .mail{ font-size:inherit; line-height:inherit; letter-spacing:0; margin:0; text-decoration:none; }
+  .site-foot .foot{ margin:0; gap:24px; }
+  .site-foot .foot a{ min-height:0; }
+
+  /* the head */
+  .page-head{ row-gap:20px; }
+  .page-head .lead, .page-head .glance, .page-head > .fig.headfig{ grid-column:4 / -1; grid-row:auto; max-width:none; margin-top:0; order:0; }
+  .page-head .lead{ font-size:var(--fs-lead); line-height:1.4; }
+  .page-head:has(> .headfig) .glance{ grid-row:auto; order:1; }
+  .glance{ background:none; padding:12px 0 0; break-inside:avoid; }
+  .glance .g-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-top:12px; }
+  .glance .g-list > div{ margin:0; }
+
+  /* the text: blocks, not a grid */
+  .pbody, .pbody > .prose, .case .essay-block{ display:block; }
+  .pbody > .prose{ --margin:0px; }
+  .pbody > .prose > *, .case .essay-block > .col-body{ margin-left:25%; max-width:none; }
+  .pbody > .prose > h2{ margin-left:0; }
+  .prose > h2 + *, .case .essay-block > .col-head + *{ margin-top:var(--gap-in); }
+  .post .sn{ display:block !important; float:none; width:auto; margin:4px 0 0; padding-left:0; border:0; break-inside:avoid; }
+  :is(h2, h3, .sec-head){ break-after:avoid; }
+  :is(figure, .figbox, .glance, pre, .todo, .slot, .towrite, .rows > li, .hlist){ break-inside:avoid; }
+  figcaption{ break-before:avoid; }
+
+  /* the hand: a note sits above its picture. Its arrow is drawn for the window's layout, so it stays on the screen */
+  svg.arrows{ display:none; }
+  .figbox.mk-layer:has(> .mnote), .pbody > .lead .figbox.mk-layer:has(> .mnote){ margin-top:0; }
+  .mnote, .pbody > .lead .mnote{ position:static; translate:none; width:auto; margin:0 0 6px; padding:0; text-align:left; }
+  /* marks and asks you haven't scrolled to yet are there too */
+  svg.mark.pending path{ stroke-dasharray:none; stroke-dashoffset:0; }
+  .wb.armed .ask{ opacity:1; }
+}
