@@ -14,7 +14,7 @@ let html = tints(models(playable(expand(tables(await Astro.slots.render('default
 const m = lead === false ? undefined : [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => (lead ? f[0].includes(lead) : /<(img|video)\b/.test(f[0]) && !f[0].startsWith('<figure class="refs"')));
 let fig = '';
 if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
-// above the lead picture there is no margin: the note sits on column 4 and its arrow reaches back to the frame's top edge (v2-bridge.css)
+// above the lead picture there is no margin: the note sits on column 4 and its arrow reaches back to the frame's top edge (site.css)
 fig = fig.replace(/(<span data-arrow-to="[^"]*" )data-from="right" data-at="left" data-bend="[^"]*"/, '$1data-from="left" data-at="top" data-bend=".8" data-frame');
 ---
 {fig && <div class="lead" set:html={fig} />}

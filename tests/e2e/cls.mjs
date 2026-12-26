@@ -9,7 +9,7 @@ export default async () => {
     const cls = await p.evaluate(() => window.__cls);
     ok(`${path}: layout shift on load is tiny (CLS < 0.02)`, cls < 0.02, 'CLS=' + cls.toFixed(4));
   }
-  // slow fonts: every web font is held back until the first measurement, then let through. The stand-ins (v2-bridge.css, 0)
+  // slow fonts: every web font is held back until the first measurement, then let through. The stand-ins (site.css, 1)
   // keep the title and the lead on the same number of lines, so nothing below them moves. Needs Liberation Sans and
   // Noto Sans CJK on the machine (tests/run.sh installs them and stops if it can't).
   for (const [w, h] of [[390, 844], [1440, 900]]) for (const path of ['/', '/work/baze/', '/writing/the-sheet/', '/ko/', '/ko/about/', '/ko/writing/the-sheet/', '/ko/writing/sola/']) {

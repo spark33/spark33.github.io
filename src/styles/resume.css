@@ -1,4 +1,4 @@
-/* The resume (src/views/Resume.astro), loaded only there and on its own: no global.css, no v2.css. It takes site v2's
+/* The resume (src/views/Resume.astro), loaded only there and on its own: no v2.css, no site.css. It takes site v2's
    look from the design system's tokens, copied below: white, ink, Host Grotesk at two weights, Riso blue on what you can
    follow or press, space instead of rules. No handwriting (it marks a decision in a story, and a resume has none) and
    one paper, like the rest of v2. On screen it sits on v2's grid; in print it's one column on one US Letter page.

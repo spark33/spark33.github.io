@@ -21,7 +21,7 @@ export default async () => {
     ok(`ko ${path}: English goes to the same page in English; the nav is Korean`, m.sw === path.slice(3) && m.nav === '작업 글 소개 이메일', `${m.sw} ${m.nav}`);
     ok(`ko ${path}: its Hangul is in the one file (over one slice of Pretendard: run scripts/ko-font.py)`, m.font && m.slices <= 1, `loaded=${m.font} slices=${m.slices}`);
   }
-  { // the hand waits for the page, then comes in (IM혜민체, v2-bridge.css 0 and hand.ts)
+  { // the hand waits for the page, then comes in (IM혜민체, site.css 1 and hand.ts)
     const q = await mk(), seen = [];
     await q.evaluateOnNewDocument(() => { addEventListener('load', () => { window.__early = document.documentElement.classList.contains('hand-in') || performance.getEntriesByType('resource').some((r) => /Hyemin/.test(r.name)); }, true); });
     q.on('request', (r) => { if (/Hyemin/.test(r.url())) seen.push(r.url()); });

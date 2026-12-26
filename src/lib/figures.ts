@@ -40,7 +40,7 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
       used = true; layer = ' mk-layer';
       const wide = attr(tag, 'data-target') || '0 0 100 100', [l, t, w, h] = nums(wide), seed = attr(tag, 'data-seed') || '1', id = 'note-' + seed;
       before = `<p class="mnote t-pen" style="--at:${n1(t + h / 2)}%" aria-hidden="true"><span data-arrow-to="#${id}" data-from="right" data-at="left" data-bend="${attr(tag, 'data-bend') || '-.5'}" data-from-phone="bottom" data-at-phone="top" data-seed="${seed}">${note}</span></p>`;
-      // the same spot inside the phone cut (v2-bridge.css swaps them)
+      // the same spot inside the phone cut (site.css swaps them)
       let phone = '';
       if (box) { const [x, y, cw, ch] = box, [pl, pt, pw, ph] = nums(attr(tag, 'data-target-phone') || wide); phone = `;--pl:${n1((pl * W / 100 - x) / cw * 100)}%;--pt:${n1((pt * H / 100 - y) / ch * 100)}%;--pw:${n1(pw * W / cw)}%;--ph:${n1(ph * H / ch)}%`; }
       after = `<span class="target" id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%${phone}" aria-hidden="true"></span>`;

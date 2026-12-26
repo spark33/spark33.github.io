@@ -102,7 +102,7 @@ const fitAll = () => {
 
 // ── expandable figures (2026-12-22): a.zoom opens the picture at full size in a native <dialog>, with the figure's caption.
 // Esc, Close or a click off the picture (over or under it, when it's as wide as the window) closes it, and focus goes back to the figure. It opens at the capture's own width, not at
-// the window's (v2-bridge.css, 3g3), and pans when that's more than fits: by scrolling, dragging or the arrow keys. The spot you clicked
+// the window's (site.css, 9), and pans when that's more than fits: by scrolling, dragging or the arrow keys. The spot you clicked
 // stays under the pointer. On phones it's twice as wide as the screen (v2.css). A click with a modifier key, or no <dialog>, follows
 // the link to the file instead. A figure that already shows the capture about as big as the viewer would isn't a link (offer).
 // The picture grows out of its figure and goes back into it (2026-12-24), so you see which one opened. What moves is a copy
@@ -242,7 +242,7 @@ let started = false;
 export function initHand() {
   if (started) return; started = true;
   let rt = 0;
-  // the Korean hand (two files from a CDN, 560KB) waits for the page: text and pictures first, then the notes (v2-bridge.css, 0)
+  // the Korean hand (two files from a CDN, 560KB) waits for the page: text and pictures first, then the notes (site.css, 1)
   const handIn = () => document.documentElement.classList.add('hand-in');
   if (new URLSearchParams(location.search).has('still') || document.readyState === 'complete') handIn(); else addEventListener('load', handIn, { once: true });
   document.addEventListener('astro:after-swap', handIn); // the next page starts with it
