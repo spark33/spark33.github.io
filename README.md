@@ -61,5 +61,7 @@ To publish, set `UNDER_CONSTRUCTION = false`. The build fails if a placeholder o
 - `src/lib/seo.ts` decides what's indexable and writes the JSON-LD. The facts about Sean are in `PERSON` in `src/data/site.ts`.
 - `src/lib/llms.ts` writes `/llms.txt`, `/llms-full.txt` and `/writing/<slug>.md`, the site as plain text.
 - A piece is a draft until its frontmatter has `published: YYYY-MM-DD`: listed on the site, but noindex and left out of the sitemap, the feed and `llms.txt`.
+- The home page's picture, Baze's model picker, is recaptured from baze.co by `node scripts/picker.mjs`. Run it when the models in it look old, update the month in the
+  caption, then remake the share cards.
 - Share cards come from one template, `scripts/og-card.html`, filled in by `node scripts/og.mjs`. Rerun it when a title, a dek or a figure a card
   shows changes; the e2e suite fails when a card is missing or out of date. Only pictures with nothing private go on a card.

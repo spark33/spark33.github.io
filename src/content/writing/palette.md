@@ -10,8 +10,8 @@ keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens
 tldr: "Hardening FactChat for dark mode and per-customer colors looked like overkill once we decided customers wouldn’t get the colors. That work let us swap the whole brand for Baze in one place. The hierarchy didn’t swap, because color had been doing its job."
 glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first system in 2024, almost single-handed; shipped theming; switched the app to Baze"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The rebrand took a few pull requests, not a rewrite. The hierarchy is still being fixed"]]
 figure: ["2024–26", "one design system, from FactChat to Baze"]
-links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co"]]
-lead: /writing/palette/baze-co.jpg
+links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co/en/"]]
+lead: /writing/palette/baze-co-en.jpg
 ---
 
 How much should a design system build for a feature that might never ship? FactChat is a good test, because no customer ever used ours and it still paid for itself. In June we built a way for each university on FactChat to recolor the product in its own school color. When I shipped it in September, we decided customers wouldn't get custom colors after all.
@@ -94,8 +94,8 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 </figure>
 
 <figure>
-<img src="/writing/palette/baze-co.jpg" alt="baze.co in October 2026: a cream page with the headline ‘80개의 AI, 하나의 베이스캠프’, a chat input, and black diamond shapes" loading="lazy" width="1424" height="890">
-<figcaption>baze.co, October 2026. Cream, ink, and coral used once, behind a single word.</figcaption>
+<img src="/writing/palette/baze-co-en.jpg" alt="baze.co in December 2026: a cream page with the headline ‘80+ AI models, one basecamp’, a chat input, and black diamond shapes" loading="lazy" width="1424" height="890">
+<figcaption>baze.co, December 2026. Cream, ink, and coral used once, behind a single word.</figcaption>
 </figure>
 
 Since late September we've been moving the app over screen by screen. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin. Emphasis has to come from size, weight and spacing instead.
@@ -108,7 +108,7 @@ Since late September we've been moving the app over screen by screen. We flatten
 
 <figure>
 <img src="/writing/palette/baze-login.jpg" alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760">
-<figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox are September’s tokens, still in production.</figcaption>
+<figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox were September’s tokens. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
 
 The next major version of logician-ui, in alpha now, builds the whole system on Baze's palette: warm black, a sandy brown, coral for actions and twelve system hues.[^4] The first preview was too stark, almost black and white, with no way to make one button read as the main action. So the library got a coral accent button, and blue got a single job: links and data. The theming system has still had exactly one customer. It was us.

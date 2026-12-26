@@ -34,6 +34,7 @@ assembled from those two files; never edit a token there by hand, change the des
    things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds
    what's around it and never makes it smaller. A capture with its own baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
    with one play button in ink (`.vplay`, `src/lib/figures.ts`), never under the browser's control bar; the bar comes with the first play.
+   An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
    back into it (200ms, and it turns around if you change your mind halfway); a row's title goes to the top of its piece (280ms), and

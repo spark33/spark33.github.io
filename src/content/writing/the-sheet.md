@@ -10,7 +10,7 @@ keywords: ["what comes after agile", "AI agent project management", "building in
 tldr: "Under agile, keeping the board true was a ritual people performed. I built a planning tool in the team’s own shape and words through our company agent, where every correction becomes a standing rule, and wired it to where the work already happens. The board keeps itself, and meetings skip the status and the why and go straight to the decisions."
 glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Built it with our company agent; run the meetings where the diamonds close"], ["Team", "About ten people, shipping almost every week"]]
 figure: ["1½", "weeks to the first version"]
-links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co"]]
+links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/the-sheet/timeline.jpg
 ---
 

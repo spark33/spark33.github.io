@@ -8,7 +8,7 @@
 import Base from '../layouts/Base.astro';
 import Zoom from '../components/Zoom.astro';
 import WritingRows from '../components/WritingRows.astro';
-import { LINKS, forLang } from '../data/site';
+import { bazeSite, forLang } from '../data/site';
 import { homeLd } from '../lib/seo';
 import { getPosts } from '../lib/posts';
 import { assertReady } from '../lib/launch';
@@ -28,9 +28,9 @@ const places = [...EXPERIENCE, EDUCATION];
     <h1 class="t-display" id="claim">{v.claim}</h1>
     <div class="lead t-h2-plain"><p>{v.lead}</p></div>
     <figure class="fig expand">
-      <Zoom src="/work/baze/picker.webp" width={1658} height={960} alt={v.picker.alt} lang={lang} eager corner={28}
-        phone={{ src: '/work/baze/picker-phone.webp', x: 318, y: 0, width: 568, height: 722 }} />
-      <figcaption>{v.picker.cap} <a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a> <a class="link" href={LINKS.baze}>{v.picker.try}</a></figcaption>
+      <Zoom src="/work/baze/picker.webp" width={2289} height={1326} alt={v.picker.alt} lang={lang} eager corner={41}
+        phone={{ src: '/work/baze/picker-phone.webp', x: 438, y: 0, width: 786, height: 1125 }} />
+      <figcaption>{v.picker.cap} <a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a> <a class="link" href={bazeSite(lang)}>{v.picker.try}</a></figcaption>
     </figure>
   </section>
 
@@ -72,7 +72,7 @@ const places = [...EXPERIENCE, EDUCATION];
       <p class="fnote t-pen"><span data-arrow-to="#ask-target" data-from="left" data-at="right" data-bend="1" data-from-phone="bottom" data-at-phone="top" data-seed={ko ? 52 : 51}>{v.ask.note}</span></p>
     </div>
     <div class="grid">
-      <p class="col-body links more"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={LINKS.baze}>baze.co</a></p>
+      <p class="col-body links more"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={bazeSite(lang)}>baze.co</a></p>
     </div>
   </section>
 

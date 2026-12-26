@@ -42,6 +42,7 @@ export const siteDescription = (lang: 'en' | 'ko' = 'en') => (lang === 'ko' ? SI
 export const LINKS = {
   mindlogic: 'https://mindlogic.ai',
   baze: 'https://baze.co',
+  bazeEn: 'https://baze.co/en/', // English pages link here: baze.co itself opens in Korean (2026-12-26)
   // the Ministry of Education / 한국장학재단 AI 온이음 contract: 120,000 high schoolers (MTN, 2026-09-03)
   onieum: 'https://news.mtn.co.kr/news-detail/2026090316001994138',
 };
@@ -130,6 +131,7 @@ const SOLA_DAY_KO = [
 ];
 
 /** Everything above that changes with the language. */
+export const bazeSite = (lang: 'en' | 'ko') => (lang === 'ko' ? LINKS.baze : LINKS.bazeEn);
 export const forLang = (lang: 'en' | 'ko') => lang === 'ko'
   ? { EXPERIENCE: EXPERIENCE_KO, EDUCATION: EDUCATION_KO, BAZE: BAZE_KO, SOLA_DAY: SOLA_DAY_KO }
   : { EXPERIENCE, EDUCATION, BAZE, SOLA_DAY };
