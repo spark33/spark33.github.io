@@ -317,12 +317,11 @@ header.wrap{ position:relative; z-index:2; }
 }
 @media (forced-colors:active){ .prose .tint{ display:none; } }   /* the system picks the colors there */
 .tint-site{ --c:#0078BF; } .tint-factchat{ --c:#1751D0; } .tint-violet{ --c:#9117D0; } .tint-ink{ --c:var(--ink); }
-.prose .tint-set{ display:flex; flex-wrap:wrap; gap:var(--s3) var(--s6); margin:0 0 var(--s5); padding:0; border:0; }
+.prose .tint-set{ display:flex; flex-wrap:wrap; gap:var(--s2) var(--s5); margin:0 0 var(--s5); padding:0; border:0; }
 .prose .tint-set label{ position:relative; display:inline-flex; align-items:center; gap:var(--s3); min-height:44px; font-size:var(--fs-body); line-height:var(--lh-small); cursor:pointer; }
 .prose .tint-set input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
-.prose .tint-set .chip{ width:var(--s6); height:var(--s6); border-radius:50%; background:var(--c); forced-color-adjust:none; }
+.prose .tint-set .chip{ flex:none; width:var(--s6); height:var(--s6); border-radius:50%; background:var(--c); forced-color-adjust:none; }
 .prose .tint-set :checked + .chip{ box-shadow:0 0 0 3px var(--ground), 0 0 0 5px var(--ink); }
-.prose .tint-set label:has(:checked){ font-weight:var(--sans-w-strong); }
 .prose .tint-set label:has(:focus-visible){ outline:2px solid var(--ink); outline-offset:4px; border-radius:var(--r-control); }
 .prose .tint-page{ overflow:hidden; border:1px solid var(--line); border-radius:var(--r-figure); font-size:var(--fs-small); line-height:var(--lh-small); user-select:none; pointer-events:none; }
 .prose .tint-page b{ font-weight:var(--sans-w-strong); }
@@ -330,8 +329,8 @@ header.wrap{ position:relative; z-index:2; }
 .prose .tp-nav b{ margin-right:auto; }
 .prose .tp-nav i{ padding:var(--s2) var(--s4); border-radius:var(--r-control); background:var(--action); color:var(--action-on); font-style:normal; font-weight:var(--sans-w-strong); }
 .prose .tp-body{ display:grid; grid-template-columns:1fr 3fr; column-gap:var(--gutter); padding:var(--s7) var(--s6) var(--s8); font-size:var(--fs-lead); line-height:var(--lh-h2); }
-.prose .tp-links{ display:block; margin-top:var(--s5); font-size:var(--fs-body); }
-.prose .tp-links u{ margin-right:var(--s5); color:var(--link); text-decoration-thickness:1px; text-underline-offset:.22em; }
+.prose .tp-links{ display:flex; flex-wrap:wrap; gap:var(--s2) var(--s5); margin-top:var(--s5); font-size:var(--fs-body); }
+.prose .tp-links u{ color:var(--link); text-decoration-thickness:1px; text-underline-offset:.22em; }
 .prose .tp-foot{ padding:var(--s7) var(--s6); background:var(--spec); color:var(--spec-on); font-size:var(--fs-body); }
 .prose .tp-foot b{ display:block; margin-top:var(--s4); font-size:var(--fs-title); line-height:var(--lh-title); letter-spacing:var(--sans-title-track); text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.16em; overflow-wrap:anywhere; }
 @media (max-width:767px){
@@ -342,7 +341,8 @@ header.wrap{ position:relative; z-index:2; }
   .prose .tp-foot{ padding:var(--s6) var(--s4); }
   .prose .tp-foot b{ font-size:var(--fs-lead); text-decoration-thickness:2px; }
 }
-@media (max-width:374px){ .prose .tp-nav span{ display:none; } }
+@media (min-width:768px) and (max-width:1199px){ .prose .tp-foot b{ font-size:var(--fs-h2); } }
+@media (max-width:374px){ .prose .tp-nav span{ display:none; } .prose .tint-set{ column-gap:var(--s2); } .prose .tint-set label{ gap:var(--s2); white-space:nowrap; } }
 /* an arrow on coral, two ways: large, and at the size an icon is. The field is the coral itself, not a drawn button */
 .prose .sends{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--gutter); }
 .prose .sends figcaption{ grid-column:1 / -1; }
