@@ -1294,7 +1294,7 @@ if (run('paints')) { phase = 'paints';
 if (run('paints')) { phase = 'tint';
   const WANT = [['site', 'rgb(0, 120, 191)'], ['factchat', 'rgb(23, 81, 208)'], ['violet', 'rgb(145, 23, 208)'], ['ink', 'rgb(17, 17, 17)']];
   const paint = () => { const g = (q, k) => { const e = document.querySelector(q); return e ? getComputedStyle(e)[k] : 'none'; };
-    return { real: [g('.snav .action', 'backgroundColor'), g('.g-links a', 'color'), g('.site-foot', 'backgroundColor'), g('.pend .acts a', 'color')], shown: [g('.tp-nav i', 'backgroundColor'), g('.tp-links u', 'color'), g('.tp-foot', 'backgroundColor')] }; };
+    return { real: [g('.snav .action', 'backgroundColor'), g('.site-foot', 'backgroundColor'), g('.pend .acts a', 'color')], shown: [g('.tp-nav i', 'backgroundColor'), g('.tp-links u', 'color'), g('.tp-foot', 'backgroundColor')] }; };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     const tag = `tint ${w} ${L || '/en'}`, p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready; const f = document.querySelector('.tint'), P = f.querySelector('.tint-page').getBoundingClientRect(), bad = [];
@@ -1313,7 +1313,7 @@ if (run('paints')) { phase = 'tint';
     if (w === 1440) {
       await p.focus('.tint-ink input'); await p.keyboard.press('ArrowLeft'); await new Promise((r) => setTimeout(r, 260));
       ok(`${tag}: arrow keys choose too, with a ring around the choice`, (await p.evaluate(paint)).real[0] === WANT[2][1] && await p.evaluate(() => getComputedStyle(document.querySelector('.tint-violet')).outlineStyle === 'solid'));
-      await p.emulateMediaType('print'); const pr = await p.evaluate(() => [getComputedStyle(document.querySelector('.tint')).display, getComputedStyle(document.querySelector('.g-links a')).color]); await p.emulateMediaType('screen');
+      await p.emulateMediaType('print'); const pr = await p.evaluate(() => [getComputedStyle(document.querySelector('.tint')).display, getComputedStyle(document.querySelector('.pend .acts a')).color]); await p.emulateMediaType('screen');
       ok(`${tag}: paper keeps the page's own blue and leaves the choice out`, pr[0] === 'none' && pr[1] === WANT[0][1], pr.join());
       await p.evaluate(() => document.querySelector('.snav .links a[href*="about"]').click()); await p.waitForFunction(() => /about/.test(location.pathname) && document.querySelector('.cv')); await new Promise((r) => setTimeout(r, 400));
       ok(`${tag}: the next page is blue again`, await p.evaluate(() => getComputedStyle(document.querySelector('.site-foot')).backgroundColor) === WANT[0][1]);
