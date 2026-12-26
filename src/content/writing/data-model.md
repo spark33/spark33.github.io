@@ -94,7 +94,37 @@ The grid is most useful where it's blank. Every dot is a question: is this empty
 
 Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year it was my most-played. The weekly listening stats mostly show rankings. The 2026 Wrapped goes further: for your top three songs, it says how many times you played each one and when you first discovered it.[^4] But that's only the songs at the top, and only once a year. I haven't found a screen that shows it for any one song, any day: when this song came into my life and what it was doing there. That's a feature, and I found it by looking at an empty box on a line.
 
-[Diagram: Your sketch of the missing screen for one liked song: the day you first played it, how many times since, the year it was your most-played.]
+<figure class="song">
+<div class="song-both mk-layer">
+<div class="song-row">
+<p><b>User likes Track</b></p>
+<dl>
+<div><dt>Create</dt><dd>The plus button</dd></div>
+<div><dt>Read list</dt><dd>Liked Songs</dd></div>
+<div class="ask-me"><dt>Read details</dt><dd><span class="t-pen"><span data-arrow-to="#song-screen" data-from="right" data-at="left" data-bend="-.6" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div><dt>Update</dt><dd>·</dd></div>
+<div><dt>Delete</dt><dd>Unlike</dd></div>
+</dl>
+</div>
+<div class="song-screen" id="song-screen">
+<p class="song-name"><b>A song you like</b><span>Artist</span></p>
+<dl>
+<div><dt>First played</dt><dd>Mar 14, 2021</dd></div>
+<div><dt>Times played</dt><dd>214</dd></div>
+</dl>
+<p class="song-most"><b>Most played in 2023</b></p>
+<ol role="list">
+<li style="--n:31"><b>31<span class="sr-only"> plays in </span></b><i aria-hidden="true"></i><span>2021</span></li>
+<li style="--n:18"><b>18<span class="sr-only"> plays in </span></b><i aria-hidden="true"></i><span>2022</span></li>
+<li class="most" style="--n:97"><b>97<span class="sr-only"> plays in </span></b><i aria-hidden="true"></i><span>2023</span></li>
+<li style="--n:40"><b>40<span class="sr-only"> plays in </span></b><i aria-hidden="true"></i><span>2024</span></li>
+<li style="--n:6"><b>6<span class="sr-only"> plays in </span></b><i aria-hidden="true"></i><span>2025</span></li>
+<li style="--n:22"><b>22<span class="sr-only"> plays in </span></b><i aria-hidden="true"></i><span>2026</span></li>
+</ol>
+</div>
+</div>
+<figcaption>A sketch of the missing screen, for one liked song. The numbers are made up; a real one would get all three from plays.</figcaption>
+</figure>
 
 ## Then let the user's problem change the data
 
