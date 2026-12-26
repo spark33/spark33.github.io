@@ -4,7 +4,7 @@ import { B, ok, mk } from '../helpers.mjs';
 export default async () => {
   const READS = {
     '': ['User likes Track', 'User presses Play', 'Play is of Track', 'User follows Artist', 'Artist makes Album', 'Track is in Album', 'User edits Playlist', 'Track is in Playlist', 'Device has Track', 'Plan covers User', 'User is in Session', 'User follows User', 'Track is like Track (dashed)'],
-    '/ko': ['사용자 좋아한다 곡', '사용자 누른다 재생', '재생 기록한다 곡', '사용자 팔로한다 아티스트', '아티스트 낸다 앨범', '곡 들어 있다 앨범', '사용자 편집한다 플레이리스트', '곡 들어 있다 플레이리스트', '기기 담고 있다 곡', '요금제 묶는다 사용자', '사용자 참여한다 세션', '사용자 팔로한다 사용자', '곡 비슷하다 곡 (dashed)'],
+    '/ko': ['사용자 좋아한다 곡', '사용자 누른다 재생', '재생 기록한다 곡', '사용자 팔로우한다 아티스트', '아티스트 낸다 앨범', '곡 들어 있다 앨범', '사용자 편집한다 플레이리스트', '곡 들어 있다 플레이리스트', '기기 담고 있다 곡', '요금제 묶는다 사용자', '사용자 참여한다 세션', '사용자 팔로우한다 사용자', '곡 비슷하다 곡 (dashed)'],
   };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [600, 900, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });

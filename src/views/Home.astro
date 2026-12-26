@@ -47,7 +47,7 @@ const places = [...EXPERIENCE, EDUCATION];
             <div class={`ask tone-${tone}`} style={`--i:${i};--tilt:${tilts[i]}`}><span class="team">{v.wb.teams[i]}</span><span class="t-pen"><span data-seq data-arrow-to={`#anc${i + 1}`} data-from="bottom" data-at="top" data-bend={bends[i]} data-tone={tone} data-seed={61 + i}>{v.wb.asks[i]}</span></span></div>
           ))}
         </div>
-        <p class="answer"><span class="anchors"><span class="anc" id="anc1" style="left:18%"></span><span class="anc" id="anc2" style="left:50%"></span><span class="anc" id="anc3" style="left:82%"></span><span class="mk" data-seq data-mark="circle" data-weight="marker" data-seed={ko ? 65 : 64}>{v.wb.answer[0]}</span>{v.wb.answer[1]}</span></p>
+        <p class="answer"><span class="anchors"><span class="anc" id="anc1"></span><span class="anc" id="anc2" style="left:50%"></span><span class="anc" id="anc3" style="left:82%"></span><span class="mk" data-seq data-mark="circle" data-weight="marker" data-seed={ko ? 65 : 64}>{v.wb.answer[0]}</span>{v.wb.answer[1]}</span></p>
       </div>
       <p class="t-small t-muted wbcap measure">{v.wb.cap}</p>
     </div>

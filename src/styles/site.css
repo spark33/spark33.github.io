@@ -90,6 +90,7 @@ button{ background:none; border:0; cursor:pointer; }
 header.wrap{ position:relative; z-index:2; }
 .moon{ display:block; }
 .snav .langto{ font-weight:var(--sans-w); }
+@media (max-width:47.99em){ .snav .links li:first-child a{ justify-content:flex-start; } }   /* a short word (작업) in a 44px box still starts on the page's edge */
 .site-foot .tonight .moon{ display:inline-block; }
 .site-foot .mail{ overflow-wrap:anywhere; }
 .sec{ scroll-margin-top:var(--s8); }
@@ -122,6 +123,9 @@ header.wrap{ position:relative; z-index:2; }
 
 /* the home's whiteboard */
 .wb .ask .t-pen{ text-wrap:balance; }
+/* the first arrow lands on the circled words, so it stops above the circle's line; from 1200 it comes in from further left and would lie along it */
+.wb .answer #anc1{ left:18%; top:-18px; }
+@media (min-width:75em){ .wb .answer #anc1{ left:9%; } }
 /* tablets: the design ask takes two lines, and a highlighter follows each line instead of filling the box around both */
 @media (min-width:48em) and (max-width:63.99em){
   .wb .tone-design .t-pen{ background:none; padding:0; }
@@ -848,6 +852,9 @@ header.wrap{ position:relative; z-index:2; }
 }
 @media (min-width:48em) and (max-height:30em){ .viewer .vclose{ background:#111; } }   /* a phone on its side: the caption may scroll the pane up under it */
 .viewer.pans img{ cursor:grab; }
+/* the capture goes on past the edges: say so, across from Close. It scrolls away with the pane, so it's never on the picture */
+.viewer .vhint{ display:none; position:absolute; top:var(--s3); left:var(--m); margin:0; min-height:44px; align-items:center; color:rgba(255,255,255,.86); pointer-events:none; }
+.viewer.pans .vhint{ display:flex; }
 .viewer.pans img.held{ cursor:grabbing; }
 
 /* the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
@@ -857,7 +864,7 @@ header.wrap{ position:relative; z-index:2; }
 .vfly > .vdark{ position:absolute; inset:0; background:#111; }
 .vfly > img{ position:absolute; max-width:none; transform-origin:0 0; }
 .viewer.flying::backdrop{ background:transparent; }
-.viewer.flying .vscroll > img, .viewer.flying .vcap{ opacity:0; }
+.viewer.flying .vscroll > img, .viewer.flying :is(.vcap, .vhint){ opacity:0; }
 .viewer .vcap{ transition:opacity var(--dur-feedback) var(--ease-out); }   /* the caption comes in once the picture has landed */
 @starting-style{ dialog[open]::backdrop{ background:transparent; } }
 
