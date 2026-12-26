@@ -7,11 +7,13 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export OUT=${OUT:-$PWD/test-results}
-mkdir -p "$OUT/shots"; : > "$OUT/summary.txt"
+mkdir -p "$OUT/shots"; : > "$OUT/summary.txt"; : > "$OUT/apt.txt"
 
 # stand-in fonts for the slow-font checks, and pdftotext for the print checks
 PACKAGES="fonts-liberation fonts-noto-cjk poppler-utils"
-if [ -n "${CI:-}" ]; then sudo timeout 150 apt-get install -y $PACKAGES > "$OUT/apt.txt" 2>&1; fi
+if [ -n "${CI:-}" ]; then # the 60 MB of Korean fonts sometimes stall on the mirror; a new try picks up where the last one stopped
+  for _ in 1 2 3; do sudo timeout -k 5 80 apt-get install -y $PACKAGES >> "$OUT/apt.txt" 2>&1 && break; done
+fi
 have() { grep "$1" <<< "$INSTALLED" > /dev/null; }
 INSTALLED=$(fc-list)
 if ! have LiberationSans-Bold || ! have NotoSansCJK-Bold || ! command -v pdftotext > /dev/null; then
