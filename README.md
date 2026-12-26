@@ -33,11 +33,11 @@ npm test         # types and design tokens, a few seconds
 
 ## Styles
 
-Three stylesheets, in this order:
+Three stylesheets, in this order (`src/layouts/Base.astro`):
 
-1. `global.css`: the reset, spacing and motion tokens, and the parts inside a piece (prose, figures, margin notes, demos)
-2. `v2.css`: the design system and the site shell. It's assembled from the design system's own files, so it isn't edited by hand
-3. `v2-bridge.css`: points the older parts' token names at the design system, and lays out the pages
+1. `v2.css`: the design system and the site shell. It's assembled from the design system's own files, so it isn't edited by hand
+2. `site.css`: what this site adds, in ten numbered parts: page layouts, a piece and its margin notes, each figure, the live demos, the picture viewer
+3. `print.css`: the same pages on paper
 
 `resume.css` stands alone, because the resume also prints to a one-page PDF. `lab.css` loads only on `/lab/`.
 
