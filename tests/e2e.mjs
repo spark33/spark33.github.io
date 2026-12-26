@@ -755,6 +755,22 @@ if (run('rows')) {
   }
 }
 
+// ── a list of pieces reads as pieces: the same group gap between rows on every page that has them, at least twice a row's own
+// title-to-dek gap where they stack; the home's places have it over and under them; the case study's facts are in two columns on a tablet
+if (run('rows')) for (const [w, h, m] of [[1440, 900], [1024, 768], [820, 1180], [390, 844, true]]) for (const path of ['/', '/ko/', '/writing/', '/writing/palette/', '/ko/writing/sola/', '/work/baze/', '/ko/work/baze/']) {
+  const p = await mk({ w, h, mobile: !!m }); phase = `rows gap ${w} ${path}`;
+  await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
+  const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), li = [...document.querySelectorAll('.rows > li')], cv = document.querySelector('#about .cv');
+    return { gaps: li.slice(1).map((e, i) => Math.round(R(e).top - R(li[i]).bottom)), own: li.map((e) => Math.round(R(e.querySelector('.de')).top - R(e.querySelector('.ti')).bottom)),
+      cv: cv ? [R(cv).top - R(cv.previousElementSibling).bottom, R(cv.nextElementSibling).top - R(cv).bottom].map(Math.round) : [],
+      cols: new Set([...document.querySelectorAll('.glance .g-list > div')].map((e) => Math.round(R(e).left))).size, sw: document.documentElement.scrollWidth - innerWidth }; });
+  const want = w < 768 ? 48 : 64, stacked = w < 1024, kase = path.endsWith('/baze/'), piece = /\/writing\/./.test(path), near = (x) => Math.abs(x - want) <= 1;
+  if (!kase) ok(`${w} ${path}: ${want}px between pieces${stacked ? ', at least twice the gap inside one' : ''}`, g.gaps.length === LISTED.length - (piece ? 2 : 1) && g.gaps.every(near) && (!stacked || g.own.every((x) => x > 0 && x * 2 <= want)), JSON.stringify(g));
+  if (path === '/' || path === '/ko/') ok(`${w} ${path}: ${want}px over and under the places`, g.cv.length === 2 && g.cv.every(near), JSON.stringify(g.cv));
+  if (kase || piece) ok(`${w} ${path}: the glance card's facts are in ${kase && w === 820 ? 'two columns' : 'one column'}`, g.cols === (kase && w === 820 ? 2 : 1) && g.sw <= 0, JSON.stringify(g));
+  await p.close();
+}
+
 // ── 15. real Baze screens, the case study's edges, tonight's moon, share cards per piece
 if (run('screens')) { phase = 'screens';
   for (const lang of ['', '/ko']) {

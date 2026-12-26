@@ -84,6 +84,8 @@ header.wrap{ position:relative; z-index:2; }
 .glance dd a{ color:var(--link); }
 /* below 1024 the prototype puts the card on columns 7-12 beside a lead on 4-9; it gets its own row instead */
 @media (max-width:1023px){ .page-head .glance{ grid-column:4 / -1; grid-row:auto; align-self:start; max-width:40em; } }
+/* the case study's facts are two or three words each: two columns there, not a list down the edge of an empty card (a piece's facts are sentences and keep the width) */
+@media (min-width:768px) and (max-width:1023px){ .case .glance .g-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:var(--gutter); } }
 /* tablets: with the card on its own row nothing sits beside the lead, so the lead takes all of the body columns */
 @media (min-width:768px) and (max-width:1023px){ .page-head .lead{ grid-column:4 / -1; } }
 @media (max-width:767px){ .page-head .glance{ grid-column:1 / -1; } }
@@ -183,6 +185,10 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3b. the writing index and Keep reading: rows with a facts line ---- */
 .rows .row .ti{ text-wrap:balance; }
+/* a group gap between pieces on every page: `.block .col-body > * + *` (the gap between paragraphs, 24) used to win on the home
+   and in Keep reading, and five pieces ran together */
+.rows.col-body > li + li{ margin-top:var(--gap-group); }
+.block .col-body > :is(p + .cv, .cv + .links){ margin-top:var(--gap-group); }   /* the home's places: the same slip, over and under them */
 .rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without its facts line */
 /* one title travels, not two crossing: the row and the h1 can break into different lines, so only the arriving one shows */
 ::view-transition-old(piece-title){ display:none; }
