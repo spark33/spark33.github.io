@@ -187,10 +187,7 @@ header.wrap{ position:relative; z-index:2; }
   .keep .sec-head .dek{ margin-top:var(--gap-in); }
 }
 /* the same for the blocks on About and the case study ("Where I've / worked", "가장 어려웠던 / 결정") */
-@media (min-width:48em) and (max-width:74.99em){
-  .essay-block > .col-head{ grid-column:1 / -1; }
-  .essay-block > .col-head + .col-body{ margin-top:var(--gap-in); }
-}
+@media (min-width:48em) and (max-width:74.99em){ .essay-block > .col-head{ grid-column:1 / -1; } }
 @media (max-width:47.99em){
   .prose > *, .prose > h2{ grid-column:1 / -1; }
   .pspec > .wide{ grid-column:1 / -1; }
