@@ -13,6 +13,7 @@ import { UNDER_CONSTRUCTION, PREVIEW_HASH, EMAIL, LINKS, PERSON, siteDescription
 import { ogImage } from '../lib/seo';
 import { getPosts, pieceMeta, readMins } from '../lib/posts';
 import { phaseNow, moonPath, phaseIndex } from '../lib/moon';
+import koFont from '../data/ko-font.json';
 import { UI, CLIENT, loc, strip, other, type Lang } from '../i18n';
 
 interface Props {
@@ -105,9 +106,8 @@ const [linkedin, github] = PERSON.sameAs;
   {/* the two Latin faces of the first screen; Pretendard (Hangul) and the rest load by unicode-range as needed */}
   <link rel="preload" href="/fonts/v2/host-latin-a0e7a9.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/v2/shantell-latin-8d3e33.woff2" as="font" type="font/woff2" crossorigin />
-  {/* the Korean home's pen notes are in IM혜민체, which can't be self-hosted (its licence allows embedding, not
-      redistribution): fetch it early from its CDN so the notes don't swap in late */}
-  {lang === 'ko' && page === 'home' && <><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin /><link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2106@1.1/IM_Hyemin-Regular.woff2" as="font" type="font/woff2" crossorigin /></>}
+  {/* Korean pages: one file with all their Hangul (scripts/ko-font.py) */}
+  {lang === 'ko' && <link rel="preload" href={koFont.file} as="font" type="font/woff2" crossorigin />}
 </head>
 <body data-page={page}>
   <a class="skip" href="#main">{v.skip}</a>
