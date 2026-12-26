@@ -1,0 +1,21 @@
+DIFF 1440print-_writing_palette_ 1440x15591 -> 1440x15123
+DIFF 1440print-_writing_redesign_skill_ 1440x14139 -> 1440x13759
+DIFF 1440print-_writing_data_model_ 1440x12986 -> 1440x12662
+DIFF 1440print-_writing_the_sheet_ 1440x13694 -> 1440x13370
+DIFF 1440print-_writing_sola_ 1440x9387 -> 1440x9207
+DIFF 1440print-_ko_writing_data_model_ 1440x12656 -> 1440x12332
+DIFF 1440print-_ko_writing_redesign_skill_ 1440x13706 -> 1440x13325
+DIFF 1440print-_ko_writing_palette_ 1440x15130 -> 1440x14662
+DIFF 1440print-_ko_writing_the_sheet_ 1440x13032 -> 1440x12708
+DIFF 1440print-_ko_writing_sola_ 1440x9192 -> 1440x9012
+DIFF 1440reduced-_writing_data_model_ 1440x12973 -> 1440x12649
+DIFF 1440reduced-_writing_redesign_skill_ 1440x14286 -> 1440x13905
+DIFF 1440reduced-_writing_palette_ 1440x15596 -> 1440x15128
+DIFF 1440reduced-_writing_the_sheet_ 1440x13704 -> 1440x13380
+DIFF 1440reduced-_writing_sola_ 1440x9440 -> 1440x9260
+DIFF 1440reduced-_ko_writing_the_sheet_ 1440x13049 -> 1440x12725
+DIFF 1440reduced-_ko_writing_data_model_ 1440x12622 -> 1440x12298
+DIFF 1440reduced-_ko_writing_redesign_skill_ 1440x13812 -> 1440x13431
+DIFF 1440reduced-_ko_writing_palette_ 1440x15162 -> 1440x14694
+DIFF 1440reduced-_ko_writing_sola_ 1440x9181 -> 1440x9001
+same 36 different 20
