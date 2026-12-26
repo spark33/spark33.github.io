@@ -758,7 +758,7 @@ if (run('rows')) {
 // ── a list of pieces reads as pieces: the same group gap between rows on every page that has them, at least twice a row's own
 // title-to-dek gap where they stack; the link under the home's places stands off as far; the glance card's facts are in two columns on a tablet
 if (run('rows')) for (const [w, h, m] of [[1440, 900], [1024, 768], [820, 1180], [390, 844, true]]) for (const path of ['/', '/ko/', '/writing/', '/writing/palette/', '/ko/writing/sola/']) {
-  const p = await mk({ w, h, touch: !!m }); phase = `rows gap ${w} ${path}`;
+  const p = await mk({ w, h, mobile: !!m }); phase = `rows gap ${w} ${path}`;
   await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
   const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), li = [...document.querySelectorAll('.rows > li')], cv = document.querySelector('#about .cv');
     const dts = [...document.querySelectorAll('.glance .g-list > div')].map((e) => Math.round(R(e).left));
