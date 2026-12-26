@@ -123,7 +123,7 @@ Take *User likes Track*, Read details. Spotify knows when I first played a song,
 </ol>
 </div>
 </div>
-<figcaption>A sketch of the missing screen, for one liked song. The numbers are made up; a real one would get all three from plays.</figcaption>
+<figcaption>A sketch of the missing screen, for one liked song. The numbers are made up; a real one would count your plays.</figcaption>
 </figure>
 
 ## Then let the user's problem change the data

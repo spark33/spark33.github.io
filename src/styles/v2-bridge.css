@@ -325,10 +325,11 @@ header.wrap{ position:relative; z-index:2; }
 .prose .song-screen .most, .prose .song-screen .most b{ color:var(--ink); font-weight:var(--sans-w-strong); }
 .prose .song-screen .most i{ background:var(--ink); }
 @container (min-width:440px){
-  .prose .song-both{ grid-template-columns:minmax(0, 1fr) minmax(276px, 40%); gap:clamp(var(--s5), 15cqw - 50px, var(--s9)); align-items:center; }
+  .prose .song-both{ grid-template-columns:minmax(0, 1fr) minmax(276px, 43%); gap:clamp(var(--s5), 15cqw - var(--s7), var(--s9)); align-items:center; }
   #song-edge{ inset:0; }
 }
-@container (min-width:680px){ .prose .song-screen{ padding:var(--s5); } }
+@container (min-width:760px){ .prose .song-screen{ padding:var(--s5); } }
+@media (forced-colors:active){ .prose .song-screen li i{ background:GrayText; } .prose .song-screen .most i{ background:CanvasText; } }
 
 /* palette: the piece's colors, big enough to judge. One strip with no gaps, the way they meet on a screen; name and hex under each.
    On phones the strip turns on its side, so a name has room beside its color. Each color runs 1px under the next, so no white shows between two */
