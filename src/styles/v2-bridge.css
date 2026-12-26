@@ -107,6 +107,7 @@ header.wrap{ position:relative; z-index:2; }
   font-size:var(--fs-body); line-height:var(--lh-body); --margin:calc(50% + var(--gutter) / 2); }
 .prose > *{ grid-column:4 / span 6; min-width:0; }
 .prose > *+*{ margin-top:var(--gap-in); }
+.prose pre{ margin-block:var(--gap-in) 0; }
 .prose > h2{ grid-column:1 / span 3; font-family:var(--h2-font); font-weight:var(--h2-w); font-size:var(--fs-h2); line-height:var(--lh-h2);
   letter-spacing:var(--h2-track); text-wrap:balance; margin-top:var(--gap-block); align-self:baseline; scroll-margin-top:var(--s7); }
 .prose > h2 + *{ margin-top:var(--gap-block); align-self:baseline; }
@@ -392,7 +393,7 @@ header.wrap{ position:relative; z-index:2; }
 
 /* ---- 3g2. things inside a piece that ran into each other ---- */
 /* a command wraps and its Copy button has a column of its own (it sat on top of the text and hid the end of the line) */
-.prose pre{ margin-block:var(--gap-in) 0; display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:var(--s4); align-items:start; padding:var(--s4); }
+.prose pre{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:var(--s4); align-items:start; padding:var(--s4); }
 .prose pre code{ white-space:pre-wrap; overflow-wrap:anywhere; }
 .prose pre .cp{ position:relative; right:auto; top:auto; min-width:3.6em; text-align:right; }   /* room for "Copied", so the command doesn't rewrap */
 .prose pre .cp::after{ content:""; position:absolute; inset:50% 0 auto; height:44px; translate:0 -50%; }
