@@ -310,7 +310,10 @@ header.wrap{ position:relative; z-index:2; }
 @media (max-width:74.99em){
   .snref{ cursor:pointer; }
   .snref sup{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.15em; }
-  .sn{ display:none; float:none; margin:.5em 0 .7em; padding-left:var(--s3); border-left:1px solid var(--line); }
+  /* the number is a real checkbox, out of sight but not out of reach: Tab stops on it, Space or Enter opens the note, and the number shows the ring */
+  .sntoggle{ display:inline; position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none; }
+  .snref:has(+ .sntoggle:focus-visible){ outline:3px solid var(--focus); outline-offset:2px; border-radius:var(--r-control); }
+  .sn{ display:none; float:none; width:auto; margin:.5em 0 .7em; padding-left:var(--s3); border-left:1px solid var(--line); }
   .sntoggle:checked + .sn{ display:block; }
 }
 /* a margin note's number is a tap target on phones (it opens the note): same small ink, a 44px hit area around it */
@@ -803,8 +806,6 @@ header.wrap{ position:relative; z-index:2; }
   .case :is(.mbtn, .replay){ position:relative; }
   .case :is(.mbtn, .replay)::after{ content:""; position:absolute; left:0; right:0; top:50%; height:44px; translate:0 -50%; }
 }
-/* on focus these pills take the control radius the design system gives everything focused */
-:is(.mbtn, .spk, .txt):focus-visible{ border-radius:var(--r-control); }
 
 @media (max-width:56.25em){
   .mock{ padding:var(--s3); }

@@ -1,6 +1,6 @@
 // Markdown → the page, for writing. Two jobs, done at build time so the HTML is already right:
 // 1. Footnotes ([^1] in markdown) become margin notes beside the line that cites them. On narrow
-//    screens the number is a toggle that opens the note in place (no script). The list at the bottom goes.
+//    screens the number is a checkbox that opens the note in place, by tap or keyboard (no script). The list at the bottom goes.
 // 2. Links that leave the site open in a new tab.
 const SITE = 'seanpark.page';
 const el = (tagName, properties = {}, children = []) => ({ type: 'element', tagName, properties, children });
@@ -8,7 +8,8 @@ const text = (value) => ({ type: 'text', value });
 const walk = (node, f, parent = null) => { f(node, parent); (node.children || []).forEach((c) => walk(c, f, node)); };
 
 export default function sidenotes() {
-  return (tree) => {
+  return (tree, file) => {
+    const name = /writing-ko\//.test(file?.path || '') ? '주석' : 'Note';
     // collect the notes, and drop the footnotes section
     const notes = new Map();
     walk(tree, (node, parent) => {
@@ -34,8 +35,8 @@ export default function sidenotes() {
         if (!a || !notes.has(a.properties.href)) return [c];
         const n = a.children.map((x) => x.value || '').join(''), id = 'sn-' + n;
         return [
-          el('label', { htmlFor: id, className: ['snref'], ariaLabel: `Note ${n}` }, [el('sup', {}, [text(n)])]),
-          el('input', { type: 'checkbox', id, className: ['sntoggle'], ariaHidden: 'true', tabIndex: -1 }),
+          el('label', { htmlFor: id, className: ['snref'] }, [el('sup', {}, [text(n)])]),
+          el('input', { type: 'checkbox', id, className: ['sntoggle'], ariaLabel: `${name} ${n}` }),
           el('span', { className: ['sn'], role: 'note' }, [el('sup', {}, [text(n)]), text(' '), ...notes.get(a.properties.href)]),
         ];
       });

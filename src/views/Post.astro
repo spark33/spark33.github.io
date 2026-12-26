@@ -98,7 +98,8 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
       const b = document.createElement('button'); b.className = 'cp'; b.textContent = L.copy;
       b.onclick = () => copy(b, pre.querySelector('code')?.textContent || ''); pre.append(b); pre.removeAttribute('tabindex'); // it wraps, so there's nothing to scroll
     });
-    // margin notes: pointing at a number lights its note, and the other way round
+    // margin notes: Enter opens one, as Space does (it's a checkbox); pointing at a number lights its note, and the other way round
+    prose.querySelectorAll<HTMLInputElement>('.sntoggle').forEach((c) => { c.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); c.click(); } }; });
     prose.querySelectorAll<HTMLLabelElement>('.snref').forEach((r) => {
       const n = document.getElementById(r.htmlFor)?.nextElementSibling as HTMLElement | null; if (!n) return;
       const on = (v: boolean) => { r.classList.toggle('hl', v); n.classList.toggle('hl', v); };

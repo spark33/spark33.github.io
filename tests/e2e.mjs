@@ -7,7 +7,7 @@ import { browser, errors, fails, ok, openBrowser, OUT, passes, setPhase } from '
 
 const GROUPS = [
   // the frame and the grid, on every page
-  'layout', 'widths', 'tablet', 'rhythm', 'post', 'cls', 'styles',
+  'layout', 'widths', 'tablet', 'rhythm', 'post', 'notes', 'cls', 'styles',
   // what it does: page swaps, keys, touch, reduced motion, the gate
   'nav', 'paper', 'copy', 'touch', 'mock', 'reduced', 'firstvisit', 'gate',
   // links, words and pages
