@@ -10,8 +10,11 @@ import { fileURLToPath } from 'node:url';
 const B = `http://localhost:${process.env.PORT || 4390}`, H = process.env.H, PART = process.env.PART || 'all', OUT = process.env.OUT || 'test-results', CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const ROOT = fileURLToPath(new URL('../', import.meta.url)); // the repo
 fs.mkdirSync(OUT + '/shots', { recursive: true });
-const groups = new Set(); // every group there is, so a typo in PART can't pass by running nothing
-const run = (k) => { groups.add(k); return PART === 'all' || PART.split(',').includes(k); };
+const run = (k) => PART === 'all' || PART.split(',').includes(k);
+// a typo in PART would run nothing and pass, so check it against the groups in this file
+const groups = new Set([...fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').matchAll(/\brun\('(\w+)'\)/g)].map((m) => m[1]));
+const unknown = PART.split(',').filter((k) => k !== 'all' && !groups.has(k));
+if (unknown.length) { console.log(`FAIL no such group: ${unknown.join(', ')}. There are: ${[...groups].join(', ')}`); process.exit(1); }
 // what each share card says, by its path (written by scripts/og.mjs with the pictures)
 const CARDS = JSON.parse(fs.readFileSync(ROOT + 'scripts/og-cards.json', 'utf8'));
 // a card's file: '1200x630' when it's there and the right size
@@ -1677,7 +1680,6 @@ if (run('textsize')) { phase = 'textsize';
 }
 
 ok('no JS errors anywhere', errors.length === 0, [...new Set(errors)].slice(0, 15).join('\n   '));
-for (const k of PART.split(',')) if (k !== 'all' && !groups.has(k)) ok(`PART: there is a group called ${k}`, false, [...groups].join(' '));
 console.log(`\n${passes} passing, ${fails} failing`);
 await browser.close();
 process.exit(fails ? 1 : 0);
