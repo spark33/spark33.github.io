@@ -370,7 +370,7 @@ header.wrap{ position:relative; z-index:2; }
 .prose .tp-links u{ color:var(--link); text-decoration-thickness:1px; text-underline-offset:.22em; }
 .prose .tp-foot{ padding:var(--s7) var(--s6); background:var(--spec); color:var(--spec-on); font-size:var(--fs-body); }
 .prose .tp-foot b{ display:block; margin-top:var(--s4); font-size:var(--fs-title); line-height:var(--lh-title); letter-spacing:var(--sans-title-track); text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.16em; overflow-wrap:anywhere; }
-@media (max-width:767px){
+@media (max-width:47.99em){
   .prose .tint-set{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s2) var(--s4); }
   .prose .tp-nav{ gap:var(--s4); padding:var(--s3) var(--s4); }
   .prose .tp-body{ display:block; padding:var(--s6) var(--s4); }
@@ -378,8 +378,8 @@ header.wrap{ position:relative; z-index:2; }
   .prose .tp-foot{ padding:var(--s6) var(--s4); }
   .prose .tp-foot b{ font-size:var(--fs-lead); text-decoration-thickness:2px; }
 }
-@media (min-width:768px) and (max-width:1199px){ .prose .tint-set{ column-gap:var(--s4); } .prose .tp-foot b{ font-size:var(--fs-h2); } }
-@media (max-width:374px){ .prose .tp-nav span{ display:none; } .prose .tint-set{ column-gap:var(--s2); } .prose .tint-set label{ gap:var(--s2); white-space:nowrap; } }
+@media (min-width:48em) and (max-width:74.99em){ .prose .tint-set{ column-gap:var(--s4); } .prose .tp-foot b{ font-size:var(--fs-h2); } }
+@media (max-width:23.375em){ .prose .tp-nav span{ display:none; } .prose .tint-set{ column-gap:var(--s2); } .prose .tint-set label{ gap:var(--s2); white-space:nowrap; } }
 /* an arrow on coral, two ways: large, and at the size an icon is. The field is the coral itself, not a drawn button */
 .prose .sends{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--gutter); }
 .prose .sends figcaption{ grid-column:1 / -1; }
