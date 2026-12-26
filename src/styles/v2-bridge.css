@@ -341,7 +341,7 @@ header.wrap{ position:relative; z-index:2; }
   .prose .tp-foot{ padding:var(--s6) var(--s4); }
   .prose .tp-foot b{ font-size:var(--fs-lead); text-decoration-thickness:2px; }
 }
-@media (min-width:768px) and (max-width:1199px){ .prose .tp-foot b{ font-size:var(--fs-h2); } }
+@media (min-width:768px) and (max-width:1199px){ .prose .tint-set{ column-gap:var(--s4); } .prose .tp-foot b{ font-size:var(--fs-h2); } }
 @media (max-width:374px){ .prose .tp-nav span{ display:none; } .prose .tint-set{ column-gap:var(--s2); } .prose .tint-set label{ gap:var(--s2); white-space:nowrap; } }
 /* an arrow on coral, two ways: large, and at the size an icon is. The field is the coral itself, not a drawn button */
 .prose .sends{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--gutter); }
