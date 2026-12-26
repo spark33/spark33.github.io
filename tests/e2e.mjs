@@ -223,7 +223,7 @@ if (run('post')) {
   // the lead picture: the frontmatter's lead (or the first picture) opens the page across the grid, after the head, and
   // isn't repeated in the body; a piece without a picture (or one that opens with its live demo) has none
   { const p = await mk({ w: 1440, h: 900 });
-    for (const [path, src] of [['/writing/the-sheet/', 'timeline.jpg'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', null], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
+    for (const [path, src] of [['/writing/the-sheet/', 'timeline.jpg'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co.jpg'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const l = await p.evaluate((src) => { const lead = document.querySelector('.pbody > .lead'), head = document.querySelector('.essay-head'), pr = document.querySelector('.post .prose');
         return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && !!pr.querySelector(`img[src*="${src}"]`), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
@@ -1323,6 +1323,29 @@ if (run('board')) { phase = 'board';
     if (w === 1440) { const cdp = await p.createCDPSession(); await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }, { name: 'prefers-color-scheme', value: 'dark' }] });
       const f = await p.evaluate(() => { const g = (e) => getComputedStyle(e, '::before'), ol = document.querySelector('.day ol'); return { on: matchMedia('(forced-colors: active)').matches, bars: [...ol.children].map((e) => g(e).backgroundColor), line: g(ol).borderTopWidth, page: getComputedStyle(document.body).backgroundColor }; });
       ok(`${tag}: high contrast keeps the bars and outlines the day`, f.on && f.line === '1px' && f.bars.every((x) => x !== f.page), JSON.stringify(f)); }
+    await p.close();
+  }
+}
+
+// ── data-model: Wrapped's own numbers open the piece, and four relationship rows are shown as Spotify's own screens (2026-12-26)
+if (run('spotify')) { phase = 'spotify';
+  const N = { '': { 'liked-songs': 'Liked Songs', 'collaborative-playlist': 'Collaborative playlist', jam: 'Jam', blend: 'Blend' }, '/ko': { 'liked-songs': '좋아요 표시한 곡', 'collaborative-playlist': '공유 플레이리스트', jam: 'Jam', blend: 'Blend' } };
+  const ROW = { '': ['User likes Track', 'User edits Playlist', 'User is in Session', 'User + User, via Plays'], '/ko': ['사용자가 곡을 좋아함', '사용자가 플레이리스트를 편집함', '사용자가 세션에 있음', '사용자 + 사용자, 재생으로'] };
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
+    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
+    const m = await p.evaluate(async () => { await document.fonts.ready;
+      const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY, w: r.width, h: r.height }; }, ink = (e) => { const r = document.createRange(); r.selectNodeContents(e); return box(r); };
+      const cells = []; for (const e of document.querySelectorAll('.refs li')) { const i = e.querySelector('img'); i.loading = 'eager'; await i.decode(); cells.push({ name: e.querySelector('b').textContent, line: e.querySelector('p').textContent, src: i.currentSrc.match(/([^/]+)\.webp/)[1], alt: i.alt.length, nat: i.naturalWidth / i.naturalHeight, natW: i.naturalWidth, ...box(i), textT: ink(e.querySelector('p')).t, textR: ink(e.querySelector('p')).r }); }
+      const li = document.querySelector('.pbody > .lead img'), a = li.closest('a.zoom'), s = a.querySelector('source'); await li.decode(); const all = new Image(), cut = new Image(); all.src = a.href; cut.src = s.srcset; await Promise.all([all.decode(), cut.decode()]);
+      const [x, y, cw, ch] = s.dataset.crop.split(' ').map(Number), c = cut.naturalWidth, d = cut.naturalHeight, px = (im, ...from) => { const v = document.createElement('canvas'); v.width = c >> 1; v.height = d >> 1; const g = v.getContext('2d'); g.drawImage(im, ...from, 0, 0, v.width, v.height); return g.getImageData(0, 0, v.width, v.height).data; };
+      const P = px(cut, 0, 0, c, d), Q = px(all, x * all.naturalWidth, y * all.naturalHeight, c, d); let diff = 0; for (let k = 0; k < P.length; k++) diff += Math.abs(P[k] - Q[k]);
+      const rows = [...document.querySelectorAll('.crrud tbody th[scope=row]')].map((e) => e.textContent), table = document.querySelector('.crrud').textContent, notes = [...document.querySelectorAll('a[href*="2026-wrapped-user-experience"]')].length;
+      return { cells, rows, table, notes, lead: { phone: /-phone\.webp$/.test(li.currentSrc), shape: Math.abs(li.getBoundingClientRect().width / li.getBoundingClientRect().height - li.naturalWidth / li.naturalHeight) < .02, natW: li.naturalWidth, w: li.getBoundingClientRect().width, cutSize: Math.abs(cw * all.naturalWidth - c) < .1 && Math.abs(ch * all.naturalHeight - d) < .1, diff: +(diff / P.length).toFixed(2), alt: li.alt, words: [...document.querySelector('.lead figcaption').childNodes].filter((n) => n.tagName !== 'A').map((n) => n.textContent).join('').trim() }, links: [...document.querySelectorAll('.refs figcaption a, .lead figcaption a')].map((e) => new URL(e.href).host), slots: document.querySelectorAll('.slot').length, over: document.documentElement.scrollWidth - innerWidth }; });
+    const tag = `spotify ${w} ${L || '/en'}`, c = m.cells, two = w >= 768, near = (x, y, d = 1) => Math.abs(x - y) <= d;
+    ok(`${tag}: Wrapped's numbers open the piece, whole on a big screen, the top songs alone on a phone, the same pixels`, m.lead.phone === (w <= 560) && m.lead.shape && m.lead.cutSize && m.lead.diff < 3 && (w > 560 ? m.lead.natW >= m.lead.w : m.lead.w / m.lead.natW < 1.3) && /74/.test(m.lead.alt) && /(own|매긴다)\.$/.test(m.lead.words), JSON.stringify(m.lead)); // the viewer drops a caption's links: what's left still ends as a sentence
+    ok(`${tag}: four screens in the grid's order, each named, each under the row it stands for, unstretched, one size, sharp at 2x`, c.map((x) => x.src).join() === Object.keys(N[L]).join() && c.every((x, i) => x.name === N[L][x.src] && x.line.includes(ROW[L][i]) && m.rows.includes(ROW[L][i]) && near(x.nat, x.w / x.h, .02) && near(x.w, c[0].w) && x.natW >= x.w * 1.9 && x.alt > 40 && x.textT > x.b && x.textR <= x.r + 1), JSON.stringify([c, m.rows]));
+    ok(`${tag}: ${two ? 'two by two' : 'one under another'}, all five sources linked, five boxes left to fill, nothing past the page`, (two ? near(c[0].t, c[1].t) && near(c[2].t, c[3].t) && c[2].t > c[0].b && c[1].l > c[0].r : c.every((x, i) => !i || x.t > c[i - 1].b)) && m.links.length === 5 && m.links.every((x) => x === 'newsroom.spotify.com') && m.notes === 1 && m.slots === 5 && m.over <= 0, JSON.stringify([m.links, m.notes, m.slots, m.over]));
+    ok(`${tag}: the grid uses the names the app has now`, (L ? ['플러스 버튼', '청취 활동'] : ['The plus button', 'Listening Activity']).every((x) => m.table.includes(x)) && !/The heart|Friend Activity|하트|친구 활동/.test(m.table));
     await p.close();
   }
 }
