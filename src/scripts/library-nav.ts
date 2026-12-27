@@ -97,5 +97,5 @@ export function libraryNav(lib: HTMLElement) {
   // arriving: the part in the address, or the place you left. Held until you scroll, as the frames above it are still to load.
   // (Safari goes to the part in the address once more, a second or so after a reload)
   show(); if (!again) delete left[here]; if (!own) goBack(3000);
-  onLeave(() => { keep(); stopped.abort(); size.disconnect(); });
+  onLeave(() => { keep(); held = null; stopped.abort(); size.disconnect(); }); // held: a late settle() must not scroll the next page
 }
