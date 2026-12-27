@@ -153,7 +153,8 @@ clearly belongs to its own title (2026-12-26). The home's list of places has the
 ## The library (2026-12-27)
 
 [`/library/`](https://seanpark.page/library/) shows every part of the site on one page: colors, type and spacing, each component with its states and on a phone, the hand-drawn annotations, and which
-pages use what. It's behind the gate, noindex and linked from nowhere.
+pages use what. It's behind the gate and noindex. The one way in is a link in the footer: it's in no menu, sitemap or feed.
+Its own bar keeps the groups, the part you're in and a step either way on screen; all of it is drawn from `src/library/contents.ts`.
 
 - **It never keeps a copy.** Components are cut out of the real pages while the site builds, sizes and colors are read from the stylesheets, and the annotations come from `src/annotate/variants.ts`. Change the site and the library has changed.
 - **A new component gets a line in `src/library/parts.ts`**: where it is on a page, and when to use it. The `library` tests fail when a component or a class name isn't shown.
