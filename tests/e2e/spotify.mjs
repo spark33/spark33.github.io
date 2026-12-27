@@ -3,7 +3,7 @@ import { B, ok, mk } from '../helpers.mjs';
 // The data-model essay: Wrapped's own numbers open the piece, and four relationship rows are shown as Spotify's own screens (2026-12-26)
 export default async () => {
   const N = { '': { 'liked-songs': 'Liked Songs', 'collaborative-playlist': 'Collaborative playlist', jam: 'Jam', blend: 'Blend' }, '/ko': { 'liked-songs': '좋아요 표시한 곡', 'collaborative-playlist': '공유 플레이리스트', jam: 'Jam', blend: 'Blend' } };
-  const ROW = { '': ['User likes Track', 'User edits Playlist', 'User is in Session', 'User + User, via Plays'], '/ko': ['사용자가 곡을 좋아함', '사용자가 플레이리스트를 편집함', '사용자가 세션에 있음', '사용자 + 사용자, 재생으로'] };
+  const ROW = { '': ['User likes Track', 'User edits Playlist', 'User is in Session', 'User + User, via Plays'], '/ko': ['사용자가 곡을 좋아함', '사용자가 플레이리스트를 편집함', '사용자가 세션에 참여함', '두 사용자의 재생 기록을 합침'] };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready;
@@ -17,7 +17,7 @@ export default async () => {
     const tag = `spotify ${w} ${L || '/en'}`, c = m.cells, two = w >= 768, near = (x, y, d = 1) => Math.abs(x - y) <= d;
     ok(`${tag}: Wrapped's numbers open the piece, whole on a big screen, the top songs alone on a phone, the same pixels`, m.lead.phone === (w <= 560) && m.lead.shape && m.lead.cutSize && m.lead.diff < 3 && (w > 560 ? m.lead.natW >= m.lead.w : m.lead.w / m.lead.natW < 1.3) && /74/.test(m.lead.alt) && /(own|매긴다)\.$/.test(m.lead.words), JSON.stringify(m.lead)); // the viewer drops a caption's links: what's left still ends as a sentence
     ok(`${tag}: four screens in the grid's order, each named, each under the row it stands for, unstretched, one size, sharp at 2x`, c.map((x) => x.src).join() === Object.keys(N[L]).join() && c.every((x, i) => x.name === N[L][x.src] && x.line.includes(ROW[L][i]) && m.rows.includes(ROW[L][i]) && near(x.nat, x.w / x.h, .02) && near(x.w, c[0].w) && x.natW >= x.w * 1.9 && x.alt > 40 && x.textT > x.b && x.textR <= x.r + 1), JSON.stringify([c, m.rows]));
-    ok(`${tag}: ${two ? 'two by two' : 'one under another'}, all five sources linked, four boxes left to fill, nothing past the page`, (two ? near(c[0].t, c[1].t) && near(c[2].t, c[3].t) && c[2].t > c[0].b && c[1].l > c[0].r : c.every((x, i) => !i || x.t > c[i - 1].b)) && m.links.length === 5 && m.links.every((x) => x === 'newsroom.spotify.com') && m.notes === 1 && m.slots === 4 && m.over <= 0, JSON.stringify([m.links, m.notes, m.slots, m.over]));
+    ok(`${tag}: ${two ? 'two by two' : 'one under another'}, all five sources linked, one box left to fill, nothing past the page`, (two ? near(c[0].t, c[1].t) && near(c[2].t, c[3].t) && c[2].t > c[0].b && c[1].l > c[0].r : c.every((x, i) => !i || x.t > c[i - 1].b)) && m.links.length === 5 && m.links.every((x) => x === 'newsroom.spotify.com') && m.notes === 1 && m.slots === 1 && m.over <= 0, JSON.stringify([m.links, m.notes, m.slots, m.over]));
     ok(`${tag}: the grid uses the names the app has now`, (L ? ['플러스 버튼', '청취 활동'] : ['The plus button', 'Listening Activity']).every((x) => m.table.includes(x)) && !/The heart|Friend Activity|하트|친구 활동/.test(m.table));
     await p.close();
   }

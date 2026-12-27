@@ -84,7 +84,7 @@ export default async () => {
     ok(`${tag}: ${n} note${n > 1 ? 's' : ''}, off the picture and the text, inside the page, each with its arrow`, r.notes.length === n && r.notes.every((x) => !x.on && x.clearOfText && x.left >= 0 && x.right <= w && x.arrow > 12 && x.words.length > 4) && r.sw <= w, JSON.stringify(r));
     if (mobile && n === 1) ok(`${tag}: on a phone the two screens stack, each as wide as the text`, await p.evaluate(() => { const [a, b] = [...document.querySelectorAll('.shot.two img')].map((i) => i.getBoundingClientRect()); return b.top >= a.bottom && a.width >= innerWidth - 41; }));
     if (mobile) ok(`${tag}: on a phone the note is above the picture and its arrow stops at the frame`, r.notes.every((x) => x.above && x.arrowIn <= 0), JSON.stringify(r.notes));
-    ok(`${tag}: ${n === 1 ? 'the old name is struck out' : 'the two options are struck and the grid circled'}`, n === 1 ? r.strikes === 1 && r.circles === 0 : r.strikes === 2 && r.circles === 1 && r.hlist.every((x) => x <= w), JSON.stringify(r));
+    ok(`${tag}: ${n === 1 ? 'the old name is struck out' : 'no crossed-out options'}`, n === 1 ? r.strikes === 1 && r.circles === 0 : r.strikes === 0 && r.circles === 0, JSON.stringify(r));
     await p.close();
   }
   // the writing index and About
