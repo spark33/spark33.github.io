@@ -23,6 +23,10 @@ export default async () => {
     const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
     ok(`home ${tag}: the Super Agent screen loads when you reach it, in the page's language`, sa.n === 1056 && sa.h > 150 && sa.src.endsWith(L ? '-ko.webp' : '-en.webp'), JSON.stringify(sa));
     await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    if (!mobile) for (const W of [1440, 1200, 1024, 820]) { await p.setViewport({ width: W, height: h }); await sleep(400);
+      const c = await p.evaluate(() => { const a = document.querySelector('#anc1').getBoundingClientRect(), o = document.querySelector('.wb .answer .mk > svg.mark path').getBoundingClientRect(); return { gap: Math.round(o.top - a.top), over: a.left > o.left && a.left < o.right }; });
+      ok(`home ${W} ${L || 'en'}: the first ask's arrow stops over the marker circle, off its line`, c.gap >= 6 && c.gap <= 30 && c.over, JSON.stringify(c)); }
+    if (!mobile) await p.setViewport({ width: w, height: h });
     if (!mobile) await p.screenshot({ path: `${OUT}/shots/home-${L ? 'ko' : 'en'}-${w}-first.png` });
     await p.close();
   }

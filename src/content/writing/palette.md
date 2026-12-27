@@ -70,7 +70,7 @@ Then the screens fell apart. Pages built on the old blue-to-violet ramp lost the
 
 [Screenshot: The same app screen before and after the swap at the end of August: the blue-to-violet version beside the Baze skin, where the structure is gone.]
 
-What says "look here first" without blue? We tried coral as the primary color on September 1 and dropped it the same day. It was too close to our error red. My note in the team channel that day was "돌고 돌아 다시 파란색을 primary로," roughly, "after all that, back to blue for primary." A mock with no primary color at all looked like grayscale.
+What says "look here first" without blue? We tried coral as the primary color on September 1 and dropped it the same day. It was too close to our error red. My note in the team channel that day was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary." A mock with no primary color at all looked like grayscale.
 
 [Screenshot: The September 1 tries side by side: coral as the primary color, and the mock with no primary color at all.]
 

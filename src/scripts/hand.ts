@@ -177,9 +177,9 @@ function openViewer(a: HTMLAnchorElement, at?: { clientX: number; clientY: numbe
   const root = document.documentElement;
   if (!viewer) {
     viewer = document.createElement('dialog'); viewer.className = 'viewer';
-    viewer.innerHTML = '<button type="button" class="vclose"></button><div class="vscroll"><img alt=""></div><p class="vcap t-small"></p>';
+    viewer.innerHTML = '<button type="button" class="vclose"></button><p class="vhint t-small" aria-hidden="true"></p><div class="vscroll"><img alt=""></div><p class="vcap t-small"></p>';
     const v = viewer;
-    v.querySelector('.vclose')!.textContent = client().close;
+    v.querySelector('.vclose')!.textContent = client().close; v.querySelector('.vhint')!.textContent = client().pan;
     v.querySelector('.vclose')!.addEventListener('click', closeViewer);
     v.addEventListener('click', (e) => { if (e.target === v || (e.target as HTMLElement).classList.contains('vscroll')) closeViewer(); });
     v.addEventListener('keydown', (e) => {

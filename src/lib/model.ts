@@ -26,12 +26,12 @@ const lines = (v: string[]): Line[] => ([['user', 'track'], ['user', 'play'], ['
   .map(([from, to], i) => ({ from, to, verb: v[i], ...(i === 12 ? { dashed: true as const } : {}) }));
 const LINES: Record<Lang, Line[]> = {
   en: lines(['likes', 'presses', 'is of', 'follows', 'makes', 'is in', 'edits', 'is in', 'has', 'covers', 'is in', 'follows', 'is like']),
-  ko: lines(['좋아한다', '누른다', '기록한다', '팔로한다', '낸다', '들어 있다', '편집한다', '들어 있다', '담고 있다', '묶는다', '참여한다', '팔로한다', '비슷하다']),
+  ko: lines(['좋아한다', '누른다', '기록한다', '팔로우한다', '낸다', '들어 있다', '편집한다', '들어 있다', '담고 있다', '묶는다', '참여한다', '팔로우한다', '비슷하다']),
 };
 // what a screen reader hears: the same lines as sentences
 const SAY: Record<Lang, string> = {
   en: 'Spotify drawn as nouns in boxes with a verb on each line between them. User likes Track. User presses Play. Play is of Track. User follows Artist. User follows User. User edits Playlist. User is in Session. Plan covers User. Artist makes Album. Track is in Album. Track is in Playlist. Device has Track. Dashed: Track is like Track. Play is circled.',
-  ko: '스포티파이를 상자에 든 명사와 그 사이 선에 적은 동사로 그린 그림. 사용자가 곡을 좋아한다. 사용자가 재생을 누른다. 재생이 곡을 기록한다. 사용자가 아티스트를 팔로한다. 사용자가 사용자를 팔로한다. 사용자가 플레이리스트를 편집한다. 사용자가 세션에 참여한다. 요금제가 사용자를 묶는다. 아티스트가 앨범을 낸다. 곡이 앨범에 들어 있다. 곡이 플레이리스트에 들어 있다. 기기가 곡을 담고 있다. 점선: 곡이 곡과 비슷하다. 재생에 동그라미가 쳐져 있다.',
+  ko: '스포티파이를 상자에 든 명사와 그 사이 선에 적은 동사로 그린 그림. 사용자가 곡을 좋아한다. 사용자가 재생을 누른다. 재생이 곡을 기록한다. 사용자가 아티스트를 팔로우한다. 사용자가 사용자를 팔로우한다. 사용자가 플레이리스트를 편집한다. 사용자가 세션에 참여한다. 요금제가 사용자를 묶는다. 아티스트가 앨범을 낸다. 곡이 앨범에 들어 있다. 곡이 플레이리스트에 들어 있다. 기기가 곡을 담고 있다. 점선: 곡이 곡과 비슷하다. 재생에 동그라미가 쳐져 있다.',
 };
 
 // the runs follow the order of the lines above

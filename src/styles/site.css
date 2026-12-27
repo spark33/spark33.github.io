@@ -90,6 +90,7 @@ button{ background:none; border:0; cursor:pointer; }
 header.wrap{ position:relative; z-index:2; }
 .moon{ display:block; }
 .snav .langto{ font-weight:var(--sans-w); }
+@media (max-width:47.99em){ .snav .links:lang(ko){ margin-left:calc(-1 * var(--s2)); } }   /* 작업 is 28px wide in a 44px box: this puts the word, not the box, on the page's edge */
 .site-foot .tonight .moon{ display:inline-block; }
 .site-foot .mail{ overflow-wrap:anywhere; }
 .sec{ scroll-margin-top:var(--s8); }
@@ -122,6 +123,9 @@ header.wrap{ position:relative; z-index:2; }
 
 /* the home's whiteboard */
 .wb .ask .t-pen{ text-wrap:balance; }
+/* the first arrow lands on the circled words, so it stops above the circle's line; from 1200 it comes in from further left and would lie along it */
+.wb .answer #anc1{ left:18%; top:-22px; }
+@media (min-width:75em){ .wb .answer #anc1{ left:9%; } }
 /* tablets: the design ask takes two lines, and a highlighter follows each line instead of filling the box around both */
 @media (min-width:48em) and (max-width:63.99em){
   .wb .tone-design .t-pen{ background:none; padding:0; }
@@ -310,7 +314,10 @@ header.wrap{ position:relative; z-index:2; }
 @media (max-width:74.99em){
   .snref{ cursor:pointer; }
   .snref sup{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.15em; }
-  .sn{ display:none; float:none; margin:.5em 0 .7em; padding-left:var(--s3); border-left:1px solid var(--line); }
+  /* the number is a real checkbox, out of sight but not out of reach: Tab stops on it, Space or Enter opens the note, and the number shows the ring */
+  .sntoggle{ display:inline; position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none; }
+  .snref:has(+ .sntoggle:focus-visible){ outline:3px solid var(--focus); outline-offset:2px; border-radius:var(--r-control); }
+  .sn{ display:none; float:none; width:auto; margin:.5em 0 .7em; padding-left:var(--s3); border-left:1px solid var(--line); }
   .sntoggle:checked + .sn{ display:block; }
 }
 /* a margin note's number is a tap target on phones (it opens the note): same small ink, a 44px hit area around it */
@@ -502,8 +509,8 @@ header.wrap{ position:relative; z-index:2; }
   .prose .crrud thead th:first-child{ position:absolute; }
 }
 @media screen and (min-width:23.4375em) and (max-width:47.99em){ .prose .crrud .scroll{ background:none; } }   /* nothing to scroll there, and the shade left a tick at each top corner */
-/* 360 to 374: the English words need 334px of the 320, so the grid reaches 12px into the right margin, where nothing lines up with it */
-@media screen and (max-width:23.375em){ .prose:not(:lang(ko)) .crrud .scroll{ margin-right:calc(-1 * var(--s3)); } .prose:not(:lang(ko)) .crrud table{ column-gap:calc(var(--s2) - 1px); } }
+/* 360 to 374: the words need 334px of the 320 (326 in Korean), so the grid reaches 12px into the right margin, where nothing lines up with it */
+@media screen and (max-width:23.375em){ .prose .crrud .scroll{ margin-right:calc(-1 * var(--s3)); } .prose .crrud table{ column-gap:calc(var(--s2) - 1px); } }
 
 /* redesign-skill: a 900px-tall screen drawn at 1:5, the header band to scale, the rest is the page's main module */
 .prose .pxrow{ display:flex; gap:var(--s6); flex-wrap:wrap; }
@@ -803,8 +810,6 @@ header.wrap{ position:relative; z-index:2; }
   .case :is(.mbtn, .replay){ position:relative; }
   .case :is(.mbtn, .replay)::after{ content:""; position:absolute; left:0; right:0; top:50%; height:44px; translate:0 -50%; }
 }
-/* on focus these pills take the control radius the design system gives everything focused */
-:is(.mbtn, .spk, .txt):focus-visible{ border-radius:var(--r-control); }
 
 @media (max-width:56.25em){
   .mock{ padding:var(--s3); }
@@ -847,6 +852,10 @@ header.wrap{ position:relative; z-index:2; }
 }
 @media (min-width:48em) and (max-height:30em){ .viewer .vclose{ background:#111; } }   /* a phone on its side: the caption may scroll the pane up under it */
 .viewer.pans img{ cursor:grab; }
+/* the capture goes on past the edges: say so, across from Close. Where the text is too large for the bar, Close has it to itself */
+.viewer .vhint{ display:none; position:absolute; top:var(--s3); left:var(--m); margin:0; min-height:44px; align-items:center; color:rgba(255,255,255,.86); pointer-events:none; }
+.viewer.pans .vhint{ display:flex; }
+@media (max-width:19.99em){ .viewer.pans .vhint{ display:none; } }
 .viewer.pans img.held{ cursor:grabbing; }
 
 /* the picture on its way between its figure and the viewer (src/scripts/hand.ts). The dark comes in with it, so the
@@ -856,8 +865,8 @@ header.wrap{ position:relative; z-index:2; }
 .vfly > .vdark{ position:absolute; inset:0; background:#111; }
 .vfly > img{ position:absolute; max-width:none; transform-origin:0 0; }
 .viewer.flying::backdrop{ background:transparent; }
-.viewer.flying .vscroll > img, .viewer.flying .vcap{ opacity:0; }
-.viewer .vcap{ transition:opacity var(--dur-feedback) var(--ease-out); }   /* the caption comes in once the picture has landed */
+.viewer.flying .vscroll > img, .viewer.flying :is(.vcap, .vhint){ opacity:0; }
+.viewer :is(.vcap, .vhint){ transition:opacity var(--dur-feedback) var(--ease-out); }   /* the caption and that line come in once the picture has landed */
 @starting-style{ dialog[open]::backdrop{ background:transparent; } }
 
 
