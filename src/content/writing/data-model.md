@@ -1,40 +1,39 @@
 ---
 title: "Finding use cases in the data model: a walkthrough with Spotify"
-dek: Before I write a single user story, I draw the nouns of a product and the lines between them, then ask five questions of every noun and every line. Most of the features people love turn up on the lines.
+dek: I draw the things in a product and the relationships between them, then ask the same five questions of each one. Here it is on Spotify, and on the wait for a preview in an AI app builder.
 lens: Design
 order: 6
 stage: essay
-updated: 2026-12-26
+updated: 2026-12-27
 keywords: ["designing with an engineering mindset", "use cases from an entity relationship diagram", "product design from the data model", "CRUD for product design", "object-oriented UX"]
-tldr: "Draw the product’s entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Almost every feature lands in a cell. The loved ones are mostly on relationships, and the empty cells are where the next ones are."
-glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every box and line"], ["Tested on", "Spotify, feature by feature"], ["Used on", "An AI app builder I’m working on (details changed)"], ["Result", "Its wait screen shows your request as a checklist instead of a tool log"]]
-figure: ["16 of 20", "Spotify features fit the grid as they are"]
+tldr: "Draw the product’s entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Every answer is a possible use case. Then look at what the user is waiting for, and add the data that’s missing."
+glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every entity and relationship"], ["Example", "Spotify, from my own model of it"], ["Also used on", "The wait for a preview in an AI app builder"]]
 ---
 
-Where do the features people love come from? Every December, millions of people post a screenshot of a database query. Spotify Wrapped is a year of your plays, grouped by song and artist and sorted by count. It's one read on one entity, and it's the best marketing Spotify does all year.
+Every December, millions of people post a screenshot of a database query. Spotify Wrapped is a year of your plays, grouped by song and artist and ranked.
 
 <figure>
 <img src="/writing/data-model/wrapped.webp" alt="Five phone screens from Spotify Wrapped 2026, each a ranked list for January 1 to November 15 with a Streams column. Top songs starts with EoO by Bad Bunny at 74, Ain’t in LA by ADÉLA at 73 and Spend Dat by Yung Miami at 65. The others are playlists, albums, podcasts and artists" loading="lazy" width="1458" height="633" data-phone="24 281 287 328">
 <figcaption>Listening Receipts, the numbers behind the 2026 Wrapped. Songs and playlists are ranked by streams; the other three have formulas of their own. <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">From Spotify’s explainer, December 2026.</a></figcaption>
 </figure>
 
-Most of my use cases come from the same place. Before I write a user story, I draw the product's nouns and the lines between them, then ask what someone could do with each box and each line. Spotify makes a good test, because everyone knows it and you can check the drawing against what it has already shipped, like Wrapped.
+I look for use cases in that kind of data. I draw the things a product is about and how they relate, which is an entity-relationship diagram, or ERD. Then I ask the same five questions of every entity and every relationship. Everyone knows Spotify, so I've modeled it here to show each step.
 
 ## Five questions for every box and line
 
 The drawing has no columns, types or foreign keys. An entity is a thing the product is about, in the words people use for it: a song, a playlist, a person. A relationship is a line between two things, and I write on the line what it is: likes, follows, edits.
 
-Engineers will recognize an ER diagram with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/).[^1] Where I'd differ: I put the verbs on the relationships themselves, because that's where the Spotify grid below finds the interesting features.
+Engineers will recognize an ERD with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/), which lists what people can do with each object.[^1] I make that list for the relationships too.
 
 For every entity and relationship, I ask CRRUD: create, read list, read details, update, delete.
 
 [Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
-CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Engineers already split it this way: in Rails routes it's `index` and `show`. The design side mostly doesn't.
+CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Engineers already split it this way: in Rails routes it's `index` and `show`.
 
-Every cell in that grid is a possible use case. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
+Put the five questions across the top of a grid and the entities and relationships down the side, and every cell is a possible use case. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
 
-## On Spotify, the loved features are on the lines
+## Spotify, modeled
 
 Spotify's schema isn't public, so this is my model of the product, not their database.
 
@@ -42,7 +41,7 @@ Spotify's schema isn't public, so this is my model of the product, not their dat
 <figcaption>Nouns in boxes, verbs on the lines. The dashed line is one Spotify infers.</figcaption>
 </figure>
 
-The noun that's easy to miss is the Play. A play is a user, a track and a moment. Every press of the play button makes one, and it ends up the most valuable thing in the model.
+The noun that's easy to miss is the Play. A play is a user, a track and a moment, and every press of the play button makes one.
 
 <figure class="crrud">
 <div class="scroll" tabindex="0" role="region" aria-label="The Spotify grid: what you can do with each entity and relationship">
@@ -65,14 +64,10 @@ The noun that's easy to miss is the Play. A play is a user, a track and a moment
 </tbody>
 </table>
 </div>
-<figcaption>My model of Spotify, run through CRRUD. A dot is a cell with nothing in it. The question mark is the one I’d build next.</figcaption>
+<figcaption>My model of Spotify, run through CRRUD. A dot is a cell with nothing in it. The question mark is the one sketched below.</figcaption>
 </figure>
 
-Three things jump out.
-
-First, almost every feature you can name is in a cell.[^3]
-
-Second, the features people talk about are all on the relationship rows. Wrapped and daylist sit on plays, and a play is a relationship too, a person and a song at a moment in time. The entity rows are mostly the furniture: make a playlist, open a playlist, delete a playlist.
+Almost every feature you can name is in a cell somewhere. Some belong to an entity, like the playlist page or a song's lyrics. The four below belong to relationships.
 
 <figure class="refs">
 <ul role="list">
@@ -84,15 +79,11 @@ Second, the features people talk about are all on the relationship rows. Wrapped
 <figcaption>Four of the relationship rows, as screens. All four are from Spotify’s own announcements: <a href="https://newsroom.spotify.com/2021-02-25/how-to-sort-your-favorite-songs-with-spotifys-new-genre-and-mood-filters/">Liked Songs</a> and <a href="https://newsroom.spotify.com/2021-08-31/how-spotifys-newest-personalized-experience-blend-creates-a-playlist-for-you-and-your-bestie/">Blend</a> from 2021, <a href="https://newsroom.spotify.com/2020-09-29/how-to-make-a-collaborative-playlist/">the playlist</a> from 2020, <a href="https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/">Jam</a> from 2026. The older screens look different today: the heart, for one, became a plus button in 2023.</figcaption>
 </figure>
 
-The features people love are verbs on a relationship, and that's the main reason I draw lines and not just boxes. A list of objects gives you the screens. The lines give you the reasons to open them.
+## One empty cell
 
-Third, the Update column is empty on every relationship row. Relationships are born and they end, but they rarely change. You like a song or you don't. When I see an Update cell filled on a relationship, it's usually a sign the line should have been an entity with its own page.
+Every dot is a question: is this empty because it makes no sense, or because nobody's built it?
 
-## The next feature is in an empty cell
-
-The grid is most useful where it's blank. Every dot is a question: is this empty because it makes no sense, or because nobody's built it?
-
-Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year I played it most. The weekly listening stats mostly show rankings. The 2026 Wrapped goes further: for your top three songs, it says how many times you played each one and when you first discovered it.[^4] But that's only the songs at the top, and only once a year. I haven't found a screen that shows it for any one song, any day: when this song came into my life and what it was doing there. That's a feature, and I found it by looking at an empty box on a line.
+Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year I played it most. The weekly listening stats mostly show rankings. The 2026 Wrapped goes further: for your top three songs, it says how many times you played each one and when you first discovered it.[^4] But that's only the songs at the top, and only once a year. A details page would have it for any song I like, whenever I wanted to look.
 
 <figure class="song">
 <div class="song-both mk-layer">
@@ -128,36 +119,22 @@ Take *User likes Track*, Read details. Spotify knows when I first played a song,
 
 ## Then let the user's problem change the data
 
-Using the data model to find use cases is an engineering habit applied to design. It works better when it runs the other way too. My example is a feature I'm working on, an AI app builder.[^5]
+You can use this on something that isn't a catalog like Spotify, too. My team works on an AI app builder: you describe an app, and an agent writes it. We wanted to reduce the frustration people feel before it can manage to cough up a preview.
 
-You describe an app, and the agent writes it. Before you see a preview, there's a wait of a minute or two, and the question was what to show in it. The first version was accurate, and it meant nothing to anyone who doesn't write code. People got frustrated, and some of them refreshed and lost the run.
+We started with the data we had, which was the tool calls (the steps the agent runs along the way). We grouped those into entities, looked at how they relate, and found a way to visualize them that would make sense to the user.
 
-[Screenshot: The app builder's first wait screen: a spinner over a scrolling tool log (write_file, install, run). Redrawn with the details changed if it can't be shown as is.]
-
-Our first fix started from the data, the engineering-to-design direction. We pulled the tool calls from a set of real runs, sorted them into entities and drew the relationships. With CRRUD on those, the log turned into something you could look at.
-
-[Diagram: The tool calls sorted into entities (pages, files, packages, commands, errors, the preview) with the relationships drawn: a page is made of files, a file needs packages, a command builds files, an error belongs to a file.]
-
-That made the wait legible, but it didn't make it shorter or calmer. So we went the other way, from design back to data, and asked what people want to know while they wait. It came down to two questions: "is it building what I asked for?" and "is it almost done?" The tool calls didn't carry that information, so we added it. Each tool call now says which part of the person's request it serves ("the sign-up page," "the booking form"), and the agent sends its plan at the start.
-
-The wait screen now shows your own request as a checklist, ticking off in your words, with the files underneath if you want them.
-
-[Video: The wait screen now, one full run: the request as a checklist ticking off in the person's own words, with the files underneath.]
+We wanted to make the most of that data, but also to solve the real problem. So we looked at what people are waiting for when they wait for a preview, and sent more data along with the tool calls to cover it.
 
 ## Where it breaks
 
-It doesn't cover qualities. Speed, sound quality, how a screen feels, and whether it works on a train don't live in any cell.
+The grid doesn't cover qualities. Speed, sound quality, how a screen feels, and whether it works on a train don't live in any cell.
 
 Some relationships aren't stored anywhere. Radio, DJ and Discover Weekly run on "this track is like that one," a line Spotify infers from millions of plays and playlists. If I only drew what's saved, I'd miss the recommendations Spotify is best known for. So I draw inferred lines too, dashed.
 
-And the grid doesn't have taste. It hands you fifty candidates and can't tell you which three matter. A cell earns a build when one look at it makes someone want it. The grid only makes sure you looked at all of them.
+The grid also doesn't tell you which features are worth building. For that I try to say in one line what someone would get out of the feature, and if I can't, I drop it.
 
-The rule I'd keep works on any product: if a feature someone asks for won't fit in any cell, don't force it. Look for the entity you haven't drawn yet. In the app builder, that was the person's request, split into parts like "the sign-up page." What's the empty cell in your product?
-
-*Drafted with my agent from an interview; edited by me.*
+*Drafted with my agent from an interview.*
 
 [^1]: Sophia Prater's method from 2015. I found it while writing this post.
 [^2]: Some people call a version of it CRUDL.
-[^3]: Of 20 Spotify features run through the grid, 16 fit as they are.
 [^4]: Spotify calls it [Top Song Journey](https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/). The Listening Receipts at the top of this page also break down the streams of up to 20 top songs by month.
-[^5]: It isn't out yet, so I've changed the details.
