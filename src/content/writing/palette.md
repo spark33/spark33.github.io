@@ -66,7 +66,7 @@ That's a lot of machinery for a feature nobody ended up using. The usual objecti
 
 In July Mindlogic decided on a new consumer brand for FactChat, Baze. On August 29 I tried Baze as a tenant skin, using the machinery no customer would get. Two days later I made it the default for the whole app. The palette changed in one place.
 
-Then the screens fell apart. Pages built on the old blue-to-violet ramp lost their structure, because <span data-pen="highlight-1">color had been doing the work of hierarchy</span>. Blue had been how a screen said "look here first," and some of that was mine: the violet secondary came from my Golden Ratio palette. Because the seam made the swap instant, we saw the real cost within days.
+Then the screens fell apart. Pages built on the old blue-to-violet ramp lost their structure, because color had been doing the work of hierarchy. Blue had been how a screen said "look here first," and some of that was mine: the violet secondary came from my Golden Ratio palette. Because the seam made the swap instant, we saw the real cost within days.
 
 [Screenshot: The same app screen before and after the swap at the end of August: the blue-to-violet version beside the Baze skin, where the structure is gone.]
 

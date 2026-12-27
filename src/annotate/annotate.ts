@@ -104,7 +104,9 @@ function place(m: Mark, pens: string[], root: ParentNode) {
         const a = host.getBoundingClientRect(), spot = target.getBoundingClientRect(); if (!a.width || !spot.width) continue;
         const says = (k: 'from' | 'at') => (vw < 768 && host.dataset[k + 'Phone']) || host.dataset[k], pic = says('at') === 'frame' && target.parentElement!.querySelector('img, video');
         const b = pic ? new DOMRect(spot.left, pic.getBoundingClientRect().top, spot.width, 0) : spot;
-        const gap = (pen.gap ?? .34) * em, [s0, s1] = facing(a, b), [x0, y0] = side(a, (says('from') as Side) || s0, gap), [x1, y1] = side(b, pic ? 'top' : (says('at') as Side) || s1, gap);
+        const gap = (pen.gap ?? .34) * em, [s0, s1] = facing(a, b), [mid, y0] = side(a, (says('from') as Side) || s0, gap), [x1, y1] = side(b, pic ? 'top' : (says('at') as Side) || s1, gap);
+        // under a note, over its picture: there's little height, so it starts near the spot. From the middle it would be long and flat, and run into the words
+        const run = 3.2 * em, x0 = pic && Math.abs(x1 - mid) > run ? clamp(x1 - Math.sign(x1 - mid) * run, a.left + .4 * em, a.right - .4 * em) : mid;
         const D = Math.hypot(x1 - x0, y1 - y0), c = (x1 - x0) / D, n = (y1 - y0) / D, up = 'flip' in host.dataset ? -1 : 1, [svg, ox, oy] = layer(name, true);
         for (const s of pen.draw(D / em, { w: 0, t: 0, b: 0 })) put.push({ s, svg, to: ([x, y, t, q]) => [x0 + (x * c - y * up * n) * em - ox, y0 + (x * n + y * up * c) * em - oy, t * k, q] });
       }
@@ -114,12 +116,13 @@ function place(m: Mark, pens: string[], root: ParentNode) {
     } else {
       const write = name.startsWith('write-in'), words = write && host.firstElementChild, lines = pen.at === 'before' ? linesOf(host).slice(0, 1) : linesOf(host), block = !write && !host.textContent!.trim(); // a picture or an empty spot on one: the mark goes round all of it
       const [svg, ox, oy] = layer(name);
+      const snug = name.startsWith('highlight') && host.closest('[data-on="blue"]') ? [/\S$/.test(host.previousSibling?.textContent || ''), /^\S/.test(host.nextSibling?.textContent || '')] : []; // white words next to it don't show on the yellow: it stops at its own
       lines.forEach((q, i) => {
         const w = (words ? (words as HTMLElement).offsetWidth : q.r - q.l) / em, base = block ? q.b : (q.t + q.b) / 2 + .345 * em;
         const open = lines.length > 1 && !write ? (i === 0 ? 'r' : i === lines.length - 1 ? 'l' : 'lr') : undefined;
         const strokes = pen.draw(w, { w, t: block ? -(q.b - q.t) / em : -.72, b: block ? 0 : .1, open });
         // no room beside the word (a phone's edge): only what hangs over it gets shorter
-        const xs = strokes.flatMap((s) => s.p.map((p) => p[0])), L = -Math.min(0, ...xs), R = Math.max(0, ...xs.map((x) => x - w)), rl = (q.l - 5) / em, rr = (vw - q.r - 5) / em;
+        const xs = strokes.flatMap((s) => s.p.map((p) => p[0])), L = -Math.min(0, ...xs), R = Math.max(0, ...xs.map((x) => x - w)), rl = snug[0] && i === 0 ? 0 : (q.l - 5) / em, rr = snug[1] && i === lines.length - 1 ? 0 : (vw - q.r - 5) / em;
         const fit = (x: number) => write ? x : x < 0 && L > rl ? x * rl / L : x > w && R > rr ? w + (x - w) * Math.max(0, rr) / R : x;
         for (const s of strokes) put.push({ s, svg, to: (p) => { const [x, y0, t, z] = shake(p), y = y0 > 0 && name.startsWith('underline') ? y0 * tight : y0; return [q.l + (pen.at === 'before' ? x - .74 : fit(x)) * em - ox, base + y * em - oy, s.nib ? t : t * k, z]; } });
       });
