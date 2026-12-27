@@ -19,16 +19,16 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** Marks on words the text already has. Words that aren't there any more, or a drawing that isn't, stay unmarked. */
 const mark = (text: string, ...marks: [string, string, string?][]) => marks.reduce((s, [words, id, more = '']) => s.replace(words, (all) => (pen(id) ? `<span data-pen="${pen(id)}"${more}>${all}</span>` : all)), text);
 const hello = lang === 'en'
-  ? [mark(v.claim, ['Baze,', 'circle-1'], ['one account', 'underline-1', ' data-delay="700"']), mark(v.lead, ['750,000 people', 'underline-3'])]
-  : [mark(v.claim, ['계정 하나로', 'underline-1'], ['베이즈', 'circle-2']), mark(v.lead, ['75만\u00a0명', 'underline-3'])];
+  ? [mark(v.claim, ['Baze', 'circle-1'], ['product and frontend', 'underline-1', ' data-delay="700"']), mark(v.lead, ['one account', 'underline-3'])]
+  : [mark(v.claim, ['프로덕트와 프론트엔드', 'underline-1'], ['베이즈', 'circle-2']), mark(v.lead, ['계정 하나로', 'underline-3'])];
 // a section of the Jira piece
 const essay = list.find((p) => /\/the-sheet\/$/.test(p.path))?.root.querySelector('.prose'), sheet = essay?.querySelector('img[src*="old-sheet"]');
 const words = (has: string) => essay?.querySelectorAll('p').find((p) => p.innerHTML.includes(has))?.innerHTML;
-const second = lang === 'en' && words('on top of the real one');
+const second = lang === 'en' && words('somebody pasted into a cell');
 const picker = list[0]?.root.querySelector('.fig.expand .zoom')?.outerHTML;
-const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.wb .answer', name: 'Circle' }, { sel: '.figrow', name: 'Arrow and note' }];
+const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.figrow', name: 'Arrow and note' }];
 const marks = (sel: string) => list.filter((p) => p.root.querySelector(sel));
-const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[data-mark=circle]', 'Arrow and note': '[data-arrow-to]' };
+const OLD: Record<string, string> = { Strike: '[data-mark=strike]', 'Arrow and note': '[data-arrow-to]' };
 ---
 {index ? <>{GROUPS.map((g) => <a class="link" href={`#pen-${g.id}`}>{g.name}</a>)}<a class="link" href="#pen-together">Together</a><a class="link" href="#pen-today">On the site today</a></> :
 <section id="pens" class="lib-pens" aria-labelledby="h-pens" lang="en">
@@ -51,16 +51,15 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[da
       </figure>
     </div>
     {second && sheet && <article class="post lib-example" lang={lang} data-example><div class="wrap grid pbody"><div class="prose">
-      <h2 set:html={mark(essay!.querySelector('h2')!.innerHTML, ['second job', 'underline-2'])} />
+      <h2 set:html={mark(essay!.querySelector('h2')!.innerHTML, ['spreadsheet', 'underline-2'])} />
       <p set:html={words('at a glance')} />
       <figure class="lib-noted"><p class="lib-over"><span data-pen={pen('note-1', 'arrow-1')} data-to="#pen-cell" data-from="left" data-at="top" data-flip>typed in by hand</span></p>
         <div class="figbox"><img src={sheet.getAttribute('src')!} width={sheet.getAttribute('width')!} height={sheet.getAttribute('height')!} alt={sheet.getAttribute('alt')!} loading="lazy" decoding="async" /><span class="target" id="pen-cell" style="left:26%;top:0;width:8%;height:10%"></span></div></figure>
-      <p data-pen={pen('margin-2')} set:html={mark(second, ['on top of the real one', 'highlight-3'])} />
-      <p class="lib-choice t-h2"><del data-pen={pen('strike-1')}>Linear</del><del data-pen={pen('strike-2')} data-delay="250">Monday</del><span data-pen={pen('circle-4')} data-delay="700">the grid</span></p>
+      <p data-pen={pen('margin-2')} set:html={mark(second, ['somebody pasted into a cell', 'highlight-3'])} />
     </div></div></article>}
     <div class="wrap lib-grounds" lang={lang}>{['', 'card', 'field'].map((c) => <div class={c} data-on={c === 'field' ? 'blue' : undefined}>
-      <p set:html={mark(v.foot, [lang === 'en' ? 'everything' : '전부', 'underline-1'])} /><p><del data-pen={pen('strike-2')} data-tone="blue">{v.wasNamed}</del> <span data-pen={pen('circle-1')}>{v.baze.h}</span></p>
-      <p set:html={mark(v.wb.answer.join(''), [v.wb.answer[0], 'highlight-1'])} />
+      <p set:html={mark(v.foot, [lang === 'en' ? 'Email' : '메일', 'underline-1'])} /><p><del data-pen={pen('strike-2')} data-tone="blue">{v.wasNamed}</del> <span data-pen={pen('circle-1')}>{v.baze.h}</span></p>
+      <p set:html={mark(v.baze.lead, [lang === 'en' ? 'more than 100' : '대학 100곳 이상', 'highlight-1'])} />
     </div>)}</div>
   </section>
 

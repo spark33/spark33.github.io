@@ -1,8 +1,8 @@
 ---
 // Home (site v2, 2026-12-21, from prototypes/seanpark-site/index.html). One idea (2026-12-22): Sean says hi in the
-// first person, then a real Baze screen, shown big (a click opens it at full size). Then Work (the
-// whiteboard: many asks, one answer; Baze; Super Agent), the writing as rows, a short About, and the footer field.
-// Hand: it only marks what was decided: the circle on the whiteboard's answer (marker), the asks and the figure note (pen).
+// first person, then a real Baze screen, shown big (a click opens it at full size). Then Work (Baze,
+// Super Agent), the writing as rows, a short About, and the footer field.
+// Hand: one pen note, on the Super Agent drawing. (The whiteboard came out on 2026-12-27: its asks were made up.)
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
 import Base from '../layouts/Base.astro';
@@ -19,7 +19,6 @@ const t = UI[lang], v = t.v2, { EXPERIENCE, EDUCATION } = forLang(lang);
 const posts = await getPosts(lang);
 await assertReady(); // going live fails while anything shown is still a placeholder
 const ko = lang === 'ko';
-const tones = ['product', 'design', 'eng'] as const, tilts = ['-3deg', '2deg', '-1.5deg'], bends = ['1', '-1', '-1'];
 const places = [...EXPERIENCE, EDUCATION];
 ---
 <Base lang={lang} page="home" type="profile" title={v.homeTitle} description={v.homeDesc} jsonLd={homeLd(posts, lang)}>
@@ -37,22 +36,10 @@ const places = [...EXPERIENCE, EDUCATION];
     </div>
   </section>
 
-  {/* work: many asks, one answer, then what it became */}
+  {/* work: Baze, then Super Agent */}
   <section class="wrap sec" id="work" aria-labelledby="h-work">
     <div class="grid sec-head">
       <h2 class="t-h2 col-head" id="h-work">{v.work}</h2>
-    </div>
-
-    <div class="block">
-      <div class="wb mk-layer">
-        <div class="asks">
-          {tones.map((tone, i) => (
-            <div class={`ask tone-${tone}`} style={`--i:${i};--tilt:${tilts[i]}`}><span class="team">{v.wb.teams[i]}</span><span class="t-pen"><span data-seq data-arrow-to={`#anc${i + 1}`} data-from="bottom" data-at="top" data-bend={bends[i]} data-tone={tone} data-seed={61 + i}>{v.wb.asks[i]}</span></span></div>
-          ))}
-        </div>
-        <p class="answer"><span class="anchors"><span class="anc" id="anc1"></span><span class="anc" id="anc2" style="left:50%"></span><span class="anc" id="anc3" style="left:82%"></span><span class="mk" data-seq data-mark="circle" data-weight="marker" data-seed={ko ? 65 : 64}>{v.wb.answer[0]}</span>{v.wb.answer[1]}</span></p>
-      </div>
-      <p class="t-small t-muted wbcap measure">{v.wb.cap}</p>
     </div>
 
     <div class="grid block">
@@ -95,7 +82,6 @@ const places = [...EXPERIENCE, EDUCATION];
   <section class="wrap sec" id="about" aria-labelledby="h-about">
     <div class="grid sec-head">
       <h2 class="t-h2 col-head" id="h-about">{t.about[0]}</h2>
-      <p class="dek t-h2-plain">{v.aboutLead}</p>
     </div>
     <div class="grid block">
       <div class="col-body">

@@ -8,7 +8,7 @@ export interface State { name: string; on: string; cls?: string; text?: string; 
 /** sel: where it is on a page; from: which page (else the first that has it); take: this many elements from there; label: what tells it from the
  *  part's other samples; small: sits in a row with the others; whole: a piece's own end, moon included; wide: not in the phone frame;
  *  drop: a class its parents lose, so a script doesn't take one button for the whole demo. live: a component with a script, rendered itself. */
-export interface Sample { sel: string; from?: string; take?: number; label?: string; small?: boolean; whole?: boolean; wide?: boolean; drop?: string; live?: 'mock' | 'doors' | 'system'; states?: State[] }
+export interface Sample { sel: string; from?: string; take?: number; label?: string; small?: boolean; whole?: boolean; wide?: boolean; drop?: string; live?: 'mock' | 'doors'; states?: State[] }
 /** src: the components it's made of. used: what to look for on the pages, when the samples' own selectors say too much. phone: the height of its phone frame until the frame has measured itself; 0: no frame. */
 export interface Part { id: string; name: string; use: string; src?: string[]; used?: string; samples: Sample[]; phone: number; phoneState?: State; onlyEn?: true }
 
@@ -66,8 +66,6 @@ export const parts = (lang: Lang): [string, Part[]][] => {
     ]],
     ['Tables and drawings', [
       { id: 'grid-table', name: 'Table', use: 'One answer per cell. It fits a phone without scrolling.', samples: [{ sel: '.crrud' }], phone: 980 },
-      { id: 'whiteboard', name: 'Whiteboard', use: 'Many asks, one answer. The home page only.', samples: [{ sel: '.wb' }, { sel: '.wbcap' }], phone: 560 },
-      { id: 'options', name: 'Options that lost', use: 'A choice the text already gives: struck, struck, circled.', samples: [{ sel: '.hlist' }], phone: 140 },
       { id: 'flow', name: 'Statuses', use: 'Steps in a row. A solid box moves by itself.', samples: [{ sel: '.flow' }], phone: 460 },
       { id: 'lanes', name: 'Two lanes', use: 'Who does what in a loop.', samples: [{ sel: '.lanes' }], phone: 760 },
       { id: 'rules', name: 'What I typed, what it became', use: 'A message, and the rule that came out of it.', samples: [{ sel: '.rules' }], phone: 720 },
@@ -88,7 +86,6 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'mock', name: 'Baze demo', use: 'Plays once when you reach it, and stops when you touch it.', src: ['BazeMock'], samples: [{ sel: '.mock', live: 'mock' }], phone: 380 },
       { id: 'tint', name: 'Color choice', use: 'Pick one and every blue on this page follows.', samples: [{ sel: '.tint' }], phone: 640 },
       { id: 'doors', name: 'Two doors', use: 'One feature behind an icon, and behind words. In a draft.', src: ['SparkleDoors'], samples: [{ sel: '.doors', live: 'doors' }], phone: 520 },
-      { id: 'system', name: 'The first design', use: 'What an old draft shows. The paper, serif and dark colors are gone.', src: ['SiteSystem'], samples: [{ sel: '.fig:has(> .system)', live: 'system' }], phone: 560 },
     ]],
     ['Pages of their own', [
       { id: 'not-found', name: '404', use: 'Any address that isn’t there, in either language.', samples: [{ sel: '.nf' }], phone: 520 },
