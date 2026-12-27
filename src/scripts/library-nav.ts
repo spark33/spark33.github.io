@@ -4,15 +4,6 @@ import { onLeave } from './site';
 
 interface Stop { id: string; name: string; group: string; at: HTMLElement; el: HTMLElement } // at: where it starts (the first of a group: the group's heading)
 
-// your own scrolling, which always wins over a hold: the wheel, a finger, the scrollbar, the keys that scroll
-const HOW = ['wheel', 'touchmove', 'pointerdown', 'keydown'], KEYS = [' ', 'Tab', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
-const scrolls = (e: Event) => (e.type === 'keydown' ? KEYS.includes((e as KeyboardEvent).key) : e.type !== 'pointerdown' || (e as PointerEvent).clientX >= document.documentElement.clientWidth);
-
-// before the bar is ready: did you scroll already, and did you come back here (a reload, Back or Forward)?
-let own = false, again = document.readyState !== 'complete' && /reload|back/.test((performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type || '');
-for (const how of HOW) addEventListener(how, (e) => { if (scrolls(e)) own = true; }, { passive: true, capture: true });
-document.addEventListener('astro:before-swap', (e) => { own = false; again = e.navigationType === 'traverse'; });
-
 export function libraryNav(lib: HTMLElement) {
   const bar = lib.querySelector<HTMLElement>('.lib-bar'), all = lib.querySelector<HTMLElement>('.lib-all'); if (!bar || !all) return;
   const get = (id: string) => document.getElementById(id), hash = (a: HTMLAnchorElement) => decodeURIComponent(a.hash.slice(1));
@@ -51,31 +42,29 @@ export function libraryNav(lib: HTMLElement) {
   };
 
   const settle = () => { if (held && Math.abs(y(held.el) - held.y) > 1) scrollBy({ top: y(held.el) - held.y, behavior: 'instant' }); };
-  const hold = (el: HTMLElement, at = pad(), ms = 400) => { held = { el, y: at, till: performance.now() + ms }; requestAnimationFrame(() => { settle(); show(); }); };
-  // (and once more a moment later: Safari can report the new height before it has moved everything)
-  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); setTimeout(settle, 150); show(); cut(); }); size.observe(lib);
+  const hold = (el: HTMLElement, at = pad()) => { held = { el, y: at, till: performance.now() + 400 }; requestAnimationFrame(() => { settle(); show(); }); };
+  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); show(); cut(); }); size.observe(lib);
   addEventListener('scroll', () => {
     if (held && Math.abs(y(held.el) - held.y) > 1) { if (performance.now() < held.till) settle(); else if (document.documentElement.scrollHeight === tall) held = null; }
     show();
   }, { passive: true, signal });
 
-  // you scroll: let go at once. A wheel or a key over a sample's frame is only heard inside that frame, so each one listens too
-  const free = (e: Event) => { if (scrolls(e)) held = null; };
-  const listen = (w: Window | null) => { for (const how of HOW) w?.addEventListener(how, free, { passive: true, capture: true, signal }); };
+  // your own scrolling wins at once: the wheel, a finger, a key that scrolls (Space on a button presses it). Over a sample's frame only the frame
+  // hears them, so each one listens too
+  const KEYS = [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
+  const free = (e: Event) => { const k = (e as KeyboardEvent).key, on = e.target as Element; if (!k || (KEYS.includes(k) && !(k === ' ' && on.closest?.('button')) && !all.contains(on))) held = null; };
+  const listen = (w: Window) => { for (const how of ['wheel', 'touchmove', 'keydown']) w.addEventListener(how, free, { passive: true, signal }); };
   listen(window);
-  lib.querySelectorAll<HTMLIFrameElement>('.lib-frame').forEach((f) => { const on = () => listen(f.contentWindow); on(); f.addEventListener('load', on, { signal }); });
+  lib.querySelectorAll<HTMLIFrameElement>('.lib-frame').forEach((f) => {
+    const on = () => { try { listen(f.contentWindow!); } catch { /* it didn't load, so it's the browser's own error page */ } }; on(); f.addEventListener('load', on, { signal });
+  });
 
-  // Back, Forward and a reload: to the same part at the same height, however much the page has grown since. Kept for the tab, by the part in the address
-  const path = location.pathname, KEY = `lib-left:${path}`; let going = false, here = location.hash;
-  let left: Record<string, { id: string; y: number }> = {}; try { left = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch { /* no storage: the part in the address */ }
-  const leave = () => { left[here] = held ? { id: held.el.id, y: held.y } : { id: stops[cur].at.id, y: y(stops[cur].at) }; };
-  const keep = () => { leave(); try { sessionStorage.setItem(KEY, JSON.stringify(left)); } catch { /* the same */ } };
-  const goBack = (ms?: number) => { const was = left[here], el = get(was?.id || decodeURIComponent(here.slice(1))); if (el && lib.contains(el)) hold(el, was?.y, ms); };
-  addEventListener('pagehide', keep, { signal });
+  // Back and Forward: to the same part at the same height, however much the page has grown since
+  const path = location.pathname, left = new Map<string, { el: HTMLElement; y: number }>(); let going = false;
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]'), el = a && get(hash(a));
     if (!a || !el || !lib.contains(el) || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    leave(); here = a.hash; going = true; setTimeout(() => { going = false; }, 100);
+    left.set(location.hash, { el: stops[cur].at, y: y(stops[cur].at) }); going = true; setTimeout(() => { going = false; }, 100);
     if (all.contains(a)) all.hidePopover();
     hold(el);
     // once the browser has read the link: the bar names the new part right away, so a quick second press goes one further. A step keeps the keyboard
@@ -83,7 +72,8 @@ export function libraryNav(lib: HTMLElement) {
   }, { capture: true, signal });
   addEventListener('popstate', () => {
     if (going || location.pathname !== path) return;
-    here = location.hash; goBack();
+    const was = left.get(location.hash), el = get(decodeURIComponent(location.hash.slice(1)));
+    if (was) hold(was.el, was.y); else if (el) hold(el);
   }, { signal });
 
   // the full list opens under the bar, or over it while the bar is still low on the screen; they share the line between them
@@ -94,8 +84,7 @@ export function libraryNav(lib: HTMLElement) {
   }, { signal });
   all.addEventListener('toggle', () => { all.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }, { signal });
 
-  // arriving: the part in the address, or the place you left. Held until you scroll, as the frames above it are still to load.
-  // (Safari goes to the part in the address once more, a second or so after a reload)
-  show(); if (!again) delete left[here]; if (!own) goBack(3000);
-  onLeave(() => { keep(); held = null; stopped.abort(); size.disconnect(); }); // held: a late settle() must not scroll the next page
+  const el = get(decodeURIComponent(location.hash.slice(1))); show();
+  if (el && lib.contains(el)) requestAnimationFrame(() => { if (Math.abs(y(el) - pad()) < 40) hold(el); });
+  onLeave(() => { held = null; stopped.abort(); size.disconnect(); });
 }
