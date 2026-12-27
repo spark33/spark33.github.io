@@ -13,9 +13,9 @@ export default async () => {
     return [ink(px[0], px[1]), ink(px[2], px[3])]; }, shots);
   const shoot = async (clip, hide) => { const o = []; for (const css of ['', hide, '.pen{ visibility:hidden; }', '.pen{ visibility:hidden; }' + hide]) { await p.evaluate((c) => { let s = document.querySelector('#hide'); if (!s) { s = document.createElement('style'); s.id = 'hide'; document.head.append(s); } s.textContent = c; }, css); o.push(await p.screenshot({ clip, encoding: 'base64', captureBeyondViewport: false })); } await p.evaluate(() => document.querySelector('#hide').remove()); return o; };
   const kept = ([on, off]) => off > 0 && on >= off * .85;
-  // the letter right after (and before) a highlight: its box in the window
+  // the letter right after (and before) a highlight: its box on the page
   const beside = (sel, i, after) => p.evaluate((sel, i, after) => { const h = document.querySelectorAll(sel)[i], t = after ? h.nextSibling : h.previousSibling, s = t?.nodeType === 3 ? t.data : ''; if (!/\S/.test(after ? s[0] || '' : s.at(-1) || '')) return null; h.scrollIntoView({ block: 'center', behavior: 'instant' });
-    const r = document.createRange(), k = after ? 0 : s.length - 1; r.setStart(t, k); r.setEnd(t, k + 1); const b = r.getBoundingClientRect(); return { x: b.left, y: b.top, width: b.width, height: b.height }; }, sel, i, after);
+    const r = document.createRange(), k = after ? 0 : s.length - 1; r.setStart(t, k); r.setEnd(t, k + 1); const b = r.getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY, width: b.width, height: b.height }; }, sel, i, after);
   const HIDE = ':has(> [data-pen^=highlight]){ -webkit-text-fill-color:transparent !important; }';
   for (const w of [1440, 390]) { await p.setViewport({ width: w, height: 900 });
     const stops = [], notes = [];
@@ -24,7 +24,7 @@ export default async () => {
       const n = await p.$$eval('.post [data-pen^=highlight]', (x) => x.length);
       for (let i = 0; i < n; i++) { const at = await beside('.post [data-pen^=highlight]', i, true); if (at) { await sleep(150); stops.push([l + e, ...await seen(await shoot(at, HIDE))]); } }
       // a note's arrow stays clear of the note's own words: nothing of it within 2px of them
-      if (w === 390 && e === 'the-sheet') for (let i = 0; i < 2; i++) { const at = await p.evaluate((i) => { const h = document.querySelectorAll('.mnote [data-pen]')[i]; h.scrollIntoView({ block: 'center', behavior: 'instant' }); const b = h.getBoundingClientRect(); return { x: 0, y: b.top - 10, width: innerWidth, height: b.height + 40 }; }, i); await sleep(200);
+      if (w === 390 && e === 'the-sheet') for (let i = 0; i < 2; i++) { const at = await p.evaluate((i) => { const h = document.querySelectorAll('.mnote [data-pen]')[i]; h.scrollIntoView({ block: 'center', behavior: 'instant' }); const b = h.getBoundingClientRect(); return { x: 0, y: b.top + scrollY - 10, width: innerWidth, height: b.height + 40 }; }, i); await sleep(200);
         const s = await shoot(at, '.mnote{ -webkit-text-fill-color:transparent !important; }');
         notes.push([l + e, await p.evaluate(async ([, line, words, none]) => { const [a, b, c] = await Promise.all([line, words, none].map(async (d) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height); }));
           const pts = (m) => { const o = []; for (let k = 0; k < m.data.length; k += 4) if (Math.abs(m.data[k] - c.data[k]) > 60) o.push([k / 4 % m.width, Math.floor(k / 4 / m.width)]); return o; }, A = pts(a), W = pts(b); let near = 1e9; for (const [x, y] of A) for (const [u, v] of W) { const d = Math.hypot(x - u, y - v); if (d < near) near = d; } return +near.toFixed(1); }, s)]); }
