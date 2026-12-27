@@ -31,7 +31,7 @@ export default async () => {
       await p.keyboard.press('Tab');
       const at = () => p.evaluate(() => { const c = document.activeElement; if (!c.matches('.sntoggle')) return null; const r = c.previousElementSibling, q = r.getBoundingClientRect(); return { name: c.getAttribute('aria-label'), ring: getComputedStyle(r).outlineStyle, on: q.top >= 0 && q.bottom <= innerHeight, open: getComputedStyle(c.nextElementSibling).display === 'block' }; });
       if (!(await at())) continue;
-      await sleep(1000); const a = await at(); // the page scrolls to it smoothly
+      await sleep(100); const a = await at();
       await p.keyboard.press('Enter'); const b = await at(); await p.keyboard.press('Space'); const c = await at();
       seen.push({ ...a, enter: b.open, space: c.open });
     }

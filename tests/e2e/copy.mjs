@@ -20,6 +20,21 @@ export default async () => {
     ok(`hover ${sel}: no card, nothing moves`, !c.card && c.same === r0, JSON.stringify({ card: c.card }));
   }
   await p.mouse.move(2, 2);
+  // the footer's Copy button, on every kind of page and the holding page: the address itself, said in the button and to a screen reader
+  const press = async (o = {}) => { const c = o.hold ? '.mail button' : '.site-foot .copy', st = o.hold ? '.mail [role=status]' : '.site-foot .mailrow [role=status]', a = o.hold ? '.mail a' : '.site-foot .mail';
+    return p.evaluate(async (c, st, a, no) => { const b = document.querySelector(c), R = (e) => JSON.stringify(e.getBoundingClientRect()); b.scrollIntoView({ block: 'center', behavior: 'instant' });
+      await navigator.clipboard.writeText('-'); if (no) navigator.clipboard.writeText = () => Promise.reject(new Error('no'));
+      const r = b.getBoundingClientRect(), at = R(document.querySelector(a)), was = b.textContent, name = b.getAttribute('aria-label'); getSelection().removeAllRanges(); b.click(); await new Promise((q) => setTimeout(q, 150));
+      const o = { was, name, now: b.textContent, said: document.querySelector(st).textContent, moved: at !== R(document.querySelector(a)), grew: b.getBoundingClientRect().width - r.width, tall: r.height >= 44 && r.width >= 44, picked: getSelection().toString() };
+      await new Promise((q) => setTimeout(q, 1600)); return { ...o, clip: await navigator.clipboard.readText(), back: b.textContent, quiet: document.querySelector(st).textContent }; }, c, st, a, o.no); };
+  const MAIL = 'seanpark1107@gmail.com';
+  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) { await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile });
+    for (const path of ['/', '/writing/sola/', '/about/', '/ko/', '/ko/work/baze/', '/404.html', '/under-construction/']) {
+      await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.bringToFront(); const ko = path.startsWith('/ko/'), hold = path === '/under-construction/', T = ko ? ['복사', '메일 주소 복사', '복사됨', '메일 주소를 복사했어요', '선택됨'] : ['Copy', 'Copy the email address', 'Copied', 'Email address copied', 'Selected'];
+      const r = await press({ hold }); ok(`mail ${w} ${path}: Copy copies the address, says so, and nothing beside it moves`, r.clip === MAIL && r.was === T[0] && r.name === T[1] && r.now === T[2] && r.said === T[3] && r.back === T[0] && !r.quiet && !r.moved && r.tall, JSON.stringify(r));
+      if (w > 1000 && !path.startsWith('/w')) { const n = await press({ hold, no: true }); ok(`mail ${path}: when the browser won't copy, the address is selected instead, and it says that`, n.picked.replace(/\s/g, '') === MAIL && n.now === T[4] && n.said.length > 8 && n.said !== T[3], JSON.stringify(n)); }
+    } }
+  await p.setViewport({ width: 1440, height: 900 });
   // keyboard: the skip link first, then every stop shows a focus ring
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
   const seen = [];

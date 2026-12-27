@@ -9,6 +9,9 @@ export default async () => {
   await p.click('.mock .mbtn'); await sleep(200);
   ok('mock: model menu opens by hand', await p.evaluate(() => !document.querySelector('.mmenu').hidden));
   await p.evaluate(() => document.querySelectorAll('.mmenu button')[2].click()); await sleep(200);
+  await p.click('.mock .mbtn'); await sleep(200);
+  const mark = await p.evaluate(() => [...document.querySelectorAll('.mmenu button')].map((b) => [getComputedStyle(b).fontWeight, getComputedStyle(b, '::after').content !== 'none' && getComputedStyle(b, '::after').borderBottomWidth !== '0px'].join()));
+  ok('mock: the picked model is bold and checked in the menu, the others neither', mark[2] === '600,true' && mark.filter((x) => x === '600,true').length === 1, mark.join(' ')); await p.keyboard.press('Escape'); await sleep(200);
   const pick = await p.evaluate(() => ({ btn: document.querySelector('.mbtn').textContent, who: document.querySelector('.mock .who').textContent, open: !document.querySelector('.mmenu').hidden }));
   ok('mock: picking a model updates the button + reply and closes', pick.btn.startsWith(pick.who) && !pick.open, JSON.stringify(pick));
   await p.click('.mock .mbtn'); await sleep(200); await p.keyboard.press('Escape'); await sleep(200);
