@@ -4,6 +4,15 @@ import { onLeave } from './site';
 
 interface Stop { id: string; name: string; group: string; at: HTMLElement; el: HTMLElement } // at: where it starts (the first of a group: the group's heading)
 
+// your own scrolling, which always wins over a hold: the wheel, a finger, the keys that scroll
+const HOW = ['wheel', 'touchmove', 'keydown'], KEYS = [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
+const scrolls = (e: Event) => e.type !== 'keydown' || KEYS.includes((e as KeyboardEvent).key);
+
+// before the bar is ready: did you scroll already, and did you come back here (a reload, Back or Forward)?
+let own = false, again = document.readyState !== 'complete' && /reload|back/.test((performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type || '');
+for (const how of HOW) addEventListener(how, (e) => { if (scrolls(e)) own = true; }, { passive: true, capture: true });
+document.addEventListener('astro:before-swap', (e) => { own = false; again = e.navigationType === 'traverse'; });
+
 export function libraryNav(lib: HTMLElement) {
   const bar = lib.querySelector<HTMLElement>('.lib-bar'), all = lib.querySelector<HTMLElement>('.lib-all'); if (!bar || !all) return;
   const get = (id: string) => document.getElementById(id), hash = (a: HTMLAnchorElement) => decodeURIComponent(a.hash.slice(1));
@@ -49,14 +58,23 @@ export function libraryNav(lib: HTMLElement) {
     show();
   }, { passive: true, signal });
 
-  for (const how of ['wheel', 'touchmove']) addEventListener(how, () => { held = null; }, { passive: true, signal }); // your own scrolling wins at once
+  // you scroll: let go at once. A wheel or a key over a sample's frame is only heard inside that frame, so each one listens too
+  const free = (e: Event) => { if (scrolls(e)) held = null; };
+  const listen = (w: Window | null) => { for (const how of HOW) w?.addEventListener(how, free, { passive: true, capture: true, signal }); };
+  listen(window);
+  lib.querySelectorAll<HTMLIFrameElement>('.lib-frame').forEach((f) => { const on = () => listen(f.contentWindow); on(); f.addEventListener('load', on, { signal }); });
 
-  // Back and Forward: to the same part at the same height, however much the page has grown since
-  const path = location.pathname, left = new Map<string, { el: HTMLElement; y: number }>(); let going = false;
+  // Back, Forward and a reload: to the same part at the same height, however much the page has grown since. Kept for the tab, by the part in the address
+  const path = location.pathname, KEY = `lib-left:${path}`; let going = false, here = location.hash;
+  let left: Record<string, { id: string; y: number }> = {}; try { left = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch { /* no storage: the part in the address */ }
+  const leave = () => { left[here] = held ? { id: held.el.id, y: held.y } : { id: stops[cur].at.id, y: y(stops[cur].at) }; };
+  const keep = () => { leave(); try { sessionStorage.setItem(KEY, JSON.stringify(left)); } catch { /* the same */ } };
+  const goBack = () => { const was = left[here], el = get(was?.id || decodeURIComponent(here.slice(1))); if (el && lib.contains(el)) hold(el, was?.y); };
+  addEventListener('pagehide', keep, { signal });
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]'), el = a && get(hash(a));
     if (!a || !el || !lib.contains(el) || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    left.set(location.hash, { el: stops[cur].at, y: y(stops[cur].at) }); going = true; setTimeout(() => { going = false; }, 100);
+    leave(); here = a.hash; going = true; setTimeout(() => { going = false; }, 100);
     if (all.contains(a)) all.hidePopover();
     hold(el);
     // once the browser has read the link: the bar names the new part right away, so a quick second press goes one further. A step keeps the keyboard
@@ -64,8 +82,7 @@ export function libraryNav(lib: HTMLElement) {
   }, { capture: true, signal });
   addEventListener('popstate', () => {
     if (going || location.pathname !== path) return;
-    const was = left.get(location.hash), el = get(decodeURIComponent(location.hash.slice(1)));
-    if (was) hold(was.el, was.y); else if (el) hold(el);
+    here = location.hash; goBack();
   }, { signal });
 
   // the full list opens under the bar, or over it while the bar is still low on the screen; they share the line between them
@@ -76,7 +93,7 @@ export function libraryNav(lib: HTMLElement) {
   }, { signal });
   all.addEventListener('toggle', () => { all.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }, { signal });
 
-  const el = get(decodeURIComponent(location.hash.slice(1))); show();
-  if (el && lib.contains(el)) requestAnimationFrame(() => { if (Math.abs(y(el) - pad()) < 40) hold(el); });
-  onLeave(() => { stopped.abort(); size.disconnect(); });
+  // arriving: the part in the address, or the place you left. Held until you scroll, as the frames above it are still to load
+  show(); if (!again) delete left[here]; if (!own) goBack();
+  onLeave(() => { keep(); stopped.abort(); size.disconnect(); });
 }
