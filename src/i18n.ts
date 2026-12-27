@@ -48,7 +48,7 @@ export const UI = {
     caseTitle: 'Baze (formerly FactChat): case study · Sean Park',
     formerly: 'Formerly FactChat.',
     dl: ['Role', 'Team', 'Timeline', 'Stack', 'Outcome', 'Links'],
-    bet: 'The bet', call: 'The call', result: 'The result',
+    bet: 'The bet', call: 'The call', rebuilt: 'Two pages we rebuilt', result: 'The result',
     moreIn: (links: string) => `More in ${links}.`, and: ' and ',
     figcap: 'FactChat being renamed Baze, October 2026.',
     // from baze.co (public/work/baze/): its film and screens, and its own drawings of Super Agent
@@ -116,7 +116,7 @@ export const UI = {
     caseTitle: '베이즈(구 팩트챗): 케이스 스터디 · 박상현',
     formerly: '옛 이름은 팩트챗이에요.',
     dl: ['역할', '팀', '기간', '스택', '성과', '링크'],
-    bet: '왜 계정 하나로 모았나', call: '가장 어려웠던 결정', result: '결과',
+    bet: '왜 계정 하나로 모았나', call: '가장 어려웠던 결정', rebuilt: '새로 만든 두 화면', result: '결과',
     moreIn: (links: string) => `관련 글: ${links}.`, and: ', ',
     figcap: '2026년 10월, 이름이 팩트챗에서 베이즈로 바뀌는 장면이에요.',
     shot: {

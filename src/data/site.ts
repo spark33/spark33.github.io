@@ -89,6 +89,13 @@ export const BAZE = {
   tldr: 'We started building it in January 2025, and universities got it that March, as FactChat. In October 2026 we renamed it Baze and opened it to individuals. The team and I decide what goes in next, I lead the frontend side, and agents write the code now.',
   bet: 'I think the best model will keep changing, and most people can’t pay for all of them. So we bet on the account, and change the models inside it as new ones come out. The universities, the Ministry of Education program for 120,000 students and the ₩5,900 plan for individuals all run on that same product.',
   call: 'Placeholder: the hardest call. The rename is a candidate: FactChat for institutions becoming Baze for everyone at ₩5,900 a month.',
+  // rebuilt: from the write-up Sean sent on 2026-12-27 (the redesign during the rename). Its counts and its screens stay out until the company says yes.
+  rebuilt: [
+    'I’d wanted to redesign Studio and the Store since before the rename. We were about to touch every screen anyway, so on these two we fixed how they worked as well as how they looked.',
+    'Studio is where people build chatbots. We merged Personalize into it, the page for what Baze remembers about you. I had three layouts built for the merged page and compared them.',
+    'Then I worked through the details. Three filter menus became one, and the banner went. Your numbers show up once, next to the things they count. Connecting a data source was going to send you to the Store and back, so we put the catalog inside Studio.',
+    'The Store is where people find chatbots and skills. It followed every rule we’d just written, and it was flat. A full redesign was too much, so I narrowed it to a tinted background and a big search box at the top. Searching used to feel like a jump to a different page. Now the top shrinks, and the search box stays where you’re typing.',
+  ],
   result: '28 universities had it in October 2025, and more than 100 did a year later. Counting other institutions, it’s over 600. In September 2026 people used about 48 times as many tokens, the unit AI use is measured in, as in September 2025, six months after launch.',
   // where those numbers are public: Mindlogic's releases of 15 Oct 2026 (48x, and the glance card's 750K) and 22 Oct 2026 (28 to 100+, 600+), as reported
   releases: ['https://www.venturesquare.net/en/1120194/', 'https://www.venturesquare.net/en/1122031/'],
@@ -127,6 +134,12 @@ const BAZE_KO = {
   tldr: '2025년 1월에 만들기 시작해서 3월에 팩트챗이라는 이름으로 대학에 내놨어요. 2026년 10월에는 이름을 베이즈로 바꾸고 개인용 요금제도 냈어요. 저는 다음에 뭘 만들지 팀과 함께 정하고 프론트엔드를 이끌어요. 코드는 이제 에이전트가 써요.',
   bet: '제일 좋은 모델은 앞으로도 계속 바뀔 것 같은데, 모델마다 따로 구독할 수 있는 사람은 많지 않아요. 그래서 계정은 하나로 두고, 새 모델이 나올 때마다 그 안의 모델을 바꾸기로 했어요. 대학도, 고등학생 등 12만 명을 대상으로 하는 AI 온이음 사업도, 월 5,900원짜리 개인용 요금제도 모두 이 제품으로 운영해요.',
   call: '작성 예정: 가장 어려웠던 결정. 유력한 후보는 기관용 팩트챗을 누구나 월 5,900원에 쓰는 베이즈로 바꾼 리브랜딩.',
+  rebuilt: [
+    '스튜디오와 스토어는 이름을 바꾸기 전부터 다시 만들고 싶었어요. 어차피 모든 화면을 손봐야 했으니, 이 두 곳은 겉모습뿐 아니라 쓰는 방식까지 고쳤어요.',
+    '스튜디오는 챗봇을 만드는 곳이에요. 여기에 베이즈가 나에 대해 뭘 기억하는지 보여 주던 Personalize 페이지를 합쳤어요. 합친 화면은 레이아웃을 세 가지로 만들어 놓고 비교했어요.',
+    '그다음엔 세부를 다듬었어요. 필터 메뉴 세 개를 하나로 줄이고 배너는 뺐어요. 숫자는 관련된 항목 옆에 한 번만 나와요. 데이터를 연동하려면 스토어에 다녀와야 할 뻔했는데, 연동 목록을 스튜디오 안으로 옮겨서 그럴 일이 없어졌어요.',
+    '스토어는 챗봇과 스킬을 찾는 곳이에요. 새로 정한 디자인 규칙을 다 지켰는데도 밋밋했어요. 전부 새로 만들기에는 일이 너무 커서, 옅은 배경색을 깔고 맨 위에 큰 검색창을 두는 걸로 범위를 좁혔어요. 전에는 검색하면 다른 페이지로 넘어가는 것 같았어요. 이제는 윗부분만 줄어들고, 검색창은 입력하던 자리에 그대로 있어요.',
+  ],
   result: '2025년 10월에는 대학 28곳이 쓰고 있었고, 1년 뒤에는 100곳이 넘었어요. 다른 기관까지 합치면 600곳이 넘어요. 2026년 9월 토큰(AI 사용량을 재는 단위) 사용량은 출시 6개월째였던 2025년 9월의 약\u00a048배였어요.',
   releases: ['https://www.venturesquare.net/1120178/', 'https://www.venturesquare.net/1122024/'],
 };
