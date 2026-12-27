@@ -82,10 +82,10 @@
     [949,676,40,9,"Pork cutlet",{"s":5.5}], [831,689,38,16,"Idle",{"s":12}], [815,733,220,21,"Team lunch vote",{"s":16,"b":600}], [815,762,120,16,"Not published",{"s":12.5}],
     [1075,762,87,16,"3 days ago",{"s":12,"a":"right"}]
   ] },
-  "modal-before": { "file": "writing/palette/modal-before.jpg", "font": "Pretendard", "size": 16, "align": "center", "lossless": true, "boxes": [
+  "modal-before": { "file": "writing/palette/modal-before.jpg", "font": "Pretendard", "size": 16, "align": "center", "boxes": [
     [112,156,144,36,"Buy credits",{"s":26,"b":700}], [66,210,236,46,"Buy more credits and enjoy\nmore AI chats.",{"s":16,"c":[38,38,38]}]
   ] },
-  "modal-after": { "file": "writing/palette/modal-after.jpg", "font": "Pretendard", "size": 16, "align": "center", "lossless": true, "boxes": [
+  "modal-after": { "file": "writing/palette/modal-after.jpg", "font": "Pretendard", "size": 16, "align": "center", "boxes": [
     [112,154,144,36,"Buy credits",{"s":26,"b":700}], [66,207,236,46,"Buy more credits and enjoy\nmore AI chats.",{"s":16,"c":[38,38,38]}]
   ] },
   "baze-login": { "file": "writing/palette/baze-login.jpg", "small": 1200, "font": "Pretendard", "size": 14, "boxes": [
