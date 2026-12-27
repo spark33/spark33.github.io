@@ -36,7 +36,7 @@ everyPage(() => {
     if (!('fit' in f.dataset)) return;
     const fit = () => {
       const box = f.contentDocument?.querySelector('.lib-only'); if (!box) return;
-      const ro = new ResizeObserver(() => { const h = Math.ceil(box.getBoundingClientRect().height); if (h) f.style.setProperty('--h', String(h)); });
+      const ro = new ResizeObserver(() => requestAnimationFrame(() => { const h = Math.ceil(box.getBoundingClientRect().height); if (h) f.style.setProperty('--h', String(h)); }));
       ro.observe(box); watch.push(ro);
     };
     f.addEventListener('load', fit); fit();
@@ -45,7 +45,7 @@ everyPage(() => {
 
   // the open viewer's frame opens its picture once the page is in
   if (framed && only && 'open' in only.dataset) {
-    const open = () => requestAnimationFrame(() => only.querySelector<HTMLElement>('a.zoom')?.click());
+    const open = () => requestAnimationFrame(() => { if (innerWidth) only.querySelector<HTMLElement>('a.zoom')?.click(); }); // no width: a frame that isn't shown
     if (document.readyState === 'complete') open(); else addEventListener('load', open, { once: true });
   }
 
