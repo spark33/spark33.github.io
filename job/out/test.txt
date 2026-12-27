@@ -1,0 +1,190 @@
+PASS lab hero 1440: filmstrip by default; the screen sits on the text column, as wide as it but no taller than the wall, 3:2, its caption and controls under it; the next one peeks in up to the window's edge; no sideways scroll; noindex  {"left":0,"hlead":0,"w":734,"exp":734,"bar":0,"ratio":1.5,"peek":326,"viewR":0,"sw":0,"robots":"noindex, follow","wall":true}
+PASS lab hero: the screen in front plays its clip at 1x  {"num":"1 / 5","cap":0,"capN":1,"cur":0,"tx":0,"v":{"t":2.4,"paused":false,"rate":1,"in":0},"vids":1,"anims":[],"focus":"BODY","tab":[0,-1,-1,-1,-1,-1,-1],"hidden":[false,true,true,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":false}
+PASS lab hero: when the clip ends the strip slides one step (280ms, the site curve), the caption and count follow  {"e1":true,"seen":[[280,"cubic-bezier(0.22, 1, 0.36, 1)"]],"s":{"num":"2 / 5","cap":1,"capN":1,"cur":1,"tx":-758,"v":null,"vids":0,"anims":[],"focus":"BODY","tab":[-1,0,-1,-1,-1,-1,-1],"hidden":[true,false,true,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":false}}
+PASS lab hero: pointing at the strip holds it; leaving lets it go on  {"e2":true,"held":"2 / 5","went":"3 / 5"}
+PASS lab hero: pause stops the clip and the strip, and the button says Play  {"pz":{"num":"3 / 5","cap":2,"capN":1,"cur":2,"tx":-1516,"v":{"t":0.39,"paused":true,"rate":1,"in":2},"vids":1,"anims":[],"focus":"fplay off","tab":[-1,-1,0,-1,-1,-1,-1],"hidden":[true,true,false,true,true],"url":"/lab/hero/","vw":1440,"play":"Play","playHidden":false},"pz2":"3 / 5"}
+PASS lab hero: play carries on  {"num":"3 / 5","cap":2,"capN":1,"cur":2,"tx":-1516,"v":{"t":1.9,"paused":false,"rate":1,"in":2},"vids":1,"anims":[],"focus":"fplay","tab":[-1,-1,0,-1,-1,-1,-1],"hidden":[true,true,false,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":false}
+PASS lab hero: previous and next step through and wrap round both ends; the caption follows  2 / 5,1 / 5,5 / 5,1 / 5,2 / 5,3 / 5 {"num":"3 / 5","cap":2,"capN":1,"cur":2,"tx":-1516,"v":null,"vids":0,"anims":[],"focus":"fnext","tab":[-1,-1,0,-1,-1,-1,-1],"hidden":[true,true,false,true,true],"url":"/lab/hero/","vw":1440,"play":"Play","playHidden":false}
+PASS lab hero: clicking the screen peeking in brings it forward, no page change  {"num":"4 / 5","cap":3,"capN":1,"cur":3,"tx":-2274,"v":null,"vids":0,"anims":[],"focus":3,"tab":[-1,-1,-1,0,-1,-1,-1],"hidden":[true,true,true,false,true],"url":"/lab/hero/","vw":1440,"play":"Play","playHidden":false}
+PASS lab hero: Tab lands on the screen in front (the only one in the tab order) and holds the strip; arrow keys move it, caption follows  {"e3":true,"kf":[3,"4 / 5","Pause"],"kh":"4 / 5","k1":"5 / 5","k2":"3 / 5"}
+PASS lab hero: the screen in front opens where it is written up (the Baze case study)  http://localhost:4390/work/baze/
+PASS lab hero: the switch shows the wall instead, from the text column to the window's edge, and keeps the pick in the address  {"film":true,"left":0,"right":0,"h":490,"hash":"#wall","pressed":"wall","sw":0}
+PASS lab hero: a reload keeps the wall
+PASS lab hero 1920: filmstrip by default; the screen sits on the text column, as wide as it but no taller than the wall, 3:2, its caption and controls under it; the next one peeks in up to the window's edge; no sideways scroll; noindex  {"left":0,"hlead":0,"w":930,"exp":930,"bar":0,"ratio":1.5,"peek":370,"viewR":0,"sw":0,"robots":"noindex, follow","wall":true}
+PASS lab hero, reduced motion: no clip, no auto-advance, no pause button; next still works, without a slide  {"r0":{"num":"1 / 5","cap":0,"capN":1,"cur":0,"tx":0,"v":null,"vids":0,"anims":[],"focus":"BODY","tab":[0,-1,-1,-1,-1,-1,-1],"hidden":[false,true,true,true,true],"url":"/lab/hero/","vw":1440,"play":"Pause","playHidden":true},"ra":[],"r1":"2 / 5"}
+PASS lab hero 390: swipe left for the next screen, right for the one before (round the start); the next one peeks in; no sideways scroll  {"s1":"2 / 5","s2":"5 / 5","g":{"peek":40,"w":318},"over":[]}
+PASS lab hero /ko/: Korean captions, alt text and controls; screens open the Korean case study  {"href":"/ko/work/baze/","cap":"베이즈 모델 선택 메뉴예요. 작성 예정: 이 화면에서 제가 맡은 부분, 한 줄로.","alt":"베이즈 모델 선택 메뉴. Super Agent 아래로 회사별 모델이 모여 있어요.","btn":"다음 화면"}
+PASS library: /library/ is gated  http://localhost:4390/under-construction/
+PASS library: /ko/library/ is gated  http://localhost:4390/under-construction/
+PASS library: /library/menu/ is gated  http://localhost:4390/under-construction/
+PASS library: /library/tried/glance/ is gated  http://localhost:4390/under-construction/
+PASS library: not in /sitemap.xml
+PASS library: not in /rss.xml
+PASS library: not in /llms.txt
+PASS library: not in /llms-full.txt
+PASS library: not in /robots.txt
+PASS library: /library/ is noindex
+PASS library: /ko/library/ is noindex
+PASS library: /library/menu/ is noindex
+PASS library: /library/tried/glance/ is noindex
+PASS library: shows every component in src/components
+PASS library: names no component that is gone
+PASS library: /library/ shows every class name its pages use
+PASS library: every page links to /library/ once, in the footer
+PASS library: /ko/library/ shows every class name its pages use
+PASS library: every page links to /ko/library/ once, in the footer
+PASS library: /library/ at 390: nothing sticks out  []
+PASS library: /library/ at 390: every part renders  75 
+PASS library: /library/ at 390: only the language switch is missing in Korean
+PASS library: /library/ at 390: every link in the index lands
+PASS library: /library/ at 390: no id twice
+PASS library: /library/ at 390: all 44 annotations are drawn  44 
+PASS library: /library/ at 390: the marked-up examples are marked, with drawings from the list  0 
+PASS library: /library/ at 390: the marks on the parts are drawn  0 of 7
+PASS library: /library/ at 390: every arrow and connector starts and ends at the two things it joins  {"n":13,"drawn":13,"off":[]}
+PASS library: /library/ at 390: they stay there when the page above them grows  {"n":13,"drawn":13,"off":[]}
+PASS library: /library/ at 390: the marks in use today link to their pages  4
+PASS library: /library/ at 390: every frame is as tall as what's in it
+PASS library: /library/ at 390: every picture loads
+PASS library: /library/ at 820: nothing sticks out  []
+PASS library: /library/ at 820: every part renders  75 
+PASS library: /library/ at 820: only the language switch is missing in Korean
+PASS library: /library/ at 820: every link in the index lands
+PASS library: /library/ at 820: no id twice
+PASS library: /library/ at 820: all 44 annotations are drawn  44 
+PASS library: /library/ at 820: the marked-up examples are marked, with drawings from the list  0 
+PASS library: /library/ at 820: the marks on the parts are drawn  0 of 7
+PASS library: /library/ at 820: every arrow and connector starts and ends at the two things it joins  {"n":13,"drawn":13,"off":[]}
+PASS library: /library/ at 820: they stay there when the page above them grows  {"n":13,"drawn":13,"off":[]}
+PASS library: /library/ at 820: the marks in use today link to their pages  4
+PASS library: /library/ at 820: every frame is as tall as what's in it
+PASS library: /library/ at 820: every picture loads
+PASS library: /library/ at 1440: nothing sticks out  []
+PASS library: /library/ at 1440: every part renders  75 
+PASS library: /library/ at 1440: only the language switch is missing in Korean
+PASS library: /library/ at 1440: every link in the index lands
+PASS library: /library/ at 1440: no id twice
+PASS library: /library/ at 1440: all 44 annotations are drawn  44 
+PASS library: /library/ at 1440: the marked-up examples are marked, with drawings from the list  0 
+PASS library: /library/ at 1440: the marks on the parts are drawn  0 of 7
+PASS library: /library/ at 1440: every arrow and connector starts and ends at the two things it joins  {"n":13,"drawn":13,"off":[]}
+PASS library: /library/ at 1440: they stay there when the page above them grows  {"n":13,"drawn":13,"off":[]}
+PASS library: /library/ at 1440: the marks in use today link to their pages  4
+PASS library: /library/ at 1440: every frame is as tall as what's in it
+PASS library: /library/ at 1440: every picture loads
+PASS library: hover and focus show  {"hover":true,"link":"2px","focus":"solid"}
+PASS library: where it’s used links to real pages
+PASS library: the open viewer leaves the keyboard on the page  {"open":true,"at":"BODY","was":[false,false,false],"here":"/library/"}
+PASS library: Ctrl, Cmd or Shift and a click on a link in a frame is the browser’s  {"open":true,"at":"BODY","was":[false,false,false],"here":"/library/"}
+PASS library: Replay draws the marks again
+PASS library: a resize while a mark is drawn still ends with it in place  {"n":13,"drawn":13,"off":[]}
+PASS library: /ko/library/ at 390: nothing sticks out  []
+PASS library: /ko/library/ at 390: every part renders  75 
+PASS library: /ko/library/ at 390: only the language switch is missing in Korean  language
+PASS library: /ko/library/ at 390: every link in the index lands
+PASS library: /ko/library/ at 390: no id twice
+PASS library: /ko/library/ at 390: all 44 annotations are drawn  44 
+PASS library: /ko/library/ at 390: the marked-up examples are marked, with drawings from the list  0 
+PASS library: /ko/library/ at 390: the marks on the parts are drawn  0 of 7
+PASS library: /ko/library/ at 390: every arrow and connector starts and ends at the two things it joins  {"n":12,"drawn":12,"off":[]}
+PASS library: /ko/library/ at 390: they stay there when the page above them grows  {"n":12,"drawn":12,"off":[]}
+PASS library: /ko/library/ at 390: the marks in use today link to their pages  4
+PASS library: /ko/library/ at 390: every frame is as tall as what's in it
+PASS library: /ko/library/ at 390: every picture loads
+PASS library: /ko/library/ at 820: nothing sticks out  []
+PASS library: /ko/library/ at 820: every part renders  75 
+PASS library: /ko/library/ at 820: only the language switch is missing in Korean  language
+PASS library: /ko/library/ at 820: every link in the index lands
+PASS library: /ko/library/ at 820: no id twice
+PASS library: /ko/library/ at 820: all 44 annotations are drawn  44 
+PASS library: /ko/library/ at 820: the marked-up examples are marked, with drawings from the list  0 
+PASS library: /ko/library/ at 820: the marks on the parts are drawn  0 of 7
+PASS library: /ko/library/ at 820: every arrow and connector starts and ends at the two things it joins  {"n":12,"drawn":12,"off":[]}
+PASS library: /ko/library/ at 820: they stay there when the page above them grows  {"n":12,"drawn":12,"off":[]}
+PASS library: /ko/library/ at 820: the marks in use today link to their pages  4
+PASS library: /ko/library/ at 820: every frame is as tall as what's in it
+PASS library: /ko/library/ at 820: every picture loads
+PASS library: /ko/library/ at 1440: nothing sticks out  []
+PASS library: /ko/library/ at 1440: every part renders  75 
+PASS library: /ko/library/ at 1440: only the language switch is missing in Korean  language
+PASS library: /ko/library/ at 1440: every link in the index lands
+PASS library: /ko/library/ at 1440: no id twice
+PASS library: /ko/library/ at 1440: all 44 annotations are drawn  44 
+PASS library: /ko/library/ at 1440: the marked-up examples are marked, with drawings from the list  0 
+PASS library: /ko/library/ at 1440: the marks on the parts are drawn  0 of 7
+PASS library: /ko/library/ at 1440: every arrow and connector starts and ends at the two things it joins  {"n":12,"drawn":12,"off":[]}
+PASS library: /ko/library/ at 1440: they stay there when the page above them grows  {"n":12,"drawn":12,"off":[]}
+PASS library: /ko/library/ at 1440: the marks in use today link to their pages  4
+PASS library: /ko/library/ at 1440: every frame is as tall as what's in it
+PASS library: /ko/library/ at 1440: every picture loads
+PASS library: the holding page has no link to it
+PASS library nav: /library/ at 390: the list has every part, the same as the list at the top
+PASS library nav: /library/ at 390: it starts at the contents, with nothing before them  ["Contents",false]
+PASS library nav: /library/ at 1440: the list has every part, the same as the list at the top
+PASS library nav: /library/ at 1440: it starts at the contents, with nothing before them  ["Contents",false]
+PASS library nav: /ko/library/ at 320: the list has every part, the same as the list at the top
+PASS library nav: /ko/library/ at 320: it starts at the contents, with nothing before them  ["Contents",false]
+PASS library nav: /library/ at 1024: the list has every part, the same as the list at the top
+PASS library nav: /library/ at 1024: it starts at the contents, with nothing before them  ["Contents",false]
+PASS library nav: /ko/library/ at 820: the list has every part, the same as the list at the top
+PASS library nav: /ko/library/ at 820: it starts at the contents, with nothing before them  ["Contents",false]
+PASS library nav: /library/ at 390: Next goes through every part in order, each under the bar and named in it  76 of 76 
+PASS library nav: /library/ at 390: Previous goes all the way back  76 
+PASS library nav: /ko/library/ at 320: Next goes through every part in order, each under the bar and named in it  76 of 76 
+PASS library nav: /ko/library/ at 320: Previous goes all the way back  76 
+PASS library nav: /library/ at 1440: Next goes through every part in order, each under the bar and named in it  76 of 76 
+PASS library nav: /library/ at 1440: Previous goes all the way back  76 
+PASS library nav: /library/ at 1024: Next goes through every part in order, each under the bar and named in it  76 of 76 
+PASS library nav: /library/ at 1024: Previous goes all the way back  76 
+PASS library nav: /library/ at 390: the part's name opens the list, under the bar and inside the screen  {"open":true,"under":true,"fits":true,"over":0,"small":0}
+PASS library nav: /library/ at 390: Escape closes it and gives the keyboard back  {"open":false,"focus":true}
+PASS library nav: /ko/library/ at 820: Next goes through every part in order, each under the bar and named in it  76 of 76 
+PASS library nav: /ko/library/ at 820: Previous goes all the way back  76 
+PASS library nav: /ko/library/ at 320: the part's name opens the list, under the bar and inside the screen  {"open":true,"under":true,"fits":true,"over":0,"small":0}
+PASS library nav: /ko/library/ at 320: Escape closes it and gives the keyboard back  {"open":false,"focus":true}
+PASS library nav: /library/ at 1440: a group's link goes to its heading and marks the group
+PASS library nav: /library/ at 1024: a group's link goes to its heading and marks the group
+PASS library nav: /ko/library/ at 820: the part's name opens the list, under the bar and inside the screen  {"open":true,"under":true,"fits":true,"over":0,"small":0}
+PASS library nav: /ko/library/ at 820: Escape closes it and gives the keyboard back  {"open":false,"focus":true}
+PASS library nav: /library/ at 390: a link in the list closes it and lands, and stays there while the frames above load  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1440: the part's name opens the list, under the bar and inside the screen  {"open":true,"under":true,"fits":true,"over":0,"small":0}
+PASS library nav: /library/ at 390: also in a browser that doesn't hold its place  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /ko/library/ at 320: a link in the list closes it and lands, and stays there while the frames above load  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1440: Escape closes it and gives the keyboard back  {"open":false,"focus":true}
+PASS library nav: /library/ at 1024: the part's name opens the list, under the bar and inside the screen  {"open":true,"under":true,"fits":true,"over":0,"small":0}
+PASS library nav: /library/ at 1024: Escape closes it and gives the keyboard back  {"open":false,"focus":true}
+PASS library nav: /ko/library/ at 320: also in a browser that doesn't hold its place  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 390: but not once you scroll away
+PASS library nav: /ko/library/ at 320: but not once you scroll away
+PASS library nav: /library/ at 390: Back goes to the part before  {"id":"colors","now":"Colors","cur":"colors","group":"basics","gap":24,"stuck":-1,"over":0}
+PASS library nav: /ko/library/ at 320: Back goes to the part before  {"id":"colors","now":"Colors","cur":"colors","group":"basics","gap":24,"stuck":-1,"over":0}
+PASS library nav: /ko/library/ at 820: a link in the list closes it and lands, and stays there while the frames above load  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /ko/library/ at 820: also in a browser that doesn't hold its place  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1440: a link in the list closes it and lands, and stays there while the frames above load  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1024: a link in the list closes it and lands, and stays there while the frames above load  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /ko/library/ at 820: but not once you scroll away
+PASS library nav: /library/ at 1440: also in a browser that doesn't hold its place  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1024: also in a browser that doesn't hold its place  {"id":"whiteboard","now":"Whiteboard","cur":"whiteboard","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1440: but not once you scroll away
+PASS library nav: /library/ at 1024: but not once you scroll away
+PASS library nav: /ko/library/ at 820: Back goes to the part before  {"id":"colors","now":"Colors","cur":"colors","group":"basics","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1440: Back goes to the part before  {"id":"colors","now":"Colors","cur":"colors","group":"basics","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 1024: Back goes to the part before  {"id":"colors","now":"Colors","cur":"colors","group":"basics","gap":24,"stuck":-1,"over":0}
+PASS library nav: /library/ at 390: scrolling names the part you're in
+PASS library nav: /library/ at 390: no sample shows over the bar
+PASS library nav: /ko/library/ at 820: scrolling names the part you're in
+PASS library nav: /ko/library/ at 820: no sample shows over the bar
+PASS library nav: /ko/library/ at 320: scrolling names the part you're in
+PASS library nav: /ko/library/ at 320: no sample shows over the bar
+PASS library nav: /library/ at 1440: scrolling names the part you're in
+PASS library nav: /library/ at 1440: no sample shows over the bar
+PASS library nav: /library/ at 1024: scrolling names the part you're in
+PASS library nav: /library/ at 1024: no sample shows over the bar
+PASS library nav: an address with a part in it opens at that part  {"id":"lanes","now":"Two lanes","cur":"lanes","group":"g-tables-and-drawings","gap":24,"stuck":-1,"over":0}
+PASS library nav: focus in the bar leaves the page where it is
+PASS library nav: Enter twice on Next goes two parts on, and Next says where it goes  {"cur":"Double diamond","on":true,"says":"Next: Screen heights"}
+PASS library nav: works when you come by the footer link  {"same":1,"now":"Colors"}
+PASS library nav: and Back leaves again  http://localhost:4390/about/
+PASS no JS errors anywhere
+
+188 passing, 0 failing
