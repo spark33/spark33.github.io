@@ -134,7 +134,7 @@ async function own() {
   }
   ok('library nav: a key that scrolls works right after a jump', !bad.length, bad.join(', '));
   // the parts whose own frame is on the screen after the jump
-  const parts = await r.evaluate(() => [...document.querySelectorAll('.lib-frame:not([inert])')].filter((f) => f.getClientRects().length).map((f) => [f, f.closest('[data-part]')]).filter(([f, s]) => s && f === s.querySelector('.lib-frame') && f.getBoundingClientRect().top - s.getBoundingClientRect().top < 500 && f.clientHeight > 60).map(([, s]) => s.id));
+  const parts = await r.evaluate(() => [...document.querySelectorAll('.lib-frame:not([inert])')].filter((f) => f.getClientRects().length).map((f) => [f, f.closest('[data-part]')]).filter(([f, s]) => s && f === s.querySelector('.lib-frame') && f.getBoundingClientRect().top - s.getBoundingClientRect().top < 500 && f.clientHeight > 60).map(([, s]) => s.id).filter((id) => id && document.querySelector(`.lib-all a[href="#${id}"]`)));
   const wheel = [];
   for (const id of parts.slice(0, 4)) {
     await jump(id); await sleep(1500);
