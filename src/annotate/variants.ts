@@ -4,7 +4,7 @@ export interface Variant { id: string; name: string; use: string; after: string;
 export interface Group { id: string; name: string; use: string; variants: Variant[] }
 
 const mark = (pen: string, words: string, more = '') => `<span data-pen="${pen}"${more}>${words}</span>`;
-const v = (id: string, use: string, after: string, sample: string, wide?: boolean): Variant => ({ id, name: id.replace(/-(\d)$/, ' $1').replace('bang', 'exclamation'), use, after, sample, wide });
+const v = (id: string, use: string, after: string, sample: string, wide?: boolean): Variant => ({ id, name: id.replace(/-(\d|pink|green|blue|colors)$/, ' $1').replace('bang', 'exclamation'), use, after, sample, wide });
 const go = (pen: string, note: string, to: string, more = '') => `<span class="from" data-pen="${pen}" data-to="#ak-${to}"${more}>${note}</span>`;
 const spot = (id: string, words: string) => `<span class="spot" id="ak-${id}">${words}</span>`;
 
@@ -35,11 +35,15 @@ export const GROUPS: Group[] = [
     v('box-2', 'A label or a button.', 'figma.com/figjam', `${mark('box-2', 'Web search')} Video, PPT`),
     v('box-3', 'Quiet. Around a picture or a number.', "designers' crop marks", `${mark('box-3', '1½')} weeks to the first version`),
   ] },
-  { id: 'highlight', name: 'Highlight', use: 'Agreed, or worth finding again.', variants: [
+  { id: 'highlight', name: 'Highlight', use: 'Agreed, or worth finding again. Yellow is the everyday color, and any of the four shapes takes any color.', variants: [
     v('highlight-1', 'A short phrase.', 'a highlighter pen, one swipe', `The best model ${mark('highlight-1', 'keeps changing')}`),
     v('highlight-2', 'One heading word. The overlap shows.', 'a highlighter pen, there and back', `one place with ${mark('highlight-2', 'every model')}`),
     v('highlight-3', 'Longer phrases and small text.', 'a highlighter pen, along the feet', `${mark('highlight-3', 'It updates itself from the work')}`),
     v('highlight-4', 'One word, colored in.', 'the fills on steveruiz.me', `Hi, I’m ${mark('highlight-4', 'Sean')}.`),
+    v('highlight-pink', 'The one that was picked.', 'the pink of the decision circle, paler', `I built ${mark('highlight-1', 'the grid', ' data-tone="pink"')}`),
+    v('highlight-green', 'Done, or it worked.', 'the green on the site, paler', `${mark('highlight-1', '750,000 people', ' data-tone="green"')} have used it`),
+    v('highlight-blue', 'There’s a note about it.', 'the blue of the notes, paler', `The best model ${mark('highlight-1', 'keeps changing', ' data-tone="blue"')}`),
+    v('highlight-colors', 'More than one color only to sort things into groups.', 'color-coded reading notes', `${mark('highlight-1', 'Web search', ' data-tone="blue"')} &nbsp;${mark('highlight-1', 'Video', ' data-tone="pink"')} &nbsp;${mark('highlight-1', 'PPT', ' data-tone="green"')}`),
   ] },
   { id: 'arrow', name: 'Arrow', use: 'From a note to the thing it’s about.', variants: [
     v('arrow-1', 'The note is right beside it.', 'basecamp.com', `<span class="pair">${go('note-1 arrow-1', 'one ask', 'a1', ' data-from="right" data-at="left"')}${spot('a1', 'three jobs')}</span>`),

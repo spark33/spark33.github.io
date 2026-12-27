@@ -126,11 +126,14 @@ const tie: Draw = (w) => [dot(0, 0), bow(w, .06, [2.6, 2.8, 2.6]), dot(w, 0)];
 const cup: Draw = (w) => [s([0, 0, 1.6], [.05 * w + .06, .3, 2.6], [.25 * w, .52, 3.2], [.55 * w, .56, 3.4], [.85 * w, .42, 3], [.97 * w, .2, 2.6], [w, -.04, 1.4])];
 // no dots: a plain line
 const link: Draw = (w) => [bow(w, .035, [2.4, 3.2, 2.2])];
-// ---- signs, each in its own space before the word ----
+// ---- signs, each in its own space before the word. One pen for all of them: the same weight, a little lighter only where it lands and lifts.
+// Where lines cross close together (the star, the asterisk) they add up to a darker sign, so those two get a slightly finer line ----
+const NIBW = 4.4;
+const even = (d: Draw, k = 1): Draw => (w, r) => d(w, r).map((q) => ({ p: q.p.map(([x, y, , z], i): Pt => [x, y, q.p.length === 3 && Math.hypot(q.p[2][0] - q.p[0][0], q.p[2][1] - q.p[0][1]) < .12 ? NIBW * 1.35 * k : i === 0 || i === q.p.length - 1 ? NIBW * .8 * k : NIBW * k, z]) }));
 const signs: Record<string, Draw> = {
   check: () => [s([-.36, -.36, 4.6], [-.1, -.03, 5.4, 1], [.15, -.42, 5.2], [.43, -.8, 4])],
   cross: () => [s([-.32, -.66, 2.6], [.02, -.32, 3.8], [.34, .04, 1.6]), s([.32, -.72, 2.4], [-.02, -.3, 3.8], [-.38, .02, 1.4])],
-  star: () => [s([-.3, .1, 2], [-.12, -.42, 3], [.03, -.86, 3, 1], [.14, -.36, 3], [.27, .08, 3, 1], [-.08, -.24, 3], [-.44, -.52, 2.8, 1], [0, -.53, 3], [.46, -.56, 2.8, 1], [.1, -.26, 3], [-.36, .16, 1.3])],
+  star: () => [s([-0.34, 0.17, 2], [-0.14, -0.43, 3], [0.03, -0.93, 3, 1], [0.16, -0.36, 3], [0.31, 0.14, 3, 1], [-0.09, -0.22, 3], [-0.5, -0.54, 2.8, 1], [0.0, -0.55, 3], [0.52, -0.59, 2.8, 1], [0.11, -0.24, 3], [-0.41, 0.23, 1.3])],
   asterisk: () => [s([.0, -.78, 2.6], [.02, -.42, 3.6], [-.03, -.08, 1.8]), s([-.32, -.6, 2.4], [.02, -.42, 3.6], [.32, -.22, 1.6]), s([.33, -.64, 2.4], [0, -.42, 3.6], [-.34, -.2, 1.5])],
   question: () => [s([-.25, -.62, 2], [-.12, -.84, 3.2], [.14, -.86, 3.6], [.27, -.64, 3.6], [.1, -.42, 3.4], [-.02, -.28, 3.2], [-.02, -.12, 1.8]), dot(-.02, .06)],
   bang: () => [s([.1, -.92, 4.4], [.04, -.56, 3.8], [-.03, -.17, 1.6]), dot(-.06, .05)],
@@ -149,6 +152,6 @@ export const PENS: Record<string, Pen> = {
   'arrow-5': { draw: drop, at: 'line', gap: .5 },
   'connector-2': { draw: cup, at: 'line', gap: .02 },
   ...on('left', { 'margin-1': out(curly), 'margin-2': out(square) }),
-  ...on('before', signs),
+  ...on('before', Object.fromEntries(Object.entries(signs).map(([k, d]) => [k, even(d, k === 'star' ? .8 : k === 'asterisk' ? .9 : 1)]))),
 };
 for (const k of ['underline-2', 'circle-2', 'circle-3', 'check']) PENS[k].steady = true;
