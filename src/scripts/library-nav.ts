@@ -66,11 +66,11 @@ export function libraryNav(lib: HTMLElement) {
     if (was) hold(was.el, was.y); else if (el) hold(el);
   }, { signal });
 
-  // the full list opens under the bar, or over it while the bar is still low on the screen
+  // the full list opens under the bar, or over it while the bar is still low on the screen; they share the line between them
   all.addEventListener('beforetoggle', (e) => {
     if ((e as ToggleEvent).newState !== 'open') return;
     const r = bar.getBoundingClientRect(), low = r.bottom > innerHeight / 2;
-    all.style.inset = low ? `auto 0 ${innerHeight - r.top}px` : `${r.bottom}px 0 auto`; all.style.maxHeight = `${low ? r.top : innerHeight - r.bottom}px`;
+    all.style.inset = low ? `auto 0 ${innerHeight - r.top - 1}px` : `${r.bottom - 1}px 0 auto`; all.style.maxHeight = `${low ? r.top : innerHeight - r.bottom}px`;
   }, { signal });
   all.addEventListener('toggle', () => { all.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }, { signal });
 
