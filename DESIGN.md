@@ -25,7 +25,8 @@ assembled from those two files; never edit a token there by hand, change the des
    at, or above the picture on phones and on a piece's lead picture. Marks draw once, the first time they're on screen; `?still=1` and reduced
    motion show them drawn.
 5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
-   other language is the same page under /ko/ (or without it), and switching keeps your place.
+   other language is the same page under /ko/ (or without it), and switching keeps your place. Beside the footer's address a quiet Copy button copies it, for anyone whose mail isn't set up
+   on that machine; when the browser won't copy, it selects the address and says that (2026-12-27). A jump down a page is a jump: nothing scrolls by itself.
 6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
    dialog: Esc, Close or a click off the picture (over or under a wide one) closes it. From 768px up, a phone on its side included, it opens at the capture's own width, bigger than the window or not
    (2026-12-27: at 1440 a lead used to open at the size it already had). A file over 1600px stops at one and a half windows. The spot you clicked stays under the pointer; a scroll, a drag or
@@ -41,12 +42,13 @@ assembled from those two files; never edit a token there by hand, change the des
    piece is about how a page looked then (the login page's teal, October 2026), the old capture and its date stay. An archived page is shown only as far as the archive kept it: mindlogic.ai's 2023 logo is a file from 2025
    there, so the picture is cut to the headline and the caption says so.
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
+   A caption is as wide as about 60 characters (`--cap`), and left-aligned in the viewer too. What to follow next goes on a line of its own under it, not at the end of it (the home's picture, 2026-12-27). The case study opens with the model picker at full width: the choice it's about.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
    back into it (200ms, and it turns around if you change your mind halfway); a row's title goes to the top of its piece (280ms), and
    back to its row when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
    and reduced motion and `?still=1` skip both.
-9. **A heading's line adds something.** It doesn't repeat what the lead just said (a role, a number, a name); if it has nothing new, the heading stands alone.
+9. **A heading's line adds something.** It doesn't repeat what the lead just said (a role, a number, a name); if it has nothing new, the heading stands alone, as Keep reading does.
 10. **No last line of one word.** One rule sets it for the whole page (`text-wrap:pretty` on `main` and the footer, 2026-12-27); titles, headings and hand notes balance instead. A paragraph
    with a margin note is the exception: Chrome doesn't do it beside a float, and Firefox doesn't do it at all. In titles, leads, hand notes and the places, no year and no word with two hyphens is cut across two lines
    (`.nowrap`, `Title.astro`).
@@ -94,8 +96,8 @@ assembled from those two files; never edit a token there by hand, change the des
    It was the other way round for a day, the original first. Two people reading the Jira piece fresh stopped at a screen they couldn't read and didn't see the small link under it.
    The Korean page shows the originals and has no switch. The translations are listed box by box in `scripts/translate-shots.json` and drawn by `scripts/translate-shots.mjs`. Only words
    change: nothing is moved, added or unblurred, words too small to read in the capture stay as they are, and `tests/e2e/swap.mjs` compares the two pictures outside the boxes
-   and checks that the files are as new as the words. What the capture blurs is blurred in both.
-20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels. When the after
+   and checks that the files are as new as the words. What the capture blurs is blurred in both. A screen too small to open switches where it stands (the color essay's dialogs and buttons).
+20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels, and each with its name over it (`.ba-l`): Before, After. When the after
    comes from a bigger page, it's cut out of it (`data-cut`, the phone cut at every width), the caption says so, and the viewer opens the whole page with that card no smaller than it was.
 21. **The grid is read without scrolling** (`.crrud`, 2026-12-27). Its empty cell is the point of the piece, so from 360px up all five columns are on the screen: from 768 to 1023 it takes the page's full width, on a
    phone each name goes over its five answers, which stay in their columns. It's one `<table>` at every width, with its roles written out (`tables` in `src/lib/figures.ts`), because a table laid out as a grid stops being one for some screen readers.
@@ -120,6 +122,7 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`
 - **`src/styles/site.css` adds a few of its own** at its top: two grays and the demos' stripes (`--card`, `--wash`, `--hatch`), a 20px half step (`--s4h`), the pill radius,
   leading that changes for Korean (`--lh-ui`, `--lh-read`, `--lh-heading`) and the motion (`--t-press`, `--t-move`, `--t-reveal`). The first
   design's names (`--fg`, `--t-sm`, `--s-12`) are left only in the `/lab/` files, and `lab.css` points them at these (2026-12-27).
+- **A small button you can press has an outline you can see** (`--control`, 3.5:1 or more on what it sits on, 2026-12-27); `--line` is for edges that only divide. What's picked in a menu is bold with a check, not only a shade.
 - **Type follows the reader** (2026-12-26). Type sizes and the page's widest width are in rem, breakpoints in em (container queries in rem), and `html` has no font size,
   so a browser set to larger text gets larger type on every page, in the layout for that much room. At the usual 16px it all comes to the same px as before.
   Spacing, lines and pictures stay in px; a height that has to hold text is in rem. A drawing's own text is sized in the drawing's units, and the drawing grows.
@@ -154,7 +157,7 @@ What the first design had (October to December 2026) and v2 doesn't. The code is
 - **Cream paper, a serif and one seal-red accent, with a dark theme.** v2 is ink on white, and the color is in the marks.
 - **Titles that acted out their claim** when you pointed at them, **hover cards** on links, and an opening animation of the moon. In v2 nothing moves on hover, and the page shows at once.
 - **A tilted wall of drifting screens** as the home page's picture. v2 shows one real screen, big enough to read.
-- **A strip of sample decks** in that spot. Sean: it "doesn't really represent my work".
+- **A strip of sample decks** in that spot, and until 2026-12-27 on the case study. Sean: it "doesn't really represent my work".
 - **A schematic with invented tool names.** Sean: "If we don't have materials, then we shouldn't just make it up". Everything shown as the product is a real capture, and a drawing says it's a drawing.
 
 ## The resume (2026-12-15)
