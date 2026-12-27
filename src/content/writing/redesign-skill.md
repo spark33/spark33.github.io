@@ -6,33 +6,35 @@ order: 3
 stage: essay
 updated: 2026-11-30
 keywords: ["AI agent UI redesign", "Jakob's Law", "don't reinvent the wheel UX", "Claude agent skills", "research by information architecture", "red-teaming design variants"]
-tldr: "An agent asked for a redesign will happily reshuffle the same parts. People find familiar patterns easier, so I made mine research what already works, and why, before drawing anything. Pair that with a design system that has hard rules and it goes from an issue to merged code in an afternoon. Real users still decide how much of it you need."
-glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Wrote the brief, caught the steps it skipped, turned them into three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["Prototypes", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "About half of them reworked within 48 hours"]]
-figure: ["7", "pull requests merged in one afternoon"]
+tldr: "People find familiar patterns easier to use, so I had our agent learn to research what works on other platforms, and why, before it redesigns anything. The redesign it learned from was merged the same day, and about half of it was reworked within 48 hours."
+glance: [["Built", "ui-redesign-variants, a skill that makes an agent research before it draws"], ["My part", "Asked for the redesign, caught the steps the agent skipped, had it write three rules"], ["Team", "Our internal Claude agent; a teammate built the chosen variants"], ["Prototypes", "20 variants across 7 pages and 10 gaps found, in about 35 minutes for $22"], ["Result", "About half of what we merged was reworked within 48 hours"]]
+figure: ["7", "pull requests merged the first day, before the skill existed"]
 links: [["The skill on GitHub", "https://github.com/spark33/spark33.github.io/tree/main/skills/ui-redesign-variants"]]
 ---
 
-Ask an AI agent for a better layout and you'll have one in minutes, with the same parts moved around until something looks fresh. Fresh isn't what you want from a tool people work in. Jakob Nielsen wrote it down in 2000: users spend most of their time on other sites, so they expect yours to work the way those do. So once an agent can draw twenty layouts in twenty minutes, the work is getting it to find out what already works, and why, first.
+Ask an AI agent for a better layout and you'll have one in minutes, with the same parts moved around until something looks fresh. But people find familiar patterns easier to use. Jakob Nielsen wrote in 2000 that users spend most of their time on other sites, so they expect yours to work the way those do.[^3] I wanted our agent to look at what works on other platforms, and why, before it drew anything.
 
-Our training admin was a fair test: nothing was broken, it just felt messy, and an agent answers that with taste. At 10:52 on a Tuesday in October, I posted in our frontend channel that its screens wasted space. Our team runs an internal Claude-based Slack agent that can read our repos, run a headless browser and publish pages. Getting it to look first took two days and three rules.
+Our team runs an internal Claude-based Slack agent that can read our repos, run a headless browser and publish pages. I tried it on our training admin, an internal tool with seven pages, including a calendar, a lesson builder and a table of organizations. Nothing was broken, but the pages felt messy, and the headings and controls took up too much room.
 
 [Screenshot: The training admin calendar as it was, with the 287px above the first day marked: title, month picker, legend.]
 
 ## Every variant names what it copies
 
-My message asked for three things: variants instead of one answer, references from comparable products instead of taste, and priority. Is the main thing on the page actually the main thing?
+At 10:52 on a Tuesday in October, I posted this in our frontend channel:
 
-The agent captured the real app first and measured it: the calendar grid at 287px, the lesson builder's content at about 640px.
+> The training internal tools pages feel a bit messy from a UI/UX perspective. I want to do a full redesign. Show multiple variants of each of the pages, based on references from other similar services. It also is missing some design system details like spacing, and UX principle priorities like whether the prioritized module or UI really feels like the primary element on the page (e.g. the calendar view has 20vh reserved for the heading and controls).
+
+20vh is a fifth of the screen's height. The agent captured the real app and measured it, and the calendar grid started 287px down a 900px screen, so closer to a third. The lesson builder's content started at about 640px.
 
 <figure class="pxs">
 <div class="pxrow">
 <div class="px"><i style="--h:287px"><span>287px of header</span></i><b>Before</b></div>
-<div class="px"><i style="--h:104px"><span>104px</span></i><b>Every variant</b></div>
+<div class="px"><i style="--h:104px"><span>104px at most</span></i><b>Every variant</b></div>
 </div>
 <figcaption>Where the calendar starts on a 900px screen. The rule from the agent’s principles file: everything above the main module fits in 104px.</figcaption>
 </figure>
 
-Then it wrote a foundation before any variant: our existing tokens, a shell copying the real sidebar, mock data shaped like the real types, and a short principles file.
+Then it made the parts every variant would share: our existing design tokens, a page frame with the real sidebar, mock data shaped like the real thing, and a short principles file. Separate agents were going to draw the variants, and this kept them all looking like the same product.
 
 Only then did it fan out parallel sub-agents. Each variant had to name a real product, a concrete layout and the interactions that had to work.
 
@@ -40,13 +42,13 @@ Only then did it fan out parallel sub-agents. Each variant had to name a real pr
 
 [Screenshot: The variants index the agent published: twenty clickable variants across seven pages, each next to a screenshot of the page as it is.]
 
-The foundation is why twenty prototypes from parallel agents looked like one design system and not twenty opinions. And 287 → 104 meant nobody had to argue about whether it "felt cleaner."
-
 ## Red-teaming against the user stories
 
-Looking good is the easy part, so I asked for a second pass against the user stories.
+Next I asked the agent to go looking for problems in its own variants:
 
-It pulled five personas from the product's planning docs, walked each variant through the end-to-end flow, and reran everything at 1280×800, the laptop someone carries to an on-site training. It found ten gaps that no amount of visual polish would have fixed, among them:
+> Do a red team pass with use cases and user stories in consideration and create new variants if needed based on those critiques. Indicate your final recommendation on the prototype.
+
+It pulled five personas from the product's planning docs, walked each variant through the end-to-end flow, and reran everything at 1280×800, the laptop someone carries to an on-site training. It found ten gaps, among them:
 
 - No calendar showed which trainings still needed a lesson plan.
 - The QR code for the day was behind a hover-only icon. That fails on a touch screen at the venue.
@@ -55,23 +57,40 @@ It pulled five personas from the product's planning docs, walked each variant th
 
 It built a fourth variant where a page needed one, mostly from the best parts of the others, then gave one recommendation per page.[^1]
 
-That evening I asked it to keep the approach as a skill, `ui-redesign-variants`.[^2]
+## Built in an afternoon
+
+A teammate built the chosen variants with the agent that same afternoon. Seven pull requests, the first opened at 13:43, all merged by 18:25. Plus 11.4k lines, minus 3.0k. The prototypes used the same tokens as the code.[^4]
+
+<figure class="day">
+<ol role="list">
+<li style="--a:0;--b:4.42"><b>10:52</b> <span>I posted in the channel. Twenty prototypes about 20 minutes later</span></li>
+<li style="--a:37.75;--b:73.73"><b>13:43 to 16:26</b> <span>Seven pull requests opened</span></li>
+<li style="--a:99.56;--b:100"><b>18:23 to 18:25</b> <span>All seven merged</span></li>
+</ol>
+<figcaption>That Tuesday, to scale: seven and a half hours from my message to the last merge. Gray is the time in between.</figcaption>
+</figure>
+
+There was no skill yet. That evening, with the redesign already merged, I sent the agent one more message:
+
+> Remember the approach we took in this thread as a skill or something so we can do it again.
+
+It wrote one and named it `ui-redesign-variants`.[^2]
 
 ## Each rule is a step it skipped once
 
-The next day I used the skill on a list page with too many status colors. Three minutes later I had a pull request against the real frontend repo, with every status turned gray. Nobody had looked at alternatives yet.
+The next day I had a list page with too many status colors. I asked the agent for a redesign that cut them down, and told it to "use your UX design skills." Three minutes later I had a pull request against the real frontend repo, with every status turned gray. Nobody had looked at alternatives yet.
 
 [Screenshot: The pull request it opened three minutes in, every status turned gray, before anyone had seen alternatives.]
 
 > I didn't want a PR yet. Close that. Show me your usual redesigned prototype designs.
 
-The new variants were fine, but the references felt familiar in the wrong way. They were the products an AI model would name first. So I asked:
+It closed the pull request and made four prototypes. They were fine, but they copied the usual names, like Notion, Linear, Vercel and Figma. So I asked:
 
-> Did you really run my redesign skill?
+> Did you really run my redesign skill? Can we look for other comparable sites too? Anything with a similar IA even if they're not in the AI space?
 
 It answered "only partly." It had picked the references from memory and skipped the red team.
 
-Then it did the research properly, and this is the step I care about most. It wrote the page's information architecture as one line, "a list of things you made, plus a visibility setting, a review status, and favorite and ⋯ menus," and searched for products with *that* IA, not products in the AI space.
+Then it did the research properly. IA is information architecture, meaning what's on a page and how it's organized. The agent wrote this page's IA as one line, "a list of things you made, plus a visibility setting, a review status, and favorite and ⋯ menus," and went looking for products with the same one, outside AI too.
 
 <figure class="refs">
 <ul role="list">
@@ -83,38 +102,27 @@ Then it did the research properly, and this is the step I care about most. It wr
 <figcaption>Four of the references. The research was in October; these captures are from December 2026. App Store Connect needs a login, so that one is <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-submission-statuses/">Apple’s help page</a>. Polaris is from <a href="https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/badge">its badge guide</a>.</figcaption>
 </figure>
 
-That research turned up a real bug in our product. One state the owner needed to see wasn't shown to them at all, and every comparable product shows it. Reshuffling our own layout would never have found that. Reading how other products handle the same states did.
+That research turned up a real bug in our product. One status was shown to the item's owner as a different one, so they'd never find out about it. Every comparable product shows it as a status of its own.
 
-I asked it to harden the skill. It now opens with three rules, each written because it was missed once:
+I told the agent to "update the redesign skill to make sure this is done next time," and it added three rules at the top:
 
 1. A redesign request means prototypes, not a PR. No repo edits until someone picks a variant.
 2. Every step runs, even for one component. Scale the counts down, never the steps. If a step is skipped, the first line of the reply says so.
 3. References come from research, not memory. Describe the IA in one line, find six to eight products with the same IA, including ones outside your domain, and include one counter-example. Every variant points back at that list.
 
-Each rule carries its date and the reason, so nobody "simplifies" it away later. The third is Jakob's Law, made into a step an agent can't skip.[^3]
+Each rule carries its date and the reason, so nobody "simplifies" it away later.
 
-The skill is public, rewritten without anything specific to our tools. It works with Claude Code, Codex, Cursor and the other agents the `skills` CLI supports:
+I use the skill now to get agents straight from an issue to architecture and design. That also takes a design system with its basic rules written down. For the training admin they're things like five type sizes, 32px controls, one filled button per page, and color only where it means something.
+
+The skill is public, rewritten without anything specific to our tools and with three more rules at the top. It works with Claude Code, Codex, Cursor and the other agents the `skills` CLI supports:
 
 ```sh
 npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 ```
 
-## Built in an afternoon, cut back in two days
+## Cut back in two days
 
-The research decides what a page should be. The design system decides what it's made of.
-
-On that first Tuesday, once the redesign was picked, little was left to decide. A teammate built the chosen variants with the agent that afternoon. Seven pull requests, the first opened at 13:43, all merged by 18:25. Plus 11.4k lines, minus 3.0k. The prototypes used the same tokens as the code, so most of the build was translation.[^4]
-
-<figure class="day">
-<ol role="list">
-<li style="--a:0;--b:4.42"><b>10:52</b> <span>I posted in the channel. Twenty prototypes about 20 minutes later</span></li>
-<li style="--a:37.75;--b:73.73"><b>13:43 to 16:26</b> <span>Seven pull requests opened</span></li>
-<li style="--a:99.56;--b:100"><b>18:23 to 18:25</b> <span>All seven merged</span></li>
-</ol>
-<figcaption>That Tuesday, to scale: seven and a half hours from my message to the last merge. Gray is the time in between.</figcaption>
-</figure>
-
-Then people started using it, and about half of it changed within 48 hours.
+Meanwhile, two teammates had started using the redesigned training admin, and about half of it was reworked within 48 hours of the merge.
 
 <figure class="kept">
 <div><b>Survived</b>
@@ -132,31 +140,25 @@ Then people started using it, and about half of it changed within 48 hours.
 <figcaption>The training admin, 48 hours after the redesign merged.</figcaption>
 </figure>
 
-Three of the four reworks cut things back. The foundation held; what changed was how much sat on top of it.
+Three of the four reworks cut things back.
 
 [Screenshot: The calendar page before and after, in production, at the same window size.]
 
-The red team had five personas, but personas don't push back. The research told us how each page should work. Only the people using it could tell us how much of it they needed.
+Next time I'd narrow the scope before anything gets built. I think asking for everything at once, the layout and the colors and the usability, makes the request too general. I'd start with the big picture, then go through one concern at a time, and build once the scope is clear.
 
-[Sean: what you'd do differently next time, now that you know half of it got cut back.]
+## The agent also does motion and video
 
-## The same loop, once the screens move
+For animation, the agent uses skills written by Emil Kowalski, a design engineer. They cover building a new animation, giving existing motion a strict review, and auditing the animation across a whole codebase.
 
-The agent works on motion and video the same way. For animation it loads Emil Kowalski's motion skills, so the taste it borrows has a name. The same skills give existing motion a strict review and can audit the animation across a whole codebase.
-
-For a demo video, it rebuilds our UI as components instead of recording the screen, so every frame can be edited. You mark a region on a review page and paste back a timestamp, the area and a comment, and each round is one re-render. Camera moves follow written rules, like eased curves and a zoom that changes on a log scale, so a push-in doesn't kink or stutter.
+For demo videos, it builds on a method a teammate came up with. It rebuilds our UI as components instead of recording the screen, so every frame can be edited. You mark a region on a review page and paste back a timestamp, the area and a comment, and each round is one re-render. Camera moves follow written rules, like eased curves and a zoom that changes on a log scale, so a push-in doesn't kink or stutter.
 
 When a release video is finished, a model watches it and answers ship, fix or reshoot. It flags narration that drifts out of sync with the picture, and personal data such as an email address left in a sidebar. A release video costs about $0.05–0.10.
 
-[Sean: one video or animation you made this way, and what the review caught.]
+A demo made from rebuilt UI doesn't show the real product running, though. When we need to show that a feature works, the agent logs into the real product, runs the flow in a headless browser and records it.
 
-The agent's notes admit that a demo made from rebuilt UI looks like marketing, not proof. None of the product ran in it. To show that a feature works, the agent logs into the real product, runs the flow in a headless browser and records it.
-
-Once drawing is cheap, taste stops being a good enough reason for a layout. What's left is the looking: the products your users already know (Jakob's Law), how those handle the same states, and what the people on the page need. An agent skips that unless it's a written step, so write it down and make it say when it didn't.
-
-*Drafted with my agent from my own draft and an interview; edited by me.*
+*Drafted with my agent from an interview.*
 
 [^1]: Both passes took about 35 minutes and $22.
 [^2]: A skill is a markdown file with a name, a trigger and a procedure, which loads into any session that matches.
-[^3]: It's also how we've built most of what we ship: a learning platform like Duolingo, a store like the App Store, a studio like ChatGPT, vibe coding like Lovable, and admin screens like other cloud platforms' dashboards.
-[^4]: One gap: the spacing steps and the 44px row height were deferred in the first pull request and never made it into the theme.
+[^3]: This is known as Jakob's Law. Parts of our own product will look familiar too: the learning platform is a lot like Duolingo's, and the store is a lot like the App Store.
+[^4]: One gap: the spacing steps and the 44px row height were deferred and never made it into the theme.
