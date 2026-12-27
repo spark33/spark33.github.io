@@ -24,8 +24,8 @@ const hello = lang === 'en'
 const essay = list.find((p) => /\/the-sheet\/$/.test(p.path))?.root.querySelector('.prose'), sheet = essay?.querySelector('img[src*="old-sheet"]');
 const words = (has: string) => essay?.querySelectorAll('p').find((p) => p.innerHTML.includes(has))?.innerHTML;
 const second = lang === 'en' && words('somebody pasted into a cell');
-const picker = list[0]?.root.querySelector('.fig.expand .zoom')?.outerHTML;
-const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.figrow', name: 'Arrow and note' }];
+const picker = list.find((p) => /\/work\/baze\/$/.test(p.path))?.root.querySelector('.fig.expand .zoom')?.outerHTML;
+const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.case .fig.two', name: 'Arrow and note' }];
 const marks = (sel: string) => list.filter((p) => p.root.querySelector(sel));
 const OLD: Record<string, string> = { Strike: '[data-mark=strike]', 'Arrow and note': '[data-arrow-to]' };
 ---

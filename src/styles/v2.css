@@ -396,7 +396,7 @@ svg.mark.pending path{ stroke-dasharray:1; stroke-dashoffset:1; }
 .expand .zoom img{ width:100%; }
 .expand figcaption .link{ white-space:nowrap; }
 /* a capture with its own rounded corners: the frame is cut to them (Zoom.astro, corner) */
-:is(.expand a.zoom, .figrow .fig .figbox) img[style*="--cx"]{ border-radius:max(var(--r-figure), var(--cx)) / max(var(--r-figure), var(--cy)); }
+.expand a.zoom img[style*="--cx"]{ border-radius:max(var(--r-figure), var(--cx)) / max(var(--r-figure), var(--cy)); }
 html.viewing{ overflow:hidden; }
 .viewer{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:var(--s8) var(--m) var(--s6); border:0; background:transparent; color:#fff; overflow:auto; }
 .viewer::backdrop{ background:#111; }
@@ -577,13 +577,9 @@ main{ overflow-x:clip; }
   .wb .answer{ line-height:1.5; }   /* the circle clears the line under it */
 }
 
-/* ---- figure with a hand note on edge C: screen on columns 1-8, note on 9-12 ---- */
-.figrow{ align-items:start; }
-.figrow > .fig{ grid-column:1 / span 8; }
-.figrow > .fnote{ grid-column:9 / span 4; justify-self:start; margin-top:var(--s10); }
+/* ---- a picture's frame, and the spot in it a hand note points at ---- */
 .figbox{ position:relative; }
 .figbox .target{ position:absolute; pointer-events:none; }
-@media (max-width:47.99em){ .figrow > .fig, .figrow > .fnote{ grid-column:1 / -1; } .figrow > .fnote{ grid-row:1; margin:0 0 var(--s6); justify-self:end; } }
 
 /* ---- a short list of places (About) ---- */
 .cv > li{ display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); column-gap:var(--gutter); align-items:baseline; }

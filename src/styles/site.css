@@ -183,7 +183,6 @@ header.wrap{ position:relative; z-index:2; }
 .fig.shot.two{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s4); }
 .fig.shot.two figcaption{ grid-column:1 / -1; margin-top:0; }
 @media (max-width:47.99em){ .fig.shot.two{ grid-template-columns:minmax(0, 1fr); } }
-.figrow > .fnote{ text-wrap:balance; }   /* a hand note in the margin: no last line of one word */
 .expand figcaption .link:not(:last-child){ margin-right:var(--s4); }   /* two links after a caption: read the story, try the product */
 /* tablets: the blocks' headings go above their text on About and the case study too ("Where I've / worked", "가장 어려웠던 / 결정") */
 @media (min-width:48em) and (max-width:74.99em){ .essay-block > .col-head{ grid-column:1 / -1; } }

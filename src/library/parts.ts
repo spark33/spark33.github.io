@@ -55,10 +55,9 @@ export const parts = (lang: Lang): [string, Part[]][] => {
     ]],
     ['Pictures', [
       { id: 'picture', name: 'Picture', use: 'A real screen, big. A click opens it at full size; a phone gets a cut it can read.', src: ['Zoom'], samples: [{ sel: '.fig.expand', from: '/work/baze/' }], phone: 700 },
-      { id: 'strip', name: 'Strip', use: 'The home page only. One picture per piece, drawn from the piece. It runs off the right edge; a picture jumps to its story.', samples: [{ sel: '.strip', from: '/', states: press('li:first-child a') }], phone: 320 },
+      { id: 'strip', name: 'Strip', use: 'The home page only. One picture per piece, drawn from the piece. It runs off the right edge; a picture jumps to its story. The case study and the product are under it.', samples: [{ sel: '.strip', from: '/', take: 2, states: press('li:first-child a') }], phone: 320 },
       { id: 'lead', name: 'Lead picture', use: 'Opens a piece, across the page. Its hand note sits over it.', src: ['LeadSplit'], samples: [{ sel: '.pbody > .lead', from: '/writing/the-sheet/' }], phone: 720 },
       { id: 'noted', name: 'Picture with a hand note', use: 'When one spot is the point. The note hangs in the margin and never sits on the picture.', samples: [{ sel: '.prose figure:has(.mnote)' }], phone: 780 },
-      { id: 'side-note', name: 'Drawing with a hand note', use: 'The same, with the note on column 9.', samples: [{ sel: '.figrow' }], phone: 480 },
       { id: 'language', name: 'Language switch', use: 'A Korean screen on an English page. The translated one shows first.', samples: [{ sel: '.prose figure:has(.swap):not(:has(.mnote))' }], phone: 640, onlyEn: true },
       { id: 'pair', name: 'Two pictures', use: 'Two things to compare, the same size.', samples: [{ sel: '.fig.two' }, { sel: '.prose figure.two' }], phone: 720 },
       { id: 'before-after', name: 'Before and after', use: 'The same thing, twice, at the same size, each with its name.', samples: [{ sel: 'figure.ba' }], phone: 980 },

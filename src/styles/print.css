@@ -60,7 +60,7 @@
   /* the circle was drawn around the answer at 64px, 28px of room on each side: the same in em, so it shrinks with the words */
   .wb .answer .mk > svg.mark{ left:-.4375em !important; top:-.4375em !important; width:calc(100% + .875em); height:calc(100% + .875em); }
   .wb.armed .ask{ opacity:1; }
-  .figrow, .fig.shot.two{ align-items:end; }   /* the note over one picture doesn't push it below the other */
+  .fig.shot.two{ align-items:end; }   /* the note over one picture doesn't push it below the other */
   /* the gray bars over private words, and the fills a figure is read by */
   .hits .bar, .hits dl, .mornings ul span, .specimen, .medium, .prose .px i, .prose .px i span, .mmsg.u{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .model .nouns text{ font-size:10.5pt; }
