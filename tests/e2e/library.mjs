@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { B, EN, KO, ROOT, sleep, browser, ok, mk, audit } from '../helpers.mjs';
+import { B, EN, KO, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
 
 // The library (/library/): it shows every part of the site, it's drawn from the pages themselves, and nobody finds it by accident
 const AT = ['/library/', '/ko/library/'];
@@ -69,6 +69,11 @@ export default async () => {
     ok(`${at}: no id twice`, !s.twice.length, s.twice.join(', '));
     ok(`${at}: all ${s.said} annotations are drawn`, s.variants === s.said && s.said > 0 && !s.bare.length, `${s.variants} ${s.bare.join(', ')}`);
     ok(`${at}: the marked-up examples are marked, with drawings from the list`, !s.plain && !s.unknown.length, `${s.plain} ${s.unknown.join(', ')}`);
+    const l = await r.evaluate(penLines);
+    ok(`${at}: every arrow and connector starts and ends at the two things it joins`, l.n >= 9 && l.drawn === l.n && !l.off.length, JSON.stringify(l));
+    // a frame above gets taller, or a picture arrives: the lines go where their words go
+    const moved = await r.evaluate((f) => { const d = document.createElement('div'); d.style.height = '777px'; document.querySelector('.lib').prepend(d); const x = (0, eval)(`(${f})`)(); d.remove(); return x; }, penLines.toString());
+    ok(`${at}: they stay there when the page above them grows`, moved.drawn === l.n && !moved.off.length, JSON.stringify(moved));
     ok(`${at}: the marks in use today link to their pages`, s.old >= 3, String(s.old));
     ok(`${at}: every frame is as tall as what's in it`, !s.frames.length, s.frames.join(', '));
     ok(`${at}: every picture loads`, !s.pics.length, s.pics.join(', '));
@@ -81,12 +86,30 @@ export default async () => {
       const used = await r.$$eval('.lib-used a[data-used]', (x) => [...new Set(x.map((y) => y.href))]), bad = [];
       for (const u of used) if ((await fetch(u)).status !== 200) bad.push(u);
       ok('library: where it’s used links to real pages', used.length > 10 && !bad.length, bad.join(', '));
+      // the open viewer in its frame is only a picture, and a click with a modifier key stays the browser's
+      const fr = await r.evaluate(async () => {
+        const v = document.querySelector('.lib-frame[src*=viewer]'), dlg = v.contentDocument.querySelector('dialog[open]'), at = document.activeElement?.tagName;
+        const links = document.querySelector('.lib-frame[src*="/links/"]'), w = links.contentWindow, a = links.contentDocument.querySelector('a.link[href^="/"]'), was = [];
+        w.addEventListener('click', (e) => { was.push(e.defaultPrevented); e.preventDefault(); });
+        for (const k of ['ctrlKey', 'metaKey', 'shiftKey']) a.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, [k]: true }));
+        return { open: !!dlg, at, was, here: location.pathname };
+      });
+      ok('library: the open viewer leaves the keyboard on the page', fr.open && fr.at === 'BODY', JSON.stringify(fr));
+      ok('library: Ctrl, Cmd or Shift and a click on a link in a frame is the browser’s', fr.was.join() === 'false,false,false' && fr.here === '/library/', JSON.stringify(fr));
       // Replay draws again
       ok('library: Replay draws the marks again', await r.evaluate(async () => {
         const b = document.querySelector('#pen-underline [data-replay]'); b.scrollIntoView({ block: 'center' }); await new Promise((f) => setTimeout(f, 500));
         const d = () => [...document.querySelectorAll('#pen-underline svg.pen path')].reduce((n, x) => n + (x.getAttribute('d')?.length || 0), 0), full = d(); b.click(); await new Promise((f) => setTimeout(f, 80)); const mid = d(); await new Promise((f) => setTimeout(f, 2500));
         return mid < full && Math.abs(d() - full) < full * .02;
       }));
+    }
+    if (w === 1440 && path === '/library/') {
+      // a window that changes size while the lines are being drawn
+      await r.evaluate(() => document.querySelector('#pen-arrow [data-replay]').scrollIntoView({ block: 'start' })); await sleep(600);
+      await r.evaluate(() => document.querySelector('#pen-arrow [data-replay]').click()); await sleep(120);
+      await r.setViewport({ width: 1100, height: 900 }); await sleep(2500);
+      const z = await r.evaluate(penLines);
+      ok('library: a resize while a mark is drawn still ends with it in place', z.drawn === z.n && !z.off.length, JSON.stringify(z));
     }
     await r.close();
   }

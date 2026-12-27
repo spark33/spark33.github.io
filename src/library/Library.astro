@@ -39,7 +39,7 @@ const links = (at: typeof list): { name: string; path?: string }[] => {
       <nav class="lib-index" aria-label="In the library">
         <p><a class="link t-strong" href="#basics">Basics</a></p>
         <p class="lib-links"><a class="link" href="#colors">Colors</a><a class="link" href="#type">Type</a><a class="link" href="#spacing">Spacing</a><a class="link" href="#grid">Grid</a><a class="link" href="#corners">Corners</a><a class="link" href="#motion">Motion</a></p>
-        {groups.map(([name, ps]) => <><p>{name}</p><p class="lib-links">{ps.map((p) => <a class="link" href={`#${p.id}`}>{p.name}</a>)}</p></>)}
+        {groups.map(([name, ps]) => <><p>{name}</p><p class="lib-links">{ps.map((p) => <a class="link" href={`#${p.id}`}>{p.name}</a>)}{ps.some((p) => p.id === 'not-found') && <><a class="link" href="#holding">Holding page</a><a class="link" href="#resume">Resume</a></>}</p></>)}
         <p><a class="link t-strong" href="#pens">Annotations</a></p>
         <p class="lib-links"><Pens index lang={lang} /></p>
         <p><a class="link t-strong" href="#used">Where it’s used</a></p><p></p>
@@ -83,6 +83,12 @@ const links = (at: typeof list): { name: string; path?: string }[] => {
           <div class="col-body"><p class="measure">What everyone without the key sees until the site is live. English only.</p><p class="t-small"><a class="link" href="/under-construction/">Open it</a></p></div></div>
         <div class="wrap lib-wide"><Frame src="/under-construction/" title="The holding page" h={680} fixed /></div>
         <div class="wrap grid lib-phone"><p class="col-head t-small t-muted" lang="en">On a phone</p><div class="col-body"><Frame src="/under-construction/" title="The holding page on a phone" h={700} phone fixed /></div></div>
+      </section>
+      <section class="lib-part" id="resume" data-part aria-labelledby="h-resume">
+        <div class="wrap grid lib-cap" lang="en"><h4 class="col-head t-strong" id="h-resume">Resume</h4>
+          <div class="col-body"><p class="measure">A document with a stylesheet of its own. Two versions, English only.</p><p class="t-small"><a class="link" href="/resume/">Engineering</a> <a class="link" href="/resume/pm/">Product</a></p></div></div>
+        <div class="wrap lib-wide"><Frame src="/resume/" title="The resume" h={900} fixed /></div>
+        <div class="wrap grid lib-phone"><p class="col-head t-small t-muted" lang="en">On a phone</p><div class="col-body"><Frame src="/resume/" title="The resume on a phone" h={700} phone fixed /></div></div>
       </section>
       <div class="wrap lib-group" lang="en"><h3 class="t-h2">Not on the site now</h3></div>
       {TRIED.map((x) => (

@@ -21,6 +21,7 @@ function states(list: CSSStyleSheet | CSSGroupingRule, out = list, at = -1) {
 const framed = self !== top;
 // a link inside a frame opens in the window, not in the frame
 if (framed) document.addEventListener('click', (e) => {
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab or window is the browser's to open
   const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a[href]:not(.zoom, .vplay, .swap a, [href^="#"])');
   if (a && !/^mailto:/.test(a.href)) { e.preventDefault(); e.stopPropagation(); top!.location.href = a.href; }
 }, true);
@@ -45,6 +46,9 @@ everyPage(() => {
 
   // the open viewer's frame opens its picture once the page is in
   if (framed && only && 'open' in only.dataset) {
+    // only to look at: inert before it opens, so opening it can't take the keyboard from the page around it
+    const modal = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = function () { this.inert = true; modal.call(this); };
     const open = () => requestAnimationFrame(() => { if (innerWidth) only.querySelector<HTMLElement>('a.zoom')?.click(); }); // no width: a frame that isn't shown
     if (document.readyState === 'complete') open(); else addEventListener('load', open, { once: true });
   }

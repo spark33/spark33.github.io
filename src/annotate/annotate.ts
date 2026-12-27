@@ -12,7 +12,7 @@ const NS = 'http://www.w3.org/2000/svg';
 type XY = [number, number];
 interface Dot { x: number; y: number; r: number; t: number; hard: boolean } // t: ms after the mark starts
 interface Line { dots: Dot[]; nib?: XY; path: SVGPathElement }
-interface Mark { host: HTMLElement; svg: SVGSVGElement[]; lines: Line[]; ms: number; drawn: boolean; raf: number }
+interface Mark { host: HTMLElement; svg: SVGSVGElement[]; lines: Line[]; ms: number; drawn: boolean; raf: number; late?: boolean; refit: () => void } // late: the page moved while it was being drawn
 type Side = 'left' | 'right' | 'top' | 'bottom';
 
 const f = (n: number) => n.toFixed(1);
@@ -88,10 +88,11 @@ function place(m: Mark, pens: string[], root: ParentNode) {
   let calm = false; const shake = (p: Pt): Pt => calm ? p : [p[0] + wob * Math.sin(p[1] * 3 + ph), p[1] + tilt * p[0] + wob * Math.sin(p[0] * 2.1 + ph), p[2], p[3]];
   const put: { s: Stroke; to: (p: Pt) => Pt; svg: SVGSVGElement }[] = [];
   m.svg.forEach((s) => s.remove()); m.svg = [];
-  const layer = (name: string, after = false) => {
+  const layer = (name: string, line = false) => {
     const s = document.createElementNS(NS, 'svg'), tone = host.dataset.tone || PENS[name].tone || 'blue';
     s.setAttribute('class', `pen pen-${name.replace(/-\d$/, '')} pen-${tone}`); s.setAttribute('aria-hidden', 'true');
-    if (after) host.after(s); else host.append(s);
+    host.append(s); // inside its host, so it goes wherever the words go
+    const turn = line ? parseFloat(getComputedStyle(host).rotate) : 0; if (turn) { s.style.rotate = `${-turn}deg`; s.style.transformOrigin = '0 0'; } // a tilted note's line isn't tilted with it
     m.svg.push(s); const q = s.getBoundingClientRect(); return [s, q.left, q.top] as const; // wherever the browser put it, points are measured from there
   };
   for (const name of pens) {
@@ -136,7 +137,7 @@ function play(m: Mark, wait: number) {
   let t0 = 0; const step = (now: number) => {
     t0 ||= now; const t = now - t0 - wait;
     if (t > 0) m.lines.forEach((l) => { let n = 0; while (n < l.dots.length && l.dots[n].t <= t) n++; if (n > 1) l.path.setAttribute('d', outline(l, n)); });
-    if (t < m.ms) m.raf = requestAnimationFrame(step); else { m.raf = 0; show(m); }
+    if (t < m.ms) m.raf = requestAnimationFrame(step); else { m.raf = 0; if (m.late) { m.late = false; m.refit(); } show(m); }
   };
   m.raf = requestAnimationFrame(step);
 }
@@ -144,9 +145,11 @@ function play(m: Mark, wait: number) {
 export interface Annotations { replay(within?: Element): void; fit(): void; stop(): void }
 export function annotate(root: Document | HTMLElement = document): Annotations {
   const marks: Mark[] = [], still = document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const host of root.querySelectorAll<HTMLElement>('[data-pen]')) if (host.dataset.pen!.split(' ').some((p) => PENS[p])) marks.push({ host, svg: [], lines: [], ms: 0, drawn: still, raf: 0 });
+  for (const host of root.querySelectorAll<HTMLElement>('[data-pen]')) if (host.dataset.pen!.split(' ').some((p) => PENS[p])) {
+    const m: Mark = { host, svg: [], lines: [], ms: 0, drawn: still, raf: 0, refit: () => place(m, host.dataset.pen!.split(' ').filter((p) => PENS[p]), root) }; marks.push(m);
+  }
   const by = new Map(marks.map((m) => [m.host as Element, m]));
-  const fit = () => marks.forEach((m) => { if (m.raf) return; place(m, m.host.dataset.pen!.split(' ').filter((p) => PENS[p]), root); if (m.drawn) show(m); });
+  const fit = () => marks.forEach((m) => { if (m.raf) { m.late = true; return; } m.refit(); if (m.drawn) show(m); });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); play(by.get(e.target)!, +(by.get(e.target)!.host.dataset.delay || 0)); } }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
   let wide = 0, id = 0; const later = () => { cancelAnimationFrame(id); id = requestAnimationFrame(fit); };
   const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width + e.contentRect.height / 1e4; if (w !== wide) { wide = w; later(); } });

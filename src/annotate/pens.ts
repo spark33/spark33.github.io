@@ -7,7 +7,7 @@ export interface Stroke { p: Pt[]; nib?: [number, number] } // nib: a flat highl
 export interface Room { w: number; t: number; b: number; open?: '' | 'l' | 'r' | 'lr' } // top and bottom of what's marked; open: the mark goes on over a line break
 export type Draw = (w: number, r: Room) => Stroke[];
 export interface Pen { draw: Draw; at?: 'word' | 'before' | 'left' | 'line'; tone?: string; gap?: number; steady?: boolean } // gap: how far an arrow stays from both ends, in ems; steady: drawn exactly as placed, no hand shake
-// Sean, Dec 27: no loops, no curve that isn't needed. A mark is one plain gesture.
+// The rule for a drawing: one plain gesture. No loops, and no curve that isn't needed.
 const s = (...p: Pt[]): Stroke => ({ p });
 const cyc = (a: number[], i: number) => a[i % a.length];
 

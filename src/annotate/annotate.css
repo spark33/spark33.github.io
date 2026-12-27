@@ -1,5 +1,6 @@
 /* Handwritten marks (annotate.ts). Everything is under [data-pen] or .pen: nothing here touches the rest of a page. */
 [data-pen]{ position:relative; }
+:is([data-pen*="arrow-"],[data-pen*="connector-"]){ z-index:1; } /* their line hangs from the note, and goes over what it points at */
 .pen{ position:absolute; left:0; top:0; width:1px; height:1px; overflow:visible; pointer-events:none; fill:var(--pen); z-index:1; }
 .pen-blue{ --pen:var(--note,#0078BF); } .pen-ink{ --pen:var(--ink,#111); } .pen-pink{ --pen:var(--decide,#FF48B0); } .pen-green{ --pen:var(--code,#00A95C); } .pen-yellow{ --pen:var(--hilite,#FFE800); }
 /* highlighter colors: pale, so black words stay easy to read. Yellow is the everyday one */
