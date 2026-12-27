@@ -509,8 +509,8 @@ header.wrap{ position:relative; z-index:2; }
   .prose .crrud thead th:first-child{ position:absolute; }
 }
 @media screen and (min-width:23.4375em) and (max-width:47.99em){ .prose .crrud .scroll{ background:none; } }   /* nothing to scroll there, and the shade left a tick at each top corner */
-/* 360 to 374: the English words need 334px of the 320, so the grid reaches 12px into the right margin, where nothing lines up with it */
-@media screen and (max-width:23.375em){ .prose:not(:lang(ko)) .crrud .scroll{ margin-right:calc(-1 * var(--s3)); } .prose:not(:lang(ko)) .crrud table{ column-gap:calc(var(--s2) - 1px); } }
+/* 360 to 374: the words need 334px of the 320 (326 in Korean), so the grid reaches 12px into the right margin, where nothing lines up with it */
+@media screen and (max-width:23.375em){ .prose .crrud .scroll{ margin-right:calc(-1 * var(--s3)); } .prose .crrud table{ column-gap:calc(var(--s2) - 1px); } }
 
 /* redesign-skill: a 900px-tall screen drawn at 1:5, the header band to scale, the rest is the page's main module */
 .prose .pxrow{ display:flex; gap:var(--s6); flex-wrap:wrap; }
