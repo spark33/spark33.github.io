@@ -80,6 +80,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'model', name: 'Data model', use: 'Things in ink boxes, what happens between them in the pen.', samples: [{ sel: '.model' }], phone: 780 },
       { id: 'missing-screen', name: 'A screen that doesn’t exist', use: 'A sketch. The caption says the numbers are made up.', samples: [{ sel: '.song' }], phone: 740 },
       { id: 'paints', name: 'Swatches', use: 'Colors a piece is about, big enough to judge.', samples: [{ sel: '.paints' }], phone: 520 },
+      { id: 'skins', name: 'One screen, many colors', use: 'The same drawn screen in each set of colors, so only the color changes.', samples: [{ sel: '.skins' }], phone: 1280 },
       { id: 'pairs', name: 'Contrast pairs', use: 'Two colors as they’d meet, with the measured ratio.', samples: [{ sel: '.sends' }], phone: 380 },
     ]],
     ['Demos', [

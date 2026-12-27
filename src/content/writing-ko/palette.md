@@ -9,7 +9,7 @@ lead: /writing/palette/baze-co.webp
 links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://baze.co"]]
 ---
 
-2026년 6월, 우리는 대학마다 팩트챗(지금의 베이즈)을 자기 학교 색으로 바꿀 수 있는 기능을 만들었다. 8월 말에는 이 기능으로 앱 전체에 베이즈 색을 입혔다. 일주일쯤 뒤 내가 이 기능을 배포했는데, 고객사가 직접 색을 바꾸게 하지는 않기로 했다. 제품의 모습은 브랜드 색과 다크 모드, 두 가지로만 두기로 했다.
+2026년 6월, 우리는 대학마다 팩트챗(지금의 베이즈)을 자기 학교 색으로 바꿀 수 있는 기능을 만들었다. 8월 말에는 이 기능으로 앱 전체에 베이즈 색을 입혀 봤고, 9월 11일에 그 색을 실제 서비스에 내보냈다. 그즈음 고객사가 직접 색을 바꾸게 하지는 않기로 했다. 제품의 모습은 브랜드 색과 다크 모드, 두 가지로만 두기로 했다.
 
 색은 한곳에서 바꿨지만 위계가 무너진 화면이 많았다. 어디부터 봐야 할지 알 수가 없었다. 이런 화면은 지금도 하나씩 고치고 있다.
 
@@ -59,17 +59,28 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 ## 파란색이 빠지자 화면의 위계가 무너졌다
 
-7월에 마인드로직은 팩트챗의 새 소비자 브랜드를 베이즈로 정했다. 8월 말에 우리는 베이즈를 고객사 한 곳인 것처럼 넣어 색을 입혀 봤고, 곧 앱 전체의 기본값으로 바꿨다.
+7월에 마인드로직은 팩트챗의 새 소비자 브랜드를 베이즈로 정했다. 받은 건 로고와 네 가지 색이었고, 제품 화면에서 그 색을 어떻게 쓸지는 아직 정해진 게 없었다. 8월 말에 우리는 베이즈를 고객사 한 곳인 것처럼 넣어 앱 전체에 색을 입혀 봤다.
 
 파란색과 보라색을 바탕으로 만든 화면은 구조가 흐트러졌다. 어디부터 봐야 하는지를 파란색으로 보여 주고 있었는데 그 파란색이 빠진 것이다.
 
-[Screenshot: The same app screen before and after the swap at the end of August: the blue-to-violet version beside the Baze skin, where the structure is gone.]
+9월 1일에는 파란색이 있던 자리에 코랄을 넣어 보고 그날 바로 접었다. 주 색상으로 쓰려면 옅은 배경부터 진한 버튼까지 단계가 다 있어야 하는데, 코랄은 진하게 갈수록 에러 빨간색과 거의 같아졌다. 검은색으로 만든 시안은 흑백 화면처럼 보였다. 그날 팀 채널에 남긴 내 메모가 “돌고 돌아 다시 파란색을 primary로”였다.
 
-9월 1일에는 코랄을 주 색상으로 써 보고 그날 바로 접었다. 에러 빨간색과 너무 겹쳤다. 그날 팀 채널에 남긴 내 메모가 “돌고 돌아 다시 파란색을 primary로”였다. 주 색상을 아예 뺀 시안은 흑백처럼 보였다.
+<figure class="skins">
+<ol role="list">
+<li style="--p:#1751D0;--q:#9117D0;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>팩트챗</b> 어디부터 볼지 파랑과 보라가 알려 준다.</p></li>
+<li style="--p:#C40019;--q:#C40019;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>코랄</b> 시작 버튼이 삭제 버튼 같다.</p></li>
+<li style="--p:#1D1D1D;--q:#1D1D1D;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>검정</b> 눈에 띄는 게 없다.</p></li>
+<li style="--p:#006A80;--q:#007963;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>청록과 민트</b> 예전 레이아웃이 그대로 통한다.</p></li>
+<li style="--p:#252525;--q:#252525;--on:#F5EDE0;--g:#F5EDE0" class="re"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>먹색과 코랄</b> 크기와 여백으로 보여 주고, 코랄은 딱 한 군데에만 쓴다.</p></li>
+</ol>
+<figcaption>작은 화면 하나에 우리가 써 본 색을 차례로 입혔다. 삭제 버튼은 늘 같은 빨간색이다. 캡처가 아니라 그림이다.</figcaption>
+</figure>
 
-[Screenshot: The September 1 tries side by side: coral as the primary color, and the mock with no primary color at all.]
+그래서 브랜드의 나머지 두 색, 청록과 민트를 썼다. 파란색과 보라색이 있던 자리에 그대로 들어맞아서, 밑바탕을 새로 만드는 동안에도 예전 레이아웃이 버텨 줬다. 9월에 내보낸 게 이 버전이다.
 
-이 문제는 10월 브랜드 가이드에서 정리됐다. 앱 화면은 따뜻한 크림색과 검은색을 바탕으로 하고, 여기에 코랄 두 가지와 링크용 차분한 파란색을 더한다. 그라데이션과, 8월에 처음 입힌 베이즈 색이던 청록과 민트는 뺐다.
+## 색마다 한 가지 일만 맡겼다
+
+10월 브랜드 가이드는 따뜻한 크림색과 검은색을 바탕으로 하고, 여기에 코랄 두 가지와 차분한 파란색을 더했다. 그라데이션과 청록, 민트는 뺐다.
 
 <figure class="paints">
 <ul role="list">
@@ -81,6 +92,8 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 </ul>
 <figcaption>10월 브랜드 가이드에 담긴 베이즈의 색.</figcaption>
 </figure>
+
+이 가이드로 만든 첫 미리보기는 너무 삭막했다. 거의 흑백이라 어느 버튼이 주 버튼인지 보여 줄 방법이 없었다. 그래서 색마다 한 가지 일만 맡겼다. 먹색은 주요 동작에 쓴다. 코랄은 그중 가장 중요한 하나에, 한 화면에 한 번까지만 쓴다. 파란색은 링크와 데이터에만 쓴다.
 
 코랄 위의 흰 전송 화살표는 WCAG가 아이콘에 요구하는 3:1에 못 미친다. 가이드에는 여전히 흰색으로 되어 있어서 아직 결론이 나지 않았다.
 
@@ -95,18 +108,22 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 <figcaption>baze.co, 2026년 12월. 크림색과 먹색, 그리고 단어 하나 뒤에 깐 코랄.</figcaption>
 </figure>
 
-9월 말부터 앱을 화면 하나씩 옮기고 있다. 알약 모양 버튼, 빈 상태 화면, 그라데이션 카드를 평평하게 만들었다. 그라데이션과 색 카드가 있던 자리에는 이제 콜라주 일러스트 서른세 점이 들어간다. 로그인 배너, 요금제 카드, 크레딧 구매 코인 같은 곳이다.
+## 앱은 화면 하나씩 옮긴다
+
+9월 말부터 하고 있는 일이다. 알약 모양 버튼, 빈 상태 화면, 그라데이션 카드를 평평하게 만들었다. 그라데이션과 색 카드가 있던 자리에는 이제 콜라주 일러스트 서른세 점이 들어간다. 로그인 배너, 요금제 카드, 크레딧 구매 코인 같은 곳이다.
 
 <figure class="two">
 <div><p class="ba-l">바뀌기 전</p><img src="/writing/palette/modal-before.jpg" alt="바뀌기 전 크레딧 구매 창의 윗부분. 알록달록한 AI 모델 로고 타일이 쌓여 있다" loading="lazy" width="368" height="264"></div>
 <div><p class="ba-l">바뀐 뒤</p><img src="/writing/palette/modal-after.jpg" alt="바뀐 뒤의 같은 창. 크림색 격자 위에 전구와 코랄색 마름모, 세이지색 원이 콜라주로 놓여 있다" loading="lazy" width="368" height="264"></div>
-<figcaption>크레딧 구매 창, 2026년 10월. 로고 타일을 빼고 콜라주 하나를 넣었다.</figcaption>
+<figcaption>크레딧 구매 창, 2026년 10월. 로고 타일을 빼고 콜라주 하나를 넣었다. 전구가 있던 자리는 그 뒤 동전으로 바뀌었다.</figcaption>
 </figure>
 
 <figure>
 <img src="/writing/palette/baze-login.jpg" alt="베이즈 로그인 화면. 왼쪽에는 단순한 입력 폼, 오른쪽에는 산 사이에서 노트북으로 일하는 여성과 파란 마름모, 가리키는 손이 있는 콜라주가 있다" loading="lazy" width="1440" height="760" data-small="1200">
-<figcaption>app.baze.co, 2026년 10월. 청록색 링크와 체크박스는 처음 입힌 베이즈 색이 아직 남아 있던 것이다. 12월에 보니 링크는 브랜드 가이드의 #48607A로 바뀌어 있었다.</figcaption>
+<figcaption>app.baze.co, 2026년 10월. 청록색 링크와 체크박스는 9월에 입힌 색이 아직 남아 있던 것이다. 12월에 보니 링크는 브랜드 가이드의 #48607A로 바뀌어 있었다.</figcaption>
 </figure>
+
+색만 바꿔서는 안 되는 페이지도 있었다. Personalize와 스튜디오는 한 가지 일을 나눠 하고 있어서 [둘을 합쳤다](/ko/writing/redesign-skill/).
 
 파란색 없이 강조하려면 크기와 굵기, 여백을 써야 한다.
 
@@ -126,7 +143,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 <figcaption>위에 나온 팩트챗 홈페이지와 베이즈 로그인 화면에서 잘라 왔다. 위는 원래 색, 아래는 색을 뺀 것이다. 서로 다른 종류의 화면이니 각각 위아래로만 비교하면 된다.</figcaption>
 </figure>
 
-logician-ui의 다음 메이저 버전은 지금 알파 단계이고, 시스템 전체를 베이즈 팔레트로 만들고 있다. 따뜻한 검은색, 모래색이 도는 갈색, 주요 동작에 쓰는 코랄, 그리고 시스템 색조 열두 가지다.[^4] 첫 미리보기는 너무 삭막했다. 거의 흑백이라 어느 버튼이 주 버튼인지 보여 줄 방법이 없었다. 그래서 라이브러리에 코랄 강조 버튼을 넣었고, 파란색은 이제 링크와 데이터에만 쓴다.
+모든 화면을 한 사람이 확인할 수는 없다. 그래서 규칙을 글로 적어 두고, 에이전트가 앱을 돌며 규칙에 어긋나는 데를 찾게 했다. 나는 찾아온 걸 읽고 규칙이 틀린 경우에는 규칙을 고쳤다. 나머지는 대부분 다음 날 아침에 고쳐졌다. 지금 알파 단계인 logician-ui의 다음 메이저 버전에는 이 규칙이 들어가 있다.[^4]
 
 *에이전트와 인터뷰하며 초안을 썼다.*
 
