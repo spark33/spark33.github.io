@@ -55,7 +55,7 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 <div class="bar"><span>새 시험</span><i style="--a:68;--b:41"></i><em class="only-a">68</em><em class="only-b">41</em></div>
 <div class="bar"><span>강좌 설정</span><i style="--a:108;--b:31"></i><em class="only-a">108</em><em class="only-b">31</em></div>
 </div>
-<figcaption>1920×1080 화면에 보이는 컨트롤 수. 버튼, 입력란, 메뉴를 셌다.</figcaption>
+<figcaption>1920×1080 화면에 보이는 버튼, 입력란, 메뉴의 수. 새 시험은 68개에서 41개로, 강좌 설정은 108개에서 31개로 줄었다.</figcaption>
 </figure>
 
 ## 저장 버튼이 화면 밖에 있었다

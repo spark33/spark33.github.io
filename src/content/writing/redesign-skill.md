@@ -56,7 +56,7 @@ The agent's first full version fixed the structure, then filled it to the edges.
 <div class="bar"><span>New exam</span><i style="--a:68;--b:41"></i><em class="only-a">68</em><em class="only-b">41</em></div>
 <div class="bar"><span>Course setup</span><i style="--a:108;--b:31"></i><em class="only-a">108</em><em class="only-b">31</em></div>
 </div>
-<figcaption>Controls on the screen at 1920×1080: buttons, fields and menus.</figcaption>
+<figcaption>Buttons, fields and menus on the screen at 1920×1080. New exam went from 68 to 41, and Course setup from 108 to 31.</figcaption>
 </figure>
 
 ## Save was below the edge
