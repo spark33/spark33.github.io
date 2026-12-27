@@ -139,14 +139,40 @@ header.wrap{ position:relative; z-index:2; }
   .wb .tone-design .t-pen > span{ background:var(--iface-chip); padding:0 .15em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 }
 
+/* the home's strip: five pictures in a row that starts on column 1 and runs off the right edge of the window. The fourth one shows its
+   edge, so the row says it goes on; the browser's own scrollbar is there for a mouse. Pointing at one underlines its title */
+.strip{ margin-top:calc(var(--gap-group) - var(--s2)); }
+.strip ul{ --edge:max(var(--m), calc((100% - var(--maxw)) / 2 + var(--m))); display:flex; gap:var(--gutter); margin:0; padding:var(--s2) var(--edge) var(--s4); list-style:none; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:var(--edge); scrollbar-width:thin; scrollbar-color:var(--muted) transparent; }
+.strip li{ flex:0 0 clamp(16.25rem, 29vw, 26.125rem); scroll-snap-align:start; }
+.strip a{ display:block; color:inherit; text-decoration:none; }
+.strip img{ display:block; width:100%; height:auto; border-radius:var(--r-figure); background:var(--action); }
+.strip span{ display:block; margin-top:var(--s3); font-weight:var(--sans-w-strong); line-height:var(--lh-heading); text-wrap:balance; }
+@media (hover:hover){ .strip a:hover span{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.16em; text-decoration-color:var(--link); } }
+.under-strip{ margin-top:var(--s3); }
+@media (max-width:47.99em){ .strip{ margin-top:var(--s6); } }
+
+/* a story: the head of a piece at section size (the title from column 1, the words on column 4), then one figure. Its figure
+   is styled as in the piece (section 6); only the space around it is the home's */
+.story{ margin-top:var(--gap-block); scroll-margin-top:var(--s7); }
+.sec-head + .story{ margin-top:var(--gap-group); }
+.story h3{ grid-column:1 / span 8; max-width:26em; }
+.story .told{ grid-column:4 / span 6; margin-top:var(--gap-in); }
+.story .told > p{ max-width:calc(var(--fs-body) * 34); }
+.story .told > p + p{ margin-top:var(--s4); }
+.story .told > .dek{ font-size:var(--fs-lead); line-height:1.4; }
+.story .told > .links{ margin-top:var(--s2); }
+.story .pbody{ margin-top:var(--gap-group); }
+.story .pbody > .lead{ margin-bottom:0; }
+.story .prose > figure{ margin-block:0; }
+.story ~ .grid .more{ margin-top:var(--gap-block); }
+@media (max-width:74.99em){ .story .told{ grid-column:4 / -1; } }
+@media (max-width:63.99em){ .story h3{ grid-column:1 / -1; } }
+@media (max-width:47.99em){ .story .told{ grid-column:1 / -1; } .story .told > .dek{ font-size:var(--fs-body); line-height:var(--lh-body); } }
+
 /* the case study (and any page with real screens) */
 /* the head ends with the film and the glance card, so the first block starts a block gap under it, not a group gap */
-.case > :is(.screen, .essay){ margin-top:var(--gap-block); }
+.case > .essay{ margin-top:var(--gap-block); }
 .case .col-body > .src{ margin-top:var(--gap-in); }   /* the sources belong to the paragraph over them, not to what comes next */
-/* the home's picture and, on a line of their own under its caption, the case study and the product */
-.page-head > .screen{ grid-column:1 / -1; margin-top:var(--gap-group); }
-@media (max-width:47.99em){ .page-head > .screen{ margin-top:var(--s5); } }
-.screen .links{ margin-top:var(--s2); }
 .links a{ min-width:44px; }
 .case .argued{ color:var(--muted); }
 .case .argued + .links{ margin-top:var(--s3); }

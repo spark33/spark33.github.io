@@ -51,6 +51,11 @@ body:not(.plain) p.dek{white-space:nowrap;width:max-content}
 .jobs div{flex:1;display:grid;grid-template-columns:400px 1fr auto;column-gap:24px;align-items:center;font-size:27px}
 .jobs div+div{border-top:1.5px solid #ffffff80}
 .jobs b{font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+/* a picture for the home's strip: the field alone, 1200×750, its contents half as big again */
+body.strip{height:750px;padding:0}
+html:has(.strip){height:750px}.strip :is(.top,h1,p.dek){display:none}.strip .field{top:0}
+.strip .screens{inset:64px 72px 0;gap:48px}.strip .screens div{font-size:52px}.strip .screens b{line-height:1.1}.strip .screens i{height:600px}
+.strip .msg{left:72px;right:72px;display:block;padding:52px 56px 60px}.strip .msg time{font-size:104px;display:block;margin-bottom:32px}.strip .msg span{font-size:44px}.strip .msg q{font-size:62px}
 </style></head><body class="{{cls}}">
 <div class="top"><span class="me"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.25"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5a3.6 7.25 0 0 0 0-14.5z"/></svg>{{name}}</span><span>seanpark.page</span></div>
 <h1>{{title}}</h1>{{dek}}

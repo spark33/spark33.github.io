@@ -57,7 +57,7 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', 'Arrow and n
     </div></div></article>}
     <div class="wrap lib-grounds" lang={lang}>{['', 'card', 'field'].map((c) => <div class={c} data-on={c === 'field' ? 'blue' : undefined}>
       <p set:html={mark(v.foot, [lang === 'en' ? 'Email' : '메일', 'underline-1'])} /><p><del data-pen={pen('strike-2')} data-tone="blue">{v.wasNamed}</del> <span data-pen={pen('circle-1')}>{v.baze.h}</span></p>
-      <p set:html={mark(v.baze.lead, [lang === 'en' ? 'more than 100' : '대학 100곳 이상', 'highlight-1'])} />
+      <p set:html={mark(v.aboutShort, [lang === 'en' ? 'one song' : '노래도 한 곡', 'highlight-1'])} />
     </div>)}</div>
   </section>
 

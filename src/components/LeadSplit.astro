@@ -3,19 +3,17 @@
 // whose markup contains `lead` (an image path from the frontmatter), else the first figure with a picture in it (an image or
 // a video; diagrams, tables and a board of references don't open a piece). It moves rather than repeats, so each picture shows once.
 // lead === false: no lead picture (a piece that opens with its live demo).
-// Every figure's pictures are framed and open at full size (src/lib/figures.ts).
-import { expand, playable, tables } from '../lib/figures';
-import { models } from '../lib/model';
-import { tints } from '../lib/tint';
-import { UI, type Lang } from '../i18n';
+// Every figure's pictures are framed and open at full size (src/lib/essay.ts).
+import { drawn, noteOver } from '../lib/essay';
+import type { Lang } from '../i18n';
 interface Props { lead?: string | false; where: string; lang?: string; ui: Lang }
 const { lead, where, lang, ui } = Astro.props;
-let html = tints(models(playable(expand(tables(await Astro.slots.render('default')), UI[ui].v2.openFull, UI[ui].v2.swap), UI[ui].v2.play), lang === 'en' ? 'en' : ui), lang === 'en' ? 'en' : ui);
+let html = drawn(await Astro.slots.render('default'), ui, lang === 'en' ? 'en' : ui);
 const m = lead === false ? undefined : [...html.matchAll(/<figure[\s\S]*?<\/figure>/g)].find((f) => (lead ? f[0].includes(lead) : /<(img|video)\b/.test(f[0]) && !f[0].startsWith('<figure class="refs"')));
 let fig = '';
 if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
 // above the lead picture there is no margin: the note sits on column 4 and its arrow reaches back to the frame's top edge (site.css)
-fig = fig.replace(/(<span data-pen="[^"]*" data-to="[^"]*" )data-from="right" data-at="left"([^>]*?) data-flip/, '$1data-from="left" data-at="frame"$2');
+fig = noteOver(fig);
 ---
 {fig && <div class="lead" set:html={fig} />}
 <div class="prose" data-where={where} lang={lang} set:html={html} />

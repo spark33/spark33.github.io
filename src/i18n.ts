@@ -15,7 +15,7 @@ export const loc = (path: string, l: Lang) => (l === 'ko' ? '/ko' + path : path)
 /** The same page in the other language. */
 export const counterpart = (path: string) => loc(strip(path), other(langOf(path)));
 
-// Sean's part in Baze: said on the home page and on the case study's glance card, kept once (drafted 2026-12-27 from what Sean has said)
+// Sean's part in Baze, on the case study's glance card (drafted 2026-12-27 from what Sean has said)
 const PART = {
   en: 'I set the direction and the schedule, lead the frontend team, and handle the UX and a lot of the database design.',
   ko: '제품 방향과 일정을 정하고 프론트엔드 팀을 이끌어요. UX를 맡고 있고 DB 설계도 많이 해요.',
@@ -82,14 +82,8 @@ export const UI = {
         alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models in groups: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud and more.',
         cap: 'Baze’s model picker in December 2026. Super Agent, at the top, picks the model for each step of a job.', try: 'Try it at baze.co',
       },
-      // 120,000 = the Ministry of Education's AI 온이음 program (MTN, 2026-09-03; LINKS.onieum), $4 ≈ ₩5,900
-      baze: { h: 'Baze', meta: ['Product & Frontend Lead', 'January 2025 to now'],
-        lead: 'We launched it for universities as FactChat in March 2025, and more than 100 of them use it now.',
-        body: ['It’s also part of a Korean Ministry of Education program that covers 120,000 students. In October 2026 we renamed it Baze and added a plan for individuals, from about $4 a month.',
-          PART.en] },
-      ask: { alt: 'Baze Super Agent: the request “Look up a trip to Sydney and make a short video and a slide deck about it.” splits into Web search, Video and PPT, each marked Done.',
-        cap: 'An illustration of Super Agent in Baze: one request, split into a web search, a video and a slide deck.', note: 'what you type' },
       readCase: 'Read the Baze case study', allWriting: 'All writing',
+      strip: 'Five pieces', readAll: 'Read the full piece', readMins: (m: number) => `${m} min`,
       aboutDek: 'I started out as a frontend engineer. These days I work across product, UI/UX design, frontend and backend architecture.',
       aboutShort: 'I grew up in Singapore, worked in Chicago and New York, and live in Seoul now. I’ve released one song.',
       moreAbout: 'More about me', aboutTitle: 'About · Sean Park', aboutDesc: 'Sean Park: where I grew up, where I’ve worked, and how I got to Seoul.',
@@ -146,13 +140,8 @@ export const UI = {
         alt: '베이즈 모델 선택 화면: 맨 위에 Super Agent와 Super Agent Lite, 그 아래로 OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud 등으로 묶인 모델 목록.',
         cap: '2026년 12월 베이즈 모델 선택 화면. 맨 위에 있는 Super Agent를 고르면 단계마다 맞는 모델을 알아서 써요.', try: 'baze.co에서 써 보기',
       },
-      baze: { h: '베이즈', meta: ['프로덕트·프론트엔드 리드', '2025년 1월–현재'],
-        lead: '2025년 3월 대학용 팩트챗으로 시작했고, 지금은 대학 100곳 이상이 쓰고 있어요.',
-        body: ['고등학생 등 12만 명을 대상으로 하는 교육부·한국장학재단의 AI 온이음 사업에도 들어가 있어요. 2026년 10월에는 이름을 베이즈로 바꾸고 월 5,900원부터 시작하는 개인용 요금제를 냈어요.',
-          `저는 ${PART.ko}`] },
-      ask: { alt: '베이즈 Super Agent: 시드니 여행 정보를 찾아 영상과 PPT를 만들어 달라는 요청 하나가 웹 검색, 영상, PPT로 나뉘어 모두 완료된 그림.',
-        cap: '베이즈 홈페이지에 있는 Super Agent 그림이에요. 요청 하나를 웹 검색, 영상 만들기, PPT 만들기로 나눠 처리해요.', note: '사용자가 쓴 요청' },
       readCase: '베이즈 케이스 스터디 읽기', allWriting: '글 전체 보기',
+      strip: '글 다섯 편', readAll: '글 읽기', readMins: (m: number) => `${m}분`,
       aboutDek: '프론트엔드 엔지니어로 시작했어요. 요즘은 제품 방향부터 UI·UX 디자인, 프론트엔드, 백엔드 아키텍처까지 같이 봐요.',
       aboutShort: '싱가포르에서 자랐고 시카고와 뉴욕에서 일하다가 지금은 서울에 살아요. 발표한 노래도 한 곡 있어요.',
       moreAbout: '소개 전체 보기', aboutTitle: '소개 · 박상현', aboutDesc: '싱가포르에서 자라 지금은 서울에서 일하는 박상현의 소개와 이력이에요.',

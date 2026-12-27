@@ -2,6 +2,7 @@
 // public/og/ (Korean in public/og/ko/) every piece, the Baze case study and the two resumes. The words, the drawing, the
 // colors and the message come from the site's own sources (imported below), so nothing is typed twice. The fonts are the
 // site's: {{fonts}} gets the @font-face rules from src/styles/v2.css, and a small local server over public/ serves them.
+// The home page's strip (public/strip/) is drawn here too, from the same parts: a picture per piece, 1200×750, with no words around it.
 // Run it again whenever a title, a dek, the home claim, or a resume's line or jobs change, or a piece is added. Each run writes what
 // the cards say to scripts/og-cards.json, and tests/e2e/screens.mjs and resume.mjs fail when that no longer matches the site.
 // Needs `npm ci` and Chrome at /usr/bin/google-chrome: node scripts/og.mjs
@@ -40,6 +41,14 @@ const ART = {
   resume: (r) => { const m = r.experience.map((j) => [j.org, j.role.replace(/ \(.*/, ''), j.when]); return [`<div class="jobs">${m.map(([o, ...x]) => `<div><b>${esc(o)}</b>${x.map((y) => `<span>${esc(y)}</span>`).join('')}</div>`).join('')}</div>`, m.flat()]; },
 };
 
+// The home's strip shows these small (260 to 418px wide), so what's in them is drawn bigger. The two pieces about real screens show one.
+const STRIP = {
+  palette: (lang) => [`<div class="full" style="background-image:url(/writing/palette/baze-co${lang === 'ko' ? '' : '-en'}.webp)"></div>`],
+  'the-sheet': (lang) => [shot(`/writing/the-sheet/timeline${lang === 'ko' ? '.jpg' : '-en.webp'}`, 1900, 0, 0)],
+  'redesign-skill': ART['redesign-skill'], sola: ART.sola,
+  'data-model': (lang) => [ART['data-model'](lang)[0].replace(/viewBox="[^"]*"/, 'viewBox="196 128 460 287.5"')],
+};
+
 const cards = [];
 for (const lang of ['en', 'ko']) {
   const ko = lang === 'ko', dir = ko ? 'public/og/ko/' : 'public/og/', src = ko ? 'src/content/writing-ko/' : 'src/content/writing/';
@@ -49,6 +58,7 @@ for (const lang of ['en', 'ko']) {
   for (const f of fs.readdirSync(path.join(root, src)).filter((f) => f.endsWith('.md')).sort()) {
     const slug = f.replace(/\.md$/, ''), md = read(src + f), d = front(md), [art, shows] = ART[slug]?.(lang, md) || [];
     cards.push({ out: dir + slug + '.jpg', lang, title: d.title, ...(art ? { art, shows } : { dek: d.dek }) });
+    if (STRIP[slug]) { const [pic, has] = STRIP[slug](lang, md); cards.push({ out: `public/strip/${slug}-${lang}.webp`, lang, strip: true, title: d.title, art: pic, shows: has }); }
   }
 }
 for (const [v, f] of [['eng', 'resume'], ['pm', 'resume-pm']]) { const r = resumeFor(v), [art, shows] = ART.resume(r); cards.push({ out: `public/og/${f}.jpg`, lang: 'en', title: r.line, art, shows }); }
@@ -70,25 +80,26 @@ await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
 let bad = 0;
 page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) { bad++; console.error('missing', r.url()); } });
 for (const c of cards) {
-  const put = { fonts, lang: c.lang, name: UI[c.lang].name, cls: c.art ? '' : 'plain', title: esc(c.title), dek: c.dek ? `<p class="dek">${esc(c.dek)}</p>` : '', art: c.art || '' };
+  const put = { fonts, lang: c.lang, name: UI[c.lang].name, cls: c.strip ? 'strip' : c.art ? '' : 'plain', title: esc(c.title), dek: c.dek ? `<p class="dek">${esc(c.dek)}</p>` : '', art: c.art || '' };
   card = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => put[k]);
+  await page.setViewport({ width: 1200, height: c.strip ? 750 : 630, deviceScaleFactor: 1 });
   await page.goto(`http://localhost:${server.address().port}/__card`, { waitUntil: 'networkidle0', timeout: 60000 });
   // a long title steps down until it fits above the field in two lines, and a dek beside a picture until it fits on one
   const fit = await page.evaluate(async () => {
     await document.fonts.ready;
-    const h = document.querySelector('h1'), last = document.querySelector('p.dek') || h, room = document.querySelector('.field').offsetTop - 24;
+    const h = document.querySelector('h1'), last = document.querySelector('p.dek') || h, f = document.querySelector('.field').getBoundingClientRect(), room = f.top - 24, strip = document.body.matches('.strip');
     let s = parseFloat(getComputedStyle(h).fontSize);
     if (last !== h && !document.body.matches('.plain')) for (let d = 32; d > 24 && last.getBoundingClientRect().right > 1136; ) last.style.fontSize = (d -= 1) + 'px';
     // a verb the edge would cut goes, with its gap in the line
-    for (const r of document.querySelectorAll('.model .verbs rect')) { const b = r.getBoundingClientRect(); if (b.left < 8 || b.right > 1192 || b.top < 264 || b.bottom > 622) { r.nextElementSibling.remove(); r.remove(); } }
-    while (s > 40 && (last.getBoundingClientRect().bottom > room || h.getBoundingClientRect().height > s * 2.6)) h.style.fontSize = (s -= 2) + 'px';
+    for (const r of document.querySelectorAll('.model .verbs rect')) { const b = r.getBoundingClientRect(); if (b.left < 8 || b.right > 1192 || b.top < f.top + 8 || b.bottom > f.bottom - 8) { r.nextElementSibling.remove(); r.remove(); } }
+    while (!strip && s > 40 && (last.getBoundingClientRect().bottom > room || h.getBoundingClientRect().height > s * 2.6)) h.style.fontSize = (s -= 2) + 'px';
     const art = document.querySelector('.msg, .jobs, .flow');
-    return { s, ok: last.getBoundingClientRect().bottom <= room && last.getBoundingClientRect().right <= 1137 && document.documentElement.scrollWidth <= 1200 && (!art || (art.getBoundingClientRect().bottom <= 610 && [...art.querySelectorAll('*')].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === 'inline'))) };
+    return { s, ok: (strip || (last.getBoundingClientRect().bottom <= room && last.getBoundingClientRect().right <= 1137)) && document.documentElement.scrollWidth <= 1200 && (!art || (art.getBoundingClientRect().bottom <= f.bottom - 20 && [...art.querySelectorAll('*')].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === 'inline'))) };
   });
   if (!fit.ok) { bad++; console.error('does not fit', c.out); }
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   fs.mkdirSync(path.dirname(path.join(root, c.out)), { recursive: true });
-  await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : { type: 'jpeg', quality: 88 }) });
+  await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : c.strip ? { type: 'webp', quality: 82 } : { type: 'jpeg', quality: 88 }) });
   console.log(c.out, fit.s, c.title);
 }
 await browser.close();

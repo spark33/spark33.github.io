@@ -1,0 +1,32 @@
+---
+// One piece of writing, told on the home page: its title, its dek, one of its own paragraphs, the way in, and one of its figures, big.
+// Nothing here is a second copy. The words and the figure are cut out of the piece as it's built, so a change to the piece changes
+// this too, and the build stops if the figure or the paragraph it asks for is gone.
+// The figure keeps the piece's own styles: a picture is as wide as the page (.lead), a drawing starts on column 4 (.prose).
+// .tt is the title that travels to the piece's h1 (src/scripts/site.ts).
+import { parse } from 'node-html-parser';
+import { drawn, noteOver } from '../lib/essay';
+import { readMins, type Piece } from '../lib/posts';
+import { UI, loc, type Lang } from '../i18n';
+import Title from './Title.astro';
+/** pick: what the figure's markup contains. para: which paragraph of the piece, from 1. */
+interface Props { lang: Lang; post: Piece; pick: string; para: number }
+const { lang, post, pick, para } = Astro.props;
+const FIG = /<figure[\s\S]*?<\/figure>/g, raw = await Astro.slots.render('default');
+const found = [...raw.matchAll(FIG)].find((f) => f[0].includes(pick))?.[0], p = parse(raw.replace(FIG, '')).querySelectorAll('p')[para - 1];
+if (!found || !p) throw new Error(`Home: ${post.id} has no ${found ? `paragraph ${para}` : pick}. The piece changed; pick again in src/views/Home.astro`);
+p.querySelectorAll('.snref, .sntoggle, .sn').forEach((e) => e.remove()); // its notes and marks stay in the piece
+p.querySelectorAll('[data-pen]').forEach((e) => e.replaceWith(e.innerHTML));
+const text = post.fallback ? 'en' : undefined, fig = drawn(found, lang, text ?? lang), wide = /<(img|video)\b/.test(found);
+---
+<article class="story post" id={`story-${post.id}`} data-s={post.id} aria-labelledby={`t-${post.id}`}>
+  <div class="wrap grid">
+    <h3 class="t-h2 tt" id={`t-${post.id}`} lang={text}><Title text={post.data.title} /></h3>
+    <div class="told">
+      <p class="dek" lang={text}>{post.data.dek}</p>
+      <p lang={text} set:html={p.innerHTML.trim()} />
+      <p class="links"><a class="link" href={loc(`/writing/${post.id}/`, lang)}>{UI[lang].v2.readAll}<span class="sr-only">: {post.data.title}</span>, <span class="t-num">{UI[lang].v2.readMins(readMins(post, lang))}</span></a></p>
+    </div>
+  </div>
+  <div class="wrap grid pbody">{wide ? <div class="lead" lang={text} set:html={noteOver(fig)} /> : <div class="prose" lang={text} set:html={fig} />}</div>
+</article>
