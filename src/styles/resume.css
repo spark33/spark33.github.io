@@ -26,7 +26,7 @@
 html{background:var(--ground);color:var(--ink);-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:var(--spec);color:var(--spec-on)}
-:focus-visible{outline:2px solid var(--spec);outline-offset:3px;border-radius:var(--r-control)}
+:focus-visible{outline:3px solid var(--spec);outline-offset:3px;border-radius:var(--r-control)}
 
 main.cv{max-width:var(--maxw);margin:0 auto;padding:var(--s8) var(--m) var(--s9)}
 .cv-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
