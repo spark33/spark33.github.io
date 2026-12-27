@@ -86,11 +86,11 @@ export default async () => {
   for (const mobile of [false, true]) for (const path of ['/', '/ko/', '/writing/', '/ko/writing/']) for (const reduced of [false, true]) {
     const p = await mk(mobile ? { w: 390, h: 844, mobile, reduced } : { reduced }), tag = `title ${mobile ? 390 : 1440} ${path}${reduced ? ' reduced motion' : ''}`;
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(watch);
-    const a = (await p.$$('.rows > li a'))[2], t = await a.$eval('.tt', (e) => e.textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
+    const home = !/writing/.test(path), a = (await p.$$(home ? '.story .links a' : '.rows > li a'))[2], t = await a.evaluate((e) => e.closest('[data-s]').querySelector('.tt').textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
     await a.click(); await sleep(1200); const go = await p.evaluate(() => window.__t.splice(0)), old = await p.evaluate(() => window.__old);
     await p.goBack(); await sleep(1200); const back = await p.evaluate(() => ({ t: window.__t.splice(0), y: window.__y }));
     if (reduced) ok(`${tag}: no title moves`, [...go, ...back.t].every((x) => x.length === 0), JSON.stringify([go, back]));
-    else { ok(`${tag}: only the clicked row's title travels to the piece's h1, as one title and not two crossing`, JSON.stringify(go) === JSON.stringify([['tt:' + t], ['ptitle:' + t]]) && old === 'none', JSON.stringify([go, old]));
+    else { ok(`${tag}: only the clicked piece's title travels to the piece's h1, as one title and not two crossing`, JSON.stringify(go) === JSON.stringify([['tt:' + t], ['ptitle:' + t]]) && old === 'none', JSON.stringify([go, old]));
       ok(`${tag}: and back to its row, where you left it`, JSON.stringify(back.t) === JSON.stringify([['ptitle:' + t], ['tt:' + t]]) && back.y > 0 && back.y < 900, JSON.stringify(back));
       await p.evaluate(() => document.querySelector('.snav .links a[href$="/about/"]').click()); await sleep(1000);
       ok(`${tag}: no title moves on the way to another page`, JSON.stringify(await p.evaluate(() => window.__t)) === '[[],[]]'); }
@@ -101,12 +101,12 @@ export default async () => {
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h, mobile }), tag = `${w} ${L || 'en'}`;
     await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(300);
-    const wr = await p.evaluate(`(${lines})('.cv .what, .rows .tt, #about .dek')`);
+    const wr = await p.evaluate(`(${lines})('.cv .what, .story .tt, .strip span')`);
     ok(`lines ${tag}: no last line under a quarter of the longest in the places, the titles and the About lead`, wr.length >= 9 && wr.every((x) => x.n === 1 || x.last >= .25), JSON.stringify(wr.filter((x) => x.n > 1)));
     ok(`lines ${tag}: years and hyphenated words stay in one piece`, await p.evaluate(() => { const l = [...document.querySelectorAll('main .nowrap')]; return l.length >= 4 && l.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().right <= innerWidth); }));
-    const tx = await p.evaluate(() => ({ n: (document.querySelector('main').innerText.match(/750,000|75만/g) || []).length, dek: !!document.querySelector('#work .sec-head .dek'), cap: [...document.querySelectorAll('.page-head .screen > .links a')].map((a) => a.getAttribute('href')) }));
-    ok(`repeats ${tag}: 750,000 isn't said on the home, and Work has no line under its heading`, tx.n === 0 && !tx.dek, JSON.stringify(tx));
-    ok(`home ${tag}: the line under the picture links to the case study first, then the product`, tx.cap.length === 2 && tx.cap[0] === L + '/work/baze/' && /baze\.co/.test(tx.cap[1]), tx.cap.join());
+    const tx = await p.evaluate(() => ({ n: (document.querySelector('main').innerText.match(/750,000|75만/g) || []).length, cap: [...document.querySelectorAll('.under-strip a')].map((a) => a.getAttribute('href')) }));
+    ok(`repeats ${tag}: 750,000 is said once on the home at most`, tx.n <= 1, JSON.stringify(tx));
+    ok(`home ${tag}: the line under the strip links to the case study first, then the product`, tx.cap.length === 2 && tx.cap[0] === L + '/work/baze/' && /baze\.co/.test(tx.cap[1]), tx.cap.join());
     await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
     const ab = await p.evaluate(() => { const o = (id, s) => document.querySelector(`#${id} ${s}`).getBoundingClientRect().top - document.querySelector(`#${id} h2`).getBoundingClientRect().top; return [o('from', '.col-body p'), o('places', '.cv')].map(Math.round); });
     ok(`about ${tag}: the places start level with their heading, like the blocks beside them`, Math.abs(ab[0] - ab[1]) <= 2, ab.join());
@@ -124,7 +124,7 @@ export default async () => {
     const y = W.at(-1)[1], on = W.filter((x) => Math.abs(x[1] - y) < 8).length; return on === 1 && W.length > 1 ? e.textContent.trim().slice(-40) : ''; }).filter(Boolean);
   for (const [w, mobile] of [[360, true], [390, true], [430, true], [600, true], [768, false], [820, false], [1024, false], [1200, false], [1280, false], [1366, false], [1440, false]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h: 900, mobile }), bad = []; let n = 0;
-    for (const [path, sel] of [['/', '.rows .de'], ['/writing/', '.rows .de'], ['/writing/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/writing/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.cv .did, #from p']]) {
+    for (const [path, sel] of [['/', '.story .dek, .story .told > p:not(.links)'], ['/writing/', '.rows .de'], ['/writing/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/writing/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.cv .did, #from p']]) {
       await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       n += await p.evaluate((q) => document.querySelectorAll(q).length, sel); bad.push(...(await p.evaluate(`(${lastWord})(${JSON.stringify(sel)})`)).map((x) => path + ' ' + x)); }
     ok(`line ends ${w} ${L || '/en'}: nothing ends on a line of one word`, n >= 25 && !bad.length, bad.join(' | ') || `${n} blocks`);

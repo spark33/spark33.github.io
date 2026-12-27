@@ -12,7 +12,7 @@ export default async () => {
   ok('copy: label comes back after a double click', (await p.$eval(btn, (e) => e.textContent)) === label, await p.$eval(btn, (e) => e.textContent));
   // v2 has no hover cards: pointing at a link or the Email button shows nothing extra and moves nothing
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  for (const sel of ['.snav .action', '.snav .links a', '#work a.link', '.site-foot .mail']) {
+  for (const sel of ['.snav .action', '.snav .links a', '.under-strip a.link', '.site-foot .mail']) {
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(150);
     const r0 = await p.$eval(sel, (e) => JSON.stringify(e.getBoundingClientRect()));
     await p.hover(sel); await sleep(500);
@@ -42,7 +42,8 @@ export default async () => {
       document.body.innerHTML = '<iframe style="border:0;height:900px"></iframe>'; const f = document.querySelector('iframe'); await new Promise((q) => { f.onload = q; f.src = path + '?still=1'; });
       const W = f.contentWindow, d = f.contentDocument; await d.fonts.ready; await new Promise((q) => setTimeout(q, 400)); const b = d.querySelector('.mail button, .site-foot .copy'), bad = [], words = {}; let no = false, wraps = 0;
       Object.defineProperty(W.navigator, 'clipboard', { configurable: true, value: { writeText: () => (no ? Promise.reject(new Error('no')) : Promise.resolve()) } });
-      const all = () => { const o = []; for (let w = 320; w <= 540; w++) { f.style.width = w + 'px'; const q = b.getBoundingClientRect(); o.push([q.left, q.top + W.scrollY, q.width, q.height, d.documentElement.scrollHeight, b.scrollWidth > b.clientWidth].map((x) => Math.round(+x * 10) / 10).join()); } return o; };
+      // from the footer's top: on the home a drawing above it saves room for its taller state, a frame after the width changes
+      const foot = d.querySelector('.site-foot'); const all = () => { const o = []; for (let w = 320; w <= 540; w++) { f.style.width = w + 'px'; const q = b.getBoundingClientRect(), y = foot ? foot.getBoundingClientRect().top : -W.scrollY; o.push([q.left, q.top - y, q.width, q.height, foot ? foot.offsetHeight : d.documentElement.scrollHeight, b.scrollWidth > b.clientWidth].map((x) => Math.round(+x * 10) / 10).join()); } return o; };
       const say = async (n) => { no = n; b.click(); await new Promise((q) => setTimeout(q, 30)); return b.textContent; };
       const was = all(); wraps = new Set(was.map((x) => x.split(',')[0])).size;
       for (const n of [false, true]) { words[await say(n)] = 1; const now = all(); if (b.textContent !== Object.keys(words).at(-1)) bad.push('the word went back before the measuring ended'); now.forEach((x, i) => { if (x !== was[i]) bad.push([320 + i, n ? 'refused' : 'copied', was[i], '->', x].join(' ')); }); }
@@ -59,9 +60,9 @@ export default async () => {
   ok('keyboard: the skip link comes first', /^A\.skip/.test(seen[0]), seen[0]);
   ok('keyboard: every stop shows a focus ring', seen.every((s) => s.endsWith('ring') && !s.endsWith('NORING')), seen.join(' > '));
   ok('keyboard: the picture that opens at full size is a stop', seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
-  // Enter on a writing row opens the piece
-  await p.evaluate(() => document.querySelector('#writing .rows a').focus()); await sleep(200);
+  // Enter on the link of a story opens the piece
+  await p.evaluate(() => document.querySelector('#writing .story .links a').focus()); await sleep(200);
   await p.keyboard.press('Enter'); await sleep(1000);
-  ok('keyboard: Enter on a row opens the piece', /\/writing\/[a-z-]+\/$/.test(p.url()), p.url());
+  ok('keyboard: Enter on the link of a story opens the piece', /\/writing\/[a-z-]+\/$/.test(p.url()), p.url());
   await p.close();
 };

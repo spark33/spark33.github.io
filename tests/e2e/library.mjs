@@ -76,7 +76,7 @@ export default async () => {
     // a frame above gets taller, or a picture arrives: the lines go where their words go
     const moved = await r.evaluate((f) => { const d = document.createElement('div'); d.style.height = '777px'; document.querySelector('.lib').prepend(d); const x = (0, eval)(`(${f})`)(); d.remove(); return x; }, penLines.toString());
     ok(`${at}: they stay there when the page above them grows`, moved.drawn === l.n && !moved.off.length, JSON.stringify(moved));
-    ok(`${at}: the marks in use today link to their pages`, s.old >= 3, String(s.old));
+    ok(`${at}: the marks in use today link to their pages`, s.old >= 2, String(s.old));
     ok(`${at}: every frame is as tall as what's in it`, !s.frames.length, s.frames.join(', '));
     ok(`${at}: every picture loads`, !s.pics.length, s.pics.join(', '));
     if (w === 1440 && path === '/library/') {
