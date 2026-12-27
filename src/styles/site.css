@@ -444,6 +444,28 @@ header.wrap{ position:relative; z-index:2; }
 }
 @media (min-width:40.01em){ :lang(ko) .prose .rules li{ grid-template-columns:5em minmax(0, 1fr) minmax(0, 1fr); } }   /* "10월 16일" is wider than "Oct 16" */
 
+/* the-sheet: messages from different places, and the one task they turn out to be. Drawn, with made-up messages */
+.prose figure.match{ font-size:var(--fs-small); line-height:var(--lh-small); }
+.prose .match ul{ display:grid; gap:var(--s3); margin:0; padding:0; }
+.prose .match li{ margin:0; padding:var(--s3) var(--s4); border-radius:var(--r-figure); background:var(--card); }
+.prose .match li::before{ content:none; }
+.prose .match b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
+.prose .match li b{ color:var(--muted); font-weight:var(--sans-w); }
+.prose .match > div{ position:relative; margin-top:var(--s7); padding:var(--s4) var(--s5); border:1.5px solid var(--ink); border-radius:var(--r-figure); }
+.prose .match > div::before{ content:"↓"; position:absolute; left:var(--s5); top:calc(-1 * var(--s7)); font-size:var(--fs-body); line-height:var(--lh-h2); }
+.prose .match > div > b{ font-size:var(--fs-body); }
+.prose .match dl{ display:grid; gap:var(--s2); margin:var(--s3) 0 0; }
+.prose .match dl div{ display:grid; grid-template-columns:6em minmax(0, 1fr); gap:var(--s3); }
+.prose .match :is(dt, dd){ margin:0; padding:0; font-weight:var(--sans-w); }
+.prose .match dt{ color:var(--muted); }
+/* side by side where there's room: the text and its margin on a wide screen */
+@media (min-width:75em){
+  .prose figure.match{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:var(--s9); align-items:center; }
+  .prose .match > div{ margin-top:0; }
+  .prose .match > div::before{ content:"→"; left:calc(-1 * var(--s9)); width:var(--s9); text-align:center; top:50%; translate:0 -50%; }
+  .prose .match figcaption{ grid-column:1 / -1; }
+}
+
 /* data-model: nouns in boxes, verbs on the lines (drawn in src/lib/model.ts). Ink for what a thing is, the pen for what happens
    between two of them, one marker circle. The text scales with the drawing, so the wide one runs only where its names stay at
    13px or more; anything narrower gets the tall one, whose text is close to the page's own */

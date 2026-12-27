@@ -69,6 +69,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'flow', name: 'Statuses', use: 'Steps in a row. A solid box moves by itself.', samples: [{ sel: '.flow' }], phone: 460 },
       { id: 'lanes', name: 'Two lanes', use: 'Who does what in a loop.', samples: [{ sel: '.lanes' }], phone: 760 },
       { id: 'rules', name: 'What I typed, what it became', use: 'A message, and the rule that came out of it.', samples: [{ sel: '.rules' }], phone: 720 },
+      { id: 'match', name: 'Many messages, one task', use: 'Requests in different words, and the one thing they ask for. The messages are made up, and the caption says so.', samples: [{ sel: '.match' }], phone: 640 },
       { id: 'diamond', name: 'Double diamond', use: 'Where a team opens up and where it closes.', samples: [{ sel: '.dd' }], phone: 340 },
       { id: 'heights', name: 'Screen heights', use: 'How much of a screen something takes, to scale.', samples: [{ sel: '.pxs' }], phone: 400 },
       { id: 'kept', name: 'Kept and reworked', use: 'Two short lists side by side.', samples: [{ sel: '.kept' }], phone: 480 },
