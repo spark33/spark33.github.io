@@ -19,17 +19,12 @@ assembled from those two files; never edit a token there by hand, change the des
    column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
    From 768 to 1199 section headings, in a piece, on About and in the case study, go above their text, still on column 1: beside it they'd break over up to six lines.
    From 768 to 1023 the glance card has its own row, so a lead takes columns 4-12. The case study's facts, a few words each, go in two columns there.
-4. **The hand** is what makes the site Sean's: a page someone has gone over with a pen. "Leverage strikethroughs, underlines, circling,
-   highlighting, etc that really makes it feel like human annotations" (Sean, 2026-12-27). Every mark does one of three jobs: it edits (a word
-   struck and another written in after it), it stresses (an underline, a circle, the highlighter), or it points (a note and its arrow). A mark with
-   none of those is decoration, so it goes. There's no count per screen; when two marks compete, the weaker one goes. Two drawings on one page don't repeat each other.
-   The strokes are `hand.ts`'s: uneven, never a CSS border or a straight line. A circle is pink, the highlighter yellow, and the pen blue: notes, arrows, underlines, the
-   word written in, and a strike through ink type (a strike through a pen note is ink). They draw once, in the order a person would make them, the first time they're on screen; reduced
-   motion, `?still=1` and a page without its script show them drawn. A mark keeps to its words at any width and text size.
-   A sentence reads clean without its marks: struck words are `aria-hidden` and set in CSS from a data attribute, so they're not in the page's text, its title or what's copied.
-   Notes are 2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
-   at, or above it on phones and on a piece's lead picture. A note says what the page already says, or Sean's aside; it isn't about the site itself, except on the
-   holding page, where the site is the subject ("this part works", to the email).
+   The holding page has nothing in its margin, so all its text is on column 1 (2026-12-27: the step in to column 4 looked like a mistake).
+4. **The hand:** a mark or note shows a decision, a change, a rejected option or Sean's aside, and repeats what the page already
+   says. Never decoration, never a note about the site itself. Each mark edits, stresses or points, and there's no count per screen (2026-12-27). Notes are
+   2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
+   at, or above the picture on phones and on a piece's lead picture. Marks draw once, the first time they're on screen; `?still=1` and reduced
+   motion show them drawn.
 5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
    other language is the same page under /ko/ (or without it), and switching keeps your place. Beside the footer's address a quiet Copy button copies it, for anyone whose mail isn't set up
    on that machine; when the browser won't copy, it selects the address and says that (2026-12-27). A jump down a page is a jump: nothing scrolls by itself.

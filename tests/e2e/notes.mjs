@@ -46,29 +46,34 @@ export default async () => {
   await holding();
 };
 
-// The holding page's pen (2026-12-27): a word of the heading corrected, the address circled, and a note beside it whose arrow stops at the circle
+// The holding page's two marks (2026-12-27): a scribble under "isn't", and an arrow from "email me" to the address. Everything is on one left edge
 async function holding() {
-  const see = () => { const q = (s) => document.querySelector(s), R = (s) => { const r = q(s).getBoundingClientRect(); return r.width ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null; };
-    const over = (a, b) => !!a && !!b && a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b, rg = document.createRange(), lines = (s) => { rg.selectNodeContents(q(s)); return [...rg.getClientRects()].map((r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom })); };
-    const a = R('.mail a'), ring = R('.ring'), words = R('.note span'), arrow = R('.to') || R('.down'), was = R('.struck'), strike = R('.struck svg'), p = lines('main > p:not(.note)'), copy = R('.mail button');
-    return { side: !!R('.to'), level: Math.abs((words.t + words.b) / 2 - (a.t + a.b) / 2), left: words.l - R('h1').l, arrow, ring, wide: document.documentElement.scrollWidth - innerWidth, tall: document.documentElement.scrollHeight - innerHeight,
-      around: ring.l < a.l && ring.r > a.r && ring.l >= 0 && ring.r <= innerWidth, through: strike.l <= was.l && strike.r >= was.r && strike.t > was.t && strike.b < was.b,
-      hits: [[words, ring], [words, a], [arrow, ring], [ring, copy], ...p.flatMap((l) => [[words, l], [arrow, l], [ring, l]])].filter(([x, y]) => over(x, y)).length }; };
-  for (const [w, h, size] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1440, 900], [1920, 1080], [320, 640, 125], [390, 844, 125], [1440, 900, 125]]) {
+  const see = () => { const q = (s) => document.querySelector(s), box = (r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }), R = (e) => box(e.getBoundingClientRect()), over = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+    // the letters, not their line boxes: from the top of an l to the bottom of a y
+    const words = (e, not) => { const o = [], w = document.createTreeWalker(e, 4), g = document.createRange(); while (w.nextNode()) { const n = w.currentNode; if (!n.data.trim() || not?.contains(n)) continue; const f = parseFloat(getComputedStyle(n.parentElement).fontSize); g.selectNodeContents(n); for (const r of g.getClientRects()) { const m = (r.top + r.bottom) / 2; if (r.width > 1) o.push({ l: r.left, r: r.right, t: m - .38 * f, b: m + .55 * f }); } } return o; };
+    const pens = [...document.querySelectorAll('.pen path')], no = q('h1 [data-pen]'), ask = q('.ask'), mail = q('#mail'), em = parseFloat(getComputedStyle(no).fontSize);
+    if (pens.length !== 3) return { pens: pens.length };
+    const [scribble, bow, head] = pens.map(R), arrow = { l: Math.min(bow.l, head.l), t: Math.min(bow.t, head.t), r: Math.max(bow.r, head.r), b: Math.max(bow.b, head.b) }, n = R(no), a = R(mail), from = R(ask), text = words(mail)[0];
+    const next = words(q('h1'), no).filter((r) => r.t > n.b - .3 * em); // the heading's lines under the scribble
+    return { pens: 3, edges: [...new Set([q('.name'), q('h1'), q('main p'), mail, q('.meta')].map((e) => Math.round(R(e).l)))].length, wide: document.documentElement.scrollWidth - innerWidth, tall: document.documentElement.scrollHeight - innerHeight,
+      under: scribble.t > n.t + .5 * (n.b - n.t) && scribble.b < n.b + .4 * em && scribble.l > n.l - .4 * em && scribble.r < n.r + .4 * em && scribble.r - scribble.l > .7 * (n.r - n.l), gap: text.t - head.b, starts: arrow.t - from.b, lands: head.l > a.l && head.r < a.r,
+      hits: [...words(q('main p'), ask), ...words(q('.mail'))].filter((r) => over(r, arrow)).length + next.filter((r) => over(r, scribble)).length }; };
+  for (const [w, h, size] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1440, 900], [1920, 1080], [320, 640, 125], [390, 844, 125], [820, 1180, 125], [1440, 900, 125]]) {
     const p = await mk({ w, h, mobile: w < 768, reduced: true }); await p.goto(B + '/under-construction/', { waitUntil: 'networkidle0' });
-    if (size) await p.evaluate((z) => { document.documentElement.style.fontSize = z + '%'; }, size); await p.evaluate(() => document.fonts.ready);
-    const s = await p.evaluate(see), gap = s.side ? s.ring.l - s.arrow.r : s.ring.t - s.arrow.b;
-    ok(`notes /under-construction/ ${w}${size ? ` at ${size}% text` : ''}: the pen note is by the address, its arrow stops at the circle, and no mark is on other words`, s.side === w >= 768 && (!s.side || (s.level < 4 && Math.abs(s.left) < 1)) && gap >= 0 && gap < 24 && s.around && s.through && !s.hits && s.wide <= 0 && (size || s.tall <= 0), JSON.stringify({ ...s, gap }));
+    if (size) await p.evaluate((z) => { document.documentElement.style.fontSize = z + '%'; }, size); await p.evaluate(() => document.fonts.ready); await sleep(150);
+    const s = await p.evaluate(see);
+    ok(`notes /under-construction/ ${w}${size ? ` at ${size}% text` : ''}: one left edge, the scribble is under "isn't", the arrow goes from "email me" to the address, and no mark is on other words`, s.pens === 3 && s.edges === 1 && s.under && s.lands && s.gap > 0 && s.gap < 32 && s.starts > -4 && s.starts < 32 && !s.hits && s.wide <= 0 && (size || s.tall <= 0), JSON.stringify(s));
     await p.close();
   }
-  // the marks need no script and no motion, and the sentence is the corrected one wherever it's read
-  const still = await mk({ reduced: true }), bare = await mk(); await bare.setJavaScriptEnabled(false);
-  for (const [p, how] of [[still, 'reduced motion'], [bare, 'no script']]) {
-    await p.goto(B + '/under-construction/', { waitUntil: 'networkidle0' }); await sleep(how === 'no script' ? 2400 : 0);
-    const r = await p.evaluate(() => ['.struck svg', '.written', '.ring', '.to'].map((s) => { const e = document.querySelector(s), c = getComputedStyle(e); return e.getBoundingClientRect().width > 20 && !/100%/.test(c.clipPath) && (c.getPropertyValue('--turn') || '360deg') === '360deg' && e.getAnimations().every((a) => a.playState === 'finished'); }));
-    ok(`notes /under-construction/: with ${how} every mark is there, finished`, r.every(Boolean), r.join());
-  }
-  const t = await still.evaluate(() => [document.querySelector('h1').textContent, document.title, document.querySelector('meta[name=description]').content]), ax = JSON.stringify(await still.accessibility.snapshot());
-  ok('notes /under-construction/: the struck word is in no text a search or a screen reader gets', t[0] === 'Hi, I’m Sean. My new site is not ready yet.' && !/almost/.test(t.join() + ax) && /is not ready yet/.test(ax.replace(/"\},\{"role":"StaticText","name":"/g, '')), t[0] + ' ' + ax.slice(0, 400));
-  await still.close(); await bare.close();
+  // drawn once by the pen, there at once with reduced motion, and the plain version without script and on paper
+  const paths = (p) => p.evaluate(() => [...document.querySelectorAll('.pen path')].map((x) => x.getAttribute('d') || '')), plain = (p) => p.evaluate(() => ({ line: getComputedStyle(document.querySelector('h1 [data-pen]')).textDecorationLine, pens: [...document.querySelectorAll('.pen')].filter((x) => x.getBoundingClientRect().width).length, gap: getComputedStyle(document.querySelector('.mail')).marginTop }));
+  const still = await mk({ reduced: true }), moves = await mk(), bare = await mk(); await bare.setJavaScriptEnabled(false);
+  for (const p of [still, moves, bare]) await p.goto(B + '/under-construction/', { waitUntil: 'networkidle0' });
+  await moves.bringToFront(); await sleep(2600); const one = await paths(still), two = await paths(moves);
+  ok('notes /under-construction/: the pen ends on the drawing reduced motion shows from the start', one.length === 3 && one.every((d) => d.length > 200) && one.join() === two.join(), one.map((d) => d.length) + ' ' + two.map((d) => d.length));
+  const off = await plain(bare); await still.emulateMediaType('print'); const paper = await plain(still); await still.emulateMediaType(null);
+  ok('notes /under-construction/: without script and on paper the word is underlined and no arrow is left over', [off, paper].every((r) => r.line === 'underline' && r.pens === 0 && r.gap === '24px'), JSON.stringify([off, paper]));
+  const text = await still.evaluate(() => { const s = getSelection(); s.selectAllChildren(document.querySelector('main')); const t = s.toString(); s.removeAllRanges(); return [document.querySelector('h1').textContent, t]; }), ax = JSON.stringify(await still.accessibility.snapshot({ interestingOnly: false }));
+  ok('notes /under-construction/: the marks are in nothing that is copied, searched or read aloud', text[0] === 'Hi, I’m Sean. My new site isn’t ready yet.' && text[1].includes('email me.') && !/"role":"(image|img|graphics[^"]*|SvgRoot)"/i.test(ax.slice(ax.indexOf('ready yet'))), text.join(' | '));
+  for (const p of [still, moves, bare]) await p.close();
 }
