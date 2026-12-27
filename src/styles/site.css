@@ -166,7 +166,7 @@ header.wrap{ position:relative; z-index:2; }
 .sketches rect{ fill:var(--ground); stroke:var(--control); }
 .sketches rect.ink{ fill:var(--ink); stroke:none; }
 .sketches rect.line{ fill:var(--line); stroke:none; }
-.sketches rect.tint{ fill:var(--card); stroke:none; }
+.sketches rect.pale{ fill:var(--card); stroke:none; }
 .sketches p{ margin-top:var(--s3); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); text-wrap:pretty; }
 .sketches b{ display:block; font-weight:var(--sans-w-strong); color:var(--ink); }
 @media (max-width:47.99em){ .sketches ol{ grid-template-columns:minmax(0, 1fr); gap:var(--s5); } .sketches li{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--gutter); align-items:center; } .sketches p{ margin-top:0; } }
