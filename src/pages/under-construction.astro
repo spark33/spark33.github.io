@@ -1,13 +1,13 @@
 ---
 // Holding page shown at the root for now, and the one page a visitor without the key sees. It stands alone (no nav),
 // in the site's own look: white, ink, Host Grotesk from this site, the title on column 1, the text on column 4,
-// tonight's moon beside the name as in the nav. The values are v2.css's tokens. It says what the home page says, in the same words,
-// and how to write to me; its one script is the email's Copy button, which isn't there without it.
+// tonight's moon beside the name as in the nav. The values are v2.css's tokens. It says who I am in the home page's words,
+// that the site isn't ready, and how to write to me; its one script is the email's Copy button, which isn't there without it.
 import Analytics from '../components/Analytics.astro';
 // While the site is gated this is the one page search engines can see, so it carries the
 // person entity (JSON-LD) and canonicals to itself. After launch it steps aside (noindex).
 import { UNDER_CONSTRUCTION, PERSON, EMAIL } from '../data/site';
-import { UI, CLIENT } from '../i18n';
+import { UI, CLIENT, ROLE } from '../i18n';
 import { holdingLd, OG_IMAGE } from '../lib/seo';
 import { phaseNow, moonPath } from '../lib/moon';
 const moonD = moonPath(Math.min(Math.max(phaseNow(), .001), .999), 7.25, 9);
@@ -81,9 +81,9 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
   <body>
     <header class="name"><svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" /><path d={moonD} /></svg>Sean Park</header>
     <main>
-      <h1>{v.claim}</h1>
+      <h1>Hi, I’m Sean. My new site isn’t ready yet.</h1>
       <div>
-        <p>{v.lead} The new site is under construction.</p>
+        <p>{ROLE} If you’d like to see my work before then, email me.</p>
         <div class="mail"><a href={`mailto:${EMAIL}`}>{user}<wbr />@{host}</a><button type="button" aria-label={v.copy[1]} hidden>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
       </div>
     </main>

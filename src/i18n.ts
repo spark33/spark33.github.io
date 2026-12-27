@@ -21,6 +21,9 @@ const PART = {
   ko: 'UX와 제품 방향, 아키텍처의 많은 부분을 맡고, 핵심 프론트엔드 기능은 지금도 직접 만들어요.',
 };
 
+// The first thing the site says, on the home page and on the holding page, kept once
+export const ROLE = 'I lead product and frontend for Baze, one account for 80+ AI models.';
+
 export const UI = {
   en: {
     locale: 'en-US', ogLocale: 'en_US', name: 'Sean Park',
@@ -32,7 +35,7 @@ export const UI = {
     switchTo: 'Read in English', // feedforward on the EN link (shown on Korean pages)
     built: (d: string) => `Built by hand in Seoul. Last updated ${d}.`,
     // home
-    hi: '{greet} I lead product for {baze} at {ml} in Seoul, and I build a lot of its frontend myself. Baze puts 80+ AI models in one account.',
+    hi: '{greet} I lead product and frontend for {baze}, one account for 80+ AI models. We make it at {ml} in Seoul.',
     // the Seoul clock sits in the meta column beside the hello (phones: under the intro)
     clock: '{now} in Seoul',
     // Greeting POC: the first sentence follows where the visit came from (Base.astro). {name} is from ?for=.
@@ -91,10 +94,10 @@ export const UI = {
     v2: {
       skip: 'Skip to the content', nav: 'Main', work: 'Work', writing: 'Writing', about: 'About', email: 'Email', otherLang: '한국어',
       foot: 'Tell me what you’re building. I read everything.', tonight: 'Tonight’s moon: ', copy: ['Copy', 'Copy the email address'], built: 'Built by hand in Seoul.',
-      homeTitle: 'Sean Park · I lead product for Baze',
-      homeDesc: 'Hi, I’m Sean. I lead product for Baze at Mindlogic in Seoul, and I build a lot of its frontend myself. Baze puts 80+ AI models in one account.',
-      claim: 'Hi, I’m Sean. I lead product for Baze, and I build a lot of its frontend myself.',
-      lead: 'Baze puts 80+ AI models in one account. I’ve led it at Mindlogic in Seoul since January 2025, and 750,000 people have used it.',
+      homeTitle: 'Sean Park · I lead product and frontend for Baze',
+      homeDesc: `Hi, I’m Sean. ${ROLE} We make it at Mindlogic in Seoul, and 750,000 people have used it.`,
+      claim: `Hi, I’m Sean. ${ROLE}`,
+      lead: 'We make it at Mindlogic in Seoul, and 750,000 people have used it. Teammates say I make the meetings more fun.',
       swap: { show: 'Show in English', hide: 'Show the original', note: 'Words translated.' },
       openFull: 'Open at full size: ', play: 'Play the video: ', wasNamed: 'FactChat', asksNote: 'four asks become one',
       picker: {
@@ -128,7 +131,7 @@ export const UI = {
     toTop: '맨 위로', theme: '테마 바꾸기', langNav: '언어', toc: '목차',
     switchTo: '한국어로 보기', // feedforward on the 한 link (shown on English pages)
     built: (d: string) => `서울에서 손수 만들었어요. 마지막 수정 ${d}.`,
-    hi: '{greet} 서울\u00a0{ml}에서 {baze} 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요. 베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요.',
+    hi: '{greet} 계정 하나로 AI 모델 80여 개를 쓰는 {baze}에서 프로덕트와 프론트엔드를 이끌고 있어요. 서울\u00a0{ml}에서 만들고 있어요.',
     clock: '서울 {now}',
     greet: { default: '안녕하세요, 박상현이에요.', for: '{name} 팀 여러분, 안녕하세요. 박상현이에요.', linkedin: '안녕하세요, LinkedIn 보고 오셨군요. 박상현이에요.',
       hiring: '이력서만 보지 않고 여기까지 와 주셔서 고마워요. 박상현이에요.', github: '안녕하세요, GitHub 보고 오셨군요. 박상현이에요.' },
@@ -176,10 +179,10 @@ export const UI = {
     v2: {
       skip: '본문으로 건너뛰기', nav: '주 메뉴', work: '작업', writing: '글', about: '소개', email: '이메일', otherLang: 'English',
       foot: '무엇을 만들고 계신지 들려주세요. 메일은 전부 읽어요.', tonight: '오늘 밤 달: ', copy: ['복사', '메일 주소 복사'], built: '서울에서 손수 만들었어요.',
-      homeTitle: '박상현 · 베이즈 프로덕트 리드',
-      homeDesc: '안녕하세요, 박상현이에요. 서울 마인드로직에서 베이즈 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요. 베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요.',
-      claim: '안녕하세요, 박상현이에요. 베이즈 프로덕트 리드를 맡고 있고, 프론트엔드도 직접 많이 만들어요.',
-      lead: '베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요. 2025년 1월부터 서울 마인드로직에서 이끌고 있고, 지금까지 75만 명이 썼어요.',
+      homeTitle: '박상현 · 베이즈 프로덕트·프론트엔드 리드',
+      homeDesc: '안녕하세요, 박상현이에요. 계정 하나로 AI 모델 80여 개를 쓰는 베이즈에서 프로덕트와 프론트엔드를 이끌고 있어요. 서울 마인드로직에서 만들고 있고 지금까지 75만 명이 썼어요.',
+      claim: '안녕하세요, 박상현이에요. 계정 하나로 AI 모델 80여 개를 쓰는 베이즈에서 프로덕트와 프론트엔드를 이끌고 있어요.',
+      lead: '서울 마인드로직에서 만들고 있고 지금까지 75만 명이 썼어요. 동료들은 제가 있으면 회의가 더 즐거워진다고 해요.',
       swap: { show: '영어로 보기', hide: '원본 보기', note: '글자만 번역했다.' },
       openFull: '원본 크기로 보기: ', play: '영상 재생: ', wasNamed: '팩트챗', asksNote: '요청 네 번이 한 번으로',
       picker: {
