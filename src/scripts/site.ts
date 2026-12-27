@@ -1,8 +1,8 @@
 // Site-wide behaviour (site v2, 2026-12-21): page swaps (Astro's ClientRouter), tonight's moon in the nav and the
 // footer, copy buttons, and the other-language link that keeps your place. The hand marks, the picture viewer and the whiteboard
 // live in hand.ts.
-export const T = { press: 150, move: 280, reveal: 420 };
-export const EASE = 'cubic-bezier(.23,1,.32,1)';
+export const T = { press: 180, move: 280, reveal: 420 };
+export const EASE = 'cubic-bezier(.22,1,.36,1)'; // --ease-out in v2.css
 export const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 import { client, counterpart, langOf, loc } from '../i18n';
 import { phaseNow, moonPath, phaseIndex } from '../lib/moon';
@@ -17,12 +17,11 @@ let loaded = false;
 export const onLeave = (f: () => void) => { leaving.push(f); };
 // a script first loaded by a later page can arrive after that page's astro:page-load, so it also runs right away
 export const everyPage = (f: () => void) => { document.addEventListener('astro:page-load', f); if (loaded) f(); };
-document.addEventListener('astro:page-load', () => { loaded = true; document.documentElement.style.scrollBehavior = ''; });
+document.addEventListener('astro:page-load', () => { loaded = true; });
 document.addEventListener('astro:before-swap', (e) => {
   leaving.splice(0).forEach((f) => f()); loaded = false;
   const h = e.newDocument.documentElement;
   if (document.documentElement.classList.contains('still')) h.classList.add('still');
-  h.style.scrollBehavior = 'auto'; // jump to the new page's top (or #hash) instead of smooth-scrolling there
 });
 
 // ── the title you click travels (2026-12-24): from its row, on the home or the writing index, to the top of the piece, and back to its
@@ -51,7 +50,14 @@ export function initSite() {
   document.addEventListener('click', (e) => {
     const c = (e.target as HTMLElement).closest('[data-copy]') as HTMLElement | null; if (!c) return;
     const label = (c.dataset.label ??= c.textContent || ''); // the real label, kept even if clicked again while it says "Copied"
-    const done = (ok: boolean) => { c.dataset.done = ''; c.textContent = ok ? client().copied : client().pressC; clearTimeout(back.get(c)); back.set(c, window.setTimeout(() => { delete c.dataset.done; c.textContent = label; }, 1400)); };
+    // the footer's: the words it copies are beside it, so when the browser says no they're selected for you, and a status line says which
+    const from = c.dataset.copyFrom && c.parentElement!.querySelector(c.dataset.copyFrom), say = from && c.parentElement!.querySelector('[role=status]');
+    const done = (ok: boolean) => {
+      if (from && !ok) getSelection()?.selectAllChildren(from);
+      if (say) say.textContent = ok ? client().mailCopied : client().mailPicked;
+      c.dataset.done = ''; c.textContent = ok ? client().copied : from ? client().picked : client().pressC;
+      clearTimeout(back.get(c)); back.set(c, window.setTimeout(() => { delete c.dataset.done; c.textContent = label; if (say) say.textContent = ''; }, 1400));
+    };
     navigator.clipboard ? navigator.clipboard.writeText(c.dataset.copy!).then(() => done(true), () => done(false)) : done(false);
   });
 
@@ -89,7 +95,7 @@ function initLang() {
     const go = () => {
       const b = $$(BLOCKS)[spot.i];
       const y = b ? scrollY + b.getBoundingClientRect().top - spot.dy : spot.f * (document.documentElement.scrollHeight - innerHeight);
-      document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, Math.max(0, y)); document.documentElement.style.scrollBehavior = '';
+      scrollTo(0, Math.max(0, y));
     };
     if (history.scrollRestoration) history.scrollRestoration = 'manual';
     go(); requestAnimationFrame(go); document.fonts.ready.then(go);

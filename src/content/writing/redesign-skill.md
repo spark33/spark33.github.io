@@ -146,7 +146,7 @@ The agent works on motion and video the same way. For animation it loads Emil Ko
 
 For a demo video, it rebuilds our UI as components instead of recording the screen, so every frame can be edited. You mark a region on a review page and paste back a timestamp, the area and a comment, and each round is one re-render. Camera moves follow written rules, like eased curves and a zoom that changes on a log scale, so a push-in doesn't kink or stutter.
 
-When a release video is finished, a model watches it and answers ship, fix or reshoot. It flags narration that drifts out of sync with the picture, and personal data such as an email address left in a sidebar. A release video costs about $0.05–0.10.
+When a release video is finished, a model watches it and answers ship, fix or reshoot. It flags narration that drifts out of sync with the picture, and personal data such as an email address left in a sidebar. A release video costs about $0.05–0.10.
 
 [Sean: one video or animation you made this way, and what the review caught.]
 

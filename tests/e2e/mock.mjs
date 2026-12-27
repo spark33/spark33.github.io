@@ -9,6 +9,9 @@ export default async () => {
   await p.click('.mock .mbtn'); await sleep(200);
   ok('mock: model menu opens by hand', await p.evaluate(() => !document.querySelector('.mmenu').hidden));
   await p.evaluate(() => document.querySelectorAll('.mmenu button')[2].click()); await sleep(200);
+  await p.click('.mock .mbtn'); await sleep(200);
+  const mark = await p.evaluate(() => [...document.querySelectorAll('.mmenu button')].map((b) => [getComputedStyle(b).fontWeight, getComputedStyle(b, '::after').content !== 'none' && getComputedStyle(b, '::after').borderBottomWidth !== '0px'].join()));
+  ok('mock: the picked model is bold and checked in the menu, the others neither', mark[2] === '600,true' && mark.filter((x) => x === '600,true').length === 1, mark.join(' ')); await p.keyboard.press('Escape'); await sleep(200);
   const pick = await p.evaluate(() => ({ btn: document.querySelector('.mbtn').textContent, who: document.querySelector('.mock .who').textContent, open: !document.querySelector('.mmenu').hidden }));
   ok('mock: picking a model updates the button + reply and closes', pick.btn.startsWith(pick.who) && !pick.open, JSON.stringify(pick));
   await p.click('.mock .mbtn'); await sleep(200); await p.keyboard.press('Escape'); await sleep(200);
@@ -27,7 +30,7 @@ export default async () => {
     else { await p.focus('.mock .mbtn'); await p.keyboard.press('Enter'); for (let i = 0; i < 3; i++) await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); }
     await sleep(6000); // the demo would have opened the menu and picked three models by now
     const u = await p.evaluate(() => ({ btn: document.querySelector('.mbtn').textContent, want: document.querySelector('.mmenu li:nth-child(4) button').textContent, name: document.querySelector('.mock .mname').textContent, shut: document.querySelector('.mmenu').hidden, focus: document.activeElement.className }));
-    ok(`mock: using the menu by ${how} stops the demo, keeps your pick and the focus`, u.btn.startsWith(u.want) && u.name === 'Baze' && u.shut && u.focus === 'mbtn', JSON.stringify(u));
+    ok(`mock: using the menu by ${how} stops the demo, keeps your pick and the focus`, u.btn.startsWith(u.want) && u.name === 'Baze' && u.shut && /^mbtn\b/.test(u.focus), JSON.stringify(u));
     if (how === 'keyboard') ok('mock: the focused model button is still a pill', await p.evaluate(() => document.activeElement.matches(':focus-visible')) && (await shape()) === pill && parseFloat(pill) > 20, `${pill} ${await shape()}`);
   }
   // pressed while the demo has the menu open: it stays open, for you to pick from

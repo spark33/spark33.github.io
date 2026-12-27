@@ -1,14 +1,17 @@
 ---
-// Holding page shown at the root for now, and the one page a visitor without the key sees. It stands alone (no nav, no
-// script), in the site's own look: white, ink, Host Grotesk from this site, the title on column 1, the text on column 4,
-// tonight's moon beside the name as in the nav. The values are v2.css's tokens.
+// Holding page shown at the root for now, and the one page a visitor without the key sees. It stands alone (no nav),
+// in the site's own look: white, ink, Host Grotesk from this site, the title on column 1, the text on column 4,
+// tonight's moon beside the name as in the nav. The values are v2.css's tokens. It says what the home page says, in the same words,
+// and how to write to me; its one script is the email's Copy button, which isn't there without it.
 import Analytics from '../components/Analytics.astro';
 // While the site is gated this is the one page search engines can see, so it carries the
 // person entity (JSON-LD) and canonicals to itself. After launch it steps aside (noindex).
-import { UNDER_CONSTRUCTION, PERSON } from '../data/site';
+import { UNDER_CONSTRUCTION, PERSON, EMAIL } from '../data/site';
+import { UI, CLIENT } from '../i18n';
 import { holdingLd, OG_IMAGE } from '../lib/seo';
 import { phaseNow, moonPath } from '../lib/moon';
 const moonD = moonPath(Math.min(Math.max(phaseNow(), .001), .999), 7.25, 9);
+const v = UI.en.v2, [user, host] = EMAIL.split('@'), said = (({ copied, picked, mailCopied, mailPicked }) => ({ copied, picked, mailCopied, mailPicked }))(CLIENT.en);
 const year = new Date().getFullYear();
 const home = new URL(import.meta.env.BASE_URL, Astro.site).href;
 const self = new URL('/under-construction/', Astro.site).href;
@@ -55,27 +58,46 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
       .moon path { fill: currentColor; }
       main { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-content: start; padding-block: 96px; }
       h1 { grid-column: 1 / -1; font-size: clamp(2.25rem, 3.33vw, 3rem); line-height: 1.12; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
-      main p { grid-column: 4 / -1; max-width: 26em; text-wrap: pretty; }
+      main > div { grid-column: 4 / -1; max-width: 26em; text-wrap: pretty; }
+      .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 24px; }
+      .mail a, .mail button { min-height: 44px; padding: 8px 0; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+      .mail a { overflow-wrap: anywhere; }
+      .mail button { min-width: max(44px, 4.5em); border: 0; background: none; text-align: left; cursor: pointer; }
+      .mail button[hidden] { display: none; }
+      .mail :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      @media (hover: hover) { .mail :is(a, button):hover { text-decoration-thickness: 2px; } }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .meta { padding-block: 32px; font-size: .875rem; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
       @media (max-width: 74.99em) { :root { --m: 48px; } }
       @media (max-width: 47.99em) {
         :root { --m: 20px; }
         body { font-size: 1.0625rem; }
-        main { padding-block: 64px; row-gap: 32px; }
+        main { padding-block: 64px 0; row-gap: 32px; } /* the footer's own padding is the space under it, so a small phone still shows the whole page */
         h1 { font-size: clamp(1.625rem, 8.2vw, 2rem); }
-        main p { grid-column: 1 / -1; }
+        main > div { grid-column: 1 / -1; }
       }
     </style>
   </head>
   <body>
     <header class="name"><svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" /><path d={moonD} /></svg>Sean Park</header>
     <main>
-      <h1>Something is being made here.</h1>
-      <p>
-        Sean Park leads product at Mindlogic in Seoul. The new site is under
-        construction; it will be worth the wait.
-      </p>
+      <h1>{v.claim}</h1>
+      <div>
+        <p>{v.lead} The new site is under construction.</p>
+        <div class="mail"><a href={`mailto:${EMAIL}`}>{user}<wbr />@{host}</a><button type="button" aria-label={v.copy[1]} hidden>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
+      </div>
     </main>
     <footer class="meta">Seoul, {year}</footer>
+    <script is:inline define:vars={{ EMAIL, said }}>
+      // as in the site's footer (src/scripts/site.ts): copies the address, or selects it when the browser won't, and says so
+      const box = document.querySelector('.mail'), [a, b, say] = box.children, label = b.textContent; let t;
+      b.hidden = false;
+      const done = (ok) => {
+        if (!ok) getSelection().selectAllChildren(a);
+        b.textContent = ok ? said.copied : said.picked; say.textContent = ok ? said.mailCopied : said.mailPicked;
+        clearTimeout(t); t = setTimeout(() => { b.textContent = label; say.textContent = ''; }, 1400);
+      };
+      b.addEventListener('click', () => { navigator.clipboard ? navigator.clipboard.writeText(EMAIL).then(() => done(true), () => done(false)) : done(false); });
+    </script>
   </body>
 </html>

@@ -26,5 +26,26 @@
   "words": "acd25c6c6d27e8b3",
   "all": "e738823a76c45c34",
   "phone": "6b20719bf52b44ae"
+ },
+ "modal-before": {
+  "words": "b241fffdc8d300c1",
+  "all": "ef12a2c523e8836c"
+ },
+ "modal-after": {
+  "words": "961c9782ef94c830",
+  "all": "b478123badc9fc58"
+ },
+ "baze-login": {
+  "words": "9ce1dd7948961981",
+  "all": "28641a881a38f192",
+  "small": "47b12bc104c885f1"
+ },
+ "baze-buttons": {
+  "words": "87261e7ec531e3bc",
+  "all": "1581ed748389954a"
+ },
+ "baze-buttons-gray": {
+  "words": "9e881ce825e253bf",
+  "all": "61f0b3d057adf5f9"
  }
 }

@@ -10,7 +10,7 @@ const K = UI.ko, V = K.v2;
     <h1 id="claim">{UI.en.nf}</h1>
     <p><a class="link" href="/">{UI.en.nfBack}</a></p>
   </section>
-  <script is:inline define:vars={{ K: { nf: K.nf, back: K.nfBack, name: K.name, skip: V.skip, work: V.work, writing: V.writing, about: V.about, email: V.email, foot: V.foot, tonight: V.tonight, built: V.built } }}>
+  <script is:inline define:vars={{ K: { nf: K.nf, back: K.nfBack, name: K.name, skip: V.skip, work: V.work, writing: V.writing, about: V.about, email: V.email, foot: V.foot, tonight: V.tonight, copy: V.copy, built: V.built } }}>
     if (/^\/ko(\/|$)/.test(location.pathname)) {
       var $ = function (s) { return document.querySelector(s); }, set = function (el, x) { if (el) el.textContent = x; };
       document.documentElement.lang = 'ko'; document.title = K.nf + ' · ' + K.name;
@@ -24,6 +24,7 @@ const K = UI.ko, V = K.v2;
       // this script sits above the footer in the page, so the footer isn't there yet
       addEventListener('DOMContentLoaded', function () {
         set($('.site-foot h2'), K.foot); set($('.site-foot .built'), K.built);
+        var cp = $('.site-foot .copy'); if (cp) { cp.textContent = K.copy[0]; cp.setAttribute('aria-label', K.copy[1]); }
         var tn = $('.site-foot .tonight'); if (tn && tn.childNodes[1]) tn.childNodes[1].textContent = K.tonight;
       });
     }

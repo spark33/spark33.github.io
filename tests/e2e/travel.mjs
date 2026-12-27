@@ -104,9 +104,9 @@ export default async () => {
     const wr = await p.evaluate(`(${lines})('.wb .ask .t-pen, .cv .what, .rows .tt, #about .dek')`);
     ok(`lines ${tag}: no last line under a quarter of the longest in the asks, the places, the titles and the About lead`, wr.length >= 12 && wr.every((x) => x.n === 1 || x.last >= .25), JSON.stringify(wr.filter((x) => x.n > 1)));
     ok(`lines ${tag}: years and hyphenated words stay in one piece`, await p.evaluate(() => { const l = [...document.querySelectorAll('main .nowrap')]; return l.length >= 4 && l.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().right <= innerWidth); }));
-    const tx = await p.evaluate(() => ({ n: (document.querySelector('main').innerText.match(/750,000|75만/g) || []).length, dek: !!document.querySelector('#work .sec-head .dek'), cap: [...document.querySelectorAll('.page-head figcaption a')].map((a) => a.getAttribute('href')) }));
+    const tx = await p.evaluate(() => ({ n: (document.querySelector('main').innerText.match(/750,000|75만/g) || []).length, dek: !!document.querySelector('#work .sec-head .dek'), cap: [...document.querySelectorAll('.page-head .screen > .links a')].map((a) => a.getAttribute('href')) }));
     ok(`repeats ${tag}: 750,000 is said once on the home, and Work has no line under its heading`, tx.n === 1 && !tx.dek, JSON.stringify(tx));
-    ok(`home ${tag}: the caption links to the case study first, then the product`, tx.cap.length === 2 && tx.cap[0] === L + '/work/baze/' && /baze\.co/.test(tx.cap[1]), tx.cap.join());
+    ok(`home ${tag}: the line under the picture links to the case study first, then the product`, tx.cap.length === 2 && tx.cap[0] === L + '/work/baze/' && /baze\.co/.test(tx.cap[1]), tx.cap.join());
     await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
     const ab = await p.evaluate(() => { const o = (id, s) => document.querySelector(`#${id} ${s}`).getBoundingClientRect().top - document.querySelector(`#${id} h2`).getBoundingClientRect().top; return [o('from', '.col-body p'), o('places', '.cv')].map(Math.round); });
     ok(`about ${tag}: the places start level with their heading, like the blocks beside them`, Math.abs(ab[0] - ab[1]) <= 2, ab.join());

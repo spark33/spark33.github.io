@@ -45,7 +45,7 @@ export default async () => {
     const e1 = await endClip(p); let seen = [];
     for (let k = 0; k < 30 && !seen.length; k++) { await sleep(50); seen = (await p.evaluate(st)).anims; }
     await sleep(500); s = await p.evaluate(st);
-    ok('lab hero: when the clip ends the strip slides one step (280ms, the site curve), the caption and count follow', seen.length === 1 && seen[0][0] === 280 && /cubic-bezier\(0?\.23, ?1, ?0?\.32, ?1\)/.test(seen[0][1]) && s.num === '2 / 5' && s.cap === 1 && s.cur === 1 && s.hidden.join() === 'true,false,true,true,true' && s.tab.slice(0, 5).join() === '-1,0,-1,-1,-1', JSON.stringify({ e1, seen, s }));
+    ok('lab hero: when the clip ends the strip slides one step (280ms, the site curve), the caption and count follow', seen.length === 1 && seen[0][0] === 280 && /cubic-bezier\(0?\.22, ?1, ?0?\.36, ?1\)/.test(seen[0][1]) && s.num === '2 / 5' && s.cap === 1 && s.cur === 1 && s.hidden.join() === 'true,false,true,true,true' && s.tab.slice(0, 5).join() === '-1,0,-1,-1,-1', JSON.stringify({ e1, seen, s }));
     // pointing at it holds it: the clip finishes, the strip waits, and moves on once the pointer leaves
     await sleep(1000); const fb = await (await p.$('.filmstrip .fview')).boundingBox();
     await p.mouse.move(fb.x + 200, fb.y + 200); await sleep(200); const e2 = await endClip(p); await sleep(1500);

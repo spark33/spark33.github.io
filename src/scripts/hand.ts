@@ -261,10 +261,12 @@ export function initHand() {
     if (!b || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     document.querySelectorAll<HTMLAnchorElement>('.swap a').forEach((s) => {
-      const all = [...s.closest('figure')!.querySelectorAll<HTMLAnchorElement>('a.zoom[data-other]')], label = s.textContent!;
+      const all = [...s.closest('figure')!.querySelectorAll<HTMLElement>('[data-other]')], label = s.textContent!;
       for (const z of all) {
-        const other = z.dataset.other!, cut = z.querySelector('source');
-        z.dataset.other = fileOf(z); if (z.hasAttribute('href')) z.setAttribute('href', other); else z.dataset.file = other; z.querySelector('img')!.setAttribute('src', other);
+        const other = z.dataset.other!, now = z instanceof HTMLImageElement ? z.getAttribute('src')! : fileOf(z as HTMLAnchorElement), img = z instanceof HTMLImageElement ? z : z.querySelector('img')!, cut = z.querySelector('source');
+        z.dataset.other = now; if (z !== img) { if (z.hasAttribute('href')) z.setAttribute('href', other); else z.dataset.file = other; }
+        if (img.srcset) img.srcset = img.srcset.replaceAll(now.replace(/\.\w+$/, '-'), other.replace(/\.\w+$/, '-')).replaceAll(now + ' ', other + ' ');
+        img.setAttribute('src', other);
         if (cut) cut.srcset = other.replace(/\.\w+$/, '-phone.webp');
       }
       s.setAttribute('href', all[0].dataset.other!); s.textContent = s.dataset.label!; s.dataset.label = label;

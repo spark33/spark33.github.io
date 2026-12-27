@@ -4,7 +4,10 @@
 // drawn from, so the tests catch a picture that is older than its words. Needs puppeteer-core and Chrome.
 // Only words change: each box is filled with the color already behind it, and the translation is set in the color the Korean had. Nothing is
 // moved, added or unblurred, and words too small to read in the capture itself stay as they are. A box is [x, y, width, height, words, options] in the capture's px; ["tag", …] is a task's small release tag.
-// Options: s size, b weight, a align, clip "top" for a line the capture itself cuts, g the ground when it can't be read off the box. The run fails when words don't fit their box.
+// Options: s size, b weight, a align, clip "top" for a line the capture itself cuts, g the ground when it can't be read off the box, c the words' color when something
+// else in the box is stronger, hl [top, height, r, g, b] a marker line behind the words, as long as they are. pad px cleared around the box too, for the faint noise a JPEG leaves around letters.
+// On a capture: small also writes <file>-en-<small>.webp (data-small),
+// lossless is for one so small that compression would show. The run fails when words don't fit their box.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
@@ -20,7 +23,7 @@ for (const name of names) {
   await page.setContent(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=JetBrains+Mono:wght@700&display=block"><body style="margin:0"><canvas></canvas>`, { waitUntil: 'networkidle0' });
   const res = await page.evaluate(async (src, shot) => {
-    const im = new Image(); im.src = src; await im.decode();
+    const q = shot.lossless ? 1 : .88, im = new Image(); im.src = src; await im.decode();
     const c = document.querySelector('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = im.naturalWidth; c.height = im.naturalHeight; x.drawImage(im, 0, 0);
     const family = { Pretendard: '"Pretendard Variable"', Lexend: 'Lexend' }[shot.font], fails = [];
     await Promise.all([400, 600, 700].flatMap((w) => [family, '"JetBrains Mono"'].map((f) => document.fonts.load(`${w} 14px ${f}`, 'Aa1·→⇧“'))));
@@ -32,11 +35,13 @@ for (const name of names) {
       // the words' own color: the average of the pixels farthest from the ground
       const far = []; for (let i = 0; i < d.length; i += 4) far.push([Math.hypot(d[i] - ground[0], d[i + 1] - ground[1], d[i + 2] - ground[2]), i]);
       far.sort((p, q) => q[0] - p[0]); const best = far.slice(0, Math.max(4, far.length * .003 | 0)), ink = [0, 1, 2].map((j) => Math.round(best.reduce((s, [, i]) => s + d[i + j], 0) / best.length));
-      x.fillStyle = `rgb(${ground})`; x.fillRect(bx, by, w, h);
+      x.fillStyle = `rgb(${ground})`; const p = o.pad || 0; x.fillRect(bx - p, by - p, w + 2 * p, h + 2 * p);
       x.save(); x.beginPath(); x.rect(bx, by, w, h); x.clip();
       const size = o.s || (tag ? 11 : shot.size), align = o.a || (tag ? 'center' : shot.align || 'left'), lines = words.split('\n');
-      x.font = `${o.b || (tag ? 700 : 400)} ${size}px ${tag ? '"JetBrains Mono"' : family}`; x.fillStyle = `rgb(${ink})`; x.textBaseline = 'alphabetic'; x.textAlign = align;
+      x.font = `${o.b || (tag ? 700 : 400)} ${size}px ${tag ? '"JetBrains Mono"' : family}`; x.textBaseline = 'alphabetic'; x.textAlign = align;
       const cap = size * .72, lh = h / lines.length;
+      if (o.hl) { x.fillStyle = `rgb(${o.hl.slice(2)})`; x.fillRect(bx + 2, o.hl[0], x.measureText(words).width, o.hl[1]); }
+      x.fillStyle = `rgb(${o.c || ink})`;
       lines.forEach((t, i) => {
         const tw = x.measureText(t).width; if (tw > w - (align === 'center' ? 2 : 2) + .5 && !/^R30 out$/.test(t)) fails.push(`${t}: ${Math.round(tw)} in ${w}`);
         const y = o.clip === 'top' ? by + h - 2 : by + lh * i + (lh + cap) / 2;
@@ -44,13 +49,15 @@ for (const name of names) {
       });
       x.restore();
     }
-    const out = { all: c.toDataURL('image/webp', .88).split(',')[1], fails };
+    const out = { all: c.toDataURL('image/webp', q).split(',')[1], fails };
     if (shot.phone) { const [px, py, pw, ph] = shot.phone, v = document.createElement('canvas'); v.width = pw; v.height = ph; v.getContext('2d').drawImage(c, -px, -py); out.phone = v.toDataURL('image/webp', .88).split(',')[1]; }
+    if (shot.small) { const v = document.createElement('canvas'), k = shot.small / c.width; v.width = shot.small; v.height = Math.round(c.height * k); const g = v.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, v.width, v.height); out.small = v.toDataURL('image/webp', .88).split(',')[1]; }
     return out;
-  }, `data:image/jpeg;base64,${fs.readFileSync(file).toString('base64')}`, shot);
+  }, `data:image/${/webp$/.test(file) ? 'webp' : 'jpeg'};base64,${fs.readFileSync(file).toString('base64')}`, shot);
   const stem = file.replace(/\.\w+$/, '-en');
   fs.writeFileSync(stem + '.webp', Buffer.from(res.all, 'base64')); if (res.phone) fs.writeFileSync(stem + '-phone.webp', Buffer.from(res.phone, 'base64'));
-  lock[name] = { words: sha(JSON.stringify(shot)), all: sha(Buffer.from(res.all, 'base64')), ...(res.phone && { phone: sha(Buffer.from(res.phone, 'base64')) }) };
+  if (res.small) fs.writeFileSync(`${stem}-${shot.small}.webp`, Buffer.from(res.small, 'base64'));
+  lock[name] = { words: sha(JSON.stringify(shot)), all: sha(Buffer.from(res.all, 'base64')), ...(res.phone && { phone: sha(Buffer.from(res.phone, 'base64')) }), ...(res.small && { small: sha(Buffer.from(res.small, 'base64')) }) };
   if (res.fails.length) { bad += res.fails.length; console.log(name, 'does not fit:', res.fails.join(' | ')); } else console.log(name, 'ok');
   await page.close();
 }

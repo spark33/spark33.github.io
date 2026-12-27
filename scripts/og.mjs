@@ -32,7 +32,7 @@ const all = (md, re, n) => { const m = [...md.matchAll(re)]; if (m.length !== n)
 const ART = {
   home: () => [shot('/work/baze/picker.webp', 1800, 345, 0)],
   baze: () => ['<div class="full" style="background-image:url(/work/baze/decks.webp)"></div>'],
-  'the-sheet': (_, md) => { const m = all(md.match(/<figure class="flow">[\s\S]*?<\/figure>/)[0], /<li( class="gh")?>([^<]+)<small>([^<]+)<\/small><\/li>/g, 6); return [`<div class="flow">${m.map(([, gh, b, s]) => `<div${gh || ''}><b>${b}</b><span>${s}</span></div>`).join('')}</div>`, m.flatMap((x) => [x[2], x[3]])]; },
+  'the-sheet': (_, md) => { const m = all(md.match(/<figure class="flow">[\s\S]*?<\/figure>/)[0], /<li( class="gh")?>([^<]+)<small[^>]*>([^<]+)<\/small><\/li>/g, 6); return [`<div class="flow">${m.map(([, gh, b, s]) => `<div${gh || ''}><b>${b}</b><span>${s}</span></div>`).join('')}</div>`, m.flatMap((x) => [x[2], x[3]])]; },
   palette: (_, md) => { const m = all(md, /<li style="--c:(#[0-9A-F]{6})">/g, 9); return [`<div class="paints">${m.map((x) => `<i style="background:${x[1]}"></i>`).join('')}</div>`, m.map((x) => x[1])]; },
   'data-model': (lang) => [`<div class="model">${models('<figure class="model"></figure>', lang).match(/<svg class="m-wide"[\s\S]*?<\/svg>/)[0].replace(/viewBox="[^"]*"/, 'viewBox="178 168 700 218" preserveAspectRatio="xMidYMid slice"')}</div>`],
   'redesign-skill': (_, md) => { const m = all(md, /--h:(\d+)px"><span>([^<]+)</g, 2); return [`<div class="screens">${m.map((x) => `<div><b style="height:${x[1] * .8}px">${x[2]}</b><i></i></div>`).join('')}</div>`, m.map((x) => x[2])]; },

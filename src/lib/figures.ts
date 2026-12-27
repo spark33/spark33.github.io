@@ -32,7 +32,11 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
   let used = false, zoomed = false, original = '';
   const body = fig.slice(tag.length).replace(/<img\b[^>]*>/g, (img) => {
     const W = +(attr(img, 'width') || 0), H = +(attr(img, 'height') || 0);
-    if (W < MIN) return img;
+    if (W < MIN) { // too small to open, but a Korean one still shows in English first
+      if (!EN.test(img)) return img;
+      const file = attr(img, 'src')!; original ||= file;
+      return img.replace(EN, ` data-other="${file}"`).replace(` src="${file}"`, ` src="${file.replace(/\.\w+$/, '-en.webp')}"`);
+    }
     const always = attr(img, 'data-cut'), cut = always || attr(img, 'data-phone'), box = cut && nums(cut);
     zoomed = true;
     let before = '', after = '', layer = '';
@@ -51,7 +55,7 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
     const pic = box ? `<picture><source media="${always ? 'all' : '(max-width:35em)'}" srcset="${src.replace(/\.\w+$/, '-phone.webp')}" width="${box[2]}" height="${box[3]}" data-crop="${cropAttr(W, H, box)}">${whole}</picture>` : whole;
     return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}"${en ? ` data-other="${file}"` : ''} aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>`;
   }).replace(/(?=<figcaption)/, () => original && `<div class="swap"><span class="sw-note">${swap.note} </span><a class="link" href="${original}" role="button" data-label="${swap.show}" data-astro-reload>${swap.hide}</a></div>\n`);
-  if (!zoomed) return fig;
+  if (!zoomed) return tag + body;
   const clean = tag.replace(/ data-(note|target|target-phone|bend|seed)="[^"]*"/g, '');
   return (/ class="/.test(clean) ? clean.replace(/ class="/, ' class="expand ') : clean.replace('<figure', '<figure class="expand"')) + body;
 });
