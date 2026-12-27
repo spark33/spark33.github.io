@@ -49,7 +49,15 @@ export function libraryNav(lib: HTMLElement) {
     show();
   }, { passive: true, signal });
 
-  for (const how of ['wheel', 'touchmove']) addEventListener(how, () => { held = null; }, { passive: true, signal }); // your own scrolling wins at once
+  // your own scrolling wins at once: the wheel, a finger, a key that scrolls (Space on a button presses it). Over a sample's frame only the frame
+  // hears them, so each one listens too
+  const KEYS = [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
+  const free = (e: Event) => { const k = (e as KeyboardEvent).key, on = e.target as Element; if (!k || (KEYS.includes(k) && !(k === ' ' && on.closest?.('button')) && !all.contains(on))) held = null; };
+  const listen = (w: Window) => { for (const how of ['wheel', 'touchmove', 'keydown']) w.addEventListener(how, free, { passive: true, signal }); };
+  listen(window);
+  lib.querySelectorAll<HTMLIFrameElement>('.lib-frame').forEach((f) => {
+    const on = () => { try { listen(f.contentWindow!); } catch { /* it didn't load, so it's the browser's own error page */ } }; on(); f.addEventListener('load', on, { signal });
+  });
 
   // Back and Forward: to the same part at the same height, however much the page has grown since
   const path = location.pathname, left = new Map<string, { el: HTMLElement; y: number }>(); let going = false;
@@ -78,5 +86,5 @@ export function libraryNav(lib: HTMLElement) {
 
   const el = get(decodeURIComponent(location.hash.slice(1))); show();
   if (el && lib.contains(el)) requestAnimationFrame(() => { if (Math.abs(y(el) - pad()) < 40) hold(el); });
-  onLeave(() => { stopped.abort(); size.disconnect(); });
+  onLeave(() => { held = null; stopped.abort(); size.disconnect(); });
 }
