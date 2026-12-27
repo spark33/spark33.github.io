@@ -947,7 +947,7 @@ header.wrap{ position:relative; z-index:2; }
 .mo-mix .v p{ grid-column:1 / -1; }
 .mo-mix .w{ height:96px; border:1px solid var(--ink); border-radius:var(--r-tiny); background-color:var(--ground); }
 .mo-mix .grid{ background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size:14.28% 20%; }
-.mo-mix .rail{ width:28px; background-color:var(--card); }
+.mo-mix .aside{ width:28px; background-color:var(--card); }
 .mo-mix .time{ background-image:linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)); background-size:40% 10px, 30% 10px, 45% 10px; background-position:10% 20%, 75% 50%, 35% 80%; background-repeat:no-repeat; }
 .mo-mix .C .time, .mo-mix .A .grid{ grid-column:1 / -1; }
 .mo-mix .mo-s .D{ grid-column:1 / -1; grid-template-columns:2fr 1fr; margin-top:var(--s4); }

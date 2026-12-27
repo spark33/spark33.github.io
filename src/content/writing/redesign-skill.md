@@ -115,7 +115,7 @@ The agent drew three versions of the calendar, each modeled on a real product. T
 <figure class="mo mo-mix" data-a="Three variants" data-b="The fourth">
 <div class="mo-s">
 <div class="v A"><div class="w grid"></div><p><b>A</b> Google Calendar</p></div>
-<div class="v B"><div class="w grid"></div><div class="w rail"></div><p><b>B</b> Notion Calendar</p></div>
+<div class="v B"><div class="w grid"></div><div class="w aside"></div><p><b>B</b> Notion Calendar</p></div>
 <div class="v C"><div class="w time"></div><p><b>C</b> Float</p></div>
 <div class="v D"><div class="w grid" data-from=".A .grid"></div><div class="w time" data-from=".C .time"></div><i class="flag"></i><i class="flag f2"></i><i class="flag f3"></i><p><b>D</b> A’s month, C’s timeline as a second view, and a mark on each training that’s missing something</p></div>
 </div>

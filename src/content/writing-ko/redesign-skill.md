@@ -116,7 +116,7 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 <figure class="mo mo-mix" data-a="시안 세 개" data-b="네 번째">
 <div class="mo-s">
 <div class="v A"><div class="w grid"></div><p><b>A</b> 구글 캘린더</p></div>
-<div class="v B"><div class="w grid"></div><div class="w rail"></div><p><b>B</b> 노션 캘린더</p></div>
+<div class="v B"><div class="w grid"></div><div class="w aside"></div><p><b>B</b> 노션 캘린더</p></div>
 <div class="v C"><div class="w time"></div><p><b>C</b> Float</p></div>
 <div class="v D"><div class="w grid" data-from=".A .grid"></div><div class="w time" data-from=".C .time"></div><i class="flag"></i><i class="flag f2"></i><i class="flag f3"></i><p><b>D</b> A의 월간 화면에 C의 타임라인을 두 번째 보기로 넣고, 빠진 게 있는 교육에는 표시를 달았다</p></div>
 </div>
