@@ -81,5 +81,25 @@
     [843,622,56,10,"What are you craving?",{"s":5.2,"b":600}], [1060,628,50,8,"Votes so far",{"s":5.8}], [1068,654,52,9,"Waiting for a vote",{"s":5.8,"b":600}], [849,676,40,7,"Kimchi stew",{"s":5.5}],
     [949,676,40,9,"Pork cutlet",{"s":5.5}], [831,689,38,16,"Idle",{"s":12}], [815,733,220,21,"Team lunch vote",{"s":16,"b":600}], [815,762,120,16,"Not published",{"s":12.5}],
     [1075,762,87,16,"3 days ago",{"s":12,"a":"right"}]
+  ] },
+  "modal-before": { "file": "writing/palette/modal-before.jpg", "font": "Pretendard", "size": 16, "align": "center", "lossless": true, "boxes": [
+    [112,156,144,36,"Buy credits",{"s":27,"b":700}], [66,210,236,46,"Buy more credits and enjoy\nmore AI chats.",{"s":16}]
+  ] },
+  "modal-after": { "file": "writing/palette/modal-after.jpg", "font": "Pretendard", "size": 16, "align": "center", "lossless": true, "boxes": [
+    [112,154,144,36,"Buy credits",{"s":27,"b":700}], [66,207,236,46,"Buy more credits and enjoy\nmore AI chats.",{"s":16}]
+  ] },
+  "baze-login": { "file": "writing/palette/baze-login.jpg", "small": 1200, "font": "Pretendard", "size": 14, "boxes": [
+    [195,38,40,17,"Home",{"s":13,"b":600}], [592,38,45,18,"Korean",{"s":13,"b":500}], [178,218,68,30,"Log in",{"s":24,"b":700}],
+    [178,257,111,19,"Need an account?"], [289,257,54,19,"Sign up",{"b":600}], [178,306,40,18,"Email",{"b":500}], [190,342,118,18,"Enter your email"],
+    [178,383,61,18,"Password",{"b":500,"c":[63,63,63]}], [239,383,14,18,"*",{"c":[190,40,40]}], [190,419,130,18,"Enter your password"], [199,462,96,18,"Stay logged in"], [494,462,135,18,"Forgot password?",{"a":"right","b":500}],
+    [370,505,68,20,"Log in",{"a":"center","b":600}], [388,566,32,18,"or",{"a":"center"}], [349,608,109,18,"Start in 3 seconds",{"s":13,"a":"center","b":600}],
+    [688,138,340,44,"What protects me is",{"s":35,"b":700}], [688,184,340,44,"the base I’ve built",{"s":35,"b":700,"g":[242,237,231],"hl":[200,25,185,203,204]}],
+    [688,240,300,20,"The hours I put into my base are never lost."]
+  ] },
+  "baze-buttons": { "file": "writing/palette/baze-buttons.webp", "lossless": true, "font": "Pretendard", "size": 14, "boxes": [
+    [31,16,97,18,"Stay logged in"], [326,16,136,18,"Forgot password?",{"a":"right","b":500}], [203,60,66,19,"Log in",{"a":"center","b":600}]
+  ] },
+  "baze-buttons-gray": { "file": "writing/palette/baze-buttons-gray.webp", "lossless": true, "font": "Pretendard", "size": 14, "boxes": [
+    [31,16,97,18,"Stay logged in"], [326,16,136,18,"Forgot password?",{"a":"right","b":500}], [203,60,66,19,"Log in",{"a":"center","b":600}]
   ] }
 }
