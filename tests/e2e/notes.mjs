@@ -17,8 +17,8 @@ export default async () => {
         const t = document.createRange(); t.selectNodeContents(n);
         return { n: e.textContent, open: e.nextElementSibling.checked && cs.display === 'block', w: Math.round(q.width), room: Math.round(blk.width), under: q.top >= e.getBoundingClientRect().top, lines: new Set([...t.getClientRects()].map((c) => Math.round(c.bottom / 8))).size, chars: n.textContent.length, side: document.documentElement.scrollWidth - innerWidth };
       });
-      // as wide as its paragraph, and lines you can read: 12 characters at least on average (a word or two on a phone, never one)
-      if (!g.open || g.w < g.room - 2 || !g.under || g.chars / g.lines < 12 || g.side > 0) bad.push(g);
+      // as wide as its paragraph, and lines you can read: 12 characters at least on average (a word or two on a phone, never one). The number can count as a line of its own, so two lines say nothing
+      if (!g.open || g.w < g.room - 2 || !g.under || (g.lines > 2 && g.chars / g.lines < 12) || g.side > 0) bad.push(g);
     }
     ok(`notes ${w} ${path}: closed at first; a tap or click opens each one, as wide as its paragraph`, shut && refs.length > 0 && !bad.length, JSON.stringify({ n: refs.length, shut, bad }));
     await p.close();

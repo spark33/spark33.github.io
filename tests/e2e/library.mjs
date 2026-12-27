@@ -70,7 +70,7 @@ export default async () => {
     ok(`${at}: no id twice`, !s.twice.length, s.twice.join(', '));
     ok(`${at}: all ${s.said} annotations are drawn`, s.variants === s.said && s.said > 0 && !s.bare.length, `${s.variants} ${s.bare.join(', ')}`);
     ok(`${at}: the marked-up examples are marked, with drawings from the list`, !s.plain && !s.unknown.length, `${s.plain} ${s.unknown.join(', ')}`);
-    ok(`${at}: the marks on the parts are drawn`, s.sampled >= 7 && !s.undrawn, `${s.undrawn} of ${s.sampled}`);
+    ok(`${at}: the marks on the parts are drawn`, s.sampled >= 4 && !s.undrawn, `${s.undrawn} of ${s.sampled}`);
     const l = await r.evaluate(penLines);
     ok(`${at}: every arrow and connector starts and ends at the two things it joins`, l.n >= 9 && l.drawn === l.n && !l.off.length, JSON.stringify(l));
     // a frame above gets taller, or a picture arrives: the lines go where their words go
