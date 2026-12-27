@@ -1,4 +1,4 @@
-import { B, sleep, browser, ok, mk } from '../helpers.mjs';
+import { B, sleep, browser, launch, ok, mk } from '../helpers.mjs';
 
 // Copy button, no hover cards, keyboard
 export default async () => {
@@ -35,6 +35,20 @@ export default async () => {
       if (w > 1000 && !path.startsWith('/w')) { const n = await press({ hold, no: true }); ok(`mail ${path}: when the browser won't copy, the address is selected instead, and it says that`, n.picked.replace(/\s/g, '') === MAIL && n.now === T[4] && n.said.length > 8 && n.said !== T[3], JSON.stringify(n)); }
     } }
   await p.setViewport({ width: 1440, height: 900 });
+  // at every width from 320 to 540, at the usual text size and at 125%: Copied and Selected take the room Copy had, so no button moves and no page grows.
+  // The page sits in a frame that gets narrower a pixel at a time, which is quick enough to try them all
+  for (const size of [16, 20]) { const ctx = await launch(`--blink-settings=defaultFontSize=${size}`), s = await mk({ w: 700, h: 900, ctx }); await s.goto(B + '/about/', { waitUntil: 'load' });
+    for (const path of ['/under-construction/', '/404.html', '/', '/ko/']) { const r = await s.evaluate(async (path) => {
+      document.body.innerHTML = '<iframe style="border:0;height:900px"></iframe>'; const f = document.querySelector('iframe'); await new Promise((q) => { f.onload = q; f.src = path + '?still=1'; });
+      const W = f.contentWindow, d = f.contentDocument; await d.fonts.ready; await new Promise((q) => setTimeout(q, 400)); const b = d.querySelector('.mail button, .site-foot .copy'), bad = [], words = {}; let no = false, wraps = 0;
+      Object.defineProperty(W.navigator, 'clipboard', { configurable: true, value: { writeText: () => (no ? Promise.reject(new Error('no')) : Promise.resolve()) } });
+      const all = () => { const o = []; for (let w = 320; w <= 540; w++) { f.style.width = w + 'px'; const q = b.getBoundingClientRect(); o.push([q.left, q.top + W.scrollY, q.width, q.height, d.documentElement.scrollHeight, b.scrollWidth > b.clientWidth].map((x) => Math.round(+x * 10) / 10).join()); } return o; };
+      const say = async (n) => { no = n; b.click(); await new Promise((q) => setTimeout(q, 30)); return b.textContent; };
+      const was = all(); wraps = new Set(was.map((x) => x.split(',')[0])).size;
+      for (const n of [false, true]) { words[await say(n)] = 1; const now = all(); if (b.textContent !== Object.keys(words).at(-1)) bad.push('the word went back before the measuring ended'); now.forEach((x, i) => { if (x !== was[i]) bad.push([320 + i, n ? 'refused' : 'copied', was[i], '->', x].join(' ')); }); }
+      return { n: was.length, wraps, words: Object.keys(words), fs: getComputedStyle(b).fontSize, lang: d.documentElement.lang, bad: bad.length, first: bad.slice(0, 4) }; }, path);
+      ok(`mail, text at ${size}px, ${path}: pressing Copy moves nothing at any width from 320 to 540, copied or refused`, r.n === 221 && r.words.length === 2 && !r.bad, JSON.stringify(r)); }
+    await ctx.close(); }
   // keyboard: the skip link first, then every stop shows a focus ring
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
   const seen = [];

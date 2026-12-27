@@ -96,9 +96,10 @@ header.wrap{ position:relative; z-index:2; }
 @media (max-width:47.99em){ .snav .links:lang(ko){ margin-left:calc(-1 * var(--s2)); } }   /* 작업 is 28px wide in a 44px box: this puts the word, not the box, on the page's edge */
 .site-foot .tonight .moon{ display:inline-block; }
 .site-foot .mail{ overflow-wrap:anywhere; }
-/* the address and its Copy button, on one baseline; on a phone the button goes under it */
-.site-foot .mailrow{ grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 var(--s5); }
-.site-foot .mailrow .copy{ min-width:44px; min-height:44px; color:inherit; font-size:var(--fs-body); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em; }
+/* the address and its Copy button, on one baseline; on a phone the button goes under it, clear of its focus ring. The button is as wide as
+   its longest word (Selected), so saying Copied never sends it to a line of its own */
+.site-foot .mailrow{ grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--s3) var(--s5); }
+.site-foot .mailrow .copy{ min-width:max(44px, 4.5em); min-height:44px; color:inherit; font-size:var(--fs-body); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em; }
 .sec{ scroll-margin-top:var(--s8); }
 [data-page=home] .sec{ margin-bottom:var(--s4); }
 @media (max-width:47.99em){ .sec-head .dek.t-h2-plain{ text-wrap:pretty; } }   /* past six lines Chrome doesn't balance */

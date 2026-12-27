@@ -53,7 +53,6 @@ export function initSite() {
     // the footer's: the words it copies are beside it, so when the browser says no they're selected for you, and a status line says which
     const from = c.dataset.copyFrom && c.parentElement!.querySelector(c.dataset.copyFrom), say = from && c.parentElement!.querySelector('[role=status]');
     const done = (ok: boolean) => {
-      if (from) c.style.minWidth = Math.max(c.getBoundingClientRect().width, parseFloat(c.style.minWidth) || 0) + 'px'; // nothing beside it moves
       if (from && !ok) getSelection()?.selectAllChildren(from);
       if (say) say.textContent = ok ? client().mailCopied : client().mailPicked;
       c.dataset.done = ''; c.textContent = ok ? client().copied : from ? client().picked : client().pressC;

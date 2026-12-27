@@ -59,10 +59,10 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
       main { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-content: start; padding-block: 96px; }
       h1 { grid-column: 1 / -1; font-size: clamp(2.25rem, 3.33vw, 3rem); line-height: 1.12; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
       main > div { grid-column: 4 / -1; max-width: 26em; text-wrap: pretty; }
-      .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; margin-top: 24px; }
+      .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 24px; }
       .mail a, .mail button { min-height: 44px; padding: 8px 0; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
       .mail a { overflow-wrap: anywhere; }
-      .mail button { min-width: 44px; border: 0; background: none; text-align: left; cursor: pointer; }
+      .mail button { min-width: max(44px, 4.5em); border: 0; background: none; text-align: left; cursor: pointer; }
       .mail button[hidden] { display: none; }
       .mail :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
       @media (hover: hover) { .mail :is(a, button):hover { text-decoration-thickness: 2px; } }
@@ -91,7 +91,7 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
     <script is:inline define:vars={{ EMAIL, said }}>
       // as in the site's footer (src/scripts/site.ts): copies the address, or selects it when the browser won't, and says so
       const box = document.querySelector('.mail'), [a, b, say] = box.children, label = b.textContent; let t;
-      b.hidden = false; b.style.minWidth = Math.ceil(b.getBoundingClientRect().width) + 'px';
+      b.hidden = false;
       const done = (ok) => {
         if (!ok) getSelection().selectAllChildren(a);
         b.textContent = ok ? said.copied : said.picked; say.textContent = ok ? said.mailCopied : said.mailPicked;
