@@ -1,6 +1,6 @@
 // Markdown → the page, for writing. Two jobs, done at build time so the HTML is already right:
 // 1. Footnotes ([^1] in markdown) become margin notes beside the line that cites them. On narrow
-//    screens the number is a checkbox that opens the note in place, by tap or keyboard (no script). The list at the bottom goes.
+//    screens the number is a checkbox that opens the note in place, by tap or with Space, no script needed (Post.astro adds Enter). The list at the bottom goes.
 // 2. Links that leave the site open in a new tab.
 const SITE = 'seanpark.page';
 const el = (tagName, properties = {}, children = []) => ({ type: 'element', tagName, properties, children });

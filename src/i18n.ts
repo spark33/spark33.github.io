@@ -65,11 +65,11 @@ export const UI = {
     figcap: 'The rename, performed: FactChat becomes Baze.',
     // /lab/hero/: the line above the wall, linked to the case study, and the caption under it
     hero: ['Interfaces I’ve worked on: Baze, and MongoDB’s docs chatbot.', 'What I’m building now, and how it’s going'],
-    // real screens, from baze.co (public/work/baze/)
+    // from baze.co (public/work/baze/): its film and screens, and its own drawings of Super Agent
     shot: {
       film: ['From Baze’s product film, in Korean: pick any model, or hand Super Agent the whole job, from a trip plan to an app, a video or a deck.', 'Clips from Baze’s product film: the model picker; Super Agent turning one request into a Kilimanjaro trip plan; vibe coding building a budget dashboard, then recoloring it; an image becoming a video; slides made from an uploaded file.'],
       picker: ['One account, every major model: the model picker in Baze.', 'Baze’s model picker: Super Agent at the top, then every model grouped by provider: OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek and more.'],
-      agent: ['Super Agent: one request instead of four. It searches, makes the image or video and the deck, and picks the model for each step.'],
+      agent: ['Super Agent, illustrated: one request instead of four. It searches, makes the image or video and the deck, and picks the model for each step.'],
       oneRequest: 'Four separate requests (search, image, compare, PPT) beside one request that runs them all, for fewer credits.',
       oneAsk: 'One request, a trip to Sydney as a short video and a slide deck, fans out to web search, video and PPT, all done.',
       decks: ['Sample decks from the presentation agent, each from one conversation.', 'A row of slide decks in different styles: a travel budget, Field Notes, Space Form Light, Common Objects, a portfolio.'],
@@ -158,9 +158,9 @@ export const UI = {
     shot: {
       film: ['베이즈 소개 영상에서 가져왔어요. 모델을 골라 쓰거나, 여행 계획부터 앱, 영상, 슬라이드까지 Super Agent에게 통째로 맡길 수 있어요.', '베이즈 소개 영상의 장면들. 모델 선택 메뉴, 요청 한 번으로 킬리만자로 여행 계획을 짜는 Super Agent, 예산 대시보드를 만들고 색을 바꾸는 바이브 코딩, 영상이 되는 이미지, 올린 파일로 만든 슬라이드.'],
       picker: ['계정 하나에 주요 모델이 다 있어요. 베이즈의 모델 선택 메뉴예요.', '베이즈 모델 선택 메뉴. 맨 위에 Super Agent가 있고, 그 아래로 OpenAI, Claude, Gemini, Grok, Perplexity, DeepSeek 등 회사별 모델이 모여 있어요.'],
-      agent: ['Super Agent는 요청 네 번을 한 번으로 줄여요. 검색하고 이미지나 영상, PPT를 만들면서 단계마다 맞는 모델을 알아서 골라요.'],
-      oneRequest: '검색, 이미지, 비교, PPT를 네 번 따로 요청할 때와 한 번에 요청할 때를 나란히 놓은 화면. 한 번에 하면 크레딧도 덜 들어요.',
-      oneAsk: '시드니 여행 정보를 찾아 소개 영상과 발표용 PPT까지 만들어 달라는 요청 하나가 웹 검색, 영상 생성, PPT 생성으로 나뉘어 모두 끝난 화면.',
+      agent: ['Super Agent가 일하는 방식을 그린 그림이에요. 네 번 하던 요청이 한 번으로 줄어요. 검색하고 이미지나 영상, PPT를 만들면서 단계마다 맞는 모델을 알아서 골라요.'],
+      oneRequest: '검색, 이미지, 비교, PPT를 네 번 따로 요청할 때와 한 번에 요청할 때를 나란히 놓은 그림. 한 번에 하면 크레딧도 덜 들어요.',
+      oneAsk: '시드니 여행 정보를 찾아 소개 영상과 발표용 PPT까지 만들어 달라는 요청 하나가 웹 검색, 영상 생성, PPT 생성으로 나뉘어 모두 끝난 그림.',
       decks: ['프레젠테이션 에이전트 샘플이에요. 모두 대화 한 번으로 만든 슬라이드예요.', '여러 스타일의 슬라이드: 여행 예산, Field Notes, Space Form Light, Common Objects, 포트폴리오.'],
     },
     photo: '사진은 곧 올릴게요',
@@ -195,8 +195,8 @@ export const UI = {
         lead: '제일 좋은 모델은 계속 바뀌는데, 모델마다 따로 구독할 수 있는 사람은 많지 않아요. 그래서 모든 모델을 한곳에 모았어요.',
         body: ['지금은 100곳 넘는 대학과, 교육부·한국장학재단의 AI 온이음 사업에 참여하는 고등학생 12만 명이 쓰고 있고, 개인도 월 5,900원이면 쓸 수 있어요. 2025년 3월 대학용 팩트챗으로 시작해 2026년 10월 베이즈로 이름을 바꿨어요.',
           `저는 ${PART.ko}`] },
-      ask: { alt: '베이즈 Super Agent: 시드니 여행 정보를 찾아 영상과 PPT를 만들어 달라는 요청 하나가 웹 검색, 영상, PPT로 나뉘어 모두 완료된 화면.',
-        cap: '베이즈 Super Agent를 그린 그림이에요. 요청 하나를 웹 검색, 영상, 슬라이드로 나눠 처리해요.', note: '요청 하나, 일 세 개' },
+      ask: { alt: '베이즈 Super Agent: 시드니 여행 정보를 찾아 영상과 PPT를 만들어 달라는 요청 하나가 웹 검색, 영상, PPT로 나뉘어 모두 완료된 그림.',
+        cap: '베이즈 Super Agent가 일하는 방식을 그린 그림이에요. 요청 하나를 웹 검색, 영상, 슬라이드로 나눠 처리해요.', note: '요청 하나, 일 세 개' },
       readCase: '베이즈 케이스 스터디 읽기', allWriting: '글 전체 보기',
       aboutDek: '백엔드 아키텍처, UI·UX 디자인, 프론트엔드를 오가며 일하고, 한 회의에서 세 분야를 다 이끌 수 있어요. 동료들은 제가 있으면 회의가 더 즐거워진다고 해요.',
       aboutLead: '백엔드 아키텍처, UI·UX 디자인, 프론트엔드를 오가며 일하고, 한 회의에서 세 분야를 다 이끌 수 있어요.',

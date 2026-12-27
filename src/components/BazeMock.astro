@@ -45,6 +45,9 @@ const MODELS = ['GPT-6 Astra', 'Claude Opus 5', 'Claude Sonnet 5', 'Gemini 3.1 P
     // the rename has happened: on paper, and as soon as you use the menu yourself (the demo stops, so it can't change your pick)
     const settle = () => { run++; shown = false; io.disconnect(); m.querySelector('.car')?.remove(); name.textContent = 'Baze'; when.classList.add('on'); };
     btn.onclick = () => { const keep = shown; settle(); open(keep || menu.hidden); }; // the demo had it open: it's yours now
+    // so does pointing at a model, pressing in the list or tabbing into it: it stays open and stops moving under you
+    const mine = (e: Event) => { if (shown && !(e.type === 'pointermove' && !(e as PointerEvent).movementX && !(e as PointerEvent).movementY)) settle(); }; // a list that scrolls under a still pointer sends moves of 0
+    for (const t of ['pointermove', 'pointerdown', 'focusin']) menu.addEventListener(t, mine);
     const outside = (e: PointerEvent) => { if (!menu.hidden && !(e.target as HTMLElement).closest('.mpick')) { shown = false; open(false); } };
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !menu.hidden) { settle(); open(false); btn.focus(); } };
     document.addEventListener('pointerdown', outside); m.addEventListener('keydown', esc);
@@ -54,7 +57,7 @@ const MODELS = ['GPT-6 Astra', 'Claude Opus 5', 'Claude Sonnet 5', 'Gemini 3.1 P
       const car = document.createElement('span'); car.className = 'car'; await wait(700); if (me !== run) return; name.append(car);
       for (let n = 8; n > 0; n--) { if (me !== run) return; (name.firstChild as Text).data = 'FactChat'.slice(0, n - 1); await wait(70); }
       await wait(300); for (const c of 'Baze') { if (me !== run) return; (name.firstChild as Text).data += c; await wait(110); }
-      await wait(400); car.remove(); when.classList.add('on');
+      await wait(400); if (me !== run) return; car.remove(); when.classList.add('on');
       // then: one account, any model
       await wait(700); if (me !== run) return; open(true); shown = true; const bs = [...menu.querySelectorAll<HTMLElement>('button')];
       for (const k of [1, 3, 6]) { await wait(650); if (me !== run) return; pick(bs[k]); inView(bs[k]); }

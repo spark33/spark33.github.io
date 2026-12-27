@@ -33,9 +33,19 @@ export default async () => {
   // pressed while the demo has the menu open: it stays open, for you to pick from
   await p.goto(B + '/about/'); await p.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
   await p.evaluate(() => document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' }));
-  await p.waitForFunction(() => !document.querySelector('.mmenu').hidden, { timeout: 9000 }); await p.click('.mock .mbtn'); await sleep(2500);
-  const kept = await p.evaluate(() => [!document.querySelector('.mmenu').hidden, document.querySelector('.mbtn').getAttribute('aria-expanded')]); await p.keyboard.press('Escape');
-  ok('mock: pressing the button while the demo shows the menu hands it over, open', kept[0] && kept[1] === 'true' && await p.evaluate(() => document.querySelector('.mmenu').hidden), kept.join());
+  await p.waitForFunction(() => !document.querySelector('.mmenu').hidden, { timeout: 9000 }); await p.click('.mock .mbtn'); const at = () => p.evaluate(() => [!document.querySelector('.mmenu').hidden, document.querySelector('.mbtn').getAttribute('aria-expanded'), document.querySelector('.mbtn').textContent]), took = await at(); await sleep(3600); // the demo would have closed it 2.75s after opening
+  const kept = await at(); await p.keyboard.press('Escape');
+  ok('mock: pressing the button while the demo shows the menu hands it over, open', kept[0] && kept[1] === 'true' && kept[2] === took[2] && await p.evaluate(() => document.querySelector('.mmenu').hidden), kept.join());
+  // and so does tabbing into it, or pointing at a model
+  for (const how of ['Tab', 'pointer']) {
+    await p.goto(B + '/about/'); await p.goto(B + '/work/baze/', { waitUntil: 'networkidle0' }); await p.mouse.move(5, 5);
+    await p.evaluate(() => { document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' }); document.querySelector('.mbtn').focus({ preventScroll: true }); });
+    await p.waitForFunction(() => !document.querySelector('.mmenu').hidden, { timeout: 9000 });
+    if (how === 'Tab') await p.keyboard.press('Tab'); else { const b = await (await p.$('.mmenu li:nth-child(3) button')).boundingBox(); await p.mouse.move(b.x + 20, b.y + 5); await p.mouse.move(b.x + 24, b.y + 8); }
+    const took = await p.$eval('.mbtn', (b) => b.textContent); await sleep(3600);
+    const s = await p.evaluate(() => ({ open: !document.querySelector('.mmenu').hidden, btn: document.querySelector('.mbtn').textContent, in: !!document.activeElement.closest('.mmenu') }));
+    ok(`mock: ${how} in the demo's open menu stops the demo; the menu stays and nothing is picked for you`, s.open && s.btn === took && (how !== 'Tab' || s.in), JSON.stringify([took, s]));
+  }
   // system specimen run
   await p.goto(B + '/writing/this-site/', { waitUntil: 'networkidle0' });
   await p.click('.system .run'); await sleep(600);
