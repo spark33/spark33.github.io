@@ -9,12 +9,41 @@
 .lib-lang [aria-current]{ color:var(--ink); font-weight:var(--sans-w-strong); text-decoration:none; }
 .lib-top{ margin-top:var(--gap-section); row-gap:var(--s5); }
 .lib-group{ margin-top:var(--gap-block); }
-.lib-part{ margin-top:var(--gap-group); padding-top:var(--gap-in); scroll-margin-top:var(--s5); }
+.lib-part{ margin-top:var(--gap-group); padding-top:var(--gap-in); }
 .lib section.lib-part::before{ content:""; display:block; max-width:calc(var(--maxw) - 2 * var(--m)); width:calc(100% - 2 * var(--m)); margin:0 auto var(--gap-in); border-top:1px solid var(--line); }
 .lib-cap h4{ font-size:var(--fs-body); line-height:var(--lh-body); }
 .lib-cap .t-small{ margin-top:var(--s1); }
 .lib-state{ margin-top:var(--s7); }
 .lib-state a{ margin-right:var(--s4); }
+
+/* the bar: under the list at the top, and on screen from there. Everything you can jump to stops under it */
+html:has(.lib-bar){ --lib-bar:56px; scroll-padding-top:calc(var(--lib-bar) + var(--s5)); }
+.lib-bar{ position:sticky; top:0; z-index:5; margin-top:var(--gap-block); border-block:1px solid var(--line); background:var(--ground); font-size:var(--fs-small); line-height:var(--lh-small); }
+.lib-bar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:var(--s6); height:calc(var(--lib-bar) - 2px); }
+.lib-groups{ min-width:0; }
+.lib-groups ul{ position:relative; display:flex; gap:clamp(14px, 1.25vw, 18px); overflow-x:auto; scrollbar-width:none; }
+.lib-groups a{ display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; text-decoration:none; }
+.lib-groups a:focus-visible, .lib-step :focus-visible{ outline-offset:-3px; }
+.lib-groups [aria-current], .lib-all [aria-current]{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+@media (hover:hover){ .lib-groups a:not([aria-current]):hover{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.3em; } }
+.lib-step{ flex:none; display:flex; margin-right:calc(-1 * var(--s3)); }
+.lib-step a, .lib-step button{ display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+.lib-step button{ gap:var(--s2); width:14.5rem; font-size:inherit; font-weight:var(--sans-w-strong); }
+.lib-now{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lib-step a::before, .lib-step button::after{ content:""; flex:none; width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; rotate:-45deg; translate:-2px 0; }
+.lib-step a:first-child::before{ rotate:135deg; translate:2px 0; }
+.lib-step button::after{ width:6px; height:6px; rotate:45deg; translate:0 -2px; }
+.lib-step a:not([href])::before{ opacity:.25; }
+.lib-all{ box-sizing:border-box; width:100%; max-width:none; margin:0; padding:var(--s6) 0; border:0; border-block:1px solid var(--line); background:var(--ground); color:inherit; overflow:auto; overscroll-behavior:contain; }
+.lib-all::backdrop{ background:none; }
+.lib-all [aria-current]{ color:var(--ink); }
+@media (scripting:none){ .lib-step a{ display:none; } }
+@media (max-width:63.99em){
+  .lib-groups{ display:none; }
+  .lib-step{ flex:1; justify-content:space-between; margin-inline:calc(-1 * var(--s3)); }
+  .lib-step button{ flex:0 1 auto; width:auto; min-width:0; }
+}
+@media print{ .lib-bar, .lib-all{ display:none; } }
 
 /* a sample: full width, on the page's own grid */
 .lib-stage{ display:flow-root; margin-top:var(--s7); }
@@ -96,7 +125,7 @@ body[data-page=library-part] > :is(header, .site-foot, .skip){ display:none; }
 
 /* 4. where it's used */
 .lib-used{ margin-top:var(--s7); }
-.lib-used li{ padding-block:var(--s2); border-top:1px solid var(--line); scroll-margin-top:var(--s5); align-items:baseline; }
+.lib-used li{ padding-block:var(--s2); border-top:1px solid var(--line); align-items:baseline; }
 .lib-used .col-body{ display:flex; flex-wrap:wrap; column-gap:var(--s5); }
 .lib :is(.lib-index, .lib-used, .lib-lang) a{ min-height:var(--s6); display:inline-flex; align-items:center; }
 

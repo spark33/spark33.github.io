@@ -135,7 +135,7 @@ const [linkedin, github] = PERSON.sameAs;
       {/* the address, and a way to copy it where a mailto: link opens nothing (site.ts); the status line is what a screen reader hears */}
       <div class="mailrow"><a class="mail" href={`mailto:${EMAIL}`}>{EMAIL.split('@')[0]}<wbr />@{EMAIL.split('@')[1]}</a>
         <button type="button" class="copy" data-copy={EMAIL} data-copy-from=".mail" aria-label={v.copy[1]}>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
-      <p class="foot"><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a>
+      <p class="foot"><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a><a href={loc('/library/', lang)}>{v.library}</a>
         <span class="tonight"><svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" /><path d={moonD} /></svg>{v.tonight}<span data-moon-name>{moonName}</span></span>
         <span class="built">{v.built}</span></p>
     </div>

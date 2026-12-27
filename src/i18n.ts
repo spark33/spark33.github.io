@@ -93,7 +93,7 @@ export const UI = {
     // ── site v2 (2026-12-21, ported from prototypes/seanpark-site): the shell, the home, the writing index, About
     v2: {
       skip: 'Skip to the content', nav: 'Main', work: 'Work', writing: 'Writing', about: 'About', email: 'Email', otherLang: '한국어',
-      foot: 'Tell me what you’re building. I read everything.', tonight: 'Tonight’s moon: ', copy: ['Copy', 'Copy the email address'], built: 'Built by hand in Seoul.',
+      foot: 'Tell me what you’re building. I read everything.', tonight: 'Tonight’s moon: ', copy: ['Copy', 'Copy the email address'], built: 'Built by hand in Seoul.', library: 'Library',
       homeTitle: 'Sean Park · I lead product and frontend for Baze',
       homeDesc: `Hi, I’m Sean. ${ROLE} We make it at Mindlogic in Seoul, and 750,000 people have used it.`,
       claim: `Hi, I’m Sean. ${ROLE}`,
@@ -178,7 +178,7 @@ export const UI = {
     nf: '오늘 밤 여기엔 아무것도 없네요.', nfBack: '처음으로',
     v2: {
       skip: '본문으로 건너뛰기', nav: '주 메뉴', work: '작업', writing: '글', about: '소개', email: '이메일', otherLang: 'English',
-      foot: '무엇을 만들고 계신지 들려주세요. 메일은 전부 읽어요.', tonight: '오늘 밤 달: ', copy: ['복사', '메일 주소 복사'], built: '서울에서 손수 만들었어요.',
+      foot: '무엇을 만들고 계신지 들려주세요. 메일은 전부 읽어요.', tonight: '오늘 밤 달: ', copy: ['복사', '메일 주소 복사'], built: '서울에서 손수 만들었어요.', library: '라이브러리',
       homeTitle: '박상현 · 베이즈 프로덕트·프론트엔드 리드',
       homeDesc: '안녕하세요, 박상현이에요. AI 모델 80여 개를 계정 하나로 쓰는 베이즈의 프로덕트·프론트엔드 리드예요. 베이즈는 서울 마인드로직에서 만들고 있고 지금까지 75만 명이 썼어요.',
       claim: '안녕하세요, 박상현이에요. AI\u00a0모델 80여\u00a0개를 계정 하나로 쓰는 베이즈의 프로덕트\u2060·\u200b프론트엔드\u00a0리드예요.',
