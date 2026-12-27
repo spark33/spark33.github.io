@@ -45,7 +45,7 @@ html:root:lang(ko):not(.hand-in){ --hand-ko:"Site Hangul","Pretendard Variable";
 :root{
   /* on the white ground: a gray card, a lighter gray behind code and picked rows, the stripes behind a demo */
   --card:#F3F3F3; --wash:rgba(17,17,17,.04); --hatch:rgba(17,17,17,.05);
-  --control:#828282;   /* the outline of a small button: 3.9:1 on white, 3.5:1 on the card */
+  --control:#828282;   /* the outline of a small button: 3.8:1 on white, 3.4:1 on the card */
   --cap:32em;   /* a caption: about as many characters a line as the text over it */
   --s4h:20px;   /* the half step between --s4 and --s5 */
   --r-pill:999px;
@@ -72,6 +72,7 @@ html.gated body{ visibility:hidden; }
 /* there's no Korean italic, so italics stay upright instead of slanting fake */
 :lang(ko){ font-synthesis-style:none; }
 ::selection{ background:var(--spec); color:var(--spec-on); }
+.site-foot ::selection{ background:var(--spec-on); color:var(--spec); }   /* the other way round on the field, where blue on blue shows nothing */
 /* no last line of one word, no year or hyphenated word cut in two. Everything inherits it; headings, titles and hand notes balance instead (v2.css) */
 :is(main, .site-foot){ text-wrap:pretty; }
 .nowrap{ white-space:nowrap; }

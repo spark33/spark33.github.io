@@ -122,7 +122,7 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`
 - **`src/styles/site.css` adds a few of its own** at its top: two grays and the demos' stripes (`--card`, `--wash`, `--hatch`), a 20px half step (`--s4h`), the pill radius,
   leading that changes for Korean (`--lh-ui`, `--lh-read`, `--lh-heading`) and the motion (`--t-press`, `--t-move`, `--t-reveal`). The first
   design's names (`--fg`, `--t-sm`, `--s-12`) are left only in the `/lab/` files, and `lab.css` points them at these (2026-12-27).
-- **A small button you can press has an outline you can see** (`--control`, 3.5:1 or more on what it sits on, 2026-12-27); `--line` is for edges that only divide. What's picked in a menu is bold with a check, not only a shade.
+- **A small button you can press has an outline you can see** (`--control`, 3:1 or more on what it sits on, 2026-12-27); `--line` is for edges that only divide. What's picked in a menu is bold with a check, not only a shade.
 - **Type follows the reader** (2026-12-26). Type sizes and the page's widest width are in rem, breakpoints in em (container queries in rem), and `html` has no font size,
   so a browser set to larger text gets larger type on every page, in the layout for that much room. At the usual 16px it all comes to the same px as before.
   Spacing, lines and pictures stay in px; a height that has to hold text is in rem. A drawing's own text is sized in the drawing's units, and the drawing grows.
