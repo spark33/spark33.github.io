@@ -128,11 +128,11 @@ const gap = (id) => Math.round(document.getElementById(id).getBoundingClientRect
 // Right after a jump, your own scrolling wins: a key that scrolls, and a wheel over a sample's frame, which only the frame hears
 async function own() {
   const r = await mk(), jump = (id) => r.evaluate((x) => document.querySelector(`.lib-all a[href="#${x}"]`).click(), id);
-  await r.goto(B + '/library/', { waitUntil: 'load' }); await jump('whiteboard'); await sleep(2000);
+  await r.goto(B + '/library/', { waitUntil: 'load' }); await jump('mock'); await sleep(2000);
   const bad = [];
   for (const key of ['PageDown', 'PageUp', 'End', 'Home', 'Space', 'ArrowDown']) for (const ms of [60, 150, 250]) {
-    await jump('colors'); await sleep(500); await jump('whiteboard'); await sleep(ms); await r.keyboard.press(key); await sleep(700);
-    const g = await r.evaluate(gap, 'whiteboard'); if (Math.abs(g - 24) < (key === 'ArrowDown' ? 20 : 200)) bad.push(`${key} at ${ms}: ${g}`);
+    await jump('colors'); await sleep(500); await jump('mock'); await sleep(ms); await r.keyboard.press(key); await sleep(700);
+    const g = await r.evaluate(gap, 'mock'); if (Math.abs(g - 24) < (key === 'ArrowDown' ? 20 : 200)) bad.push(`${key} at ${ms}: ${g}`);
   }
   ok('library nav: a key that scrolls works right after a jump', !bad.length, bad.join(', '));
   // the parts whose own frame is on the screen after the jump
@@ -154,7 +154,7 @@ async function own() {
 // Arriving at a part, or coming Back, leaves the page to the browser and to you
 async function arrive() {
   const r = await mk();
-  await r.goto(B + '/library/#whiteboard', { waitUntil: 'load' }); await sleep(700);
+  await r.goto(B + '/library/#mock', { waitUntil: 'load' }); await sleep(700);
   await r.evaluate(() => document.getElementById('type').scrollIntoView()); await sleep(1000); const g = await r.evaluate(gap, 'type');
   ok('library nav: a scroll that isn’t a key or a wheel, like find in page, stays put soon after arriving', Math.abs(g - 24) <= 2, String(g));
   // two visits, each left at its own place: Back goes to the place of that visit
@@ -168,7 +168,7 @@ async function arrive() {
   // frames that don't load
   const f = await mk(), threw = []; let cut = 0; f.on('pageerror', (e) => threw.push(e.message)); f.removeAllListeners('requestfailed');
   await f.setRequestInterception(true); f.on('request', (q) => { if (q.frame() !== f.mainFrame() && q.isNavigationRequest()) { cut++; q.abort('failed'); } else q.continue(); });
-  await f.goto(B + '/library/#whiteboard', { waitUntil: 'load' }); await sleep(1500);
+  await f.goto(B + '/library/#mock', { waitUntil: 'load' }); await sleep(1500);
   await f.evaluate(() => document.querySelector('.lib-all a[href="#colors"]').click()); await sleep(100); await f.keyboard.press('PageDown'); await sleep(700); const moved = await f.evaluate(gap, 'colors');
   ok('library nav: a frame that doesn’t load breaks nothing', cut > 0 && !threw.length && moved < -200, `${cut} ${moved} ${threw.slice(0, 2).join('; ')}`);
   await f.close();
