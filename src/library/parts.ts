@@ -71,6 +71,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'rules', name: 'What I typed, what it became', use: 'A message, and the rule that came out of it.', samples: [{ sel: '.rules' }], phone: 720 },
       { id: 'diamond', name: 'Double diamond', use: 'Where a team opens up and where it closes.', samples: [{ sel: '.dd' }], phone: 340 },
       { id: 'heights', name: 'Screen heights', use: 'How much of a screen something takes, to scale.', samples: [{ sel: '.pxs' }], phone: 400 },
+      { id: 'match', name: 'Many messages, one task', use: 'Requests in different words, and the one thing they ask for. The messages are made up, and the caption says so.', samples: [{ sel: '.match' }], phone: 640 },
       { id: 'kept', name: 'Kept and reworked', use: 'Two short lists side by side.', samples: [{ sel: '.kept' }], phone: 480 },
       { id: 'moves', name: 'A drawing that changes', use: 'A layout before and after. It stays on the before long enough to read, then changes once; the buttons go back.', samples: [{ sel: '.mo-nav' }, { sel: '.mo-len', wide: true }, { sel: '.mo-bars', wide: true }, { sel: '.mo-card', wide: true }, { sel: '.mo-join', wide: true }, { sel: '.mo-mix', wide: true }], phone: 620 },
       { id: 'messages', name: 'A day of messages', use: 'Few moments in a long day, to scale.', src: ['AgentDay'], samples: [{ sel: '.sday' }], phone: 620 },

@@ -4,7 +4,7 @@ dek: I kept the parts of our spreadsheet and Jira that worked, fixed the parts t
 lens: Building
 order: 1
 stage: essay
-updated: 2026-11-30
+updated: 2026-12-27
 project: baze
 keywords: ["what comes after agile", "AI agent project management", "building internal tools with an AI agent", "double diamond for engineering teams", "replacing Jira with an internal tool"]
 tldr: "I built a planning tool from the parts of our spreadsheet and Jira that worked, and connected it to GitHub and Slack. Pull requests move tasks along, and our company agent turns Slack threads into tasks. Engineers get the background on a feature before we meet, so feature meetings start from the design."
@@ -14,11 +14,11 @@ links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign"
 lead: /writing/the-sheet/timeline.jpg
 ---
 
-Our team makes Baze, which puts a lot of AI models in one account, and we ship almost every week. We used to plan those releases in a Google Sheet and track the work in Jira. In September 2026 I started on one tool to replace both. The first version took a week and a half, and we closed Jira in mid-October.
+Our team makes Baze, which puts a lot of AI models in one account, and we ship almost every week. We used to plan those releases in a Google Sheet, track the work in Jira and keep our testing notes in Notion. In September 2026 I started on one tool to replace all three. The first version took a week and a half, and we closed Jira in mid-October.
 
 Most of the board updates itself now, from GitHub and Slack. That also changed what we talk about in meetings.
 
-## The spreadsheet and Jira
+## The sheet, Jira and Notion
 
 Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
@@ -29,7 +29,9 @@ Our plan lived in one Google Sheet. You could see who was doing what, and when, 
 
 What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. You couldn't tell from either one alone what had shipped. The sales team had to check both to find out what was going out when, and they weren't used to Jira.
 
-So I built one tool to do both jobs, laid out like the sheet.
+Notes from testing a release went to a third place, Notion. Initials in brackets meant an owner, two question marks meant nobody knew, and a crossed-out line meant done. It was quick to write, but the sheet and Jira never knew about any of it.
+
+So I built one tool for all of it, laid out like the sheet.
 
 <figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4">
 <img src="/writing/the-sheet/timeline.jpg" data-en alt="The tool’s timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person’s row below holds task cards that stretch across their days, each labeled with its release and ship date, like ‘R32 · out 12/15’" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
@@ -94,9 +96,9 @@ The agent researches first, and keeps what's best for the user apart from what's
 <figcaption>The prototype step on a Baze feature, November 2026: one vibe-coding project card as it was, and the same card in option B, which the agent recommended out of three. It’s one of the six cards on option B’s page. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
 </figure>
 
-Once I choose, the work goes into the tool as tasks, one per screen rather than one per suggestion. At the end of a QA round I hand the agent whole batches of them, with the same definition of done for every PR: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
+Once I choose, the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
 
-When all of that is true and I say "merge", it merges. A two-line follow-up on a reviewed PR takes a fast path. Before it changes any code for a bug, the agent has to see the bug happen in the live app. Most of these habits came from something I typed to it while we were working, and at least one I had to say twice.
+When all of that is true and I say "merge", it merges. Most of these habits came from something I typed to it while we were working, and at least one I had to say twice.
 
 <figure class="rules">
 <ol>
@@ -113,7 +115,9 @@ The first version needed a lot more to feel intuitive, like hotkeys and notifica
 
 ## Updates from GitHub and Slack
 
-A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment. People still move and edit tasks by hand too.
+A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. A task holds what to build, how we'll know it's done and the decisions so far. Quotes and transcripts are one click away, and contract and pricing details stay out.
+
+Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment. People still move and edit tasks by hand too, and the agent follows the same rules they do: it can't double-book someone or start work on their day off, and its edits show up in the same history.
 
 <figure>
 <img src="/writing/the-sheet/merged-task.jpg" data-en alt="The detail panel of a task in R28 titled ‘Mail-bounce page improvements’. Its spec opens by saying three improvements were bundled into one task and why, then begins the first section, on hiding old bounce rows for people who have since signed up" loading="lazy" width="1274" height="547">
@@ -121,6 +125,37 @@ A pull request on a branch named after the task moves the task through the statu
 </figure>
 
 Anyone in the company, sales included, can open the releases page or ask the agent what goes out when.
+
+## “Didn't we get a similar request before?”
+
+Customers rarely ask for the same thing in the same words, or through the same colleague. Noticing that two requests were really one used to depend on somebody remembering. Now I ask the agent, right in the Slack thread, and it searches past conversations and the plan together.
+
+<figure class="match">
+<ul role="list">
+<li><b>Sales</b> <q>They’d like a separate budget for the research project.</q></li>
+<li><b>Support</b> <q>Everyday chats used up the credits they were saving.</q></li>
+<li><b>A customer call</b> <q>Can we stop people from spending this on other things?</q></li>
+</ul>
+<div><b>Set credits aside for a project</b>
+<dl>
+<div><dt>Asked by</dt><dd>3 customers, in 3 places</dd></div>
+<div><dt>Fits</dt><dd>One setting for all three</dd></div>
+<div><dt>Won’t solve</dt><dd>Credits that are already spent</dd></div>
+</dl></div>
+<figcaption>What a search turns up: three messages, one need. A drawing, with made-up messages.</figcaption>
+</figure>
+
+In October, two customers raised the same problem a day apart, in separate threads. Everyday use was draining credits they'd set aside for specific projects. The agent compared the two, recommended one setting for both, and listed what it wouldn't solve. I approved the direction, and both pull requests were up that evening. Other times it tells me we're already building it.
+
+The requests stay attached to the feature, so whoever builds it can see who asked and why.
+
+## Testing notes are tasks as you type them
+
+We test each release together. When the notes were in Notion, the agent turned them into tasks afterwards, and once that list wasn't ready until the next afternoon.
+
+Now the changes in a release sit on the left as a list of things to test. On the right you type what you found, paste a screenshot and name an owner, and it's a task when you press Enter. That has to be as quick as writing a note, or people go back to notes.
+
+[Screenshot: A testing round in the tool: what to test on the left, what we found on the right, with owners and screenshots. Made-up data.]
 
 ## Our feature meetings, before and after
 
@@ -144,6 +179,12 @@ Our feature meetings used to open with the business context and why we needed th
 </ol>
 <figcaption>In the shaded halves each engineer works with the AI. The dots are meetings.</figcaption>
 </figure>
+
+## What I'm still working on
+
+Filing work is now easier than deciding on it. The agent can write a good task in a minute, but choosing whether to do it still takes a person, so tasks pile up waiting for one.
+
+Testing items don't always get closed, either. A merged pull request moves its task by itself, and what we find in testing needs something like that too.
 
 The question I had in mind for this piece was what comes after waterfall and agile. I think it'll look something like how we work now. The agent keeps the plan up to date from work people are doing anyway, and an engineer gets a day with the problem and the AI before anyone meets about it. We're one team, though, and we've only worked this way since October 2026.
 
