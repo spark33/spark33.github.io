@@ -49,7 +49,7 @@ export default async () => {
     await p.close();
   }
   for (const L of ['', '/ko']) {
-    let p = await open(L + '/', 768, 1024); const home = await p.evaluate(() => { const f = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize); return { h1: f('h1'), h2: f('#h-work'), over: document.documentElement.scrollWidth - innerWidth }; });
+    let p = await open(L + '/', 768, 1024); const home = await p.evaluate(() => { const f = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize); return { h1: f('h1'), h2: f('#h-writing'), over: document.documentElement.scrollWidth - innerWidth }; });
     ok(`passes 768 ${L || '/en'}: the home fits the page`, home.over <= 0, JSON.stringify(home));
     await p.close();
     p = await open(L + '/about/', 768, 1024); const ab = await p.evaluate(() => ['h1', 'main h2'].map((s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize)));

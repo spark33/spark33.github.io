@@ -1,12 +1,12 @@
 import { B, LISTED, sleep, ok, setPhase, mk } from '../helpers.mjs';
 
 // The writing rows never move: every row's box is the same before and while you point at or focus any row, at 1440 and
-// 1024, on the home, the writing index and a piece's Keep reading; pointing underlines the title and nothing else
+// 1024, on the writing index and a piece's Keep reading; pointing underlines the title and nothing else
 const still = async () => {
   const rects = () => [...document.querySelectorAll('.rows > li')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height]; }).map((x) => x.map((v) => Math.round(v * 2) / 2));
   const diff = (a, b) => a.length !== b.length ? 99 : Math.max(0, ...a.flatMap((r, i) => r.map((v, k) => Math.abs(v - b[i][k]))));
   for (const [w, hgt] of [[1440, 900], [1024, 768]]) {
-    for (const path of ['/', '/ko/', '/writing/', '/writing/palette/', '/ko/writing/palette/']) {
+    for (const path of ['/writing/', '/ko/writing/', '/writing/palette/', '/ko/writing/palette/']) {
       const p = await mk({ w, h: hgt }); setPhase(`rows ${w} ${path}`);
       await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       await p.evaluate(() => document.querySelector('.rows').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(400);
@@ -23,8 +23,8 @@ const still = async () => {
       for (let i = 0; i < n; i++) { if (i) { await p.keyboard.press('Tab'); await sleep(250); } kb = Math.max(kb, diff(base, await p.evaluate(rects))); }
       ok(`${w} ${path}: no row moves on pointer or keyboard`, pt <= .5 && kb <= .5, `pointer ${pt}px, keyboard ${kb}px`);
       // headless Chrome reports no hover-capable pointer, so the hover rule is checked in the stylesheet: it underlines the title, nothing else
-      if (w === 1440 && path === '/') under = await p.evaluate(() => [...document.styleSheets].flatMap((ss) => { try { return [...ss.cssRules]; } catch { return []; } }).flatMap((r) => r.cssRules ? [...r.cssRules] : [r]).some((r) => /\.rows \.row:hover \.ti/.test(r.selectorText || '') && /underline/.test(r.style?.textDecoration || r.style?.textDecorationLine || '')));
-      if (w === 1440 && path === '/') ok('rows: pointing at a row underlines its title (and changes nothing else)', under);
+      if (w === 1440 && path === '/writing/') under = await p.evaluate(() => [...document.styleSheets].flatMap((ss) => { try { return [...ss.cssRules]; } catch { return []; } }).flatMap((r) => r.cssRules ? [...r.cssRules] : [r]).some((r) => /\.rows \.row:hover \.ti/.test(r.selectorText || '') && /underline/.test(r.style?.textDecoration || r.style?.textDecorationLine || '')));
+      if (w === 1440 && path === '/writing/') ok('rows: pointing at a row underlines its title (and changes nothing else)', under);
       await p.close();
     }
   }
@@ -41,7 +41,7 @@ const gaps = async () => {
         cv: cv ? [R(cv).top - R(cv.previousElementSibling).bottom, R(cv.nextElementSibling).top - R(cv).bottom].map(Math.round) : [],
         cols: new Set([...document.querySelectorAll('.glance .g-list > div')].map((e) => Math.round(R(e).left))).size, sw: document.documentElement.scrollWidth - innerWidth }; });
     const want = w < 768 ? 48 : 64, stacked = w < 1024, kase = path.endsWith('/baze/'), piece = /\/writing\/./.test(path), near = (x) => Math.abs(x - want) <= 1;
-    if (!kase) ok(`${w} ${path}: ${want}px between pieces${stacked ? ', at least twice the gap inside one' : ''}`, g.gaps.length === LISTED.length - (piece ? 2 : 1) && g.gaps.every(near) && (!stacked || g.own.every((x) => x > 0 && x * 2 <= want)), JSON.stringify(g));
+    if (!kase && path !== '/' && path !== '/ko/') ok(`${w} ${path}: ${want}px between pieces${stacked ? ', at least twice the gap inside one' : ''}`, g.gaps.length === LISTED.length - (piece ? 2 : 1) && g.gaps.every(near) && (!stacked || g.own.every((x) => x > 0 && x * 2 <= want)), JSON.stringify(g));
     if (path === '/' || path === '/ko/') ok(`${w} ${path}: ${want}px over and under the places`, g.cv.length === 2 && g.cv.every(near), JSON.stringify(g.cv));
     if (kase || piece) ok(`${w} ${path}: the glance card's facts are in ${kase && w === 820 ? 'two columns' : 'one column'}`, g.cols === (kase && w === 820 ? 2 : 1) && g.sw <= 0, JSON.stringify(g));
     await p.close();

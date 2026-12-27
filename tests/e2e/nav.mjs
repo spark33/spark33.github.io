@@ -6,11 +6,11 @@ export default async () => {
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(500); loads = 0;
   await p.evaluate(() => (window.__m = 1));
   const alive = async () => (await p.evaluate(() => window.__m)) === 1;
-  await p.evaluate(() => document.querySelector('#work a[href="/work/baze/"]').click()); await sleep(900);
+  await p.evaluate(() => document.querySelector('.under-strip a[href="/work/baze/"]').click()); await sleep(900);
   ok('nav home→case', p.url().endsWith('/work/baze/') && await alive());
   ok('case: the nav marks Work', await p.$eval('.snav [aria-current="page"]', (a) => a.getAttribute('href')) === '/work/baze/');
   await p.goBack(); await sleep(900);
-  ok('browser Back → home, content matches', new URL(p.url()).pathname === '/' && !!(await p.$('.page-head .expand a.zoom')) && await alive());
+  ok('browser Back → home, content matches', new URL(p.url()).pathname === '/' && !!(await p.$('.strip img')) && await alive());
   await p.goForward(); await sleep(900);
   ok('browser Forward → case, content matches', !!(await p.$('.case h1')) && await alive());
   ok('case: the pieces about Baze are linked after the result, not under the bet', await p.evaluate(() => { const a = [...document.querySelectorAll('.case a[href*="/writing/"]')], end = document.querySelector('#result'); return a.length >= 2 && a.every((x) => end.compareDocumentPosition(x) === Node.DOCUMENT_POSITION_FOLLOWING); }));
@@ -25,7 +25,7 @@ export default async () => {
   await p.evaluate(() => document.querySelector('.snav .name').click()); await sleep(900);
   await p.evaluate(() => document.querySelector('#writing').scrollIntoView({ behavior: 'instant' })); await sleep(400);
   const y0 = await p.evaluate(() => scrollY);
-  await p.evaluate(() => document.querySelector('#writing .rows a').click()); await sleep(900);
+  await p.evaluate(() => document.querySelector('#writing .story .links a').click()); await sleep(900);
   await p.goBack(); await sleep(1200);
   const y1 = await p.evaluate(() => scrollY);
   ok('home → piece → Back restores scroll', new URL(p.url()).pathname === '/' && Math.abs(y1 - y0) < 60, `y0=${y0} y1=${y1}`);
