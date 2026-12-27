@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { B, EN, KO, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
+import { B, EN, KO, OUT, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
 
 // The library (/library/): it shows every part of the site, it's drawn from the pages themselves, and nothing leads to it but one link in the footer
 const AT = ['/library/', '/ko/library/'];
@@ -142,7 +142,7 @@ async function nav() {
       for (let i = 0; i < 90; i++) {
         const more = await r.evaluate((s) => { const a = document.querySelector(`[data-step="${s}"]`); if (!a.hasAttribute('href')) return false; a.click(); return true; }, step); if (!more) break;
         await frame(r); const x = await r.evaluate(at); seen.push(`#${x.id}`);
-        if (x.id !== 'contents' && (x.cur !== x.id || Math.abs(x.gap - 24) > 2 || x.stuck !== 0) || x.over > 0) bad.push(JSON.stringify(x));
+        if (x.id !== 'contents' && (x.cur !== x.id || Math.abs(x.gap - 24) > 2 || x.stuck !== -1) || x.over > 0) bad.push(JSON.stringify(x));
       }
       return { seen, bad };
     };
@@ -159,7 +159,7 @@ async function nav() {
     await r.click('.lib-step button'); await sleep(200);
     const open = await r.evaluate(() => { const a = document.querySelector('.lib-all'), b = a.getBoundingClientRect(), bar = document.querySelector('.lib-bar').getBoundingClientRect(); return { open: a.matches(':popover-open'), under: Math.abs(b.top - bar.bottom) <= 1, fits: b.bottom <= innerHeight + 1 && b.left >= 0 && b.right <= innerWidth + 1, over: a.scrollWidth - a.clientWidth, small: [...a.querySelectorAll('a')].filter((x) => x.getBoundingClientRect().height < 24).length }; });
     ok(`${t}: the part's name opens the list, under the bar and inside the screen`, open.open && open.under && open.fits && open.over <= 0 && !open.small, JSON.stringify(open));
-    if (OUT) await r.screenshot({ path: `${OUT}/library-nav-${w}.png` });
+    await r.screenshot({ path: `${OUT}/library-nav-${w}.png` });
     await r.keyboard.press('Escape'); await sleep(100);
     const shut = await r.evaluate(() => ({ open: document.querySelector('.lib-all').matches(':popover-open'), focus: document.activeElement.matches('.lib-step button') }));
     ok(`${t}: Escape closes it and gives the keyboard back`, !shut.open && shut.focus, JSON.stringify(shut));

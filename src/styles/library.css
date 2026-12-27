@@ -17,18 +17,21 @@
 .lib-state a{ margin-right:var(--s4); }
 
 /* the bar: under the list at the top, and on screen from there. Everything you can jump to stops under it */
-html:has(.lib-bar){ --lib-bar:56px; scroll-padding-top:calc(var(--lib-bar) + var(--s5)); }
-.lib-bar{ position:sticky; top:0; z-index:5; margin-top:var(--gap-block); border-block:1px solid var(--line); background:var(--ground); font-size:var(--fs-small); line-height:var(--lh-small); }
-.lib-bar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:var(--s6); height:calc(var(--lib-bar) - 2px); }
+html:has(.lib-bar){ --lib-bar:56px; scroll-padding-top:calc(var(--lib-bar) + var(--s5) - 1px); }
+.lib-bar{ position:sticky; top:-1px; z-index:5; margin-top:var(--gap-block); border-block:1px solid var(--line); background:var(--ground); font-size:var(--fs-small); line-height:var(--lh-small); }
+.lib-bar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:var(--s4); height:calc(var(--lib-bar) - 2px); }
 .lib-groups{ min-width:0; }
-.lib-groups ul{ position:relative; display:flex; gap:clamp(14px, 1.25vw, 18px); overflow-x:auto; scrollbar-width:none; }
+.lib-groups ul{ position:relative; display:flex; gap:var(--s4); overflow-x:auto; scrollbar-width:none; }
+.lib-groups [data-cut]{ mask-image:linear-gradient(to right, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent); }
+.lib-groups [data-cut~=left]{ --l:var(--s6); }
+.lib-groups [data-cut~=right]{ --r:var(--s6); }
 .lib-groups a{ display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; text-decoration:none; }
 .lib-groups a:focus-visible, .lib-step :focus-visible{ outline-offset:-3px; }
 .lib-groups [aria-current], .lib-all [aria-current]{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
 @media (hover:hover){ .lib-groups a:not([aria-current]):hover{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.3em; } }
 .lib-step{ flex:none; display:flex; margin-right:calc(-1 * var(--s3)); }
 .lib-step a, .lib-step button{ display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
-.lib-step button{ gap:var(--s2); width:14.5rem; font-size:inherit; font-weight:var(--sans-w-strong); }
+.lib-step button{ gap:var(--s2); width:12rem; font-size:inherit; font-weight:var(--sans-w-strong); }
 .lib-now{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .lib-step a::before, .lib-step button::after{ content:""; flex:none; width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; rotate:-45deg; translate:-2px 0; }
 .lib-step a:first-child::before{ rotate:135deg; translate:2px 0; }

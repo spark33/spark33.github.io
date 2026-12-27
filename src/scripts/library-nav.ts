@@ -18,9 +18,17 @@ export function libraryNav(lib: HTMLElement) {
   });
 
   const pad = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, y = (el: HTMLElement) => el.getBoundingClientRect().top;
+  // more groups than fit: the row fades where it goes on
+  const cut = () => { const { scrollLeft: x, clientWidth: w, scrollWidth: s } = strip; strip.dataset.cut = [x > 1 && 'left', x < s - w - 1 && 'right'].filter(Boolean).join(' '); };
+  strip.addEventListener('scroll', cut, { passive: true, signal });
+
+  // where a jump landed. When something above it changes height it's put back there, until you scroll away
+  let held: { el: HTMLElement; y: number; till: number } | null = null, tall = 0;
   let cur = -1;
   const show = () => {
-    const line = pad() + 4; let i = 0; while (i + 1 < stops.length && y(stops[i + 1].at) <= line) i++;
+    // the part you jumped to, while you're still there; else the last one that starts above the line
+    let i = held && held.y === pad() ? stops.findIndex((s) => s.el === held!.el || s.at === held!.el) : -1;
+    if (i < 0) { const line = pad() + 4; i = 0; while (i + 1 < stops.length && y(stops[i + 1].at) <= line) i++; }
     if (i === cur) return; cur = i;
     const { id, name, group } = stops[i]; now.textContent = name;
     ([[back, stops[i - 1], 'Previous'], [next, stops[i + 1], 'Next']] as const).forEach(([a, s, word]) => {
@@ -33,11 +41,9 @@ export function libraryNav(lib: HTMLElement) {
     });
   };
 
-  // where a jump landed. When something above it changes height it's put back there, until you scroll away
-  let held: { el: HTMLElement; y: number; till: number } | null = null, tall = 0;
   const settle = () => { if (held && Math.abs(y(held.el) - held.y) > 1) scrollBy({ top: y(held.el) - held.y, behavior: 'instant' }); };
   const hold = (el: HTMLElement, at = pad()) => { held = { el, y: at, till: performance.now() + 400 }; requestAnimationFrame(() => { settle(); show(); }); };
-  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); show(); }); size.observe(lib);
+  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); show(); cut(); }); size.observe(lib);
   addEventListener('scroll', () => {
     if (held && Math.abs(y(held.el) - held.y) > 1) { if (performance.now() < held.till) settle(); else if (document.documentElement.scrollHeight === tall) held = null; }
     show();
@@ -66,7 +72,7 @@ export function libraryNav(lib: HTMLElement) {
     const r = bar.getBoundingClientRect(), low = r.bottom > innerHeight / 2;
     all.style.inset = low ? `auto 0 ${innerHeight - r.top}px` : `${r.bottom}px 0 auto`; all.style.maxHeight = `${low ? r.top : innerHeight - r.bottom}px`;
   }, { signal });
-  all.addEventListener('toggle', () => { all.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); }, { signal });
+  all.addEventListener('toggle', () => { all.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }, { signal });
 
   const el = get(decodeURIComponent(location.hash.slice(1))); show();
   if (el && lib.contains(el)) requestAnimationFrame(() => { if (Math.abs(y(el) - pad()) < 40) hold(el); });
