@@ -27,9 +27,9 @@ export const ROLE = 'I lead product and frontend for Baze, one account for 80+ A
 export const UI = {
   en: {
     locale: 'en-US', ogLocale: 'en_US', name: 'Sean Park',
-    title: 'Sean Park · Product lead at Mindlogic, Seoul',
-    h1: 'Sean Park, product lead at Mindlogic in Seoul',
-    intro: (ml: string) => `Product lead at ${ml}, Seoul.`,
+    title: 'Sean Park · Product & Frontend Lead at Mindlogic, Seoul',
+    h1: 'Sean Park, product and frontend lead at Mindlogic in Seoul',
+    intro: (ml: string) => `Product & Frontend Lead at ${ml}, Seoul.`,
     mindlogic: 'Mindlogic', baze: 'Baze',
     toTop: 'Back to the top', theme: 'Switch theme', langNav: 'Language', toc: 'Contents',
     switchTo: 'Read in English', // feedforward on the EN link (shown on Korean pages)
@@ -124,9 +124,9 @@ export const UI = {
   },
   ko: {
     locale: 'ko-KR', ogLocale: 'ko_KR', name: '박상현',
-    title: '박상현 · 서울 마인드로직 프로덕트 리드',
-    h1: '박상현, 서울 마인드로직의 프로덕트 리드',
-    intro: (ml: string) => `서울 ${ml}의 프로덕트 리드.`,
+    title: '박상현 · 서울 마인드로직 프로덕트·프론트엔드 리드',
+    h1: '박상현, 서울 마인드로직의 프로덕트·프론트엔드 리드',
+    intro: (ml: string) => `서울 ${ml}의 프로덕트·프론트엔드 리드.`,
     mindlogic: '마인드로직', baze: '베이즈',
     toTop: '맨 위로', theme: '테마 바꾸기', langNav: '언어', toc: '목차',
     switchTo: '한국어로 보기', // feedforward on the 한 link (shown on English pages)
@@ -181,7 +181,7 @@ export const UI = {
       foot: '무엇을 만들고 계신지 들려주세요. 메일은 전부 읽어요.', tonight: '오늘 밤 달: ', copy: ['복사', '메일 주소 복사'], built: '서울에서 손수 만들었어요.',
       homeTitle: '박상현 · 베이즈 프로덕트·프론트엔드 리드',
       homeDesc: '안녕하세요, 박상현이에요. AI 모델 80여 개를 계정 하나로 쓰는 베이즈의 프로덕트·프론트엔드 리드예요. 베이즈는 서울 마인드로직에서 만들고 있고 지금까지 75만 명이 썼어요.',
-      claim: '안녕하세요, 박상현이에요. AI\u00a0모델 80여\u00a0개를 계정 하나로 쓰는 베이즈의 프로덕트\u2060·프론트엔드 리드예요.',
+      claim: '안녕하세요, 박상현이에요. AI\u00a0모델 80여\u00a0개를 계정 하나로 쓰는 베이즈의 프로덕트\u2060·\u200b프론트엔드\u00a0리드예요.',
       lead: '베이즈는 서울 마인드로직에서 만들고 있고 지금까지 75만\u00a0명이 썼어요. 동료들은 제가 있으면 회의가 더 즐거워진다고 해요.',
       swap: { show: '영어로 보기', hide: '원본 보기', note: '글자만 번역했다.' },
       openFull: '원본 크기로 보기: ', play: '영상 재생: ', wasNamed: '팩트챗', asksNote: '요청 네 번이 한 번으로',
