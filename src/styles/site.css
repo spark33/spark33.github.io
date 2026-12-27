@@ -159,7 +159,7 @@ header.wrap{ position:relative; z-index:2; }
 .story .told{ grid-column:4 / span 6; margin-top:var(--gap-in); }
 .story .told > p{ max-width:calc(var(--fs-body) * 34); }
 .story .told > p + p{ margin-top:var(--s4); }
-.story .told > .dek{ font-size:var(--fs-lead); line-height:1.4; }
+.story .told > .dek{ font-size:var(--fs-lead); line-height:var(--lh-ui); }
 .story .told > .links{ margin-top:var(--s2); }
 .story .pbody{ margin-top:var(--gap-group); }
 .story .pbody > .lead{ margin-bottom:0; }
