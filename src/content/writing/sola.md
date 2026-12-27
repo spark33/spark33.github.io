@@ -29,7 +29,7 @@ So the rule got a second half: a routine that does real work keeps its own slot,
 <figure class="mornings">
 <ol role="list">
 <li><p><b>Before October 13</b> Up to five messages</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>Sorts the mail</span></li><li><time>9:11</time><span>Money tasks</span></li><li><time>9:17</time><span>Tonight</span></li><li><time>9:23</time><span>Key dates</span></li><li><time>9:41</time><span>Overdue</span></li></ul></li>
-<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><i><del data-pen="strike-1">Sorts the mail</del></i></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
+<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><i><del data-pen="strike-1" data-tone="blue">Sorts the mail</del></i></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 <li><p><b>From October 16</b> One reminder, one receipt</p><ul role="list"><li class="does own"><time>7:43</time><span>Sorts the mail</span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 </ol>
 <figcaption>Everything that could message me in the morning, in October 2026. Gray reminds me, black does work. The 9:41 ran on Mondays and Thursdays.</figcaption>
