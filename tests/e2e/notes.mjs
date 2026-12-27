@@ -63,6 +63,8 @@ async function holding() {
     if (size) await p.evaluate((z) => { document.documentElement.style.fontSize = z + '%'; }, size); await p.evaluate(() => document.fonts.ready); await sleep(150);
     const s = await p.evaluate(see);
     ok(`notes /under-construction/ ${w}${size ? ` at ${size}% text` : ''}: one left edge, the scribble is under "isn't", the arrow goes from "email me" to the address, and no mark is on other words`, s.pens === 3 && s.edges === 1 && s.under && s.lands && s.gap > 0 && s.gap < 32 && s.starts > -4 && s.starts < 32 && !s.hits && s.wide <= 0 && (size || s.tall <= 0), JSON.stringify(s));
+    // the text got bigger after the marks were drawn: they're drawn again for it, the same as on a page that opened that way
+    if (size) { const now = () => p.evaluate(() => [...document.querySelectorAll('.pen path')].map((x) => x.getAttribute('d')).join()), a = await now(); for (const v of ['40px', '']) { await p.evaluate((v) => { document.querySelector('main').style.paddingRight = v; }, v); await sleep(200); } ok(`notes /under-construction/ ${w} at ${size}% text: the marks were refitted`, a === await now(), a.length + ''); }
     await p.close();
   }
   // drawn once by the pen, there at once with reduced motion, and the plain version without script and on paper
