@@ -89,7 +89,7 @@ export default async () => {
       // the open viewer in its frame is only a picture, and a click with a modifier key stays the browser's
       const fr = await r.evaluate(async () => {
         const v = document.querySelector('.lib-frame[src*=viewer]'), dlg = v.contentDocument.querySelector('dialog[open]'), at = document.activeElement?.tagName;
-        const links = document.querySelector('.lib-frame[src*="/links/"]'), w = links.contentWindow, a = links.contentDocument.querySelector('a.link[href^="/"]'), was = [];
+        const links = document.querySelector('.lib-frame[src*="/rows/"]'), w = links.contentWindow, a = links.contentDocument.querySelector('a[href^="/"]'), was = [];
         w.addEventListener('click', (e) => { was.push(e.defaultPrevented); e.preventDefault(); });
         for (const k of ['ctrlKey', 'metaKey', 'shiftKey']) a.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, [k]: true }));
         return { open: !!dlg, at, was, here: location.pathname };
