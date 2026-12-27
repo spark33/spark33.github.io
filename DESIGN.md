@@ -46,11 +46,11 @@ assembled from those two files; never edit a token there by hand, change the des
    piece is about how a page looked then (the login page's teal, October 2026), the old capture and its date stay. An archived page is shown only as far as the archive kept it: mindlogic.ai's 2023 logo is a file from 2025
    there, so the picture is cut to the headline and the caption says so.
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
-   A caption is as wide as about 60 characters (`--cap`), and left-aligned in the viewer too. What to follow next goes on a line of its own under it, not at the end of it (the home's picture, 2026-12-27). The case study opens with the model picker at full width: the choice it's about.
+   A caption is as wide as about 60 characters (`--cap`), and left-aligned in the viewer too. What to follow next goes on a line of its own under it, not at the end of it (2026-12-27). The case study opens with the model picker at full width: the choice it's about.
 7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
-   back into it (200ms, and it turns around if you change your mind halfway); a row's title goes to the top of its piece (280ms), and
-   back to its row when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
+   back into it (200ms, and it turns around if you change your mind halfway); a row's title, or a story's on the home, goes to the top of its piece (280ms), and
+   back to where it was when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
    and reduced motion and `?still=1` skip both.
 9. **A heading's line adds something.** It doesn't repeat what the lead just said (a role, a number, a name); if it has nothing new, the heading stands alone, as Keep reading does.
 10. **No last line of one word.** One rule sets it for the whole page (`text-wrap:pretty` on `main` and the footer, 2026-12-27); titles, headings and hand notes balance instead. A paragraph
@@ -111,7 +111,7 @@ assembled from those two files; never edit a token there by hand, change the des
 
 The site goes live only when everything on it is real (Sean: "I want all the real content to be completed before the site is live").
 
-- A piece is listed only once it has a body: `stage: essay` (a full piece) or `stage: note` (150–300 words). An `idea` keeps its page for the preview but stays off the home list, the writing index, Keep reading and the case study.
+- A piece is listed only once it has a body: `stage: essay` (a full piece) or `stage: note` (150–300 words). An `idea` keeps its page for the preview but stays off the home, the writing index, Keep reading and the case study.
 - Copy that isn't written yet isn't shown: the case study's TL;DR, bet and call and About's "How I work" are dashed "To write" boxes in the preview, and the site can't go live while one is left.
 - Inside a draft, a paragraph that starts with `[Sean:` is a note about what's still to write. The preview shows it as a dashed "To write" box (`src/lib/todo.mjs`).
 - `src/lib/launch.ts` fails the build if `UNDER_CONSTRUCTION` is false while any of the above is left.
@@ -150,8 +150,17 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`
 
 Sean: rows that opened on hover pushed the list around. So a row is a title with its dek beside it (under it on a phone), the whole row is the link, and
 pointing at it only underlines the title. `tests/e2e/rows.mjs` checks that every row's box stays the same on pointer and keyboard.
-Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, the home and Keep reading included, so a dek
-clearly belongs to its own title (2026-12-26). The home's list of places has the same gap over and under it. Both are measured there too.
+Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, Keep reading included, so a dek
+clearly belongs to its own title (2026-12-26). It's measured there too. The home has no rows since 2026-12-28; its stories are further apart (next section).
+
+## The home tells the pieces (2026-12-28)
+
+The hello, a strip of five pictures, five stories, a short About. It replaced one big picture of the model picker, a section on Baze and the list of rows; the picker is on the case study.
+
+- **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture jumps to its story. Two pictures are real screens and three are drawn, all by `scripts/og.mjs` into `public/strip/`; run it when a title or a piece's picture changes. The case study and baze.co are linked right under it.
+- **A story** (`Story.astro`) has no words of its own: the piece's title and dek, one of its paragraphs, the link, and one of its figures, cut out of the built piece. To change a story, change the piece. Which paragraph and figure is `PICK` in `src/views/Home.astro`; the build stops when one is gone, or when a listed piece has no story.
+- **One hand note on the page**, the planning board's own. Marks in the text stay in the piece.
+- **The order is the home's own**, Baze first. The writing index keeps its order.
 
 ## The library (2026-12-27)
 
@@ -161,7 +170,7 @@ Its own bar keeps the groups, the part you're in and a step either way on screen
 
 - **It never keeps a copy.** Components are cut out of the real pages while the site builds, sizes and colors are read from the stylesheets, and the annotations come from `src/annotate/variants.ts`. Change the site and the library has changed.
 - **A new component gets a line in `src/library/parts.ts`**: where it is on a page, and when to use it. The `library` tests fail when a component or a class name isn't shown.
-- **The pieces in Writing use the annotations**: put `data-pen` on words the text already has, or `data-note` on a figure, and the piece brings the kit's script and styles by itself. The home and the case study still use the marks in `src/scripts/hand.ts`.
+- **The pieces in Writing use the annotations**: put `data-pen` on words the text already has, or `data-note` on a figure, and the piece brings the kit's script and styles by itself. The home brings the kit's styles for the note one of its figures carries. The case study still uses the marks in `src/scripts/hand.ts`.
 
 ## Tried and cut
 
@@ -170,7 +179,7 @@ What the first design had (October to December 2026) and v2 doesn't. The code is
 - **A fixed rail** beside the page with the section, the contents and the email. v2 has a nav and a footer on every page, and no contents list.
 - **Cream paper, a serif and one seal-red accent, with a dark theme.** v2 is ink on white, and the color is in the marks.
 - **Titles that acted out their claim** when you pointed at them, **hover cards** on links, and an opening animation of the moon. In v2 nothing moves on hover, and the page shows at once.
-- **A tilted wall of drifting screens** as the home page's picture. v2 shows one real screen, big enough to read.
+- **A tilted wall of drifting screens** as the home page's picture. v2 showed one real screen, big enough to read, until the strip (2026-12-28). The strip stands still.
 - **A strip of sample decks** in that spot, and until 2026-12-27 on the case study. Sean: it "doesn't really represent my work".
 - **A schematic with invented tool names.** Sean: "If we don't have materials, then we shouldn't just make it up". Everything shown as the product is a real capture, and a drawing says it's a drawing.
 
