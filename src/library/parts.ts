@@ -22,7 +22,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'links', name: 'Buttons and links', use: 'One filled button on the site: Email. A small button has an outline. Everything else is a link.', phone: 0, samples: [
         { sel: '.action', label: 'Button', small: true, states: [...press('.action'), { name: 'Pressed', on: '.action', cls: 'ps-press' }] },
         { sel: '.replay', label: 'Small button', small: true, drop: 'mock', states: press('.replay') },
-        { sel: '.links .link', label: 'Link', small: true, states: press('.link') },
+        { sel: '.links.more .link', label: 'Link', small: true, states: press('.link') },
         { sel: '.pend .copy', label: 'Copy link', small: true, states: [...press('.copy'), { name: 'Copied', on: '.copy', text: c.copied }] },
       ] },
       { id: 'footer', name: 'Footer', use: 'On every page. The one field of color. Copy is for people whose mail isn’t set up.', phone: 420, samples: [
@@ -42,6 +42,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       ] },
       { id: 'story', name: 'Work section', use: 'The home page: a product, what it is for, and my part.', samples: [{ sel: '#work .grid.block:has(.col-head)', from: '/' }], phone: 780 },
       { id: 'notes', name: 'Margin note', use: 'Sources, credits and asides. Beside the line on a wide screen; under 1200px the number opens it.', samples: [{ sel: '.prose > p:has(.sn)' }], phone: 520, phoneState: { name: 'Open', on: '.sntoggle', attr: { checked: '' } } },
+      { id: 'gray', name: 'Gray line', use: 'Under the words it belongs to: sources, more to read, what was tried first.', samples: [{ sel: '.case .src' }, { sel: '.case .argued' }, { sel: '.post .tried' }], phone: 240 },
       { id: 'list', name: 'List', use: 'Steps or parallel things. Numbers only when the order matters.', samples: [{ sel: '.prose > ol' }, { sel: '.prose > ul' }], phone: 420 },
       { id: 'quote', name: 'Typed message', use: 'Something I typed, word for word.', samples: [{ sel: '.prose > blockquote' }], phone: 160 },
       { id: 'code', name: 'Command', use: 'Something to run. Copy sits beside it.', samples: [{ sel: '.prose > pre' }], phone: 160 },

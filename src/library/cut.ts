@@ -34,8 +34,7 @@ export function cut(list: Page[], s: Sample, ids: Set<string>, key: string, stat
   html = html.replace(/<script\b[\s\S]*?<\/script>/g, '');
   if (state) html = change(html, state);
   for (let a = el.parentNode; a?.tagName && !['MAIN', 'BODY', 'HTML'].includes(a.tagName); a = a.parentNode) {
-    if (s.drop) a.classList.remove(s.drop);
-    const tag = a.tagName.toLowerCase(), keep = ['class', 'style', 'lang', ...(s.whole ? ['data-where'] : [])].filter((k) => a.hasAttribute(k)).map((k) => ` ${k}="${a.getAttribute(k)!.replace(/"/g, '&quot;')}"`).join('');
+    const tag = a.tagName.toLowerCase(), keep = ['class', 'style', 'lang', ...(s.whole ? ['data-where'] : [])].filter((k) => a.hasAttribute(k)).map((k) => ` ${k}="${(k === 'class' && s.drop ? a.getAttribute(k)!.split(' ').filter((c) => c !== s.drop).join(' ') : a.getAttribute(k)!).replace(/"/g, '&quot;')}"`).join('');
     open = `<${tag}${keep} data-shell>${open}`; close += `</${tag}>`;
   }
   return { open, html: fresh(html, ids, key), close, page };

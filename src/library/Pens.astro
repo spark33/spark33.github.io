@@ -55,7 +55,7 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[da
       <p set:html={words('at a glance')} />
       <figure class="lib-noted"><p class="lib-over"><span data-pen={pen('note-1', 'arrow-1')} data-to="#pen-cell" data-from="left" data-at="top" data-flip>typed in by hand</span></p>
         <div class="figbox"><img src={sheet.getAttribute('src')!} width={sheet.getAttribute('width')!} height={sheet.getAttribute('height')!} alt={sheet.getAttribute('alt')!} loading="lazy" decoding="async" /><span class="target" id="pen-cell" style="left:26%;top:0;width:8%;height:10%"></span></div></figure>
-      <p data-pen={pen('margin-3')} set:html={mark(second, ['on top of the real one', 'highlight-3'])} />
+      <p data-pen={pen('margin-2')} set:html={mark(second, ['on top of the real one', 'highlight-3'])} />
       <p class="lib-choice t-h2"><del data-pen={pen('strike-1')}>Linear</del><del data-pen={pen('strike-2')} data-delay="250">Monday</del><span data-pen={pen('circle-4')} data-delay="700">the grid</span></p>
     </div></div></article>}
     <div class="wrap lib-grounds" lang={lang}>{['', 'card', 'field'].map((c) => <div class={c} data-on={c === 'field' ? 'blue' : undefined}>
