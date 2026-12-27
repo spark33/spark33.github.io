@@ -12,7 +12,7 @@ export default async () => {
   ok('copy: label comes back after a double click', (await p.$eval(btn, (e) => e.textContent)) === label, await p.$eval(btn, (e) => e.textContent));
   // v2 has no hover cards: pointing at a link or the Email button shows nothing extra and moves nothing
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  for (const sel of ['.snav .action', '.snav .links a', '#work a.link', '.site-foot .mail']) {
+  for (const sel of ['.snav .action', '.snav .links a', '.under-strip a.link', '.site-foot .mail']) {
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(150);
     const r0 = await p.$eval(sel, (e) => JSON.stringify(e.getBoundingClientRect()));
     await p.hover(sel); await sleep(500);
@@ -59,9 +59,9 @@ export default async () => {
   ok('keyboard: the skip link comes first', /^A\.skip/.test(seen[0]), seen[0]);
   ok('keyboard: every stop shows a focus ring', seen.every((s) => s.endsWith('ring') && !s.endsWith('NORING')), seen.join(' > '));
   ok('keyboard: the picture that opens at full size is a stop', seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
-  // Enter on a writing row opens the piece
-  await p.evaluate(() => document.querySelector('#writing .rows a').focus()); await sleep(200);
+  // Enter on a story's link opens the piece
+  await p.evaluate(() => document.querySelector('#writing .story .links a').focus()); await sleep(200);
   await p.keyboard.press('Enter'); await sleep(1000);
-  ok('keyboard: Enter on a row opens the piece', /\/writing\/[a-z-]+\/$/.test(p.url()), p.url());
+  ok('keyboard: Enter on a story's link opens the piece', /\/writing\/[a-z-]+\/$/.test(p.url()), p.url());
   await p.close();
 };
