@@ -34,7 +34,11 @@ export default async () => {
   const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
   const had = await p.evaluate(() => ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.pen'].filter((s) => !document.querySelector(s))); await p.emulateMediaType('print');
   const m = await p.evaluate(() => { const see = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).length, foot = getComputedStyle(document.querySelector('.site-foot .mail')).color;
-    return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.pen'].filter(see), foot, undrawn: [...document.querySelectorAll('.hlist del')].filter((x) => !/line-through/.test(getComputedStyle(x).textDecorationLine)).length + +(getComputedStyle(document.querySelector('.hlist .chose [data-pen]')).outlineStyle !== 'solid'), notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
-  ok('print: only screen parts are gone, the email is ink, the marks have their plain version, every margin note is there', !had.length && !m.gone.length && m.foot === 'rgb(17, 17, 17)' && !m.undrawn && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
+    return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.pen'].filter(see), foot, notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
+  ok('print: only screen parts are gone, the email is ink, every margin note is there', !had.length && !m.gone.length && m.foot === 'rgb(17, 17, 17)' && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
+  // the drawn marks have their plain version: a struck word is struck, a highlight is a flat fill
+  await p.emulateMediaType('screen'); await p.goto(B + '/writing/sola/', { waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
+  const plain = await p.evaluate(() => [...document.querySelectorAll('.post [data-pen^=strike], .post [data-pen^=highlight]')].map((x) => { const c = getComputedStyle(x); return x.dataset.pen.startsWith('strike') ? /line-through/.test(c.textDecorationLine) : c.backgroundColor !== 'rgba(0, 0, 0, 0)'; }));
+  ok('print: the drawn marks have their plain version', plain.length >= 2 && plain.every(Boolean), JSON.stringify(plain));
   await p.close();
 };
