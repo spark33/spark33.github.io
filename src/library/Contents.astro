@@ -1,0 +1,7 @@
+---
+// Every part of the library, by group: at the top of the page, and in the list the bar opens.
+import type { Group } from './contents';
+interface Props { list: Group[] }
+const { list } = Astro.props;
+---
+{list.map((g) => <><p><a class="link t-strong" href={`#${g.id}`}>{g.name}</a></p><p class="lib-links">{g.parts.map((p) => <a class="link" href={`#${p.id}`}>{p.name}</a>)}</p></>)}

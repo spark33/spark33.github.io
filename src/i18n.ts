@@ -71,7 +71,7 @@ export const UI = {
     // ── site v2 (2026-12-21, ported from prototypes/seanpark-site): the shell, the home, the writing index, About
     v2: {
       skip: 'Skip to the content', nav: 'Main', work: 'Work', writing: 'Writing', about: 'About', email: 'Email', otherLang: '한국어',
-      foot: 'Email me.', tonight: 'Tonight’s moon: ', copy: ['Copy', 'Copy the email address'],
+      foot: 'Email me.', tonight: 'Tonight’s moon: ', copy: ['Copy', 'Copy the email address'], library: 'Library',
       homeTitle: 'Sean Park · Product & Frontend Lead at Mindlogic, Seoul',
       homeDesc: 'I lead product and frontend for Baze, one account for 80+ AI models, at Mindlogic in Seoul. My site has a case study on Baze, a few essays, and a page about me.',
       claim: 'Hi, I’m Sean. I lead product and frontend for Baze in Seoul.',
@@ -135,7 +135,7 @@ export const UI = {
     nf: '없는 페이지예요.', nfBack: '첫 화면으로',
     v2: {
       skip: '본문으로 건너뛰기', nav: '주 메뉴', work: '작업', writing: '글', about: '소개', email: '이메일', otherLang: 'English',
-      foot: '메일 주세요.', tonight: '오늘 밤 달: ', copy: ['복사', '메일 주소 복사'],
+      foot: '메일 주세요.', tonight: '오늘 밤 달: ', copy: ['복사', '메일 주소 복사'], library: '라이브러리',
       homeTitle: '박상현 · 베이즈 프로덕트·프론트엔드 리드',
       homeDesc: '서울 마인드로직에서 베이즈(구 팩트챗)의 프로덕트와 프론트엔드를 이끌고 있는 박상현이에요. 베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요. 이 사이트에는 베이즈 케이스 스터디와 제가 쓴 글, 소개가 있어요.',
       claim: '안녕하세요, 박상현이에요. 서울에서 베이즈의 프로덕트와 프론트엔드를 이끌고\u00a0있어요.',

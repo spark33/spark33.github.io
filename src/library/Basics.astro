@@ -1,6 +1,7 @@
 ---
 // The library's first section: the tokens, drawn from what the stylesheets say (tokens.ts).
 import { colors, type, steps, gaps, radii, times, curves, weights, grid } from './tokens';
+import { BASICS } from './contents';
 import { UI, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -11,12 +12,11 @@ const ROLE: Record<string, string> = {
   '--card': 'Cards, and behind demos', '--wash': 'Behind code and picked rows', '--hatch': 'Stripes behind a demo', '--control': 'Outline of a small button',
 };
 const name = (k: string) => k.slice(2), both = (x: { wide: number; phone: number }) => (x.wide === x.phone ? `${x.wide}px` : `${x.wide}px, phone ${x.phone}px`);
-const PARTS = [['colors', 'Colors'], ['type', 'Type'], ['spacing', 'Spacing'], ['grid', 'Grid'], ['corners', 'Corners'], ['motion', 'Motion']];
 const EDGES: Record<number, string> = { 1: 'Headings', 4: 'Text', 9: 'Notes' };
 ---
 <section id="basics" aria-labelledby="h-basics" lang="en">
   <div class="wrap lib-top"><h2 class="t-title" id="h-basics">Basics</h2></div>
-  {PARTS.map(([id, title]) => <section class="lib-part" id={id} data-part aria-labelledby={`h-${id}`}><div class="wrap grid lib-cap">
+  {BASICS.map(({ id, name: title }) => <section class="lib-part" id={id} data-part aria-labelledby={`h-${id}`}><div class="wrap grid lib-cap">
     <h3 class="col-head t-h2" id={`h-${id}`}>{title}</h3>
     <div class="col-body">
       {id === 'colors' && <ul class="lib-colors">{colors.map((c) => <li><i style={`background:${c.css}`}></i><b>{c.names.map((k) => ROLE[k]).find(Boolean) ?? name(c.names[0])}</b><span>{c.css}{c.names.includes('--ground') ? '' : `, ${c.contrast}:1 on white`}</span><span>{c.names.map(name).join(', ')}</span></li>)}</ul>}

@@ -1,8 +1,10 @@
 ---
 // Holding page shown at the root for now, and the one page a visitor without the key sees. It stands alone (no nav),
-// in the site's own look: white, ink, Host Grotesk from this site, the title on column 1, the text on column 4,
+// in the site's own look: white, ink, Host Grotesk from this site, everything on one left edge (nothing hangs in a margin here),
 // tonight's moon beside the name as in the nav. The values are v2.css's tokens. It says who I am in the home page's words,
-// that the site isn't ready, and how to write to me; its one script is the email's Copy button, which isn't there without it.
+// that the site isn't ready, and how to write to me. Two marks by hand (src/annotate): a scribble under "isn't", and an arrow from
+// "email me" to the address. Its scripts are those and the email's Copy button, which isn't there without its own.
+import '../annotate/annotate.css';
 import Analytics from '../components/Analytics.astro';
 // While the site is gated this is the one page search engines can see, so it carries the
 // person entity (JSON-LD) and canonicals to itself. After launch it steps aside (noindex).
@@ -58,14 +60,17 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
       .moon path { fill: currentColor; }
       main { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-content: start; padding-block: 96px; }
       h1 { grid-column: 1 / -1; font-size: clamp(2.25rem, 3.33vw, 3rem); line-height: 1.12; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
-      main > div { grid-column: 4 / -1; max-width: 26em; text-wrap: pretty; }
-      .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 24px; }
+      main > div { grid-column: 1 / -1; max-width: 26em; text-wrap: pretty; }
+      .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 4rem; } /* room for the arrow */
+      .ask { white-space: nowrap; }
       .mail a, .mail button { min-height: 44px; padding: 8px 0; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
       .mail a { overflow-wrap: anywhere; }
       .mail button { min-width: max(44px, 4.5em); border: 0; background: none; text-align: left; cursor: pointer; }
       .mail button[hidden] { display: none; }
       .mail :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
       @media (hover: hover) { .mail :is(a, button):hover { text-decoration-thickness: 2px; } }
+      /* without the script, and on paper, the word is underlined and there's no arrow */
+      @media print, (scripting: none) { .mail { margin-top: 24px; } :global(.pen) { display: none; } h1 [data-pen] { text-decoration: underline 2px #0078bf; text-underline-offset: .14em; } }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .meta { padding-block: 32px; font-size: .875rem; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
       @media (max-width: 74.99em) { :root { --m: 48px; } }
@@ -74,20 +79,24 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
         body { font-size: 1.0625rem; }
         main { padding-block: 64px 0; row-gap: 32px; } /* the footer's own padding is the space under it, so a small phone still shows the whole page */
         h1 { font-size: clamp(1.625rem, 8.2vw, 2rem); }
-        main > div { grid-column: 1 / -1; }
       }
     </style>
   </head>
   <body>
     <header class="name"><svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" /><path d={moonD} /></svg>Sean Park</header>
     <main>
-      <h1>Hi, I’m Sean. My new site isn’t ready yet.</h1>
+      <h1>Hi, I’m Sean. My new site <span data-pen="underline-1">isn’t</span> ready yet.</h1>
       <div>
-        <p>{ROLE} If you’d like to see my work in the meantime, email me.</p>
-        <div class="mail"><a href={`mailto:${EMAIL}`}>{user}<wbr />@{host}</a><button type="button" aria-label={v.copy[1]} hidden>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
+        <p>{ROLE} If you’d like to see my work in the meantime, <span class="ask" data-pen="arrow-5" data-to="#mail" data-from="bottom" data-at="top" data-delay="800">email me.</span></p>
+        <div class="mail"><a id="mail" href={`mailto:${EMAIL}`}>{user}<wbr />@{host}</a><button type="button" aria-label={v.copy[1]} hidden>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
       </div>
     </main>
     <footer class="meta">Seoul, {year}</footer>
+    <script>
+      import { annotate } from '../annotate/annotate';
+      // each block by itself: the body is always as tall as the window, so it wouldn't say when the text gets bigger
+      document.querySelectorAll<HTMLElement>('h1, main > div').forEach((e) => annotate(e));
+    </script>
     <script is:inline define:vars={{ EMAIL, said }}>
       // as in the site's footer (src/scripts/site.ts): copies the address, or selects it when the browser won't, and says so
       const box = document.querySelector('.mail'), [a, b, say] = box.children, label = b.textContent; let t;
