@@ -52,18 +52,18 @@
  "/og/the-sheet.jpg": {
   "title": "We replaced Jira with a board that updates itself",
   "shows": [
+   "Planning",
    "기획 중",
-   "planning",
+   "Ready",
    "개발 준비 완료",
-   "ready",
-   "진행 중",
    "PR opened",
+   "진행 중",
+   "Merged to dev",
    "dev 머지",
-   "merged to dev",
+   "On staging",
    "staging 머지",
-   "on staging",
-   "완료",
-   "on main"
+   "On main",
+   "완료"
   ]
  },
  "/og/this-site.jpg": {
