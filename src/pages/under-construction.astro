@@ -3,6 +3,9 @@
 // in the site's own look: white, ink, Host Grotesk from this site, the title on column 1, the text on column 4,
 // tonight's moon beside the name as in the nav. The values are v2.css's tokens. It says who I am in the home page's words,
 // that the site isn't ready, and how to write to me; its one script is the email's Copy button, which isn't there without it.
+// It's marked up by hand (2026-12-27): a word of the heading corrected, the address circled, and a note in the margin beside it,
+// where the other pages' notes hang. The strokes are hand.ts's own (its circle, strike and arrow), written out so the page needs
+// no other script, and stretched to the words they're on.
 import Analytics from '../components/Analytics.astro';
 // While the site is gated this is the one page search engines can see, so it carries the
 // person entity (JSON-LD) and canonicals to itself. After launch it steps aside (noindex).
@@ -42,9 +45,11 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(holdingLd())} />
     <Analytics />
     <link rel="preload" href="/fonts/v2/host-latin-a0e7a9.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/v2/shantell-latin-8d3e33.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face { font-family: 'Host Grotesk'; font-weight: 400 600; font-display: swap; src: url(/fonts/v2/host-latin-a0e7a9.woff2) format('woff2'); }
-      :root { --ink: #111; --muted: #5c5c66; --m: 64px; --gutter: 24px; }
+      @font-face { font-family: 'Shantell Sans'; font-weight: 400 700; font-display: swap; src: url(/fonts/v2/shantell-latin-8d3e33.woff2) format('woff2'); }
+      :root { --ink: #111; --muted: #5c5c66; --note: #0078bf; --decide: #ff48b0; --m: 64px; --gutter: 24px; }
       * { box-sizing: border-box; margin: 0; }
       body {
         min-height: 100svh; display: flex; flex-direction: column;
@@ -56,36 +61,71 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
       .moon { width: 18px; height: 18px; overflow: visible; }
       .moon circle { fill: none; stroke: currentColor; stroke-width: 1.25px; }
       .moon path { fill: currentColor; }
-      main { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-content: start; padding-block: 96px; }
+      main { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; padding-block: 96px; }
       h1 { grid-column: 1 / -1; font-size: clamp(2.25rem, 3.33vw, 3rem); line-height: 1.12; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
-      main > div { grid-column: 4 / -1; max-width: 26em; text-wrap: pretty; }
-      .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 24px; }
+      main > p { grid-column: 4 / -1; max-width: 26em; margin-top: 48px; text-wrap: pretty; }
+      .mail { grid-column: 4 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; margin-top: 24px; }
       .mail a, .mail button { min-height: 44px; padding: 8px 0; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
       .mail a { overflow-wrap: anywhere; }
       .mail button { min-width: max(44px, 4.5em); border: 0; background: none; text-align: left; cursor: pointer; }
       .mail button[hidden] { display: none; }
       .mail :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
       @media (hover: hover) { .mail :is(a, button):hover { text-decoration-thickness: 2px; } }
+      /* the pen, in the order it's used: "almost" struck, "not" written in after it, the address circled, a note level with it
+         whose arrow ends at the circle. Drawn into the words' own boxes, so the marks keep to them at any width or text size */
+      .struck { position: relative; margin-right: .22em; white-space: nowrap; }
+      .struck::before { content: attr(data-was); } /* not in the page's text: the heading reads clean when it's copied, searched or read aloud */
+      .struck svg { position: absolute; left: -.08em; top: .57em; width: calc(100% + .16em); height: .2em; }
+      .written { display: inline-block; font-family: 'Shantell Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1; color: var(--note); }
+      .mail a { position: relative; }
+      .ring { position: absolute; left: -19px; top: -5px; width: calc(100% + 40px); height: calc(100% + 11px); pointer-events: none; }
+      main > .note { grid-column: 1 / span 3; display: flex; align-items: center; max-width: none; min-height: 45px; margin: 24px 6px 0 0; font: 400 1.5rem/1.2 'Shantell Sans', system-ui, sans-serif; color: var(--note); }
+      .to { flex: 1; position: relative; height: 36px; margin-left: 8px; }
+      .to svg { position: absolute; top: 0; left: 0; width: 100%; height: 36px; }
+      .to .tip { left: auto; right: 0; width: 16px; }
+      .pen { overflow: visible; fill: none; stroke: var(--note); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+      .pen path { vector-effect: non-scaling-stroke; }
+      .struck .pen { stroke-width: 3px; }
+      .ring { stroke: var(--decide); stroke-width: 2.5px; }
+      .down { display: none; }
+      @property --turn { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+      @media (prefers-reduced-motion: no-preference) {
+        .struck svg { animation: draw 360ms cubic-bezier(.45, 0, .2, 1) 300ms both; }
+        .written { animation: draw 360ms cubic-bezier(.45, 0, .2, 1) 700ms both; }
+        .ring { animation: turn 520ms cubic-bezier(.45, 0, .2, 1) 1150ms both; -webkit-mask: conic-gradient(from -76deg, #000 var(--turn), #0000 0); mask: conic-gradient(from -76deg, #000 var(--turn), #0000 0); }
+        :is(.to, .down) { animation: draw 360ms cubic-bezier(.45, 0, .2, 1) 1700ms both; }
+      }
+      @keyframes draw { from { clip-path: inset(-12px 100% -12px -4px); } to { clip-path: inset(-12px -4px -12px -4px); } }
+      @keyframes turn { from { --turn: 0deg; } to { --turn: 360deg; } }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .meta { padding-block: 32px; font-size: .875rem; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
       @media (max-width: 74.99em) { :root { --m: 48px; } }
+      @media (max-width: 67.99em) { .note span:first-child { width: min-content; min-width: 4.2em; } }
       @media (max-width: 47.99em) {
         :root { --m: 20px; }
         body { font-size: 1.0625rem; }
-        main { padding-block: 64px 0; row-gap: 32px; } /* the footer's own padding is the space under it, so a small phone still shows the whole page */
+        main { padding-block: 64px 0; } /* the footer's own padding is the space under it, so a small phone still shows the whole page */
         h1 { font-size: clamp(1.625rem, 8.2vw, 2rem); }
-        main > div { grid-column: 1 / -1; }
+        main > p, main > .note, .mail { grid-column: 1 / -1; }
+        main > p { margin-top: 32px; }
+        /* over the address, its arrow coming down to it */
+        main > .note { min-height: 0; margin: 16px 0 0; font-size: 1.375rem; }
+        .note span:first-child { order: 1; width: auto; }
+        .to { display: none; }
+        .down { display: block; flex: none; width: 30px; height: 40px; margin: 8px 6px 0 6px; }
+        .mail { margin-top: 4px; }
+        .ring { left: -14px; width: calc(100% + 28px); }
       }
     </style>
   </head>
   <body>
     <header class="name"><svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" /><path d={moonD} /></svg>Sean Park</header>
     <main>
-      <h1>Hi, I’m Sean. My new site isn’t ready yet.</h1>
-      <div>
-        <p>{ROLE} If you’d like to see my work in the meantime, email me.</p>
-        <div class="mail"><a href={`mailto:${EMAIL}`}>{user}<wbr />@{host}</a><button type="button" aria-label={v.copy[1]} hidden>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
-      </div>
+      <h1>Hi, I’m Sean. My new site is <span class="struck" data-was="almost" aria-hidden="true"><svg class="pen" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 7.6C4.2 7.3 16.7 6 25 5.8C33.3 5.6 41.7 6.7 50 6.4C58.3 6.1 66.7 4.5 75 3.9C83.3 3.4 95.8 3.3 100 3.2" /></svg></span><span class="written">not</span> ready yet.</h1>
+      <p>{ROLE} If you’d like to see my work in the meantime, email me.</p>
+      <p class="note"><span>this part works</span><span class="to" aria-hidden="true"><svg class="pen" viewBox="0 0 100 36" preserveAspectRatio="none"><path d="M0 18Q50 -6 100 18" /></svg><svg class="pen tip" viewBox="0 0 16 36"><path d="M3.2 20.2L16 18L7.2 8.4" /></svg></span>
+        <svg class="pen down" viewBox="0 0 30 40" aria-hidden="true"><path d="M28 6Q6 6 8 36M1 25L8 36L13.5 24.2" /></svg></p>
+      <div class="mail"><a href={`mailto:${EMAIL}`}>{user}<wbr />@{host}<svg class="pen ring" viewBox="-3 -3 256 51" preserveAspectRatio="none" aria-hidden="true"><path d="M10 9.2C12.3 8.5 17.7 6.3 23.9 5.2C30.1 4.1 37.6 3.2 47.1 2.5C56.5 1.7 62.6 1.1 80.6 0.7C98.5 0.3 135.6 0 154.7 0C173.8 -0 183.8 0.2 195 0.6C206.3 1.1 214.6 1.8 222.2 2.9C229.8 3.9 236.1 5.2 240.7 6.9C245.3 8.5 248.3 9.7 249.8 12.9C251.4 16.2 251.1 22.9 249.9 26.4C248.8 29.9 246.2 31.8 243 33.7C239.7 35.7 235.7 36.9 230.3 38.2C225 39.5 219.2 40.5 211 41.3C202.7 42.2 198.2 42.9 180.7 43.5C163.2 44 126 44.4 105.9 44.5C85.7 44.7 71.9 44.6 59.8 44.3C47.7 43.9 40.6 43.3 33.4 42.4C26.1 41.5 20.9 40.3 16.2 38.8C11.5 37.2 7.9 36.2 5.2 33.1C2.5 30 0.5 23.9 0 20.3C-0.5 16.8 -0 14.1 2.3 12C4.6 9.8 8.5 8.6 14.1 7.3C19.6 6 32.1 4.7 35.7 4.1" /></svg></a><button type="button" aria-label={v.copy[1]} hidden>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
     </main>
     <footer class="meta">Seoul, {year}</footer>
     <script is:inline define:vars={{ EMAIL, said }}>
