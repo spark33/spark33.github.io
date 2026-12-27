@@ -19,6 +19,7 @@
 /* a sample: full width, on the page's own grid */
 .lib-stage{ display:flow-root; margin-top:var(--s7); }
 .lib-state + .lib-stage{ margin-top:var(--s4); }
+[data-old] + .lib-stage{ margin-top:var(--s7); }
 .lib-stage [data-shell]{ margin-block:0 !important; min-height:0; }
 .lib-stage [data-shell]:not(.field, .field *, .snav){ padding-block:0; }
 .lib-stage > :first-child, .lib-stage [data-shell] > :first-child{ margin-top:0; }
@@ -71,7 +72,7 @@ body[data-page=library-part] > :is(header, .site-foot, .skip){ display:none; }
 .lib-variants .wide{ grid-column:1 / -1; }
 .lib-variants li{ display:flex; flex-direction:column; justify-content:flex-end; }
 .lib-sample{ padding-block:var(--s3) var(--s5); font-size:var(--fs-h2); line-height:var(--lh-h2); font-weight:var(--sans-w-strong); letter-spacing:var(--h2-track); }
-.lib-sample .block{ display:block; width:fit-content; max-width:30em; margin-inline:var(--s6); font-size:var(--fs-body); line-height:var(--lh-body); font-weight:var(--sans-w); letter-spacing:0; }
+.lib-sample .block{ display:block; width:fit-content; max-width:30em; margin:0 var(--s6); font-size:var(--fs-body); line-height:var(--lh-body); font-weight:var(--sans-w); letter-spacing:0; }
 .lib-sample .pair{ display:flex; align-items:center; gap:clamp(3rem, 9vw, 7rem); }
 .lib-sample .far{ gap:clamp(5.5rem, 24vw, 19rem); }
 .lib-sample .low{ align-items:flex-end; }
