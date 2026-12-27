@@ -166,11 +166,11 @@ async function nav() {
     const shut = await r.evaluate(() => ({ open: document.querySelector('.lib-all').matches(':popover-open'), focus: document.activeElement.matches('.lib-step button') }));
     ok(`${t}: Escape closes it and gives the keyboard back`, !shut.open && shut.focus, JSON.stringify(shut));
     await r.click('.lib-step button'); await sleep(150);
-    await r.evaluate(() => document.querySelector('.lib-all a[href="#whiteboard"]').click()); await sleep(1500);
+    await r.evaluate(() => document.querySelector('.lib-all a[href="#mock"]').click()); await sleep(1500);
     const far = await r.evaluate(at), closed = await r.evaluate(() => !document.querySelector('.lib-all').matches(':popover-open'));
-    ok(`${t}: a link in the list closes it and lands, and stays there while the frames above load`, closed && far.cur === 'whiteboard' && Math.abs(far.gap - 24) <= 2, JSON.stringify(far));
+    ok(`${t}: a link in the list closes it and lands, and stays there while the frames above load`, closed && far.cur === 'mock' && Math.abs(far.gap - 24) <= 2, JSON.stringify(far));
     await r.evaluate(() => { const d = document.createElement('div'); d.id = 'grow'; d.style.height = '600px'; d.style.overflowAnchor = 'none'; document.documentElement.style.overflowAnchor = 'none'; document.querySelector('#colors').append(d); }); await sleep(200);
-    const grown = await r.evaluate(at); ok(`${t}: also in a browser that doesn't hold its place`, grown.cur === 'whiteboard' && Math.abs(grown.gap - 24) <= 2, JSON.stringify(grown));
+    const grown = await r.evaluate(at); ok(`${t}: also in a browser that doesn't hold its place`, grown.cur === 'mock' && Math.abs(grown.gap - 24) <= 2, JSON.stringify(grown));
     await r.evaluate(() => scrollBy(0, 300)); await sleep(150); const y0 = await r.evaluate(() => scrollY);
     await r.evaluate(() => { document.querySelector('#grow').style.height = '601px'; }); await sleep(150);
     ok(`${t}: but not once you scroll away`, Math.abs(await r.evaluate(() => scrollY) - y0) <= 2);
