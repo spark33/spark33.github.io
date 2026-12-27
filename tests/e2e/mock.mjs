@@ -20,7 +20,7 @@ export default async () => {
   ok('mock: page did not scroll by itself', Math.abs((await p.evaluate(() => scrollY)) - y) < 5);
   // the demo plays by itself, and stops the moment you use it: your pick stays, by mouse and by keyboard
   for (const how of ['mouse', 'keyboard']) {
-    await p.goto('about:blank'); await p.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
+    await p.goto(B + '/about/'); await p.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
     await p.evaluate(() => document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(1200); // it's still typing the old name
     const shape = () => p.$eval('.mbtn', (b) => getComputedStyle(b).borderRadius), pill = await shape();
     if (how === 'mouse') { await p.click('.mock .mbtn'); await p.click('.mmenu li:nth-child(4) button'); }
@@ -30,6 +30,12 @@ export default async () => {
     ok(`mock: using the menu by ${how} stops the demo, keeps your pick and the focus`, u.btn.startsWith(u.want) && u.name === 'Baze' && u.shut && u.focus === 'mbtn', JSON.stringify(u));
     if (how === 'keyboard') ok('mock: the focused model button is still a pill', await p.evaluate(() => document.activeElement.matches(':focus-visible')) && (await shape()) === pill && parseFloat(pill) > 20, `${pill} ${await shape()}`);
   }
+  // pressed while the demo has the menu open: it stays open, for you to pick from
+  await p.goto(B + '/about/'); await p.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
+  await p.evaluate(() => document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await p.waitForFunction(() => !document.querySelector('.mmenu').hidden, { timeout: 9000 }); await p.click('.mock .mbtn'); await sleep(2500);
+  const kept = await p.evaluate(() => [!document.querySelector('.mmenu').hidden, document.querySelector('.mbtn').getAttribute('aria-expanded')]); await p.keyboard.press('Escape');
+  ok('mock: pressing the button while the demo shows the menu hands it over, open', kept[0] && kept[1] === 'true' && await p.evaluate(() => document.querySelector('.mmenu').hidden), kept.join());
   // system specimen run
   await p.goto(B + '/writing/this-site/', { waitUntil: 'networkidle0' });
   await p.click('.system .run'); await sleep(600);

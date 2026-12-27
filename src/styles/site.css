@@ -124,7 +124,7 @@ header.wrap{ position:relative; z-index:2; }
 /* the home's whiteboard */
 .wb .ask .t-pen{ text-wrap:balance; }
 /* the first arrow lands on the circled words, so it stops above the circle's line; from 1200 it comes in from further left and would lie along it */
-.wb .answer #anc1{ left:18%; top:-18px; }
+.wb .answer #anc1{ left:18%; top:-22px; }
 @media (min-width:75em){ .wb .answer #anc1{ left:9%; } }
 /* tablets: the design ask takes two lines, and a highlighter follows each line instead of filling the box around both */
 @media (min-width:48em) and (max-width:63.99em){
