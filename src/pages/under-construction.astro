@@ -72,7 +72,7 @@ const description = 'Sean Park leads product for Baze at Mindlogic in Seoul. A n
       @media (max-width: 47.99em) {
         :root { --m: 20px; }
         body { font-size: 1.0625rem; }
-        main { padding-block: 64px; row-gap: 32px; }
+        main { padding-block: 64px 0; row-gap: 32px; } /* the footer's own padding is the space under it, so a small phone still shows the whole page */
         h1 { font-size: clamp(1.625rem, 8.2vw, 2rem); }
         main > div { grid-column: 1 / -1; }
       }
