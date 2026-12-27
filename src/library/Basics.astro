@@ -1,0 +1,42 @@
+---
+// The library's first section: the tokens, drawn from what the stylesheets say (tokens.ts).
+import { colors, type, steps, gaps, radii, times, curves, weights, grid } from './tokens';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const v = UI[lang].v2, words = UI[lang].writing[0] + ' · ' + v.work + ' · ' + UI[lang].about[0];
+const ROLE: Record<string, string> = {
+  '--ground': 'The page', '--ink': 'Text', '--muted': 'Captions, deks, facts', '--line': 'Edges that only divide', '--spec': 'Links, the hand, the filled button, the footer',
+  '--iface': 'Highlighter. A fill, with ink on it', '--code': 'A mark, never words', '--code-text': 'Green as words', '--decide-ink': 'The one decision mark. Never words',
+  '--card': 'Cards, and behind demos', '--wash': 'Behind code and picked rows', '--hatch': 'Stripes behind a demo', '--control': 'Outline of a small button',
+};
+const name = (k: string) => k.slice(2), both = (x: { wide: number; phone: number }) => (x.wide === x.phone ? `${x.wide}px` : `${x.wide}px, phone ${x.phone}px`);
+const PARTS = [['colors', 'Colors'], ['type', 'Type'], ['spacing', 'Spacing'], ['grid', 'Grid'], ['corners', 'Corners'], ['motion', 'Motion']];
+const EDGES: Record<number, string> = { 1: 'Headings', 4: 'Text', 9: 'Notes' };
+---
+<section id="basics" aria-labelledby="h-basics" lang="en">
+  <div class="wrap lib-top"><h2 class="t-title" id="h-basics">Basics</h2></div>
+  {PARTS.map(([id, title]) => <section class="lib-part" id={id} data-part aria-labelledby={`h-${id}`}><div class="wrap grid lib-cap">
+    <h3 class="col-head t-h2" id={`h-${id}`}>{title}</h3>
+    <div class="col-body">
+      {id === 'colors' && <ul class="lib-colors">{colors.map((c) => <li><i style={`background:${c.css}`}></i><b>{c.names.map((k) => ROLE[k]).find(Boolean) ?? name(c.names[0])}</b><span>{c.css}{c.names.includes('--ground') ? '' : `, ${c.contrast}:1 on white`}</span><span>{c.names.map(name).join(', ')}</span></li>)}</ul>}
+      {id === 'type' && <>
+        <ul class="lib-type">{type.map((x) => <li><p class="t-small t-muted">{name(x.k)}, {both(x)}</p><p lang={lang} class={/hand|pen/.test(x.k) ? 't-pen' : undefined} style={`font-size:var(${x.k})`}>{words}</p></li>)}</ul>
+        <ul class="lib-weights">{weights.map((x) => <li><p class="t-small t-muted">{name(x.k)}, {x.v}</p><p lang={lang} class={x.hand ? 't-pen' : 't-h2-plain'} style={`font-weight:var(${x.k})`}>{words}</p></li>)}</ul>
+      </>}
+      {id === 'spacing' && <>
+        <ul class="lib-steps">{steps.map((x) => <li><span>{name(x.k)}</span><span>{both(x)}</span><i style={`width:var(${x.k})`}></i></li>)}</ul>
+        <ul class="lib-steps">{gaps.map((x) => <li><span>{name(x.k)}</span><span>{both(x)}</span><i style={`width:var(${x.k})`}></i></li>)}</ul>
+      </>}
+      {id === 'grid' && <p class="measure">{grid.cols} columns, {grid.margin} margins, {grid.gutter} between them. On a phone: {grid.phone} columns, {grid.marginPhone} and {grid.gutterPhone}. Text starts on three edges only.</p>}
+      {id === 'corners' && <ul class="lib-corners">{radii.map((x) => <li><i style={`border-radius:var(${x.k})`}></i><span>{name(x.k)}, {x.wide > 99 ? 'round' : `${x.wide}px`}</span></li>)}</ul>}
+      {id === 'motion' && <>
+        <button type="button" class="link lib-play">Play</button>
+        <ul class="lib-times">{times.map((x) => <li><span>{name(x.k)}</span><span>{x.ms}ms</span><span class="run"><i style={`--d:var(${x.k})`}></i></span></li>)}</ul>
+        <ul class="lib-times">{curves.map((x) => <li><span>{name(x.k)}</span><span>{x.v}</span><span class="run"><i style={`--d:var(--dur-sequence);--e:var(${x.k})`}></i></span></li>)}</ul>
+      </>}
+    </div>
+  </div>
+  {id === 'grid' && <div class="wrap grid lib-grid" aria-hidden="true">{Array.from({ length: grid.cols }, (_, i) => <div class:list={{ edge: EDGES[i + 1] }}><b>{i + 1}</b>{EDGES[i + 1] && <span>{EDGES[i + 1]}</span>}</div>)}</div>}
+  </section>)}
+</section>

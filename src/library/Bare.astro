@@ -1,0 +1,12 @@
+---
+// The page inside a frame: the site's own head, styles, scripts and gate, without its menu and footer (library.css).
+import Base from '../layouts/Base.astro';
+import '../styles/library.css';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; title: string; open?: boolean }
+const { lang, title, open = false } = Astro.props;
+---
+<Base lang={lang} page="library-part" title={`${title} · Library`} description={title} noindex>
+  <div class="lib-only" data-open={open || undefined}><slot /></div>
+</Base>
+<script>import '../scripts/library';</script>

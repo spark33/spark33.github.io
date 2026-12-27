@@ -1,0 +1,15 @@
+---
+// One part of the library on a page of its own, for its phone frame (and the open viewer's).
+import Bare from './Bare.astro';
+import Stage from './Stage.astro';
+import { parts } from './parts';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const all = parts(lang).flatMap(([, p]) => p), viewer = id === 'viewer', part = all.find((p) => p.id === (viewer ? 'picture' : id))!;
+const ids = new Set<string>();
+---
+<Bare lang={lang} title={part.name} open={viewer}>
+  {part.samples.filter((s) => !s.small && !s.wide).map((s) => <Stage lang={lang} sample={s} ids={ids} part={part.id} state={part.phoneState} />)}
+</Bare>
+<script>import '../scripts/post';</script>

@@ -1,0 +1,7 @@
+---
+// A page in a frame: its own window, so it gets the layout for that width. Loads when it's near. The script gives it the height of what's in it
+// (src/scripts/library.ts); fixed: it keeps the height it has here. picture: only to look at, so nothing in it takes the keyboard.
+interface Props { src: string; title: string; h: number; phone?: boolean; fixed?: boolean; picture?: boolean }
+const { src, title, h, phone = false, fixed = false, picture = false } = Astro.props;
+---
+<iframe class:list={['lib-frame', { phone }]} src={src} title={title} loading="lazy" style={`--h:${h}`} data-fit={fixed ? undefined : ''} inert={picture || undefined}></iframe>

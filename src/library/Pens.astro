@@ -1,0 +1,71 @@
+---
+// The library's annotations: every drawing in src/annotate/variants.ts, then marked-up parts of the site, then the marks the pages use today.
+// `index`: only the links to them.
+import '../annotate/annotate.css';
+import Stage from './Stage.astro';
+import { GROUPS } from '../annotate/variants';
+import { pages } from './pages';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang; ids?: Set<string>; index?: boolean }
+const { lang, ids = new Set<string>(), index = false } = Astro.props;
+const v = UI[lang].v2, list = index ? [] : await pages(lang);
+/** A drawing by its id. If the list doesn't have it any more: the first of its kind, or nothing. */
+const known = GROUPS.flatMap((g) => g.variants.map((x) => x.id));
+const pen = (...ids: string[]) => ids.map((id) => (known.includes(id) ? id : known.find((k) => k.replace(/-\d+$/, '') === id.replace(/-\d+$/, '')))).filter(Boolean).join(' ') || undefined;
+/** A correction and what it corrects stay on one line. */
+const together = (s: string) => s.replace(/<del\b[^>]*>.*?<\/del>\s*<ins\b.*?<\/ins>/g, '<span class="spot">$&</span>');
+const last = GROUPS[0].variants.at(-1)!.name.toLowerCase();
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+/** Marks on words the text already has. Words that aren't there any more, or a drawing that isn't, stay unmarked. */
+const mark = (text: string, ...marks: [string, string, string?][]) => marks.reduce((s, [words, id, more = '']) => s.replace(words, (all) => (pen(id) ? `<span data-pen="${pen(id)}"${more}>${all}</span>` : all)), text);
+const hello = lang === 'en'
+  ? [mark(v.claim, ['Baze,', 'circle-1'], ['one account', 'underline-1', ' data-delay="700"']), mark(v.lead, ['750,000 people', 'underline-3'])]
+  : [mark(v.claim, ['계정 하나로', 'underline-1'], ['베이즈', 'circle-2']), mark(v.lead, ['75만\u00a0명', 'underline-3'])];
+// a section of the Jira piece
+const essay = list.find((p) => /\/the-sheet\/$/.test(p.path))?.root.querySelector('.prose'), sheet = essay?.querySelector('img[src*="old-sheet"]');
+const words = (has: string) => essay?.querySelectorAll('p').find((p) => p.innerHTML.includes(has))?.innerHTML;
+const second = lang === 'en' && words('on top of the real one');
+const picker = list[0]?.root.querySelector('.fig.expand .zoom')?.outerHTML;
+const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.wb .answer', name: 'Circle' }, { sel: '.figrow', name: 'Arrow and note' }];
+const marks = (sel: string) => list.filter((p) => p.root.querySelector(sel));
+const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[data-mark=circle]', 'Arrow and note': '[data-arrow-to]' };
+---
+{index ? <>{GROUPS.map((g) => <a class="link" href={`#pen-${g.id}`}>{g.name}</a>)}<a class="link" href="#pen-together">Together</a><a class="link" href="#pen-today">On the site today</a></> :
+<section id="pens" class="lib-pens" aria-labelledby="h-pens" lang="en">
+  <div class="wrap grid lib-top"><h2 class="t-title col-all" id="h-pens">Annotations</h2><p class="col-body measure">Not on the site yet. Say one by its name, like “{last}”.</p></div>
+  {GROUPS.map((g) => (
+    <section class="lib-part" id={`pen-${g.id}`} data-part data-pens={g.variants.length} aria-labelledby={`h-pen-${g.id}`}>
+      <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id={`h-pen-${g.id}`}>{g.name}</h3><div class="col-body lib-say"><p class="measure">{g.use}</p><button type="button" class="link" data-replay aria-label={`Replay ${g.name.toLowerCase()}`}>Replay</button></div></div>
+      <ul class="wrap lib-variants">{g.variants.map((x) => <li class:list={{ wide: x.wide }} data-variant={x.id}><div class="lib-sample" set:html={together(x.sample)} /><p class="t-small t-muted"><b>{cap(x.name)}</b> {x.use}</p></li>)}</ul>
+    </section>
+  ))}
+
+  <section class="lib-part" id="pen-together" data-part aria-labelledby="h-pen-together">
+    <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id="h-pen-together">Together</h3><div class="col-body lib-say"><p class="measure">Parts of the site, marked up. The words are the site’s own.</p><button type="button" class="link" data-replay aria-label="Replay the examples">Replay</button></div></div>
+    <div class="lib-example wrap grid page-head" lang={lang} data-example>
+      <p class="t-display col-all" set:html={hello[0]} />
+      <div class="lead"><p set:html={hello[1]} /></div>
+      <figure class="fig expand lib-noted">
+        <p class="lib-over"><span data-pen={pen('note-1', 'arrow-2')} data-to="#pen-pick" data-from="left" data-at="top" class="lib-desk">{v.picker.try}</span><span data-pen={pen('note-1', 'arrow-5')} data-to="#pen-pick-phone" data-from="left" data-at="top" class="lib-hand">{v.picker.try}</span></p>
+        <div class="figbox"><Fragment set:html={picker} /><span class="target lib-desk" id="pen-pick" style="left:24%;top:3%;width:8%;height:3%"></span><span class="target lib-hand" id="pen-pick-phone" style="left:22%;top:1%;width:8%;height:3%"></span></div>
+      </figure>
+    </div>
+    {second && sheet && <article class="post lib-example" lang={lang} data-example><div class="wrap grid pbody"><div class="prose">
+      <h2 set:html={mark(essay!.querySelector('h2')!.innerHTML, ['second job', 'underline-2'])} />
+      <p set:html={words('at a glance')} />
+      <figure class="lib-noted"><p class="lib-over"><span data-pen={pen('note-1', 'arrow-1')} data-to="#pen-cell" data-from="left" data-at="top" data-flip>typed in by hand</span></p>
+        <div class="figbox"><img src={sheet.getAttribute('src')!} width={sheet.getAttribute('width')!} height={sheet.getAttribute('height')!} alt={sheet.getAttribute('alt')!} loading="lazy" decoding="async" /><span class="target" id="pen-cell" style="left:26%;top:0;width:8%;height:10%"></span></div></figure>
+      <p data-pen={pen('margin-3')} set:html={mark(second, ['on top of the real one', 'highlight-3'])} />
+      <p class="lib-choice t-h2"><del data-pen={pen('strike-1')}>Linear</del><del data-pen={pen('strike-2')} data-delay="250">Monday</del><span data-pen={pen('circle-4')} data-delay="700">the grid</span></p>
+    </div></div></article>}
+    <div class="wrap lib-grounds" lang={lang}>{['', 'card', 'field'].map((c) => <div class={c} data-on={c === 'field' ? 'blue' : undefined}>
+      <p set:html={mark(v.foot, [lang === 'en' ? 'everything' : '전부', 'underline-1'])} /><p><del data-pen={pen('strike-2')} data-tone="blue">{v.wasNamed}</del> <span data-pen={pen('circle-1')}>{v.baze.h}</span></p>
+      <p set:html={mark(v.wb.answer.join(''), [v.wb.answer[0], 'highlight-1'])} />
+    </div>)}</div>
+  </section>
+
+  <section class="lib-part" id="pen-today" data-part aria-labelledby="h-pen-today">
+    <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id="h-pen-today">On the site today</h3><div class="col-body"><p class="measure">In use today, to be replaced by the ones above.</p></div></div>
+    {old.map((o) => <><p class="wrap t-small lib-state" data-old><span class="t-muted">{o.name}, on</span> {marks(OLD[o.name]).map((p) => <a class="link" href={p.path}>{p.name}</a>)}</p><Stage lang={lang} sample={{ sel: o.sel }} ids={ids} part="pen-today" /></>)}
+  </section>
+</section>}
