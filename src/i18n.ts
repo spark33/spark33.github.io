@@ -97,7 +97,7 @@ export const UI = {
       homeTitle: 'Sean Park · I lead product and frontend for Baze',
       homeDesc: `Hi, I’m Sean. ${ROLE} We make it at Mindlogic in Seoul, and 750,000 people have used it.`,
       claim: `Hi, I’m Sean. ${ROLE}`,
-      lead: 'We make it at Mindlogic in Seoul, and 750,000 people have used it. Teammates say I make the meetings more fun.',
+      lead: 'We make it at Mindlogic in Seoul, and 750,000 people have used it.',
       swap: { show: 'Show in English', hide: 'Show the original', note: 'Words translated.' },
       openFull: 'Open at full size: ', play: 'Play the video: ', wasNamed: 'FactChat', asksNote: 'four asks become one',
       picker: {
@@ -182,7 +182,7 @@ export const UI = {
       homeTitle: '박상현 · 베이즈 프로덕트·프론트엔드 리드',
       homeDesc: '안녕하세요, 박상현이에요. AI 모델 80여 개를 계정 하나로 쓰는 베이즈의 프로덕트·프론트엔드 리드예요. 베이즈는 서울 마인드로직에서 만들고 있고 지금까지 75만 명이 썼어요.',
       claim: '안녕하세요, 박상현이에요. AI\u00a0모델 80여\u00a0개를 계정 하나로 쓰는 베이즈의 프로덕트\u2060·\u200b프론트엔드\u00a0리드예요.',
-      lead: '베이즈는 서울 마인드로직에서 만들고 있고 지금까지 75만\u00a0명이 썼어요. 동료들은 제가 있으면 회의가 더 즐거워진다고 해요.',
+      lead: '베이즈는 서울 마인드로직에서 만들고 있고 지금까지 75만\u00a0명이 썼어요.',
       swap: { show: '영어로 보기', hide: '원본 보기', note: '글자만 번역했다.' },
       openFull: '원본 크기로 보기: ', play: '영상 재생: ', wasNamed: '팩트챗', asksNote: '요청 네 번이 한 번으로',
       picker: {
