@@ -57,8 +57,8 @@ export function libraryNav(lib: HTMLElement) {
     left.set(location.hash, { el: stops[cur].at, y: y(stops[cur].at) }); going = true; setTimeout(() => { going = false; }, 100);
     if (all.contains(a)) all.hidePopover();
     hold(el);
-    // a step keeps the keyboard, so it can be pressed again
-    if (a === back || a === next) requestAnimationFrame(() => { show(); (a.hasAttribute('href') ? a : button).focus({ preventScroll: true }); });
+    // once the browser has read the link: the bar names the new part right away, so a quick second press goes one further. A step keeps the keyboard
+    setTimeout(() => { show(); if (a === back || a === next) (a.hasAttribute('href') ? a : button).focus({ preventScroll: true }); });
   }, { capture: true, signal });
   addEventListener('popstate', () => {
     if (going || location.pathname !== path) return;

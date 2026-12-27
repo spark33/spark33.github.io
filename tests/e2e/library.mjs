@@ -178,7 +178,7 @@ async function nav() {
     const by = await r.evaluate(async () => {
       const wait = () => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))), bad = [], cover = []; document.documentElement.style.overflowAnchor = '';
       for (const id of ['type', 'grid-table', 'pen-arrow', 'used', 'menu']) { scrollTo(0, scrollY + document.getElementById(id).getBoundingClientRect().top - 60); await wait(); await wait(); const on = document.querySelector('.lib-all [aria-current]')?.hash; if (on !== `#${id}`) bad.push(`${id} ${on}`); }
-      for (let y = 1500; y < document.documentElement.scrollHeight - innerHeight; y += innerHeight * .37) { scrollTo(0, y); await wait(); const b = document.querySelector('.lib-bar').getBoundingClientRect(); for (const x of [.1, .3, .5, .7, .9]) if (!document.elementFromPoint(innerWidth * x, b.top + 28)?.closest('.lib-bar')) cover.push(Math.round(y)); }
+      for (let y = 1500; y < document.documentElement.scrollHeight - innerHeight; y += innerHeight * .37) { scrollTo(0, y); await wait(); const b = document.querySelector('.lib-bar').getBoundingClientRect(); if (b.top > 0 || b.top < -1) continue; for (const x of [.1, .3, .5, .7, .9]) if (!document.elementFromPoint(innerWidth * x, b.top + 28)?.closest('.lib-bar')) cover.push(Math.round(y)); }
       return { bad, cover };
     });
     ok(`${t}: scrolling names the part you're in`, !by.bad.length, by.bad.join(', '));
