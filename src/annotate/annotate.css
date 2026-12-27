@@ -7,6 +7,7 @@
 [data-pen]{ --hi-pink:#FFA3D4; --hi-green:#86E8B3; --hi-blue:#93D2FB; }
 .pen-highlight.pen-pink{ --pen:var(--hi-pink); } .pen-highlight.pen-green{ --pen:var(--hi-green); } .pen-highlight.pen-blue{ --pen:var(--hi-blue); }
 .pen-highlight,.pen-highlight path{ mix-blend-mode:multiply; }
+[data-pen^="highlight"]{ isolation:isolate; } /* it blends with its own words only: otherwise the browser redraws the text of the whole page another way */
 /* on the blue field every mark is white; a highlight keeps its color, so its words turn ink */
 [data-on="blue"] .pen{ --pen:#fff; }
 [data-on="blue"] .pen-highlight{ mix-blend-mode:normal; z-index:-1; } [data-on="blue"] .pen-highlight.pen-yellow{ --pen:var(--hilite,#FFE800); }
