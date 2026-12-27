@@ -1,7 +1,7 @@
 import fs from 'node:fs';
-import { B, EN, KO, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
+import { B, EN, KO, OUT, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
 
-// The library (/library/): it shows every part of the site, it's drawn from the pages themselves, and nobody finds it by accident
+// The library (/library/): it shows every part of the site, it's drawn from the pages themselves, and nothing leads to it but one link in the footer
 const AT = ['/library/', '/ko/library/'];
 // names on the pages with nothing of their own to look at
 const PLAIN = { 'en-only': 'which language a line is for' };
@@ -16,7 +16,7 @@ export default async () => {
   const p = await mk();
   const names = (path) => p.evaluate(async (path) => {
     const d = new DOMParser().parseFromString(await (await fetch(path)).text(), 'text/html');
-    return { classes: [...new Set([...d.querySelectorAll('body [class]')].flatMap((e) => [...e.classList]))], links: [...d.querySelectorAll('a[href*="/library"]')].length, robots: d.querySelector('meta[name=robots]')?.content };
+    return { classes: [...new Set([...d.querySelectorAll('body [class]')].flatMap((e) => [...e.classList]))], links: [...d.querySelectorAll('a[href*="/library"]')].map((a) => `${a.closest('.site-foot .foot') ? 'footer' : 'elsewhere'} ${a.getAttribute('href')}`).join(', '), robots: d.querySelector('meta[name=robots]')?.content };
   }, path);
   await p.goto(B + '/library/', { waitUntil: 'load' });
   for (const path of [...AT, '/library/menu/', '/library/tried/glance/']) ok(`library: ${path} is noindex`, /noindex/.test((await names(path)).robots));
@@ -27,10 +27,10 @@ export default async () => {
   ok('library: shows every component in src/components', files.every((f) => src.includes(f)) && !(await p.$('[data-missing]')), files.filter((f) => !src.includes(f)).join(', '));
   ok('library: names no component that is gone', src.every((f) => files.includes(f)), src.filter((f) => !files.includes(f)).join(', '));
   for (const [lib, pages] of [['/library/', [...EN, '/404.html']], ['/ko/library/', KO]]) {
-    const has = new Set((await names(lib)).classes), left = {}; let linked = 0;
-    for (const path of pages) { const n = await names(path); linked += n.links; for (const c of n.classes) if (!has.has(c) && !(c in PLAIN)) (left[c] ??= []).push(path); }
+    const has = new Set((await names(lib)).classes), left = {}, linked = [];
+    for (const path of pages) { const n = await names(path); if (n.links !== `footer ${lib}`) linked.push(`${path} ${n.links || 'none'}`); for (const c of n.classes) if (!has.has(c) && !(c in PLAIN)) (left[c] ??= []).push(path); }
     ok(`library: ${lib} shows every class name its pages use`, !Object.keys(left).length, Object.entries(left).map(([c, at]) => `.${c} (${at.slice(0, 2).join(' ')})`).join(', '));
-    ok(`library: no page links to ${lib}`, linked === 0, String(linked));
+    ok(`library: every page links to ${lib} once, in the footer`, !linked.length, linked.join('; '));
   }
 
   for (const path of AT) for (const [w, h, mobile] of [[390, 844, true], [820, 1100, true], [1440, 900, false]]) {
@@ -115,5 +115,93 @@ export default async () => {
     }
     await r.close();
   }
+  ok('library: the holding page has no link to it', (await names('/under-construction/')).links === '');
   await p.close();
+  await nav();
 };
+
+// The bar: every part is one click away or one step from the next, it says which part you're in, and nothing hides under it
+async function nav() {
+  // (in the page) where things are: the part it says you're in, and how far the part in the address is under the bar
+  const at = () => {
+    const bar = document.querySelector('.lib-bar').getBoundingClientRect(), id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id), on = document.querySelector('.lib-all [aria-current]');
+    return { id, now: document.querySelector('.lib-now').textContent, cur: on?.hash.slice(1) || '', group: document.querySelector('.lib-groups [aria-current]')?.hash.slice(1) || '', gap: el ? Math.round(el.getBoundingClientRect().top - bar.bottom) : null, stuck: Math.round(bar.top), over: document.documentElement.scrollWidth - innerWidth };
+  };
+  const frame = (r, ms = 80) => r.evaluate((ms) => new Promise((f) => setTimeout(() => requestAnimationFrame(f), ms)), ms);
+  await Promise.all([['/library/', 1440, 900, false], ['/library/', 390, 844, true], ['/ko/library/', 820, 1100, true], ['/library/', 1024, 768, false], ['/ko/library/', 320, 640, true]].map(async ([path, w, h, mobile]) => {
+    const t = `library nav: ${path} at ${w}`, ctx = await browser.createBrowserContext(), r = await mk({ w, h, mobile, ctx });
+    await r.goto(B + path, { waitUntil: 'load' }); await sleep(500);
+    const list = await r.evaluate(() => {
+      const of = (n) => [...n.querySelectorAll('.lib-index a, a')].map((a) => a.getAttribute('href')), top = document.querySelector('#contents'), all = document.querySelector('.lib-all');
+      const parts = [...document.querySelectorAll('.lib section[id][data-part], #used')].map((e) => `#${e.id}`);
+      return { top: of(top), all: of(all), groups: of(document.querySelector('.lib-groups')), parts, first: document.querySelector('.lib-now').textContent, prev: document.querySelector('[data-step="-1"]').hasAttribute('href') };
+    });
+    ok(`${t}: the list has every part, the same as the list at the top`, list.parts.length > 60 && list.parts.every((x) => list.all.includes(x)) && list.all.join() === list.top.join(), list.parts.filter((x) => !list.all.includes(x)).join(', '));
+    ok(`${t}: it starts at the contents, with nothing before them`, list.first === 'Contents' && !list.prev, JSON.stringify([list.first, list.prev]));
+    // next, all the way down, while the frames load and grow; then previous, all the way up
+    const walk = async (step) => {
+      const seen = [], bad = [];
+      for (let i = 0; i < 90; i++) {
+        const more = await r.evaluate((s) => { const a = document.querySelector(`[data-step="${s}"]`); if (!a.hasAttribute('href')) return false; a.click(); return true; }, step); if (!more) break;
+        await frame(r); const x = await r.evaluate(at); seen.push(`#${x.id}`);
+        if (x.id !== 'contents' && (x.cur !== x.id || Math.abs(x.gap - 24) > 2 || x.stuck !== -1) || x.over > 0) bad.push(JSON.stringify(x));
+      }
+      return { seen, bad };
+    };
+    const down = await walk(1), up = await walk(-1);
+    ok(`${t}: Next goes through every part in order, each under the bar and named in it`, down.seen.join() === list.parts.join() && !down.bad.length, `${down.seen.length} of ${list.parts.length} ${down.bad.slice(0, 3).join(' ')}`);
+    ok(`${t}: Previous goes all the way back`, up.seen.join() === [...list.parts.slice(0, -1).reverse(), '#contents'].join() && !up.bad.length, `${up.seen.length} ${up.bad.slice(0, 3).join(' ')}`);
+    // a group's link, a link in the list, then Back
+    if (w >= 1024) {
+      const g = []; for (const href of list.groups) { await r.evaluate((x) => document.querySelector(`.lib-groups a[href="${x}"]`).click(), href); await frame(r); const x = await r.evaluate(at); if (`#${x.group}` !== href || Math.abs(x.gap - 24) > 2) g.push(JSON.stringify(x)); }
+      ok(`${t}: a group's link goes to its heading and marks the group`, list.groups.length > 9 && !g.length, g.slice(0, 3).join(' '));
+    }
+    await sleep(600); await r.evaluate(() => { location.hash = ''; scrollTo(0, 0); }); await sleep(300);
+    await r.evaluate(() => document.querySelector('[data-step="1"]').click()); await sleep(200);
+    await r.click('.lib-step button'); await sleep(200);
+    const open = await r.evaluate(() => { const a = document.querySelector('.lib-all'), b = a.getBoundingClientRect(), bar = document.querySelector('.lib-bar').getBoundingClientRect(); return { open: a.matches(':popover-open'), under: Math.abs(b.top - bar.bottom) <= 1, fits: b.bottom <= innerHeight + 1 && b.left >= 0 && b.right <= innerWidth + 1, over: a.scrollWidth - a.clientWidth, small: [...a.querySelectorAll('a')].filter((x) => x.getBoundingClientRect().height < 24).length }; });
+    ok(`${t}: the part's name opens the list, under the bar and inside the screen`, open.open && open.under && open.fits && open.over <= 0 && !open.small, JSON.stringify(open));
+    await r.screenshot({ path: `${OUT}/library-nav-${w}.png` });
+    await r.keyboard.press('Escape'); await sleep(100);
+    const shut = await r.evaluate(() => ({ open: document.querySelector('.lib-all').matches(':popover-open'), focus: document.activeElement.matches('.lib-step button') }));
+    ok(`${t}: Escape closes it and gives the keyboard back`, !shut.open && shut.focus, JSON.stringify(shut));
+    await r.click('.lib-step button'); await sleep(150);
+    await r.evaluate(() => document.querySelector('.lib-all a[href="#whiteboard"]').click()); await sleep(1500);
+    const far = await r.evaluate(at), closed = await r.evaluate(() => !document.querySelector('.lib-all').matches(':popover-open'));
+    ok(`${t}: a link in the list closes it and lands, and stays there while the frames above load`, closed && far.cur === 'whiteboard' && Math.abs(far.gap - 24) <= 2, JSON.stringify(far));
+    await r.evaluate(() => { const d = document.createElement('div'); d.id = 'grow'; d.style.height = '600px'; d.style.overflowAnchor = 'none'; document.documentElement.style.overflowAnchor = 'none'; document.querySelector('#colors').append(d); }); await sleep(200);
+    const grown = await r.evaluate(at); ok(`${t}: also in a browser that doesn't hold its place`, grown.cur === 'whiteboard' && Math.abs(grown.gap - 24) <= 2, JSON.stringify(grown));
+    await r.evaluate(() => scrollBy(0, 300)); await sleep(150); const y0 = await r.evaluate(() => scrollY);
+    await r.evaluate(() => { document.querySelector('#grow').style.height = '601px'; }); await sleep(150);
+    ok(`${t}: but not once you scroll away`, Math.abs(await r.evaluate(() => scrollY) - y0) <= 2);
+    await r.goBack(); await sleep(500); const back = await r.evaluate(at);
+    ok(`${t}: Back goes to the part before`, back.id === 'colors' && back.cur === 'colors', JSON.stringify(back));
+    // scrolling alone, and nothing on top of the bar on the way
+    const by = await r.evaluate(async () => {
+      const wait = () => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))), bad = [], cover = []; document.documentElement.style.overflowAnchor = '';
+      for (const id of ['type', 'grid-table', 'pen-arrow', 'used', 'menu']) { scrollTo(0, scrollY + document.getElementById(id).getBoundingClientRect().top - 60); await wait(); await wait(); const on = document.querySelector('.lib-all [aria-current]')?.hash; if (on !== `#${id}`) bad.push(`${id} ${on}`); }
+      for (let y = 1500; y < document.documentElement.scrollHeight - innerHeight; y += innerHeight * .37) { scrollTo(0, y); await wait(); const b = document.querySelector('.lib-bar').getBoundingClientRect(); if (b.top > 0 || b.top < -1) continue; for (const x of [.1, .3, .5, .7, .9]) if (!document.elementFromPoint(innerWidth * x, b.top + 28)?.closest('.lib-bar')) cover.push(Math.round(y)); }
+      return { bad, cover };
+    });
+    ok(`${t}: scrolling names the part you're in`, !by.bad.length, by.bad.join(', '));
+    ok(`${t}: no sample shows over the bar`, !by.cover.length, by.cover.slice(0, 5).join(', '));
+    await ctx.close();
+  }));
+  // the keyboard stays on a step; an address with a part in it opens there; the footer's link works without a reload, and so does Back
+  const r = await mk();
+  await r.goto(`${B}/library/#lanes`, { waitUntil: 'load' }); await sleep(2500);
+  const deep = await r.evaluate(at); ok('library nav: an address with a part in it opens at that part', deep.cur === 'lanes' && Math.abs(deep.gap - 24) <= 2, JSON.stringify(deep));
+  const y0 = await r.evaluate(() => scrollY); await r.focus('.lib-groups a'); await r.focus('[data-step="1"]'); await sleep(150);
+  ok('library nav: focus in the bar leaves the page where it is', await r.evaluate(() => scrollY) === y0);
+  await r.keyboard.press('Enter'); await sleep(150); await r.keyboard.press('Enter'); await sleep(150);
+  const keys = await r.evaluate(() => ({ cur: document.querySelector('.lib-now').textContent, on: document.activeElement.matches('[data-step="1"]'), says: document.activeElement.textContent.trim() }));
+  ok('library nav: Enter twice on Next goes two parts on, and Next says where it goes', keys.cur === 'Double diamond' && keys.on && keys.says === 'Next: Screen heights', JSON.stringify(keys));
+  await r.goto(`${B}/about/`, { waitUntil: 'load' }); await r.evaluate(() => { window.same = 1; });
+  await r.evaluate(() => document.querySelector('.site-foot a[href="/library/"]').click()); await r.waitForFunction(() => location.pathname === '/library/' && document.querySelector('.lib-bar')); await sleep(800);
+  await r.evaluate(() => document.querySelector('[data-step="1"]').click()); await sleep(200);
+  const soft = await r.evaluate(() => ({ same: window.same, now: document.querySelector('.lib-now').textContent }));
+  ok('library nav: works when you come by the footer link', soft.same === 1 && soft.now === 'Colors', JSON.stringify(soft));
+  await r.goBack(); await sleep(200); await r.goBack(); await sleep(1000);
+  ok('library nav: and Back leaves again', new URL(r.url()).pathname === '/about/', r.url());
+  await r.close();
+}

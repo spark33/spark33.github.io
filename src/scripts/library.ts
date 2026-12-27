@@ -2,6 +2,7 @@
 // their Replay buttons, and the timings. Its samples are the real parts, so everything else they do is the site's own script.
 import { everyPage, onLeave } from './site';
 import { annotate } from '../annotate/annotate';
+import { libraryNav } from './library-nav';
 
 // Hover, focus and press as classes, made from the site's own rules: each rule that names one is followed by the same rule for the class
 const STATES: [RegExp, string][] = [[/:hover/g, '.ps-hover'], [/:focus-visible/g, '.ps-focus'], [/:active/g, '.ps-press']];
@@ -43,6 +44,8 @@ everyPage(() => {
     f.addEventListener('load', fit); fit();
   });
   onLeave(() => watch.forEach((r) => r.disconnect()));
+
+  if (lib) libraryNav(lib);
 
   // the open viewer's frame opens its picture once the page is in
   if (framed && only && 'open' in only.dataset) {

@@ -1,0 +1,21 @@
+---
+// The library's own nav. It comes after the list at the top and stays on screen from there: the groups, then one step back, the part you're in,
+// one step on. The part's name opens the whole list (a popover, so Escape and a click outside close it without script). Which part you're in,
+// and where the steps go, is src/scripts/library.ts's job.
+import Contents from './Contents.astro';
+import type { Group } from './contents';
+interface Props { list: Group[] }
+const { list } = Astro.props;
+const first = list[0].parts[0];
+---
+<div class="lib-bar" lang="en">
+  <div class="wrap">
+    <nav class="lib-groups" aria-label="Groups"><ul>{list.map((g) => <li><a href={`#${g.id}`}>{g.name}</a></li>)}</ul></nav>
+    <nav class="lib-step" aria-label="Parts">
+      <a data-step="-1"><span class="sr-only">Previous</span></a>
+      <button type="button" popovertarget="lib-all"><span class="lib-now">Contents</span><span class="sr-only">, all parts</span></button>
+      <a data-step="1" href={`#${first.id}`}><span class="sr-only">Next: {first.name}</span></a>
+    </nav>
+  </div>
+</div>
+<nav class="lib-all" id="lib-all" popover aria-label="All parts" lang="en"><div class="wrap"><div class="lib-index"><Contents list={list} /></div></div></nav>
