@@ -1,0 +1,338 @@
+PASS tablet 768 /work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 768 /writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 768 /writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /ko/work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /ko/writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /ko/writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 768 /ko/writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /ko/writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /ko/writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 768 /ko/writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 768 /ko/writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 768 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 768 /ko/writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 834 /writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 834 /writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /ko/work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /ko/writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /ko/writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 834 /ko/writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /ko/writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /ko/writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 834 /ko/writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 834 /ko/writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 834 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 834 /ko/writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1023 /writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1023 /writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /ko/work/baze/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/about/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/attention/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /ko/writing/the-sheet/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /ko/writing/palette/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1023 /ko/writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /ko/writing/redesign-skill/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /ko/writing/data-model/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1023 /ko/writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1023 /ko/writing/sola/: the lead runs from column 4 to the right edge  l=0 r=0
+PASS tablet 1023 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1023 /ko/writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1024 /writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1024 /writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1024 /ko/writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1024 /ko/writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1024 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1024 /ko/writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1199 /writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1199 /writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /ko/writing/attention/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/attention/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /ko/writing/the-sheet/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/the-sheet/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /ko/writing/palette/: section headings sit above their text on column 1, two lines at most, 128 under what came before  4 headings
+PASS tablet 1199 /ko/writing/palette/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /ko/writing/redesign-skill/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/redesign-skill/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /ko/writing/data-model/: section headings sit above their text on column 1, two lines at most, 128 under what came before  5 headings
+PASS tablet 1199 /ko/writing/data-model/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS tablet 1199 /ko/writing/sola/: section headings sit above their text on column 1, two lines at most, 128 under what came before  3 headings
+PASS tablet 1199 /ko/writing/sola/: Keep reading is one line on column 1, over its rows, with nothing under it  {"one":true,"gap":64,"l":0,"dek":false}
+PASS travel 1440 /: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[64,82.28125,1312,760.296875],{"d":250,"n":1,"inDialog":true,"a":{"box":[64,82.28125,1312,760.30322265625],"dark":0},"m":{"box":[2.4715168476104736,64.70597839355469,1445.557378538086,753.9225592355958],"dark":0.961383},"b":{"box":[0,64,1440.0072000000002,745.999340625],"dark":1},"open":true},[0,64,1440,746]]
+PASS travel 1440 /: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 1440 /: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0,64,1440.0072000000002,745.999340625],"dark":1},"m":{"box":[61.52848434448242,81.57527160644531,1327.4374301205078,767.1219069210205],"dark":0.0386175},"b":{"box":[64,82.28125,1312,760.30322265625],"dark":0},"open":false,"lock":false},[64,82.28125,1312,760.296875]]
+PASS travel 1440 /: interrupted, it turns around from where it is  {"w":[[16,69,1947],[16,69,1947],[56,80,1419],[56,80,1419]],"open":true,"left":0}
+PASS travel 1440 /: Esc halfway closes it and hands focus back
+PASS travel 1440 /: the back gesture sends the picture home too  {"open":false,"back":true}
+PASS travel 1440 /: leaving halfway leaves nothing behind
+PASS travel 1440 /ko/: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[64,81.625,1312,760.296875],{"d":250,"n":1,"inDialog":true,"a":{"box":[64,81.625,1312,760.30322265625],"dark":0},"m":{"box":[2.4715168476104736,64.68063354492188,1445.557378538086,748.6254686785888],"dark":0.961383},"b":{"box":[0,64,1440.0072000000002,740.4041578125],"dark":1},"open":true},[0,64,1440,740.40625]]
+PASS travel 1440 /ko/: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 1440 /ko/: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0,64,1440.0072000000002,740.4041578125],"dark":1},"m":{"box":[61.52848434448242,80.94436645507812,1327.4374301205078,766.9874031247559],"dark":0.0386175},"b":{"box":[64,81.625,1312,760.30322265625],"dark":0},"open":false,"lock":false},[64,81.625,1312,760.296875]]
+PASS travel 1440 /work/baze/: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[64,82.171875,1312,760.296875],{"d":250,"n":1,"inDialog":true,"a":{"box":[64,82.171875,1312,760.30322265625],"dark":0},"m":{"box":[2.4715168476104736,64.70175170898438,1445.557378538086,753.9225592355958],"dark":0.961383},"b":{"box":[0,64,1440.0072000000002,745.999340625],"dark":1},"open":true},[0,64,1440,746]]
+PASS travel 1440 /work/baze/: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 1440 /work/baze/: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0,64,1440.0072000000002,745.999340625],"dark":1},"m":{"box":[61.52848434448242,81.47012329101562,1327.4374301205078,767.1219069210205],"dark":0.0386175},"b":{"box":[64,82.171875,1312,760.30322265625],"dark":0},"open":false,"lock":false},[64,82.171875,1312,760.296875]]
+PASS travel 1440 /writing/the-sheet/: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[64,163.140625,1312,598.59375],{"d":250,"n":1,"inDialog":true,"a":{"box":[64,163.140625,1312,598.5999755859375],"dark":0},"m":{"box":[2.4715168476104736,67.82855987548828,1436.1261272891845,700.1010149364746],"dark":0.961383},"b":{"box":[0,64,1440,703.9974],"dark":1},"open":true},[0,64,1440,704]]
+PASS travel 1440 /writing/the-sheet/: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 1440 /writing/the-sheet/: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0,64,1440,703.9974],"dark":1},"m":{"box":[61.52848434448242,159.31207275390625,1318.0122604596559,602.8439322003173],"dark":0.0386175},"b":{"box":[64,163.140625,1312,598.5999755859375],"dark":0},"open":false,"lock":false},[64,163.140625,1312,598.59375]]
+PASS travel 390 /: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[20,183.9375,350,499.609375],{"d":250,"n":1,"inDialog":true,"a":{"box":[19.999988577880828,183.9375,349.999977692871,499.62167156799313],"dark":0},"m":{"box":[0.7746942050781342,99.39591979980469,388.45771817944336,585.6686366103577],"dark":0.961383},"b":{"box":[0.0028606249999825195,96,390.00185453125005,589.125],"dark":1},"open":true},[0,96,390,589.125]]
+PASS travel 390 /: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 390 /: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0.0028606249999825195,96,390.00185453125005,589.125],"dark":1},"m":{"box":[19.228158517578123,180.5415802001953,351.5441515255128,503.0780326531982],"dark":0.0386175},"b":{"box":[19.999988577880828,183.9375,349.999977692871,499.62167156799313],"dark":0},"open":false,"lock":false},[20,183.9375,350,499.609375]]
+PASS travel 390 /: interrupted, it turns around from where it is  {"w":[[-174,118,1017],[-174,118,1017],[-174,173,1017],[-174,173,1017]],"open":true,"left":0}
+PASS travel 390 /: Esc halfway closes it and hands focus back
+PASS travel 390 /: the back gesture sends the picture home too  {"open":false,"back":true}
+PASS travel 390 /: leaving halfway leaves nothing behind
+PASS travel 390 /ko/: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[20,184.375,350,499.609375],{"d":250,"n":1,"inDialog":true,"a":{"box":[19.999988577880828,184.375,349.999977692871,499.62167156799313],"dark":0},"m":{"box":[0.7746942050781342,99.4128189086914,388.45771817944336,585.6686366103577],"dark":0.961383},"b":{"box":[0.0028606249999825195,96,390.00185453125005,589.125],"dark":1},"open":true},[0,96,390,589.125]]
+PASS travel 390 /ko/: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 390 /ko/: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0.0028606249999825195,96,390.00185453125005,589.125],"dark":1},"m":{"box":[19.228158517578123,180.96218872070312,351.5441515255128,503.0780326531982],"dark":0.0386175},"b":{"box":[19.999988577880828,184.375,349.999977692871,499.62167156799313],"dark":0},"open":false,"lock":false},[20,184.375,350,499.609375]]
+PASS travel 390 /work/baze/: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[20,184.390625,350,499.609375],{"d":250,"n":1,"inDialog":true,"a":{"box":[19.999988577880828,184.390625,349.999977692871,499.62167156799313],"dark":0},"m":{"box":[0.7746942050781342,99.41342163085938,388.45771817944336,585.6686366103577],"dark":0.961383},"b":{"box":[0.0028606249999825195,96,390.00185453125005,589.125],"dark":1},"open":true},[0,96,390,589.125]]
+PASS travel 390 /work/baze/: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 390 /work/baze/: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0.0028606249999825195,96,390.00185453125005,589.125],"dark":1},"m":{"box":[19.228158517578123,180.97720336914062,351.5441515255128,503.0780326531982],"dark":0.0386175},"b":{"box":[19.999988577880828,184.390625,349.999977692871,499.62167156799313],"dark":0},"open":false,"lock":false},[20,184.390625,350,499.609375]]
+PASS travel 390 /writing/the-sheet/: the picture grows from exactly where the figure shows it to its place in the viewer, in 250ms  [[20,237.078125,350,394.5625],{"d":250,"n":1,"inDialog":true,"a":{"box":[19.99998108764646,237.078125,349.9999827575684,394.5617580615234],"dark":0},"m":{"box":[0.7720904313965207,101.44807434082031,388.4527715920409,475.2134933909387],"dark":0.961383},"b":{"box":[0.00022875000001931767,96,389.9963943750001,478.453125],"dark":1},"open":true},[0,96,390,478.453125]]
+PASS travel 390 /writing/the-sheet/: landed, the copy is gone and the viewer shows the whole capture
+PASS travel 390 /writing/the-sheet/: closing lets go of the page at once, and the picture goes back into its figure in 200ms  [{"d":200,"n":1,"inDialog":false,"a":{"box":[0.00022875000001931767,96,389.9963943750001,478.453125],"dark":1},"m":{"box":[19.22815707568361,231.6300506591797,351.5436530935059,397.80136913012694],"dark":0.0386175},"b":{"box":[19.99998108764646,237.078125,349.9999827575684,394.5617580615234],"dark":0},"open":false,"lock":false},[20,237.078125,350,394.5625]]
+PASS pan 1440 /writing/palette/: opens at the capture's own width (a 2x one at 1.5 windows at most), on the spot you pressed  [{"open":true,"w":2160,"nat":2880,"l":-445,"t":-241,"h":1350,"x":445,"y":305,"mx":720,"my":604,"pane":[64,746],"close":56,"cap":826,"side":0,"hint":[true,-8,1059],"cur":"grab"},[-0.32926829268285474,-0.12690548780494737]]
+PASS pan 1440 /writing/palette/: Close sits over the pane and the caption under it, never on the picture  {"open":true,"w":2160,"nat":2880,"l":-445,"t":-241,"h":1350,"x":445,"y":305,"mx":720,"my":604,"pane":[64,746],"close":56,"cap":826,"side":0,"hint":[true,-8,1059],"cur":"grab"}
+PASS pan 1440 /writing/palette/: it says there's more to see, over the pane and clear of Close  [true,-8,1059]
+PASS pan 1440 /writing/palette/: the arrow keys move it  {"open":true,"w":2160,"nat":2880,"l":-80,"t":-16,"h":1350,"x":80,"y":80,"mx":720,"my":604,"pane":[64,746],"close":56,"cap":826,"side":0,"hint":[true,-8,1059],"cur":"grab"}
+PASS pan 1440 /writing/palette/: a mouse drags it, with a hand for a cursor, and it stays open  ["grabbing",{"open":true,"w":2160,"nat":2880,"l":-160,"t":44,"h":1350,"x":160,"y":20,"mx":720,"my":604,"pane":[64,746],"close":56,"cap":826,"side":0,"hint":[true,-8,1059],"cur":"grab"}]
+PASS pan 1440 /writing/palette/: let go, it stays where it is
+PASS pan 1440 /writing/palette/: opened from the keyboard it starts at its top left  {"open":true,"w":2160,"nat":2880,"l":0,"t":64,"h":1350,"x":0,"y":0,"mx":720,"my":604,"pane":[64,746],"close":56,"cap":826,"side":0,"hint":[true,-8,1059],"cur":"grab"}
+PASS pan 1440 /ko/writing/the-sheet/: opens at the capture's own width (a 2x one at 1.5 windows at most), on the spot you pressed  [{"open":true,"w":1600,"nat":1600,"l":-109,"t":64,"h":730,"x":109,"y":0,"mx":160,"my":13,"pane":[64,716.609375],"close":56,"cap":796.609375,"side":0,"hint":[true,-8,1087],"cur":"grab"},[-0.2439024390243958,-26.128425998433784]]
+PASS pan 1440 /ko/writing/the-sheet/: Close sits over the pane and the caption under it, never on the picture  {"open":true,"w":1600,"nat":1600,"l":-109,"t":64,"h":730,"x":109,"y":0,"mx":160,"my":13,"pane":[64,716.609375],"close":56,"cap":796.609375,"side":0,"hint":[true,-8,1087],"cur":"grab"}
+PASS pan 1440 /ko/writing/the-sheet/: it says there's more to see, over the pane and clear of Close  [true,-8,1087]
+PASS pan 1440 /ko/writing/the-sheet/: the arrow keys move it  {"open":true,"w":1600,"nat":1600,"l":-80,"t":51,"h":730,"x":80,"y":13,"mx":160,"my":13,"pane":[64,716.609375],"close":56,"cap":796.609375,"side":0,"hint":[true,-8,1087],"cur":"grab"}
+PASS pan 1440 /ko/writing/the-sheet/: a mouse drags it, with a hand for a cursor, and it stays open  ["grabbing",{"open":true,"w":1600,"nat":1600,"l":-160,"t":51,"h":730,"x":160,"y":13,"mx":160,"my":13,"pane":[64,716.609375],"close":56,"cap":796.609375,"side":0,"hint":[true,-8,1087],"cur":"grab"}]
+PASS pan 1440 /ko/writing/the-sheet/: let go, it stays where it is
+PASS pan 1440 /ko/writing/the-sheet/: opened from the keyboard it starts at its top left  {"open":true,"w":1600,"nat":1600,"l":0,"t":64,"h":730,"x":0,"y":0,"mx":160,"my":13,"pane":[64,716.609375],"close":56,"cap":796.609375,"side":0,"hint":[true,-8,1087],"cur":"grab"}
+PASS pan 820 /writing/palette/: opens at the capture's own width (a 2x one at 1.5 windows at most), on the spot you pressed  [{"open":true,"w":1600,"nat":2880,"l":-477,"t":77,"h":1000,"x":477,"y":0,"mx":780,"my":0,"pane":[77,1000],"close":56,"cap":1093,"side":0,"hint":[true,-21,471],"cur":"grab"},[0.1160220994474912,2.3784530386740244]]
+PASS pan 820 /writing/palette/: Close sits over the pane and the caption under it, never on the picture  {"open":true,"w":1600,"nat":2880,"l":-477,"t":77,"h":1000,"x":477,"y":0,"mx":780,"my":0,"pane":[77,1000],"close":56,"cap":1093,"side":0,"hint":[true,-21,471],"cur":"grab"}
+PASS pan 820 /writing/palette/: it says there's more to see, over the pane and clear of Close  [true,-21,471]
+PASS pan 820 /writing/palette/: the arrow keys move it  {"open":true,"w":1600,"nat":2880,"l":-80,"t":77,"h":1000,"x":80,"y":0,"mx":780,"my":0,"pane":[77,1000],"close":56,"cap":1093,"side":0,"hint":[true,-21,471],"cur":"grab"}
+PASS pan 820 /ko/writing/the-sheet/: opens at the capture's own width (a 2x one at 1.5 windows at most), on the spot you pressed  [{"open":true,"w":1600,"nat":1600,"l":-477,"t":197.3125,"h":730,"x":477,"y":0,"mx":780,"my":0,"pane":[197.3125,730],"close":56,"cap":943.3125,"side":0,"hint":[true,-141,499],"cur":"grab"},[0.1160220994474912,-19.705475402081447]]
+PASS pan 820 /ko/writing/the-sheet/: Close sits over the pane and the caption under it, never on the picture  {"open":true,"w":1600,"nat":1600,"l":-477,"t":197.3125,"h":730,"x":477,"y":0,"mx":780,"my":0,"pane":[197.3125,730],"close":56,"cap":943.3125,"side":0,"hint":[true,-141,499],"cur":"grab"}
+PASS pan 820 /ko/writing/the-sheet/: it says there's more to see, over the pane and clear of Close  [true,-141,499]
+PASS pan 820 /ko/writing/the-sheet/: the arrow keys move it  {"open":true,"w":1600,"nat":1600,"l":-80,"t":197.3125,"h":730,"x":80,"y":0,"mx":780,"my":0,"pane":[197.3125,730],"close":56,"cap":943.3125,"side":0,"hint":[true,-141,499],"cur":"grab"}
+PASS pan 844 /writing/palette/: opens at the capture's own width (a 2x one at 1.5 windows at most), on the spot you pressed  [{"open":true,"w":1600,"nat":2880,"l":-463,"t":-313,"h":1000,"x":463,"y":377,"mx":756,"my":764,"pane":[64,236],"close":56,"cap":316,"side":0,"hint":[true,-8,495],"cur":"grab"},[0.427807486630968,0.16844919786103674]]
+PASS pan 844 /writing/palette/: Close sits over the pane and the caption under it, never on the picture  {"open":true,"w":1600,"nat":2880,"l":-463,"t":-313,"h":1000,"x":463,"y":377,"mx":756,"my":764,"pane":[64,236],"close":56,"cap":316,"side":0,"hint":[true,-8,495],"cur":"grab"}
+PASS pan 844 /writing/palette/: it says there's more to see, over the pane and clear of Close  [true,-8,495]
+PASS pan 844 /writing/palette/: the arrow keys move it  {"open":true,"w":1600,"nat":2880,"l":-80,"t":-16,"h":1000,"x":80,"y":80,"mx":756,"my":764,"pane":[64,236],"close":56,"cap":316,"side":0,"hint":[true,-8,495],"cur":"grab"}
+PASS pan 844 /ko/writing/the-sheet/: opens at the capture's own width (a 2x one at 1.5 windows at most), on the spot you pressed  [{"open":true,"w":1600,"nat":1600,"l":-463,"t":-178,"h":730,"x":463,"y":242,"mx":756,"my":496,"pane":[64,234],"close":56,"cap":314,"side":0,"hint":[true,-8,523],"cur":"grab"},[0.427807486630968,0.08593928849410304]]
+PASS pan 844 /ko/writing/the-sheet/: Close sits over the pane and the caption under it, never on the picture  {"open":true,"w":1600,"nat":1600,"l":-463,"t":-178,"h":730,"x":463,"y":242,"mx":756,"my":496,"pane":[64,234],"close":56,"cap":314,"side":0,"hint":[true,-8,523],"cur":"grab"}
+PASS pan 844 /ko/writing/the-sheet/: it says there's more to see, over the pane and clear of Close  [true,-8,523]
+PASS pan 844 /ko/writing/the-sheet/: the arrow keys move it  {"open":true,"w":1600,"nat":1600,"l":-80,"t":-16,"h":730,"x":80,"y":80,"mx":756,"my":496,"pane":[64,234],"close":56,"cap":314,"side":0,"hint":[true,-8,523],"cur":"grab"}
+PASS viewer: a second picture that is slow to load waits as its own small copy, not as the last picture  {"one":2880,"nat":0,"back":"url(\"http://localhost:4390/writing/palette/factchat-2026-1200.webp\") 0% 0% / 100% 100% no-repeat","w":780,"n":1}
+PASS viewer: a drag let go outside the picture ends there and leaves it open  [[true,240,false],[true,240,false]]
+PASS viewer: no zoom where the figure already shows about all there is, and it is offered again in a smaller window  [{"href":null,"pop":null,"cur":"auto","said":false,"tab":false,"open":false,"gain":1.111280487804878},{"href":"/writing/data-model/wrapped.webp","pop":"dialog","cur":"zoom-in","said":true,"tab":true,"open":true,"gain":1.5711206896551724},{"href":null,"pop":null,"cur":"auto","said":false,"tab":false,"open":false,"gain":1.111280487804878}]
+PASS travel reduced motion: the viewer opens and closes at once, with nothing moving  true,true,true,true,true
+PASS travel ?still=1: the viewer opens and closes at once, with nothing moving  true,true,true,true,true
+PASS title 1440 /: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:Teaching an AI agent to research before it redesigns a UI"],["ptitle:Teaching an AI agent to research before it redesigns a UI"]],"none"]
+PASS title 1440 /: and back to its row, where you left it  {"t":[["ptitle:Teaching an AI agent to research before it redesigns a UI"],["tt:Teaching an AI agent to research before it redesigns a UI"]],"y":414.046875}
+PASS title 1440 /: no title moves on the way to another page
+PASS title 1440 / reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS title 1440 /ko/: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"none"]
+PASS title 1440 /ko/: and back to its row, where you left it  {"t":[["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"y":412.875}
+PASS title 1440 /ko/: no title moves on the way to another page
+PASS title 1440 /ko/ reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS title 1440 /writing/: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:Teaching an AI agent to research before it redesigns a UI"],["ptitle:Teaching an AI agent to research before it redesigns a UI"]],"none"]
+PASS title 1440 /writing/: and back to its row, where you left it  {"t":[["ptitle:Teaching an AI agent to research before it redesigns a UI"],["tt:Teaching an AI agent to research before it redesigns a UI"]],"y":407.671875}
+PASS title 1440 /writing/: no title moves on the way to another page
+PASS title 1440 /writing/ reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS title 1440 /ko/writing/: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"none"]
+PASS title 1440 /ko/writing/: and back to its row, where you left it  {"t":[["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"y":403.3125}
+PASS title 1440 /ko/writing/: no title moves on the way to another page
+PASS title 1440 /ko/writing/ reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS title 390 /: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:Teaching an AI agent to research before it redesigns a UI"],["ptitle:Teaching an AI agent to research before it redesigns a UI"]],"none"]
+PASS title 390 /: and back to its row, where you left it  {"t":[["ptitle:Teaching an AI agent to research before it redesigns a UI"],["tt:Teaching an AI agent to research before it redesigns a UI"]],"y":324.609375}
+PASS title 390 /: no title moves on the way to another page
+PASS title 390 / reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS title 390 /ko/: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"none"]
+PASS title 390 /ko/: and back to its row, where you left it  {"t":[["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"y":350.828125}
+PASS title 390 /ko/: no title moves on the way to another page
+PASS title 390 /ko/ reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS title 390 /writing/: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:Teaching an AI agent to research before it redesigns a UI"],["ptitle:Teaching an AI agent to research before it redesigns a UI"]],"none"]
+PASS title 390 /writing/: and back to its row, where you left it  {"t":[["ptitle:Teaching an AI agent to research before it redesigns a UI"],["tt:Teaching an AI agent to research before it redesigns a UI"]],"y":308.5625}
+PASS title 390 /writing/: no title moves on the way to another page
+PASS title 390 /writing/ reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS title 390 /ko/writing/: only the clicked row's title travels to the piece's h1, as one title and not two crossing  [[["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"none"]
+PASS title 390 /ko/writing/: and back to its row, where you left it  {"t":[["ptitle:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"],["tt:AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"]],"y":334.8125}
+PASS title 390 /ko/writing/: no title moves on the way to another page
+PASS title 390 /ko/writing/ reduced motion: no title moves  [[[],[]],{"t":[[],[]]}]
+PASS lines 1440 en: no last line under a quarter of the longest in the asks, the places, the titles and the About lead  [{"t":"Which model do we bet on?","n":2,"last":1},{"t":"We replaced Jira with a board that updat","n":2,"last":1},{"t":"Rebranding FactChat as Baze: colors in o","n":2,"last":0.98},{"t":"Teaching an AI agent to research before ","n":2,"last":1},{"t":"Finding use cases in the data model: a w","n":2,"last":1},{"t":"Building an AI chief-of-staff that sends","n":2,"last":0.81},{"t":"I work across backend architecture, UI a","n":3,"last":1}]
+PASS lines 1440 en: years and hyphenated words stay in one piece
+PASS repeats 1440 en: 750,000 is said once on the home, and Work has no line under its heading  {"n":1,"dek":false,"cap":["/work/baze/","https://baze.co/en/"]}
+PASS home 1440 en: the line under the picture links to the case study first, then the product  /work/baze/,https://baze.co/en/
+PASS about 1440 en: the places start level with their heading, like the blocks beside them  0,0
+PASS case 1440 en: the old name shows once, struck; a screen reader still gets it in words  {"sr":"Formerly FactChat. ","seen":"One account for 80+ AI models, plus agents for research, slides, images and video.","struck":"FactChat"}
+PASS corners 1440 en: a recording has a picture's corners  IMG12px,VIDEO12px,IMG12px,IMG12px,IMG12px,IMG12px
+PASS lines 1440 /ko: no last line under a quarter of the longest in the asks, the places, the titles and the About lead  [{"t":"Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다","n":2,"last":1},{"t":"팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다","n":2,"last":1},{"t":"AI 에이전트가 리디자인 전에 먼저 조사하게 만들기","n":2,"last":1},{"t":"데이터 모델에서 유스케이스 찾기: 스포티파이를 예로","n":2,"last":0.86},{"t":"백엔드 아키텍처, UI·UX 디자인, 프론트엔드를 오가며 일하고, 한 회","n":2,"last":0.93}]
+PASS lines 1440 /ko: years and hyphenated words stay in one piece
+PASS repeats 1440 /ko: 750,000 is said once on the home, and Work has no line under its heading  {"n":1,"dek":false,"cap":["/ko/work/baze/","https://baze.co"]}
+PASS home 1440 /ko: the line under the picture links to the case study first, then the product  /ko/work/baze/,https://baze.co
+PASS about 1440 /ko: the places start level with their heading, like the blocks beside them  0,0
+PASS case 1440 /ko: the old name shows once, struck; a screen reader still gets it in words  {"sr":"옛 이름은 팩트챗이에요. ","seen":"계정 하나로 AI 모델 80여 개, 그리고 리서치⁠·슬라이드⁠·이미지⁠·영상 에이전트까지 쓸 수 있는 서비스예요.","struck":"팩트챗"}
+PASS corners 1440 /ko: a recording has a picture's corners  IMG12px,VIDEO12px,IMG12px,IMG12px,IMG12px,IMG12px
+PASS lines 390 en: no last line under a quarter of the longest in the asks, the places, the titles and the About lead  [{"t":"We replaced Jira with a board that updat","n":2,"last":1},{"t":"Rebranding FactChat as Baze: colors in o","n":3,"last":1},{"t":"Teaching an AI agent to research before ","n":3,"last":0.75},{"t":"Finding use cases in the data model: a w","n":3,"last":1},{"t":"Building an AI chief-of-staff that sends","n":3,"last":0.8},{"t":"I work across backend architecture, UI a","n":5,"last":0.58},{"t":"BS, Information Systems + HCI · 2015–201","n":2,"last":1}]
+PASS lines 390 en: years and hyphenated words stay in one piece
+PASS repeats 390 en: 750,000 is said once on the home, and Work has no line under its heading  {"n":1,"dek":false,"cap":["/work/baze/","https://baze.co/en/"]}
+PASS home 390 en: the line under the picture links to the case study first, then the product  /work/baze/,https://baze.co/en/
+PASS about 390 en: the places start level with their heading, like the blocks beside them  49,49
+PASS case 390 en: the old name shows once, struck; a screen reader still gets it in words  {"sr":"Formerly FactChat. ","seen":"One account for 80+ AI models, plus agents for research, slides, images and video.","struck":"FactChat"}
+PASS corners 390 en: a recording has a picture's corners  IMG12px,VIDEO12px,IMG12px,IMG12px,IMG12px,IMG12px
+PASS lines 390 /ko: no last line under a quarter of the longest in the asks, the places, the titles and the About lead  [{"t":"Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다","n":2,"last":1},{"t":"팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다","n":2,"last":1},{"t":"AI 에이전트가 리디자인 전에 먼저 조사하게 만들기","n":2,"last":1},{"t":"데이터 모델에서 유스케이스 찾기: 스포티파이를 예로","n":2,"last":0.86},{"t":"하루 한 번만 알리는 AI 비서 만들기","n":2,"last":0.74},{"t":"백엔드 아키텍처, UI·UX 디자인, 프론트엔드를 오가며 일하고, 한 회","n":4,"last":0.32}]
+PASS lines 390 /ko: years and hyphenated words stay in one piece
+PASS repeats 390 /ko: 750,000 is said once on the home, and Work has no line under its heading  {"n":1,"dek":false,"cap":["/ko/work/baze/","https://baze.co"]}
+PASS home 390 /ko: the line under the picture links to the case study first, then the product  /ko/work/baze/,https://baze.co
+PASS about 390 /ko: the places start level with their heading, like the blocks beside them  49,49
+PASS case 390 /ko: the old name shows once, struck; a screen reader still gets it in words  {"sr":"옛 이름은 팩트챗이에요. ","seen":"계정 하나로 AI 모델 80여 개, 그리고 리서치⁠·슬라이드⁠·이미지⁠·영상 에이전트까지 쓸 수 있는 서비스예요.","struck":"팩트챗"}
+PASS corners 390 /ko: a recording has a picture's corners  IMG12px,VIDEO12px,IMG12px,IMG12px,IMG12px,IMG12px
+PASS line ends 360 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 360 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 390 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 390 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 430 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 430 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 600 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 600 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 768 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 768 /en/about/: section headings sit over their text, on one line  [{"t":"Where I’m from","n":1,"gap":24,"in":174},{"t":"Where I’ve worked","n":1,"gap":24,"in":174},{"t":"How I work","n":1,"gap":24,"in":174}]
+PASS line ends 768 /en/work/baze/: section headings sit over their text, on one line  [{"t":"TL;DR","n":1,"gap":24,"in":174},{"t":"The bet","n":1,"gap":24,"in":174},{"t":"The call","n":1,"gap":24,"in":174},{"t":"The result","n":1,"gap":24,"in":174}]
+PASS line ends 768 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 768 /ko/about/: section headings sit over their text, on one line  [{"t":"살아온 곳","n":1,"gap":24,"in":174},{"t":"일해 온 곳","n":1,"gap":24,"in":174},{"t":"일하는 방식","n":1,"gap":24,"in":174}]
+PASS line ends 768 /ko/work/baze/: section headings sit over their text, on one line  [{"t":"TL;DR","n":1,"gap":24,"in":174},{"t":"무엇에 걸었나","n":1,"gap":24,"in":174},{"t":"가장 어려웠던 결정","n":1,"gap":24,"in":174},{"t":"결과","n":1,"gap":24,"in":174}]
+PASS line ends 820 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 820 /en/about/: section headings sit over their text, on one line  [{"t":"Where I’m from","n":1,"gap":24,"in":187},{"t":"Where I’ve worked","n":1,"gap":24,"in":187},{"t":"How I work","n":1,"gap":24,"in":187}]
+PASS line ends 820 /en/work/baze/: section headings sit over their text, on one line  [{"t":"TL;DR","n":1,"gap":24,"in":187},{"t":"The bet","n":1,"gap":24,"in":187},{"t":"The call","n":1,"gap":24,"in":187},{"t":"The result","n":1,"gap":24,"in":187}]
+PASS line ends 820 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 820 /ko/about/: section headings sit over their text, on one line  [{"t":"살아온 곳","n":1,"gap":24,"in":187},{"t":"일해 온 곳","n":1,"gap":24,"in":187},{"t":"일하는 방식","n":1,"gap":24,"in":187}]
+PASS line ends 820 /ko/work/baze/: section headings sit over their text, on one line  [{"t":"TL;DR","n":1,"gap":24,"in":187},{"t":"무엇에 걸었나","n":1,"gap":24,"in":187},{"t":"가장 어려웠던 결정","n":1,"gap":24,"in":187},{"t":"결과","n":1,"gap":24,"in":187}]
+PASS line ends 1024 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 1024 /en/about/: section headings sit over their text, on one line  [{"t":"Where I’m from","n":1,"gap":24,"in":238},{"t":"Where I’ve worked","n":1,"gap":24,"in":238},{"t":"How I work","n":1,"gap":24,"in":238}]
+PASS line ends 1024 /en/work/baze/: section headings sit over their text, on one line  [{"t":"TL;DR","n":1,"gap":24,"in":238},{"t":"The bet","n":1,"gap":24,"in":238},{"t":"The call","n":1,"gap":24,"in":238},{"t":"The result","n":1,"gap":24,"in":238}]
+PASS line ends 1024 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 1024 /ko/about/: section headings sit over their text, on one line  [{"t":"살아온 곳","n":1,"gap":24,"in":238},{"t":"일해 온 곳","n":1,"gap":24,"in":238},{"t":"일하는 방식","n":1,"gap":24,"in":238}]
+PASS line ends 1024 /ko/work/baze/: section headings sit over their text, on one line  [{"t":"TL;DR","n":1,"gap":24,"in":238},{"t":"무엇에 걸었나","n":1,"gap":24,"in":238},{"t":"가장 어려웠던 결정","n":1,"gap":24,"in":238},{"t":"결과","n":1,"gap":24,"in":238}]
+PASS line ends 1200 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 1200 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 1280 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 1280 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 1366 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 1366 /ko: nothing ends on a line of one word  36 blocks
+PASS line ends 1440 /en: nothing ends on a line of one word  36 blocks
+PASS line ends 1440 /ko: nothing ends on a line of one word  36 blocks
+PASS no JS errors anywhere
+
+336 passing, 0 failing
