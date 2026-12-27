@@ -19,8 +19,9 @@ assembled from those two files; never edit a token there by hand, change the des
    column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
    From 768 to 1199 section headings, in a piece, on About and in the case study, go above their text, still on column 1: beside it they'd break over up to six lines.
    From 768 to 1023 the glance card has its own row, so a lead takes columns 4-12. The case study's facts, a few words each, go in two columns there.
+   The holding page has nothing in its margin, so all its text is on column 1 (2026-12-27: the step in to column 4 looked like a mistake).
 4. **The hand:** a mark or note shows a decision, a change, a rejected option or Sean's aside, and repeats what the page already
-   says. Never decoration, never a note about the site itself. At most one marker moment and two hand moments per screen. Notes are
+   says. Never decoration, never a note about the site itself. Each mark edits, stresses or points, and there's no count per screen (2026-12-27). Notes are
    2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
    at, or above the picture on phones and on a piece's lead picture. Marks draw once, the first time they're on screen; `?still=1` and reduced
    motion show them drawn.
