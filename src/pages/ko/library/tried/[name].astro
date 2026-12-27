@@ -1,0 +1,6 @@
+---
+import Tried from '../../../../library/Tried.astro';
+import { TRIED } from '../../../../library/parts';
+export const getStaticPaths = () => TRIED.map(({ src }) => ({ params: { name: src.toLowerCase() }, props: { src } }));
+---
+<Tried lang="ko" src={Astro.props.src} />

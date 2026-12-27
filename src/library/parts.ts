@@ -1,0 +1,105 @@
+// Every part of the site the library shows, in order. Each sample is cut out of a real page (cut.ts), so this list only says where to find it
+// and when to use it. A new component gets a line here: tests/e2e/library.mjs fails when a file in src/components, or a class name on
+// any page, doesn't show up in the library.
+import { CLIENT, type Lang } from '../i18n';
+
+/** A sample in another state. `on` is what changes: a class (ps-hover, ps-focus, ps-press: src/scripts/library.ts), its words, or attributes. */
+export interface State { name: string; on: string; cls?: string; text?: string; attr?: Record<string, string | null> }
+/** sel: where it is on a page; from: which page (else the first that has it); take: this many elements from there; label: what tells it from the
+ *  part's other samples; small: sits in a row with the others; whole: a piece's own end, moon included; wide: not in the phone frame;
+ *  drop: a class its parents lose, so a script doesn't take one button for the whole demo. live: a component with a script, rendered itself. */
+export interface Sample { sel: string; from?: string; take?: number; label?: string; small?: boolean; whole?: boolean; wide?: boolean; drop?: string; live?: 'mock' | 'doors' | 'system'; states?: State[] }
+/** src: the components it's made of. used: what to look for on the pages, when the samples' own selectors say too much. phone: the height of its phone frame until the frame has measured itself; 0: no frame. */
+export interface Part { id: string; name: string; use: string; src?: string[]; used?: string; samples: Sample[]; phone: number; phoneState?: State; onlyEn?: true }
+
+const press = (on: string): State[] => [{ name: 'Hover', on, cls: 'ps-hover' }, { name: 'Focus', on, cls: 'ps-focus' }];
+
+export const parts = (lang: Lang): [string, Part[]][] => {
+  const c = CLIENT[lang];
+  return [
+    ['The frame', [
+      { id: 'menu', name: 'Menu', use: 'On every page. The page you’re on is underlined.', samples: [{ sel: 'header.wrap', from: '/writing/', states: press('.links a') }], phone: 124 },
+      { id: 'links', name: 'Buttons and links', use: 'One filled button on the site: Email. A small button has an outline. Everything else is a link.', phone: 0, samples: [
+        { sel: '.action', label: 'Button', small: true, states: [...press('.action'), { name: 'Pressed', on: '.action', cls: 'ps-press' }] },
+        { sel: '.replay', label: 'Small button', small: true, drop: 'mock', states: press('.replay') },
+        { sel: '.links.more .link', label: 'Link', small: true, states: press('.link') },
+        { sel: '.pend .copy', label: 'Copy link', small: true, states: [...press('.copy'), { name: 'Copied', on: '.copy', text: c.copied }] },
+      ] },
+      { id: 'footer', name: 'Footer', use: 'On every page. The one field of color. Copy is for people whose mail isn’t set up.', phone: 420, samples: [
+        { sel: '.site-foot' }, { sel: '.mailrow .copy', label: 'Copy', small: true, states: [...press('.copy'), { name: 'Copied', on: '.copy', text: c.copied }, { name: 'If it can’t copy', on: '.copy', text: c.picked }] },
+      ] },
+    ]],
+    ['Page heads', [
+      { id: 'hello', name: 'Hello', use: 'The home page only. The one line at display size.', used: 'h1.t-display', samples: [{ sel: '.page-head > h1', from: '/', take: 2 }], phone: 330 },
+      { id: 'head', name: 'Page head', use: 'Title on column 1, lead on column 4.', used: '.page-head:not(.essay-head) > h1:not(.t-display)', samples: [{ sel: '.page-head', from: '/writing/' }], phone: 240 },
+      { id: 'piece-head', name: 'Head of a piece', use: 'Title, dek, the facts line, and the glance card on column 9.', src: ['Title', 'PostMeta'], used: '.post .essay-head', samples: [{ sel: '.essay-head', from: '/writing/the-sheet/' }], phone: 960 },
+      { id: 'case-head', name: 'Head of the case study', use: 'The old name struck out, the film, and the facts.', used: '.case .essay-head', samples: [{ sel: '.essay-head', from: '/work/baze/' }], phone: 1080 },
+      { id: 'glance', name: 'Glance card', use: 'The facts behind a piece: one number, then who, how long and where to look. Never a summary.', samples: [{ sel: '.glance', from: '/writing/sola/' }], phone: 560 },
+    ]],
+    ['Text', [
+      { id: 'section', name: 'Section', use: 'Heading on column 1, words on column 4. In a piece, # copies a link to the section.', phone: 260, samples: [
+        { sel: '.prose > h2', from: '/writing/the-sheet/', take: 2, states: [{ name: 'Hover', on: 'h2', cls: 'ps-hover' }] },
+      ] },
+      { id: 'story', name: 'Work section', use: 'The home page: a product, what it is for, and my part.', samples: [{ sel: '#work .grid.block:has(.col-head)', from: '/' }], phone: 780 },
+      { id: 'notes', name: 'Margin note', use: 'Sources, credits and asides. Beside the line on a wide screen; under 1200px the number opens it.', samples: [{ sel: '.prose > p:has(.sn)' }], phone: 520, phoneState: { name: 'Open', on: '.sntoggle', attr: { checked: '' } } },
+      { id: 'gray', name: 'Gray line', use: 'Under the words it belongs to: sources, more to read, where I tried it.', samples: [{ sel: '.case .src' }, { sel: '.case .argued' }, { sel: '.post .tried' }], phone: 240 },
+      { id: 'list', name: 'List', use: 'Steps or parallel things. Numbers only when the order matters.', samples: [{ sel: '.prose > ol' }, { sel: '.prose > ul' }], phone: 420 },
+      { id: 'quote', name: 'Typed message', use: 'Something I typed, word for word.', samples: [{ sel: '.prose > blockquote' }], phone: 160 },
+      { id: 'code', name: 'Command', use: 'Something to run. Copy sits beside it.', samples: [{ sel: '.prose > pre' }], phone: 160 },
+      { id: 'rows', name: 'Writing rows', use: 'Any list of pieces. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
+        { sel: '.rows > li', from: '/writing/', take: 2 }, { sel: '.rows > li', from: '/', wide: true, states: press('.row') },
+      ] },
+      { id: 'places', name: 'Places', use: 'Where I’ve worked: short on the home page, with the story on About.', samples: [{ sel: '.cv', from: '/' }, { sel: '.cv', from: '/about/' }], phone: 520 },
+      { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then the other pieces.', samples: [{ sel: '.prose > p:last-child', from: '/writing/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
+      { id: 'to-write', name: 'To write', use: 'Words or a picture still to come. The site can’t go live with one left.', phone: 380, samples: [{ sel: '.towrite', label: 'On a page' }, { sel: 'p.todo', from: '/writing/redesign-skill/', label: 'In a piece' }, { sel: 'p.slot', label: 'A picture' }] },
+    ]],
+    ['Pictures', [
+      { id: 'picture', name: 'Picture', use: 'A real screen, big. A click opens it at full size; a phone gets a cut it can read.', src: ['Zoom'], samples: [{ sel: '.fig.expand', from: '/' }], phone: 700 },
+      { id: 'lead', name: 'Lead picture', use: 'Opens a piece, across the page. Its hand note sits over it.', src: ['LeadSplit'], samples: [{ sel: '.pbody > .lead', from: '/writing/the-sheet/' }], phone: 720 },
+      { id: 'noted', name: 'Picture with a hand note', use: 'When one spot is the point. The note hangs in the margin and never sits on the picture.', samples: [{ sel: '.prose figure:has(.mnote)' }], phone: 780 },
+      { id: 'side-note', name: 'Drawing with a hand note', use: 'The same, with the note on column 9.', samples: [{ sel: '.figrow' }], phone: 480 },
+      { id: 'language', name: 'Language switch', use: 'A Korean screen on an English page. The translated one shows first.', samples: [{ sel: '.prose figure:has(.swap):not(:has(.mnote))' }], phone: 640, onlyEn: true },
+      { id: 'pair', name: 'Two pictures', use: 'Two things to compare, the same size.', samples: [{ sel: '.fig.two' }, { sel: '.prose figure.two' }], phone: 720 },
+      { id: 'before-after', name: 'Before and after', use: 'The same thing, twice, at the same size, each with its name.', samples: [{ sel: 'figure.ba' }], phone: 980 },
+      { id: 'recording', name: 'Recording', use: 'Waits as a picture with one button. Never plays by itself.', samples: [{ sel: '.prose figure:has(.vplay)' }], phone: 380 },
+      { id: 'references', name: 'References', use: 'Products I learned from, one crop each, with what to look at.', samples: [{ sel: '.refs:not(.drained)' }, { sel: '.drained' }], phone: 1500 },
+    ]],
+    ['Tables and drawings', [
+      { id: 'grid-table', name: 'Table', use: 'One answer per cell. It fits a phone without scrolling.', samples: [{ sel: '.crrud' }], phone: 980 },
+      { id: 'whiteboard', name: 'Whiteboard', use: 'Many asks, one answer. The home page only.', samples: [{ sel: '.wb' }, { sel: '.wbcap' }], phone: 560 },
+      { id: 'options', name: 'Options that lost', use: 'A choice the text already gives: struck, struck, circled.', samples: [{ sel: '.hlist' }], phone: 140 },
+      { id: 'flow', name: 'Statuses', use: 'Steps in a row. A solid box moves by itself.', samples: [{ sel: '.flow' }], phone: 460 },
+      { id: 'lanes', name: 'Two lanes', use: 'Who does what in a loop.', samples: [{ sel: '.lanes' }], phone: 760 },
+      { id: 'rules', name: 'What I typed, what it became', use: 'A message, and the rule that came out of it.', samples: [{ sel: '.rules' }], phone: 720 },
+      { id: 'diamond', name: 'Double diamond', use: 'Where a team opens up and where it closes.', samples: [{ sel: '.dd' }], phone: 340 },
+      { id: 'heights', name: 'Screen heights', use: 'How much of a screen something takes, to scale.', samples: [{ sel: '.pxs' }], phone: 400 },
+      { id: 'kept', name: 'Kept and reworked', use: 'Two short lists side by side.', samples: [{ sel: '.kept' }], phone: 480 },
+      { id: 'day', name: 'A day of work', use: 'When things happened, to scale.', samples: [{ sel: '.day' }], phone: 540 },
+      { id: 'messages', name: 'A day of messages', use: 'Few moments in a long day, to scale.', src: ['AgentDay'], samples: [{ sel: '.sday' }], phone: 620 },
+      { id: 'mornings', name: 'Mornings', use: 'The same slots, before and after.', samples: [{ sel: '.mornings' }], phone: 980 },
+      { id: 'records', name: 'Records', use: 'What a tool says, field by field. A gray bar is private.', samples: [{ sel: '.hits' }], phone: 1200 },
+      { id: 'grades', name: 'Grades', use: 'A line per case: a full dot passed, a half dot partly.', samples: [{ sel: '.replays' }], phone: 900 },
+      { id: 'model', name: 'Data model', use: 'Things in ink boxes, what happens between them in the pen.', samples: [{ sel: '.model' }], phone: 780 },
+      { id: 'missing-screen', name: 'A screen that doesn’t exist', use: 'A sketch. The caption says the numbers are made up.', samples: [{ sel: '.song' }], phone: 740 },
+      { id: 'paints', name: 'Swatches', use: 'Colors a piece is about, big enough to judge.', samples: [{ sel: '.paints' }], phone: 520 },
+      { id: 'pairs', name: 'Contrast pairs', use: 'Two colors as they’d meet, with the measured ratio.', samples: [{ sel: '.sends' }], phone: 380 },
+    ]],
+    ['Demos', [
+      { id: 'mock', name: 'Baze demo', use: 'Plays once when you reach it, and stops when you touch it.', src: ['BazeMock'], samples: [{ sel: '.mock', live: 'mock' }], phone: 380 },
+      { id: 'tint', name: 'Color choice', use: 'Pick one and every blue on this page follows.', samples: [{ sel: '.tint' }], phone: 640 },
+      { id: 'doors', name: 'Two doors', use: 'One feature behind an icon, and behind words. In a draft.', src: ['SparkleDoors'], samples: [{ sel: '.doors', live: 'doors' }], phone: 520 },
+      { id: 'system', name: 'The first design', use: 'What an old draft shows. The paper, serif and dark colors are gone.', src: ['SiteSystem'], samples: [{ sel: '.fig:has(> .system)', live: 'system' }], phone: 560 },
+    ]],
+    ['Pages of their own', [
+      { id: 'not-found', name: '404', use: 'Any address that isn’t there, in either language.', samples: [{ sel: '.nf' }], phone: 520 },
+    ]],
+  ];
+};
+/** Components no page of the site uses now: shown from /library/tried/. */
+export const TRIED: { name: string; src: string; use: string; h: number }[] = [
+  { name: 'Filmstrip', src: 'FilmStrip', use: 'Tried on the home page: one screen at a time.', h: 720 },
+  { name: 'Wall of screens', src: 'WorkReel', use: 'Tried on the home page: many screens, drifting.', h: 720 },
+  { name: 'First glance card', src: 'Glance', use: 'The first design’s card. Pieces draw their own now.', h: 420 },
+];
+/** Components with nothing to look at. */
+export const UNSEEN: Record<string, string> = { Analytics: 'Counts visits. Nothing on the page.' };
