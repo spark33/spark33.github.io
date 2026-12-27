@@ -8,7 +8,7 @@ import { EMAIL, forLang } from '../data/site';
 import { UI, type Lang } from '../i18n';
 const W = {
   en: { pick: 'The color of this page', c: ['This site', 'FactChat blue', 'Violet', 'Ink'] },
-  ko: { pick: '이 페이지의 색', c: ['이 사이트', '팩트챗 파랑', '보라', '잉크'] },
+  ko: { pick: '이 페이지의 색', c: ['이 사이트', '팩트챗 파랑', '보라', '먹색'] },
 };
 const KEYS = ['site', 'factchat', 'violet', 'ink'];
 /** A piece's Markdown copy has nothing to pick, so the figure stays out of it (src/lib/llms.ts). */

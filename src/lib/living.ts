@@ -25,7 +25,7 @@ const LIVE: Record<Lang, Record<string, string>> = {
     'data-model': `Finding <span class="ent" data-e="a">use cases</span> in the <span class="ent" data-e="b">data model</span>: a walkthrough with Spotify`,
     chemistry: `Team ${chem('chemistry')} is something you can design`,
     // the separate pushes sola.md names, then the real Nov 20 morning message and inbox receipt (SOLA_DAY in src/data/site.ts)
-    sola: `Building an AI chief-of-staff that sends <span class="once">one reminder a day</span>${day(['a bill coming up', 'a birthday in two weeks', 'a to-do going stale'], 'Two friends fly home today…', ['07:46 · inbox', 'Archived 44 promos…'])}`,
+    sola: `Building an AI assistant that sends me <span class="once">one reminder a morning</span>${day(['a bill coming up', 'a birthday in two weeks', 'a to-do going stale'], 'Two friends fly home today…', ['07:46 · inbox', 'Archived 44 promos…'])}`,
     'this-site': `Paper, grain and a m<span class="mo" data-moon></span><span class="mo" data-moon></span>n`,
   },
   ko: {
@@ -36,7 +36,7 @@ const LIVE: Record<Lang, Record<string, string>> = {
     'redesign-skill': `AI 에이전트가 <span class="rd">리디자인</span> 전에 먼저 <span class="rs">조사</span>하게 만들기${agent(['구글 캘린더', '노션 캘린더', 'Float'])}`,
     'data-model': `<span class="ent" data-e="b">데이터 모델</span>에서 <span class="ent" data-e="a">유스케이스</span> 찾기: 스포티파이를 예로`,
     chemistry: `팀 ${chem('케미스트리')}도 설계할 수 있다`,
-    sola: `<span class="once">하루 한 번</span>만 알리는 AI 비서 만들기${day(['다가오는 결제일', '2주 뒤 생일', '밀린 할 일'], '친구 둘이 오늘 귀국해요…', ['07:46 · 메일함', '44통 보관했어요'])}`,
+    sola: `<span class="once">아침에 한 번</span>만 알리는 AI 비서 만들기${day(['다가오는 결제일', '2주 뒤 생일', '밀린 할 일'], '친구 둘이 오늘 귀국해요…', ['07:46 · 메일함', '44통 보관했어요'])}`,
     // no o's to fill in Korean: tonight's moon follows 달 instead
     'this-site': `한지, 결, 그리고 달<span class="mo end" data-moon></span>`,
   },

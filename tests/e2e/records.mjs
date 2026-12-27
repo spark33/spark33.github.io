@@ -24,8 +24,8 @@ const day = async () => {
 // fields are only in After, and the replays add up to what the text and the glance card say
 const records = async () => {
   setPhase('records');
-  const R = { '': { mail: 'Sorts the mail', four: 'Money tasks,Tonight,Key dates,Overdue', ba: 'Before,After', v: ['Pass', 'Partial'], glance: '9 replays of past mistakes: 7 pass, 2 partial' },
-    '/ko': { mail: '메일 정리', four: '돈 관련 할 일,오늘 저녁,기념일,밀린 일', ba: '고치기 전,고친 뒤', v: ['통과', '부분 통과'], glance: '지난 실수 재현 테스트 9개: 통과 7, 부분 통과 2' } };
+  const R = { '': { mail: 'Sorts the mail', four: 'Money tasks,Tonight,Key dates,Overdue', ba: 'Before,After', v: ['Pass', 'Partial'], glance: '9 past mistakes replayed on November 16: 7 passed, 2 partial' },
+    '/ko': { mail: '메일 정리', four: '돈 관련 할 일,오늘 저녁,기념일,밀린 일', ba: '고치기 전,고친 뒤', v: ['통과', '부분 통과'], glance: '지난 실수 9개를 11월 16일에 재현: 통과 7, 부분 통과 2' } };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/sola/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready;
