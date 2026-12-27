@@ -12,7 +12,7 @@ export const GROUPS: Group[] = [
   { id: 'underline', name: 'Underline', use: 'These are the words that matter.', variants: [
     v('underline-1', 'The one phrase to take from a heading. Loudest.', 'notability.com', `Baze, ${mark('underline-1', 'one account')} for 80+ AI models`),
     v('underline-2', 'The plain one: one clean line.', 'a pen and a steady hand', `I built ${mark('underline-2', 'the grid')}`),
-    v('underline-3', 'Everyday. Works in running text.', 'the signature on jhey.dev', `${mark('underline-3', '750,000 people')} have used it`),
+    v('underline-3', 'Everyday. Works in running text.', 'the signature on jhey.dev', `${mark('underline-3', '100+ universities')} use it`),
     v('underline-4', 'A fact or a number to check.', "copy editors' double line", `for about ${mark('underline-4', '$4 a month')}`),
   ] },
   { id: 'strike', name: 'Strikethrough', use: 'This was here, and it was dropped. The old word stays readable, except in strike 3.', variants: [
@@ -41,7 +41,7 @@ export const GROUPS: Group[] = [
     v('highlight-3', 'Longer phrases and small text.', 'a highlighter pen, along the feet', `${mark('highlight-3', 'It updates itself from the work')}`),
     v('highlight-4', 'One word, colored in.', 'the fills on steveruiz.me', `Hi, I’m ${mark('highlight-4', 'Sean')}.`),
     v('highlight-pink', 'The one that was picked.', 'the pink of the decision circle, paler', `I built ${mark('highlight-1', 'the grid', ' data-tone="pink"')}`),
-    v('highlight-green', 'Done, or it worked.', 'the green on the site, paler', `${mark('highlight-1', '750,000 people', ' data-tone="green"')} have used it`),
+    v('highlight-green', 'Done, or it worked.', 'the green on the site, paler', `${mark('highlight-1', '100+ universities', ' data-tone="green"')} use it`),
     v('highlight-blue', 'There’s a note about it.', 'the blue of the notes, paler', `The best model ${mark('highlight-1', 'keeps changing', ' data-tone="blue"')}`),
     v('highlight-colors', 'More than one color only to sort things into groups.', 'color-coded reading notes', `${mark('highlight-1', 'Web search', ' data-tone="blue"')} &nbsp;${mark('highlight-1', 'Video', ' data-tone="pink"')} &nbsp;${mark('highlight-1', 'PPT', ' data-tone="green"')}`),
   ] },

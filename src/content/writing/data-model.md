@@ -29,7 +29,7 @@ For every entity and relationship, I ask CRRUD: create, read list, read details,
 
 [Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
-CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Engineers already split it this way: in Rails routes it's `index` and `show`.
+CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Rails routes have a similar pair, `index` and `show`.
 
 Put the five questions across the top of a grid and the entities and relationships down the side, and every cell is a possible use case. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
 
@@ -67,7 +67,7 @@ The noun that's easy to miss is the Play. A play is a user, a track and a moment
 <figcaption>My model of Spotify, run through CRRUD. A dot is a cell with nothing in it. The question mark is the one sketched below.</figcaption>
 </figure>
 
-Almost every feature you can name is in a cell somewhere. Some belong to an entity, like the playlist page or a song's lyrics. The four below belong to relationships.
+A lot of Spotify's features are in a cell somewhere. Some belong to an entity, like the playlist page or a song's lyrics. The four below belong to relationships.
 
 <figure class="refs">
 <ul role="list">
@@ -81,7 +81,7 @@ Almost every feature you can name is in a cell somewhere. Some belong to an enti
 
 ## One empty cell
 
-Every dot is a question: is this empty because it makes no sense, or because nobody's built it?
+For each dot, I ask whether it's empty because it makes no sense or because nobody's built it.
 
 Take *User likes Track*, Read details. Spotify knows when I first played a song, how many times I've played it, and which year I played it most. The weekly listening stats mostly show rankings. The 2026 Wrapped goes further: for your top three songs, it says how many times you played each one and when you first discovered it.[^4] But that's only the songs at the top, and only once a year. A details page would have it for any song I like, whenever I wanted to look.
 
@@ -117,7 +117,7 @@ Take *User likes Track*, Read details. Spotify knows when I first played a song,
 <figcaption>A sketch of the missing screen, for one liked song. The numbers are made up; a real one would count your plays.</figcaption>
 </figure>
 
-## Then let the user's problem change the data
+## Then add the data that's missing
 
 You can use this on something that isn't a catalog like Spotify, too. My team works on an AI app builder: you describe an app, and an agent writes it. We wanted to reduce the frustration people feel before it can manage to cough up a preview.
 
@@ -127,7 +127,7 @@ We wanted to make the most of that data, but also to solve the real problem. So 
 
 ## Where it breaks
 
-The grid doesn't cover qualities. Speed, sound quality, how a screen feels, and whether it works on a train don't live in any cell.
+The grid has no cell for qualities like speed, sound quality, how a screen feels, or whether it works on a train.
 
 Some relationships aren't stored anywhere. Radio, DJ and Discover Weekly run on "this track is like that one," a line Spotify infers from millions of plays and playlists. If I only drew what's saved, I'd miss the recommendations Spotify is best known for. So I draw inferred lines too, dashed.
 

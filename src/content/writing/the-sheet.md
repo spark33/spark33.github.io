@@ -27,7 +27,7 @@ Our plan lived in one Google Sheet. You could see who was doing what, and when, 
 <figcaption>The old sheet, September 2026: a block of rows per person, the weeks across the top, and each task’s cell stretched over the days it took. The top rows hold the week’s key dates and release stage. Every Jira key was typed in by hand. Names blurred.</figcaption>
 </figure>
 
-What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. You couldn't tell from either one what had shipped. The sales team had to check both to find out what was going out when, and they weren't used to Jira.
+What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. You couldn't tell from either one alone what had shipped. The sales team had to check both to find out what was going out when, and they weren't used to Jira.
 
 So I built one tool to do both jobs, laid out like the sheet.
 
@@ -69,7 +69,7 @@ There wasn't much to teach. The rows and columns were the sheet everyone had loo
 
 ## How I work on it with our agent
 
-I work on the tool the way I now do most of my frontend work: through the agent in our team's Slack. My requests rarely start as specs. Usually I send a screenshot and a note, or I've noticed a screen that wastes space.
+I work on the tool the way I now do most of my frontend work: through the agent in our team's Slack. My requests rarely start as specs. Usually it's a screenshot and a note, or a screen I've noticed that wastes space.
 
 <figure class="lanes">
 <p class="key"><span class="me">Me</span><span class="ag">The agent</span></p>
@@ -86,7 +86,7 @@ I work on the tool the way I now do most of my frontend work: through the agent 
 <figcaption>One loop, from a screenshot to merged code. I do four of the steps and the agent does the rest.</figcaption>
 </figure>
 
-The agent researches first, and keeps what's best for the user apart from what's easy to build.[^3] Then it makes a prototype page. That has the current screen with its measurements, a few references from other products, and two or three options I can click through, on our own design tokens and with messy data. The agent says which one it would pick. I wrote up how the agent learned that format [in another piece](/writing/redesign-skill/).
+The agent researches first, and keeps what's best for the user apart from what's easy to build.[^3] Then it makes a prototype page. That has the current screen with its measurements, a few references from other products, and two or three options I can click through, on our own design tokens and with messy data. The agent says which one it would pick. I wrote up how the agent learned to work like this [in another piece](/writing/redesign-skill/).
 
 <figure class="ba">
 <div><p class="ba-l">Before</p><img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app off’ tag stacked in three rows" loading="lazy" width="560" height="490"></div>
@@ -94,7 +94,7 @@ The agent researches first, and keeps what's best for the user apart from what's
 <figcaption>The prototype step on a Baze feature, November 2026: one vibe-coding project card as it was, and the same card in option B, which the agent recommended out of three. It’s one of the six cards on option B’s page. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
 </figure>
 
-Once I choose, the work goes into the tool as tasks, one per screen rather than one per suggestion. Three small fixes to one page are one piece of work and one pull request. At the end of a QA round I hand the agent whole batches of them, with one definition of done that doesn't get renegotiated per PR: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
+Once I choose, the work goes into the tool as tasks, one per screen rather than one per suggestion. At the end of a QA round I hand the agent whole batches of them, with the same definition of done for every PR: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
 
 When all of that is true and I say "merge", it merges. A two-line follow-up on a reviewed PR takes a fast path. Before it changes any code for a bug, the agent has to see the bug happen in the live app. Most of these habits came from something I typed to it while we were working, and at least one I had to say twice.
 

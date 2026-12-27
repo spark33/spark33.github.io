@@ -40,7 +40,7 @@ I treat sola like a teammate who needs to be taught. When I correct it, it write
 - "make sure your responses to me are a lot shorter and easier to review. I really care what you did, why, and what you recommend I do with it." Now every report has three parts: did, why, you should.
 - "Why don't you be the judge of these types of things before you bring them to me?" Now it makes the call itself and brings me the reasoning.
 
-About thirty rules sit in one file now. It reads like an onboarding doc for a new hire.
+About thirty rules sit in one file now.
 
 [Screenshot: The rules file. A few rules in view, each with its reason and the note it came from.]
 
@@ -48,7 +48,7 @@ On November 16 sola got my mail wrong three times. I wrote back, "You keep getti
 
 [Screenshot: The Slack exchange from November 16: the three wrong claims about your mail, and your reply, "You keep getting things wrong. Why??"]
 
-It wrote itself a rule to check before saying something was sent. But its email search came back without saying whether a message was sent, a draft or received, so the fix went into code too.
+It wrote itself a rule to check before saying something was sent. But its email search came back without saying whether a message was sent, a draft or received, so the code needed fixing too.
 
 <figure class="hits">
 <div class="mail"><p class="what">A draft I hadn’t sent</p><div><p><b>Before</b> sola told me it was sent.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div></dl></div><div><p><b>After</b> The tool says it wasn’t.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>
@@ -81,4 +81,4 @@ Some things on my list need booking, and I keep moving them to a later date. sol
 
 [^1]: I started it on July 4, 2026.
 [^2]: The morning message costs about 40 cents in model time. There's also a shorter reminder on some evenings, which costs 29.
-[^3]: One made up a quote from an email that doesn't say that.
+[^3]: One of them quoted a line that isn't in the email.

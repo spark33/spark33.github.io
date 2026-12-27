@@ -36,7 +36,7 @@ At 10:52 on a Tuesday in October, I posted this in our frontend channel:
 
 Then it made the parts every variant would share: our existing design tokens, a page frame with the real sidebar, mock data shaped like the real thing, and a short principles file. Separate agents were going to draw the variants, and this kept them all looking like the same product.
 
-Only then did it fan out parallel sub-agents. Each variant had to name a real product, a concrete layout and the interactions that had to work.
+Only then did it start several sub-agents in parallel. Each variant had to name a real product, a concrete layout and the interactions that had to work.
 
 [Screenshot: The three calendar variants side by side, each labeled with the product it copies: Google Calendar, Notion Calendar with a side rail, a timeline like Float.]
 
@@ -102,7 +102,7 @@ Then it did the research properly. IA is information architecture, meaning what'
 <figcaption>Four of the references. The research was in October; these captures are from December 2026. App Store Connect needs a login, so that one is <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-submission-statuses/">Apple’s help page</a>. Polaris is from <a href="https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/badge">its badge guide</a>.</figcaption>
 </figure>
 
-That research turned up a real bug in our product. One status was shown to the item's owner as a different one, so they'd never find out about it. Every comparable product shows it as a status of its own.
+That research turned up a bug in our product. One status was shown to the item's owner as a different one, so they'd never find out about it. Every comparable product shows it as a status of its own.
 
 I told the agent to "update the redesign skill to make sure this is done next time," and it added three rules at the top:
 
@@ -110,7 +110,7 @@ I told the agent to "update the redesign skill to make sure this is done next ti
 2. Every step runs, even for one component. Scale the counts down, never the steps. If a step is skipped, the first line of the reply says so.
 3. References come from research, not memory. Describe the IA in one line, find six to eight products with the same IA, including ones outside your domain, and include one counter-example. Every variant points back at that list.
 
-Each rule carries its date and the reason, so nobody "simplifies" it away later.
+Each rule has its date and the reason beside it, so nobody trims it away later.
 
 I use the skill now to get agents straight from an issue to architecture and design. That also takes a design system with its basic rules written down. For the training admin they're things like five type sizes, 32px controls, one filled button per page, and color only where it means something.
 

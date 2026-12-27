@@ -13,10 +13,10 @@ export const facts = () => [
   `- Name: ${PERSON.name} (also ${PERSON.alternateName.join(', ')})`,
   `- Role: ${PERSON.jobTitle} at ${PERSON.employer.name} (${PERSON.employer.url}), ${PERSON.city}, South Korea`,
   `- Works on: ${BAZE.title} (${LINKS.bazeEn}), ${BAZE.aka}. ${BAZE.blurb}`,
-  `- Owns: UX, product direction, much of the architecture, and the frontend for key features`,
+  `- Part in Baze: sets the direction and schedule, leads the frontend team, handles the UX and a lot of the database design`,
   `- Before: ${EXPERIENCE.slice(1).map((e) => `${e.company} (${e.where}${ph(e.role) ? '' : ', ' + e.role}${ph(e.years) ? '' : ', ' + e.years})`).join('; ')}`,
   `- Studied: Information Systems and Human-Computer Interaction (BS) at Carnegie Mellon University, ${EDUCATION.where}, ${EDUCATION.years}`,
-  `- Writes about: building AI products, from product and design: attention, trust in AI features, data models, teams`,
+  `- Writes about: internal tools, design systems, AI agents, and finding features in a data model`,
   ...PERSON.sameAs.map((u) => `- Elsewhere: ${u}`),
   ...(PERSON.email ? [`- Contact: ${PERSON.email}`] : []),
 ].join('\n');
@@ -37,7 +37,7 @@ export async function llmsTxt() {
   const posts = await published();
   return [...head, '## About', '', facts(), '',
     '## Work', '', `- [${BAZE.title} case study](${abs('/work/baze/')}): ${BAZE.blurb}`, '',
-    '## Writing', '', ...(posts.length ? posts.map((p) => `- [${p.data.title}](${abs(`/writing/${p.id}.md`)}): ${p.data.dek}`) : ['- First pieces coming soon.']), '',
+    '## Writing', '', ...(posts.length ? posts.map((p) => `- [${p.data.title}](${abs(`/writing/${p.id}.md`)}): ${p.data.dek}`) : ['- None published yet.']), '',
     '## Optional', '', `- [Everything on one page](${abs('/llms-full.txt')})`, `- [RSS](${abs('/rss.xml')})`, ''].join('\n');
 }
 

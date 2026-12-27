@@ -26,7 +26,7 @@ glance: [["방법", "CRRUD: CRUD에서 조회를 목록과 상세로 나눠, 엔
 
 [Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
-CRRUD는 CRUD에서 조회(Read)를 둘로 나눈 것이다. 이렇게 나누는 건 내가 생각해 냈다.[^2] 목록을 볼 때는 “어떤 것들이 있지?”가 궁금하고, 상세 페이지를 볼 때는 “이건 어떤 거지?”가 궁금하다. 화면도 따로 있고 아예 다른 기능일 때도 많다. 엔지니어링에서는 이미 비슷하게 나눠 쓴다. Rails 라우트에도 `index`와 `show`가 따로 있다.
+CRRUD는 CRUD에서 조회(Read)를 둘로 나눈 것이다. 이렇게 나누는 건 내가 생각해 냈다.[^2] 목록을 볼 때는 “어떤 것들이 있지?”가 궁금하고, 상세 페이지를 볼 때는 “이건 어떤 거지?”가 궁금하다. 화면도 따로 있고 아예 다른 기능일 때도 많다. Rails 라우트에도 비슷하게 `index`와 `show`가 따로 있다.
 
 이 다섯 가지를 가로에, 엔티티와 관계를 세로에 놓고 표를 만들면 칸 하나하나가 유스케이스 후보가 된다. 대부분은 시시하거나 말이 안 된다. 이미 있는 기능도 있고, 아직 아무도 안 만든 기능도 몇 개 나온다.
 
@@ -64,7 +64,7 @@ CRRUD는 CRUD에서 조회(Read)를 둘로 나눈 것이다. 이렇게 나누는
 <figcaption>내가 그린 스포티파이 모델을 CRRUD로 따져 본 표. 점은 비어 있는 칸이고, 물음표 칸에 들어갈 화면은 아래에 그려 봤다.</figcaption>
 </figure>
 
-웬만한 기능은 이 표 어딘가에 있다. 플레이리스트 페이지나 가사는 엔티티에 딸린 기능이고, 아래 네 가지는 관계에 딸린 기능이다.
+스포티파이 기능 가운데 상당수가 이 표 어딘가에 있다. 플레이리스트 페이지나 가사는 엔티티에 딸린 기능이고, 아래 네 가지는 관계에 딸린 기능이다.
 
 <figure class="refs">
 <ul role="list">

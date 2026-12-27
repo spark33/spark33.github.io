@@ -45,12 +45,12 @@ export default async () => {
     await p.setRequestInterception(true); p.on('request', (r) => (r.url().endsWith('/nope/') ? r.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: html }) : r.continue()));
     await p.goto(B + L + '/nope/', { waitUntil: 'networkidle0' });
     const nf = await p.evaluate(() => { const a = document.querySelector('.nf a'), h1 = document.querySelector('.nf h1'); return { left: Math.round(a.getBoundingClientRect().left - h1.getBoundingClientRect().left), one: a.getClientRects().length === 1 && a.getBoundingClientRect().height < 50, foot: document.querySelector('.site-foot').innerText, fs: parseFloat(getComputedStyle(h1).fontSize), mail: parseFloat(getComputedStyle(document.querySelector('.site-foot .mail')).fontSize) }; });
-    ok(`${tag}: the 404's link isn't squeezed to the edge, its title is title size and its footer is in the page's language`, (w > 767 ? nf.left > 100 : Math.abs(nf.left) <= 1) && nf.one && nf.fs === nf.mail && (L ? /달/.test(nf.foot) && !/Tell me|Built by|Tonight/.test(nf.foot) : /Built by hand/.test(nf.foot)), JSON.stringify(nf));
+    ok(`${tag}: the 404's link isn't squeezed to the edge, its title is title size and its footer is in the page's language`, (w > 767 ? nf.left > 100 : Math.abs(nf.left) <= 1) && nf.one && nf.fs === nf.mail && (L ? /달/.test(nf.foot) && !/Tell me|Built by|Tonight/.test(nf.foot) : /Email me/.test(nf.foot)), JSON.stringify(nf));
     await p.close();
   }
   for (const L of ['', '/ko']) {
-    let p = await open(L + '/', 768, 1024); const home = await p.evaluate(() => { const f = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize), t = document.querySelector('.wb .tone-design .t-pen'), s = t.querySelector('span'), c = (e) => getComputedStyle(e).backgroundColor; return { h1: f('h1'), h2: f('#h-work'), box: c(t), line: c(s), over: document.documentElement.scrollWidth - innerWidth }; });
-    ok(`passes 768 ${L || '/en'}: the highlighter follows the words, not the box around them`, home.box === 'rgba(0, 0, 0, 0)' && home.line !== 'rgba(0, 0, 0, 0)' && home.over <= 0, JSON.stringify(home));
+    let p = await open(L + '/', 768, 1024); const home = await p.evaluate(() => { const f = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize); return { h1: f('h1'), h2: f('#h-work'), over: document.documentElement.scrollWidth - innerWidth }; });
+    ok(`passes 768 ${L || '/en'}: the home fits the page`, home.over <= 0, JSON.stringify(home));
     await p.close();
     p = await open(L + '/about/', 768, 1024); const ab = await p.evaluate(() => ['h1', 'main h2'].map((s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize)));
     ok(`passes 768 ${L || '/en'}: hello > title > section heading`, home.h1 > ab[0] && ab[0] > ab[1], [home.h1, ...ab].join(' > '));

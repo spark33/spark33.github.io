@@ -63,9 +63,9 @@ export const homeLd = (posts: Piece[], lang: Lang = 'en') => graph({
 
 export const caseLd = (lang: Lang = 'en') => graph(baze, {
   '@type': 'Article', '@id': abs(loc('/work/baze/#article', lang)), url: abs(loc('/work/baze/', lang)), mainEntityOfPage: abs(loc('/work/baze/', lang)),
-  headline: `Baze: ${UI[lang].caseStudy}`, description: forLang(lang).BAZE.blurb, about: { '@id': ID.baze },
+  headline: `${UI[lang].baze}: ${UI[lang].caseStudy}`, description: forLang(lang).BAZE.blurb, about: { '@id': ID.baze },
   author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: postOg('baze', lang), inLanguage: lang,
-}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].v2.work, loc('/#work', lang)], ['Baze', loc('/work/baze/', lang)]]));
+}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].v2.work, loc('/#work', lang)], [UI[lang].baze, loc('/work/baze/', lang)]]));
 
 export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en') => {
   const url = abs(loc(`/writing/${p.id}/`, lang)), d = p.data;

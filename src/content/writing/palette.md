@@ -30,7 +30,7 @@ In mid-2024 I built the first version of our design system, based on what I lear
 
 [Screenshot: The console after the 2024 reorganization: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
 
-In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette with Claude, the Golden Ratio palette: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2]
+In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette, Golden Ratio, with Claude: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2]
 
 <figure class="paints">
 <ul role="list">
@@ -73,7 +73,7 @@ We tried coral as the primary color on September 1 and dropped it the same day. 
 
 [Screenshot: The September 1 tries side by side: coral as the primary color, and the mock with no primary color at all.]
 
-The October brand guide settled it. App screens are warm cream and black, with two corals and a muted blue for links. The guide dropped the teal and mint we'd used since August, and the gradients.
+The October brand guide settled it. App screens are warm cream and black, with two corals and a muted blue for links. The guide dropped the gradients, and the teal and mint of the first Baze colors from August.
 
 <figure class="paints">
 <ul role="list">

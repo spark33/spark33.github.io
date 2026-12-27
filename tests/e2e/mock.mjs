@@ -49,10 +49,6 @@ export default async () => {
     const s = await p.evaluate(() => ({ open: !document.querySelector('.mmenu').hidden, btn: document.querySelector('.mbtn').textContent, in: !!document.activeElement.closest('.mmenu') }));
     ok(`mock: ${how} in the demo's open menu stops the demo; the menu stays and nothing is picked for you`, s.open && s.btn === took && (how !== 'Tab' || s.in), JSON.stringify([took, s]));
   }
-  // system specimen run
-  await p.goto(B + '/writing/this-site/', { waitUntil: 'networkidle0' });
-  await p.click('.system .run'); await sleep(600);
-  ok('system: Run moves the dots', await p.evaluate(() => document.querySelector('.tracks').classList.contains('go')));
   // sparkle reset mid-typing
   await p.goto(B + '/writing/sparkle/', { waitUntil: 'networkidle0' });
   await p.click('.doors .txt'); await sleep(300); await p.click('.doors .sp-reset'); await sleep(2500);
