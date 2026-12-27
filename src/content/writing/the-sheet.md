@@ -1,24 +1,24 @@
 ---
 title: We replaced Jira with a board that updates itself
-dek: It’s shaped like the spreadsheet the team really planned in, and I built it through our company agent, where every correction I make becomes a standing rule. The record now comes out of the work, so our meetings are only for the calls a person has to make.
+dek: I kept the parts of our spreadsheet and Jira that worked, fixed the parts that were a pain, and connected it all to GitHub and Slack. Now anyone in the company can look up what’s going out when.
 lens: Building
 order: 1
 stage: essay
 updated: 2026-11-30
 project: baze
-keywords: ["what comes after agile", "AI agent project management", "building internal tools with an AI agent", "double diamond for engineering teams", "replacing Jira with an internal tool", "pave the cowpaths"]
-tldr: "Under agile, keeping the board true was a ritual people performed. I built a planning tool in the team’s own shape and words through our company agent, where every correction becomes a standing rule, and wired it to where the work already happens. The board keeps itself, and meetings skip the status and the why and go straight to the decisions."
-glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Built it with our company agent; run the meetings where we decide"], ["Team", "About ten people, shipping almost every week"]]
+keywords: ["what comes after agile", "AI agent project management", "building internal tools with an AI agent", "double diamond for engineering teams", "replacing Jira with an internal tool"]
+tldr: "I built a planning tool from the parts of our spreadsheet and Jira that worked, and connected it to GitHub and Slack. Pull requests move tasks along, and our company agent turns Slack threads into tasks. Engineers get the background on a feature before we meet, so feature meetings start from the design."
+glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Directed the build; set up and run the feature meetings"], ["Connected to", "GitHub, Slack and our company agent"]]
 figure: ["1½", "weeks to the first version"]
 links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/the-sheet/timeline.jpg
 ---
 
-Nobody on our team updates the board anymore. It updates itself from the work, and that changed what our meetings are for.
+Our team makes Baze, which puts a lot of AI models in one account, and we ship almost every week. We used to plan those releases in a Google Sheet and track the work in Jira. In September 2026 I started on one tool to replace both. The first version took a week and a half, and we closed Jira in mid-October.
 
-Waterfall kept the plan in a document someone wrote up front. Agile moved it onto a board and made keeping that board true a team ritual: the standup, the grooming session, the ticket you're supposed to drag to the next column. Most of that ritual exists because the board can't see the work, so somebody has to tell it. I don't have a name for what comes after, and I'm wary of anyone who does. But I've watched one small version of it on the team that builds Baze, about ten people who ship almost every week and who, until this September, planned in a spreadsheet. I built what replaced it in a week and a half.
+Most of the board updates itself now, from GitHub and Slack. That also changed what we talk about in meetings.
 
-## The board was a second job
+## The spreadsheet and Jira
 
 Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
@@ -27,31 +27,25 @@ Our plan lived in one Google Sheet. You could see who was doing what, and when, 
 <figcaption>The old sheet, September 2026: a block of rows per person, the weeks across the top, and each task’s cell stretched over the days it took. The top rows hold the week’s key dates and release stage. Every Jira key was typed in by hand. Names blurred.</figcaption>
 </figure>
 
-What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. In the end neither one knew what had shipped.
+What the sheet couldn't hold was state. Whether a task was in progress or on staging lived in Jira, and the only link between the two was a ticket key somebody pasted into a cell. You couldn't tell from either one what had shipped. The sales team had to check both to find out what was going out when, and they weren't used to Jira.
 
-Nobody was being lazy. The team planned in one tool and reported in another, and keeping them in sync was a second job on top of the real one. Moving to Linear or Monday would have kept that second job and added a new board to learn. So I built the grid.
-
-<div class="hlist" role="img" aria-label="Linear and Monday, crossed out: they kept the second job. The grid, circled."><span class="t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="111">Linear</span></span><span class="t-pen" aria-hidden="true"><span class="mk" data-mark="strike" data-weight="pen" data-seed="112">Monday</span></span><span class="t-marker chose" aria-hidden="true"><span class="mk" data-mark="circle" data-weight="marker" data-seed="113">the grid</span></span><span class="t-pen why" aria-hidden="true">kept the second job</span></div>
+So I built one tool to do both jobs, laid out like the sheet.
 
 <figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4" data-bend="-.6" data-seed="122">
 <img src="/writing/the-sheet/timeline.jpg" data-en alt="The tool’s timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person’s row below holds task cards that stretch across their days, each labeled with its release and ship date, like ‘R32 · out 12/15’" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
-<figcaption>The same grid in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names, avatars and six task titles blurred.</figcaption>
+<figcaption>The same layout in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names, avatars and six task titles blurred.</figcaption>
 </figure>
 
-## Pave the path, obliterate the detour
+## The parts I kept and the parts I fixed
 
-The W3C's [HTML design principles](https://www.w3.org/TR/html-design-principles/#pave-the-cowpaths) include one called "pave the cowpaths": "When a practice is already widespread among authors, consider adopting it rather than forbidding it or inventing something new." Our team's widespread practice was a spreadsheet.
-
-The famous objection is older: "It is time to stop paving the cow paths."[^1] Put software over an old process and you get the old process, faster. He's right, but the grid wasn't what was broken. People planned in it every day. The broken part was the second system next to it.
-
-So I first moved over what already worked, the timeline and the side drawer with a task's details. Then I fixed what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
+I first moved over what already worked, the timeline and the side drawer with a task's details. Then I fixed what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
 
 <figure>
 <video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
-<figcaption>The project board, in Korean, with throwaway test data. A feature moves from R32 to R33 with one drag. Then its side drawer opens, the spec its FE and BE tasks share gets one edit, and each half’s status changes. Names blurred.</figcaption>
+<figcaption>The project board, in Korean, with throwaway test data. One drag moves a feature from one release (R32) to the next (R33). The frontend (FE) and backend (BE) tasks share one spec in the side drawer, so it’s edited once, and then each task’s status is changed. Names blurred.</figcaption>
 </figure>
 
-On top of the grid I only added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and warnings on the cards and in a task's details when the plan doesn't add up.
+Then I added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and warnings on the cards and in a task's details when the plan doesn't add up.
 
 <figure class="flow">
 <ol>
@@ -71,11 +65,11 @@ On top of the grid I only added what the sheet couldn't do: one spec for both ha
 <figcaption>A plan check on the timeline. The backend half of a newsletter feature in R32 is scheduled to finish after its frontend, so its card and the BE tab in its details both carry a warning. Names blurred.</figcaption>
 </figure>
 
-Nobody needed onboarding. The rows and columns were the sheet everyone had looked at every day, and the status and release names were the words we already said in meetings. There's still no "how we use the tool" page.
+There wasn't much to teach. The rows and columns were the sheet everyone had looked at every day, and the status and release names were the words we already said in meetings.
 
-## Every correction became a rule
+## How I work on it with our agent
 
-I built the tool, and still build it, the way I now do most of my frontend work: through the agent in our team's Slack. My requests rarely start as specs. They start as a screenshot with "this looks off", or a screen that wastes space. A spec written too early locks in my first guess.
+I work on the tool the way I now do most of my frontend work: through the agent in our team's Slack. My requests rarely start as specs. Usually I send a screenshot and a note, or I've noticed a screen that wastes space.
 
 <figure class="lanes">
 <p class="key"><span class="me">Me</span><span class="ag">The agent</span></p>
@@ -89,10 +83,10 @@ I built the tool, and still build it, the way I now do most of my frontend work:
 <li class="me">Say “merge”</li>
 <li class="me">Turn the miss into a rule</li>
 </ol>
-<figcaption>One loop, from a screenshot to merged code. I make four calls; the agent does the work in between.</figcaption>
+<figcaption>One loop, from a screenshot to merged code. I do four of the steps and the agent does the rest.</figcaption>
 </figure>
 
-The agent researches before I form a view, and keeps what's best for the user apart from what's easy to build.[^3] Then it builds a prototype that doubles as the decision document: the current screen measured, a few real references, two or three clickable options on our real design tokens and messy data, and one recommendation. I wrote up how the agent learned that format [in another piece](/writing/redesign-skill/).
+The agent researches first, and keeps what's best for the user apart from what's easy to build.[^3] Then it makes a prototype page. That has the current screen with its measurements, a few references from other products, and two or three options I can click through, on our own design tokens and with messy data. The agent says which one it would pick. I wrote up how the agent learned that format [in another piece](/writing/redesign-skill/).
 
 <figure class="ba">
 <div><p class="ba-l">Before</p><img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app off’ tag stacked in three rows" loading="lazy" width="560" height="490"></div>
@@ -102,7 +96,7 @@ The agent researches before I form a view, and keeps what's best for the user ap
 
 Once I choose, the work goes into the tool as tasks, one per screen rather than one per suggestion. Three small fixes to one page are one piece of work and one pull request. At the end of a QA round I hand the agent whole batches of them, with one definition of done that doesn't get renegotiated per PR: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
 
-When all of that is true and I say "merge", it merges. A two-line follow-up on a reviewed PR takes a fast path. And "fixed" means shown: the agent reproduces a bug on production before it touches the code. Each of those habits began as a single correction, and now applies to every task after it.
+When all of that is true and I say "merge", it merges. A two-line follow-up on a reviewed PR takes a fast path. Before it changes any code for a bug, the agent has to see the bug happen in the live app. Most of these habits came from something I typed to it while we were working, and at least one I had to say twice.
 
 <figure class="rules">
 <ol>
@@ -112,31 +106,29 @@ When all of that is true and I say "merge", it merges. A two-line follow-up on a
 <li><time>Nov 10</time><q>Remember this for future redesign work</q><span>The prototype format above</span></li>
 <li><time>Nov 10</time><q>You always have caching issues</q><span>Every before-and-after page carries the commit hash and capture time</span></li>
 </ol>
-<figcaption>Things I typed to the agent this autumn, trimmed, and the rule each one became.</figcaption>
+<figcaption>Things I typed to the agent in autumn 2026, trimmed, and the rule each one became.</figcaption>
 </figure>
 
-The first version needed a lot more to feel intuitive, like hotkeys and notifications. Because it was built through the company agent, the whole team could keep building it the same way: once I agreed a feature was needed, anyone could add it or change it.[^4]
+The first version needed a lot more to feel intuitive, like hotkeys and notifications. The tool is connected to our company agent, so the whole team could keep building it the same way: once I agreed a feature was needed, anyone could add it or change it.[^4]
 
-## The record falls out of the work
+## Updates from GitHub and Slack
 
-None of the integrations needed a rulebook about what to write where, because the tool uses the words the work already produces. A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment.
+A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment. People still move and edit tasks by hand too.
 
 <figure>
 <img src="/writing/the-sheet/merged-task.jpg" data-en alt="The detail panel of a task in R28 titled ‘Mail-bounce page improvements’. Its spec opens by saying three improvements were bundled into one task and why, then begins the first section, on hiding old bounce rows for people who have since signed up" loading="lazy" width="1274" height="547">
 <figcaption>A teammate suggested three fixes to the mail-bounce page in Slack. I replied “do it. R28”, and the agent made three tasks, each split into FE and BE. I asked for one, since it was one screen’s work. This is the merged task, with the three fixes as sections of its spec.</figcaption>
 </figure>
 
-The agent reads the same screen, in the same words, as everyone else, so there was very little to explain to it. An agent is one more user, and it needs the same short distance between the tool's words and the team's words that people do. If your data model needs a long prompt to explain it to the agent, it'll need a training doc for the humans too.
+Anyone in the company, sales included, can open the releases page or ask the agent what goes out when.
 
-Anyone in the company, sales included, can open the releases page or ask the agent what goes out when. The answer is current, because nobody had to type it in.
+## Our feature meetings, before and after
 
-## Meet only where the diamonds close
+We run each feature as a [double diamond](https://www.designcouncil.org.uk/resources/the-double-diamond/). Each engineer explores on their own with the AI and then we meet to decide, and we do that twice, once for the problem and once for the solution. In between we talk often and pass the work back and forth in small pieces, [hot potato](https://danmall.com/learn/process-craft/the-hot-potato-process/) style.
 
-Once the board kept itself, the way we build features changed with it. We run each feature as a [double diamond](https://www.designcouncil.org.uk/resources/the-double-diamond/), the Design Council's model of opening up to explore and closing down to decide, done twice: once on the problem, once on the solution. Between people, the work moves the way Dan Mall and Brad Frost describe in [the hot potato process](https://danmall.com/learn/process-craft/the-hot-potato-process/): small, frequent passes back and forth instead of one big handoff.
+By the time a feature reaches its first meeting, the Slack discussion and the business reasons behind it are already on the task, because the agent put them there, and the engineer has had a day to think about how to solve it.
 
-In the opening halves, each engineer works on their own with the AI. By the time a feature reaches its first meeting, the Slack discussion and the business reasons behind it are already on the task, because the agent put them there, and the engineer has had a day to think about how to solve it. So we only meet where the diamonds close. I proposed these meetings and I run them.
-
-Our feature meetings used to open with the business context and why we needed the feature at all. Now everyone walks in on the same page, so we go straight to the ERD and the wireframes or prototype and ask whether what we've architected solves the business problem.
+Our feature meetings used to open with the business context and why we needed the feature at all. Now everyone walks in on the same page, so we go straight to the ERD (a diagram of what's in the feature and how the parts relate) and the wireframes or prototype, and ask whether what we've architected solves the business problem. In the meetings I set up and run, we also fit the frontend and backend together, check that the architecture will scale with the business, and test the feature ourselves the way a user would.
 
 <figure class="dd">
 <svg viewBox="-6 0 412 120" role="img" aria-label="A double diamond. The two opening halves are shaded for AI work with each engineer; a dot marks a meeting at each point where a diamond closes.">
@@ -150,16 +142,13 @@ Our feature meetings used to open with the business context and why we needed th
 <li>Develop<small>engineer + AI</small></li>
 <li>Deliver<small>meeting: user testing</small></li>
 </ol>
-<figcaption>AI works with each engineer where the diamonds open. People meet where they close.</figcaption>
+<figcaption>In the shaded halves each engineer works with the AI. The dots are meetings.</figcaption>
 </figure>
 
-This is a team of about ten that planned in a spreadsheet. A big org with compliance requirements has a different problem.
+The question I had in mind for this piece was what comes after waterfall and agile. I think it'll look something like how we work now. The agent keeps the plan up to date from work people are doing anyway, and an engineer gets a day with the problem and the AI before anyone meets about it. We're one team, though, and we've only worked this way since October 2026.
 
-The project itself was never that important. What I'd bring anywhere is the habit behind it: find where the team's process chokes (for us, a board that couldn't see the work), build the fix together with the team, agent included, and make every miss a rule so it only happens once. I still haven't written the "how we use the tool" page.
+*Drafted with my agent from an interview.*
 
-*Drafted with my agent from my own draft and an interview; edited by me.*
-
-[^1]: Michael Hammer, "Reengineering Work: Don't Automate, Obliterate," *Harvard Business Review*, 1990.
 [^2]: A teammate helped me move it from a standalone app to behind Cloudflare Access.
 [^3]: Implementation constraints get their own section, so they can't change the recommendation without my seeing it.
 [^4]: One backend engineer wanted a status filter on "My tasks," so they opened a pull request and added it.
