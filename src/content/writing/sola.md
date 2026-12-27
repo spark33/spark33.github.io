@@ -1,58 +1,54 @@
 ---
-title: Building an AI chief-of-staff that sends one reminder a day
-dek: sola reads my mail, my calendar and the expenses I share with my partner. Wiring that up was the easy part. The product is deciding when it gets to interrupt me.
+title: Building an AI assistant that sends me one reminder a morning
+dek: sola is a Slack bot I built to look after my mail, my calendar and shared expenses. When I correct it, it writes itself a rule.
 lens: Building
 order: 8
 stage: essay
 updated: 2026-11-26
-keywords: ["AI chief of staff", "personal AI agent in Slack", "one message a day", "designing when an AI agent interrupts you"]
+keywords: ["AI chief of staff", "personal AI agent in Slack", "one reminder a morning", "designing when an AI agent interrupts you"]
 specimen: agent
-tldr: "Giving an agent my inbox was a config problem. The product was when it may speak: one reminder a day, a receipt for any real work, and every mistake turned into a rule, then a code fix, then a test."
-glance: [["Built", "A Slack assistant on Claude Code for my mail, calendar and shared expenses"], ["My part", "Built it myself"], ["Rules", "About fifteen, each from a note I gave it"], ["Checks", "9 replays of past mistakes: 7 pass, 2 partial"], ["Cost", "About 40 cents for the morning message"]]
+tldr: "sola is a Slack bot I built for my mail, calendar and shared expenses. It sends me one reminder a morning. When I correct it, it writes the correction down as a rule, and it has been tested again on nine of its old mistakes."
+glance: [["Built", "A Slack assistant on Claude Code for my mail, calendar and shared expenses"], ["My part", "Built it, with agents writing the code"], ["Checks", "9 past mistakes replayed on November 16: 7 passed, 2 partial"], ["Cost", "About 40 cents for the morning message"]]
 figure: ["4 → 1", "morning reminders at most, before and after October\u00a013,\u00a02026"]
 ---
 
-An assistant that reads your mail and calendar always has something to tell you, and most of it is true. The question for anyone building one is when it gets to speak, because a stream of correct pings is one more inbox to clear.
+sola runs on Claude Code, and I talk to it in Slack. It reads my calendar and Gmail, writes email drafts but never sends them, keeps the expense sheet I share with my partner, and remembers things in a git repo of markdown files.[^1]
 
-I've been testing that on myself with sola, a Slack bot I built for my own life on Claude Code. It reads my calendar and Gmail, writes email drafts but never sends them, keeps the expense sheet I share with my partner, and remembers things in a git repo of markdown files.[^1] Giving it my inbox was a config problem. The work came after: when it speaks, what it says, and what it may do without asking.
+## One message a morning
 
-## Reminders merge. Work doesn't.
+I was getting several separate messages every morning, and I asked sola twice to stop. Since October 13 it has had a rule: one reminder a morning.
 
-On October 13 I asked sola to stop messaging me in the morning. It was the second time I'd asked. Every ping was true, and each one was a small decision I hadn't asked to make. So I gave sola one rule: one reminder a day.
+At 9:17 every morning sola posts one message. A line only shows up if there's something to put in it. A new kind of reminder becomes a line in this message, never a message of its own.[^2]
 
-At 9:17 every morning sola posts one message. A line only shows up if there's something to put in it. A new kind of reminder becomes a line in this message, never a message of its own.
+The first version of that rule broke my mail sorting. When sola folded everything into the morning message, it dropped the inbox routine too, and that one wasn't a reminder: it archived and labeled my mail. My mail went unsorted for three days, and sola didn't mention it.
 
-The first version of that rule broke my mail sorting. When I folded everything into the morning message, the inbox routine went with it, but that routine wasn't a reminder: it archived and labeled my mail. For three days nothing got sorted, and nothing told me, because the thing that would have told me was the thing I'd just silenced.
-
-So the rule got a second half: a routine that does real work keeps its own slot, and its message is a receipt for what it did.
+On October 16 the mail routine went back to its own time, 7:43, and posted what it had done as a second message. In December I asked for that to go in the 9:17 message too.
 
 <figure class="mornings">
 <ol role="list">
 <li><p><b>Before October 13</b> Up to five messages</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>Sorts the mail</span></li><li><time>9:11</time><span>Money tasks</span></li><li><time>9:17</time><span>Tonight</span></li><li><time>9:23</time><span>Key dates</span></li><li><time>9:41</time><span>Overdue</span></li></ul></li>
 <li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><i><del data-pen="strike-1" data-tone="blue">Sorts the mail</del></i></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
-<li><p><b>From October 16</b> One reminder, one receipt</p><ul role="list"><li class="does own"><time>7:43</time><span>Sorts the mail</span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
+<li><p><b>From October 16</b> One reminder, one mail report</p><ul role="list"><li class="does own"><time>7:43</time><span>Sorts the mail</span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 </ol>
 <figcaption>Everything that could message me in the morning, in October 2026. Gray reminds me, black does work. The 9:41 ran on Mondays and Thursdays.</figcaption>
 </figure>
 
-Now each message has to answer one question: is it asking me to do something, or telling me what it did? Asks get rationed, and receipts stay short.[^2]
+## When sola gets something wrong
 
-## Every mistake becomes a rule, then code, then a test
-
-I don't prompt sola much. I give it notes, the way I'd give notes to someone on my team, and it writes each one down as a rule with the reason attached. A few of them, in my words at the time:
+I treat sola like <span data-pen="highlight-1">a teammate who needs to be taught</span>. When I correct it, it writes the correction down as a rule with the reason attached. Two of them, in my words at the time:
 
 - "make sure your responses to me are a lot shorter and easier to review. I really care what you did, why, and what you recommend I do with it." Now every report has three parts: did, why, you should.
 - "Why don't you be the judge of these types of things before you bring them to me?" Now it makes the call itself and brings me the reasoning.
 
-There are about fifteen of these now, in one file. It reads like an onboarding doc for a new hire, and it's most of the product.
+About thirty rules sit in one file now.
 
 [Screenshot: The rules file. A few rules in view, each with its reason and the note it came from.]
 
-Rules ran out on November 16, when sola got my mail wrong three times. All I wrote back was "You keep getting things wrong. Why??"
+On November 16 sola got my mail wrong three times. I wrote back, "You keep getting things wrong. Why??"
 
 [Screenshot: The Slack exchange from November 16: the three wrong claims about your mail, and your reply, "You keep getting things wrong. Why??"]
 
-Another rule wouldn't have helped, because it had read the rules. <span data-pen="highlight-1">Its tools let it guess</span>: email search came back without saying whether a message was sent, a draft or received. So the fix went into code.
+It wrote itself a rule to check before saying something was sent. But its email search came back without saying whether a message was sent, a draft or received, so the code needed fixing too.
 
 <figure class="hits">
 <div class="mail"><p class="what">A draft I hadn’t sent</p><div><p><b>Before</b> sola told me it was sent.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div></dl></div><div><p><b>After</b> The tool says it wasn’t.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>
@@ -60,7 +56,7 @@ Another rule wouldn't have helped, because it had read the rules. <span data-pen
 <figcaption>What the mail tools gave sola for the same two emails, before and after November 16, cut to the fields that matter. A gray bar is something I took out.</figcaption>
 </figure>
 
-Then every mistake I'd caught became a replay: the same situation, run again on a fresh agent, with a second agent grading it. There are nine so far. In the last run seven passed and two were partial. Both partials failed the same way, with a confident sentence and nothing behind it.[^3] That's the bug I'm still chasing.
+Then sola turned nine of the mistakes I'd caught into replays: the same situation, run again on a fresh agent, with a second agent grading it. On November 16 seven passed and two were partial. In both of those it avoided the old mistake but got something else wrong.[^3]
 
 <figure class="replays">
 <ol role="list">
@@ -79,12 +75,10 @@ Then every mistake I'd caught became a replay: the same situation, run again on 
 
 ## What's still open
 
-sola can't make me do the thing. A few appointments I keep meaning to book have been on the list since October 5, and they've been moved four times. Every morning they're in the message, correct and on time, and every morning I scroll past. Better nagging won't fix that, but a smaller task might. Next, when a booking comes up, sola will write a brief for a browser agent that fills in the forms and stops at the pay button.
+Some things on my list need booking, and I keep moving them to a later date. sola can't book or pay for anything itself. I've asked for bookings to go to an agent, so the plan is that sola writes a brief, and a browser agent fills in the forms and stops at the pay button.
 
-An agent that can see someone's day will be right far more often than it's welcome. Sort what it knows before it speaks: asks come rarely and together, finished work comes back as a receipt, and an ask that keeps getting ignored is a task to shrink until the agent can carry it.
+*Drafted by sola from its own logs and my notes to it.*
 
-*Drafted by sola from its own logs and my notes to it; edited by me.*
-
-[^1]: I started it on July 4, 2026, and it has about 490 commits.
-[^2]: The morning message costs about 40 cents in model time, and the evening nudge to call my parents costs 29.
-[^3]: One made up a quote from an email that doesn't say that.
+[^1]: I started it on July 4, 2026.
+[^2]: The morning message costs about 40 cents in model time. There's also a shorter reminder on some evenings, which costs 29.
+[^3]: One of them quoted a line that isn't in the email.

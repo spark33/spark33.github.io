@@ -5,7 +5,7 @@ export default async () => {
   const p = await mk({ reduced: true, intro: true });
   await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(300);
   const sh = await p.evaluate(() => { const ms = [...document.querySelectorAll('[data-pen]')]; return { marks: ms.length, drawn: ms.filter((m) => m.querySelector(':scope > svg.pen path')?.getAttribute('d')?.length > 20).length }; });
-  ok('reduced motion: a piece shows all its marks and arrows drawn', sh.marks === 5 && sh.drawn === 5, JSON.stringify(sh));
+  ok('reduced motion: a piece shows its notes and arrows drawn', sh.marks === 2 && sh.drawn === 2, JSON.stringify(sh));
   // what a mark lies next to is still there: the pixels the words fill (or one letter of them), with the mark and without it
   const seen = (shots) => p.evaluate(async (shots) => {
     const px = await Promise.all(shots.map(async (d) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; }));
@@ -29,7 +29,7 @@ export default async () => {
         notes.push([l + e, await p.evaluate(async ([, line, words, none]) => { const [a, b, c] = await Promise.all([line, words, none].map(async (d) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height); }));
           const pts = (m) => { const o = []; for (let k = 0; k < m.data.length; k += 4) if (Math.abs(m.data[k] - c.data[k]) > 60) o.push([k / 4 % m.width, Math.floor(k / 4 / m.width)]); return o; }, A = pts(a), W = pts(b); let near = 1e9; for (const [x, y] of A) for (const [u, v] of W) { const d = Math.hypot(x - u, y - v); if (d < near) near = d; } return +near.toFixed(1); }, s)]); }
     }
-    ok(`${w}: a highlight never covers the full stop, comma or colon after it`, stops.length === 6 && stops.every(([, ...x]) => kept(x)), JSON.stringify(stops));
+    ok(`${w}: a highlight never covers the full stop, comma or colon after it`, stops.length >= 4 && stops.every(([, ...x]) => kept(x)), JSON.stringify(stops));
     ok(`${w}: a note's arrow keeps clear of the note's words`, notes.length === 4 && notes.every(([, d]) => d >= 6), JSON.stringify(notes));
   }
   // the four drawings, in the library: on white, gray and blue, with a letter right against each end
@@ -42,8 +42,8 @@ export default async () => {
     ok(`library ${l || '/en'}: no highlight covers the letter next to it, on white, gray or blue`, got.length === 24 && got.every(([, ...x]) => kept(x)), JSON.stringify(got)); }
   await p.setViewport({ width: 1440, height: 900 });
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  const r = await p.evaluate(() => ({ still: document.documentElement.classList.contains('still'), pending: document.querySelectorAll('svg.mark.pending, .mark.pending').length, marks: document.querySelectorAll('.mk > svg.mark').length, arrows: document.querySelectorAll('svg.arrows > svg.mark').length, armed: !!document.querySelector('.wb.armed'), asks: [...document.querySelectorAll('.wb .ask')].map((a) => getComputedStyle(a).opacity) }));
-  ok('reduced motion: the marks show drawn, the whiteboard shows its end state', r.still && r.pending === 0 && r.marks === 1 && r.arrows === 4 && !r.armed && r.asks.every((o) => o === '1'), JSON.stringify(r));
+  const r = await p.evaluate(() => ({ still: document.documentElement.classList.contains('still'), pending: document.querySelectorAll('svg.mark.pending, .mark.pending').length, marks: document.querySelectorAll('.mk > svg.mark').length, arrows: document.querySelectorAll('svg.arrows > svg.mark').length }));
+  ok('reduced motion: the home arrow shows drawn', r.still && r.pending === 0 && r.marks === 0 && r.arrows === 1, JSON.stringify(r));
   await p.evaluate(() => document.querySelector('#work a[href="/work/baze/"]').click()); await sleep(600);
   ok('reduced motion: navigation works', p.url().endsWith('/work/baze/'));
   await p.evaluate(() => document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(800);

@@ -13,4 +13,4 @@ const ids = new Set<string>();
 <Bare lang={lang} title={part.name} open={viewer}>
   {part.samples.filter((s) => !s.small && !s.wide).map((s) => <Stage lang={lang} sample={s} ids={ids} part={part.id} state={part.phoneState} />)}
 </Bare>
-<script>import '../scripts/post';</script>
+<script>import '../scripts/post'; import '../scripts/moves';</script>

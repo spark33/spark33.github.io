@@ -11,7 +11,6 @@ import Title from '../components/Title.astro';
 import WritingRows from '../components/WritingRows.astro';
 import SparkleDoors from '../components/SparkleDoors.astro';
 import AgentDay from '../components/AgentDay.astro';
-import SiteSystem from '../components/SiteSystem.astro';
 import PostMeta from '../components/PostMeta.astro';
 import LeadSplit from '../components/LeadSplit.astro';
 import { render } from 'astro:content';
@@ -27,7 +26,8 @@ const t = UI[lang];
 const { Content } = await render(post.entry);
 const d = post.data, body = plain(post.entry.body);
 const words = body.split(/\s+/).filter(Boolean).length, mins = readMins(post, lang);
-const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: SiteSystem } as const;
+// `system` (this-site) has no specimen now: the old one described the first design and came out on 2026-12-27. A new one goes in with the piece.
+const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: null } as const;
 const marked = /\sdata-(pen|note)=/.test(post.entry.body ?? ''); // a piece with marks on it brings their styles; src/scripts/post.ts draws them
 const Spec = d.specimen ? SPEC[d.specimen] : null;
 const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet stays English, and says so
@@ -72,4 +72,4 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
   </section>
 </Base>
 
-<script>import '../scripts/post';</script>
+<script>import '../scripts/post'; import '../scripts/moves';</script>

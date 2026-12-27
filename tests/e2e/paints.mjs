@@ -4,7 +4,7 @@ import { B, ok, setPhase, mk } from '../helpers.mjs';
 // arrow on coral, whose ratios are the ones its own two colors give
 const strip = async () => {
   const PAINTS = { '': '2023 mint #45EC88,Console dark #343543,FactChat blue #1751D0,Violet secondary #9117D0,Cream #F5EDE0,Ink #252525,Coral #FF8680,Coral, strong #DA483E,Link #48607A',
-    '/ko': '2023년 민트 #45EC88,콘솔 배경색 #343543,팩트챗 파랑 #1751D0,보라 보조 색상 #9117D0,크림 #F5EDE0,잉크 #252525,코랄 #FF8680,진한 코랄 #DA483E,링크 #48607A' };
+    '/ko': '2023년 민트 #45EC88,콘솔 배경색 #343543,팩트챗 파랑 #1751D0,보라 보조 색상 #9117D0,크림 #F5EDE0,먹색 #252525,코랄 #FF8680,진한 코랄 #DA483E,링크 #48607A' };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [600, 900, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => {
@@ -28,7 +28,7 @@ const strip = async () => {
       return { bad, strips, sends, drained, slots: [...document.querySelectorAll('.slot')].some((e) => /send button/.test(e.textContent)), over: document.documentElement.scrollWidth - innerWidth };
     });
     ok(`paints ${w} ${L || '/en'}: two strips, each color big, next to the next one, with its own hex and name`, m.strips.map((s) => s.say).join() === PAINTS[L] && m.strips.every((s) => s.cap) && m.strips.every((s) => s.area >= 8000 && s.wide) && !m.bad.length && m.over <= 0, JSON.stringify([m.bad, m.strips, m.over]));
-    ok(`paints ${w} ${L || '/en'}: the arrow on the same coral in white and in ink, large and at 24px, with the ratio those two colors give`, m.sends.map((s) => s.a + s.g).join() === '#FFFFFF#FF8680,#252525#FF8680' && m.sends.every((s) => s.said === s.is && s.sizes[1] === 24 && s.sizes[0] >= 64 && s.in && s.drawn) && m.sends.map((s) => s.label).join(' | ') === (L ? '흰 화살표, 3:1 미만 | 잉크 화살표, 3:1 이상' : 'White arrow, below 3:1 | Ink arrow, above 3:1') && m.sends[0].top === m.sends[1].top && !m.slots, JSON.stringify(m.sends));
+    ok(`paints ${w} ${L || '/en'}: the arrow on the same coral in white and in ink, large and at 24px, with the ratio those two colors give`, m.sends.map((s) => s.a + s.g).join() === '#FFFFFF#FF8680,#252525#FF8680' && m.sends.every((s) => s.said === s.is && s.sizes[1] === 24 && s.sizes[0] >= 64 && s.in && s.drawn) && m.sends.map((s) => s.label).join(' | ') === (L ? '흰 화살표, 3:1 미만 | 먹색 화살표, 3:1 이상' : 'White arrow, below 3:1 | Ink arrow, above 3:1') && m.sends[0].top === m.sends[1].top && !m.slots, JSON.stringify(m.sends));
     const [f, z] = m.drained;
     ok(`paints ${w} ${L || '/en'}: two crops, each in color with the same crop in gray under it, side by side from 1024, stacked below it at no more than their own size`, m.drained.length === 2 && m.drained.every((x) => x.n === 2 && x.color > 60 && x.gray <= 6 && x.off < 3 && x.under && x.fit && x.alt && x.text) && (w >= 1024 ? f.t === z.t && z.l > f.r : f.l === z.l && z.t > f.end && f.r - f.l <= 476.5), JSON.stringify(m.drained));
     await p.close();

@@ -13,7 +13,7 @@ const day = async () => {
       const hrs = [...f.querySelectorAll('.hours span')].map((e) => { const r = text(e); return { s: e.textContent, l: r.left - O.left, r: r.right - O.left }; });
       return { items, hrs, W: O.width, full: Math.abs(O.left - H.left - px(getComputedStyle(document.querySelector('.page-head')).paddingLeft)), btn: f.querySelectorAll('button, script').length, bar: Math.abs(px(getComputedStyle(ol, '::before').width) - O.width) <= 1 && !/, 0\)|255, 255, 255/.test(getComputedStyle(ol, '::before').backgroundColor), band: px(getComputedStyle(ol, '::before').height), small: [...f.querySelectorAll('*')].some((e) => px(getComputedStyle(e).fontSize) < 14), over: document.documentElement.scrollWidth - innerWidth }; });
     const wide = m.W >= 640, tag = `sday ${w} ${L || '/en'}`;
-    ok(`${tag}: three marks, each at its message's minute, all shown at once and nothing to press`, m.items.map((x) => x.t).join() === '07:46,09:17,20:43' && m.items.every((x) => Math.abs(x.off) <= 1 && x.mark && x.see) && !m.btn && m.bar && m.items.map((x) => x.kind).join() === (L ? '메일함 영수증,아침 잔소리,저녁 전화 알림' : 'Inbox receipt,Morning reminder,Evening nudge'), JSON.stringify(m.items));
+    ok(`${tag}: three marks, each at its message's minute, all shown at once and nothing to press`, m.items.map((x) => x.t).join() === '07:46,09:17,20:43' && m.items.every((x) => Math.abs(x.off) <= 1 && x.mark && x.see) && !m.btn && m.bar && m.items.map((x) => x.kind).join() === (L ? '메일 정리,아침 잔소리,저녁 전화 알림' : 'Inbox receipt,Morning reminder,Evening nudge'), JSON.stringify(m.items));
     ok(`${tag}: ${wide ? 'each line starts on its column, ends at its mark and stops above the words' : 'a list under the day, with no lines'}`, m.items.every((x) => x.line === wide && x.text > (wide ? x.foot : m.band) && (!wide || (Math.abs(x.from) <= 1 && Math.abs(x.to) <= 1))), JSON.stringify(m.items));
     ok(`${tag}: as wide as a lead picture, hours in a row that don't touch, nothing past its column or the page`, m.full <= 1 && m.hrs.map((x) => x.s).join() === '00:00,06:00,12:00,18:00,24:00' && m.hrs.every((x, i) => (i % 4 ? Math.abs((x.l + x.r) / 2 - i / 4 * m.W) <= 1 : Math.abs(i ? x.r - m.W : x.l) <= 2) && x.l >= -1 && x.r <= m.W + 1 && (!i || x.l > m.hrs[i - 1].r + 4)) && !m.items.some((x) => x.over) && !m.small && m.over <= 0, JSON.stringify([m.full, m.hrs, m.over]));
     await p.close();
@@ -24,8 +24,8 @@ const day = async () => {
 // fields are only in After, and the replays add up to what the text and the glance card say
 const records = async () => {
   setPhase('records');
-  const R = { '': { mail: 'Sorts the mail', four: 'Money tasks,Tonight,Key dates,Overdue', ba: 'Before,After', v: ['Pass', 'Partial'], glance: '9 replays of past mistakes: 7 pass, 2 partial' },
-    '/ko': { mail: '메일 정리', four: '돈 관련 할 일,오늘 저녁,기념일,밀린 일', ba: '고치기 전,고친 뒤', v: ['통과', '부분 통과'], glance: '지난 실수 재현 테스트 9개: 통과 7, 부분 통과 2' } };
+  const R = { '': { mail: 'Sorts the mail', four: 'Money tasks,Tonight,Key dates,Overdue', ba: 'Before,After', v: ['Pass', 'Partial'], glance: '9 past mistakes replayed on November 16: 7 passed, 2 partial' },
+    '/ko': { mail: '메일 정리', four: '돈 관련 할 일,오늘 저녁,기념일,밀린 일', ba: '고치기 전,고친 뒤', v: ['통과', '부분 통과'], glance: '지난 실수 9개를 11월 16일에 재현: 통과 7, 부분 통과 2' } };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/sola/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready;

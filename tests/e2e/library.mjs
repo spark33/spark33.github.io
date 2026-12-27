@@ -70,7 +70,7 @@ export default async () => {
     ok(`${at}: no id twice`, !s.twice.length, s.twice.join(', '));
     ok(`${at}: all ${s.said} annotations are drawn`, s.variants === s.said && s.said > 0 && !s.bare.length, `${s.variants} ${s.bare.join(', ')}`);
     ok(`${at}: the marked-up examples are marked, with drawings from the list`, !s.plain && !s.unknown.length, `${s.plain} ${s.unknown.join(', ')}`);
-    ok(`${at}: the marks on the parts are drawn`, s.sampled >= 7 && !s.undrawn, `${s.undrawn} of ${s.sampled}`);
+    ok(`${at}: the marks on the parts are drawn`, s.sampled >= 4 && !s.undrawn, `${s.undrawn} of ${s.sampled}`);
     const l = await r.evaluate(penLines);
     ok(`${at}: every arrow and connector starts and ends at the two things it joins`, l.n >= 9 && l.drawn === l.n && !l.off.length, JSON.stringify(l));
     // a frame above gets taller, or a picture arrives: the lines go where their words go
@@ -128,11 +128,11 @@ const gap = (id) => Math.round(document.getElementById(id).getBoundingClientRect
 // Right after a jump, your own scrolling wins: a key that scrolls, and a wheel over a sample's frame, which only the frame hears
 async function own() {
   const r = await mk(), jump = (id) => r.evaluate((x) => document.querySelector(`.lib-all a[href="#${x}"]`).click(), id);
-  await r.goto(B + '/library/', { waitUntil: 'load' }); await jump('whiteboard'); await sleep(2000);
+  await r.goto(B + '/library/', { waitUntil: 'load' }); await jump('mock'); await sleep(2000);
   const bad = [];
   for (const key of ['PageDown', 'PageUp', 'End', 'Home', 'Space', 'ArrowDown']) for (const ms of [60, 150, 250]) {
-    await jump('colors'); await sleep(500); await jump('whiteboard'); await sleep(ms); await r.keyboard.press(key); await sleep(700);
-    const g = await r.evaluate(gap, 'whiteboard'); if (Math.abs(g - 24) < (key === 'ArrowDown' ? 20 : 200)) bad.push(`${key} at ${ms}: ${g}`);
+    await jump('colors'); await sleep(500); await jump('mock'); await sleep(ms); await r.keyboard.press(key); await sleep(700);
+    const g = await r.evaluate(gap, 'mock'); if (Math.abs(g - 24) < (key === 'ArrowDown' ? 20 : 200)) bad.push(`${key} at ${ms}: ${g}`);
   }
   ok('library nav: a key that scrolls works right after a jump', !bad.length, bad.join(', '));
   // the parts whose own frame is on the screen after the jump
@@ -154,7 +154,7 @@ async function own() {
 // Arriving at a part, or coming Back, leaves the page to the browser and to you
 async function arrive() {
   const r = await mk();
-  await r.goto(B + '/library/#whiteboard', { waitUntil: 'load' }); await sleep(700);
+  await r.goto(B + '/library/#mock', { waitUntil: 'load' }); await sleep(700);
   await r.evaluate(() => document.getElementById('type').scrollIntoView()); await sleep(1000); const g = await r.evaluate(gap, 'type');
   ok('library nav: a scroll that isn’t a key or a wheel, like find in page, stays put soon after arriving', Math.abs(g - 24) <= 2, String(g));
   // two visits, each left at its own place: Back goes to the place of that visit
@@ -168,7 +168,7 @@ async function arrive() {
   // frames that don't load
   const f = await mk(), threw = []; let cut = 0; f.on('pageerror', (e) => threw.push(e.message)); f.removeAllListeners('requestfailed');
   await f.setRequestInterception(true); f.on('request', (q) => { if (q.frame() !== f.mainFrame() && q.isNavigationRequest()) { cut++; q.abort('failed'); } else q.continue(); });
-  await f.goto(B + '/library/#whiteboard', { waitUntil: 'load' }); await sleep(1500);
+  await f.goto(B + '/library/#mock', { waitUntil: 'load' }); await sleep(1500);
   await f.evaluate(() => document.querySelector('.lib-all a[href="#colors"]').click()); await sleep(100); await f.keyboard.press('PageDown'); await sleep(700); const moved = await f.evaluate(gap, 'colors');
   ok('library nav: a frame that doesn’t load breaks nothing', cut > 0 && !threw.length && moved < -200, `${cut} ${moved} ${threw.slice(0, 2).join('; ')}`);
   await f.close();
@@ -220,11 +220,11 @@ async function nav() {
     const shut = await r.evaluate(() => ({ open: document.querySelector('.lib-all').matches(':popover-open'), focus: document.activeElement.matches('.lib-step button') }));
     ok(`${t}: Escape closes it and gives the keyboard back`, !shut.open && shut.focus, JSON.stringify(shut));
     await r.click('.lib-step button'); await sleep(150);
-    await r.evaluate(() => document.querySelector('.lib-all a[href="#whiteboard"]').click()); await sleep(1500);
+    await r.evaluate(() => document.querySelector('.lib-all a[href="#mock"]').click()); await sleep(1500);
     const far = await r.evaluate(at), closed = await r.evaluate(() => !document.querySelector('.lib-all').matches(':popover-open'));
-    ok(`${t}: a link in the list closes it and lands, and stays there while the frames above load`, closed && far.cur === 'whiteboard' && Math.abs(far.gap - 24) <= 2, JSON.stringify(far));
+    ok(`${t}: a link in the list closes it and lands, and stays there while the frames above load`, closed && far.cur === 'mock' && Math.abs(far.gap - 24) <= 2, JSON.stringify(far));
     await r.evaluate(() => { const d = document.createElement('div'); d.id = 'grow'; d.style.height = '600px'; d.style.overflowAnchor = 'none'; document.documentElement.style.overflowAnchor = 'none'; document.querySelector('#colors').append(d); }); await sleep(200);
-    const grown = await r.evaluate(at); ok(`${t}: also in a browser that doesn't hold its place`, grown.cur === 'whiteboard' && Math.abs(grown.gap - 24) <= 2, JSON.stringify(grown));
+    const grown = await r.evaluate(at); ok(`${t}: also in a browser that doesn't hold its place`, grown.cur === 'mock' && Math.abs(grown.gap - 24) <= 2, JSON.stringify(grown));
     await r.evaluate(() => scrollBy(0, 300)); await sleep(150); const y0 = await r.evaluate(() => scrollY);
     await r.evaluate(() => { document.querySelector('#grow').style.height = '601px'; }); await sleep(150);
     ok(`${t}: but not once you scroll away`, Math.abs(await r.evaluate(() => scrollY) - y0) <= 2);

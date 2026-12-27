@@ -1,24 +1,23 @@
 ---
 title: "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
-dek: Two years of FactChat’s design system, from a mint console to Baze’s ink and coral, and the theming feature no customer ever used.
+dek: FactChat, our AI app for universities, is now called Baze. We changed its colors with a feature we’d built for customers and then decided not to give them.
 lens: Design
 order: 2
 stage: essay
-updated: 2026-11-26
+updated: 2026-12-27
 project: baze
 keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens", "color as hierarchy"]
-tldr: "Hardening FactChat for dark mode and per-customer colors looked like overkill once we decided customers wouldn’t get the colors. That work let us swap the whole brand for Baze in one place. The hierarchy didn’t swap, because color had been doing its job."
-glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first system in 2024, almost single-handed; shipped theming; switched the app to Baze"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The rebrand took a few pull requests, not a rewrite. The hierarchy is still being fixed"]]
-figure: ["2 days", "from trying Baze’s colors to making them the app’s default"]
+tldr: "We built dark mode and per-customer colors for FactChat, and used the same work to switch the app to Baze’s colors in one place. Customers didn’t get the colors. On the old screens we had used blue to show people where to look first, so we’re still redoing those one at a time."
+glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first version of the system in 2024, a new palette in 2025, and shipping the theming"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The color swap took a few pull requests. We’re still moving the screens over one at a time"]]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/palette/baze-co-en.webp
 ---
 
-How much should a design system build for a feature that might never ship? FactChat is a good test, because no customer ever used ours and it still paid for itself. In June we built a way for each university on FactChat to recolor the product in its own school color. When I shipped it in September, we decided customers wouldn't get custom colors after all.
+In June 2026 we built a way for each university on FactChat, the AI app we've since renamed Baze, to recolor the product in its own school color. At the end of August we used it to try Baze's colors on the whole app, and on September 11 those went live. Around then we also decided customers wouldn't get custom colors after all. The product would have two looks, the brand and dark mode.
 
-By then it had already done its real job. The week before, we'd used it to swap the entire product's brand. What it couldn't swap was the hierarchy.
+The colors changed in one place, but a lot of screens lost their hierarchy: you couldn't tell what to look at first. We're still fixing those one screen at a time.
 
-## By 2026, blue did almost all the work
+## From mint to blue
 
 The codebase that became Baze started as a console for building chatbots, and it inherited the colors of the console Mindlogic had run since 2023: a mint, `#45EC88`, on a dark slate. Mindlogic's own site used the same mint.
 
@@ -27,11 +26,11 @@ The codebase that became Baze started as a console for building chatbots, and it
 <figcaption>The headline of mindlogic.ai in November 2023, from the Wayback Machine.</figcaption>
 </figure>
 
-The mint didn't last. In mid-2024 I reorganized the console's components the way MongoDB's LeafyGreen is organized, a system I'd worked on. I built that first version almost single-handedly. Other teammates helped out after that. Its blue became FactChat's color when the chat product arrived in January 2025.
+In mid-2024 I built the first version of our design system, based on what I learned working on LeafyGreen, MongoDB's design system. Then other teammates helped out. The blue we used in it became FactChat's color when we started building the chat product in January 2025.
 
 [Screenshot: The console after the 2024 reorganization: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
 
-In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette with Claude, the Golden Ratio palette: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2] At our April retro, the team said FactChat finally felt consistent.
+In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette, Golden Ratio, with Claude: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2]
 
 <figure class="paints">
 <ul role="list">
@@ -45,7 +44,7 @@ In August 2025 we pulled FactChat's components out into their own library, logic
 
 <figure>
 <img src="/writing/palette/factchat-2026.webp" alt="The FactChat homepage in April 2026: a large black FactChat wordmark on white, a blue Contact button, and model logos floating around it" loading="lazy" width="2880" height="1800" data-small="1200">
-<figcaption>factchat.bot, April 2026, from the Wayback Machine. Blue does almost all the work.</figcaption>
+<figcaption>factchat.bot, April 2026, from the Wayback Machine. The logo, the main buttons and the frames around the models are all blue.</figcaption>
 </figure>
 
 ## One layer for every color
@@ -54,27 +53,38 @@ Dark mode came in June 2026. It went in as a semantic layer: every color in the 
 
 [Screenshot: One color as a role, in Storybook: a single token (a background, say) with its light value and its dark value, and a component reading it in both modes.]
 
-Per-customer colors came straight after. The pitch, at our June retro, was that a university should be able to look like itself. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first.
+Per-customer colors came straight after. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first.
 
 <figure class="tint">
 <figcaption>This page gets its blue from one place too. Pick a color and all of it follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
 </figure>
 
-That's a lot of machinery for a feature nobody ended up using. The usual objection is YAGNI, "you aren't gonna need it." Martin Fowler, who wrote the standard explanation of it, draws the line where I would: "Yagni only applies to capabilities built into the software to support a presumptive feature, it does not apply to effort to make the software easier to modify." Customer colors were the capability. Being able to recolor everything from one place without breaking anything was the second kind of effort. Michael Feathers calls that a seam: "a place where you can alter behavior in your program without editing in that place." We needed the seam within two months.
+That's a lot of machinery for something we didn't end up giving customers. But we needed it ourselves about two months later.
 
 ## Without blue, the screens lost their hierarchy
 
-In July Mindlogic decided on a new consumer brand for FactChat, Baze. On August 29 I tried Baze as a tenant skin, using the machinery no customer would get. Two days later I made it the default for the whole app. The palette changed in one place.
+In July Mindlogic decided on a new consumer brand for FactChat, Baze. It came with a logo and four colors, and no rules yet for how they'd work on a product screen. At the end of August we set Baze up as if it were one customer's colors and tried it on the whole app.
 
-Then the screens fell apart. Pages built on the old blue-to-violet ramp lost their structure, because color had been doing the work of hierarchy. Blue had been how a screen said "look here first," and some of that was mine: the violet secondary came from my Golden Ratio palette. Because the seam made the swap instant, we saw the real cost within days.
+Pages built on the old blues and violets lost their structure. We had been using blue to show people where to look first, and now it was gone.
 
-[Screenshot: The same app screen before and after the swap at the end of August: the blue-to-violet version beside the Baze skin, where the structure is gone.]
+On September 1 we put coral where the blue had been, and dropped it the same day. A main color needs a whole range, from pale backgrounds to dark buttons, and the dark end of coral was almost our error red. A mock in black looked like grayscale. My note in the team channel that day was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary."
 
-What says "look here first" without blue? We tried coral as the primary color on September 1 and dropped it the same day. It was too close to our error red. My note in the team channel that day was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary." A mock with no primary color at all looked like grayscale.
+<figure class="skins">
+<ol role="list">
+<li style="--p:#1751D0;--q:#9117D0;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>FactChat</b> Blue and violet say where to look.</p></li>
+<li style="--p:#C40019;--q:#C40019;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Coral</b> Start could be Delete.</p></li>
+<li style="--p:#1D1D1D;--q:#1D1D1D;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Black</b> Nothing stands out.</p></li>
+<li style="--p:#006A80;--q:#007963;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Azure and mint</b> The old layout still works.</p></li>
+<li style="--p:#252525;--q:#252525;--on:#F5EDE0;--g:#F5EDE0" class="re"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Ink and coral</b> Size and space do the work, and coral marks one thing.</p></li>
+</ol>
+<figcaption>One small screen in each set of colors we tried, in order. Delete is the same red every time. These are drawings, not captures.</figcaption>
+</figure>
 
-[Screenshot: The September 1 tries side by side: coral as the primary color, and the mock with no primary color at all.]
+What got us through was the brand's other two colors, an azure and a mint. They worked in the same places the blue and violet had, so the old layouts held up while we rebuilt what was underneath. That's the version that went live in September.
 
-The October brand guide settled it and went further than we had in September: warm cream and black only, with no teal, mint or gradients on app screens. Coral comes in two steps, and links are a muted blue.
+## Each color got one job
+
+The October brand guide settled on warm cream and black, with two corals and a muted blue. It dropped the gradients, the azure and the mint.
 
 <figure class="paints">
 <ul role="list">
@@ -87,7 +97,9 @@ The October brand guide settled it and went further than we had in September: wa
 <figcaption>Baze’s colors, from the October brand guide.</figcaption>
 </figure>
 
-A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide says white, and that's still an open question.
+The first preview we built on it was too stark, almost black and white, with no way to make one button read as the main action. So each color got one job. Ink is for main actions. Coral is for the one that matters most, no more than once on a screen. Blue is only for links and data.
+
+A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide still says white, so that one's an open question.
 
 <figure class="sends" style="--c:#FF8680">
 <div class="send" style="--a:#FFFFFF"><p aria-hidden="true"><i></i><i></i></p><b>2.34:1</b> White arrow, below 3:1</div>
@@ -100,24 +112,24 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 <figcaption>baze.co, December 2026. Cream and ink, with coral behind a single word.</figcaption>
 </figure>
 
-Since late September we've been moving the app over screen by screen. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin. Emphasis has to come from size, weight and spacing instead.
+## Moving the app over, screen by screen
+
+We've been at it since late September. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin.
 
 <figure class="two">
 <div><p class="ba-l">Before</p><img src="/writing/palette/modal-before.jpg" data-en alt="The top of the credit-purchase dialog before: a pile of colorful AI model logos on tiles" loading="lazy" width="368" height="264"></div>
 <div><p class="ba-l">After</p><img src="/writing/palette/modal-after.jpg" data-en alt="The same dialog after: a light bulb, a coral diamond and a sage circle collaged on a cream grid" loading="lazy" width="368" height="264"></div>
-<figcaption>The credit-purchase dialog, October 2026: logo tiles out, one collage in.</figcaption>
+<figcaption>The credit-purchase dialog, October 2026: logo tiles out, a collage in. The light bulb has since given way to coins.</figcaption>
 </figure>
 
 <figure>
 <img src="/writing/palette/baze-login.jpg" data-en alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760" data-small="1200">
-<figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox were September’s tokens. By December the links had moved to the brand guide’s #48607A.</figcaption>
+<figcaption>app.baze.co, October 2026. The teal link and checkbox are the azure from September. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
 
-The next major version of logician-ui, in alpha now, builds the whole system on Baze's palette: warm black, a sandy brown, coral for actions and twelve system hues.[^4] The first preview was too stark, almost black and white, with no way to make one button read as the main action. So the library got a coral accent button, and blue got a single job: links and data. The theming system has still had exactly one customer. It was us.
+A few pages needed more than new colors. Personalize and Studio had been splitting one job, so [I merged them](/writing/redesign-skill/).
 
-## What I'd do earlier
-
-Take the color out and look. Set the primary to gray and open your ten most-used screens. If one loses its hierarchy, color is doing a job that size, weight and spacing should do. A grayscale pass in 2025 would have shown it to us for free, before I gave the system a violet that screens came to depend on.
+Without the blue, emphasis has to come from size, weight and spacing.
 
 <figure class="refs drained">
 <ul role="list">
@@ -135,11 +147,11 @@ Take the color out and look. Set the primary to gray and open your ten most-used
 <figcaption>Cut from the FactChat homepage and the Baze login page above, in color and then in gray. They’re different kinds of page, so compare each one with itself.</figcaption>
 </figure>
 
-And build the seam even when the feature is doubtful. Our single color layer is why the color swap cost a few pull requests instead of a rewrite. A feature built on a guess can go unused. Work that makes the product easier to change gets used by a change you didn't plan, and that change shows you what your old values were holding up.
+One person can't check every screen. So I had the rules written down, and an agent went through the app looking for places that broke them. I read what it found and changed the rules that were wrong. Most of the rest was fixed the next morning. The next major version of logician-ui, in alpha now, builds those rules in.[^4]
 
-[Sean: thank-yous. Credit the teammates who helped after your first version (Jaewon and Namkyung, if they're happy to be named; say who did the logician-ui adoption, the Chakra v3 migration and the migration guide), the engineers on the build and release pipeline, and the brand team. Optional fact: since the Claude Sonnet 4 models, Claude Code has probably written all of your design-system commits.]
+*Drafted with my agent from an interview.*
 
 [^1]: Moving FactChat onto it took its component folders from 78 to 18 and deleted 12,892 lines.
 [^2]: A teammate built it into the library along with a Chakra UI v3 migration and wrote a migration guide good enough that another engineer moved a second product onto it in four days.
 [^3]: We checked it by pixel-diffing all 353 Storybook stories in both modes before FactChat shipped it.
-[^4]: A CI test checks contrast on 72 color pairs in four modes.
+[^4]: A CI test checks color contrast in four modes.

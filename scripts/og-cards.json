@@ -1,6 +1,6 @@
 {
  "/og.png": {
-  "title": "Hi, I’m Sean. I lead product and frontend for Baze, one account for 80+ AI models."
+  "title": "Hi, I’m Sean. I lead product and frontend for Baze in Seoul."
  },
  "/og/baze.jpg": {
   "title": "Baze",
@@ -35,11 +35,11 @@
   "title": "Teaching an AI agent to research before it redesigns a UI",
   "shows": [
    "287px of header",
-   "104px"
+   "104px at most"
   ]
  },
  "/og/sola.jpg": {
-  "title": "Building an AI chief-of-staff that sends one reminder a day",
+  "title": "Building an AI assistant that sends me one reminder a morning",
   "shows": [
    "09:17",
    "Overdue: Wednesday’s bookings block. Done, or move to Sat 09:30?"
@@ -71,11 +71,11 @@
   "dek": "How this site was made, and why it looks like 한지."
  },
  "/og-ko.png": {
-  "title": "안녕하세요, 박상현이에요. AI 모델 80여 개를 계정 하나로 쓰는 베이즈의 프로덕트⁠·​프론트엔드 리드예요."
+  "title": "안녕하세요, 박상현이에요. 서울에서 베이즈의 프로덕트와 프론트엔드를 이끌고 있어요."
  },
  "/og/ko/baze.jpg": {
   "title": "베이즈",
-  "dek": "계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요."
+  "dek": "계정 하나로 AI 모델 80여 개를 골라 쓰는 서비스예요."
  },
  "/og/ko/attention.jpg": {
   "title": "이제 병목은 사람의 주의력이다",
@@ -106,14 +106,14 @@
   "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
   "shows": [
    "헤더 287px",
-   "104px"
+   "104px 이하"
   ]
  },
  "/og/ko/sola.jpg": {
-  "title": "하루 한 번만 알리는 AI 비서 만들기",
+  "title": "아침에 한 번만 알리는 AI 비서 만들기",
   "shows": [
    "09:17",
-   "밀린 일: 수요일에 예약하려고 비워 둔 시간. 끝내셨어요, 아니면 토요일 9시 30분으로 옮길까요?"
+   "밀린 일: 수요일에 하려던 예약. 다 하셨나요?"
   ]
  },
  "/og/ko/sparkle.jpg": {
@@ -124,9 +124,9 @@
   "title": "Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다",
   "shows": [
    "기획 중",
-   "planning",
+   "스펙을 정하는 단계",
    "개발 준비 완료",
-   "ready",
+   "개발 시작 전",
    "진행 중",
    "PR을 열면",
    "dev 머지",

@@ -17,12 +17,8 @@ export default async () => {
       const a = await state();
       await s.evaluate(async (q) => { for (const h of document.querySelectorAll(q)) { h.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 900)); } }, sel);
       const z = await state();
-      ok(`first visit ${path}: marks below the fold wait, and each draws once it is on screen`, a.length === (path === '/work/baze/' ? 2 : 5) && a.some((x) => x.below) && a.filter((x) => x.below).every((x) => /pending/.test(x.cls)) && a.filter((x) => x.on).every((x) => /draw/.test(x.cls)) && z.every((x) => /\bdraw\b/.test(x.cls) && !/pending/.test(x.cls)), JSON.stringify({ a, z }));
+      ok(`first visit ${path}: marks below the fold wait, and each draws once it is on screen`, a.length === 2 && a.some((x) => x.below) && a.filter((x) => x.below).every((x) => /pending/.test(x.cls)) && a.filter((x) => x.on).every((x) => /draw/.test(x.cls)) && z.every((x) => /\bdraw\b/.test(x.cls) && !/pending/.test(x.cls)), JSON.stringify({ a, z }));
     }
     await s.close(); }
-  // the whiteboard plays when it comes into view, finished by ~1.2s
-  await p.evaluate(() => document.querySelector('.wb').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(1700);
-  const wb = await p.evaluate(() => ({ asks: [...document.querySelectorAll('.wb .ask')].map((a) => getComputedStyle(a).opacity), circle: document.querySelector('.wb .answer .mk > svg.mark')?.getAttribute('class'), arrows: document.querySelectorAll('.wb svg.arrows path').length }));
-  ok('first visit: the whiteboard\'s asks arrive and the answer gets its one marker circle', wb.asks.every((o) => o === '1') && /mark--circle/.test(wb.circle || '') && /draw/.test(wb.circle || '') && wb.arrows === 3, JSON.stringify(wb));
   await p.close();
 };

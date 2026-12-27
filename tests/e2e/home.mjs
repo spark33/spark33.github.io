@@ -13,19 +13,16 @@ export default async () => {
         pic: { w: Math.round(im.getBoundingClientRect().width), col: Math.round((innerWidth > 767 ? cl(9) + (cl(9) - cl(5)) - 24 : innerWidth - cl(1)) - cl(1)), n: im.naturalWidth, alt: im.alt.length, href: z.getAttribute('href'), top: Math.round(im.getBoundingClientRect().top), name: z.textContent.trim() },
         title: document.title, desc: q('meta[name=description]').content, og: q('meta[property="og:title"]').content, ogd: q('meta[property="og:description"]').content,
         leadL: Math.round(R('.page-head .lead').left - (innerWidth > 767 ? cl(4) : cl(1))), rows: document.querySelectorAll('#writing .rows > li').length, places: document.querySelectorAll('#about .cv > li').length,
-        asks: document.querySelectorAll('.wb .ask').length, circle: q('.wb .answer .mk > svg.mark')?.getAttribute('class') || '', email: R('.snav .action').bottom < innerHeight }; }, colLeft.toString());
+        wb: document.querySelectorAll('.wb').length, email: R('.snav .action').bottom < innerHeight }; }, colLeft.toString());
     const tag = `${w} ${L || 'en'}`;
     ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${mobile ? 34 : 64}), ${mobile ? '≤ 5' : '≤ 2'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 2) && Math.abs(r.fs - (mobile ? 33.93 : 63.94)) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
     ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen (a phone gets the part of it that's readable there), a named link to the full-size file`, r.pic.n === (mobile ? 786 : 2283) && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
-    ok(`home ${tag}: title, description and share text match the hello`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트·프론트엔드 리드/.test(r.title) && /^안녕하세요/.test(r.desc) : /I lead product and frontend for Baze/.test(r.title) && /^Hi, I’m Sean/.test(r.desc)), JSON.stringify([r.title, r.desc]));
-    ok(`home ${tag}: the whiteboard (three asks, one marker circle), five writing rows, four places, Email in the first screen`, r.asks === 3 && /mark--circle/.test(r.circle) && /w-marker/.test(r.circle) && r.rows === 5 && r.places === 4 && r.email, JSON.stringify(r));
+    ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트·프론트엔드 리드/.test(r.title) && /베이즈/.test(r.desc) && /박상현/.test(r.desc) : /Product & Frontend Lead/.test(r.title) && /^I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));
+    ok(`home ${tag}: no whiteboard, five writing rows, four places, Email in the first screen`, r.wb === 0 && r.rows === 5 && r.places === 4 && r.email, JSON.stringify(r));
     const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
     ok(`home ${tag}: the Super Agent screen loads when you reach it, in the page's language`, sa.n === 1056 && sa.h > 150 && sa.src.endsWith(L ? '-ko.webp' : '-en.webp'), JSON.stringify(sa));
     await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    if (!mobile) for (const W of [1440, 1200, 1024, 820]) { await p.setViewport({ width: W, height: h }); await sleep(400);
-      const c = await p.evaluate(() => { const a = document.querySelector('#anc1').getBoundingClientRect(), o = document.querySelector('.wb .answer .mk > svg.mark path').getBoundingClientRect(); return { gap: Math.round(o.top - a.top), over: a.left > o.left && a.left < o.right }; });
-      ok(`home ${W} ${L || 'en'}: the first ask's arrow stops over the marker circle, off its line`, c.gap >= 6 && c.gap <= 30 && c.over, JSON.stringify(c)); }
     if (!mobile) await p.setViewport({ width: w, height: h });
     if (!mobile) await p.screenshot({ path: `${OUT}/shots/home-${L ? 'ko' : 'en'}-${w}-first.png` });
     await p.close();
@@ -84,7 +81,7 @@ export default async () => {
     ok(`${tag}: ${n} note${n > 1 ? 's' : ''}, off the picture and the text, inside the page, each with its arrow`, r.notes.length === n && r.notes.every((x) => !x.on && x.clearOfText && x.left >= 0 && x.right <= w && x.arrow > 12 && x.words.length > 4) && r.sw <= w, JSON.stringify(r));
     if (mobile && n === 1) ok(`${tag}: on a phone the two screens stack, each as wide as the text`, await p.evaluate(() => { const [a, b] = [...document.querySelectorAll('.shot.two img')].map((i) => i.getBoundingClientRect()); return b.top >= a.bottom && a.width >= innerWidth - 41; }));
     if (mobile) ok(`${tag}: on a phone the note is above the picture and its arrow stops at the frame`, r.notes.every((x) => x.above && x.arrowIn <= 0), JSON.stringify(r.notes));
-    ok(`${tag}: ${n === 1 ? 'the old name is struck out' : 'the two options are struck and the grid circled'}`, n === 1 ? r.strikes === 1 && r.circles === 0 : r.strikes === 2 && r.circles === 1 && r.hlist.every((x) => x <= w), JSON.stringify(r));
+    ok(`${tag}: ${n === 1 ? 'the old name is struck out' : 'no crossed-out options'}`, n === 1 ? r.strikes === 1 && r.circles === 0 : r.strikes === 0 && r.circles === 0, JSON.stringify(r));
     await p.close();
   }
   // the writing index and About
@@ -95,7 +92,7 @@ export default async () => {
     ok(`writing ${L || 'en'}: every listed piece as a row, with its facts line and its slug as the id; the nav marks Writing`, wr.ids.join() === LISTED.join() && wr.me && wr.cur === L + '/writing/', JSON.stringify(wr));
     await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
     const ab = await p.evaluate(() => ({ blocks: [...document.querySelectorAll('.essay-block h2')].map((h) => h.textContent), places: document.querySelectorAll('.cv > li').length, did: document.querySelectorAll('.cv .did').length, story: document.querySelectorAll('#from p').length, tw: document.querySelectorAll('#how .towrite').length, cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
-    ok(`about ${L || 'en'}: where I'm from (the story), where I've worked (4 places, what I did at each), how I work (still to write); the nav marks About`, ab.blocks.length === 3 && ab.places === 4 && ab.did === 4 && ab.story >= 3 && ab.tw <= 1 && ab.cur === L + '/about/', JSON.stringify(ab));
+    ok(`about ${L || 'en'}: where I'm from (the story), where I've worked (4 places, what I did at each job), how I work (still to write); the nav marks About`, ab.blocks.length === 3 && ab.places === 4 && ab.did === 3 && ab.story >= 3 && ab.tw <= 1 && ab.cur === L + '/about/', JSON.stringify(ab));
     await p.close();
   }
 };

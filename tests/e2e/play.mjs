@@ -22,20 +22,6 @@ const recordings = async () => {
   }
 };
 
-// The home's whiteboard keeps its box while it plays (its .play state shares the page with everything else)
-const whiteboard = async () => {
-  setPhase('play wb');
-  for (const [w, h] of [[1440, 900], [390, 844]]) {
-    const p = await mk({ w, h, mobile: w < 768 }); await p.goto(B + '/', { waitUntil: 'networkidle0' });
-    const box = () => p.evaluate(() => { const b = document.querySelector('.wb'), r = b.getBoundingClientRect(), n = b.nextElementSibling || b.parentElement.nextElementSibling; return { on: b.classList.contains('play') || b.classList.contains('done'), pos: getComputedStyle(b).position, at: [r.left, r.top + scrollY, r.width, r.height, n.getBoundingClientRect().top + scrollY].map(Math.round).join() }; });
-    const a = await box(); await p.evaluate(() => document.querySelector('.wb').scrollIntoView({ block: 'center', behavior: 'instant' }));
-    const during = []; for (let i = 0; i < 8; i++) { await sleep(60); during.push(await box()); } await sleep(1600); const z = await box();
-    ok(`play ${w}: the whiteboard plays without leaving its place`, during.some((x) => x.on) && [...during, z].every((x) => x.at === a.at && x.pos === 'relative'), JSON.stringify([a, during, z]));
-    await p.close();
-  }
-};
-
 export default async () => {
   await recordings();
-  await whiteboard();
 };

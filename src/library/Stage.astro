@@ -2,7 +2,6 @@
 // One sample: a part of a real page (cut.ts), in the place it has there. `ids` is the page's own list of the ids it has used.
 import BazeMock from '../components/BazeMock.astro';
 import SparkleDoors from '../components/SparkleDoors.astro';
-import SiteSystem from '../components/SiteSystem.astro';
 import { cut } from './cut';
 import { pages } from './pages';
 import type { Sample, State } from './parts';
@@ -10,7 +9,7 @@ import type { Lang } from '../i18n';
 interface Props { lang: Lang; sample: Sample; ids: Set<string>; part: string; state?: State }
 const { lang, sample, ids, part, state } = Astro.props;
 const c = cut(await pages(lang), sample, ids, part, state);
-const Live = sample.live && { mock: BazeMock, doors: SparkleDoors, system: SiteSystem }[sample.live];
+const Live = sample.live && { mock: BazeMock, doors: SparkleDoors }[sample.live];
 ---
 {c && <div class:list={['lib-stage', { small: sample.small }]} data-stage lang={lang}>
   {Live ? <><Fragment set:html={c.open} /><Live lang={lang} /><Fragment set:html={c.close} /></> : <Fragment set:html={c.open + c.html + c.close} />}

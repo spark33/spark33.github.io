@@ -28,15 +28,15 @@ export const PERSON = {
   city: 'Seoul', country: 'KR',
   alumniOf: { name: 'Carnegie Mellon University', url: 'https://www.cmu.edu' },
   languages: ['English', 'Korean'],
-  description: 'Sean Park is the product and frontend lead at Mindlogic in Seoul, leading Baze (formerly FactChat), one account for 80+ AI models. Sean owns the UX and product direction, still writes much of the frontend, and writes about building AI products.',
+  description: 'Sean Park is the product and frontend lead at Mindlogic in Seoul, leading Baze (formerly FactChat), one account for 80+ AI models. Sean sets its direction and schedule, leads its frontend team, and handles its UX.',
   knowsAbout: ['AI product management', 'Product design', 'UX design', 'Human-computer interaction', 'Frontend engineering', 'Design systems', 'React', 'Next.js', 'LLM products', 'Multi-model AI platforms'],
   // Profiles that are definitely Sean's (add any others here).
   sameAs: ['https://www.linkedin.com/in/spark6/', 'https://github.com/spark33'],
   email: EMAIL_IS_REAL ? EMAIL : undefined,
 };
-export const SITE_DESCRIPTION = 'Sean Park leads product and frontend for Baze at Mindlogic in Seoul, and writes about building AI products: attention, trust, data models and teams.';
+export const SITE_DESCRIPTION = 'Sean Park leads product and frontend for Baze at Mindlogic in Seoul. This site has a case study on Baze, a few essays, and an about page.';
 // The same, for /ko/ (meta and og/twitter descriptions, the home page's JSON-LD). Korean search and KakaoTalk previews show this.
-export const SITE_DESCRIPTION_KO = '서울 마인드로직에서 베이즈 프로덕트와 프론트엔드를 이끄는 박상현의 사이트예요. AI 제품을 만들며 생각한 주의력, 신뢰, 데이터 모델, 팀 이야기를 써요.';
+export const SITE_DESCRIPTION_KO = '서울 마인드로직에서 베이즈 프로덕트와 프론트엔드를 이끄는 박상현의 사이트예요. 베이즈 케이스 스터디와 글, 소개가 있어요.';
 export const siteDescription = (lang: 'en' | 'ko' = 'en') => (lang === 'ko' ? SITE_DESCRIPTION_KO : SITE_DESCRIPTION);
 
 export const LINKS = {
@@ -44,28 +44,28 @@ export const LINKS = {
   mindlogicEn: 'https://mindlogic.ai/en',
   baze: 'https://baze.co',
   bazeEn: 'https://baze.co/en/', // English pages link to the two En ones: both sites open in Korean (2026-12-26)
-  // the Ministry of Education / 한국장학재단 AI 온이음 contract: 120,000 high schoolers (MTN, 2026-09-03)
+  // the Ministry of Education / 한국장학재단 AI 온이음 contract: it covers 120,000 students, 고등학생 등 (MTN, 2026-09-03)
   onieum: 'https://news.mtn.co.kr/news-detail/2026090316001994138',
 };
 
 interface Place {
-  company: string; url: string; where: string; role: string; years: string; did: string;
+  company: string; url: string; where: string; role: string; years: string; did?: string;
   art?: [label: string, url: string][];
 }
-export interface Job extends Place { card: string; line?: string }
+export interface Job extends Place { did: string; card: string; line?: string }
 
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is a shorter version (only /lab/ shows it).
 // `art` = public things you can open from that job, [label, url]; only where one exists (Deloitte was client work, so none).
 export const EXPERIENCE: Job[] = [
   { company: 'Mindlogic', url: LINKS.mindlogicEn, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',
-    did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span>: UX, direction, architecture, frontend. Grew with it from 28 to 100+ universities and 750K users; 2,500+ PRs.',
+    did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span> started as an AI service for universities. I decide its direction and schedule with the team, and lead the five people on its frontend, four of whom I hired. I made the first version of our design system, logician-ui, from what I’d learned at MongoDB, and teammates have worked on it with me since.',
     art: [['mindlogic.ai', LINKS.mindlogicEn], ['Baze docs', 'https://docs.mindlogic.ai']] },
   { company: 'MongoDB', url: 'https://www.mongodb.com', card: 'mongodb', where: 'New York', role: 'UI Engineer', years: '2022–2024',
-    did: 'Led the architecture of MongoDB’s first reusable AI chatbot UI library, and of the Next.js docs site (Okta SSO, two CMS migrations).',
+    did: 'I led lg-chat, MongoDB’s first AI chat UI library. It’s now in MongoDB Compass and the docs chatbot. I also worked on LeafyGreen, the design system, and built a docs site in Next.js.',
     line: 'Led the architecture of lg-chat, MongoDB’s first reusable AI chatbot UI library, and worked on LeafyGreen, its design system.',
     art: [['lg-chat', 'https://github.com/mongodb/leafygreen-ui/tree/main/chat'], ['LeafyGreen design system', 'https://www.mongodb.design']] },
   { company: 'Deloitte Digital', url: 'https://www.deloittedigital.com', card: 'deloitte', where: 'Chicago', role: 'Frontend Engineer', years: '2019–2022',
-    did: 'Frontend architect and lead developer on client builds for a telecom and a training platform. Mentored six developers in React, TypeScript and Next.js.',
+    did: 'I was frontend architect and lead developer for a telecom client, and mentored six developers in India.',
     line: 'Frontend architect and lead developer on client builds. Mentored six developers.' },
 ];
 
@@ -74,24 +74,23 @@ export const EXPERIENCE: Job[] = [
 export const PHOTO = { src: '', width: 600, height: 750 };
 
 // Education: the last row of the jobs table, below the jobs (Sean, 2026-11-30: About is for the personal story, not the degree).
-export const EDUCATION: Place = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems + HCI', years: '2015–2019',
-  did: 'TA’d two programming courses, <span style="white-space:nowrap">15-112</span> and <span style="white-space:nowrap">67-272</span>.' };
+export const EDUCATION: Place = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems and Human-Computer Interaction', years: '2015–2019' };
 
 // The one project shown in depth.
 export const BAZE = {
   title: 'Baze',
   aka: 'formerly FactChat',
   role: 'Product & Frontend Lead',
-  team: 'A small team I lead',
+  team: '15 people, five of them on the frontend team I lead',
   timeline: 'Jan 2025–now',
-  stack: 'Next.js · logician-ui, the design system',
-  outcome: '750K users · 100+ universities',
-  blurb: 'One account for 80+ AI models, plus agents for research, slides, images and video. We launched it for universities as FactChat in March 2025, then renamed it Baze in October 2026 and opened it to everyone from ₩5,900 a month.',
-  tldr: 'Placeholder: the product, your role and the result, in two lines.',
-  bet: 'Placeholder: the bet. Why one account for every model, and why universities first?',
+  stack: 'Next.js · logician-ui, our design system',
+  blurb: 'One account for 80+ AI models, plus agents for research, slides, images and video. We launched it for universities as FactChat in March 2025, then renamed it Baze in October 2026 and opened it to individuals, from ₩5,900 (about $4) a month.',
+  // tldr and bet: drafted 2026-12-27 from the bet Sean confirmed (2026-12-06) and what Sean has said since. The call is still Sean's to tell.
+  tldr: 'We started building it in January 2025, and universities got it that March, as FactChat. In October 2026 we renamed it Baze and opened it to individuals. The team and I decide what goes in next, I lead the frontend side, and agents write the code now.',
+  bet: 'I think the best model will keep changing, and most people can’t pay for all of them. So we bet on the account, and change the models inside it as new ones come out. The universities, the Ministry of Education program for 120,000 students and the ₩5,900 plan for individuals all run on that same product.',
   call: 'Placeholder: the hardest call. The rename is a candidate: FactChat for institutions becoming Baze for everyone at ₩5,900 a month.',
-  result: 'From 28 universities in October 2025 to more than 100 a year later, and 600+ institutions in all. 750,000 people have used it. In September 2026 they ran about 48 times as many tokens as a year before, and the renewal rate among universities that rolled it out campus-wide is 100%.',
-  // where those numbers are public: Mindlogic's releases of 15 Oct 2026 (750K, 48x) and 22 Oct 2026 (28 to 100+, 600+, renewals), as reported
+  result: '28 universities had it in October 2025, and more than 100 did a year later. Counting other institutions, it’s over 600. In September 2026 people used about 48 times as many tokens, the unit AI use is measured in, as in September 2025, six months after launch.',
+  // where those numbers are public: Mindlogic's releases of 15 Oct 2026 (48x, and the glance card's 750K) and 22 Oct 2026 (28 to 100+, 600+), as reported
   releases: ['https://www.venturesquare.net/en/1120194/', 'https://www.venturesquare.net/en/1122031/'],
 };
 
@@ -102,40 +101,39 @@ export const SOLA_DAY = [
   { t: '20:43', who: 'sola · family', k: 'Evening nudge', m: "Friday night, a quick call to your parents in Jeju would be nice. Even a short one counts. If they know about Grandma’s birthday lunch tomorrow, it’s an easy thing to bring up." },
 ];
 
-// ── 한국어 (/ko/). The same facts, said in Korean. Names of roles and products stay as they are.
+// ── 한국어 (/ko/). The same facts, said in Korean, roles included. Names of products stay as they are.
 const EXPERIENCE_KO: Job[] = [
-  { ...EXPERIENCE[0], company: '마인드로직', url: LINKS.mindlogic, where: '서울', years: '2024–현재',
-    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>: UX, 제품 방향, 아키텍처, 프론트엔드. 대학 28곳이던 서비스를 100곳 이상, 사용자 75만 명까지 함께 키웠어요. <span class="nowrap">PR 2,500개 이상.</span>',
-    art: [['mindlogic.ai', LINKS.mindlogic], ['베이즈 문서', 'https://docs.mindlogic.ai']] },
-  { ...EXPERIENCE[1], where: '뉴욕',
-    did: 'MongoDB에서 처음 만든 공용 AI 챗봇 UI 라이브러리를 설계부터 이끌었어요. Next.js 문서 사이트(Okta SSO, CMS 마이그레이션 두 번)의 아키텍처도 맡았어요.',
+  { ...EXPERIENCE[0], company: '마인드로직', url: LINKS.mindlogic, where: '서울', role: '프로덕트·프론트엔드 리드', years: '2024–현재',
+    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>는 대학용 AI 서비스로 시작했어요. 팀과 함께 제품 방향과 일정을 정하고, 다섯 명인 프론트엔드 팀을 이끌고 있어요. 그중 네 명은 제가 뽑았어요. 디자인 시스템 logician-ui의 첫 버전은 MongoDB에서 배운 걸 바탕으로 만들었고, 그 뒤로는 동료들과 함께 다듬고 있어요.',
+    art: [['mindlogic.ai', LINKS.mindlogic], ['베이즈 사용 가이드', 'https://docs.mindlogic.ai']] },
+  { ...EXPERIENCE[1], where: '뉴욕', role: 'UI 엔지니어',
+    did: 'MongoDB의 첫 AI 챗봇 UI 라이브러리 lg-chat 개발을 이끌었어요. 지금은 MongoDB Compass와 문서 챗봇에 쓰이고 있어요. 디자인 시스템 LeafyGreen 작업도 했고, Next.js로 문서 사이트도 만들었어요.',
     line: 'MongoDB에서 처음 만든 공용 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고 디자인 시스템 LeafyGreen 작업도 했어요.',
     art: [['lg-chat', 'https://github.com/mongodb/leafygreen-ui/tree/main/chat'], ['디자인 시스템 LeafyGreen', 'https://www.mongodb.design']] },
-  { ...EXPERIENCE[2], where: '시카고',
-    did: '통신사와 교육 플랫폼 클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일했어요. 개발자 여섯 명에게 React, TypeScript, Next.js를 멘토링했어요.',
+  { ...EXPERIENCE[2], where: '시카고', role: '프론트엔드 엔지니어',
+    did: '통신사 프로젝트에서 프론트엔드 아키텍트 겸 리드 개발자로 일했고, 인도에 있는 개발자 여섯 명을 멘토링했어요.',
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
 ];
-const EDUCATION_KO: Place = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: '정보시스템·HCI 학사',
-  did: '프로그래밍 수업 두 개(<span style="white-space:nowrap">15-112</span>, <span style="white-space:nowrap">67-272</span>)에서 조교를 했어요.' };
+const EDUCATION_KO: Place = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: '정보시스템·HCI 학사' };
 const BAZE_KO = {
   ...BAZE,
   title: '베이즈',
   aka: '구 팩트챗',
-  team: '제가 이끄는 작은 팀',
-  stack: 'Next.js · logician-ui(디자인 시스템)',
+  role: '프로덕트·프론트엔드 리드',
+  team: '15명, 그중 다섯 명이 제가 이끄는 프론트엔드 팀',
+  stack: 'Next.js · logician-ui(자체 디자인 시스템)',
   timeline: '2025년 1월–현재',
-  outcome: '사용자 75만 명 · 대학 100곳 이상',
-  blurb: '계정 하나로 AI 모델 80여 개, 그리고 리서치·슬라이드·이미지·영상 에이전트까지 쓸 수 있는 서비스예요. 2025년 3월 대학용 팩트챗으로 시작했고 2026년 10월 이름을 베이즈로 바꾸면서 누구나 월 5,900원부터 쓸 수 있게 열었어요.',
-  tldr: '작성 예정: 제품, 제 역할, 결과를 두 줄로.',
-  bet: '작성 예정: 무엇에 걸었나. 왜 모든 모델을 계정 하나로, 그리고 왜 대학부터였나?',
+  blurb: '계정 하나로 AI 모델 80여 개를 골라 쓰는 서비스예요. 리서치, 슬라이드, 이미지, 영상 작업을 맡기는 에이전트도 있어요. 2025년 3월 대학용 팩트챗으로 시작했어요. 2026년 10월에는 이름을 베이즈로 바꾸고 월 5,900원부터 시작하는 개인용 요금제를 냈어요.',
+  tldr: '2025년 1월에 만들기 시작해서 3월에 팩트챗이라는 이름으로 대학에 내놨어요. 2026년 10월에는 이름을 베이즈로 바꾸고 개인용 요금제도 냈어요. 저는 다음에 뭘 만들지 팀과 함께 정하고 프론트엔드를 이끌어요. 코드는 이제 에이전트가 써요.',
+  bet: '제일 좋은 모델은 앞으로도 계속 바뀔 것 같은데, 모델마다 따로 구독할 수 있는 사람은 많지 않아요. 그래서 계정은 하나로 두고, 새 모델이 나올 때마다 그 안의 모델을 바꾸기로 했어요. 대학도, 고등학생 등 12만 명을 대상으로 하는 AI 온이음 사업도, 월 5,900원짜리 개인용 요금제도 모두 이 제품으로 운영해요.',
   call: '작성 예정: 가장 어려웠던 결정. 유력한 후보는 기관용 팩트챗을 누구나 월 5,900원에 쓰는 베이즈로 바꾼 리브랜딩.',
-  result: '도입한 대학은 2025년 10월 28곳에서 1년 만에 100곳을 넘었어요. 기관 전체로는 600곳이 넘어요. 지금까지 75만 명이 썼어요. 2026년 9월 토큰 사용량은 1년 전의 약 48배였고 전교생이 쓰도록 도입한 대학의 재계약률은\u00a0100%예요.',
+  result: '2025년 10월에는 대학 28곳이 쓰고 있었고, 1년 뒤에는 100곳이 넘었어요. 다른 기관까지 합치면 600곳이 넘어요. 2026년 9월 토큰(AI 사용량을 재는 단위) 사용량은 출시 6개월째였던 2025년 9월의 약\u00a048배였어요.',
   releases: ['https://www.venturesquare.net/1120178/', 'https://www.venturesquare.net/1122024/'],
 };
 const SOLA_DAY_KO = [
-  { t: '07:46', who: 'sola · 메일함', k: '메일함 영수증', m: '프로모션, 뉴스레터, 공지 44통 보관했어요.' },
-  { t: '09:17', who: 'sola · 아침', k: '아침 잔소리', m: '친구 둘이 오늘 귀국해요. 같이 잡힌 일정은 없어요. 밀린 일: 수요일에 예약하려고 비워 둔 시간. 끝내셨어요, 아니면 토요일 9시 30분으로 옮길까요? 내일 오후 3시 할머니 생신 점심, 장소는 아직 미정이에요. 캘린더에 어떻게 넣어 둘까요?' },
-  { t: '20:43', who: 'sola · 가족', k: '저녁 전화 알림', m: '금요일 밤이니 제주 부모님께 잠깐 전화해 보면 좋겠어요. 짧아도 괜찮아요. 부모님도 내일 할머니 생신 점심이 있는 걸 아신다면 그 얘기를 꺼내기 좋을 거예요.' },
+  { t: '07:46', who: 'sola · 메일함', k: '메일 정리', m: '프로모션, 뉴스레터, 공지 44통 보관했어요.' },
+  { t: '09:17', who: 'sola · 아침', k: '아침 잔소리', m: '친구 둘이 오늘 귀국해요. 같이 잡힌 일정은 없어요. 밀린 일: 수요일에 하려던 예약. 다 하셨나요? 아니면 토요일 9시 30분으로 옮길까요? 내일 오후 3시 할머니 생신 점심, 장소는 아직 미정이에요. 캘린더에 어떻게 넣어 둘까요?' },
+  { t: '20:43', who: 'sola · 가족', k: '저녁 전화 알림', m: '금요일 밤이니 제주 부모님께 잠깐 전화해 보면 좋겠어요. 짧아도 괜찮아요. 내일 할머니 생신 점심 얘기를 꺼내 보셔도 좋고요.' },
 ];
 
 /** Baze's site in the page's language. */
