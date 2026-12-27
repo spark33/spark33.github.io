@@ -1,0 +1,6 @@
+---
+import One from '../../../library/One.astro';
+import { parts } from '../../../library/parts';
+export const getStaticPaths = () => [...parts('ko').flatMap(([, p]) => p.filter((x) => x.phone && !x.onlyEn).map((x) => x.id)), 'viewer'].map((part) => ({ params: { part } }));
+---
+<One lang="ko" id={Astro.params.part} />

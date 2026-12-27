@@ -93,3 +93,15 @@ export const colLeft = (n) => {
   const cols = +root.getPropertyValue('--cols') || 12, g = parseFloat(root.getPropertyValue('--gutter')), c = (W - (cols - 1) * g) / cols;
   return L + (n - 1) * (c + g);
 };
+
+// (in the page) every pen arrow and connector on show, with how far its line stays from the two things it joins, in ems. Off: the ones whose
+// ends aren't where they should be. The line is an outline, so its own points say where it is
+export const penLines = () => {
+  const seen = (e) => e && e.getClientRects().length > 0 && e.getBoundingClientRect().width > 0;
+  const all = [...document.querySelectorAll('[data-pen][data-to]')].map((h) => ({ h, to: document.querySelector(h.dataset.to) })).filter((x) => seen(x.h) && seen(x.to)).map(({ h, to }) => {
+    const em = parseFloat(getComputedStyle(h).fontSize), pts = [...h.querySelectorAll(':scope > svg.pen path')].flatMap((p) => { const m = p.getScreenCTM(); return [...(p.getAttribute('d') || '').matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [x * m.a + y * m.c + m.e, x * m.b + y * m.d + m.f]); });
+    const far = (e) => { const r = e.getBoundingClientRect(); return pts.length ? +(Math.min(...pts.map(([x, y]) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)))) / em).toFixed(2) : null; };
+    return { pen: h.dataset.pen, to: h.dataset.to, from: far(h), at: far(to) };
+  });
+  return { n: all.length, drawn: all.filter((x) => x.from !== null).length, off: all.filter((x) => x.from !== null && (x.from > .75 || x.at > .75)).map((x) => `${x.pen} ${x.to} ${x.from} ${x.at}`) };
+};

@@ -1,7 +1,7 @@
 # seanpark.page
 
 Sean Park's portfolio: a home page, one case study, essays, and an about page, in English and Korean, and a resume in English.
-Built with [Astro](https://astro.build) as static HTML. The build needs two packages, Astro and its Markdown processor; the others in `package.json` are for checks and tests. The behaviour is a few hundred lines of TypeScript.
+Built with [Astro](https://astro.build) as static HTML. The build needs three packages: Astro, its Markdown processor, and an HTML parser for the library; the others in `package.json` are for checks and tests. The behaviour is a few hundred lines of TypeScript.
 
 Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Pull requests are type-checked, built and tested (`tests.yml`).
 
@@ -28,6 +28,8 @@ npm test         # types and design tokens, a few seconds
 | `src/scripts/site.ts` | Page swaps, tonight's moon, copy buttons, switching language without losing your place |
 | `src/scripts/hand.ts` | The hand-drawn circles, strikes and arrows, the picture viewer, the whiteboard |
 | `src/lib/` | Build-time code: figures, margin notes, the data-model drawing, SEO, `llms.txt`, the launch check |
+| `src/library/` | [The library](https://seanpark.page/library/): every part of the site on one page, cut out of the real pages at build time. A new component gets a line in `parts.ts` |
+| `src/annotate/` | The new hand-drawn annotations: what there is and when to use it is in `variants.ts`. Only the library uses them for now |
 | `skills/ui-redesign-variants/` | The agent skill from [the redesign essay](https://seanpark.page/writing/redesign-skill/): `npx skills add spark33/spark33.github.io --skill ui-redesign-variants` |
 | `src/pages/lab/` | Workbench pages from the first design, kept to compare against. Not linked from the site |
 
@@ -39,7 +41,7 @@ Three stylesheets, in this order (`src/layouts/Base.astro`):
 2. `site.css`: what this site adds, in ten numbered parts: page layouts, a piece and its margin notes, each figure, the live demos, the picture viewer
 3. `print.css`: the same pages on paper
 
-`resume.css` stands alone, because the resume also prints to a one-page PDF. `lab.css` loads only on `/lab/`.
+`resume.css` stands alone, because the resume also prints to a one-page PDF. `lab.css` loads only on `/lab/`, `library.css` and `annotate.css` only on `/library/`.
 
 ## Tests
 

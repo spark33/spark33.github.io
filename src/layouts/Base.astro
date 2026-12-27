@@ -17,7 +17,7 @@ import { UI, CLIENT, loc, strip, other, type Lang } from '../i18n';
 import type { SiteData } from '../scripts/lab-words';
 
 interface Props {
-  title?: string; description?: string; page?: 'home' | 'case' | 'post' | 'writing' | 'about' | '404' | 'lab';
+  title?: string; description?: string; page?: 'home' | 'case' | 'post' | 'writing' | 'about' | '404' | 'lab' | 'library' | 'library-part';
   type?: 'website' | 'profile' | 'article'; noindex?: boolean; jsonLd?: object;
   published?: Date; updated?: Date; section?: string; keywords?: string[]; lang?: Lang;
   image?: { url: string; alt: string }; // the share card; the site-wide one unless a page has its own (posts do)
