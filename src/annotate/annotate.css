@@ -1,0 +1,39 @@
+/* Handwritten marks (annotate.ts). Everything is under [data-pen] or .pen: nothing here touches the rest of a page. */
+[data-pen]{ position:relative; }
+.pen{ position:absolute; left:0; top:0; width:1px; height:1px; overflow:visible; pointer-events:none; fill:var(--pen); z-index:1; }
+.pen-blue{ --pen:var(--note,#0078BF); } .pen-ink{ --pen:var(--ink,#111); } .pen-pink{ --pen:var(--decide,#FF48B0); } .pen-green{ --pen:var(--code,#00A95C); } .pen-yellow{ --pen:var(--hilite,#FFE800); }
+.pen-highlight,.pen-highlight path{ mix-blend-mode:multiply; }
+/* on the blue field every mark is white; a highlight stays yellow, so its words turn ink */
+[data-on="blue"] .pen{ --pen:#fff; }
+[data-on="blue"] .pen-highlight{ --pen:var(--hilite,#FFE800); mix-blend-mode:normal; z-index:-1; } [data-on="blue"] .pen-highlight path{ mix-blend-mode:normal; }
+[data-on="blue"]{ isolation:isolate; } [data-on="blue"] [data-pen^="highlight"]{ color:var(--ink,#111); }
+/* a circled or boxed word needs a little air so the line doesn't run into its neighbours */
+[data-pen^="circle"],[data-pen^="box"]{ margin-inline:.16em; } [data-pen="circle-1"]{ margin-inline:.26em; }
+del[data-pen]{ text-decoration:none; }
+/* signs stand before their word, in a space of their own */
+:is([data-pen^="check"],[data-pen^="cross"],[data-pen^="star"],[data-pen^="asterisk"],[data-pen^="question"],[data-pen^="bang"]){ margin-inline-start:1.3em; }
+
+/* words in his hand */
+[data-pen^="note"],[data-pen^="write-in"] > span{ font-family:var(--hand-live,"Shantell Sans","IMHyemin",sans-serif); font-weight:var(--pen-w,500); color:var(--note,#0078BF); line-height:1.08; }
+[data-on="blue"] :is([data-pen^="note"],[data-pen^="write-in"] > span){ color:#fff; }
+[data-pen^="note"]{ display:inline-block; font-size:var(--fs-hand,1.5rem); white-space:nowrap; }
+[data-pen~="note-1"]{ rotate:-4deg; }
+[data-pen~="note-2"]{ rotate:-8deg; }
+[data-pen~="note-2"] > span{ display:block; }
+[data-pen~="note-2"] > span + span{ margin-left:.4em; } [data-pen~="note-2"] > span + span + span{ margin-left:.15em; }
+[data-pen~="note-3"]{ rotate:-14deg; font-size:calc(var(--fs-hand,1.5rem) * .84); }
+[data-pen~="note-4"]{ white-space:normal; max-width:7.5em; line-height:1.16; rotate:-1.5deg; }
+/* a write-in takes no width; it makes its own line taller, so nothing sits on the line above */
+[data-pen^="write-in"]{ text-decoration:none; }
+[data-pen^="write-in"]::before{ content:""; display:inline-block; height:1.72em; }
+[data-pen^="write-in"] > span{ position:absolute; left:0; bottom:calc(50% + .42em); font-size:.86em; line-height:1; white-space:nowrap; translate:-50% 0; rotate:-3deg; }
+[data-pen="write-in-2"] > span{ translate:-100% 0; rotate:-4deg; transform-origin:0 100%; }
+
+:lang(ko)[data-pen^="write-in"]::before{ height:1.95em; } :lang(ko)[data-pen^="write-in"] > span{ bottom:calc(50% + .56em); font-size:.94em; font-weight:600; }
+
+/* no script: the plain version of the same mark */
+@media (scripting:none){
+  [data-pen^="underline"],[data-pen^="circle"],[data-pen^="box"]{ text-decoration:underline 2px var(--note,#0078BF); text-underline-offset:.14em; }
+  del[data-pen],[data-pen^="strike"]{ text-decoration:line-through 2px; }
+  [data-pen^="highlight"]{ background:var(--hilite,#FFE800); color:var(--ink,#111); }
+}
