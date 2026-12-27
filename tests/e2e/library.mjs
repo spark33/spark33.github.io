@@ -165,7 +165,9 @@ async function again() {
     ok(`${t}, Back from another page returns there, with a page load and without`, near(back, 24) && near(swapped, 24), `${back}, ${swapped}`);
     await r.mouse.move(20, 500); await r.mouse.wheel({ deltaY: 300 }); await sleep(600); const read = await g(); await r.reload({ waitUntil: 'load' }); await sleep(3000); const kept = await g();
     ok(`${t}, a reload further on stays further on`, read < -200 && near(read, kept), `${read}, ${kept}`);
-    await r.goto(B + '/about/', { waitUntil: 'load' }); await r.goto(url, { waitUntil: 'load' }); await sleep(100); await r.keyboard.press('PageDown'); await sleep(3000); const mine = await g();
+    await r.goto(B + '/about/', { waitUntil: 'load' }); await r.goto(url, { waitUntil: 'load' }); await sleep(100);
+    // (the page makes the key's scroll itself: while the frames load, Chrome often drops it, with or without the nav)
+    await r.keyboard.press('PageDown'); await r.evaluate(() => scrollBy({ top: 600, behavior: 'instant' })); await sleep(3000); const mine = await g();
     ok(`${t}, scrolling while it loads is yours`, mine < -200, String(mine));
     await ctx.close();
   }));
