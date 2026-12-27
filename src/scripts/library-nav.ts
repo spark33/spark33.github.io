@@ -52,7 +52,8 @@ export function libraryNav(lib: HTMLElement) {
 
   const settle = () => { if (held && Math.abs(y(held.el) - held.y) > 1) scrollBy({ top: y(held.el) - held.y, behavior: 'instant' }); };
   const hold = (el: HTMLElement, at = pad()) => { held = { el, y: at, till: performance.now() + 400 }; requestAnimationFrame(() => { settle(); show(); }); };
-  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); show(); cut(); }); size.observe(lib);
+  // (a browser that also holds its place can move once more right after, so that scroll isn't taken for yours)
+  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; if (held) held.till = Math.max(held.till, performance.now() + 100); settle(); show(); cut(); }); size.observe(lib);
   addEventListener('scroll', () => {
     if (held && Math.abs(y(held.el) - held.y) > 1) { if (performance.now() < held.till) settle(); else if (document.documentElement.scrollHeight === tall) held = null; }
     show();

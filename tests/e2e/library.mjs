@@ -139,7 +139,7 @@ async function own() {
   for (const id of parts.slice(0, 4)) {
     await jump(id); await sleep(1500);
     for (const ms of [60, 150, 250]) {
-      await jump('contents'); await sleep(500); await jump(id); await sleep(ms);
+      await jump('basics'); await sleep(500); await jump(id); await sleep(ms);
       const at = await r.evaluate((x) => { const b = document.querySelector(`#${x} .lib-frame`).getBoundingClientRect(), y = Math.min(b.top + 40, innerHeight - 20); return { x: b.left + b.width / 2, y, on: document.elementFromPoint(b.left + b.width / 2, y)?.matches('.lib-frame') }; }, id);
       await r.mouse.move(at.x, at.y); await r.mouse.wheel({ deltaY: 400 }); await sleep(700);
       const g = await r.evaluate(gap, id); if (!at.on || g > -200) wheel.push(`${id} at ${ms}: ${g}${at.on ? '' : ' (no frame there)'}`);
