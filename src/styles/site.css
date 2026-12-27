@@ -564,27 +564,6 @@ header.wrap{ position:relative; z-index:2; }
 @media (max-width:47.99em){ .prose .refs ul{ grid-template-columns:minmax(0, 1fr); } }
 @media (max-width:63.99em){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
 
-/* redesign-skill: the day it was built, to scale. --a and --b are where a stretch starts and ends, in % of 10:52 to 18:25. Wide: the day
-   runs across and each label starts at its stretch (the last one ends at the day's end). Narrow: it runs down, labels to the right */
-.prose .day{ container-type:inline-size; }
-.prose .day ol{ position:relative; margin:0; padding:0; height:25rem; }
-.prose .day ol::before{ content:""; position:absolute; inset:0 auto 0 0; width:var(--s7); border-radius:var(--r-figure) var(--r-figure) 0 0; background:var(--card); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.prose .day li{ position:absolute; inset:calc(var(--a) * 1%) 0 auto 0; height:calc((var(--b) - var(--a)) * 1%); min-height:4px; margin:0; padding:0 0 0 calc(var(--s7) + var(--s4)); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
-.prose .day li::before{ content:""; position:absolute; inset:0 auto 0 0; width:var(--s7); margin:0; background:var(--ink); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.prose .day li:first-child::before{ border-radius:var(--r-figure) var(--r-figure) 0 0; }
-.prose .day b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); font-variant-numeric:tabular-nums lining-nums; }
-.prose .day li:last-child{ top:auto; bottom:0; display:flex; flex-direction:column; justify-content:flex-end; }
-@container (min-width:42.5rem){
-  .prose .day ol{ height:8.5rem; }
-  .prose .day ol::before{ inset:0 0 auto; width:auto; height:var(--s8); border-radius:var(--r-figure) 0 0 var(--r-figure); }
-  .prose .day li{ inset:0 auto auto calc(var(--a) * 1%); width:max-content; max-width:35%; height:auto; min-height:0; padding:calc(var(--s8) + var(--s3)) 0 0; text-wrap:balance; }
-  .prose .day li::before{ inset:0 auto auto 0; width:calc((var(--b) - var(--a)) * 1cqw); height:var(--s8); }
-  .prose .day li:first-child::before{ border-radius:var(--r-figure) 0 0 var(--r-figure); }
-  .prose .day li:last-child{ inset:0 0 auto auto; display:block; text-align:right; }
-  .prose .day li:last-child::before{ left:auto; right:0; min-width:4px; }
-  .prose:lang(ko) .day ol{ height:7.1875rem; }   /* its labels are one line shorter */
-}
-@media (forced-colors:active){ .prose .day ol::before{ border:1px solid CanvasText; } .prose .day li::before{ background:CanvasText; } }
 
 /* palette: the piece's colors, big enough to judge. One strip with no gaps, the way they meet on a screen; name and hex under each.
    On phones the strip turns on its side, so a name has room beside its color. Each color runs 1px under the next, so no white shows between two */
@@ -904,3 +883,79 @@ header.wrap{ position:relative; z-index:2; }
 ::view-transition-old(piece-title){ display:none; }
 ::view-transition-new(piece-title){ animation:none; width:auto; height:100%; }
 @media (prefers-reduced-motion:reduce){ ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){ animation:none !important; } }
+/* redesign-skill: a layout that changes in front of you (src/scripts/moves.ts). The page holds the after; the script shows the before, then
+   moves each part to its new place once, when the figure is on the screen. Two buttons go back and forth. Reduced motion only switches */
+:root{ --t-slow:500ms; --r-tiny:3px; }
+.mo-c{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-bottom:var(--s4); }
+.mo-c button{ min-height:44px; padding:0 var(--s4); border:1px solid var(--control); border-radius:var(--r-control); font:var(--fs-small)/var(--lh-ui) var(--sans); color:var(--ink); }
+.mo-c button[aria-pressed=true]{ border-color:var(--ink); background:var(--ink); color:var(--ground); }
+.prose figure.mo{ width:100%; font-size:var(--fs-small); line-height:var(--lh-ui); }
+.mo-s{ position:relative; }
+.mo-s b{ font-weight:var(--sans-w-strong); color:var(--ink); }
+.mo:not(.is-a) .only-a, .mo.is-a .only-b{ display:none; }
+/* the menu */
+.mo-nav .g{ display:grid; grid-template-columns:7em minmax(0, 1fr); gap:var(--s3); align-items:center; padding:var(--s2) 0; border-top:1px solid var(--line); }
+.mo-nav .i{ display:flex; flex-wrap:wrap; gap:var(--s2); }
+.mo-nav .i span{ padding:var(--s1) var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--ground); }
+.mo-nav.is-a .mo-s{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--s1); }
+.mo-nav.is-a :is(.g, .i){ display:contents; }
+.mo-nav.is-a .g > b{ display:none; }
+.mo-nav.is-a .i span{ order:var(--o); width:14em; }
+/* the length of a page */
+.mo-len .cells{ display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); gap:var(--s2); }
+.mo-len .cells i{ display:block; aspect-ratio:16 / 9; border:1px solid var(--ink); border-radius:var(--r-tiny); background:var(--card); }
+.mo-len.is-a .cells{ grid-template-columns:repeat(13, minmax(0, 1fr)); gap:var(--s1); }
+.mo-len:not(.is-a) .cells .x{ display:none; }
+.mo-len p{ margin-top:var(--s4); font-size:var(--fs-body); }
+/* counted controls */
+.mo-bars .bar{ display:grid; grid-template-columns:7em minmax(0, 1fr) 2.5em; gap:var(--s3); align-items:center; }
+.mo-bars .bar + .bar{ margin-top:var(--s3); }
+.mo-bars i{ display:block; height:32px; background:var(--ink); transform-origin:0 50%; transform:scaleX(calc(var(--b) / 108)); transition:transform var(--t-slow) var(--ease-inout); }
+.mo-bars.is-a i{ transform:scaleX(calc(var(--a) / 108)); }
+.mo-bars em{ font-style:normal; font-size:var(--fs-body); font-weight:var(--sans-w-strong); font-variant-numeric:tabular-nums lining-nums; }
+/* a card taller than its box: 1px here is .6 of the real one */
+.mo-card .mo-s{ height:452px; }
+.mo-card .win{ position:absolute; z-index:2; top:0; left:0; width:240px; height:216px; border:2px solid var(--ink); border-radius:var(--r-control); pointer-events:none; }
+.mo-card .crd{ position:absolute; top:0; left:0; width:240px; height:216px; display:flex; flex-direction:column; padding:var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--ground); transition:height var(--t-slow) var(--ease-inout), opacity var(--t-slow) var(--ease-inout); }
+.mo-card .hd{ font-weight:var(--sans-w-strong); }
+.mo-card .fl > span:not(.only-a), .mo-card.is-a .fl > span{ display:block; }
+.mo-card .fl{ flex:1; min-height:0; overflow:hidden; margin:var(--s2) 0; }
+.mo-card .fl span{ height:36px; margin-bottom:var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--wash); }
+.mo-card .fl .tx{ height:88px; border:0; background:repeating-linear-gradient(var(--line) 0 8px, transparent 8px 20px); }
+.mo-card .ft{ text-align:right; }
+.mo-card .ft u{ display:inline-block; padding:var(--s1) var(--s4); border-radius:var(--r-control); background:var(--spec); color:var(--spec-on); text-decoration:none; }
+.mo-card.is-a .crd{ height:325px; }
+.mo-card .mo-s .two{ top:325px; height:126px; opacity:0; }
+.mo-card.is-a .mo-s .two{ opacity:1; }
+/* what's outside the box is there, but you couldn't see it */
+.mo-card .mo-s::after{ content:""; position:absolute; z-index:1; top:216px; left:-1px; width:242px; height:236px; background:repeating-linear-gradient(135deg, var(--hatch) 0 6px, transparent 6px 12px), color-mix(in srgb, var(--ground) 45%, transparent); opacity:0; transition:opacity var(--t-slow) var(--ease-inout); }
+.mo-card.is-a .mo-s::after{ opacity:1; }
+.mo-card .say{ position:absolute; left:272px; top:0; max-width:18em; font-size:var(--fs-body); }
+@media (max-width:40em){ .mo-card .mo-s{ height:570px; } .mo-card .say{ left:0; top:468px; } }
+/* two pages into one */
+.mo-join .mo-s{ display:grid; gap:var(--s2); max-width:22em; padding:var(--s4); border:1px solid var(--ink); border-radius:var(--r-figure); }
+.mo-join .pg{ display:contents; }
+.mo-join b{ order:-2; font-size:var(--fs-body); }
+.mo-join .st span{ order:-1; }
+.mo-join span{ padding:var(--s2) var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--ground); }
+.mo-join:not(.is-a) .gone{ display:none; }
+.mo-join.is-a .mo-s{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s4); max-width:none; padding:0; border:0; align-items:start; }
+.mo-join.is-a .pg{ display:grid; gap:var(--s2); padding:var(--s4); border:1px solid var(--ink); border-radius:var(--r-figure); }
+/* three variants and the fourth */
+.mo-mix .mo-s{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s4); }
+.mo-mix .v{ position:relative; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:var(--s1); align-content:start; transition:opacity var(--t-slow) var(--ease-inout); }
+.mo-mix .v p{ grid-column:1 / -1; }
+.mo-mix .w{ height:96px; border:1px solid var(--ink); border-radius:var(--r-tiny); background-color:var(--ground); }
+.mo-mix .grid{ background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size:14.28% 20%; }
+.mo-mix .rail{ width:28px; background-color:var(--card); }
+.mo-mix .time{ background-image:linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)); background-size:40% 10px, 30% 10px, 45% 10px; background-position:10% 20%, 75% 50%, 35% 80%; background-repeat:no-repeat; }
+.mo-mix .C .time, .mo-mix .A .grid{ grid-column:1 / -1; }
+.mo-mix .mo-s .D{ grid-column:1 / -1; grid-template-columns:2fr 1fr; margin-top:var(--s4); }
+.mo-mix.is-a .D{ visibility:hidden; }
+.mo-mix:not(.is-a) .B{ opacity:.35; }
+.mo-mix .D .w{ height:180px; }
+.mo-mix .flag{ position:absolute; left:20%; top:48px; width:12px; height:12px; border-radius:50%; background:var(--spec); }
+.mo-mix .f2{ left:39%; top:84px; }
+.mo-mix .f3{ left:10.5%; top:120px; }
+.still :is(.mo-s, .mo-s *, .mo-s::after){ transition:none !important; }
+@media print{ .mo-c{ display:none; } }
