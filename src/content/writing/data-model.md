@@ -84,7 +84,7 @@ Second, the features people talk about are all on the relationship rows. Wrapped
 <figcaption>Four of the relationship rows, as screens. All four are from Spotify’s own announcements: <a href="https://newsroom.spotify.com/2021-02-25/how-to-sort-your-favorite-songs-with-spotifys-new-genre-and-mood-filters/">Liked Songs</a> and <a href="https://newsroom.spotify.com/2021-08-31/how-spotifys-newest-personalized-experience-blend-creates-a-playlist-for-you-and-your-bestie/">Blend</a> from 2021, <a href="https://newsroom.spotify.com/2020-09-29/how-to-make-a-collaborative-playlist/">the playlist</a> from 2020, <a href="https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/">Jam</a> from 2026. The older screens look different today: the heart, for one, became a plus button in 2023.</figcaption>
 </figure>
 
-The features people love are verbs on a relationship, and that's the main reason I draw lines and not just boxes. A list of objects gives you the screens. The lines give you the reasons to open them.
+The features people love are <span data-pen="highlight-1">verbs on a relationship</span>, and that's the main reason I draw lines and not just boxes. A list of objects gives you the screens. The lines give you the reasons to open them.
 
 Third, the Update column is empty on every relationship row. Relationships are born and they end, but they rarely change. You like a song or you don't. When I see an Update cell filled on a relationship, it's usually a sign the line should have been an entity with its own page.
 
@@ -101,7 +101,7 @@ Take *User likes Track*, Read details. Spotify knows when I first played a song,
 <dl>
 <div><dt>Create</dt><dd>The plus button</dd></div>
 <div><dt>Read list</dt><dd>Liked Songs</dd></div>
-<div class="ask-me"><dt>Read details</dt><dd><span class="t-pen"><span data-arrow-to="#song-edge" data-from="right" data-at="left" data-bend="-.8" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div class="ask-me"><dt>Read details</dt><dd><span class="t-pen"><span data-pen="arrow-1" data-to="#song-edge" data-from="right" data-at="left" data-at-phone="top" data-flip>?</span></span></dd></div>
 <div><dt>Update</dt><dd>·</dd></div>
 <div><dt>Delete</dt><dd>Unlike</dd></div>
 </dl>

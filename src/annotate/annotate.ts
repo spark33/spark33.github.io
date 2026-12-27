@@ -4,6 +4,7 @@
 //   <del aria-hidden="true" data-pen="strike-2">FactChat</del><ins data-pen="write-in-2"><span>Baze</span></ins>
 // Options: data-tone (blue, ink, pink, green, yellow), data-flip (an arrow bends the other way, a margin mark goes on the right),
 // data-from / data-at (which side an arrow leaves and lands on: left, right, top, bottom), data-delay (ms, to draw after another mark).
+// data-from-phone / data-at-phone: the same under 768px. data-at="frame": it stops on the top edge of the picture its spot is on, right over the spot.
 // annotate(root) draws everything under root once, when it's first on screen, and keeps it fitted. Reduced motion, or class "still" on
 // <html>: it's just there. Without script, annotate.css shows a plain underline, strike or highlight instead.
 import { PENS, type Pt, type Room, type Stroke } from './pens';
@@ -100,8 +101,10 @@ function place(m: Mark, pens: string[], root: ParentNode) {
     if (pen.at === 'line') {
       for (const id of (host.dataset.to || '').split(',')) {
         const target = id && root.querySelector<HTMLElement>(id.trim()); if (!target) continue;
-        const a = host.getBoundingClientRect(), b = target.getBoundingClientRect(); if (!a.width || !b.width) continue;
-        const gap = (pen.gap ?? .34) * em, [s0, s1] = facing(a, b), [x0, y0] = side(a, (host.dataset.from as Side) || s0, gap), [x1, y1] = side(b, (host.dataset.at as Side) || s1, gap);
+        const a = host.getBoundingClientRect(), spot = target.getBoundingClientRect(); if (!a.width || !spot.width) continue;
+        const says = (k: 'from' | 'at') => (vw < 768 && host.dataset[k + 'Phone']) || host.dataset[k], pic = says('at') === 'frame' && target.parentElement!.querySelector('img, video');
+        const b = pic ? new DOMRect(spot.left, pic.getBoundingClientRect().top, spot.width, 0) : spot;
+        const gap = (pen.gap ?? .34) * em, [s0, s1] = facing(a, b), [x0, y0] = side(a, (says('from') as Side) || s0, gap), [x1, y1] = side(b, pic ? 'top' : (says('at') as Side) || s1, gap);
         const D = Math.hypot(x1 - x0, y1 - y0), c = (x1 - x0) / D, n = (y1 - y0) / D, up = 'flip' in host.dataset ? -1 : 1, [svg, ox, oy] = layer(name, true);
         for (const s of pen.draw(D / em, { w: 0, t: 0, b: 0 })) put.push({ s, svg, to: ([x, y, t, q]) => [x0 + (x * c - y * up * n) * em - ox, y0 + (x * n + y * up * c) * em - oy, t * k, q] });
       }

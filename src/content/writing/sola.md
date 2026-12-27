@@ -29,7 +29,7 @@ So the rule got a second half: a routine that does real work keeps its own slot,
 <figure class="mornings">
 <ol role="list">
 <li><p><b>Before October 13</b> Up to five messages</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>Sorts the mail</span></li><li><time>9:11</time><span>Money tasks</span></li><li><time>9:17</time><span>Tonight</span></li><li><time>9:23</time><span>Key dates</span></li><li><time>9:41</time><span>Overdue</span></li></ul></li>
-<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><s>Sorts the mail</s></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
+<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><i><del data-pen="strike-1">Sorts the mail</del></i></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 <li><p><b>From October 16</b> One reminder, one receipt</p><ul role="list"><li class="does own"><time>7:43</time><span>Sorts the mail</span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 </ol>
 <figcaption>Everything that could message me in the morning, in October 2026. Gray reminds me, black does work. The 9:41 ran on Mondays and Thursdays.</figcaption>
@@ -52,7 +52,7 @@ Rules ran out on November 16, when sola got my mail wrong three times. All I wro
 
 [Screenshot: The Slack exchange from November 16: the three wrong claims about your mail, and your reply, "You keep getting things wrong. Why??"]
 
-Another rule wouldn't have helped, because it had read the rules. Its tools let it guess: email search came back without saying whether a message was sent, a draft or received. So the fix went into code.
+Another rule wouldn't have helped, because it had read the rules. <span data-pen="highlight-1">Its tools let it guess</span>: email search came back without saying whether a message was sent, a draft or received. So the fix went into code.
 
 <figure class="hits">
 <div class="mail"><p class="what">A draft I hadn’t sent</p><div><p><b>Before</b> sola told me it was sent.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div></dl></div><div><p><b>After</b> The tool says it wasn’t.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">taken out</span></span></dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>

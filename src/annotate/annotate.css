@@ -36,10 +36,12 @@ del[data-pen]{ text-decoration:none; }
 
 :lang(ko)[data-pen^="write-in"]::before{ height:1.95em; } :lang(ko)[data-pen^="write-in"] > span{ bottom:calc(50% + .56em); font-size:.94em; font-weight:600; }
 
-/* no script: the plain version of the same mark */
-@media (scripting:none){
+/* the plain version of the same mark: without script, and on paper, where lines break in other places than in the window the drawing was fitted to */
+@media print{ .pen{ display:none; } }
+@media print, (scripting:none){
   [data-pen^="underline"],[data-pen^="circle"],[data-pen^="box"]{ text-decoration:underline 2px var(--note,#0078BF); text-underline-offset:.14em; }
+  [data-pen="circle-4"]{ text-decoration:none; outline:2px solid var(--decide,#FF48B0); outline-offset:.14em; border-radius:50%; }
   del[data-pen],[data-pen^="strike"]{ text-decoration:line-through 2px; }
-  [data-pen^="highlight"]{ background:var(--hilite,#FFE800); color:var(--ink,#111); }
+  [data-pen^="highlight"]{ background:var(--hilite,#FFE800); color:var(--ink,#111); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   [data-pen^="highlight"][data-tone="pink"]{ background:var(--hi-pink); } [data-pen^="highlight"][data-tone="green"]{ background:var(--hi-green); } [data-pen^="highlight"][data-tone="blue"]{ background:var(--hi-blue); }
 }

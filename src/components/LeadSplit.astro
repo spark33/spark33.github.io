@@ -15,7 +15,7 @@ const m = lead === false ? undefined : [...html.matchAll(/<figure[\s\S]*?<\/figu
 let fig = '';
 if (m) { fig = m[0].replace(/ loading="lazy"/g, ''); html = html.slice(0, m.index) + html.slice(m.index! + m[0].length); }
 // above the lead picture there is no margin: the note sits on column 4 and its arrow reaches back to the frame's top edge (site.css)
-fig = fig.replace(/(<span data-arrow-to="[^"]*" )data-from="right" data-at="left" data-bend="[^"]*"/, '$1data-from="left" data-at="top" data-bend=".8" data-frame');
+fig = fig.replace(/(<span data-pen="[^"]*" data-to="[^"]*" )data-from="right" data-at="left"([^>]*?) data-flip/, '$1data-from="left" data-at="frame"$2');
 ---
 {fig && <div class="lead" set:html={fig} />}
 <div class="prose" data-where={where} lang={lang} set:html={html} />

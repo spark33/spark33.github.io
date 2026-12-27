@@ -1,7 +1,7 @@
 // What a piece of writing does in the browser: links to its sections, Copy on commands and on the piece, its margin notes, and tonight's
 // moon after its last line. Loaded by src/views/Post.astro, and by the library (/library/), whose samples are parts of a piece: only a whole one
 // (data-where) gets the moon.
-import { phaseNow, moonPath, everyPage } from './site';
+import { phaseNow, moonPath, everyPage, onLeave } from './site';
 import { client } from '../i18n';
 everyPage(() => document.querySelectorAll<HTMLElement>('.post .prose').forEach((prose) => {
   const L = client();
@@ -39,3 +39,9 @@ everyPage(() => document.querySelectorAll<HTMLElement>('.post .prose').forEach((
   if (last && prose.dataset.where !== undefined) last.insertAdjacentHTML('beforeend', `<svg class="endmark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="${moonPath(Math.min(Math.max(phaseNow(), .001), .999), 7.5, 9)}"/></svg>`);
   document.querySelectorAll<HTMLElement>('[data-copylink]').forEach((cl) => { cl.onclick = () => copy(cl, url()); });
 }));
+// the hand marks on a piece (src/annotate): their script comes only where there are some. The library draws its own list of them (library.ts)
+everyPage(() => {
+  const marked = [...document.querySelectorAll<HTMLElement>('.post')].filter((p) => p.querySelector('[data-pen]') && !p.closest('.lib-pens')); if (!marked.length) return;
+  let left = false; onLeave(() => { left = true; });
+  import('../annotate/annotate').then(({ annotate }) => { if (!left) marked.forEach((p) => onLeave(annotate(p).stop)); });
+});

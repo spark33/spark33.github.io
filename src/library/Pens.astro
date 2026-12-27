@@ -1,5 +1,5 @@
 ---
-// The library's annotations: every drawing in src/annotate/variants.ts, then marked-up parts of the site, then the marks the pages use today.
+// The library's annotations: every drawing in src/annotate/variants.ts, then marked-up parts of the site, then the older marks the home and the case study still use.
 // `index`: only the links to them.
 import '../annotate/annotate.css';
 import Stage from './Stage.astro';
@@ -32,7 +32,7 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[da
 ---
 {index ? <>{GROUPS.map((g) => <a class="link" href={`#pen-${g.id}`}>{g.name}</a>)}<a class="link" href="#pen-together">Together</a><a class="link" href="#pen-today">On the site today</a></> :
 <section id="pens" class="lib-pens" aria-labelledby="h-pens" lang="en">
-  <div class="wrap grid lib-top"><h2 class="t-title col-all" id="h-pens">Annotations</h2><p class="col-body measure">Not on the site yet. Say one by its name, like “{last}”.</p></div>
+  <div class="wrap grid lib-top"><h2 class="t-title col-all" id="h-pens">Annotations</h2><p class="col-body measure">On the pieces in Writing. Say one by its name, like “{last}”.</p></div>
   {GROUPS.map((g) => (
     <section class="lib-part" id={`pen-${g.id}`} data-part data-pens={g.variants.length} aria-labelledby={`h-pen-${g.id}`}>
       <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id={`h-pen-${g.id}`}>{g.name}</h3><div class="col-body lib-say"><p class="measure">{g.use}</p><button type="button" class="link" data-replay aria-label={`Replay ${g.name.toLowerCase()}`}>Replay</button></div></div>
@@ -65,7 +65,7 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[da
   </section>
 
   <section class="lib-part" id="pen-today" data-part aria-labelledby="h-pen-today">
-    <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id="h-pen-today">On the site today</h3><div class="col-body"><p class="measure">In use today, to be replaced by the ones above.</p></div></div>
+    <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id="h-pen-today">On the site today</h3><div class="col-body"><p class="measure">The home and the case study still have these, to be replaced by the ones above.</p></div></div>
     {old.map((o) => <><p class="wrap t-small lib-state" data-old><span class="t-muted">{o.name}, on</span> {marks(OLD[o.name]).map((p) => <a class="link" href={p.path}>{p.name}</a>)}</p><Stage lang={lang} sample={{ sel: o.sel }} ids={ids} part="pen-today" /></>)}
   </section>
 </section>}
