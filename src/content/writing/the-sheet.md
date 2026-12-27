@@ -55,14 +55,14 @@ On top of the grid I only added what the sheet couldn't do: one spec for both ha
 
 <figure class="flow">
 <ol>
-<li>기획 중<small>planning</small></li>
-<li>개발 준비 완료<small>ready</small></li>
-<li class="gh">진행 중<small>PR opened</small></li>
-<li class="gh">dev 머지<small>merged to dev</small></li>
-<li>staging 머지<small>on staging</small></li>
-<li class="gh">완료<small>on main</small></li>
+<li>Planning<small lang="ko">기획 중</small></li>
+<li>Ready<small lang="ko">개발 준비 완료</small></li>
+<li class="gh">PR opened<small lang="ko">진행 중</small></li>
+<li class="gh">Merged to dev<small lang="ko">dev 머지</small></li>
+<li>On staging<small lang="ko">staging 머지</small></li>
+<li class="gh">On main<small lang="ko">완료</small></li>
 </ol>
-<p class="loop">Plus “dev QA fix 중” and “staging QA fix 중” for work that bounced back from QA.</p>
+<p class="loop">Plus “dev QA fix” and “staging QA fix” for work that bounced back from QA.</p>
 <figcaption>The statuses are the deploy pipeline. GitHub moves a task through the ones in solid boxes by itself.</figcaption>
 </figure>
 
@@ -95,8 +95,8 @@ I built the tool, and still build it, the way I now do most of my frontend work:
 The agent researches before I form a view, and keeps what's best for the user apart from what's easy to build.[^3] Then it builds a prototype that doubles as the decision document: the current screen measured, a few real references, two or three clickable options on our real design tokens and messy data, and one recommendation. I wrote up how the agent learned that format [in another piece](/writing/redesign-skill/).
 
 <figure class="ba">
-<img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app off’ tag stacked in three rows" loading="lazy" width="560" height="490">
-<img src="/writing/the-sheet/option-b.jpg" data-en alt="The same café project’s card in option B: the ‘idle’ status is a small chip on the preview, and under the blurred project name ‘app off’ and ‘20 hours ago’ share one line. At full size, all six cards on the option’s page, the second with its hover menu open" loading="lazy" width="1194" height="818" data-cut="13 182 390 321">
+<div><p class="ba-l">Before</p><img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app off’ tag stacked in three rows" loading="lazy" width="560" height="490"></div>
+<div><p class="ba-l">After, option B</p><img src="/writing/the-sheet/option-b.jpg" data-en alt="The same café project’s card in option B: the ‘idle’ status is a small chip on the preview, and under the blurred project name ‘app off’ and ‘20 hours ago’ share one line. At full size, all six cards on the option’s page, the second with its hover menu open" loading="lazy" width="1194" height="818" data-cut="13 182 390 321"></div>
 <figcaption>The prototype step on a Baze feature, November 2026: one vibe-coding project card as it was, and the same card in option B, which the agent recommended out of three. It’s one of the six cards on option B’s page. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
 </figure>
 

@@ -5,7 +5,7 @@ lens: 디자인
 keywords: ["디자인 시스템 리브랜딩", "테넌트별 테마", "시맨틱 컬러 토큰", "색과 시각적 위계"]
 tldr: "다크 모드와 고객사별 색상을 넣으려고 팩트챗을 단단히 다져 놨다. 고객사에 색상 기능을 주지 않기로 하자 과한 일처럼 보였다. 그런데 바로 그 작업 덕분에 브랜드 전체를 베이즈로 한곳에서 바꿀 수 있었다. 바뀌지 않은 건 위계였다. 그동안 위계를 잡는 일을 색이 대신하고 있었다."
 glance: [["만든 것", "시맨틱 색 역할로 만든 다크 모드, 그 위에 고객별 테마"], ["내 역할", "2024년 첫 시스템을 거의 혼자 만들고, 테마를 출시하고, 앱을 베이즈로 바꿨다"], ["팀", "라이브러리는 팀원들, 베이즈는 디자이너와 브랜드 팀"], ["결과", "리브랜딩은 재작성 없이 PR 몇 개로 끝났다. 위계는 아직 고치는 중"]]
-figure: ["2024–26", "디자인 시스템 하나로 팩트챗에서 베이즈까지"]
+figure: ["이틀", "베이즈 색을 처음 입혀 본 날부터 앱 전체의 기본값으로 바꾸기까지"]
 lead: /writing/palette/baze-co.webp
 links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://baze.co"]]
 ---
@@ -99,8 +99,8 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 9월 말부터 앱을 화면 하나씩 옮기고 있다. 알약 모양 버튼, 빈 상태 화면, 그라데이션 카드를 평평하게 만들었다. 그라데이션과 색 카드가 있던 자리는 콜라주 일러스트 서른세 점이 채운다. 로그인 배너, 요금제 카드, 크레딧 구매 코인 같은 것들이다. 강조는 이제 크기와 굵기, 여백으로 해야 한다.
 
 <figure class="two">
-<img src="/writing/palette/modal-before.jpg" alt="바뀌기 전 크레딧 구매 창의 윗부분. 알록달록한 AI 모델 로고 타일이 쌓여 있다" loading="lazy" width="368" height="264">
-<img src="/writing/palette/modal-after.jpg" alt="바뀐 뒤의 같은 창. 크림색 격자 위에 전구와 코랄색 마름모, 세이지색 원이 콜라주로 놓여 있다" loading="lazy" width="368" height="264">
+<div><p class="ba-l">바뀌기 전</p><img src="/writing/palette/modal-before.jpg" alt="바뀌기 전 크레딧 구매 창의 윗부분. 알록달록한 AI 모델 로고 타일이 쌓여 있다" loading="lazy" width="368" height="264"></div>
+<div><p class="ba-l">바뀐 뒤</p><img src="/writing/palette/modal-after.jpg" alt="바뀐 뒤의 같은 창. 크림색 격자 위에 전구와 코랄색 마름모, 세이지색 원이 콜라주로 놓여 있다" loading="lazy" width="368" height="264"></div>
 <figcaption>크레딧 구매 창, 2026년 10월. 로고 타일을 빼고 콜라주 하나를 넣었다.</figcaption>
 </figure>
 

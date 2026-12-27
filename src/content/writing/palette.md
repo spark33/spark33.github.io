@@ -9,7 +9,7 @@ project: baze
 keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens", "color as hierarchy"]
 tldr: "Hardening FactChat for dark mode and per-customer colors looked like overkill once we decided customers wouldn’t get the colors. That work let us swap the whole brand for Baze in one place. The hierarchy didn’t swap, because color had been doing its job."
 glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first system in 2024, almost single-handed; shipped theming; switched the app to Baze"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The rebrand took a few pull requests, not a rewrite. The hierarchy is still being fixed"]]
-figure: ["2024–26", "one design system, from FactChat to Baze"]
+figure: ["2 days", "from trying Baze’s colors to making them the app’s default"]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/palette/baze-co-en.webp
 ---
@@ -103,13 +103,13 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 Since late September we've been moving the app over screen by screen. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin. Emphasis has to come from size, weight and spacing instead.
 
 <figure class="two">
-<img src="/writing/palette/modal-before.jpg" alt="The top of the credit-purchase dialog before: a pile of colorful AI model logos on tiles" loading="lazy" width="368" height="264">
-<img src="/writing/palette/modal-after.jpg" alt="The same dialog after: a light bulb, a coral diamond and a sage circle collaged on a cream grid" loading="lazy" width="368" height="264">
+<div><p class="ba-l">Before</p><img src="/writing/palette/modal-before.jpg" data-en alt="The top of the credit-purchase dialog before: a pile of colorful AI model logos on tiles" loading="lazy" width="368" height="264"></div>
+<div><p class="ba-l">After</p><img src="/writing/palette/modal-after.jpg" data-en alt="The same dialog after: a light bulb, a coral diamond and a sage circle collaged on a cream grid" loading="lazy" width="368" height="264"></div>
 <figcaption>The credit-purchase dialog, October 2026: logo tiles out, one collage in.</figcaption>
 </figure>
 
 <figure>
-<img src="/writing/palette/baze-login.jpg" alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760" data-small="1200">
+<img src="/writing/palette/baze-login.jpg" data-en alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760" data-small="1200">
 <figcaption>app.baze.co, October 2026. The collage carries the mood, so the form can stay plain. The teal link and checkbox were September’s tokens. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
 
@@ -127,8 +127,8 @@ Take the color out and look. Set the primary to gray and open your ten most-used
 <p><b>FactChat, April 2026</b> In gray, Contact is paler than the words beside it.</p>
 </li>
 <li>
-<img src="/writing/palette/baze-buttons.webp" alt="The bottom of the Baze login form: a teal checkbox and link above a wide black login button" loading="lazy" width="476" height="120">
-<img src="/writing/palette/baze-buttons-gray.webp" alt="The same form in gray: the login button hasn’t changed" loading="lazy" width="476" height="120">
+<img src="/writing/palette/baze-buttons.webp" data-en alt="The bottom of the Baze login form: a teal checkbox and link above a wide black login button" loading="lazy" width="476" height="120">
+<img src="/writing/palette/baze-buttons-gray.webp" data-en alt="The same form in gray: the login button hasn’t changed" loading="lazy" width="476" height="120">
 <p><b>Baze, October 2026</b> The login button was already black, so it doesn’t change.</p>
 </li>
 </ul>
