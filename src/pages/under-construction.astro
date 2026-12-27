@@ -73,7 +73,7 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
       @media (hover: hover) { .mail :is(a, button):hover { text-decoration-thickness: 2px; } }
       /* the pen, in the order it's used: "almost" struck, "not" written in after it, the address circled, a note level with it
          whose arrow ends at the circle. Drawn into the words' own boxes, so the marks keep to them at any width or text size */
-      .struck { position: relative; margin-right: .22em; white-space: nowrap; }
+      .struck { position: relative; margin-right: .26em; white-space: nowrap; }
       .struck::before { content: attr(data-was); } /* not in the page's text: the heading reads clean when it's copied, searched or read aloud */
       .struck svg { position: absolute; left: -.08em; top: .57em; width: calc(100% + .16em); height: .2em; }
       .written { display: inline-block; font-family: 'Shantell Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1; color: var(--note); }
@@ -95,12 +95,12 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
         .ring { animation: turn 520ms cubic-bezier(.45, 0, .2, 1) 1150ms both; -webkit-mask: conic-gradient(from -76deg, #000 var(--turn), #0000 0); mask: conic-gradient(from -76deg, #000 var(--turn), #0000 0); }
         :is(.to, .down) { animation: draw 360ms cubic-bezier(.45, 0, .2, 1) 1700ms both; }
       }
-      @keyframes draw { from { clip-path: inset(-12px 100% -12px -4px); } to { clip-path: inset(-12px -4px -12px -4px); } }
+      @keyframes draw { from { clip-path: inset(-12px calc(100% + 4px) -12px -4px); } to { clip-path: inset(-12px -4px -12px -4px); } }
       @keyframes turn { from { --turn: 0deg; } to { --turn: 360deg; } }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .meta { padding-block: 32px; font-size: .875rem; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
       @media (max-width: 74.99em) { :root { --m: 48px; } }
-      @media (max-width: 67.99em) { .note span:first-child { width: min-content; min-width: 4.2em; } }
+      @media (max-width: 67.99em) { main > .note { margin-top: 17.6px; } .note span:first-child { width: min-content; min-width: 4.2em; } }
       @media (max-width: 47.99em) {
         :root { --m: 20px; }
         body { font-size: 1.0625rem; }
@@ -113,7 +113,7 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
         .note span:first-child { order: 1; width: auto; }
         .to { display: none; }
         .down { display: block; flex: none; width: 30px; height: 40px; margin: 8px 6px 0 6px; }
-        .mail { margin-top: 4px; }
+        .mail { margin-top: 8px; }
         .ring { left: -14px; width: calc(100% + 28px); }
       }
     </style>
