@@ -1,4 +1,4 @@
-// The home page's picture: Baze's model picker, captured from baze.co, where it's drawn in HTML and lists what the app has
+// The case study's picture of Baze's model picker, captured from baze.co, where it's drawn in HTML and lists what the app has
 // that week. Run `node scripts/picker.mjs` when the models in it look old, then `node scripts/og.mjs` (the home card shows it),
 // and update the month in the caption (v2.picker.cap in src/i18n.ts, both languages). Needs puppeteer-core and Chrome.
 // Nothing is redrawn: baze.co cuts the window off at the bottom of its panel, so that clip is lifted, and that's all.

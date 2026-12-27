@@ -42,9 +42,9 @@ export default async () => {
     ok(`library ${l || '/en'}: no highlight covers the letter next to it, on white, gray or blue`, got.length === 24 && got.every(([, ...x]) => kept(x)), JSON.stringify(got)); }
   await p.setViewport({ width: 1440, height: 900 });
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  const r = await p.evaluate(() => ({ still: document.documentElement.classList.contains('still'), pending: document.querySelectorAll('svg.mark.pending, .mark.pending').length, marks: document.querySelectorAll('.mk > svg.mark').length, arrows: document.querySelectorAll('svg.arrows > svg.mark').length }));
-  ok('reduced motion: the home arrow shows drawn', r.still && r.pending === 0 && r.marks === 0 && r.arrows === 1, JSON.stringify(r));
-  await p.evaluate(() => document.querySelector('#work a[href="/work/baze/"]').click()); await sleep(600);
+  const r = await p.evaluate(() => ({ still: document.documentElement.classList.contains('still'), pending: document.querySelectorAll('svg.mark.pending, .mark.pending').length, marks: document.querySelectorAll('.mk > svg.mark').length, arrows: document.querySelectorAll('.story [data-pen] svg.pen path').length }));
+  ok('reduced motion: the home arrow shows drawn', r.still && r.pending === 0 && r.marks === 0 && r.arrows > 0, JSON.stringify(r));
+  await p.evaluate(() => document.querySelector('.under-strip a[href="/work/baze/"]').click()); await sleep(600);
   ok('reduced motion: navigation works', p.url().endsWith('/work/baze/'));
   await p.evaluate(() => document.querySelector('.mock').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(800);
   ok('reduced motion: Baze mock jumps to the end state', (await p.$eval('.mock .mname', (e) => e.textContent)) === 'Baze');

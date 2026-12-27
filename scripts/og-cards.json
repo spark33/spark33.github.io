@@ -17,6 +17,9 @@
  "/og/data-model.jpg": {
   "title": "Finding use cases in the data model: a walkthrough with Spotify"
  },
+ "/strip/data-model-en.webp": {
+  "title": "Finding use cases in the data model: a walkthrough with Spotify"
+ },
  "/og/palette.jpg": {
   "title": "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen",
   "shows": [
@@ -31,6 +34,9 @@
    "#48607A"
   ]
  },
+ "/strip/palette-en.webp": {
+  "title": "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
+ },
  "/og/redesign-skill.jpg": {
   "title": "Teaching an AI agent to research before it redesigns a UI",
   "shows": [
@@ -38,7 +44,21 @@
    "104px at most"
   ]
  },
+ "/strip/redesign-skill-en.webp": {
+  "title": "Teaching an AI agent to research before it redesigns a UI",
+  "shows": [
+   "287px of header",
+   "104px at most"
+  ]
+ },
  "/og/sola.jpg": {
+  "title": "Building an AI assistant that sends me one reminder a morning",
+  "shows": [
+   "09:17",
+   "Overdue: Wednesday’s bookings block. Done, or move to Sat 09:30?"
+  ]
+ },
+ "/strip/sola-en.webp": {
   "title": "Building an AI assistant that sends me one reminder a morning",
   "shows": [
    "09:17",
@@ -66,6 +86,9 @@
    "완료"
   ]
  },
+ "/strip/the-sheet-en.webp": {
+  "title": "We replaced Jira with a board that updates itself"
+ },
  "/og/this-site.jpg": {
   "title": "Paper, grain and a moon",
   "dek": "How this site was made, and why it looks like 한지."
@@ -88,6 +111,9 @@
  "/og/ko/data-model.jpg": {
   "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로"
  },
+ "/strip/data-model-ko.webp": {
+  "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로"
+ },
  "/og/ko/palette.jpg": {
   "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다",
   "shows": [
@@ -102,6 +128,9 @@
    "#48607A"
   ]
  },
+ "/strip/palette-ko.webp": {
+  "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다"
+ },
  "/og/ko/redesign-skill.jpg": {
   "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
   "shows": [
@@ -109,7 +138,21 @@
    "104px 이하"
   ]
  },
+ "/strip/redesign-skill-ko.webp": {
+  "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
+  "shows": [
+   "헤더 287px",
+   "104px 이하"
+  ]
+ },
  "/og/ko/sola.jpg": {
+  "title": "아침에 한 번만 알리는 AI 비서 만들기",
+  "shows": [
+   "09:17",
+   "밀린 일: 수요일에 하려던 예약. 다 하셨나요?"
+  ]
+ },
+ "/strip/sola-ko.webp": {
   "title": "아침에 한 번만 알리는 AI 비서 만들기",
   "shows": [
    "09:17",
@@ -136,6 +179,9 @@
    "완료",
    "main에 들어가면"
   ]
+ },
+ "/strip/the-sheet-ko.webp": {
+  "title": "Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다"
  },
  "/og/ko/this-site.jpg": {
   "title": "한지, 결, 그리고 달",

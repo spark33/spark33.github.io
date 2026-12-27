@@ -24,8 +24,8 @@ const hello = lang === 'en'
 const essay = list.find((p) => /\/the-sheet\/$/.test(p.path))?.root.querySelector('.prose'), sheet = essay?.querySelector('img[src*="old-sheet"]');
 const words = (has: string) => essay?.querySelectorAll('p').find((p) => p.innerHTML.includes(has))?.innerHTML;
 const second = lang === 'en' && words('somebody pasted into a cell');
-const picker = list[0]?.root.querySelector('.fig.expand .zoom')?.outerHTML;
-const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.figrow', name: 'Arrow and note' }];
+const picker = list.find((p) => /\/work\/baze\/$/.test(p.path))?.root.querySelector('.fig.expand .zoom')?.outerHTML;
+const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.case .fig.two', name: 'Arrow and note' }];
 const marks = (sel: string) => list.filter((p) => p.root.querySelector(sel));
 const OLD: Record<string, string> = { Strike: '[data-mark=strike]', 'Arrow and note': '[data-arrow-to]' };
 ---
@@ -56,8 +56,8 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', 'Arrow and n
       <p data-pen={pen('margin-2')} set:html={mark(second, ['somebody pasted into a cell', 'highlight-3'])} />
     </div></div></article>}
     <div class="wrap lib-grounds" lang={lang}>{['', 'card', 'field'].map((c) => <div class={c} data-on={c === 'field' ? 'blue' : undefined}>
-      <p set:html={mark(v.foot, [lang === 'en' ? 'Email' : '메일', 'underline-1'])} /><p><del data-pen={pen('strike-2')} data-tone="blue">{v.wasNamed}</del> <span data-pen={pen('circle-1')}>{v.baze.h}</span></p>
-      <p set:html={mark(v.baze.lead, [lang === 'en' ? 'more than 100' : '대학 100곳 이상', 'highlight-1'])} />
+      <p set:html={mark(v.foot, [lang === 'en' ? 'Email' : '메일', 'underline-1'])} /><p><del data-pen={pen('strike-2')} data-tone="blue">{v.wasNamed}</del> <span data-pen={pen('circle-1')}>{UI[lang].baze}</span></p>
+      <p set:html={mark(v.aboutShort, [lang === 'en' ? 'one song' : '노래도 한 곡', 'highlight-1'])} />
     </div>)}</div>
   </section>
 

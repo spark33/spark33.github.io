@@ -4,9 +4,13 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 export default async () => {
   const p = await mk({ w: 390, h: 844, mobile: true });
   await p.goto(B + '/', { waitUntil: 'networkidle0' });
-  await p.evaluate(() => document.querySelector('#writing .rows').scrollIntoView({ behavior: 'instant' })); await sleep(300);
-  ok('touch: every row shows its dek', await p.evaluate(() => [...document.querySelectorAll('#writing .rows .de')].every((d) => d.getBoundingClientRect().height > 20)));
-  const box = await (await p.$('#writing .rows li:nth-child(2) a')).boundingBox();
+  // the strip: it slides under a finger, the page doesn't, and a tap goes to that piece's story
+  const slid = await p.evaluate(() => { const u = document.querySelector('.strip ul'); u.scrollTo({ left: 300, behavior: 'instant' }); return { left: u.scrollLeft, more: u.scrollWidth > u.clientWidth, page: document.documentElement.scrollWidth <= innerWidth }; });
+  ok('touch: the strip slides sideways and the page stays put', slid.left > 200 && slid.more && slid.page, JSON.stringify(slid));
+  await p.goto(B + '/writing/', { waitUntil: 'networkidle0' });
+  ok('touch: every row shows its dek', await p.evaluate(() => [...document.querySelectorAll('.rows .de')].every((d) => d.getBoundingClientRect().height > 20)));
+  await p.evaluate(() => document.querySelector('.rows li:nth-child(2)').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
+  const box = await (await p.$('.rows li:nth-child(2) a')).boundingBox();
   await p.touchscreen.tap(box.x + 30, box.y + 20); await sleep(1000);
   ok('touch: one tap opens the piece', /\/writing\/[a-z-]+\/$/.test(p.url()), p.url());
   ok('touch: no hover card', !(await p.evaluate(() => document.querySelector('#card')?.classList.contains('on'))));

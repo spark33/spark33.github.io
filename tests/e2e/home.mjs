@@ -1,30 +1,40 @@
 import { B, OUT, LISTED, sleep, ok, mk, colLeft } from '../helpers.mjs';
 
-// The home: the hello, the real screen that opens at full size, the whiteboard (the one marker),
-// the writing rows and the short About, in both languages, desktop and phone
+// The home: the hello, the strip of five pictures, the five stories (each piece's own words and one of its figures) and the short
+// About, in both languages, desktop, tablet and phone. What the hello and the lead say isn't checked beyond who's speaking.
+const STORIES = ['palette', 'the-sheet', 'redesign-skill', 'data-model', 'sola'];
 export default async () => {
-  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) for (const L of ['', '/ko']) {
+  for (const [w, h, mobile] of [[1440, 900, false], [820, 1180, false], [390, 844, true]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h, mobile });
     await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(500);
     const r = await p.evaluate((colLeft) => { const cl = eval(colLeft); const q = (s) => document.querySelector(s), R = (s) => q(s).getBoundingClientRect(); const h1 = q('#claim'), lh = parseFloat(getComputedStyle(h1).lineHeight);
-      const marks = [...document.querySelectorAll('.mk[data-mark], [data-arrow-to]')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0; }).length;
-      const z = q('.page-head a.zoom'), im = z.querySelector('img');
+      const marks = [...document.querySelectorAll('.mk[data-mark], [data-arrow-to], [data-pen]')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0; }).length;
       return { text: h1.textContent, lines: Math.round(R('#claim').height / lh), fs: parseFloat(getComputedStyle(h1).fontSize), leadFs: parseFloat(getComputedStyle(q('.page-head .lead p')).fontSize), marks,
-        pic: { w: Math.round(im.getBoundingClientRect().width), col: Math.round((innerWidth > 767 ? cl(9) + (cl(9) - cl(5)) - 24 : innerWidth - cl(1)) - cl(1)), n: im.naturalWidth, alt: im.alt.length, href: z.getAttribute('href'), top: Math.round(im.getBoundingClientRect().top), name: z.textContent.trim() },
         title: document.title, desc: q('meta[name=description]').content, og: q('meta[property="og:title"]').content, ogd: q('meta[property="og:description"]').content,
-        leadL: Math.round(R('.page-head .lead').left - (innerWidth > 767 ? cl(4) : cl(1))), rows: document.querySelectorAll('#writing .rows > li').length, places: document.querySelectorAll('#about .cv > li').length,
-        wb: document.querySelectorAll('.wb').length, email: R('.snav .action').bottom < innerHeight }; }, colLeft.toString());
-    const tag = `${w} ${L || 'en'}`;
-    ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${mobile ? 34 : 64}), ${mobile ? '≤ 5' : '≤ 2'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 2) && Math.abs(r.fs - (mobile ? 33.93 : 63.94)) < .2, JSON.stringify(r));
+        leadL: Math.round(R('.page-head .lead').left - (innerWidth > 767 ? cl(4) : cl(1))), places: document.querySelectorAll('#about .cv > li').length, over: document.documentElement.scrollWidth - innerWidth,
+        email: R('.snav .action').bottom < innerHeight }; }, colLeft.toString());
+    const tag = `${w} ${L || 'en'}`, fs = { 1440: 63.94, 820: 42, 390: 33.93 }[w];
+    ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${fs}), ${mobile ? '≤ 5' : '≤ 3'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 3) && Math.abs(r.fs - fs) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
-    ok(`home ${tag}: Baze's real model picker, as wide as the page, in the first screen (a phone gets the part of it that's readable there), a named link to the full-size file`, r.pic.n === (mobile ? 786 : 2283) && r.pic.alt > 40 && r.pic.w === r.pic.col && r.pic.top < h && r.pic.href === '/work/baze/picker.webp' && r.pic.name.length > 5, JSON.stringify(r.pic));
-    ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트·프론트엔드 리드/.test(r.title) && /베이즈/.test(r.desc) && /박상현/.test(r.desc) : /Product & Frontend Lead/.test(r.title) && /^I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));
-    ok(`home ${tag}: no whiteboard, five writing rows, four places, Email in the first screen`, r.wb === 0 && r.rows === 5 && r.places === 4 && r.email, JSON.stringify(r));
-    const sa = await p.evaluate(async () => { const i = document.querySelector('.figrow img'); i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 30 && !(i.complete && i.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100)); return { src: i.getAttribute('src'), n: i.naturalWidth, h: Math.round(i.getBoundingClientRect().height) }; });
-    ok(`home ${tag}: the Super Agent screen loads when you reach it, in the page's language`, sa.n === 1056 && sa.h > 150 && sa.src.endsWith(L ? '-ko.webp' : '-en.webp'), JSON.stringify(sa));
-    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    if (!mobile) await p.setViewport({ width: w, height: h });
-    if (!mobile) await p.screenshot({ path: `${OUT}/shots/home-${L ? 'ko' : 'en'}-${w}-first.png` });
+    ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트·프론트엔드 리드/.test(r.title) && /베이즈/.test(r.desc) && /박상현/.test(r.desc) : /^Sean Park · /.test(r.title) && /I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));
+    ok(`home ${tag}: four places, Email in the first screen, nothing wider than the page`, r.places === 4 && r.email && r.over <= 0, JSON.stringify(r));
+    // the strip: five loaded pictures in the page's language, in the first screen, from the page's edge, one of them cut by the right edge
+    const st = await p.evaluate(async (colLeft) => { const cl = eval(colLeft), u = document.querySelector('.strip ul'), im = [...u.querySelectorAll('img')]; await Promise.all(im.map((i) => { i.loading = 'eager'; return i.decode().catch(() => 0); })); const b = im.map((i) => i.getBoundingClientRect());
+      return { to: [...u.querySelectorAll('a')].map((a) => a.getAttribute('href')), src: im.map((i) => i.getAttribute('src')), n: im.map((i) => i.naturalWidth), left: Math.round(b[0].left - cl(1)), top: Math.round(b[0].top), low: Math.round(b[0].top + b[0].height / 2), w: Math.round(b[0].width), cut: b.some((x) => x.left < innerWidth - 24 && x.right > innerWidth), words: [...u.querySelectorAll('span')].map((s) => s.textContent), titles: [...document.querySelectorAll('.story .tt')].map((s) => s.textContent) }; }, colLeft.toString());
+    ok(`home ${tag}: the strip has a picture per piece, in the page's language, starts on column 1 in the first screen, and shows that it goes on`, st.to.join() === STORIES.map((s) => '#story-' + s).join() && st.src.every((s, i) => s === `/strip/${STORIES[i]}-${L ? 'ko' : 'en'}.webp`) && st.n.every((x) => x === 1200) && Math.abs(st.left) <= 1 && st.low < h && st.w >= 260 && st.cut && st.words.join() === st.titles.join(), JSON.stringify(st));
+    // the stories: the piece's words, one figure each, the way in; pictures from column 1, drawings from column 4
+    const so = await p.evaluate(async (colLeft) => { const cl = eval(colLeft), out = []; for (const s of document.querySelectorAll('.story')) { s.scrollIntoView({ behavior: 'instant' }); const im = s.querySelector('.pbody img'); if (im) for (let k = 0; k < 40 && !(im.complete && im.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100));
+      const f = s.querySelector('.pbody figure').getBoundingClientRect(), a = s.querySelector('.links a'), t = s.querySelector('.told').getBoundingClientRect(), lead = !!s.querySelector('.lead');
+      out.push({ id: s.dataset.s, href: a.getAttribute('href'), says: a.textContent, dek: s.querySelector('.dek').textContent, p: s.querySelector('.dek + p').textContent, figs: s.querySelectorAll('.pbody figure').length, h: Math.round(f.height), pic: !im || im.naturalWidth > 0, cap: s.querySelector('figcaption').textContent.length, edge: Math.round(f.left - (lead || innerWidth < 768 ? cl(1) : cl(4))), text: Math.round(t.left - (innerWidth < 768 ? cl(1) : cl(4))), note: s.querySelectorAll('.mnote').length, foot: s.querySelectorAll('.told :is(.sn, .snref, .sntoggle, [data-pen])').length }); } return out; }, colLeft.toString());
+    ok(`home ${tag}: five stories in the strip's order, each with its words, a way into the piece and one figure`, so.map((x) => x.id).join() === STORIES.join() && so.every((x) => x.href === `${L}/writing/${x.id}/` && x.says.length > 20 && /\d/.test(x.says) && x.dek.length > 30 && x.p.length > 40 && x.figs === 1 && x.h > 120 && x.pic && x.cap > 10 && !x.foot), JSON.stringify(so));
+    ok(`home ${tag}: a story's words on column 4, its picture from column 1 or its drawing from column 4; one hand note on the page`, so.every((x) => Math.abs(x.edge) <= 1 && Math.abs(x.text) <= 1) && so.reduce((n, x) => n + x.note, 0) === 1, JSON.stringify(so.map((x) => [x.id, x.edge, x.text, x.note])));
+    // each story's words are the piece's own
+    for (const x of so) { const html = await (await fetch(B + x.href)).text(), flat = (t) => t.replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;|’/g, "'").replace(/&quot;|[“”]/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); ok(`home ${tag}: the ${x.id} story says what the piece says`, flat(html).includes(flat(x.dek)) && flat(html).includes(flat(x.p).slice(0, 60)), x.p.slice(0, 60)); }
+    // a picture in the strip goes to its story, and the keyboard goes on from there
+    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.focus('.strip li:nth-child(4) a'); await sleep(300);
+    const seen = await p.evaluate(() => { const b = document.activeElement.getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth + 1; });
+    await p.keyboard.press('Enter'); await sleep(900); const top = await p.evaluate(() => Math.round(document.querySelector('#story-data-model h3').getBoundingClientRect().top)); await p.keyboard.press('Tab'); await sleep(200);
+    ok(`home ${tag}: by keyboard, a picture slides into view, Enter goes to its story, and Tab goes on in that story`, seen && top >= 0 && top < 160 && await p.evaluate(() => !!document.activeElement.closest('#story-data-model')), `seen ${seen} top ${top}`);
     await p.close();
   }
   // h1 sizes: display (64) is the home's; every other page's h1 is title size (48), and so is the footer's email
@@ -37,7 +47,7 @@ export default async () => {
     await p.close(); }
   // the viewer: a click or Enter opens the picture at full size in a dialog with its caption; the page behind doesn't scroll;
   // Esc, Close and a click beside the picture close it, and focus goes back to the figure. Pointing at the picture moves nothing.
-  for (const [path, sel] of [['/', '.page-head a.zoom'], ['/ko/', '.page-head a.zoom'], ['/work/baze/', '.case a.zoom'], ['/writing/the-sheet/', '.prose a.zoom'], ['/ko/writing/the-sheet/', '.pbody > .lead a.zoom']]) {
+  for (const [path, sel] of [['/', '.story a.zoom'], ['/ko/', '.story a.zoom'], ['/work/baze/', '.case a.zoom'], ['/writing/the-sheet/', '.prose a.zoom'], ['/ko/writing/the-sheet/', '.pbody > .lead a.zoom']]) {
     const p = await mk(); const ko = path.startsWith('/ko/');
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(900);
