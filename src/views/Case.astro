@@ -1,11 +1,12 @@
 ---
 // The Baze case study (site v2, 2026-12-21, from prototypes/seanpark-site/work/baze.html): the name (its old one struck
 // out in pen above it), the blurb's first line as the lead, the product film under it, the glance card on column 9; the model picker across the page; then TL;DR, the bet,
-// the call and the result as blocks, heading on column 1 and words on column 4, with the real screens across the body.
+// the call, the two pages we rebuilt and the result as blocks, heading on column 1 and words on column 4, with the real screens across the body.
 // Copy Sean hasn't written yet (the call) shows as a To write slot with the note from src/data/site.ts.
 // Kept from the live site beyond the prototype: the Baze mock (the rename, performed) under the call, and the full result.
 import Base from '../layouts/Base.astro';
 import BazeMock from '../components/BazeMock.astro';
+import Sketches from '../components/Sketches.astro';
 import Zoom from '../components/Zoom.astro';
 import { playLink } from '../lib/figures';
 import { bazeSite, forLang, isPh } from '../data/site';
@@ -45,7 +46,7 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
       <figure class="fig headfig"><div class="figbox"><video class="film" src="/work/baze/film.mp4" poster="/work/baze/film.jpg" width="1280" height="720" muted playsinline preload="metadata" disablepictureinpicture aria-label={t.shot.film[1]} aria-hidden="true" tabindex="-1"></video><Fragment set:html={playLink('/work/baze/film.mp4', v.play + t.shot.film[1])} /></div><figcaption>{t.shot.film[0]}</figcaption></figure>
     </section>
 
-    {/* the product itself, as wide as the page: the home's model picker */}
+    {/* the product itself, as wide as the page: the model picker */}
     <section class="wrap screen">
       <figure class="fig expand">
         <Zoom src="/work/baze/picker.webp" width={2283} height={1323} alt={v.picker.alt} lang={lang} corner={40}
@@ -73,6 +74,18 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
           </div>
         </div>
       ))}
+      {/* Studio and the Store. The merge itself is told in the redesign piece, the colors in the rebranding piece */}
+      <div class="grid block essay-block" id="rebuilt">
+        <h2 class="t-h2 col-head">{t.rebuilt}</h2>
+        <div class="col-body">
+          <p class="measure">{BAZE.rebuilt[0]}</p>
+          <p class="measure">{BAZE.rebuilt[1]}</p>
+          <Sketches lang={lang} of="studio" />
+          <p class="measure">{BAZE.rebuilt[2]}</p>
+          <p class="measure">{BAZE.rebuilt[3]}</p>
+          <Sketches lang={lang} of="store" />
+        </div>
+      </div>
       <div class="grid block essay-block" id="result">
         <h2 class="t-h2 col-head">{t.result}</h2>
         <div class="col-body">
