@@ -22,7 +22,7 @@ Most of the board updates itself now, from GitHub and Slack. That also changed w
 
 Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
-<figure data-note="typed in by hand, every one" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8" data-bend="-.5" data-seed="121">
+<figure data-note="typed in by hand, every one" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8">
 <img src="/writing/the-sheet/old-sheet.jpg" data-en alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week’s key dates and a row for the release stage, such as ‘R21 Dev + QA; R22 Dev’ and ‘R22 deploy’. Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824" data-phone="0 0 515 683">
 <figcaption>The old sheet, September 2026: a block of rows per person, the weeks across the top, and each task’s cell stretched over the days it took. The top rows hold the week’s key dates and release stage. Every Jira key was typed in by hand. Names blurred.</figcaption>
 </figure>
@@ -31,7 +31,7 @@ What the sheet couldn't hold was state. Whether a task was in progress or on sta
 
 So I built one tool to do both jobs, laid out like the sheet.
 
-<figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4" data-bend="-.6" data-seed="122">
+<figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4">
 <img src="/writing/the-sheet/timeline.jpg" data-en alt="The tool’s timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person’s row below holds task cards that stretch across their days, each labeled with its release and ship date, like ‘R32 · out 12/15’" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
 <figcaption>The same layout in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names, avatars and six task titles blurred.</figcaption>
 </figure>

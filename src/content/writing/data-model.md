@@ -31,7 +31,7 @@ For every entity and relationship, I ask CRRUD: create, read list, read details,
 
 CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Rails routes have a similar pair, `index` and `show`.
 
-Put the five questions across the top of a grid and the entities and relationships down the side, and every cell is a possible use case. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
+Put the five questions across the top of a grid and the entities and relationships down the side, and every cell is <span data-pen="highlight-1">a possible use case</span>. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
 
 ## Spotify, modeled
 
@@ -92,7 +92,7 @@ Take *User likes Track*, Read details. Spotify knows when I first played a song,
 <dl>
 <div><dt>Create</dt><dd>The plus button</dd></div>
 <div><dt>Read list</dt><dd>Liked Songs</dd></div>
-<div class="ask-me"><dt>Read details</dt><dd><span class="t-pen"><span data-arrow-to="#song-edge" data-from="right" data-at="left" data-bend="-.8" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div class="ask-me"><dt>Read details</dt><dd><span class="t-pen"><span data-pen="arrow-1" data-to="#song-edge" data-from="right" data-at="left" data-at-phone="top" data-flip>?</span></span></dd></div>
 <div><dt>Update</dt><dd>·</dd></div>
 <div><dt>Delete</dt><dd>Unlike</dd></div>
 </dl>

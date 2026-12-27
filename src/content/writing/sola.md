@@ -27,7 +27,7 @@ On October 16 the mail routine went back to its own time, 7:43, and posted what 
 <figure class="mornings">
 <ol role="list">
 <li><p><b>Before October 13</b> Up to five messages</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>Sorts the mail</span></li><li><time>9:11</time><span>Money tasks</span></li><li><time>9:17</time><span>Tonight</span></li><li><time>9:23</time><span>Key dates</span></li><li><time>9:41</time><span>Overdue</span></li></ul></li>
-<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><s>Sorts the mail</s></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
+<li><p><b>From October 13</b> One message</p><ul role="list"><li class="gone"><em>off 3 days</em><time>8:47</time><span><i><del data-pen="strike-1" data-tone="blue">Sorts the mail</del></i></span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 <li><p><b>From October 16</b> One reminder, one mail report</p><ul role="list"><li class="does own"><time>7:43</time><span>Sorts the mail</span></li><li class="one"><time>9:17</time><span><i>Money tasks</i> <i>Tonight</i> <i>Key dates</i> <i>Overdue</i></span></li></ul></li>
 </ol>
 <figcaption>Everything that could message me in the morning, in October 2026. Gray reminds me, black does work. The 9:41 ran on Mondays and Thursdays.</figcaption>
@@ -35,7 +35,7 @@ On October 16 the mail routine went back to its own time, 7:43, and posted what 
 
 ## When sola gets something wrong
 
-I treat sola like a teammate who needs to be taught. When I correct it, it writes the correction down as a rule with the reason attached. Two of them, in my words at the time:
+I treat sola like <span data-pen="highlight-1">a teammate who needs to be taught</span>. When I correct it, it writes the correction down as a rule with the reason attached. Two of them, in my words at the time:
 
 - "make sure your responses to me are a lot shorter and easier to review. I really care what you did, why, and what you recommend I do with it." Now every report has three parts: did, why, you should.
 - "Why don't you be the judge of these types of things before you bring them to me?" Now it makes the call itself and brings me the reasoning.

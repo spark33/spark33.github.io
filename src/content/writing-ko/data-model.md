@@ -28,7 +28,7 @@ glance: [["방법", "CRRUD: CRUD에서 조회를 목록과 상세로 나눠, 엔
 
 CRRUD는 CRUD에서 조회(Read)를 둘로 나눈 것이다. 이렇게 나누는 건 내가 생각해 냈다.[^2] 목록을 볼 때는 “어떤 것들이 있지?”가 궁금하고, 상세 페이지를 볼 때는 “이건 어떤 거지?”가 궁금하다. 화면도 따로 있고 아예 다른 기능일 때도 많다. Rails 라우트에도 비슷하게 `index`와 `show`가 따로 있다.
 
-이 다섯 가지를 가로에, 엔티티와 관계를 세로에 놓고 표를 만들면 칸 하나하나가 유스케이스 후보가 된다. 대부분은 시시하거나 말이 안 된다. 이미 있는 기능도 있고, 아직 아무도 안 만든 기능도 몇 개 나온다.
+이 다섯 가지를 가로에, 엔티티와 관계를 세로에 놓고 표를 만들면 <span data-pen="highlight-1">칸 하나하나가 유스케이스 후보가 된다</span>. 대부분은 시시하거나 말이 안 된다. 이미 있는 기능도 있고, 아직 아무도 안 만든 기능도 몇 개 나온다.
 
 ## 스포티파이 모델 그려 보기
 
@@ -89,7 +89,7 @@ CRRUD는 CRUD에서 조회(Read)를 둘로 나눈 것이다. 이렇게 나누는
 <dl>
 <div><dt>생성</dt><dd>플러스 버튼</dd></div>
 <div><dt>목록 조회</dt><dd>좋아요 표시한 곡</dd></div>
-<div class="ask-me"><dt>상세 조회</dt><dd><span class="t-pen"><span data-arrow-to="#song-edge" data-from="right" data-at="left" data-bend="-.8" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div class="ask-me"><dt>상세 조회</dt><dd><span class="t-pen"><span data-pen="arrow-1" data-to="#song-edge" data-from="right" data-at="left" data-at-phone="top" data-flip>?</span></span></dd></div>
 <div><dt>수정</dt><dd>·</dd></div>
 <div><dt>삭제</dt><dd>좋아요 취소</dd></div>
 </dl>

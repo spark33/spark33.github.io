@@ -12,10 +12,10 @@ export default async () => {
   { const s = await mk({ intro: true });
     for (const path of ['/work/baze/', '/writing/the-sheet/']) {
       await s.goto(B + path, { waitUntil: 'networkidle0' }); await sleep(900);
-      const sel = '.mk[data-mark]:not([data-seq]), [data-arrow-to]:not([data-seq])';
-      const state = () => s.evaluate((q) => { return [...document.querySelectorAll(q)].map((h) => { const b = h.getBoundingClientRect(), m = h.matches('[data-arrow-to]') ? h.closest('.mk-layer').querySelector('svg.arrows > svg') : h.querySelector(':scope > svg.mark'); return { on: b.top >= 0 && b.bottom <= innerHeight * .9, below: b.top > innerHeight, cls: m?.getAttribute('class') || '' }; }); }, sel);
+      const sel = '.mk[data-mark]:not([data-seq]), [data-arrow-to]:not([data-seq]), [data-pen]';
+      const state = () => s.evaluate((q) => { return [...document.querySelectorAll(q)].map((h) => { const b = h.getBoundingClientRect(); if (h.dataset.pen) return { on: b.top >= 0 && b.bottom <= innerHeight * .9, below: b.top > innerHeight, cls: [...h.querySelectorAll('svg.pen path')].some((x) => x.getAttribute('d')?.length > 20) ? 'draw' : 'pending' }; const m = h.matches('[data-arrow-to]') ? h.closest('.mk-layer').querySelector('svg.arrows > svg') : h.querySelector(':scope > svg.mark'); return { on: b.top >= 0 && b.bottom <= innerHeight * .9, below: b.top > innerHeight, cls: m?.getAttribute('class') || '' }; }); }, sel);
       const a = await state();
-      await s.evaluate(async (q) => { for (const h of document.querySelectorAll(q)) { h.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 700)); } }, sel);
+      await s.evaluate(async (q) => { for (const h of document.querySelectorAll(q)) { h.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 900)); } }, sel);
       const z = await state();
       ok(`first visit ${path}: marks below the fold wait, and each draws once it is on screen`, a.length === 2 && a.some((x) => x.below) && a.filter((x) => x.below).every((x) => /pending/.test(x.cls)) && a.filter((x) => x.on).every((x) => /draw/.test(x.cls)) && z.every((x) => /\bdraw\b/.test(x.cls) && !/pending/.test(x.cls)), JSON.stringify({ a, z }));
     }

@@ -32,9 +32,9 @@ export default async () => {
     const pages = words(await p.pdf({ format: 'letter', printBackground: false })), hit = pages.flatMap((x) => clash(x.words)), thin = pages.slice(1, -1).filter((x) => x.words.length < 4).length;
     ok(`print from a phone ${path}: no words on top of each other, no page left empty`, !hit.length && !thin, JSON.stringify({ pages: pages.length, hit: hit.slice(0, 5), thin })); await p.close(); }
   const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
-  const had = await p.evaluate(() => ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.arrows', 'svg.mark.pending'].filter((s) => !document.querySelector(s))); await p.emulateMediaType('print');
+  const had = await p.evaluate(() => ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.pen'].filter((s) => !document.querySelector(s))); await p.emulateMediaType('print');
   const m = await p.evaluate(() => { const see = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).length, foot = getComputedStyle(document.querySelector('.site-foot .mail')).color;
-    return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.arrows'].filter(see), foot, undrawn: [...document.querySelectorAll('svg.mark.pending path')].filter((x) => getComputedStyle(x).strokeDashoffset !== '0px').length, notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
-  ok('print: only screen parts are gone, the email is ink, every mark is drawn, every margin note is there', !had.length && !m.gone.length && m.foot === 'rgb(17, 17, 17)' && !m.undrawn && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
+    return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.pen'].filter(see), foot, undrawn: [...document.querySelectorAll('.hlist del')].filter((x) => !/line-through/.test(getComputedStyle(x).textDecorationLine)).length + +(getComputedStyle(document.querySelector('.hlist .chose [data-pen]')).outlineStyle !== 'solid'), notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
+  ok('print: only screen parts are gone, the email is ink, the marks have their plain version, every margin note is there', !had.length && !m.gone.length && m.foot === 'rgb(17, 17, 17)' && !m.undrawn && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
   await p.close();
 };

@@ -17,7 +17,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["에이전트가 리�
 
 계획은 구글 시트 한 장에 있었다. 누가 언제 무엇을 하는지 한눈에 보였다.
 
-<figure data-note="전부 손으로 적어 넣었다" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8" data-bend="-.5" data-seed="121">
+<figure data-note="전부 손으로 적어 넣었다" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8">
 <img src="/writing/the-sheet/old-sheet.jpg" alt="예전 계획 시트의 2026년 9월 탭. 위쪽에 9/1부터 9/18까지 주가 이어지고, 그 아래 주요 날짜 줄과 ‘R21 Dev + QA; R22 Dev’, ‘R22 배포’ 같은 릴리스 단계 줄이 있다. 그 밑으로 사람마다 색이 다른 몇 줄이 있고, 작업은 합친 칸 하나씩이며 제목 아래에 FTC-2055 같은 Jira 키가 적혀 있다" loading="lazy" width="1310" height="824" data-phone="0 0 515 683">
 <figcaption>예전 시트, 2026년 9월. 사람마다 몇 줄씩 쓰고 위에는 주를 늘어놓았다. 작업 칸은 걸린 날짜만큼 합쳤다. 맨 위 줄에는 그 주의 주요 날짜와 릴리스 단계를 적었고, Jira 키는 전부 손으로 적어 넣었다. 이름은 가렸다.</figcaption>
 </figure>
@@ -26,7 +26,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["에이전트가 리�
 
 그래서 시트 모양을 그대로 살려, 둘로 나눠 하던 일을 한곳에서 하는 도구를 만들었다.
 
-<figure data-note="릴리스는 따로 한 줄" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4" data-bend="-.6" data-seed="122">
+<figure data-note="릴리스는 따로 한 줄" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4">
 <img src="/writing/the-sheet/timeline.jpg" alt="11월 23일부터 3주를 보여 주는 도구의 타임라인. 위쪽에 날짜가 이어지고, 릴리스 줄에 R30 QA, R31 QA, 12월 7일 R31 출시가 표시돼 있다. 그 아래 한 사람의 줄에 작업 카드가 걸린 날짜만큼 늘어서 있고, 카드마다 ‘R32 · 12/15 출시’처럼 릴리스와 출시일이 붙어 있다" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
 <figcaption>시트 모양 그대로 만든 도구 화면, 2026년 11월 말. 사람마다 한 줄이고 위에는 여전히 주가 이어진다. 릴리스는 따로 한 줄을 차지하고, 작업은 걸린 날짜만큼 카드로 이어진다. 이름과 프로필 사진, 작업 제목 여섯 개는 가렸다.</figcaption>
 </figure>

@@ -23,7 +23,7 @@ sola는 매일 아침 9시 17분에 메시지를 딱 하나 보낸다. 채울 �
 <figure class="mornings">
 <ol role="list">
 <li><p><b>10월 13일 전</b> 많으면 다섯 번</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>메일 정리</span></li><li><time>9:11</time><span>돈 관련 할 일</span></li><li><time>9:17</time><span>오늘 저녁</span></li><li><time>9:23</time><span>기념일</span></li><li><time>9:41</time><span>밀린 일</span></li></ul></li>
-<li><p><b>10월 13일부터</b> 한 번</p><ul role="list"><li class="gone"><em>사흘 동안 멈춤</em><time>8:47</time><span><s>메일 정리</s></span></li><li class="one"><time>9:17</time><span><i>돈 관련 할 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
+<li><p><b>10월 13일부터</b> 한 번</p><ul role="list"><li class="gone"><em>사흘 동안 멈춤</em><time>8:47</time><span><i><del data-pen="strike-1" data-tone="blue">메일 정리</del></i></span></li><li class="one"><time>9:17</time><span><i>돈 관련 할 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
 <li><p><b>10월 16일부터</b> 잔소리 한 번, 메일 정리 보고 한 번</p><ul role="list"><li class="does own"><time>7:43</time><span>메일 정리</span></li><li class="one"><time>9:17</time><span><i>돈 관련 할 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
 </ol>
 <figcaption>2026년 10월, 아침에 내게 말을 걸 수 있던 것 전부. 회색은 잔소리, 검은색은 실제로 하는 일이다. 9시 41분은 월요일과 목요일에만 돌았다.</figcaption>
@@ -31,7 +31,7 @@ sola는 매일 아침 9시 17분에 메시지를 딱 하나 보낸다. 채울 �
 
 ## sola가 틀렸을 때
 
-나는 sola를 가르쳐 가며 같이 일하는 팀원처럼 대한다. 틀린 걸 짚어 주면 sola가 이유와 함께 규칙으로 적어 둔다. 두 개만 옮겨 보면 이렇다. 따옴표 안은 그때 내가 영어로 한 말을 옮긴 것이다.
+나는 sola를 <span data-pen="highlight-1">가르쳐 가며 같이 일하는 팀원</span>처럼 대한다. 틀린 걸 짚어 주면 sola가 이유와 함께 규칙으로 적어 둔다. 두 개만 옮겨 보면 이렇다. 따옴표 안은 그때 내가 영어로 한 말을 옮긴 것이다.
 
 - “답을 훨씬 짧고 검토하기 쉽게 해 줘. 내가 궁금한 건 뭘 했는지, 왜 했는지, 나보고 뭘 하라는 건지야.” 그 뒤로 모든 보고는 한 일, 이유, 내가 할 일 세 부분으로 나뉜다.
 - “이런 건 나한테 가져오기 전에 네가 판단하면 안 돼?” 그 뒤로는 스스로 판단하고 이유를 붙여서 가져온다.

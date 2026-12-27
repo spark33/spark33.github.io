@@ -24,7 +24,10 @@ assembled from those two files; never edit a token there by hand, change the des
    says. Never decoration, never a note about the site itself. Each mark edits, stresses or points, and there's no count per screen (2026-12-27). Notes are
    2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
    at, or above the picture on phones and on a piece's lead picture. Marks draw once, the first time they're on screen; `?still=1` and reduced
-   motion show them drawn.
+   motion show them drawn. **In a piece** they're the kit's (`data-pen`, `src/annotate/`), and few: two or three marked spots from top to bottom. At most one yellow
+   highlight, on the sentence to remember, and none where a heading, italics or a caption already does that. A picture gets a mark only when one spot in it is the point.
+   Options that lost are set in type and struck, and the one that won gets the pink circle. A word that was dropped is a `<del>`. On paper and without script a mark is its
+   plain version: a yellow background, a line through, a ring; arrows are for screens.
 5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
    other language is the same page under /ko/ (or without it), and switching keeps your place. Beside the footer's address a quiet Copy button copies it, for anyone whose mail isn't set up
    on that machine; when the browser won't copy, it selects the address and says that (2026-12-27). A jump down a page is a jump: nothing scrolls by itself.
@@ -158,7 +161,7 @@ Its own bar keeps the groups, the part you're in and a step either way on screen
 
 - **It never keeps a copy.** Components are cut out of the real pages while the site builds, sizes and colors are read from the stylesheets, and the annotations come from `src/annotate/variants.ts`. Change the site and the library has changed.
 - **A new component gets a line in `src/library/parts.ts`**: where it is on a page, and when to use it. The `library` tests fail when a component or a class name isn't shown.
-- The new annotations are only there for now. The pages still use the marks in `src/scripts/hand.ts`.
+- **The pieces in Writing use the annotations**: put `data-pen` on words the text already has, or `data-note` on a figure, and the piece brings the kit's script and styles by itself. The home and the case study still use the marks in `src/scripts/hand.ts`.
 
 ## Tried and cut
 
