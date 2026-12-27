@@ -4,9 +4,9 @@ import { onLeave } from './site';
 
 interface Stop { id: string; name: string; group: string; at: HTMLElement; el: HTMLElement } // at: where it starts (the first of a group: the group's heading)
 
-// your own scrolling, which always wins over a hold: the wheel, a finger, the keys that scroll
-const HOW = ['wheel', 'touchmove', 'keydown'], KEYS = [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
-const scrolls = (e: Event) => e.type !== 'keydown' || KEYS.includes((e as KeyboardEvent).key);
+// your own scrolling, which always wins over a hold: the wheel, a finger, the scrollbar, the keys that scroll
+const HOW = ['wheel', 'touchmove', 'pointerdown', 'keydown'], KEYS = [' ', 'Tab', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'];
+const scrolls = (e: Event) => (e.type === 'keydown' ? KEYS.includes((e as KeyboardEvent).key) : e.type !== 'pointerdown' || (e as PointerEvent).clientX >= document.documentElement.clientWidth);
 
 // before the bar is ready: did you scroll already, and did you come back here (a reload, Back or Forward)?
 let own = false, again = document.readyState !== 'complete' && /reload|back/.test((performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type || '');
@@ -51,9 +51,8 @@ export function libraryNav(lib: HTMLElement) {
   };
 
   const settle = () => { if (held && Math.abs(y(held.el) - held.y) > 1) scrollBy({ top: y(held.el) - held.y, behavior: 'instant' }); };
-  const hold = (el: HTMLElement, at = pad()) => { held = { el, y: at, till: performance.now() + 400 }; requestAnimationFrame(() => { settle(); show(); }); };
-  // (a browser that also holds its place can move once more right after, so that scroll isn't taken for yours)
-  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; if (held) held.till = Math.max(held.till, performance.now() + 100); settle(); show(); cut(); }); size.observe(lib);
+  const hold = (el: HTMLElement, at = pad(), ms = 400) => { held = { el, y: at, till: performance.now() + ms }; requestAnimationFrame(() => { settle(); show(); }); };
+  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); show(); cut(); }); size.observe(lib);
   addEventListener('scroll', () => {
     if (held && Math.abs(y(held.el) - held.y) > 1) { if (performance.now() < held.till) settle(); else if (document.documentElement.scrollHeight === tall) held = null; }
     show();
@@ -70,7 +69,7 @@ export function libraryNav(lib: HTMLElement) {
   let left: Record<string, { id: string; y: number }> = {}; try { left = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch { /* no storage: the part in the address */ }
   const leave = () => { left[here] = held ? { id: held.el.id, y: held.y } : { id: stops[cur].at.id, y: y(stops[cur].at) }; };
   const keep = () => { leave(); try { sessionStorage.setItem(KEY, JSON.stringify(left)); } catch { /* the same */ } };
-  const goBack = () => { const was = left[here], el = get(was?.id || decodeURIComponent(here.slice(1))); if (el && lib.contains(el)) hold(el, was?.y); };
+  const goBack = (ms?: number) => { const was = left[here], el = get(was?.id || decodeURIComponent(here.slice(1))); if (el && lib.contains(el)) hold(el, was?.y, ms); };
   addEventListener('pagehide', keep, { signal });
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]'), el = a && get(hash(a));
@@ -94,7 +93,8 @@ export function libraryNav(lib: HTMLElement) {
   }, { signal });
   all.addEventListener('toggle', () => { all.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); }, { signal });
 
-  // arriving: the part in the address, or the place you left. Held until you scroll, as the frames above it are still to load
-  show(); if (!again) delete left[here]; if (!own) goBack();
+  // arriving: the part in the address, or the place you left. Held until you scroll, as the frames above it are still to load.
+  // (Safari goes to the part in the address once more, a second or so after a reload)
+  show(); if (!again) delete left[here]; if (!own) goBack(3000);
   onLeave(() => { keep(); stopped.abort(); size.disconnect(); });
 }
