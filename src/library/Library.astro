@@ -8,16 +8,19 @@ import Basics from './Basics.astro';
 import Stage from './Stage.astro';
 import Frame from './Frame.astro';
 import Pens from './Pens.astro';
+import Bar from './Bar.astro';
+import Contents from './Contents.astro';
 import '../styles/library.css';
 import { parts, TRIED, UNSEEN } from './parts';
+import { contents, groupId, triedId, GONE } from './contents';
 import { cut, usedOn } from './cut';
 import { pages } from './pages';
 import { loc, LANGS, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const list = await pages(lang), groups = parts(lang), base = loc('/library/', lang);
-const TOP = [['basics', 'Basics'], ['components', 'Components'], ['pens', 'Annotations'], ['used', 'Where it’s used']] as const;
-const all = groups.flatMap(([, p]) => p), ids = new Set<string>([...TOP.map(([id]) => id), ...all.flatMap((p) => [p.id, `used-${p.id}`]), 'main', 'contact']);
+const toc = contents(lang);
+const all = groups.flatMap(([, p]) => p), ids = new Set<string>([...toc.flatMap((g) => [g.id, ...g.parts.map((p) => p.id)]), ...all.map((p) => `used-${p.id}`), 'components', 'contents', 'lib-all', 'main', 'contact']);
 const on = Object.fromEntries(all.map((p) => [p.id, usedOn(list, p.used ? [p.used] : p.samples.map((s) => s.sel))]));
 const shown = new Set([...all.flatMap((p) => p.src ?? []), ...TRIED.map((x) => x.src), ...Object.keys(UNSEEN)]);
 const missing = Object.keys(import.meta.glob('../components/*.astro', { query: '?raw' })).map((f) => f.replace(/^.*\/|\.astro$/g, '')).filter((f) => !shown.has(f));
@@ -36,22 +39,16 @@ const links = (at: typeof list): { name: string; path?: string }[] => {
       <h1 class="t-title">Library</h1>
       <div class="lead"><p>Every part of the site, taken from the pages themselves.</p></div>
       <p class="links lib-lang">{LANGS.map((l) => <a class="link" href={loc('/library/', l)} aria-current={l === lang ? 'page' : undefined} data-astro-reload>{l === 'en' ? 'English samples' : 'Korean samples'}</a>)}</p>
-      <nav class="lib-index" aria-label="In the library">
-        <p><a class="link t-strong" href="#basics">Basics</a></p>
-        <p class="lib-links"><a class="link" href="#colors">Colors</a><a class="link" href="#type">Type</a><a class="link" href="#spacing">Spacing</a><a class="link" href="#grid">Grid</a><a class="link" href="#corners">Corners</a><a class="link" href="#motion">Motion</a></p>
-        {groups.map(([name, ps]) => <><p>{name}</p><p class="lib-links">{ps.map((p) => <a class="link" href={`#${p.id}`}>{p.name}</a>)}{ps.some((p) => p.id === 'not-found') && <><a class="link" href="#holding">Holding page</a><a class="link" href="#resume">Resume</a></>}</p></>)}
-        <p><a class="link t-strong" href="#pens">Annotations</a></p>
-        <p class="lib-links"><Pens index lang={lang} /></p>
-        <p><a class="link t-strong" href="#used">Where it’s used</a></p><p></p>
-      </nav>
+      <nav class="lib-index" id="contents" aria-label="In the library"><Contents list={toc} /></nav>
     </header>
+    <Bar list={toc} />
 
     <Basics lang={lang} />
 
     <section id="components" aria-labelledby="h-components">
       <div class="wrap lib-top" lang="en"><h2 class="t-title" id="h-components">Components</h2></div>
       {groups.map(([name, ps]) => <>
-        <div class="wrap lib-group" lang="en"><h3 class="t-h2">{name}</h3></div>
+        <div class="wrap lib-group" id={groupId(name)} lang="en"><h3 class="t-h2">{name}</h3></div>
         {ps.map((p) => {
           const has = p.samples.filter((s) => cut(list, s, new Set(), p.id)), big = has.filter((s) => !s.small), row = has.filter((s) => s.small);
           return <section class="lib-part" id={p.id} data-part data-src={p.src?.join(' ')} aria-labelledby={`h-${p.id}`}>
@@ -90,9 +87,9 @@ const links = (at: typeof list): { name: string; path?: string }[] => {
         <div class="wrap lib-wide"><Frame src="/resume/" title="The resume" h={900} fixed /></div>
         <div class="wrap grid lib-phone"><p class="col-head t-small t-muted" lang="en">On a phone</p><div class="col-body"><Frame src="/resume/" title="The resume on a phone" h={700} phone fixed /></div></div>
       </section>
-      <div class="wrap lib-group" lang="en"><h3 class="t-h2">Not on the site now</h3></div>
+      <div class="wrap lib-group" id={groupId(GONE)} lang="en"><h3 class="t-h2">{GONE}</h3></div>
       {TRIED.map((x) => (
-        <section class="lib-part" id={`tried-${x.src.toLowerCase()}`} data-part data-src={x.src} aria-labelledby={`h-${x.src}`}>
+        <section class="lib-part" id={triedId(x.src)} data-part data-src={x.src} aria-labelledby={`h-${x.src}`}>
           <div class="wrap grid lib-cap" lang="en"><h4 class="col-head t-strong" id={`h-${x.src}`}>{x.name}</h4><p class="col-body measure">{x.use}</p></div>
           <div class="wrap"><Frame src={`${base}tried/${x.src.toLowerCase()}/`} title={x.name} h={x.h} /></div>
         </section>

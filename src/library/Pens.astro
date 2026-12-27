@@ -1,14 +1,13 @@
 ---
 // The library's annotations: every drawing in src/annotate/variants.ts, then marked-up parts of the site, then the marks the pages use today.
-// `index`: only the links to them.
 import '../annotate/annotate.css';
 import Stage from './Stage.astro';
 import { GROUPS } from '../annotate/variants';
 import { pages } from './pages';
 import { UI, type Lang } from '../i18n';
-interface Props { lang: Lang; ids?: Set<string>; index?: boolean }
-const { lang, ids = new Set<string>(), index = false } = Astro.props;
-const v = UI[lang].v2, list = index ? [] : await pages(lang);
+interface Props { lang: Lang; ids: Set<string> }
+const { lang, ids } = Astro.props;
+const v = UI[lang].v2, list = await pages(lang);
 /** A drawing by its id. If the list doesn't have it any more: the first of its kind, or nothing. */
 const known = GROUPS.flatMap((g) => g.variants.map((x) => x.id));
 const pen = (...ids: string[]) => ids.map((id) => (known.includes(id) ? id : known.find((k) => k.replace(/-\d+$/, '') === id.replace(/-\d+$/, '')))).filter(Boolean).join(' ') || undefined;
@@ -30,7 +29,6 @@ const old = [{ sel: 'h1 .rename', name: 'Strike' }, { sel: '.wb .answer', name: 
 const marks = (sel: string) => list.filter((p) => p.root.querySelector(sel));
 const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[data-mark=circle]', 'Arrow and note': '[data-arrow-to]' };
 ---
-{index ? <>{GROUPS.map((g) => <a class="link" href={`#pen-${g.id}`}>{g.name}</a>)}<a class="link" href="#pen-together">Together</a><a class="link" href="#pen-today">On the site today</a></> :
 <section id="pens" class="lib-pens" aria-labelledby="h-pens" lang="en">
   <div class="wrap grid lib-top"><h2 class="t-title col-all" id="h-pens">Annotations</h2><p class="col-body measure">Not on the site yet. Say one by its name, like “{last}”.</p></div>
   {GROUPS.map((g) => (
@@ -68,4 +66,4 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', Circle: '[da
     <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id="h-pen-today">On the site today</h3><div class="col-body"><p class="measure">In use today, to be replaced by the ones above.</p></div></div>
     {old.map((o) => <><p class="wrap t-small lib-state" data-old><span class="t-muted">{o.name}, on</span> {marks(OLD[o.name]).map((p) => <a class="link" href={p.path}>{p.name}</a>)}</p><Stage lang={lang} sample={{ sel: o.sel }} ids={ids} part="pen-today" /></>)}
   </section>
-</section>}
+</section>
