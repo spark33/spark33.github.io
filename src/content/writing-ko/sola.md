@@ -25,7 +25,7 @@ sola는 매일 아침 9시 17분에 메시지를 딱 하나 보낸다. 채울 �
 <figure class="mornings">
 <ol role="list">
 <li><p><b>10월 13일 전</b> 많으면 다섯 번</p><ul role="list" class="was"><li class="does"><time>8:47</time><span>메일 정리</span></li><li><time>9:11</time><span>돈 관련 할 일</span></li><li><time>9:17</time><span>오늘 저녁</span></li><li><time>9:23</time><span>기념일</span></li><li><time>9:41</time><span>밀린 일</span></li></ul></li>
-<li><p><b>10월 13일부터</b> 한 번</p><ul role="list"><li class="gone"><em>사흘 동안 멈춤</em><time>8:47</time><span><s>메일 정리</s></span></li><li class="one"><time>9:17</time><span><i>돈 관련 할 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
+<li><p><b>10월 13일부터</b> 한 번</p><ul role="list"><li class="gone"><em>사흘 동안 멈춤</em><time>8:47</time><span><i><del data-pen="strike-1" data-tone="blue">메일 정리</del></i></span></li><li class="one"><time>9:17</time><span><i>돈 관련 할 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
 <li><p><b>10월 16일부터</b> 잔소리 한 번, 영수증 한 장</p><ul role="list"><li class="does own"><time>7:43</time><span>메일 정리</span></li><li class="one"><time>9:17</time><span><i>돈 관련 할 일</i> <i>오늘 저녁</i> <i>기념일</i> <i>밀린 일</i></span></li></ul></li>
 </ol>
 <figcaption>2026년 10월, 아침에 내게 말을 걸 수 있던 것 전부. 회색은 잔소리, 검은색은 실제로 하는 일이다. 9시 41분은 월요일과 목요일에만 돌았다.</figcaption>
@@ -48,7 +48,7 @@ sola에게 프롬프트를 짠다는 느낌은 별로 없다. 팀원에게 피�
 
 [Screenshot: The Slack exchange from November 16: the three wrong claims about your mail, and your reply, "You keep getting things wrong. Why??"]
 
-규칙을 하나 더 늘려 봐야 소용없었다. sola는 이미 규칙을 다 읽었으니까. 짐작할 틈을 준 건 도구였다. 메일 검색 결과에 보낸 메일인지, 초안인지, 받은 메일인지가 안 나왔다. 그래서 코드를 고쳤다.
+규칙을 하나 더 늘려 봐야 소용없었다. sola는 이미 규칙을 다 읽었으니까. <span data-pen="highlight-1">짐작할 틈을 준 건 도구였다</span>. 메일 검색 결과에 보낸 메일인지, 초안인지, 받은 메일인지가 안 나왔다. 그래서 코드를 고쳤다.
 
 <figure class="hits">
 <div class="mail"><p class="what">아직 안 보낸 초안</p><div><p><b>고치기 전</b> sola는 보냈다고 했다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">지움</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">지움</span></span></dd></div></dl></div><div><p><b>고친 뒤</b> 도구가 안 보냈다고 알려 준다.</p><dl><div><dt>from</dt><dd>me</dd></div><div><dt>subject</dt><dd><span class="bar"><span class="sr-only">지움</span></span></dd></div><div><dt>date</dt><dd><span class="bar"><span class="sr-only">지움</span></span></dd></div><div class="new"><dt>state</dt><dd>draft</dd></div><div class="new"><dt>note</dt><dd>unsent draft: never went out</dd></div></dl></div></div>

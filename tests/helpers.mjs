@@ -101,7 +101,8 @@ export const penLines = () => {
   const all = [...document.querySelectorAll('[data-pen][data-to]')].map((h) => ({ h, to: document.querySelector(h.dataset.to) })).filter((x) => seen(x.h) && seen(x.to)).map(({ h, to }) => {
     const em = parseFloat(getComputedStyle(h).fontSize), pts = [...h.querySelectorAll(':scope > svg.pen path')].flatMap((p) => { const m = p.getScreenCTM(); return [...(p.getAttribute('d') || '').matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [x * m.a + y * m.c + m.e, x * m.b + y * m.d + m.f]); });
     const far = (e) => { const r = e.getBoundingClientRect(); return pts.length ? +(Math.min(...pts.map(([x, y]) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)))) / em).toFixed(2) : null; };
-    return { pen: h.dataset.pen, to: h.dataset.to, from: far(h), at: far(to) };
+    const frame = ((innerWidth < 768 && h.dataset.atPhone) || h.dataset.at) === 'frame' && to.parentElement.querySelector('img, video').getBoundingClientRect(), t = to.getBoundingClientRect(); // it stops on the picture's top edge, over its spot
+    return { pen: h.dataset.pen, to: h.dataset.to, from: far(h), at: far(frame ? { getBoundingClientRect: () => new DOMRect(t.left, frame.top, t.width, 0) } : to) };
   });
   return { n: all.length, drawn: all.filter((x) => x.from !== null).length, off: all.filter((x) => x.from !== null && (x.from > .75 || x.at > .75)).map((x) => `${x.pen} ${x.to} ${x.from} ${x.at}`) };
 };
