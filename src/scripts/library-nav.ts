@@ -52,7 +52,8 @@ export function libraryNav(lib: HTMLElement) {
 
   const settle = () => { if (held && Math.abs(y(held.el) - held.y) > 1) scrollBy({ top: y(held.el) - held.y, behavior: 'instant' }); };
   const hold = (el: HTMLElement, at = pad(), ms = 400) => { held = { el, y: at, till: performance.now() + ms }; requestAnimationFrame(() => { settle(); show(); }); };
-  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); show(); cut(); }); size.observe(lib);
+  // (and once more a moment later: Safari can report the new height before it has moved everything)
+  const size = new ResizeObserver(() => { tall = document.documentElement.scrollHeight; settle(); setTimeout(settle, 150); show(); cut(); }); size.observe(lib);
   addEventListener('scroll', () => {
     if (held && Math.abs(y(held.el) - held.y) > 1) { if (performance.now() < held.till) settle(); else if (document.documentElement.scrollHeight === tall) held = null; }
     show();
