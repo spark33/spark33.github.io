@@ -20,6 +20,7 @@
 html:has(.lib-bar){ --lib-bar:56px; scroll-padding-top:calc(var(--lib-bar) + var(--s5) - 1px); }
 .lib-bar{ position:sticky; top:-1px; z-index:5; margin-top:var(--gap-block); border-block:1px solid var(--line); background:var(--ground); font-size:var(--fs-small); line-height:var(--lh-small); }
 .lib-bar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:var(--s4); height:calc(var(--lib-bar) - 2px); }
+.lib-bar :is(a, button){ scroll-margin-top:calc(-1 * (var(--lib-bar) + var(--s5))); }   /* it's always in view: focus in it doesn't scroll the page clear of itself */
 .lib-groups{ min-width:0; }
 .lib-groups ul{ position:relative; display:flex; gap:var(--s4); overflow-x:auto; scrollbar-width:none; }
 .lib-groups [data-cut]{ mask-image:linear-gradient(to right, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent); }

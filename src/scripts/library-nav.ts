@@ -49,6 +49,8 @@ export function libraryNav(lib: HTMLElement) {
     show();
   }, { passive: true, signal });
 
+  for (const how of ['wheel', 'touchmove']) addEventListener(how, () => { held = null; }, { passive: true, signal }); // your own scrolling wins at once
+
   // Back and Forward: to the same part at the same height, however much the page has grown since
   const path = location.pathname, left = new Map<string, { el: HTMLElement; y: number }>(); let going = false;
   document.addEventListener('click', (e) => {

@@ -154,7 +154,7 @@ async function nav() {
       const g = []; for (const href of list.groups) { await r.evaluate((x) => document.querySelector(`.lib-groups a[href="${x}"]`).click(), href); await frame(r); const x = await r.evaluate(at); if (`#${x.group}` !== href || Math.abs(x.gap - 24) > 2) g.push(JSON.stringify(x)); }
       ok(`${t}: a group's link goes to its heading and marks the group`, list.groups.length > 9 && !g.length, g.slice(0, 3).join(' '));
     }
-    await r.evaluate(() => { location.hash = ''; scrollTo(0, 0); }); await sleep(300);
+    await sleep(600); await r.evaluate(() => { location.hash = ''; scrollTo(0, 0); }); await sleep(300);
     await r.evaluate(() => document.querySelector('[data-step="1"]').click()); await sleep(200);
     await r.click('.lib-step button'); await sleep(200);
     const open = await r.evaluate(() => { const a = document.querySelector('.lib-all'), b = a.getBoundingClientRect(), bar = document.querySelector('.lib-bar').getBoundingClientRect(); return { open: a.matches(':popover-open'), under: Math.abs(b.top - bar.bottom) <= 1, fits: b.bottom <= innerHeight + 1 && b.left >= 0 && b.right <= innerWidth + 1, over: a.scrollWidth - a.clientWidth, small: [...a.querySelectorAll('a')].filter((x) => x.getBoundingClientRect().height < 24).length }; });
@@ -189,7 +189,9 @@ async function nav() {
   const r = await mk();
   await r.goto(`${B}/library/#lanes`, { waitUntil: 'load' }); await sleep(2500);
   const deep = await r.evaluate(at); ok('library nav: an address with a part in it opens at that part', deep.cur === 'lanes' && Math.abs(deep.gap - 24) <= 2, JSON.stringify(deep));
-  await r.focus('[data-step="1"]'); await r.keyboard.press('Enter'); await sleep(150); await r.keyboard.press('Enter'); await sleep(150);
+  const y0 = await r.evaluate(() => scrollY); await r.focus('.lib-groups a'); await r.focus('[data-step="1"]'); await sleep(150);
+  ok('library nav: focus in the bar leaves the page where it is', await r.evaluate(() => scrollY) === y0);
+  await r.keyboard.press('Enter'); await sleep(150); await r.keyboard.press('Enter'); await sleep(150);
   const keys = await r.evaluate(() => ({ cur: document.querySelector('.lib-now').textContent, on: document.activeElement.matches('[data-step="1"]'), says: document.activeElement.textContent.trim() }));
   ok('library nav: Enter twice on Next goes two parts on, and Next says where it goes', keys.cur === 'Double diamond' && keys.on && keys.says === 'Next: Screen heights', JSON.stringify(keys));
   await r.goto(`${B}/about/`, { waitUntil: 'load' }); await r.evaluate(() => { window.same = 1; });
