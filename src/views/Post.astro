@@ -19,6 +19,7 @@ import { postLd, postOg, isPublished } from '../lib/seo';
 import { EMAIL } from '../data/site';
 import { plain, readMins, type Piece } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
+import hand from '../annotate/annotate.css?inline';
 
 interface Props { lang: Lang; post: Piece }
 const { lang, post } = Astro.props;
@@ -27,12 +28,14 @@ const { Content } = await render(post.entry);
 const d = post.data, body = plain(post.entry.body);
 const words = body.split(/\s+/).filter(Boolean).length, mins = readMins(post, lang);
 const SPEC = { sparkle: SparkleDoors, agent: AgentDay, system: SiteSystem } as const;
+const marked = /\sdata-(pen|note)=/.test(post.entry.body ?? ''); // a piece with marks on it brings their styles; src/scripts/post.ts draws them
 const Spec = d.specimen ? SPEC[d.specimen] : null;
 const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet stays English, and says so
 ---
 <Base lang={lang} page="post" type="article" title={`${d.title} · ${t.name}`} description={d.dek} section={d.lens} keywords={d.keywords}
   published={d.published} updated={d.updated} noindex={!isPublished(post.en)} jsonLd={postLd(post, words, mins, lang)}
   image={{ url: postOg(post.id, lang, post.fallback), alt: `${d.title}: ${d.dek}` }}>
+  {marked && <style is:inline set:html={hand} />}
   <article class="post">
     <header class="wrap grid page-head essay-head" aria-labelledby="claim">
       <h1 class="t-title ptitle" id="claim" data-s={post.id} lang={textLang}><Title text={d.title} /></h1>

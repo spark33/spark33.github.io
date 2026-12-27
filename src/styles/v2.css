@@ -424,7 +424,7 @@ html.viewing{ overflow:hidden; }
 .figbox.mk-layer{ position:relative; }
 .mnote{ position:absolute; top:var(--at, 20%); right:calc(100% + var(--gutter)); translate:0 -50%;
   width:calc(3 * (min(100vw, var(--maxw)) - 2 * var(--m) - (var(--cols) - 1) * var(--gutter)) / var(--cols) + 2 * var(--gutter));
-  text-align:right; text-wrap:balance; }
+  text-align:right; text-wrap:balance; z-index:1; } /* its arrow goes over the picture */
 .mnote > span{ display:inline-block; }
 @media (max-width:47.99em){
   /* above the figure, but out of the figbox's flow so the targets' % still measure the screen alone (one line, 2-8 words) */
@@ -432,7 +432,7 @@ html.viewing{ overflow:hidden; }
   .mnote{ top:auto; bottom:calc(100% + var(--s6)); left:0; right:0; translate:none; width:auto; padding-right:var(--s7); text-align:left; }
 }
 
-/* ---- the options that lost (2026-12-22): struck in pen, the decision circled in marker, the reason in pen. Only for an
+/* ---- the options that lost (2026-12-22): set in type, struck and circled by hand, the reason in pen. Only for an
    option list the text already gives ("Moving to Linear or Monday would have kept that second job... So I built the grid.") ---- */
 .hlist{ display:grid; grid-template-columns:repeat(3, max-content); column-gap:var(--s7); row-gap:var(--s2); align-items:baseline; }
 .hlist .why{ grid-column:1 / span 2; grid-row:2; justify-self:center; }

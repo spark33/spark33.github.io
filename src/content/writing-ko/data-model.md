@@ -81,7 +81,7 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 <figcaption>관계 줄 가운데 네 개의 실제 화면이다. 모두 스포티파이가 직접 공개한 화면이다. <a href="https://newsroom.spotify.com/2021-02-25/how-to-sort-your-favorite-songs-with-spotifys-new-genre-and-mood-filters/">좋아요 표시한 곡</a>과 <a href="https://newsroom.spotify.com/2021-08-31/how-spotifys-newest-personalized-experience-blend-creates-a-playlist-for-you-and-your-bestie/">Blend</a>는 2021년, <a href="https://newsroom.spotify.com/2020-09-29/how-to-make-a-collaborative-playlist/">공유 플레이리스트</a>는 2020년, <a href="https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/">Jam</a>은 2026년 자료다. 오래된 화면은 지금 앱과 다르다. 하트만 해도 2023년에 플러스 버튼으로 바뀌었다.</figcaption>
 </figure>
 
-그러니까 사람들이 아끼는 기능은 관계에 붙은 동사다. 내가 상자만 그리지 않고 선까지 긋는 가장 큰 이유다. 객체 목록에서는 화면이 나오고 선에서는 그 화면을 열 이유가 나온다.
+그러니까 사람들이 아끼는 기능은 <span data-pen="highlight-1">관계에 붙은 동사다</span>. 내가 상자만 그리지 않고 선까지 긋는 가장 큰 이유다. 객체 목록에서는 화면이 나오고 선에서는 그 화면을 열 이유가 나온다.
 
 셋째, 관계 줄에서는 수정 칸이 전부 비어 있다. 관계는 생기고 끝나지만 좀처럼 바뀌지 않는다. 곡을 좋아하거나, 안 좋아하거나 둘 중 하나다. 관계 줄에 수정 칸이 차 있으면 대개 그 선이 처음부터 자기 페이지가 있는 엔티티였어야 했다는 신호다.
 
@@ -98,7 +98,7 @@ CRRUD는 CRUD에서 조회를 둘로 쪼갠 것이다. 이렇게 나누는 방�
 <dl>
 <div><dt>생성</dt><dd>플러스 버튼</dd></div>
 <div><dt>목록 조회</dt><dd>좋아요 표시한 곡</dd></div>
-<div class="ask-me"><dt>상세 조회</dt><dd><span class="t-pen"><span data-arrow-to="#song-edge" data-from="right" data-at="left" data-bend="-.8" data-from-phone="right" data-at-phone="top" data-seed="131">?</span></span></dd></div>
+<div class="ask-me"><dt>상세 조회</dt><dd><span class="t-pen"><span data-pen="arrow-1" data-to="#song-edge" data-from="right" data-at="left" data-at-phone="top" data-flip>?</span></span></dd></div>
 <div><dt>수정</dt><dd>·</dd></div>
 <div><dt>삭제</dt><dd>좋아요 취소</dd></div>
 </dl>

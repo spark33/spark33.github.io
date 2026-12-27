@@ -58,6 +58,7 @@ export default async () => {
         // every mark on a sample or an example is one from the list, and every example has some
         unknown: [...new Set([...document.querySelectorAll('.lib-pens [data-pen]')].flatMap((x) => x.dataset.pen.split(' ')))].filter((k) => !document.querySelector(`[data-variant="${k}"]`)),
         plain: [...document.querySelectorAll('[data-example]')].filter((x) => !x.querySelector('svg.pen path[d]')).length,
+        undrawn: [...document.querySelectorAll('#components [data-pen]')].filter((x) => !x.querySelector('svg.pen path[d]')).length, sampled: document.querySelectorAll('#components [data-pen]').length,
         old: document.querySelectorAll('[data-old] a').length,
         frames: [...document.querySelectorAll('.lib-frame')].filter(seen).filter((f) => { const b = f.contentDocument?.querySelector('.lib-only'); return 'fit' in f.dataset && (!b || Math.abs(b.getBoundingClientRect().height - f.clientHeight) > 2 || f.contentDocument.documentElement.scrollWidth > f.clientWidth); }).map((f) => `${f.getAttribute('src')} ${f.clientHeight}`),
         pics: [...document.querySelectorAll('.lib img')].filter((i) => seen(i) && i.complete && !i.naturalWidth).map((i) => i.src),
@@ -69,6 +70,7 @@ export default async () => {
     ok(`${at}: no id twice`, !s.twice.length, s.twice.join(', '));
     ok(`${at}: all ${s.said} annotations are drawn`, s.variants === s.said && s.said > 0 && !s.bare.length, `${s.variants} ${s.bare.join(', ')}`);
     ok(`${at}: the marked-up examples are marked, with drawings from the list`, !s.plain && !s.unknown.length, `${s.plain} ${s.unknown.join(', ')}`);
+    ok(`${at}: the marks on the parts are drawn`, s.sampled >= 7 && !s.undrawn, `${s.undrawn} of ${s.sampled}`);
     const l = await r.evaluate(penLines);
     ok(`${at}: every arrow and connector starts and ends at the two things it joins`, l.n >= 9 && l.drawn === l.n && !l.off.length, JSON.stringify(l));
     // a frame above gets taller, or a picture arrives: the lines go where their words go

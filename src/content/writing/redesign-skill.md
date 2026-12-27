@@ -152,7 +152,7 @@ When a release video is finished, a model watches it and answers ship, fix or re
 
 The agent's notes admit that a demo made from rebuilt UI looks like marketing, not proof. None of the product ran in it. To show that a feature works, the agent logs into the real product, runs the flow in a headless browser and records it.
 
-Once drawing is cheap, taste stops being a good enough reason for a layout. What's left is the looking: the products your users already know (Jakob's Law), how those handle the same states, and what the people on the page need. An agent skips that unless it's a written step, so write it down and make it say when it didn't.
+Once drawing is cheap, taste stops being a good enough reason for a layout. What's left is the looking: the products your users already know (Jakob's Law), how those handle the same states, and what the people on the page need. <span data-pen="highlight-1">An agent skips that unless it's a written step</span>, so write it down and make it say when it didn't.
 
 *Drafted with my agent from my own draft and an interview; edited by me.*
 

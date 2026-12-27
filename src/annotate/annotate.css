@@ -6,10 +6,13 @@
 /* highlighter colors: pale, so black words stay easy to read. Yellow is the everyday one */
 [data-pen]{ --hi-pink:#FFA3D4; --hi-green:#86E8B3; --hi-blue:#93D2FB; }
 .pen-highlight.pen-pink{ --pen:var(--hi-pink); } .pen-highlight.pen-green{ --pen:var(--hi-green); } .pen-highlight.pen-blue{ --pen:var(--hi-blue); }
-.pen-highlight,.pen-highlight path{ mix-blend-mode:multiply; }
+/* a highlight lies under the words, in the layer of the block it's in: its end runs a little past the last word, and on top it would cover the full stop.
+   So the mark goes straight into its paragraph, not into an <em> in it. The multiply is for two passes over each other */
+.pen-highlight{ z-index:-1; } .pen-highlight path{ mix-blend-mode:multiply; }
+:has(> [data-pen^="highlight"]){ isolation:isolate; }
 /* on the blue field every mark is white; a highlight keeps its color, so its words turn ink */
 [data-on="blue"] .pen{ --pen:#fff; }
-[data-on="blue"] .pen-highlight{ mix-blend-mode:normal; z-index:-1; } [data-on="blue"] .pen-highlight.pen-yellow{ --pen:var(--hilite,#FFE800); }
+[data-on="blue"] .pen-highlight.pen-yellow{ --pen:var(--hilite,#FFE800); }
 [data-on="blue"] .pen-highlight.pen-pink{ --pen:var(--hi-pink); } [data-on="blue"] .pen-highlight.pen-green{ --pen:var(--hi-green); } [data-on="blue"] .pen-highlight.pen-blue{ --pen:var(--hi-blue); } [data-on="blue"] .pen-highlight path{ mix-blend-mode:normal; }
 [data-on="blue"]{ isolation:isolate; } [data-on="blue"] [data-pen^="highlight"]{ color:var(--ink,#111); }
 /* a circled or boxed word needs a little air so the line doesn't run into its neighbours */
@@ -36,10 +39,12 @@ del[data-pen]{ text-decoration:none; }
 
 :lang(ko)[data-pen^="write-in"]::before{ height:1.95em; } :lang(ko)[data-pen^="write-in"] > span{ bottom:calc(50% + .56em); font-size:.94em; font-weight:600; }
 
-/* no script: the plain version of the same mark */
-@media (scripting:none){
+/* the plain version of the same mark: without script, and on paper, where lines break in other places than in the window the drawing was fitted to */
+@media print{ .pen{ display:none; } }
+@media print, (scripting:none){
   [data-pen^="underline"],[data-pen^="circle"],[data-pen^="box"]{ text-decoration:underline 2px var(--note,#0078BF); text-underline-offset:.14em; }
+  [data-pen="circle-4"]{ text-decoration:none; outline:2px solid var(--decide,#FF48B0); outline-offset:.14em; border-radius:50%; }
   del[data-pen],[data-pen^="strike"]{ text-decoration:line-through 2px; }
-  [data-pen^="highlight"]{ background:var(--hilite,#FFE800); color:var(--ink,#111); }
+  [data-pen^="highlight"]{ background:var(--hilite,#FFE800); color:var(--ink,#111); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   [data-pen^="highlight"][data-tone="pink"]{ background:var(--hi-pink); } [data-pen^="highlight"][data-tone="green"]{ background:var(--hi-green); } [data-pen^="highlight"][data-tone="blue"]{ background:var(--hi-blue); }
 }
