@@ -1,0 +1,64 @@
+PASS resume /resume/ 1440 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 light: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/ 1440 light: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/ 1440 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 1440 dark: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/ 1440 dark: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/ 390 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 light: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/ 390 light: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/ 390 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/ 390 dark: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/ 390 dark: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/: a share card of its own, with the page's line and jobs  {"og:site_name":"Sean Park","og:type":"website","og:title":"Sean Park · Resume","og:description":"Sean Park: Frontend lead for AI products and the design systems behind them.","og:url":"https://seanpark.page/resume/","og:image":"https://seanpark.page/og/resume.jpg","og:image:width":"1200","og:image:height":"630","og:image:alt":"Frontend lead for AI products and the design systems behind them. Mindlogic, MongoDB, Deloitte Digital.","twitter:card":"summary_large_image","card":{"title":"Frontend lead for AI products and the design systems behind them","shows":["Mindlogic","Product & Frontend Lead","Apr 2024 – Present","MongoDB","UI Engineer","Feb 2022 – Jan 2024","Deloitte Digital","Frontend Engineer","Sep 2019 – Feb 2022"]},"lost":[]}
+PASS resume /resume/: noindex  ["noindex"]
+PASS resume /resume/: one h1 and the standard headings, real text, no images  {"h1":["Sean Park"],"h2":["Experience","Education","Skills"],"line":"Frontend lead for AI products and the design systems behind them","imgs":0}
+PASS resume /resume/: only its own version  ["/resume/sean-park-resume.pdf","mailto:seanpark1107@gmail.com","https://seanpark.page","https://github.com/spark33","https://www.linkedin.com/in/spark6/"]
+PASS resume /resume/: job headers keep only the dates on the right  [["Mindlogic, Seoul · Product & Frontend Lead","Apr 2024 – Present"],["MongoDB, New York · UI Engineer (LeafyGreen design system)","Feb 2022 – Jan 2024"],["Deloitte Digital, Chicago · Frontend Engineer","Sep 2019 – Feb 2022"],["Carnegie Mellon University, B.S. Information Systems and Human-Computer Interaction (double major)","2015 – 2019"]]
+PASS resume /resume/: typographic marks
+PASS resume /resume/: bullets hang straight  0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+PASS resume /resume/: links shown as plain text
+PASS resume /resume/: Download PDF points at its PDF, which is there  /resume/sean-park-resume.pdf 200 31490B
+PASS resume /resume/: print hides the button and prints light  {"btn":"none","bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","dates":[0,0,0,0],"body":13}
+PASS resume /resume/: printed dates end on the right edge  0,0,0,0
+PASS resume /resume/: prints at its own body size  13px
+PASS resume /resume/: prints on one page  pages=1
+PASS resume /resume/pm/ 1440 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 light: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/pm/ 1440 light: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/pm/ 1440 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 1440 dark: no horizontal overflow  sw=1440 W=1440 
+PASS resume /resume/pm/ 1440 dark: dates line up  [{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002},{"c10":0,"dy":0,"under":false,"left":1002}]
+PASS resume /resume/pm/ 390 light: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 light: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 light: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/pm/ 390 light: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/pm/ 390 dark: opens without the preview key, no moonrise, no rail or footer  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 dark: white and ink whatever theme was saved, in Host Grotesk  {"url":"/resume/pm/","vis":"visible","cls":"","loader":false,"bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","fonts":"Host Grotesk Static 400,Host Grotesk Static 600"}
+PASS resume /resume/pm/ 390 dark: no horizontal overflow  sw=390 W=390 
+PASS resume /resume/pm/ 390 dark: dates line up  [{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":54.4,"under":true,"left":0},{"c10":-280,"dy":27.2,"under":true,"left":0},{"c10":-280,"dy":81.6,"under":true,"left":0}]
+PASS resume /resume/pm/: a share card of its own, with the page's line and jobs  {"og:site_name":"Sean Park","og:type":"website","og:title":"Sean Park · Resume","og:description":"Sean Park: Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI.","og:url":"https://seanpark.page/resume/pm/","og:image":"https://seanpark.page/og/resume-pm.jpg","og:image:width":"1200","og:image:height":"630","og:image:alt":"Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI. Mindlogic, MongoDB, Deloitte Digital.","twitter:card":"summary_large_image","card":{"title":"Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI","shows":["Mindlogic","Product & Frontend Lead","Apr 2024 – Present","MongoDB","UI Engineer","Feb 2022 – Jan 2024","Deloitte Digital","Frontend Engineer","Sep 2019 – Feb 2022"]},"lost":[]}
+PASS resume /resume/pm/: noindex  ["noindex"]
+PASS resume /resume/pm/: one h1 and the standard headings, real text, no images  {"h1":["Sean Park"],"h2":["Experience","Education","Skills"],"line":"Product and frontend lead for a multi-LLM AI platform, from data model to shipped UI","imgs":0}
+PASS resume /resume/pm/: only its own version  ["/resume/pm/sean-park-resume-pm.pdf","mailto:seanpark1107@gmail.com","https://seanpark.page","https://github.com/spark33","https://www.linkedin.com/in/spark6/"]
+PASS resume /resume/pm/: job headers keep only the dates on the right  [["Mindlogic, Seoul · Product & Frontend Lead","Apr 2024 – Present"],["MongoDB, New York · UI Engineer (LeafyGreen design system)","Feb 2022 – Jan 2024"],["Deloitte Digital, Chicago · Frontend Engineer","Sep 2019 – Feb 2022"],["Carnegie Mellon University, B.S. Information Systems and Human-Computer Interaction (double major)","2015 – 2019"]]
+PASS resume /resume/pm/: typographic marks
+PASS resume /resume/pm/: bullets hang straight  0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+PASS resume /resume/pm/: links shown as plain text
+PASS resume /resume/pm/: Download PDF points at its PDF, which is there  /resume/pm/sean-park-resume-pm.pdf 200 30489B
+PASS resume /resume/pm/: print hides the button and prints light  {"btn":"none","bg":"rgb(255, 255, 255)","fg":"rgb(17, 17, 17)","dates":[0,0,0,0],"body":13}
+PASS resume /resume/pm/: printed dates end on the right edge  0,0,0,0
+PASS resume /resume/pm/: prints at its own body size  13px
+PASS resume /resume/pm/: prints on one page  pages=1
+PASS resume: no page on the site links to it
+PASS resume: not in the sitemap, RSS or llms.txt
+PASS resume: the rest of the site stays behind the gate  http://localhost:4390/under-construction/
+PASS no JS errors anywhere
+
+62 passing, 0 failing
