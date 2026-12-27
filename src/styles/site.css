@@ -565,6 +565,32 @@ header.wrap{ position:relative; z-index:2; }
 @media (max-width:63.99em){ .prose .drained ul{ grid-template-columns:minmax(0, 476px); } }   /* never past the crops' own size, or the labels blur */
 
 
+/* palette: one small screen in each set of colors, drawn. --p and --q are the main color and the second, --on the words on it, --g the page.
+   One under another with its line beside it; five in a row once each gets 9.5rem */
+.prose figure.skins{ container-type:inline-size; }
+.prose .skins ol{ display:grid; gap:var(--s6); margin:0; padding:0; }
+.prose .skins li{ display:grid; grid-template-columns:9.5rem minmax(0, 1fr); gap:var(--s4); align-items:center; margin:0; padding:0; }
+.prose .skins li::before{ content:none; }
+.prose .skins p{ margin:0; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); }
+.prose .skins p b{ display:block; color:var(--ink); font-weight:var(--sans-w-strong); }
+.scr{ display:grid; grid-template-columns:auto 1fr; gap:var(--s2); align-content:start; justify-items:start; height:12.5rem; padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-figure); background:var(--g); font-size:var(--fs-small); line-height:var(--lh-ui); forced-color-adjust:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.scr i{ grid-column:1 / -1; height:8px; width:100%; border-radius:var(--r-control); background:color-mix(in srgb, var(--p) 22%, var(--g)); }
+.scr i.s{ width:60%; }
+.scr .ban{ height:56px; background:linear-gradient(100deg, var(--p), var(--q)); }
+.scr span{ grid-column:1 / -1; color:var(--p); }
+.scr u{ padding:var(--s1) var(--s2); border-radius:var(--r-control); background:var(--p); color:var(--on); text-decoration:none; }
+.scr u.del{ background:#C1232C; color:#FFFFFF; }
+/* the last one says it with size: no banner, a big heading, more room, the one coral button */
+.re .scr .ban{ height:28px; width:80%; margin-top:var(--s2); background:var(--p); }
+.re .scr .ln{ background:color-mix(in srgb, var(--p) 16%, var(--g)); }
+.re .scr .s{ margin-bottom:var(--s3); }
+.re .scr span{ color:#48607A; }
+.re .scr u{ background:#FF8680; color:#252525; }
+.re .scr u.del{ background:none; color:#C1232C; box-shadow:inset 0 0 0 1px currentColor; }
+@container (min-width:52rem){
+  .prose .skins ol{ grid-template-columns:repeat(5, minmax(0, 1fr)); gap:var(--s4); }
+  .prose .skins li{ grid-template-columns:minmax(0, 1fr); gap:var(--s3); align-content:start; }
+}
 /* palette: the piece's colors, big enough to judge. One strip with no gaps, the way they meet on a screen; name and hex under each.
    On phones the strip turns on its side, so a name has room beside its color. Each color runs 1px under the next, so no white shows between two */
 .prose .paints ul{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); margin:0; padding:0; }

@@ -4,7 +4,7 @@ dek: FactChat, our AI app for universities, is now called Baze. We changed its c
 lens: Design
 order: 2
 stage: essay
-updated: 2026-11-26
+updated: 2026-12-27
 project: baze
 keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens", "color as hierarchy"]
 tldr: "We built dark mode and per-customer colors for FactChat, and used the same work to switch the app to Baze’s colors in one place. Customers didn’t get the colors. On the old screens we had used blue to show people where to look first, so we’re still redoing those one at a time."
@@ -13,7 +13,7 @@ links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/palette/baze-co-en.webp
 ---
 
-In June 2026 we built a way for each university on FactChat, the AI app we've since renamed Baze, to recolor the product in its own school color. At the end of August we used it to put Baze's colors on the whole app. When I shipped the feature about a week later, we decided customers wouldn't get custom colors after all. The product would have two looks, the brand and dark mode.
+In June 2026 we built a way for each university on FactChat, the AI app we've since renamed Baze, to recolor the product in its own school color. At the end of August we used it to try Baze's colors on the whole app, and on September 11 those went live. Around then we also decided customers wouldn't get custom colors after all. The product would have two looks, the brand and dark mode.
 
 The colors changed in one place, but a lot of screens lost their hierarchy: you couldn't tell what to look at first. We're still fixing those one screen at a time.
 
@@ -63,17 +63,28 @@ That's a lot of machinery for something we didn't end up giving customers. But w
 
 ## Without blue, the screens lost their hierarchy
 
-In July Mindlogic decided on a new consumer brand for FactChat, Baze. At the end of August we set Baze up as if it were one customer's colors, then made it the default for the whole app.
+In July Mindlogic decided on a new consumer brand for FactChat, Baze. It came with a logo and four colors, and no rules yet for how they'd work on a product screen. At the end of August we set Baze up as if it were one customer's colors and tried it on the whole app.
 
 Pages built on the old blues and violets lost their structure. We had been using blue to show people where to look first, and now it was gone.
 
-[Screenshot: The same app screen before and after the swap at the end of August: the blue-to-violet version beside the Baze skin, where the structure is gone.]
+On September 1 we put coral where the blue had been, and dropped it the same day. A main color needs a whole range, from pale backgrounds to dark buttons, and the dark end of coral was almost our error red. A mock in black looked like grayscale. My note in the team channel that day was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary."
 
-We tried coral as the primary color on September 1 and dropped it the same day. It was too close to our error red. My note in the team channel that day was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary." A mock with no primary color at all looked like grayscale.
+<figure class="skins">
+<ol role="list">
+<li style="--p:#1751D0;--q:#9117D0;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>FactChat</b> Blue and violet say where to look.</p></li>
+<li style="--p:#C40019;--q:#C40019;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Coral</b> Start could be Delete.</p></li>
+<li style="--p:#1D1D1D;--q:#1D1D1D;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Black</b> Nothing stands out.</p></li>
+<li style="--p:#006A80;--q:#007963;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Azure and mint</b> The old layout still works.</p></li>
+<li style="--p:#252525;--q:#252525;--on:#F5EDE0;--g:#F5EDE0" class="re"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Ink and coral</b> Size and space do the work, and coral marks one thing.</p></li>
+</ol>
+<figcaption>One small screen in each set of colors we tried, in order. Delete is the same red every time. These are drawings, not captures.</figcaption>
+</figure>
 
-[Screenshot: The September 1 tries side by side: coral as the primary color, and the mock with no primary color at all.]
+What got us through was the brand's other two colors, an azure and a mint. They worked in the same places the blue and violet had, so the old layouts held up while we rebuilt what was underneath. That's the version that went live in September.
 
-The October brand guide settled it. App screens are warm cream and black, with two corals and a muted blue for links. The guide dropped the gradients, and the teal and mint of the first Baze colors from August.
+## Each color got one job
+
+The October brand guide settled on warm cream and black, with two corals and a muted blue. It dropped the gradients, the azure and the mint.
 
 <figure class="paints">
 <ul role="list">
@@ -85,6 +96,8 @@ The October brand guide settled it. App screens are warm cream and black, with t
 </ul>
 <figcaption>Baze’s colors, from the October brand guide.</figcaption>
 </figure>
+
+The first preview we built on it was too stark, almost black and white, with no way to make one button read as the main action. So each color got one job. Ink is for main actions. Coral is for the one that matters most, no more than once on a screen. Blue is only for links and data.
 
 A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide still says white, so that one's an open question.
 
@@ -99,18 +112,22 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 <figcaption>baze.co, December 2026. Cream and ink, with coral behind a single word.</figcaption>
 </figure>
 
-Since late September we've been moving the app over screen by screen. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin.
+## Moving the app over, screen by screen
+
+We've been at it since late September. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin.
 
 <figure class="two">
 <div><p class="ba-l">Before</p><img src="/writing/palette/modal-before.jpg" data-en alt="The top of the credit-purchase dialog before: a pile of colorful AI model logos on tiles" loading="lazy" width="368" height="264"></div>
 <div><p class="ba-l">After</p><img src="/writing/palette/modal-after.jpg" data-en alt="The same dialog after: a light bulb, a coral diamond and a sage circle collaged on a cream grid" loading="lazy" width="368" height="264"></div>
-<figcaption>The credit-purchase dialog, October 2026: logo tiles out, one collage in.</figcaption>
+<figcaption>The credit-purchase dialog, October 2026: logo tiles out, a collage in. The light bulb has since given way to coins.</figcaption>
 </figure>
 
 <figure>
 <img src="/writing/palette/baze-login.jpg" data-en alt="The Baze login page: a plain form on the left and, on the right, a collage of a woman working on a laptop between mountains, with a blue diamond and a pointing hand" loading="lazy" width="1440" height="760" data-small="1200">
-<figcaption>app.baze.co, October 2026. The teal link and checkbox were left over from the first Baze colors. By December the links had moved to the brand guide’s #48607A.</figcaption>
+<figcaption>app.baze.co, October 2026. The teal link and checkbox are the azure from September. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
+
+A few pages needed more than new colors. Personalize and Studio had been splitting one job, so [I merged them](/writing/redesign-skill/).
 
 Without the blue, emphasis has to come from size, weight and spacing.
 
@@ -130,7 +147,7 @@ Without the blue, emphasis has to come from size, weight and spacing.
 <figcaption>Cut from the FactChat homepage and the Baze login page above, in color and then in gray. They’re different kinds of page, so compare each one with itself.</figcaption>
 </figure>
 
-The next major version of logician-ui, in alpha now, builds the whole system on Baze's palette: warm black, a sandy brown, coral for actions and twelve system hues.[^4] The first preview was too stark, almost black and white, with no way to make one button read as the main action. So the library got a coral accent button, and blue is now only for links and data.
+One person can't check every screen. So I had the rules written down, and an agent went through the app looking for places that broke them. I read what it found and changed the rules that were wrong. Most of the rest was fixed the next morning. The next major version of logician-ui, in alpha now, builds those rules in.[^4]
 
 *Drafted with my agent from an interview.*
 
