@@ -149,6 +149,15 @@ pointing at it only underlines the title. `tests/e2e/rows.mjs` checks that every
 Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, the home and Keep reading included, so a dek
 clearly belongs to its own title (2026-12-26). The home's list of places has the same gap over and under it. Both are measured there too.
 
+## The library (2026-12-27)
+
+[`/library/`](https://seanpark.page/library/) shows every part of the site on one page: colors, type and spacing, each component with its states and on a phone, the hand-drawn annotations, and which
+pages use what. It's behind the gate, noindex and linked from nowhere.
+
+- **It never keeps a copy.** Components are cut out of the real pages while the site builds, sizes and colors are read from the stylesheets, and the annotations come from `src/annotate/variants.ts`. Change the site and the library has changed.
+- **A new component gets a line in `src/library/parts.ts`**: where it is on a page, and when to use it. The `library` tests fail when a component or a class name isn't shown.
+- The new annotations are only there for now. The pages still use the marks in `src/scripts/hand.ts`.
+
 ## Tried and cut
 
 What the first design had (October to December 2026) and v2 doesn't. The code is in the git history; `/lab/` keeps the pieces worth comparing.
