@@ -1,6 +1,6 @@
 ---
 title: Teaching an AI agent to research before it redesigns a UI
-dek: "A messy training calendar that turned into a skill, and some of the redesigns we've used it on since: what was wrong and what I decided."
+dek: "A messy training calendar that turned into a skill, and some of the redesigns we’ve used it on since: what was wrong and what I decided."
 lens: Building
 order: 3
 stage: essay

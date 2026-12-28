@@ -40,7 +40,7 @@ So I built one tool for all of it, laid out like the sheet.
 
 ## The parts I kept and the parts I fixed
 
-What already worked moved over first: the timeline and the side drawer with a task's details. Then came fixes for what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
+The timeline and the side drawer with a task's details already worked, so I moved those over first. Then came fixes for what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
 
 <figure>
 <video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>

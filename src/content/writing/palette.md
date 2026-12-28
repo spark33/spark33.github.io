@@ -1,21 +1,21 @@
 ---
 title: "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
-dek: FactChat, our AI app for universities, is now called Baze. We changed its colors with a feature we’d built for customers and then decided not to give them.
+dek: FactChat, our AI app for universities, is now called Baze. The colors changed in one place, but the screens needed more than new colors.
 lens: Design
 order: 2
 stage: essay
 updated: 2026-12-28
 project: baze
-keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens", "color as hierarchy"]
-tldr: "We built dark mode and per-customer colors for FactChat, and used the same work to switch the app to Baze’s colors in one place. Customers didn’t get the colors. The screens needed more than a new color, so we’re still redoing those one at a time."
-glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first design system in 2024, a new palette in 2025, then the design system side of the rebrand and its rollout in the app"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The color swap took a few pull requests. We’re still moving the screens over one at a time"]]
+keywords: ["design system rebrand", "design system migration", "semantic color tokens", "color as hierarchy"]
+tldr: "We moved the app onto our design system and swapped its theme to check that nothing had been missed. That let the rebrand change the colors in one place. The screens needed more than a new color, so we’re still redoing those one at a time."
+glance: [["Built", "Dark mode as semantic color roles, on our own design system"], ["My part", "The first design system in 2024, a new palette in 2025, then the design system side of the rebrand and its rollout in the app"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The color swap took a few pull requests. We’re still moving the screens over one at a time"]]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/palette/baze-co-en.webp
 ---
 
-In June 2026 we built a way for each university on FactChat, the AI app we've since renamed Baze, to recolor the product in its own school color. At the end of August we used it to try Baze's colors on the whole app, and on September 11 those went live. Around then we also decided customers wouldn't get custom colors after all. The product would have two looks, the brand and dark mode.
+To check that all of FactChat, the AI app we've since renamed Baze, had moved onto our design system, we swapped its theme. Anything that kept its old color wasn't using the system yet.
 
-The colors changed in one place. The screens are taking longer, and we're still fixing those one at a time.
+At the end of August 2026 we tried Baze's colors on the whole app, and on September 11 they went live. The colors changed in one place. The screens are taking longer, and we're still fixing those one at a time.
 
 ## From mint to blue
 
@@ -49,17 +49,15 @@ In August 2025 we pulled FactChat's components out into their own library, logic
 
 Dark mode came in June 2026. It went in as a semantic layer: every color in the library became a role, like a background, a foreground or a border, with a light value and a dark value.[^3]
 
-Per-customer colors came straight after. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first.
+Swapping the theme tests that layer: change the values behind the roles, and anything that isn't using a role stays as it was.
 
 <figure class="tint">
-<figcaption>This page gets its blue from one place too. Pick a color and all of it follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
+<figcaption>The same test, on this page. Pick a color and see whether everything follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
 </figure>
-
-That's a lot of machinery for something we didn't end up giving customers. But we needed it ourselves about two months later.
 
 ## Without blue, the screens lost their hierarchy
 
-In July Mindlogic decided on a new consumer brand for FactChat, Baze. It came with a logo and four colors, and no rules yet for how they'd work on a product screen. At the end of August we set Baze up as if it were one customer's colors and tried it on the whole app.
+In July Mindlogic decided on a new consumer brand for FactChat, Baze. It came with a logo and four colors, and no rules yet for how they'd work on a product screen. At the end of August we tried it on the whole app.
 
 Pages built on the old blues and violets lost their structure. We had been using blue to show people where to look first, and now it was gone.
 
