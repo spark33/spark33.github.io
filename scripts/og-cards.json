@@ -37,6 +37,9 @@
  "/strip/palette-en.webp": {
   "title": "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
  },
+ "/strip/palette-before-en.webp": {
+  "title": "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
+ },
  "/og/redesign-skill.jpg": {
   "title": "Teaching an AI agent to research before it redesigns a UI",
   "shows": [
@@ -45,6 +48,9 @@
   ]
  },
  "/strip/redesign-skill-en.webp": {
+  "title": "Teaching an AI agent to research before it redesigns a UI"
+ },
+ "/strip/redesign-skill-before-en.webp": {
   "title": "Teaching an AI agent to research before it redesigns a UI"
  },
  "/og/sola.jpg": {
@@ -127,6 +133,9 @@
  "/strip/palette-ko.webp": {
   "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다"
  },
+ "/strip/palette-before-ko.webp": {
+  "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다"
+ },
  "/og/ko/redesign-skill.jpg": {
   "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
   "shows": [
@@ -135,6 +144,9 @@
   ]
  },
  "/strip/redesign-skill-ko.webp": {
+  "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"
+ },
+ "/strip/redesign-skill-before-ko.webp": {
   "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"
  },
  "/og/ko/sola.jpg": {
