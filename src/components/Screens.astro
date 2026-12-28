@@ -10,7 +10,7 @@ interface Props { lang: Lang; of: 'studio' | 'store' }
 const { lang, of } = Astro.props;
 type Shot = [file: string, name: string, note: string, alt: string];
 const H: Record<string, number> = { studio: 648, store: 708, search: 762 };
-const PHONE: Record<string, string> = { studio: '0 0 600 480', before: '580 0 620 420', after: '0 0 620 420' }; // the store's cut follows its search box
+const PHONE: Record<string, string> = { studio: '0 0 600 466', 'store-before': '580 0 620 400', 'store-after': '0 0 620 400', 'search-before': '580 0 620 394', 'search-after': '0 0 620 394' }; // the Store's cut follows its search box
 const W: Record<Lang, Record<Props['of'], { cap: string; shots: Shot[] }>> = {
   en: {
     studio: { cap: 'Three layouts for Studio, as prototypes. The school, the student and the chatbots are made up.', shots: [
@@ -40,7 +40,8 @@ const W: Record<Lang, Record<Props['of'], { cap: string; shots: Shot[] }>> = {
   },
 };
 const { cap, shots } = W[lang][of];
-const html = '<figure class="ba wide screens">' + shots.map(([f, name, note, alt]) => { const [page, state] = f.split('-');
-  return `<div><p class="ba-l">${name}<span>${note}</span></p><img src="/work/baze/${f}.webp" data-en alt="${alt}" loading="lazy" width="1200" height="${H[page]}" data-phone="${PHONE[state] ?? PHONE.studio}"></div>`; }).join('') + `<figcaption>${cap}</figcaption></figure>`;
+const en = lang === 'en' ? ' data-en' : ''; // only the English page has a translation to show
+const html = '<figure class="ba wide screens">' + shots.map(([f, name, note, alt]) => { const page = f.split('-')[0];
+  return `<div><p class="ba-l">${name}<span>${note}</span></p><img src="/work/baze/${f}.webp"${en} alt="${alt}" loading="lazy" width="1200" height="${H[page]}" data-phone="${PHONE[f] ?? PHONE.studio}"></div>`; }).join('') + `<figcaption>${cap}</figcaption></figure>`;
 ---
 <div class="prose" set:html={drawn(html, lang, lang)} />
