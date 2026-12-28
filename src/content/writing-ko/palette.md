@@ -3,15 +3,15 @@ title: "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 �
 dek: 대학용 AI 앱 팩트챗이 베이즈로 이름을 바꿨다. 앱 색은 고객사에 주려고 만들었다가 주지 않기로 한 테마 기능으로 바꿨다.
 lens: 디자인
 keywords: ["디자인 시스템 리브랜딩", "테넌트별 테마", "시맨틱 컬러 토큰", "색과 시각적 위계"]
-tldr: "다크 모드와 고객사별 색상을 넣으려고 팩트챗의 색을 전부 한곳에서 바꿀 수 있게 만들었다. 고객사에는 색상 기능을 주지 않기로 했지만, 앱을 베이즈 색으로 바꿀 때 이 작업을 그대로 썼다. 예전 화면은 어디부터 봐야 하는지를 파란색으로 보여 줬기 때문에 지금도 하나씩 고치고 있다."
-glance: [["만든 것", "시맨틱 색 역할로 만든 다크 모드, 그 위에 고객사별 테마"], ["내 역할", "2024년 디자인 시스템 첫 버전, 2025년 새 팔레트, 테마 기능 출시"], ["팀", "라이브러리는 팀원들, 베이즈는 디자이너와 브랜드 팀"], ["결과", "색은 PR 몇 개로 바꿨다. 화면은 아직 하나씩 옮기는 중"]]
+tldr: "다크 모드와 고객사별 색상을 넣으려고 팩트챗의 색을 전부 한곳에서 바꿀 수 있게 만들었다. 고객사에는 색상 기능을 주지 않기로 했지만, 앱을 베이즈 색으로 바꿀 때 이 작업을 그대로 썼다. 화면은 색만 바꿔서 될 일이 아니어서 지금도 하나씩 고치고 있다."
+glance: [["만든 것", "시맨틱 색 역할로 만든 다크 모드, 그 위에 고객사별 테마"], ["내 역할", "2024년 디자인 시스템 첫 버전, 2025년 새 팔레트, 리브랜딩의 디자인 시스템 작업과 앱 적용"], ["팀", "라이브러리는 팀원들, 베이즈는 디자이너와 브랜드 팀"], ["결과", "색은 PR 몇 개로 바꿨다. 화면은 아직 하나씩 옮기는 중"]]
 lead: /writing/palette/baze-co.webp
 links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://baze.co"]]
 ---
 
 2026년 6월, 우리는 대학마다 팩트챗(지금의 베이즈)을 자기 학교 색으로 바꿀 수 있는 기능을 만들었다. 8월 말에는 이 기능으로 앱 전체에 베이즈 색을 입혀 봤고, 9월 11일에 그 색을 실제 서비스에 내보냈다. 그즈음 고객사가 직접 색을 바꾸게 하지는 않기로 했다. 제품의 모습은 브랜드 색과 다크 모드, 두 가지로만 두기로 했다.
 
-색은 한곳에서 바꿨지만 위계가 무너진 화면이 많았다. 어디부터 봐야 할지 알 수가 없었다. 이런 화면은 지금도 하나씩 고치고 있다.
+색은 한곳에서 바꿨다. 화면은 시간이 더 걸려서 지금도 하나씩 고치고 있다. 나는 리브랜딩에서 디자인 시스템 쪽과 앱 적용을 이끌었다. 브랜드 자체는 디자이너와 브랜드 팀이 만들었다.
 
 ## 민트에서 파란색으로
 
@@ -23,8 +23,6 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 </figure>
 
 2024년 중반에 나는 우리 디자인 시스템의 첫 버전을 만들었다. MongoDB에서 일할 때 디자인 시스템 LeafyGreen을 작업하며 배운 걸 바탕으로 했다. 그 뒤로는 다른 동료들도 손을 보탰다. 2025년 1월 채팅 제품을 만들기 시작하면서 여기서 쓰던 파란색이 팩트챗의 색이 됐다.
-
-[Screenshot: The console after the 2024 reorganization: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
 
 2025년 8월에는 팩트챗의 컴포넌트를 logician-ui라는 별도 라이브러리로 떼어 냈다. 마인드로직의 다른 제품도 쓸 수 있게 하려는 것이었다.[^1] 12월에는 Claude와 함께 골든 레이쇼(Golden Ratio)라는 새 팔레트를 만들었다. 보라색 보조 색상을 포함한 색조 다섯 가지와 16단계 차가운 슬레이트가 있었고 모든 조합이 WCAG AA를 통과했다.[^2]
 
@@ -47,8 +45,6 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 다크 모드는 2026년 6월에 시맨틱 레이어로 넣었다. 라이브러리의 모든 색을 배경, 전경, 테두리 같은 역할로 나누고, 역할마다 밝은 값과 어두운 값을 따로 뒀다.[^3]
 
-[Screenshot: One color as a role, in Storybook: a single token (a background, say) with its light value and its dark value, and a component reading it in both modes.]
-
 바로 이어서 고객사별 색상을 만들었다. 실제로 배포한 버전은 페이지가 그려지기 전에 서버에서 파란색 단계 전체를 다시 칠한다. 그래서 주 색상을 쓰는 컴포넌트가 한꺼번에 바뀌고 파란색이 잠깐 비치는 일도 없다.
 
 <figure class="tint">
@@ -67,7 +63,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 <figure class="skins">
 <ol role="list">
-<li style="--p:#1751D0;--q:#9117D0;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>팩트챗</b> 어디부터 볼지 파랑과 보라가 알려 준다.</p></li>
+<li style="--p:#1751D0;--q:#9117D0;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>팩트챗</b> 원래 앱의 색이다.</p></li>
 <li style="--p:#C40019;--q:#C40019;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>코랄</b> 시작 버튼이 삭제 버튼 같다.</p></li>
 <li style="--p:#1D1D1D;--q:#1D1D1D;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>검정</b> 눈에 띄는 게 없다.</p></li>
 <li style="--p:#006A80;--q:#007963;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>더 보기</span><u>시작</u><u class="del">삭제</u></div><p><b>청록과 민트</b> 예전 레이아웃이 그대로 통한다.</p></li>
@@ -77,6 +73,12 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 </figure>
 
 그래서 브랜드의 나머지 두 색, 청록과 민트를 썼다. 파란색과 보라색이 있던 자리에 그대로 들어맞아서, 밑바탕을 새로 만드는 동안에도 예전 레이아웃이 버텨 줬다. 9월에 내보낸 게 이 버전이다.
+
+<figure class="ba wide">
+<div><p class="ba-l">파랑과 보라, 7월</p><img src="/writing/palette/personalize-blue.webp" alt="파란색 Personalize 페이지. 남색에서 보라색으로 이어지는 배너에 빛나는 파란 구슬이 있고, 아래에 카드 두 장이 있다" loading="lazy" width="1280" height="784"></div>
+<div><p class="ba-l">청록과 민트, 9월</p><img src="/writing/palette/personalize-azure.webp" alt="같은 페이지. 배너가 짙은 청록에서 초록으로 바뀌었고 레이아웃은 그대로다" loading="lazy" width="1280" height="784"></div>
+<figcaption>AI가 기억하는 것을 보여 주는 Personalize 페이지. 2026년 7월과 9월 빌드이고 데이터는 지어냈다.</figcaption>
+</figure>
 
 ## 코랄은 한 화면에 한 번만
 
@@ -123,9 +125,9 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 <figcaption>app.baze.co, 2026년 10월. 청록색 링크와 체크박스는 9월에 입힌 색이 아직 남아 있던 것이다. 12월에 보니 링크는 브랜드 가이드의 #48607A로 바뀌어 있었다.</figcaption>
 </figure>
 
-색만 바꿔서는 안 되는 페이지도 있었다. Personalize와 스튜디오는 한 가지 일을 나눠 하고 있어서 [둘을 합쳤다](/ko/writing/redesign-skill/).
+색만 바꿔서는 안 되는 페이지도 있었다. 그중 Personalize는 챗봇을 만드는 [스튜디오에 합쳤다](/ko/writing/redesign-skill/).
 
-파란색 없이 강조하려면 크기와 굵기, 여백을 써야 한다.
+이제 강조는 크기와 굵기, 여백으로 해야 한다.
 
 <figure class="refs drained">
 <ul role="list">

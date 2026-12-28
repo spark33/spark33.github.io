@@ -5,7 +5,7 @@ import { B, ROOT, sleep, ok, mk } from '../helpers.mjs';
 export default async () => {
   const crypto = await import('node:crypto'), of = (f) => JSON.parse(fs.readFileSync(ROOT + 'scripts/' + f, 'utf8')), spec = of('translate-shots.json'), lock = of('translate-shots.lock.json');
   const sha = (x) => crypto.createHash('sha256').update(x).digest('hex').slice(0, 16);
-  // every picture that has a translation (the project card's figure holds two), with its figure's one switch
+  // every picture that has a translation, with its figure's one switch
   const state = (p) => p.evaluate(async () => { const o = [];
     for (const s of document.querySelectorAll('.swap')) { const f = s.closest('figure'), l = s.querySelector('a'), n = s.querySelector('.sw-note');
       for (const a of f.querySelectorAll('a.zoom')) { const i = a.querySelector('img'), c = a.querySelector('source'); i.loading = 'eager'; await new Promise((r) => setTimeout(r, 60)); await i.decode();
@@ -16,13 +16,13 @@ export default async () => {
     const p = await mk({ w, h, mobile }); await p.goto(B + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); const a = await state(p), phone = w <= 560;
     const en = (x) => x.src === stem(x) + '-en.webp' && x.open === x.src && x.other === stem(x) + '.jpg' && /-en(-phone)?\.webp$/.test(x.shown) && (!x.cut || (x.cut === stem(x) + '-en-phone.webp' && /-en-phone/.test(x.shown) === (phone || x.always))) && x.label === 'Show the original' && x.note === 'Words translated.' && x.line < 40;
     const ko = (x) => x.src === stem(x) + '.jpg' && x.open === x.src && x.other === stem(x) + '-en.webp' && !/-en/.test(x.shown) && (!x.cut || (x.cut === stem(x) + '-phone.webp' && /-phone/.test(x.shown) === (phone || x.always))) && x.label === 'Show in English' && !x.note && x.line < 40;
-    ok(`swap ${w}: six Korean captures in five figures, in English first, each figure saying so with one switch on one line`, a.n === 5 && a.o.length === 6 && a.o.every((x) => en(x) && x.link.endsWith('.jpg')), JSON.stringify(a.o));
+    ok(`swap ${w}: four Korean captures in four figures, in English first, each figure saying so with one switch on one line`, a.n === 4 && a.o.length === 4 && a.o.every((x) => en(x) && x.link.endsWith('.jpg')), JSON.stringify(a.o));
     const open = () => p.evaluate(async () => { const a = document.querySelectorAll('.swap')[1].closest('figure').querySelector('a.zoom'); a.click(); const i = document.querySelector('.viewer img'); await i.decode(); const o = { src: new URL(i.src).pathname, nat: i.naturalWidth === +i.getAttribute('width'), cap: document.querySelector('.vcap').textContent }; document.querySelector('.vclose').click(); return o; });
     let v = await open(); await sleep(400);
     ok(`swap ${w}: the viewer opens the English one and says it's translated`, /-en\.webp$/.test(v.src) && v.nat && v.cap.startsWith('Words translated. '), JSON.stringify(v));
     await p.evaluate(() => document.querySelectorAll('.swap a')[1].scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(200);
     const y0 = await p.evaluate(() => scrollY), b1 = (await p.$$('.swap a'))[1]; if (mobile) await b1.tap(); else await b1.click(); await sleep(700); const y1 = await p.evaluate(() => scrollY), b = await state(p);
-    ok(`swap ${w}: one press brings all six originals back, the figure, its cut and what opens`, b.o.length === 6 && b.o.every((x) => ko(x) && x.link.endsWith('-en.webp')), JSON.stringify(b.o));
+    ok(`swap ${w}: one press brings all four originals back, the figure, its cut and what opens`, b.o.length === 4 && b.o.every((x) => ko(x) && x.link.endsWith('-en.webp')), JSON.stringify(b.o));
     ok(`swap ${w}: nothing moves`, y0 === y1 && a.h === b.h && b.o.every((x, i) => x.box === a.o[i].box && x.top === a.o[i].top), JSON.stringify([a.h, b.h, y0, y1, a.o.map((x) => x.top + ' ' + x.box), b.o.map((x) => x.top + ' ' + x.box)]));
     v = await open(); ok(`swap ${w}: the viewer opens the original, and doesn't call it translated`, /\.jpg$/.test(v.src) && v.nat && !/translated/.test(v.cap), JSON.stringify(v));
     await sleep(400); // the viewer hands focus back to its picture first

@@ -4,7 +4,7 @@ dek: I kept the parts of our spreadsheet and Jira that worked, fixed the parts t
 lens: Building
 order: 1
 stage: essay
-updated: 2026-12-27
+updated: 2026-12-28
 project: baze
 keywords: ["what comes after agile", "AI agent project management", "building internal tools with an AI agent", "double diamond for engineering teams", "replacing Jira with an internal tool"]
 tldr: "I built a planning tool from the parts of our spreadsheet and Jira that worked, and connected it to GitHub and Slack. Pull requests move tasks along, and our company agent turns Slack threads into tasks. Engineers get the background on a feature before we meet, so feature meetings start from the design."
@@ -88,15 +88,7 @@ I work on the tool the way I now do most of my frontend work: through the agent 
 <figcaption>One loop, from a screenshot to merged code. I do four of the steps and the agent does the rest.</figcaption>
 </figure>
 
-The agent researches first, and keeps what's best for the user apart from what's easy to build.[^3] Then it makes a prototype page. That has the current screen with its measurements, a few references from other products, and two or three options I can click through, on our own design tokens and with messy data. The agent says which one it would pick. I wrote up how the agent learned to work like this [in another piece](/writing/redesign-skill/).
-
-<figure class="ba">
-<div><p class="ba-l">Before</p><img src="/writing/the-sheet/card-before.jpg" data-en alt="A Baze vibe-coding project card before the redesign: a café app preview on top, then a blurred project name, a gray ‘idle’ status, ‘20 hours ago’ and an ‘app off’ tag stacked in three rows" loading="lazy" width="560" height="490"></div>
-<div><p class="ba-l">After, option B</p><img src="/writing/the-sheet/option-b.jpg" data-en alt="The same café project’s card in option B: the ‘idle’ status is a small chip on the preview, and under the blurred project name ‘app off’ and ‘20 hours ago’ share one line. At full size, all six cards on the option’s page, the second with its hover menu open" loading="lazy" width="1194" height="818" data-cut="13 182 390 321"></div>
-<figcaption>The prototype step on a Baze feature, November 2026: one vibe-coding project card as it was, and the same card in option B, which the agent recommended out of three. It’s one of the six cards on option B’s page. Test projects on our dev server, with some names and web addresses blurred.</figcaption>
-</figure>
-
-Once I choose, the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
+It draws two or three options, and I choose one ([another piece](/writing/redesign-skill/) is about how it learned to do that). Then the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
 
 When all of that is true and I say "merge", it merges. Most of these habits came from something I typed to it while we were working, and at least one I had to say twice.
 
@@ -105,13 +97,13 @@ When all of that is true and I say "merge", it merges. Most of these habits came
 <li><time>Oct 16</time><q>triage all pr comments and get it ready to merge by your standards</q><span>A fixed definition of done for every PR</span></li>
 <li><time>Oct 21</time><q>No need to go through a whole new round … for such a small change</q><span>A fast path for small follow-ups</span></li>
 <li><time>Oct 28</time><q>I already told you you can merge PRs like this</q><span>“Merge” means merge, once the checks pass</span></li>
-<li><time>Nov 10</time><q>Remember this for future redesign work</q><span>The prototype format above</span></li>
+<li><time>Nov 10</time><q>Remember this for future redesign work</q><span>The same format for every prototype</span></li>
 <li><time>Nov 10</time><q>You always have caching issues</q><span>Every before-and-after page carries the commit hash and capture time</span></li>
 </ol>
 <figcaption>Things I typed to the agent in autumn 2026, trimmed, and the rule each one became.</figcaption>
 </figure>
 
-The first version needed a lot more to feel intuitive, like hotkeys and notifications. The tool is connected to our company agent, so the whole team could keep building it the same way: once I agreed a feature was needed, anyone could add it or change it.[^4]
+The first version needed a lot more to feel intuitive, like hotkeys and notifications. The tool is connected to our company agent, so the whole team could keep building it the same way: once I agreed a feature was needed, anyone could add it or change it.[^3]
 
 ## Updates from GitHub and Slack
 
@@ -155,15 +147,16 @@ We test each release together. When the notes were in Notion, the agent turned t
 
 Now the changes in a release sit on the left as a list of things to test. On the right you type what you found, paste a screenshot and name an owner, and it's a task when you press Enter. That has to be as quick as writing a note, or people go back to notes.
 
-[Screenshot: A testing round in the tool: what to test on the left, what we found on the right, with owners and screenshots. Made-up data.]
+<figure>
+<img src="/writing/the-sheet/testing-round.webp" alt="A testing round in the tool. On the left, the changes in the release to test, grouped by area. On the right, a box to type in, and under it a table of ten things found, each with who reported it, its owner, its status and often a screenshot" loading="lazy" width="1920" height="1016">
+<figcaption>A testing round for a release. The people, tasks and numbers are made up, and the labels are translated from Korean.</figcaption>
+</figure>
 
 ## Our feature meetings, before and after
 
 We run each feature as a [double diamond](https://www.designcouncil.org.uk/resources/the-double-diamond/). Each engineer explores on their own with the AI and then we meet to decide, and we do that twice, once for the problem and once for the solution. In between we talk often and pass the work back and forth in small pieces, [hot potato](https://danmall.com/learn/process-craft/the-hot-potato-process/) style.
 
-By the time a feature reaches its first meeting, the Slack discussion and the business reasons behind it are already on the task, because the agent put them there, and the engineer has had a day to think about how to solve it.
-
-Our feature meetings used to open with the business context and why we needed the feature at all. Now everyone walks in on the same page, so we go straight to the ERD (a diagram of what's in the feature and how the parts relate) and the wireframes or prototype, and ask whether what we've architected solves the business problem. In the meetings I set up and run, we also fit the frontend and backend together, check that the architecture will scale with the business, and test the feature ourselves the way a user would.
+Our feature meetings used to open with the business context and why we needed the feature at all. Now the agent has already put the Slack discussion and the business reasons on the task, and the engineer has had a day to think about how to solve it. So we go straight to the ERD (a diagram of what's in the feature and how the parts relate) and the wireframes or prototype, and ask whether what we've architected solves the business problem. In the meetings I set up and run, we also fit the frontend and backend together, check that the architecture will scale with the business, and test the feature ourselves the way a user would.
 
 <figure class="dd">
 <svg viewBox="-6 0 412 120" role="img" aria-label="A double diamond. The two opening halves are shaded for AI work with each engineer; a dot marks a meeting at each point where a diamond closes.">
@@ -191,5 +184,4 @@ The question I had in mind for this piece was what comes after waterfall and agi
 *Drafted with my agent from an interview.*
 
 [^2]: A teammate helped me move it from a standalone app to behind Cloudflare Access.
-[^3]: Implementation constraints get their own section, so they can't change the recommendation without my seeing it.
-[^4]: One backend engineer wanted a status filter on "My tasks," so they opened a pull request and added it.
+[^3]: One backend engineer wanted a status filter on "My tasks," so they opened a pull request and added it.

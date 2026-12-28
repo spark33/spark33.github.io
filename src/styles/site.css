@@ -332,7 +332,7 @@ header.wrap{ position:relative; z-index:2; }
 .swap .link::after{ content:""; position:absolute; inset:-12px -8px; }
 :is(.prose, .pbody > .lead) .swap + figcaption{ margin-top:var(--s3); }
 /* what each of two pictures is, over it */
-.prose .ba-l{ margin-bottom:var(--s2); font-size:var(--fs-small); line-height:var(--lh-small); font-weight:var(--sans-w-strong); color:var(--ink); }
+:is(.prose, .pbody > .lead) .ba-l{ margin-bottom:var(--s2); font-size:var(--fs-small); line-height:var(--lh-small); font-weight:var(--sans-w-strong); color:var(--ink); }
 /* two pictures side by side */
 .prose figure.two{ display:grid; grid-template-columns:repeat(2, minmax(0, 368px)); gap:var(--s3) var(--s5); }
 .prose figure.two :is(.swap, figcaption){ grid-column:1 / -1; margin-top:0; }
@@ -340,6 +340,10 @@ header.wrap{ position:relative; z-index:2; }
 .prose figure.ba{ display:grid; grid-template-columns:repeat(2, minmax(0, 390px)); gap:var(--s3) var(--s5); align-items:start; }
 @media (max-width:40em){ .prose figure.ba{ grid-template-columns:minmax(0, 390px); } }
 .prose figure.ba :is(.swap, figcaption){ grid-column:1 / -1; margin-top:0; }
+/* whole screens instead of cards: half the figure each, one over the other on a phone. As the lead picture too */
+:is(.prose, .pbody > .lead) figure.ba.wide{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s3) var(--s5); align-items:start; }
+@media (max-width:40em){ :is(.prose, .pbody > .lead) figure.ba.wide{ grid-template-columns:minmax(0, 1fr); } }
+.pbody > .lead figure.ba :is(.swap, figcaption){ grid-column:1 / -1; margin-top:0; }
 
 /* widths: a paragraph is 34 x the body size (612px at 18: about 68-72 characters). The text column is wider (644 at 1440), so notes hang
    off the column, not off the narrower paragraph */

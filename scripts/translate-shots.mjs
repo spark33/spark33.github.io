@@ -5,7 +5,7 @@
 // Only words change: each box is filled with the color already behind it, and the translation is set in the color the Korean had. Nothing is
 // moved, added or unblurred, and words too small to read in the capture itself stay as they are. A box is [x, y, width, height, words, options] in the capture's px; ["tag", …] is a task's small release tag.
 // Options: s size, b weight, a align, clip "top" for a line the capture itself cuts, g the ground when it can't be read off the box, c the words' color when something
-// else in the box is stronger, hl [top, height, r, g, b] a marker line behind the words, as long as they are. pad px cleared around the box too, for the faint noise a JPEG leaves around letters.
+// else in the box is stronger, strike a line through the words, hl [top, height, r, g, b] a marker line behind the words, as long as they are. pad px cleared around the box too, for the faint noise a JPEG leaves around letters.
 // On a capture: small also writes <file>-en-<small>.webp (data-small),
 // lossless is for one so small that compression would show. The run fails when words don't fit their box.
 import fs from 'node:fs';
@@ -40,6 +40,7 @@ for (const name of names) {
       const size = o.s || (tag ? 11 : shot.size), align = o.a || (tag ? 'center' : shot.align || 'left'), lines = words.split('\n');
       x.font = `${o.b || (tag ? 700 : 400)} ${size}px ${tag ? '"JetBrains Mono"' : family}`; x.textBaseline = 'alphabetic'; x.textAlign = align;
       const cap = size * .72, lh = h / lines.length;
+      if (o.strike) { x.fillStyle = `rgb(${o.c || ink})`; x.fillRect(bx + 2, by + (h >> 1), x.measureText(words).width, 1); }
       if (o.hl) { x.fillStyle = `rgb(${o.hl.slice(2)})`; x.fillRect(bx + 2, o.hl[0], x.measureText(words).width, o.hl[1]); }
       x.fillStyle = `rgb(${o.c || ink})`;
       lines.forEach((t, i) => {
