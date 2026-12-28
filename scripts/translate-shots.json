@@ -140,15 +140,15 @@
     [329,262,46,18,"Chat",{"s":13.5,"b":600}], [441,159,18,20,"M",{"s":16,"b":700,"a":"center"}], [478,150,210,18,"Marketing project helper",{"s":14.5,"b":700}], [486,176,46,16,"School",{"s":12,"b":600,"a":"center"}],
     [427,206,335,18,"Sorts team project notes by 4P and STP.",{"s":14}], [427,264,170,17,"96 chats · edited Oct 18",{"s":12}], [714,262,46,18,"Chat",{"s":13.5,"b":600}], [826,159,18,20,"C",{"s":16,"b":700,"a":"center"}],
     [865,150,210,18,"Cover letter editor",{"s":14.5,"b":700}], [886,176,46,16,"Private",{"s":12,"b":600}], [814,206,335,18,"Reads your paragraphs and marks what to fix.",{"s":14}], [814,264,170,17,"41 chats · edited Oct 15",{"s":12}],
-    [1101,262,46,18,"Chat",{"s":13.5,"b":600}], [556,315,85,17,"Show all 6",{"s":13.5,"b":600}], [58,377,120,24,"Memory 49",{"s":18,"b":700}], [953,381,42,17,"On",{"s":13,"b":600}],
-    [1035,380,62,17,"Download",{"s":12.3,"b":600}], [1111,380,58,17,"Delete all",{"s":12.3,"b":600}], [46,412,420,18,"Updating memory · learned from 1,042 chats · only you can see it",{"s":12}], [47,456,38,16,"Profile",{"s":11,"b":600,"a":"center"}],
+    [1101,262,46,18,"Chat",{"s":13.5,"b":600}], [556,315,66,17,"Show all 6",{"s":12.8,"b":600}], [58,377,120,24,"Memory 49",{"s":18,"b":700}], [953,381,42,17,"On",{"s":13,"b":600}],
+    [1035,380,62,17,"Download",{"s":12.3,"b":600}], [1111,380,58,17,"Delete all",{"s":12.3,"b":600,"c":[152,58,58]}], [46,412,420,18,"Updating memory · learned from 1,042 chats · only you can see it",{"s":12}], [47,456,38,16,"Profile",{"s":11,"b":600,"a":"center"}],
     [45,500,32,16,"Study",{"s":11,"b":600,"a":"center"}], [46,544,30,16,"Style",{"s":11,"b":600,"a":"center"}], [46,588,30,16,"Likes",{"s":11,"b":600,"a":"center"}], [47,632,48,16,"Projects",{"s":11,"b":600,"a":"center"}],
     [187,455,800,18,"Third-year business student at Hanbit University · in the business society’s study group",{"s":14}], [187,499,800,18,"This term: finance, cost accounting, marketing, statistics · often asks how to read ratios like ROE",{"s":14}], [187,543,800,18,"Reports cite in APA 7, with numbered tables and figures · formal English in mail to professors",{"s":14}], [187,587,800,18,"Short answers, with sources · comparisons in a table",{"s":14}],
-    [187,631,800,18,"Marketing team project (4P, STP): team of four, does the research · presents in the second week of November",{"s":14}], [1130,457,29,14,"+4",{"s":12,"b":600,"a":"right"}], [1125,501,34,14,"+12",{"s":12,"b":600,"a":"right"}], [1130,545,29,14,"+6",{"s":12,"b":600,"a":"right"}],
-    [1130,589,29,14,"+9",{"s":12,"b":600,"a":"right"}], [1130,633,29,14,"+8",{"s":12,"b":600,"a":"right"}]
+    [187,631,800,18,"Marketing team project (4P, STP): on a team of four, doing the research · presents in the second week of November",{"s":14}], [1130,457,29,12,"+4",{"s":12,"b":600,"a":"right"}], [1125,501,34,12,"+12",{"s":12,"b":600,"a":"right"}], [1130,545,29,12,"+6",{"s":12,"b":600,"a":"right"}],
+    [1130,589,29,12,"+9",{"s":12,"b":600,"a":"right"}], [1130,633,29,12,"+8",{"s":12,"b":600,"a":"right"}]
   ] },
   "case-studio-b": { "file": "work/baze/studio-b.webp", "phone": [0, 0, 600, 482], "font": "Pretendard", "size": 14, "boxes": [
-    [26,20,95,30,"Studio",{"s":24,"b":700}], [1113,25,46,18,"New",{"s":14.5,"b":600}], [69,71,65,18,"Chatbots 6",{"s":11.8,"b":700}], [163,71,84,18,"Memory 49",{"s":13.5,"b":600}],
+    [26,20,95,30,"Studio",{"s":24,"b":700}], [1113,25,46,18,"New",{"s":14.5,"b":600}], [69,71,65,18,"Chatbots 6",{"s":11.2,"b":700}], [163,71,84,18,"Memory 49",{"s":13.5,"b":600}],
     [279,71,62,18,"Skills 6",{"s":13.5,"b":600}], [375,71,130,18,"Connections 10",{"s":13.5,"b":600}], [66,124,150,18,"Search my chatbots",{"s":13.5}], [305,124,30,18,"All",{"s":13.5,"b":700,"a":"center"}],
     [362,124,70,18,"School 3",{"s":13.5,"b":600}], [462,124,68,18,"Private 3",{"s":13.5,"b":600}], [42,170,45,17,"Name",{"s":11.5,"b":600}], [688,170,60,17,"Visibility",{"s":11.5,"b":600}],
     [812,170,45,17,"Chats",{"s":11.5,"b":600}], [896,170,50,17,"Edited",{"s":11.5,"b":600}], [51,216,18,18,"F",{"s":14,"b":700,"a":"center"}], [85,207,260,18,"Financial ratios coach",{"s":14,"b":700}],
@@ -180,21 +180,21 @@
   "case-store-before": { "file": "work/baze/store-before.webp", "phone": [580, 0, 620, 400], "font": "Pretendard", "size": 14, "boxes": [
     [29,33,28,17,"Home",{"s":9.2,"b":700,"a":"center"}], [66,31,222,22,"Chatbots      Skills      Connections",{"s":13.5,"b":600}], [946,33,220,18,"Search chatbots, skills, connections",{"s":12.5}], [27,91,200,24,"Picked for you",{"s":18,"b":700}],
     [63,137,89,17,"Deep research",{"s":12,"b":600}], [393,137,137,17,"Project tracking",{"s":12,"b":600}], [722,137,76,17,"Popular here",{"s":12,"b":600}], [1051,137,89,17,"Deep research",{"s":12,"b":600}],
-    [87,169,215,18,"Fact-check a claim",{"s":14,"b":700}], [87,190,215,19,"/fact-check · Mindlogic",{"s":13.5}], [415,191,100,17,"Official",{"s":13.5}], [744,169,200,18,"Make audiobooks",{"s":14,"b":700}],
+    [87,169,215,18,"Fact-check a claim",{"s":14,"b":700}], [87,190,215,19,"/fact-check · Mindlogic",{"s":13.5}], [415,191,100,17,"Official",{"s":13.5}], [744,169,200,18,"Make story audiobooks",{"s":14,"b":700}],
     [745,191,100,17,"K–12",{"s":13.5}], [1074,169,100,18,"Competitors",{"s":14,"b":700}], [42,221,285,41,"Checks each claim against two or more\nprimary sources, step by step.",{"s":14}], [370,221,290,41,"Searches the pages, databases and\nblocks in your Notion workspace.",{"s":14}],
     [1028,221,146,41,"Compares rivals’\nproducts, prices",{"s":14}], [288,280,34,18,"Add",{"s":14,"b":600}], [27,357,330,25,"Top 10 chatbots, Mindlogic test",{"s":18,"b":700}], [1085,361,54,18,"See all",{"s":14,"b":600}],
-    [100,412,260,18,"Make audiobooks",{"s":14,"b":700}], [100,433,120,16,"K–12",{"s":12.5}], [100,473,260,18,"Grants and benefits finder",{"s":14,"b":700}], [100,494,120,16,"Finance",{"s":12.5}],
+    [100,412,260,18,"Make story audiobooks",{"s":14,"b":700}], [100,433,120,16,"K–12",{"s":12.5}], [100,473,260,18,"Grants and benefits finder",{"s":14,"b":700}], [100,494,120,16,"Finance",{"s":12.5}],
     [100,534,260,18,"License exam planner",{"s":14,"b":700}], [100,555,120,16,"Career",{"s":12.5}], [100,596,260,18,"Housing lottery dates",{"s":14,"b":700}], [100,617,120,16,"Finance",{"s":12.5}],
     [100,657,260,18,"Naver API chatbot",{"s":14,"b":700}], [100,678,120,16,"Productivity",{"s":12.5}], [686,412,260,18,"Finance chatbot",{"s":14,"b":700}], [686,473,260,18,"Portfolio analysis",{"s":14,"b":700}],
     [686,494,120,16,"Finance",{"s":12.5}], [686,534,260,18,"Graduation checklist",{"s":14,"b":700}], [686,555,120,16,"Campus life",{"s":12.5}], [686,596,260,18,"Campus scholarships",{"s":14,"b":700}],
     [686,617,120,16,"Campus life",{"s":12.5}], [686,657,260,18,"Student discounts",{"s":14,"b":700}], [686,678,120,16,"Campus life",{"s":12.5}]
   ] },
   "case-store-after": { "file": "work/baze/store-after.webp", "phone": [0, 0, 620, 400], "font": "Pretendard", "size": 14, "boxes": [
-    [29,33,28,17,"Home",{"s":9.2,"b":700,"a":"center"}], [66,31,222,22,"Chatbots      Skills      Connections",{"s":13.5,"b":600,"v":1}], [26,109,580,38,"Find chatbots and skills to add to your chats",{"s":26,"b":700,"v":1}], [70,188,320,19,"Search chatbots, skills, connections",{"s":14}],
+    [29,33,28,17,"Home",{"s":9.2,"b":700,"a":"center"}], [66,31,222,22,"Chatbots      Skills      Connections",{"s":13.5,"b":600,"v":1}], [26,109,580,38,"Find chatbots, skills and connections for your chats",{"s":23,"b":700,"v":1}], [70,188,320,19,"Search chatbots, skills, connections",{"s":14}],
     [26,250,54,17,"Skills for",{"s":11.5,"v":1}], [116,249,54,18,"Writing",{"s":13.5,"b":600}], [221,249,49,18,"Research",{"s":10.4,"b":600}], [312,249,66,18,"Data",{"s":13.5,"b":600}],
     [431,249,78,18,"Design, images",{"s":10.7,"b":600}], [560,249,30,18,"Code",{"s":11.5,"b":600}], [27,434,200,24,"Picked for you",{"s":18,"b":700}], [63,480,89,17,"Deep research",{"s":12,"b":600}],
     [393,480,137,17,"Project tracking",{"s":12,"b":600}], [722,480,76,17,"Popular here",{"s":12,"b":600}], [1051,480,89,17,"Deep research",{"s":12,"b":600}], [87,512,215,18,"Fact-check a claim",{"s":14,"b":700}],
-    [87,533,215,19,"/fact-check · Mindlogic",{"s":13.5}], [415,534,100,17,"Official",{"s":13.5}], [744,512,200,18,"Make audiobooks",{"s":14,"b":700}], [745,534,100,17,"K–12",{"s":13.5}],
+    [87,533,215,19,"/fact-check · Mindlogic",{"s":13.5}], [415,534,100,17,"Official",{"s":13.5}], [744,512,200,18,"Make story audiobooks",{"s":14,"b":700}], [745,534,100,17,"K–12",{"s":13.5}],
     [1074,512,100,18,"Competitors",{"s":14,"b":700}], [42,564,285,41,"Checks each claim against two or more\nprimary sources, step by step.",{"s":14}], [370,564,290,41,"Searches the pages, databases and\nblocks in your Notion workspace.",{"s":14}], [1028,564,146,41,"Compares rivals’\nproducts, prices",{"s":14}],
     [288,623,34,18,"Add",{"s":14,"b":600}]
   ] },
