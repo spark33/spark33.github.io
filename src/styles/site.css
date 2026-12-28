@@ -226,17 +226,18 @@ header.wrap{ position:relative; z-index:2; }
 /* what's drawn when: with script the plant isn't there until it grows. Without it, with reduced motion and on paper it's a seed head */
 @media screen and (scripting:enabled){ html:not(.still) .dandelion .rest{ display:none; } }
 .dandelion[data-on] .rest{ display:none; }
-@media print{ .dandelion .rest{ display:inline !important; } .dandelion .live{ display:none; } }
+@media print{ .dandelion .rest{ display:inline !important; } .dandelion .live{ display:none; } .dandelion svg{ width:auto; height:80px; } .route{ max-width:250px; } }
 
 /* the way here: the map beside the story, under it where there's no room */
-.beside{ display:grid; grid-template-columns:minmax(0, 34em) minmax(0, 320px); justify-content:space-between; column-gap:var(--s7); }
+.beside{ display:grid; grid-template-columns:minmax(0, 34em) minmax(0, 336px); justify-content:space-between; column-gap:var(--s7); }
 .beside .measure{ max-width:34em; text-wrap:pretty; }
-.route{ margin-top:0; }
+.essay-block .beside > .route{ margin-top:0; }
 .route svg{ width:100%; height:auto; }
 .route text{ paint-order:stroke; stroke:var(--ground); stroke-width:4px; }
 .route .city{ font-size:14px; font-weight:var(--sans-w-strong); fill:var(--ink); }
 .route .hand{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:17px; fill:var(--note); }
 @media (max-width:74.99em){ .beside{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s6); } .route{ max-width:400px; } }
+@media (max-width:22.49em){ .route .city{ font-size:16px; } }   /* the drawing shrinks with the phone, its names don't go under 13 */
 /* its line, move by move, the first time it's on the screen */
 @media screen{
   .route.waits .hops path{ stroke-dasharray:1; stroke-dashoffset:1; visibility:hidden; }

@@ -7,7 +7,7 @@ import { forLang, isPh, PHOTO, SONG } from '../data/site';
 import { UI, loc, type Lang } from '../i18n';
 import { ink, ring, type Pt } from '../lib/pen';
 import { DOODLES, DANDELION, dandelion } from '../lib/drawings';
-import { ROUTE, COASTS, STOPS, PARENTS, HOPS } from '../lib/route';
+import { ROUTE, COASTS, STOPS, PARENTS, HOPS, HEAD } from '../lib/route';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = UI[lang], v = t.v2, r = v.route, { EXPERIENCE } = forLang(lang);
@@ -35,9 +35,9 @@ const { jeju, ...cities } = STOPS;
       <div class="col-body beside">
         <div>{!isPh(t.journey[0]) && t.journey.map((p) => <p class="measure" set:html={p} />)}</div>
         <figure class="route">
-          <svg class="drawn" viewBox={`0 0 ${ROUTE.w} ${ROUTE.h}`} role="img" aria-label={r.alt}>
+          <svg class="drawn" viewBox={ROUTE.box} role="img" aria-label={r.alt}>
             <g set:html={ink(COASTS.map((pts) => ({ pts, w: 1.25, pen: 'gray', wob: .9 })), 2)} />
-            <g class="hops" set:html={HOPS.map((pts, i) => ink([{ pts, w: 2, wob: 1.8 }], i + 4)).join('').replaceAll('<path', '<path pathLength="1"')} />
+            <g class="hops" set:html={HOPS.map((pts, i) => ink([{ pts, w: 2, wob: 2.4 }, ...(HOPS[i + 1] ? [] : [{ pts: HEAD, w: 2, wob: .6, sharp: true }])], i + 4)).join('').replaceAll('<path', '<path pathLength="1"')} />
             <g set:html={ink([...Object.values(cities).map((s) => dot(s.at)), { pts: ring(jeju.at[0], jeju.at[1], 2.6, 9), w: 1.5, pen: 'ink', wob: .3 }], 1)} />
             {Object.entries(STOPS).map(([k, s]) => <text class="city" x={s.name[0]} y={s.name[1]} text-anchor={s.name[2]}>{r[k as keyof typeof r]}</text>)}
             <text class="hand" x={PARENTS[0]} y={PARENTS[1]}>{r.parents}</text>

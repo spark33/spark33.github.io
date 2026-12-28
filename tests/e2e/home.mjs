@@ -101,8 +101,8 @@ export default async () => {
     const wr = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, ids: [...document.querySelectorAll('.rows > li')].map((l) => l.id), me: [...document.querySelectorAll('.rows .me')].map((m) => m.textContent.length > 4).every(Boolean), cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
     ok(`writing ${L || 'en'}: every listed piece as a row, with its facts line and its slug as the id; the nav marks Writing`, wr.ids.join() === LISTED.join() && wr.me && wr.cur === L + '/writing/', JSON.stringify(wr));
     await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
-    const ab = await p.evaluate(() => ({ blocks: [...document.querySelectorAll('.essay-block h2')].map((h) => h.textContent), places: document.querySelectorAll('.cv > li').length, did: document.querySelectorAll('.cv .did').length, story: document.querySelectorAll('#from p').length, tw: document.querySelectorAll('#how .towrite').length, cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
-    ok(`about ${L || 'en'}: where I'm from (the story), where I've worked (3 places, what I did at each job), how I work; the nav marks About`, ab.blocks.length === 3 && ab.places === 3 && ab.did === 3 && ab.story >= 3 && ab.tw === 0 && ab.cur === L + '/about/', JSON.stringify(ab));
+    const ab = await p.evaluate(() => ({ blocks: [...document.querySelectorAll('.essay-block h2')].map((h) => h.textContent), hello: document.querySelectorAll('.me .lead > p').length, places: document.querySelectorAll('.cv > li').length, story: document.querySelectorAll('#from p').length, cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
+    ok(`about ${L || 'en'}: the hello, where I'm from (the story), where I've worked (3 places); the nav marks About`, ab.hello === 3 && ab.blocks.length === 2 && ab.places === 3 && ab.story === 2 && ab.cur === L + '/about/', JSON.stringify(ab));
     await p.close();
   }
 };

@@ -8,6 +8,7 @@ export interface Stroke {
   w: number;        // the line's width, in the drawing's own units
   pen?: Pen;        // blue unless it says so
   wob?: number;     // how far a point can stray, side to side
+  sharp?: boolean;  // corners stay corners; without it the line runs smooth from point to point
   part?: number;    // how much of the line is there yet, 0 to 1
   alpha?: number;
 }
@@ -36,17 +37,18 @@ const cut = (pts: Pt[], part: number): Pt[] => {
   return out;
 };
 const n1 = (n: number) => +n.toFixed(1);
-/** One line as an SVG path: smooth between its points, each moved up to half of `wob`. */
-export const line = (pts: Pt[], r: () => number, wob = 1) => {
+/** One line as an SVG path: smooth between its points (or straight, for `sharp`), each moved up to half of `wob`. */
+export const line = (pts: Pt[], r: () => number, wob = 1, sharp = false) => {
   const q = pts.map(([x, y]) => [n1(x + (r() - .5) * wob), n1(y + (r() - .5) * wob)]), last = q.length - 1;
+  if (sharp) return `M${q.map((p) => p.join(' ')).join('L')}`;
   return `M${q[0].join(' ')}` + q.slice(1, last).map((p, i) => `Q${p.join(' ')} ${n1((p[0] + q[i + 2][0]) / 2)} ${n1((p[1] + q[i + 2][1]) / 2)}`).join('') + `L${q[last].join(' ')}`;
 };
 /** A drawing as <path> elements, for the inside of an <svg class="pen-drawn">. Neighbours in the same pen share one path. */
 export const ink = (strokes: Stroke[], seed: number) => {
   const r = rng(seed), out: { key: string; d: string }[] = [];
-  for (const { pts, w, pen = 'blue', wob = 1, part = 1, alpha = 1 } of strokes) {
+  for (const { pts, w, pen = 'blue', wob = 1, sharp, part = 1, alpha = 1 } of strokes) {
     if (part <= 0 || alpha <= 0) continue;
-    const key = `style="stroke:${PENS[pen]}" stroke-width="${w}"${alpha < 1 ? ` opacity="${alpha.toFixed(2)}"` : ''}`, d = line(part < 1 ? cut(pts, part) : pts, r, wob);
+    const key = `style="stroke:${PENS[pen]}" stroke-width="${w}"${alpha < 1 ? ` opacity="${alpha.toFixed(2)}"` : ''}`, d = line(part < 1 ? cut(pts, part) : pts, r, wob, sharp);
     if (out.at(-1)?.key === key) out.at(-1)!.d += d; else out.push({ key, d });
   }
   return out.map(({ key, d }) => `<path ${key} d="${d}"/>`).join('');

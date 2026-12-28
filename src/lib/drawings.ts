@@ -3,20 +3,20 @@
 import { clamp, ease, ring, rng, type Pt, type Stroke } from './pen';
 
 // ── in the text: 40 units tall. f is the frame, 0 the one they rest on
-const W2 = (lines: Pt[][]): Stroke[] => lines.map((pts) => ({ pts, w: 2, wob: 1.1 }));
+const W2 = (lines: Pt[][], sharp = false): Stroke[] => lines.map((pts) => ({ pts, w: 2, wob: 1.1, sharp }));
 export const DOODLES: Record<string, { w: number; at: (f: number) => Stroke[] }> = {
   // a football that bounces and turns
   ball: { w: 40, at: (f) => {
     const x = 20, y = 21 + [0, -3, -5, -3, 0, 1][f % 6], t = -1.57 + f * .12, at = (a: number, r: number): Pt => [x + Math.cos(a) * r, y + Math.sin(a) * r];
     const five = [0, 1, 2, 3, 4].map((i) => t + i * 1.2566);
-    return W2([ring(x, y, 14, 16), [...five, five[0]].map((a) => at(a, 5.2)), ...five.flatMap((a) => [[at(a, 5.2), at(a, 10)], [at(a - .36, 13.6), at(a, 10), at(a + .36, 13.6)]])]);
+    return [...W2([ring(x, y, 14, 16)]), ...W2([[...five, five[0]].map((a) => at(a, 5.2)), ...five.flatMap((a) => [[at(a, 5.2), at(a, 10)], [at(a - .36, 13.6), at(a, 10), at(a + .36, 13.6)]])], true)];
   } },
   // a controller; its two buttons go down in turn
   pad: { w: 54, at: (f) => W2([[[14, 11], [40, 11], [47, 15], [51, 30], [46, 35], [37, 27], [17, 27], [8, 35], [3, 30], [7, 15], [14, 11]], [[16, 14.5], [16, 22.5]], [[12, 18.5], [20, 18.5]],
     ring(36, f % 4 === 1 ? 21.5 : 20.5, f % 4 === 1 ? 1.3 : 2.2, 8), ring(41.5, f % 4 === 3 ? 17 : 16, f % 4 === 3 ? 1.3 : 2.2, 8)]) },
   // a puzzle piece that slides in and out
   piece: { w: 44, at: (f) => { const s = [0, 0, 1.5, 3, 3, 1.5][f % 6];
-    return W2([([[6, 13], [16, 13], [15, 9], [18, 5], [22, 6], [23, 10], [21, 13], [31, 13], [31, 21], [35, 19], [39, 21], [39, 25], [35, 27], [31, 25], [31, 36], [6, 36], [6, 13]] as Pt[]).map(([x, y]) => [x + s, y])]); } },
+    return W2([([[6, 13], [16, 13], [15, 9], [18, 5], [22, 6], [23, 10], [21, 13], [31, 13], [31, 21], [35, 19], [39, 21], [39, 25], [35, 27], [31, 25], [31, 36], [6, 36], [6, 13]] as Pt[]).map(([x, y]) => [x + s, y])], true); } },
 };
 
 // ── the dandelion: it's drawn, flowers, closes, goes to seed, and the wind takes it. 77 frames at 8 a second

@@ -124,13 +124,13 @@ export default async () => {
     const y = W.at(-1)[1], on = W.filter((x) => Math.abs(x[1] - y) < 8).length; return on === 1 && W.length > 1 ? e.textContent.trim().slice(-40) : ''; }).filter(Boolean);
   for (const [w, mobile] of [[360, true], [390, true], [430, true], [600, true], [768, false], [820, false], [1024, false], [1200, false], [1280, false], [1366, false], [1440, false]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h: 900, mobile }), bad = []; let n = 0;
-    for (const [path, sel] of [['/', '.story .dek, .story .told > p:not(.links)'], ['/writing/', '.rows .de'], ['/writing/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/writing/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.cv .did, #from p']]) {
+    for (const [path, sel] of [['/', '.story .dek, .story .told > p:not(.links)'], ['/writing/', '.rows .de'], ['/writing/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/writing/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.me .lead > p, #from p']]) {
       await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       n += await p.evaluate((q) => document.querySelectorAll(q).length, sel); bad.push(...(await p.evaluate(`(${lastWord})(${JSON.stringify(sel)})`)).map((x) => path + ' ' + x)); }
     ok(`line ends ${w} ${L || '/en'}: nothing ends on a line of one word`, n >= 25 && !bad.length, bad.join(' | ') || `${n} blocks`);
     if (w >= 768 && w < 1200) for (const path of ['/about/', '/work/baze/']) { await p.goto(B + L + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       const h = await p.evaluate(() => [...document.querySelectorAll('.essay-block > .col-head')].map((e) => { const b = e.nextElementSibling.getBoundingClientRect(), a = e.getBoundingClientRect(); return { t: e.textContent, n: Math.round(a.height / parseFloat(getComputedStyle(e).lineHeight)), gap: Math.round(b.top - a.bottom), in: Math.round(b.left - a.left) }; }));
-      ok(`line ends ${w} ${L || '/en'}${path}: section headings sit over their text, on one line`, h.length >= 3 && h.every((x) => x.n === 1 && x.gap >= 16 && x.gap <= 32 && x.in > 100), JSON.stringify(h)); }
+      ok(`line ends ${w} ${L || '/en'}${path}: section headings sit over their text, on one line`, h.length >= 2 && h.every((x) => x.n === 1 && x.gap >= 16 && x.gap <= 32 && x.in > 100), JSON.stringify(h)); }
     await p.close();
   }
 };
