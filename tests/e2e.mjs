@@ -11,7 +11,7 @@ const GROUPS = [
   // what it does: page swaps, keys, touch, reduced motion, the gate
   'nav', 'paper', 'copy', 'touch', 'mock', 'reduced', 'firstvisit', 'gate',
   // links, words and pages
-  'links', 'ko', 'home', 'about', 'rows', 'screens', 'lab', 'library', 'resume',
+  'links', 'ko', 'home', 'about', 'strip', 'strip-play', 'rows', 'screens', 'lab', 'library', 'resume',
   // the picture viewer, the recordings and the figures
   'travel', 'passes', 'play', 'clips', 'cuts', 'model', 'paints', 'records', 'board', 'spotify', 'song', 'sources', 'english', 'swap',
   // on paper, and at the reader's own text size
