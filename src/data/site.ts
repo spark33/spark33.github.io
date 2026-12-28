@@ -65,9 +65,9 @@ export const EXPERIENCE: Job[] = [
     line: 'Frontend architect and lead developer on client builds. Mentored six developers.' },
 ];
 
-// The photo in About, beside the hello. Drop the file in public/ (e.g. public/sean.jpg, at least 400px wide) and set src and the
-// file's own size; until then About shows nothing there.
-export const PHOTO = { src: '', width: 600, height: 600 };
+// The photos in About, beside the hello, in the order they pass (Sean's own, 2026-12-29). Files in public/, all 640x800. The timing in
+// site.css (photos-3) is for three: another number of photos needs its own keyframes.
+export const PHOTOS = ['/about/maples.webp', '/about/sea.webp', '/about/rooftop.webp'];
 
 // Sean's song, linked from About (Sean confirmed the link, 2026-12-28).
 export const SONG = { title: 'Dandelion', url: 'https://music.apple.com/us/album/dandelion/1706693579?i=1706693580' };
