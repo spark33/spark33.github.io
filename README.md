@@ -52,7 +52,7 @@ Three stylesheets, in this order (`src/layouts/Base.astro`):
 - `scripts/resume-pdf.sh`: each resume prints to one page with text that can be selected. The e2e run and the deploy both do this
 
 The e2e run needs Ubuntu with Chrome and a few packages; it says which if they're missing. `tests/run.sh` builds the site with a throwaway preview key and leaves logs and screenshots in `test-results/`.
-All of it takes about 35 minutes; `PART=layout,nav npm run test:e2e` runs only those groups, and pull requests run four of them.
+All of it takes about 35 minutes; `PART=layout,nav npm run test:e2e` runs only those groups, and pull requests run the seven in `tests.yml`.
 
 ## The preview gate
 
