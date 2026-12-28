@@ -21,6 +21,10 @@ export const DOODLES: Record<string, { w: number; at: (f: number) => Stroke[] }>
 
 // ── the dandelion: it's drawn, flowers, closes, goes to seed, and the wind takes it. 77 frames at 8 a second
 export const DANDELION = { w: 300, h: 112, still: 31, end: 76, fps: 8 };
+/** The run that starts by itself, as [second, frame]: the same story in four and a half seconds (what starts by itself has to be over within
+ *  five, or needs a button that stops it). The flower and the seed head are held for less, and the wind is quicker. */
+export const RUN: [s: number, f: number][] = [[0, 0], [1.2, 14], [1.45, 18], [2.1, 27], [2.4, 34], [4.5, 76]];
+export const runFrame = (s: number) => { const i = RUN.findIndex(([t]) => t > s); if (i < 0) return DANDELION.end; const [a, b] = [RUN[i - 1], RUN[i]]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); };
 const X = 20, Y = 108; // where the stem meets the ground
 const SEEDS = (() => {
   const r = rng(5), all = Array.from({ length: 17 }, (_, i) => ({ a: i * 2.39996, q: Math.sqrt((i + .6) / 17), sp: .75 + r() * .6, ph: r() * 6.28, go: 0 }));

@@ -1,13 +1,15 @@
 // About's drawings, moving (2026-12-28). The page has each of them drawn already (src/views/About.astro), and with reduced motion or
-// ?still=1 that's all there is. Otherwise: the three in the text wiggle for three seconds and sit still; and the dandelion grows, goes to seed and blows away, once, and again when you point at the song or the flower, or tap by them.
+// ?still=1 that's all there is. Otherwise: the three in the text wiggle for three seconds and sit still; and
+// the dandelion grows, goes to seed and blows away: once by itself, in under five seconds, and again at its own pace when you point at the
+// song or the flower, or tap by them. The library shows the same drawings, still.
 import { everyPage, onLeave } from './site';
 import { ink } from '../lib/pen';
-import { DOODLES, DANDELION, dandelion } from '../lib/drawings';
+import { DOODLES, DANDELION, dandelion, runFrame } from '../lib/drawings';
 
 const FPS = DANDELION.fps;
-/** Runs a flip book at 8 frames a second, to its last frame or until a frame returns false. Returns what stops it. */
-const flip = (end: number, draw: (f: number) => boolean | void, done = () => {}) => {
-  let f = 0; const t = setInterval(() => { if (f > end || draw(f++) === false) { clearInterval(t); done(); } }, 1000 / FPS);
+/** Runs a flip book, 8 frames a second unless it says so, to its last frame or until a frame returns false. Returns what stops it. */
+const flip = (end: number, draw: (f: number) => boolean | void, done = () => {}, fps = FPS) => {
+  let f = 0; const t = setInterval(() => { if (f > end || draw(f++) === false) { clearInterval(t); done(); } }, 1000 / fps);
   draw(f++); return () => clearInterval(t);
 };
 const seen = (el: Element, part: number, go: () => void) => {
@@ -16,27 +18,33 @@ const seen = (el: Element, part: number, go: () => void) => {
 };
 
 everyPage(() => {
-  if (document.documentElement.classList.contains('still')) return;
+  if (document.documentElement.classList.contains('still') || document.querySelector('.lib-part')) return;
   let left = false; onLeave(() => { left = true; });
   const wait = (ms: number, go: () => void) => { const t = setTimeout(() => { if (!left) go(); }, ms); onLeave(() => clearTimeout(t)); };
 
   document.querySelectorAll<HTMLElement>('[data-doodle]').forEach((el, n) => {
     const svg = el.querySelector('svg')!, d = DOODLES[el.dataset.doodle!];
-    seen(el, 1, () => wait(600 + n * 500, () => onLeave(flip(24, (f) => { svg.innerHTML = ink(d.at(f > 23 ? 0 : f), 5 + f % 4); }))));
+    seen(el, 1, () => wait(600 + n * 300, () => onLeave(flip(24, (f) => { svg.innerHTML = ink(d.at(f > 23 ? 0 : f), 5 + f % 4); }))));
   });
 
   const plant = document.querySelector<HTMLElement>('.dandelion'); if (!plant) return;
   const live = plant.querySelector<SVGGElement>('.live')!, link = plant.parentElement!.querySelector<HTMLElement>('a')!, words = link.closest('p')!;
   let stop: (() => void) | null = null, first = true;
-  const play = () => {
+  plant.dataset.on = ''; // from here the script draws it: the still one goes (site.css)
+  const play = (byItself = false) => {
     if (stop) return;
-    first = false; plant.dataset.on = '';
+    first = false;
     // beside the text the seeds have the open page; under it they stay low, and either way they fade before the edge of the window
     const room = Math.min(DANDELION.w, document.documentElement.clientWidth - plant.getBoundingClientRect().left - 4), lift = getComputedStyle(plant).position === 'absolute' ? 1 : .2;
-    stop = flip(DANDELION.end, (f) => { live.innerHTML = ink(dandelion(f, room, lift), f % 4 * 977 + 3); return f < 9 || live.childElementCount > 0; }, () => { live.replaceChildren(); stop = null; });
+    // by itself it goes by the clock, so a slow machine skips a frame and doesn't run over
+    const fps = byItself ? 12 : FPS, t0 = performance.now();
+    stop = flip(Infinity, (n) => {
+      const f = byItself ? runFrame((performance.now() - t0) / 1000) : n; if (f >= DANDELION.end) return false;
+      live.innerHTML = ink(dandelion(f, room, lift), Math.floor(n * FPS / fps) % 4 * 977 + 3); return f < 9 || live.childElementCount > 0;
+    }, () => { live.replaceChildren(); stop = null; }, fps);
   };
   onLeave(() => stop?.());
-  seen(plant, .8, () => wait(1200, () => { if (first) play(); }));
+  seen(plant, .8, () => wait(700, () => { if (first) play(true); }));
   // a mouse: the word or the flower itself. A finger: anywhere on the song's lines, or the flower; on the word it opens the song
   for (const el of [link, plant]) el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
   link.addEventListener('focus', () => { if (link.matches(':focus-visible')) play(); });

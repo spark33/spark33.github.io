@@ -1,7 +1,15 @@
 import { B, sleep, ok, mk } from '../helpers.mjs';
 
 // About's drawings (2026-12-28): the page is built with all of them, the song's dandelion plays once and again when asked, keeps off
-// the text and inside the window, and the map says where each move went
+// the text and inside the window, and the map says where each move went. The library has the same drawings, still
+// goes to another page the way a visitor does (the script stays, the page is swapped) and counts how often what was on this one is drawn after that
+const leave = async (p) => {
+  await p.evaluate(() => { window.kept = { was: 0, after: 0 }; const seen = new MutationObserver((l) => { window.kept[document.querySelector('.me') ? 'was' : 'after'] += l.length; });
+    for (const e of document.querySelectorAll('.dandelion .live, .doodle svg')) seen.observe(e, { childList: true }); });
+  await sleep(700); await p.evaluate(() => document.querySelector('.snav .links a').click()); await p.waitForFunction(() => /baze/.test(location.pathname) && !document.querySelector('.me')); await sleep(300);
+  return p.evaluate(async () => { const k = window.kept; if (!k) return { same: false }; k.after = 0; await new Promise((r) => setTimeout(r, 1200)); return { same: true, ...k }; });
+};
+
 export default async () => {
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 800, false], [820, 1100, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }), tag = `about ${w} ${L || '/en'}`;
@@ -27,24 +35,51 @@ export default async () => {
 
     // playing: nothing on the page moves, no seed crosses the text or leaves the window, and it ends
     const q = await mk({ w, h, mobile }); await q.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
-    await q.evaluate(() => { document.querySelector('.dandelion').scrollIntoView({ block: 'center', behavior: 'instant' }); window.kinds = { max: 0, off: [], moved: 0, runs: 0 };
+    await q.evaluate(() => { document.querySelector('.dandelion').scrollIntoView({ block: 'center', behavior: 'instant' }); window.kinds = { max: 0, off: [], moved: 0, runs: 0, late: 0, pens: [] };
       const at = () => document.querySelector('#from').getBoundingClientRect().top + scrollY, y0 = at(), live = document.querySelector('.dandelion .live');
-      new MutationObserver(() => { const ps = [...live.children]; if (!ps.length) { window.kinds.runs++; return; } window.kinds.max = Math.max(window.kinds.max, ps.length); if (at() !== y0) window.kinds.moved++;
+      new MutationObserver(() => { const ps = [...live.children], k = window.kinds; if (!ps.length) { k.runs++; k.to = performance.now(); return; } if (k.runs) k.late++; k.from ??= performance.now();
+        for (const e of ps) { const c = e.style.stroke; if (!k.pens.includes(c)) k.pens.push(c); } window.kinds.max = Math.max(window.kinds.max, ps.length); if (at() !== y0) window.kinds.moved++;
         const lines = [...document.querySelectorAll('.me .lead > p')].flatMap((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
         for (const e of ps) { const r = e.getBoundingClientRect(); if (r.right > innerWidth || r.left < 0) window.kinds.off.push('window ' + Math.round(r.right)); if (lines.some((l) => r.left < l.right - 1 && l.left < r.right - 1 && r.top < l.bottom - 3 && l.top < r.bottom - 3)) window.kinds.off.push('text ' + Math.round(r.top)); }
       }).observe(live, { childList: true }); });
     await q.waitForFunction(() => window.kinds.runs === 1, { timeout: 20000 }).catch(() => {});
+    await sleep(2500); // long enough for a second run to show, if there were one
     const k = await q.evaluate(() => ({ ...window.kinds, off: [...new Set(window.kinds.off)].slice(0, 5), over: document.documentElement.scrollWidth - innerWidth, rest: getComputedStyle(document.querySelector('.dandelion .rest')).display }));
-    ok(`${tag}: it plays once, off the text and inside the window, moves nothing and leaves nothing behind`, k.runs === 1 && k.max > 5 && !k.off.length && !k.moved && k.over <= 0 && k.rest === 'none', JSON.stringify(k));
+    ok(`${tag}: it plays once, off the text and inside the window, moves nothing and leaves nothing behind`, k.runs === 1 && !k.late && k.max > 5 && !k.off.length && !k.moved && k.over <= 0 && k.rest === 'none', JSON.stringify(k));
+    ok(`${tag}: by itself it's over within five seconds, the whole story in it: the stem, the flower, then the seeds`, k.to - k.from > 3000 && k.to - k.from < 5000 && k.pens.map((c) => /code-text|hilite|note/.exec(c)?.[0]).filter(Boolean).join() === 'code-text,hilite,note', `${Math.round(k.to - k.from)}ms ${k.pens}`);
     // and again: a mouse on the word, or a finger beside it; the link itself stays a link
     const spot = await q.evaluate(() => { const r = document.querySelector('#song').getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { x: r.left + r.width / 2, y: r.top + r.height / 2, link: !!e.closest('#song'), px: document.querySelector('#song').closest('p').getBoundingClientRect().left + 20, py: document.querySelector('#song').closest('p').getBoundingClientRect().bottom - 8 }; });
     if (mobile) await q.touchscreen.tap(spot.px, spot.py); else await q.mouse.move(spot.x, spot.y);
     await sleep(900); const again = await q.evaluate(() => document.querySelector('.dandelion .live').childElementCount);
     ok(`${tag}: it plays again when you ${mobile ? 'tap beside' : 'point at'} the song, and the link is still what's under the pointer`, again > 0 && spot.link && q.url().endsWith(L + '/about/'), JSON.stringify([again, spot.link]));
-    // leaving halfway stops it
-    await q.evaluate(() => document.querySelector('.snav .links a').click()); await q.waitForFunction(() => /baze/.test(location.pathname)); await sleep(500);
-    ok(`${tag}: leaving halfway leaves nothing behind`, await q.evaluate(() => !document.querySelector('.dandelion')));
+    // leaving halfway stops it: the drawing that's left behind isn't drawn on any more
+    const kept = await leave(q);
+    ok(`${tag}: leaving halfway stops the dandelion's timer`, kept.same && kept.was > 0 && !kept.after, JSON.stringify(kept));
     await q.close();
+  }
+  // the three small drawings: each moves, for about three seconds, and ends as the page was built. Leaving in the middle stops them too
+  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
+    const d = await mk({ w, h, mobile });
+    await d.evaluateOnNewDocument(() => { window.small = []; document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.doodle svg').forEach((e, i) => {
+      const o = window.small[i] = { built: e.innerHTML, looks: new Set(), n: 0 }; new MutationObserver(() => { o.n++; o.looks.add(e.innerHTML); o.from ??= performance.now(); o.to = performance.now(); }).observe(e, { childList: true }); })); });
+    await d.goto(B + '/about/', { waitUntil: 'networkidle0' }); await d.evaluate(() => document.querySelector('.doodle').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(6000);
+    const read = () => d.evaluate(() => window.small.map((o, i) => ({ n: o.n, looks: o.looks.size, ms: Math.round(o.to - o.from), end: document.querySelectorAll('.doodle svg')[i].innerHTML === o.built })));
+    const one = await read(); await sleep(1500); const two = await read();
+    ok(`about ${w}: each of the three small drawings moves for about three seconds, then sits still as it was built`, one.length === 3 && one.every((o, i) => o.looks > 8 && o.ms > 2000 && o.ms < 4500 && o.end && two[i].n === o.n), JSON.stringify([one, two.map((o) => o.n)]));
+    await d.goto(B + '/about/', { waitUntil: 'networkidle0' }); await d.evaluate(() => document.querySelector('.doodle').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(500);
+    const kept = await leave(d); ok(`about ${w}: leaving while the small drawings move stops them`, kept.same && kept.was > 0 && !kept.after, JSON.stringify(kept)); await d.close();
+  }
+  // without the script's file the seed head shows; in the library it does too, opened by itself or from About, and there it stays
+  const there = (p) => p.evaluate(() => [...document.querySelectorAll('.dandelion')].map((e) => { const g = e.querySelector('.rest'), c = getComputedStyle(g), r = g.getBoundingClientRect(); return c.display !== 'none' && c.visibility === 'visible' && r.width > 20 && r.height > 50 && !e.querySelector('.live').childElementCount; }));
+  const no = await mk(); let cut = 0; await no.setRequestInterception(true); no.on('request', (q) => { if (/_astro\/About\.[^/]*\.js/.test(q.url())) { cut++; q.respond({ contentType: 'text/javascript', body: '' }); } else q.continue(); });
+  await no.goto(B + '/about/', { waitUntil: 'networkidle0' }); await sleep(1500); const alone = await there(no);
+  ok("about: when the drawings' script doesn't arrive the seed head is there", cut > 0 && alone.length === 1 && alone[0], JSON.stringify([cut, alone])); await no.close();
+  for (const L of ['', '/ko']) {
+    const l = await mk(); await l.goto(B + L + '/library/', { waitUntil: 'load' }); await sleep(1500); const direct = await there(l);
+    ok(`${L}/library/: the dandelion is there, as a seed head`, direct.length > 0 && direct.every(Boolean), JSON.stringify(direct));
+    await l.goto(B + L + '/about/', { waitUntil: 'networkidle0' }); await l.evaluate((u) => { window.same = 1; const a = document.createElement('a'); a.href = u; document.querySelector('main').append(a); a.click(); }, L + '/library/');
+    await l.waitForFunction(() => document.querySelector('.lib-part')); await l.evaluate(() => document.querySelector('.dandelion').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(2500);
+    const from = await there(l); ok(`${L}/library/, from About: it's there and stays still`, from.length > 0 && from.every(Boolean) && await l.evaluate(() => window.same === 1), JSON.stringify(from)); await l.close();
   }
   // reduced motion: all of it drawn, none of it moving
   const r = await mk({ reduced: true }); await r.goto(B + '/about/', { waitUntil: 'networkidle0' }); const shot = () => r.evaluate(() => ({ html: document.querySelector('main').innerHTML, rest: getComputedStyle(document.querySelector('.dandelion .rest')).display, hop: getComputedStyle(document.querySelector('.hops path')).visibility }));

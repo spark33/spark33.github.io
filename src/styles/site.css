@@ -262,8 +262,10 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
   .me .page-head h1{ align-self:end; }
 }
 @media (max-width:47.99em){ .me .page-head{ padding-bottom:0; } .me .photo{ grid-column:1 / -1; grid-row:auto; justify-self:start; width:132px; } .me .page-head:has(> .photo) h1{ grid-column:1 / -1; } }
-/* what's drawn when: with script the plant isn't there until it grows. Without it, with reduced motion and on paper it's a seed head */
-@media screen and (scripting:enabled){ html:not(.still) .dandelion .rest{ display:none; } }
+/* the page comes with the plant as a seed head. The script takes that one down when it starts (data-on) and draws the rest; if it never does (the library,
+   a script that didn't load, reduced motion, paper) the seed head stays. It waits a second to show, so it doesn't flash before the plant grows */
+@media screen and (scripting:enabled){ html:not(.still) .dandelion .rest{ animation:rest-late 1s step-end; } }
+@keyframes rest-late{ from{ visibility:hidden; } }
 .dandelion[data-on] .rest{ display:none; }
 @media print{ .dandelion .rest{ display:inline !important; } .dandelion .live{ display:none; } .dandelion svg{ width:auto; height:80px; } }
 

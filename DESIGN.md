@@ -110,8 +110,8 @@ assembled from those two files; never edit a token there by hand, change the des
 22. **A message Sean typed is set as a message** (`.prose blockquote`, 2026-12-27): his exact words in quote marks, at the text's size, on the card gray. Never at a heading's size: readers took it for one.
 23. **About has four small drawings in the pen** (`src/lib/pen.ts`, `src/lib/drawings.ts`, 2026-12-28), from the page Sean had Informe draw: a ball, a controller and a puzzle piece in the hello, each after the
    word it draws, and the dandelion of Sean's song. `pen.ts` turns a few points into the hand's line, a little off at every point and the same for the same seed. The page is built with each of them drawn, so without a
-   script, with reduced motion, with `?still=1` and on paper they're all there. `src/scripts/drawn.ts` makes them move, at 8 frames a second: the three wiggle once for three seconds; the dandelion plays once, and again
-   when you point at the song or tap by it. Nothing loops, a timer ends with its drawing, nothing on the page moves to make room, and nothing crosses the text or the edge of the window. Screen readers skip them.
+   script, with reduced motion, with `?still=1` and on paper they're all there. `src/scripts/drawn.ts` makes them move, at 8 frames a second: the three wiggle once for three seconds; the dandelion plays once,
+   in under five seconds so it needs no button to stop it (WCAG 2.2.2), and again, slower, when you point at the song or tap by it. In the library they're still. Nothing loops, a timer ends with its drawing, nothing on the page moves to make room, and nothing crosses the text or the edge of the window. Screen readers skip them.
    The map beside the story isn't a drawing: gray land, one blue line for each move, no line through a name, names at 13px or more, and the route in words for screen readers (`src/lib/route.ts`).
 
 ## Nothing unfinished shows (2026-11-22)

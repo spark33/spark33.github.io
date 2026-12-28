@@ -32,7 +32,7 @@ jobs:
         run: npm run test:e2e
         timeout-minutes: 12 # shorter than the job's, so a run that hangs still leaves its logs
         env:
-          PART: layout,notes,links,nav,gate,library
+          PART: layout,notes,links,nav,gate,about,library
       - name: Keep the logs and screenshots of a failed run
         if: failure()
         uses: actions/upload-artifact@v7
