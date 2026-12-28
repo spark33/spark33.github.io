@@ -1,9 +1,9 @@
 ---
 title: AI 에이전트가 리디자인 전에 먼저 조사하게 만들기
-dek: "어수선하던 교육 캘린더를 고치다가 스킬이 하나 생겼다. 그 뒤로 이 스킬을 쓴 리디자인 세 가지까지, 뭐가 문제였고 나는 뭘 골랐는지 적었다."
+dek: "어수선하던 교육 캘린더를 고치다가 스킬이 하나 생겼다. 그 뒤로 이 스킬을 쓴 리디자인 몇 가지까지, 뭐가 문제였고 나는 뭘 골랐는지 적었다."
 lens: 만들기
 keywords: ["AI 에이전트 UI 리디자인", "제이콥의 법칙", "바퀴를 다시 발명하지 마라 UX", "Claude 에이전트 스킬", "정보 구조 기준 레퍼런스 리서치", "시안 레드팀"]
-tldr: "에이전트에게 리디자인을 맡기면 지금 있는 레이아웃을 보기 좋게 다듬어 온다. 그래서 교육 캘린더를 리디자인한 뒤에 그때 한 방식을 스킬로 적어 두게 했다. 화면부터 재고, 같은 문제를 이미 푼 제품을 찾아보고, 자기 시안의 허점까지 찾은 다음에 내가 고른다. 처음에는 에이전트가 단계를 빼먹었고, 빼먹은 단계가 규칙이 됐다. 그 뒤로 없앤 페이지 하나와 메뉴, 안 보이던 버튼에 이 스킬을 썼다."
+tldr: "에이전트에게 리디자인을 맡기면 지금 있는 레이아웃을 보기 좋게 다듬어 온다. 그래서 교육 캘린더를 리디자인한 뒤에 그때 한 방식을 스킬로 적어 두게 했다. 화면부터 재고, 같은 문제를 이미 푼 제품을 찾아보고, 자기 시안의 허점까지 찾은 다음에 내가 고른다. 처음에는 에이전트가 단계를 빼먹었고, 빼먹은 단계가 규칙이 됐다. 그 뒤로 없앤 페이지 하나와 메뉴, 안 보이던 버튼 같은 데에 이 스킬을 썼다."
 glance: [["만든 것", "ui-redesign-variants: 에이전트가 그리기 전에 먼저 조사하게 하는 스킬"], ["내 역할", "방향을 고르고, 과한 건 덜어 내고, 에이전트가 건너뛴 단계를 규칙으로 적게 했다"], ["팀", "사내 Claude 에이전트, 일부를 요청하고 구현한 팀원들"], ["시작", "2026년 10월, 팀이 교육 일정을 짜는 도구에서"]]
 figure: ["18개", "결국 없앤 페이지 하나에 만들어 본 레이아웃"]
 links: [["GitHub에서 스킬 보기", "https://github.com/spark33/spark33.github.io/tree/main/skills/ui-redesign-variants"]]
@@ -11,11 +11,11 @@ links: [["GitHub에서 스킬 보기", "https://github.com/spark33/spark33.githu
 
 AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에 나온다. 대개는 새로워 보일 때까지 같은 요소를 이리저리 옮겨 놓은 것이다. 하지만 사용자는 대부분의 시간을 다른 사이트에서 보내고, <span data-pen="highlight-1">내 사이트도 거기처럼 돌아가길 기대한다</span>.[^1]
 
-그래서 우리 에이전트에게 먼저 찾아보는 법을 가르쳤다. 팀 슬랙에 있는 Claude 기반 에이전트인데, 저장소를 읽고 브라우저를 돌리고 페이지를 올릴 줄 안다. 리디자인을 맡기면 이제 스킬을 하나 불러온다.[^2] 화면부터 재고, 같은 문제를 이미 푼 제품을 찾아보고, 시안을 여러 개 그린 다음 스스로 허점을 찾는다. 고르는 건 그다음에 내가 한다. 먼저 이 스킬이 나온 리디자인을 적고, 그 뒤로 스킬을 쓴 세 번을 이어서 적는다.
+그래서 우리 에이전트에게 먼저 찾아보는 법을 가르쳤다. 팀 슬랙에 있는 Claude 기반 에이전트인데, 저장소를 읽고 브라우저를 돌리고 페이지를 올릴 줄 안다. 리디자인을 맡기면 이제 스킬을 하나 불러온다.[^2] 화면부터 재고, 같은 문제를 이미 푼 제품을 찾아보고, 시안을 여러 개 그린 다음 스스로 허점을 찾는다. 고르는 건 그다음에 내가 한다. 먼저 이 스킬이 나온 리디자인을 적고, 그 뒤로 스킬을 쓴 리디자인도 몇 가지 이어서 적는다.
 
 ## 시안 세 개, 그리고 네 번째
 
-10월에 우리 팀이 교육 일정을 짜는 사내 도구를 리디자인해 달라고 했다. 아직 스킬이 없을 때다.
+10월에 에이전트에게 사내 도구 하나를 리디자인해 달라고 했다. 우리 팀이 교육 일정을 짤 때 쓰는 도구다. 아직 스킬이 없을 때였다.
 
 > I want to do a full redesign. Show multiple variants of each of the pages, based on references from other similar services.
 >
@@ -40,16 +40,16 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 <div class="v C"><div class="w time"></div><p><b>C</b> Float</p></div>
 <div class="v D"><div class="w grid" data-from=".A .grid"></div><div class="w time" data-from=".C .time"></div><i class="flag"></i><i class="flag f2"></i><i class="flag f3"></i><p><b>D</b> A의 월간 화면에 C의 타임라인을 두 번째 보기로 넣고, 빠진 게 있는 교육에는 표시를 달았다</p></div>
 </div>
-<figcaption>시안 네 개와 저마다 본뜬 제품을 그린 그림.</figcaption>
+<figcaption>시안 네 개와 각각 참고한 제품을 간단히 그렸다.</figcaption>
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">이전</p><img src="/writing/redesign-skill/calendar-before.webp" alt="예전 교육 캘린더. 큰 빨간 글씨의 ‘10월’과 설명 한 줄, 월 선택과 범례가 먼저 나오고 그 아래에서야 첫 주가 시작된다" loading="lazy" width="1440" height="900"></div>
-<div><p class="ba-l">이후</p><img src="/writing/redesign-skill/calendar-after.webp" alt="네 번째 시안. 헤더 한 줄과 툴바 한 줄 아래로 한 달이 다 보이고, 빠진 게 있는 교육에는 작은 표시가 붙어 있다" loading="lazy" width="1440" height="900"></div>
+<div><p class="ba-l">이전</p><img src="/writing/redesign-skill/calendar-before.webp" alt="예전 교육 캘린더. 큰 빨간 글씨의 ‘10월’과 설명 한 줄, 월 선택과 범례가 먼저 나오고 그 아래에서야 첫 주가 시작된다" loading="lazy" width="1440" height="900" data-phone="245 0 522 708"></div>
+<div><p class="ba-l">이후</p><img src="/writing/redesign-skill/calendar-after.webp" alt="네 번째 시안. 헤더 한 줄과 툴바 한 줄 아래로 한 달이 다 보이고, 빠진 게 있는 교육에는 작은 표시가 붙어 있다" loading="lazy" width="1440" height="900" data-phone="220 0 522 708"></div>
 <figcaption>교육 캘린더, 2026년 10월. 이전은 교육을 하나도 넣지 않은 예전 화면이다. 이후는 네 번째 시안의 프로토타입이고, 기관과 강사는 지어냈다.</figcaption>
 </figure>
 
-팀원 한 명이 에이전트와 함께 구현했고 그날 오후에 머지됐다.
+팀원 한 명이 에이전트와 함께 구현했고 그날 바로 머지됐다.
 
 그런데 사람들이 새 화면을 쓰기 시작하자 48시간 안에 절반쯤이 바뀌었다.
 
@@ -97,11 +97,11 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 <figcaption>레퍼런스 중 네 개. 리서치는 10월에 했고 이 캡처는 2026년 12월에 새로 떴다. App Store Connect는 로그인해야 볼 수 있어서 <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-submission-statuses/">Apple 도움말</a>로 대신했다. Polaris는 <a href="https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/badge">배지 가이드</a>에서 가져왔다.</figcaption>
 </figure>
 
-지금 스킬 맨 위에는 규칙 세 개가 있다.
+지금 스킬 맨 위에는 규칙이 여섯 개 있다. 앞의 세 개는 이날 생겼다.
 
 1. 리디자인을 부탁받으면 PR 말고 시안부터 보여 준다.
 2. 컴포넌트 하나라도 모든 단계를 돈다. 건너뛴 단계가 있으면 답장 첫 줄에 쓴다.
-3. 레퍼런스는 기억에서 꺼내지 말고 직접 조사해서 찾는다. 반례도 하나 넣는다.
+3. 레퍼런스는 기억에서 꺼내지 말고 직접 조사해서 찾는다. 시안마다 근거로 삼은 레퍼런스를 단다.
 
 우리 도구에만 해당하는 내용은 빼고 공개해 뒀다. Claude Code, Codex, Cursor 등에서 쓸 수 있다.
 
@@ -131,13 +131,13 @@ npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 <div class="pg"><b class="gone">Personalize</b><span class="gone">개요</span><span data-f>메모리</span><span data-f>데이터 연동</span></div>
 <div class="pg st"><b data-f>스튜디오</b><span data-f>내 챗봇</span></div>
 </div>
-<figcaption>무엇이 어디로 옮겨 갔는지 그린 그림.</figcaption>
+<figcaption>무엇이 어디로 옮겨 갔는지 간단히 그렸다.</figcaption>
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">이전, Personalize</p><img src="/writing/redesign-skill/studio-before.webp" alt="Personalize. 대화와 기억, 데이터 소스를 세는 넓고 어두운 배너가 있고, 그 아래 문장이 같은 수를 다시 센다. 맨 아래에는 카드 두 장이 있다" loading="lazy" width="1440" height="580"></div>
-<div><p class="ba-l">이후, 스튜디오</p><img src="/writing/redesign-skill/studio-after.webp" alt="스튜디오. 내 챗봇, 메모리, 데이터 연동이 옆 목록 하나에 모여 있고, 그 위 작은 카드에 수가 적혀 있다. 옆에는 챗봇 두 개가 있다" loading="lazy" width="1440" height="580"></div>
-<figcaption>둘 다 같은 테스트 계정이다. 수는 이제 세는 대상 옆에 한 번만 나온다. 채팅 제목은 흐리게 가렸다.</figcaption>
+<div><p class="ba-l">이전, Personalize</p><img src="/writing/redesign-skill/studio-before.webp" alt="Personalize. 대화와 기억, 데이터 소스를 세는 넓고 어두운 배너가 있고, 그 아래 문장이 같은 수를 다시 센다. 맨 아래에는 카드 두 장이 있다" loading="lazy" width="1440" height="580" data-phone="345 76 572 340"></div>
+<div><p class="ba-l">이후, 스튜디오</p><img src="/writing/redesign-skill/studio-after.webp" alt="스튜디오. 내 챗봇, 메모리, 데이터 연동이 옆 목록 하나에 모여 있고, 그 위 작은 카드에 수가 적혀 있다. 옆에는 챗봇 두 개가 있다" loading="lazy" width="1440" height="580" data-phone="246 60 572 340"></div>
+<figcaption>테스트 계정 화면이다. 수는 이제 작은 카드 하나에 한 번만 나온다. 채팅 제목과 챗봇 이름 하나는 흐리게 가렸다.</figcaption>
 </figure>
 
 ## 메뉴는 열한 개, 할 일은 다섯 가지
@@ -155,7 +155,7 @@ npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 <div class="g"><b>강좌 설정</b><div class="i"><span data-f style="--o:2">강좌</span><span data-f style="--o:10">내보내기</span></div></div>
 <div class="g"><b>도움말</b><div class="i"><span data-f style="--o:11">사용법</span></div></div>
 </div>
-<figcaption>메뉴를 그린 그림. 빠진 항목은 없다. 사용법은 다섯 가지 아래에 따로 뒀다.</figcaption>
+<figcaption>메뉴를 간단히 그렸다. 빠진 항목은 없고, 사용법은 다섯 가지 아래에 따로 뒀다.</figcaption>
 </figure>
 
 문항 목록은 한 페이지였다. 모든 문항이 큰 카드로 펼쳐져 있었고, 승인도 카드마다 하나씩 해야 했다.
@@ -187,7 +187,7 @@ npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 
 우리 코딩 에이전트는 일하다가 API 키 같은 게 필요하면 멈추고 물어본다. 메시지 입력창 위에 카드를 띄우는데, 그 자리의 높이가 360px이다. 카드는 542px이었다.
 
-<figure class="mo mo-card" data-a="이전" data-b="이후">
+<figure class="mo mo-card" data-a="이전" data-b="에이전트 시안">
 <div class="mo-s">
 <div class="win"></div>
 <div class="crd"><p class="hd">API 키</p><div class="fl"><span class="tx only-a"></span><span></span><span></span><span></span></div><p class="ft"><u data-f>저장</u></p></div>
@@ -195,7 +195,7 @@ npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 <p class="say only-a">검은 네모가 실제로 보이던 부분이다. <b>저장</b>도, 다음 카드도 그 아래에 있었다.</p>
 <p class="say only-b">카드는 한 번에 하나만 뜬다. 입력란은 스크롤되고 제목과 <b>저장</b>은 제자리에 있다.</p>
 </div>
-<figcaption>그림이다. 첫 그림은 실제 비율대로 그렸다.</figcaption>
+<figcaption>캡처가 아니라 그림이다. ‘이전’은 실제 비율에 맞췄다.</figcaption>
 </figure>
 
 이번에는 팀원이 스킬을 돌렸다. 에이전트가 찾아본 다른 코딩 도구들은 요청 하나를 결정 하나로 다루고 버튼을 바로 옆에 둔다. 에이전트가 그린 시안도 그렇게 했다.

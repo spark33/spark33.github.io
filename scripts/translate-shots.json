@@ -77,26 +77,26 @@
   "baze-buttons-gray": { "file": "writing/palette/baze-buttons-gray.webp", "lossless": true, "font": "Pretendard", "size": 14, "boxes": [
     [31,16,97,18,"Stay logged in"], [326,16,136,18,"Forgot password?",{"a":"right","b":500}], [203,60,66,19,"Log in",{"a":"center","b":600}]
   ] },
-  "studio-before": { "file": "writing/redesign-skill/studio-before.webp", "font": "Pretendard", "size": 14, "boxes": [
+  "studio-before": { "file": "writing/redesign-skill/studio-before.webp", "phone": [345, 76, 572, 340], "font": "Pretendard", "size": 14, "boxes": [
     [48,82,120,20,"New chat",{"s":14,"b":500}], [48,152,120,20,"Studio",{"s":14,"b":500}], [48,187,120,20,"Store",{"s":14,"b":500}], [48,222,120,20,"Projects",{"s":14,"b":500}], [13,271,50,18,"Agents",{"s":12,"b":500}],
     [48,300,140,20,"Video",{"s":14,"b":500}], [48,335,140,20,"Images",{"s":14,"b":500}], [48,440,140,20,"Meeting notes",{"s":14,"b":500}], [48,475,140,20,"More",{"s":14,"b":500}], [13,524,66,18,"My chats",{"s":12,"b":500}],
-    [1348,14,38,20,"E2E",{"s":14,"b":600}], [381,90,49,18,"Overview",{"s":10,"b":600}], [452,89,64,20,"Memory",{"s":14,"b":500}], [535,89,120,20,"Data connections",{"s":14,"b":500}], [551,167,62,16,"My AI",{"s":12,"b":700}],
-    [539,194,446,46,"AI is getting to know E2E",{"s":32,"b":700}], [539,251,480,20,"The more you chat and connect, the better it knows you.",{"s":14,"b":500}], [584,299,30,18,"chats",{"s":11,"b":500}], [651,299,54,18,"memories",{"s":11,"b":500}], [747,299,66,18,"sources",{"s":12,"b":500}],
+    [1348,14,38,20,"E2E",{"s":14,"b":600}], [380,90,52,18,"Overview",{"s":11,"b":600}], [452,89,64,20,"Memory",{"s":11,"b":500}], [535,89,120,20,"Data connections",{"s":11,"b":500}], [551,167,62,16,"My AI",{"s":12,"b":700}],
+    [539,194,446,46,"AI is getting to know E2E",{"s":32,"b":700}], [539,251,480,20,"The more you chat and connect, the better it knows you.",{"s":14,"b":500}], [584,299,30,18,"chats",{"s":11,"b":500}], [651,299,54,18,"memory",{"s":11,"b":500}], [747,299,66,18,"sources",{"s":11,"b":500}],
     [379,376,120,28,"Overview",{"s":20,"b":700}], [370,448,520,20,"1 thing remembered from 108 chats so far. It learns as you chat.",{"s":14,"b":500}], [412,534,100,18,"Memory",{"s":14,"b":600}], [412,556,150,17,"Learned from chats",{"s":12,"b":500}], [905,534,140,18,"Data connections",{"s":14,"b":600}],
     [905,556,150,17,"Connected sources",{"s":12,"b":500}]
   ] },
-  "studio-after": { "file": "writing/redesign-skill/studio-after.webp", "font": "Pretendard", "size": 14, "boxes": [
+  "studio-after": { "file": "writing/redesign-skill/studio-after.webp", "phone": [246, 60, 572, 340], "font": "Pretendard", "size": 14, "boxes": [
     [48,82,120,20,"New chat",{"s":14,"b":500}], [48,117,120,20,"Studio",{"s":14,"b":700}], [48,152,120,20,"Store",{"s":14,"b":500}], [48,187,120,20,"Projects",{"s":14,"b":500}], [13,236,50,18,"Agents",{"s":12,"b":500}],
     [48,265,140,20,"Video",{"s":14,"b":500}], [48,300,140,20,"Images",{"s":14,"b":500}], [48,405,140,20,"Meeting notes",{"s":14,"b":500}], [48,440,140,20,"More",{"s":14,"b":500}], [13,489,66,18,"My chats",{"s":12,"b":500}],
     [260,14,60,20,"Studio",{"s":14,"b":700}], [1358,14,38,20,"E2E",{"s":14,"b":600}], [282,96,17,18,"E",{"s":12,"b":600,"a":"center"}], [317,87,60,20,"E2E",{"s":16,"b":700}], [317,109,176,15,"Mindlogic test · test group · student",{"s":10,"b":500}],
     [272,146,100,18,"Use memory",{"s":12,"b":600}], [272,188,80,18,"Chats",{"s":13,"b":500}], [272,213,80,18,"Memories",{"s":13,"b":500}], [272,237,120,18,"Connections",{"s":13,"b":500}], [302,297,110,20,"My chatbots",{"s":14,"b":600}],
     [302,337,100,20,"Memory",{"s":14,"b":500}], [302,377,130,20,"Data connections",{"s":14,"b":500}], [530,81,127,28,"My chatbots",{"s":20,"b":700,"c":[37,37,37]}], [658,89,120,18,"2 of 2 shown",{"s":12,"b":500,"c":[90,90,90]}], [1114,86,130,20,"Search chatbots…",{"s":14,"b":500}],
     [1368,85,44,20,"New",{"s":14,"b":600}], [541,132,46,18,"Scope:",{"s":13,"b":500}], [657,132,27,18,"All",{"s":13,"b":500}], [732,132,66,18,"Visibility:",{"s":13,"b":500}], [847,132,27,18,"All",{"s":13,"b":500}],
-    [922,132,40,18,"Sort:",{"s":13,"b":500}], [999,132,46,18,"Newest",{"s":12.5,"b":500}], [590,195,220,22,"My chatbotasdfasdfasdf",{"s":16,"b":700}], [615,225,27,13,"Public",{"s":8.5,"b":500}], [649,225,52,13,"Can edit",{"s":11,"b":500}],
+    [922,132,40,18,"Sort:",{"s":13,"b":500}], [999,132,46,18,"Newest",{"s":12.5,"b":500}], [615,225,27,13,"Public",{"s":8.5,"b":500}], [649,225,52,13,"Can edit",{"s":11,"b":500}],
     [545,250,130,20,"Made by me",{"s":14,"b":500}], [545,302,140,16,"Saved May 27, 2026",{"s":11,"b":500}], [902,302,46,16,"Chat",{"s":12,"b":600}], [1043,195,220,22,"Biology homework helper",{"s":16,"b":700}], [1068,225,37,13,"Private",{"s":10.5,"b":500}],
     [1113,225,51,13,"Can edit",{"s":11,"b":500}], [998,250,130,20,"Made by me",{"s":14,"b":500}], [998,302,140,16,"Saved Sep 10, 2026",{"s":11,"b":500}], [1355,302,46,16,"Chat",{"s":12,"b":600}]
   ] },
-  "calendar-before": { "file": "writing/redesign-skill/calendar-before.webp", "font": "Pretendard", "size": 14, "boxes": [
+  "calendar-before": { "file": "writing/redesign-skill/calendar-before.webp", "phone": [245, 0, 522, 708], "font": "Pretendard", "size": 14, "boxes": [
     [19,17,150,45,"Mindlogic training\nlibrary",{"s":16,"b":700}], [47,80,150,20,"Training calendar",{"s":15,"b":600}], [47,116,150,20,"Training by org",{"s":15,"b":500}], [47,151,130,20,"Lesson builder",{"s":15,"b":500}], [47,186,130,20,"Lesson archive",{"s":15,"b":500}],
     [47,222,130,20,"Accounts",{"s":15,"b":500}], [35,772,66,17,"Internal",{"s":12,"b":500}], [19,803,63,20,"Admin",{"s":15,"b":600}], [92,806,26,15,"Staff",{"s":10,"b":600,"a":"center"}], [121,858,62,20,"Log out",{"s":15,"b":600}],
     [287,33,265,17,"Updated from the Mindlogic training calendar ↗",{"s":12,"b":500}], [287,60,170,18,"Training calendar · 2026",{"s":14,"b":500}], [287,86,210,52,"October",{"s":46,"b":700}], [287,145,180,20,"0 trainings / 0 done",{"s":15,"b":500}], [287,181,230,20,"All trainings on one calendar.",{"s":15,"b":500}],
@@ -106,7 +106,7 @@
     [971,296,40,17,"Thu",{"s":12,"b":600,"a":"center"}], [1127,296,40,17,"Fri",{"s":12,"b":600,"a":"center"}], [1283,296,40,17,"Sat",{"s":12,"b":600,"a":"center"}], [1250,329,108,17,"Foundation Day",{"s":12,"b":600,"a":"right"}], [465,457,112,17,"Substitute holiday",{"s":12,"b":600,"a":"right"}],
     [1100,457,101,17,"Hangul Day",{"s":12,"b":600,"a":"right"}], [629,587,27,13,"Today",{"s":8.5,"b":600,"a":"center"}]
   ] },
-  "calendar-after": { "file": "writing/redesign-skill/calendar-after.webp", "font": "Pretendard", "size": 14, "boxes": [
+  "calendar-after": { "file": "writing/redesign-skill/calendar-after.webp", "phone": [220, 0, 522, 708], "font": "Pretendard", "size": 14, "boxes": [
     [15,20,195,20,"Mindlogic training library",{"s":14.5,"b":700}], [39,63,140,20,"Training calendar",{"s":15,"b":600}], [39,99,140,20,"Training by org",{"s":15,"b":500}], [39,135,140,20,"Lesson builder",{"s":15,"b":500}], [39,171,140,20,"Lesson archive",{"s":15,"b":500}],
     [39,207,140,20,"Accounts",{"s":15,"b":500}], [15,833,120,20,"Trainer 2 · staff",{"s":14,"b":600}], [23,866,14,16,"A",{"s":12,"b":500,"a":"center"}], [151,866,47,17,"Log out",{"s":12,"b":500}], [243,16,92,24,"Calendar",{"s":18,"b":700}],
     [376,18,41,20,"Today",{"s":13.5,"b":500,"a":"center"}], [516,16,130,24,"October 2026",{"s":17,"b":600}], [1131,18,56,20,"To check",{"s":13,"b":600}], [1241,18,68,20,"+ Time off",{"s":13.5,"b":500}], [1338,18,68,20,"+ Training",{"s":13.5,"b":600}],

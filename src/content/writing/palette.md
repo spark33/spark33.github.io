@@ -63,7 +63,7 @@ In July Mindlogic decided on a new consumer brand for FactChat, Baze. It came wi
 
 Pages built on the old blues and violets lost their structure. We had been using blue to show people where to look first, and now it was gone.
 
-On September 1 we put coral where the blue had been, and dropped it the same day. A main color needs a whole range, from pale backgrounds to dark buttons, and the dark end of coral was almost our error red. A mock in black looked like grayscale. My note in the team channel that day was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary."
+By September 1 we had tried coral where the blue had been, and dropped it. A main color needs a whole range, from pale backgrounds to dark buttons, and the dark end of coral was almost our error red. A mock in black looked like grayscale. My note in the team channel on September 1 was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary."
 
 <figure class="skins">
 <ol role="list">

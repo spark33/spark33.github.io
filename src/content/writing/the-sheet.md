@@ -148,7 +148,7 @@ We test each release together. When the notes were in Notion, the agent turned t
 Now the changes in a release sit on the left as a list of things to test. On the right you type what you found, paste a screenshot and name an owner, and it's a task when you press Enter. That has to be as quick as writing a note, or people go back to notes.
 
 <figure>
-<img src="/writing/the-sheet/testing-round.webp" alt="A testing round in the tool. On the left, the changes in the release to test, grouped by area. On the right, a box to type in, and under it a table of ten things found, each with who reported it, its owner, its status and often a screenshot" loading="lazy" width="1920" height="1016">
+<img src="/writing/the-sheet/testing-round.webp" alt="A testing round in the tool. On the left, the changes in the release to test, grouped by area. On the right, a box to type in, and under it the first five of ten things found, each with who reported it, its owner, its status and often a screenshot" loading="lazy" width="1920" height="688" data-phone="480 133 580 555">
 <figcaption>A testing round for a release. The people, tasks and numbers are made up, and the labels are translated from Korean.</figcaption>
 </figure>
 
@@ -175,9 +175,7 @@ Our feature meetings used to open with the business context and why we needed th
 
 ## What I'm still working on
 
-Filing work is now easier than deciding on it. The agent can write a good task in a minute, but choosing whether to do it still takes a person, so tasks pile up waiting for one.
-
-Testing items don't always get closed, either. A merged pull request moves its task by itself, and what we find in testing needs something like that too.
+Filing work is now easier than deciding on it. The agent can write a good task in a minute, but choosing whether to do it still takes a person, so tasks pile up waiting for one. Testing items don't always get closed, either.
 
 The question I had in mind for this piece was what comes after waterfall and agile. My guess is something like how we work now. The agent keeps the plan up to date from work people are doing anyway, and an engineer gets a day with the problem and the AI before anyone meets about it. We're one team, though, and we've only worked this way since October 2026.
 
