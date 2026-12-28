@@ -16,7 +16,7 @@ export async function contentLeft(): Promise<string[]> {
       const meta = en.find((x) => x.id === p.id);
       if (!meta || !listed(meta)) continue;
       const n = (p.body ?? '').split(GAP).length - 1 + (p.data.tldr && isPh(p.data.tldr) ? 1 : 0);
-      if (c === 'writing' && !p.data.published) left.push(`${c}/${p.id}: no \`published\` date`); // without one it stays out of search
+      if (c === 'writing' && !meta.data.published) left.push(`${c}/${p.id}: no \`published\` date`); // without one it stays out of search
       if (n) left.push(`${c}/${p.id}: ${n} gap${n > 1 ? 's' : ''}`);
     }
   }
