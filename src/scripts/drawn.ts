@@ -6,9 +6,9 @@ import { ink } from '../lib/pen';
 import { DOODLES, DANDELION, dandelion } from '../lib/drawings';
 
 const FPS = DANDELION.fps;
-/** Runs a flip book at 8 frames a second. Returns what stops it. */
-const flip = (end: number, draw: (f: number) => void, done = () => {}) => {
-  let f = 0; const t = setInterval(() => { if (f > end) { clearInterval(t); done(); } else draw(f++); }, 1000 / FPS);
+/** Runs a flip book at 8 frames a second, to its last frame or until a frame returns false. Returns what stops it. */
+const flip = (end: number, draw: (f: number) => boolean | void, done = () => {}) => {
+  let f = 0; const t = setInterval(() => { if (f > end || draw(f++) === false) { clearInterval(t); done(); } }, 1000 / FPS);
   draw(f++); return () => clearInterval(t);
 };
 const seen = (el: Element, part: number, go: () => void) => {
@@ -36,7 +36,7 @@ everyPage(() => {
     first = false; plant.dataset.on = '';
     // beside the text the seeds have the open page; under it they stay low, and either way they fade before the edge of the window
     const room = Math.min(DANDELION.w, document.documentElement.clientWidth - plant.getBoundingClientRect().left - 4), lift = getComputedStyle(plant).position === 'absolute' ? 1 : .2;
-    stop = flip(DANDELION.end, (f) => { live.innerHTML = ink(dandelion(f, room, lift), f % 4 * 977 + 3); }, () => { live.replaceChildren(); stop = null; });
+    stop = flip(DANDELION.end, (f) => { live.innerHTML = ink(dandelion(f, room, lift), f % 4 * 977 + 3); return f < 9 || live.childElementCount > 0; }, () => { live.replaceChildren(); stop = null; });
   };
   onLeave(() => stop?.());
   seen(plant, .8, () => wait(1200, () => { if (first) play(); }));
