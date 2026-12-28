@@ -5,7 +5,7 @@ export default async () => {
   const open = async (path, w, h, mobile = false) => { const p = await mk({ w, h, mobile }); await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); return p; };
   for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [360, 740, true], [320, 640, true]]) for (const L of ['', '/ko']) {
     const tag = `passes ${w} ${L || '/en'}`;
-    let p = await open(L + '/writing/redesign-skill/', w, h, mobile);
+    let p = await open(L + '/work/redesign-skill/', w, h, mobile);
     const cp = await p.evaluate(async () => { const pre = document.querySelector('.prose pre'), c = pre.querySelector('code'), b = pre.querySelector('.cp'), R = (e) => e.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(c);
       const lines = [...rg.getClientRects()], at = c.textContent.indexOf('--skill'), tw = document.createTreeWalker(c, 4); let n, whole = 0; while ((n = tw.nextNode())) { const k = n.data.indexOf('--skill'); if (k >= 0) { const q = document.createRange(); q.setStart(n, k); q.setEnd(n, k + 7); whole = new Set([...q.getClientRects()].map((x) => Math.round(x.top))).size; } }
       const o = { flag: at < 0 ? 0 : whole, under: R(b).top - R(c).bottom, gap: R(b).left - Math.max(...lines.map((r) => r.right)), pre: pre.scrollWidth - pre.clientWidth, code: c.scrollWidth - c.clientWidth, h: R(pre).height, hit: parseFloat(getComputedStyle(b, '::after').height), stop: pre.tabIndex };
@@ -18,7 +18,7 @@ export default async () => {
     const px = await p.evaluate(() => [...document.querySelectorAll('.prose .px i span')].map((s) => { const r = document.createRange(); r.selectNodeContents(s); return Math.round(s.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom); }));
     ok(`${tag}: the header labels sit above their line`, px.length === 2 && px.every((n) => n >= 1), px.join());
     await p.close();
-    p = await open(L + '/writing/data-model/', w, h, mobile);
+    p = await open(L + '/work/data-model/', w, h, mobile);
     const g = await p.evaluate(() => { const s = document.querySelector('.crrud .scroll'), ths = [...s.querySelectorAll('th')]; s.focus(); return { focus: document.activeElement === s, name: s.getAttribute('aria-label'), role: s.getAttribute('role'), bad: ths.filter((t) => !t.textContent.trim() || !t.scope).length, over: s.scrollWidth - s.clientWidth, cap: !!document.querySelector('.crrud > figcaption') }; });
     if (g.over > 0) { for (let i = 0; i < 3; i++) { await p.keyboard.press('ArrowRight'); await sleep(200); } g.moved = await p.evaluate(() => document.querySelector('.crrud .scroll').scrollLeft); }
     ok(`${tag}: the table's cells are all named, and the keyboard scrolls it where it's wider than the screen`, g.focus && g.name && g.role === 'region' && g.bad === 0 && g.cap && (g.over <= 0 || g.moved > 0), JSON.stringify(g));
@@ -33,7 +33,7 @@ export default async () => {
     const qr = says.find((x) => x.some((c) => c[1] === '?')) || [];
     ok(`${tag}: a screen reader gets a table: 14 rows, a name for each, and "?" as the third answer in its row`, rows.length === 14 && says[0].filter((c) => c[0] === 'columnheader').length === 6 && says.filter((x) => x.length === 6 && x[0][0] === 'rowheader' && x[0][1]).length === 11 && qr.length === 6 && qr[3][1] === '?' && qr[0][1] === (L ? '사용자가 곡을 좋아함' : 'User likes Track'), JSON.stringify([rows.length, says[0], qr]));
     await p.close();
-    p = await open(L + '/writing/the-sheet/', w, h, mobile);
+    p = await open(L + '/work/the-sheet/', w, h, mobile);
     const sh = await p.evaluate(() => { const li = [...document.querySelectorAll('.prose .flow li')], ol = li[0].parentElement.getBoundingClientRect(), arrow = (e) => getComputedStyle(e, '::after').content.includes('→');
       const ends = li.filter((e, i) => arrow(e) && li[i + 1] && Math.abs(li[i + 1].getBoundingClientRect().top - e.getBoundingClientRect().top) > 4).length;
       const t = [...document.querySelectorAll('.prose .rules time')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size + (e.scrollWidth > e.clientWidth + 1 ? 10 : 0); });
@@ -56,7 +56,7 @@ export default async () => {
     ok(`passes 768 ${L || '/en'}: hello > title > section heading`, home.h1 > ab[0] && ab[0] > ab[1], [home.h1, ...ab].join(' > '));
     await p.close();
     p = await open(L + '/work/baze/', 1440, 900); ok(`passes ${L || '/en'}: the mock's model button doesn't promise a listbox`, await p.evaluate(() => { const b = document.querySelector('.mbtn'); return !b.hasAttribute('aria-haspopup') && b.hasAttribute('aria-expanded'); })); await p.close();
-    p = await open(L + '/writing/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src*="/palette/baze-co"]'), f = new Image(); f.src = i.src; await f.decode(); return [f.naturalWidth, f.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture is a sharp one, twice the pixels it's drawn at on the page`, im[0] >= 2600 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();
+    p = await open(L + '/work/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src*="/palette/baze-co"]'), f = new Image(); f.src = i.src; await f.decode(); return [f.naturalWidth, f.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture is a sharp one, twice the pixels it's drawn at on the page`, im[0] >= 2600 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();
   }
   for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }), out = []; p.on('request', (r) => { if (!r.url().startsWith(B) && !/cloudflareinsights|goatcounter|googletagmanager/.test(r.url())) out.push(r.url()); });

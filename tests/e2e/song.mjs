@@ -3,7 +3,7 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 // The missing screen (2026-12-26): the grid's own row, its empty cell, and an arrow from it to a sketch whose numbers agree with each other
 export default async () => {
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
-    const p = await mk({ w, h, mobile }), tag = `song ${w} ${L || '/en'}`; await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
+    const p = await mk({ w, h, mobile }), tag = `song ${w} ${L || '/en'}`; await p.goto(B + L + '/work/data-model/', { waitUntil: 'networkidle0' });
     await p.evaluate(() => document.querySelector('.song').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(900);
     const m = await p.evaluate(async () => { await document.fonts.ready;
       const f = document.querySelector('.song'), F = f.getBoundingClientRect(), scr = f.querySelector('.song-screen'), S = scr.getBoundingClientRect(), R = f.querySelector('.song-row').getBoundingClientRect(), q = f.querySelector('.ask-me [data-pen]').getBoundingClientRect(), t = (e) => [...e.childNodes].filter((n) => n.className !== 'sr-only' && !n.ownerSVGElement && n.nodeName !== 'svg').map((n) => n.textContent).join('').trim();

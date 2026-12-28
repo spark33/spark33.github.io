@@ -31,13 +31,13 @@ export default async () => {
     await p.evaluate(async () => { const im = [...document.querySelectorAll('main img')]; im.forEach((i) => (i.loading = 'eager')); await Promise.race([Promise.all(im.map((i) => i.decode().catch(() => 0))), new Promise((r) => setTimeout(r, 5000))]); });
     const pages = words(await p.pdf({ format: 'letter', printBackground: false })), hit = pages.flatMap((x) => clash(x.words)), thin = pages.slice(1, -1).filter((x) => x.words.length < 4).length;
     ok(`print from a phone ${path}: no words on top of each other, no page left empty`, !hit.length && !thin, JSON.stringify({ pages: pages.length, hit: hit.slice(0, 5), thin })); await p.close(); }
-  const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+  const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/work/the-sheet/', { waitUntil: 'networkidle0' });
   const had = await p.evaluate(() => ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.pen'].filter((s) => !document.querySelector(s))); await p.emulateMediaType('print');
   const m = await p.evaluate(() => { const see = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).length, foot = getComputedStyle(document.querySelector('.site-foot .mail')).color;
     return { gone: ['.snav .links', '.keep', '.pfoot', '.vplay', 'svg.pen'].filter(see), foot, notes: [see('.post .sn'), document.querySelectorAll('.post .sn').length] }; });
   ok('print: only screen parts are gone, the email is ink, every margin note is there', !had.length && !m.gone.length && m.foot === 'rgb(17, 17, 17)' && m.notes[0] === m.notes[1] && m.notes[0] > 0, JSON.stringify(m));
   // the drawn marks have their plain version: a struck word is struck, a highlight is a flat fill
-  await p.emulateMediaType('screen'); await p.goto(B + '/writing/sola/', { waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
+  await p.emulateMediaType('screen'); await p.goto(B + '/work/sola/', { waitUntil: 'networkidle0' }); await p.emulateMediaType('print');
   const plain = await p.evaluate(() => [...document.querySelectorAll('.post [data-pen^=strike], .post [data-pen^=highlight]')].map((x) => { const c = getComputedStyle(x); return x.dataset.pen.startsWith('strike') ? /line-through/.test(c.textDecorationLine) : c.backgroundColor !== 'rgba(0, 0, 0, 0)'; }));
   ok('print: the drawn marks have their plain version', plain.length >= 2 && plain.every(Boolean), JSON.stringify(plain));
   await p.close();

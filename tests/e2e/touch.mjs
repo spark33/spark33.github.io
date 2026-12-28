@@ -7,20 +7,20 @@ export default async () => {
   // the strip: it slides under a finger, the page doesn't, and a tap goes to that piece's story
   const slid = await p.evaluate(() => { const u = document.querySelector('.strip ul'); u.scrollTo({ left: 300, behavior: 'instant' }); return { left: u.scrollLeft, more: u.scrollWidth > u.clientWidth, page: document.documentElement.scrollWidth <= innerWidth }; });
   ok('touch: the strip slides sideways and the page stays put', slid.left > 200 && slid.more && slid.page, JSON.stringify(slid));
-  await p.goto(B + '/writing/', { waitUntil: 'networkidle0' });
+  await p.goto(B + '/work/', { waitUntil: 'networkidle0' });
   ok('touch: every row shows its dek', await p.evaluate(() => [...document.querySelectorAll('.rows .de')].every((d) => d.getBoundingClientRect().height > 20)));
   await p.evaluate(() => document.querySelector('.rows li:nth-child(2)').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
   const box = await (await p.$('.rows li:nth-child(2) a')).boundingBox();
   await p.touchscreen.tap(box.x + 30, box.y + 20); await sleep(1000);
-  ok('touch: one tap opens the piece', /\/writing\/[a-z-]+\/$/.test(p.url()), p.url());
+  ok('touch: one tap opens the piece', /\/work\/(?!baze)[a-z-]+\/$/.test(p.url()), p.url());
   ok('touch: no hover card', !(await p.evaluate(() => document.querySelector('#card')?.classList.contains('on'))));
   // the sparkle specimen on a phone
-  await p.goto(B + '/writing/sparkle/', { waitUntil: 'networkidle0' });
+  await p.goto(B + '/work/sparkle/', { waitUntil: 'networkidle0' });
   await p.evaluate(() => document.querySelector('.doors').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
   const sb = await (await p.$('.doors .spk')).boundingBox(); await p.touchscreen.tap(sb.x + 10, sb.y + 10); await sleep(1700);
   ok('touch: sparkle opens its popover + hint', await p.evaluate(() => !document.querySelector('.doors .pop').hidden && !!document.querySelector('.doors .hint')));
   // a tap opens the picture at full size: twice as wide as the screen, starting at its left edge, and it pans; Close is a 44px target
-  for (const path of ['/', '/ko/', '/work/baze/', '/writing/the-sheet/']) {
+  for (const path of ['/', '/ko/', '/work/baze/', '/work/the-sheet/']) {
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     await p.evaluate(() => document.querySelector('main a.zoom').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
     const zb = await (await p.$('main a.zoom')).boundingBox(); await p.touchscreen.tap(zb.x + zb.width / 2, zb.y + zb.height / 2); await sleep(500);

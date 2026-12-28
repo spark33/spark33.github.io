@@ -4,15 +4,15 @@ import { B, sleep, browser, launch, ok, mk } from '../helpers.mjs';
 export default async () => {
   const p = await mk();
   const ctx = browser.defaultBrowserContext(); await ctx.setPermission(B, ...['clipboard-read', 'clipboard-write'].map((name) => ({ permission: { name }, state: 'granted' })));
-  await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(300);
+  await p.goto(B + '/work/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(300);
   const btn = '[data-copylink]';
   await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), btn); await sleep(200);
   const label = await p.$eval(btn, (e) => e.textContent);
   await p.click(btn); await sleep(200); await p.click(btn); await sleep(1800);
   ok('copy: label comes back after a double click', (await p.$eval(btn, (e) => e.textContent)) === label, await p.$eval(btn, (e) => e.textContent));
-  // v2 has no hover cards: pointing at a link or the Email button shows nothing extra and moves nothing
+  // v2 has no hover cards: pointing at a link shows nothing extra and moves nothing
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  for (const sel of ['.snav .action', '.snav .links a', '.under-strip a.link', '.site-foot .mail']) {
+  for (const sel of ['.snav .langto', '.snav .links a', '.under-strip a.link', '.site-foot .mail']) {
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(150);
     const r0 = await p.$eval(sel, (e) => JSON.stringify(e.getBoundingClientRect()));
     await p.hover(sel); await sleep(500);
@@ -29,7 +29,7 @@ export default async () => {
       await new Promise((q) => setTimeout(q, 1600)); return { ...o, clip: await navigator.clipboard.readText(), back: b.textContent, quiet: document.querySelector(st).textContent }; }, c, st, a, o.no); };
   const MAIL = 'seanpark1107@gmail.com';
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) { await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile });
-    for (const path of ['/', '/writing/sola/', '/about/', '/ko/', '/ko/work/baze/', '/404.html', '/under-construction/']) {
+    for (const path of ['/', '/work/sola/', '/about/', '/ko/', '/ko/work/baze/', '/404.html', '/under-construction/']) {
       await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.bringToFront(); const ko = path.startsWith('/ko/'), hold = path === '/under-construction/', T = ko ? ['복사', '메일 주소 복사', '복사됨', '메일 주소를 복사했어요', '선택됨'] : ['Copy', 'Copy the email address', 'Copied', 'Email address copied', 'Selected'];
       const r = await press({ hold }); ok(`mail ${w} ${path}: Copy copies the address, says so, and nothing beside it moves`, r.clip === MAIL && r.was === T[0] && r.name === T[1] && r.now === T[2] && r.said === T[3] && r.back === T[0] && !r.quiet && !r.moved && r.tall, JSON.stringify(r));
       if (w > 1000 && !path.startsWith('/w')) { const n = await press({ hold, no: true }); ok(`mail ${path}: when the browser won't copy, the address is selected instead, and it says that`, n.picked.replace(/\s/g, '') === MAIL && n.now === T[4] && n.said.length > 8 && n.said !== T[3], JSON.stringify(n)); }
@@ -63,6 +63,6 @@ export default async () => {
   // Enter on the link of a story opens the piece
   await p.evaluate(() => document.querySelector('#writing .story .links a').focus()); await sleep(200);
   await p.keyboard.press('Enter'); await sleep(1000);
-  ok('keyboard: Enter on the link of a story opens the piece', /\/writing\/[a-z-]+\/$/.test(p.url()), p.url());
+  ok('keyboard: Enter on the link of a story opens the piece', /\/work\/(?!baze)[a-z-]+\/$/.test(p.url()), p.url());
   await p.close();
 };

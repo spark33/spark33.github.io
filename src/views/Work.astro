@@ -1,0 +1,20 @@
+---
+// Work (2026-12-28; it was the writing index): the Baze case study, then every listed piece, as rows with a facts line.
+// Each row carries its slug as its id, so /work/#<slug> lands on it.
+import Base from '../layouts/Base.astro';
+import WritingRows from '../components/WritingRows.astro';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+<Base lang={lang} page="work" title={t.v2.workTitle} description={t.v2.workDesc}>
+  <section class="wrap grid page-head" aria-labelledby="claim">
+    <h1 class="t-title" id="claim">{t.v2.work}</h1>
+  </section>
+  <section class="wrap sec first">
+    <div class="grid">
+      <WritingRows lang={lang} meta kase cls="col-body" />
+    </div>
+  </section>
+</Base>

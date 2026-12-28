@@ -34,7 +34,7 @@ export default async () => {
   // every piece has its own share card, in its language, and the file is there; so do the case study and the resumes
   // what each card says (scripts/og-cards.json, written with the pictures) is still what its page says
   const p = await mk();
-  for (const path of [...EN, ...KO].filter((x) => /\/writing\/[a-z]/.test(x))) {
+  for (const path of [...EN, ...KO].filter((x) => /\/work\/(?!baze)[a-z]/.test(x))) {
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     const og = await p.evaluate(() => ({ img: document.querySelector('meta[property="og:image"]').content, tw: document.querySelector('meta[name="twitter:image"]').content, alt: document.querySelector('meta[property="og:image:alt"]').content, ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find((n) => n['@type'] === 'BlogPosting')?.image, title: document.querySelector('meta[property="og:title"]').content.split(' · ')[0], dek: document.querySelector('meta[name=description]').content }));
     const slug = path.split('/').filter(Boolean).pop(), want = `/og/${path.startsWith('/ko/') ? 'ko/' : ''}${slug}.jpg`;
@@ -65,7 +65,7 @@ export default async () => {
   }
 
   // nothing says it's unfinished: no box to fill, no draft label, in the text or in what search engines read
-  for (const path of ['/', '/work/baze/', '/writing/', '/about/', ...LISTED.map((x) => `/writing/${x}/`)].flatMap((x) => [x, '/ko' + x])) {
+  for (const path of ['/', '/work/baze/', '/work/', '/about/', ...LISTED.map((x) => `/work/${x}/`)].flatMap((x) => [x, '/ko' + x])) {
     await p.goto(B + path, { waitUntil: 'load' });
     const m = await p.evaluate(() => ({ boxes: document.querySelectorAll('.towrite, .todo, .slot').length,
       said: [...document.querySelectorAll('.meta, .me, .sec-head, .page-head, .prose > p:last-child, script[type="application/ld+json"]')].map((e) => e.textContent).join(' ').match(/\bdraft\w*|to write:|placeholder|초고|초안|작성 예정/gi) }));

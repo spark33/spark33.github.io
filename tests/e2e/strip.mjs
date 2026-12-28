@@ -48,8 +48,8 @@ export default async () => {
     ok('strip: you can scroll while a picture is on its way', a.fly === 1 && b.y > a.y + 200, JSON.stringify([a.y, b.y, a.fly]));
     await p.evaluate(() => { scrollTo({ top: 0, behavior: 'instant' }); }); await sleep(200); await p.mouse.click(...await at(p, 'the-sheet')); await sleep(300); const d = await row(p);
     ok('strip: the next click sends the next picture, and there is only ever one', d.fly === 1 && d.hash === '#story-the-sheet', JSON.stringify(d));
-    await p.evaluate(() => document.querySelector('.snav .links a[href="/writing/"]').click()); await c.send('Animation.setPlaybackRate', { playbackRate: 1 }); await sleep(1200);
-    ok('strip: gone after a page change', p.url().endsWith('/writing/') && (await row(p).catch(() => null)) === null && await p.evaluate(() => !document.querySelector('.strip-fly')));
+    await p.evaluate(() => document.querySelector('.snav .links a[href="/work/"]').click()); await c.send('Animation.setPlaybackRate', { playbackRate: 1 }); await sleep(1200);
+    ok('strip: gone after a page change', p.url().endsWith('/work/') && (await row(p).catch(() => null)) === null && await p.evaluate(() => !document.querySelector('.strip-fly')));
     await p.goBack(); await sleep(1200); const e = await p.evaluate(() => ({ been: document.documentElement.classList.contains('been'), moving: document.querySelector('.strip li').getAnimations().length }));
     ok('strip: back on the home, the row is simply there', e.been && !e.moving, JSON.stringify(e));
     await p.close(); }

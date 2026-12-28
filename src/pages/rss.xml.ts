@@ -1,4 +1,4 @@
-// The writing as an RSS feed: published pieces only, newest first.
+// The pieces as an RSS feed: published pieces only, newest first.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE_DESCRIPTION } from '../data/site';
@@ -11,8 +11,8 @@ export const GET: APIRoute = async () => {
     .sort((a, b) => +b.data.published! - +a.data.published!);
   const items = posts.map((p) => `    <item>
       <title>${esc(p.data.title)}</title>
-      <link>${abs(`/writing/${p.id}/`)}</link>
-      <guid isPermaLink="true">${abs(`/writing/${p.id}/`)}</guid>
+      <link>${abs(`/work/${p.id}/`)}</link>
+      <guid isPermaLink="true">${abs(`/work/${p.id}/`)}</guid>
       <description>${esc(p.data.dek)}</description>
       <category>${esc(p.data.lens)}</category>
       <pubDate>${p.data.published!.toUTCString()}</pubDate>
@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Sean Park · Writing</title>
+    <title>Sean Park · Work</title>
     <link>${abs('/')}</link>
     <description>${esc(SITE_DESCRIPTION)}</description>
     <language>en</language>

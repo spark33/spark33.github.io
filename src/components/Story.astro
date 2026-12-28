@@ -27,7 +27,7 @@ const text = post.fallback ? 'en' : undefined, fig = drawn(found, lang, text ?? 
     <div class="told">
       <p class="dek" lang={text}>{post.data.dek}</p>
       <p lang={text} set:html={words} />
-      <p class="links"><a class="link" href={loc(`/writing/${post.id}/`, lang)}><span class="t-num">{UI[lang].v2.readAll}<span class="sr-only"> ({post.data.title})</span>{`, ${UI[lang].v2.readMins(readMins(post, lang))}`}</span></a></p>
+      <p class="links"><a class="link" href={loc(`/work/${post.id}/`, lang)}><span class="t-num">{UI[lang].v2.readAll}<span class="sr-only"> ({post.data.title})</span>{`, ${UI[lang].v2.readMins(readMins(post, lang))}`}</span></a></p>
     </div>
   </div>
   <div class="wrap grid pbody">{wide ? <div class="lead" lang={text} set:html={noteOver(fig)} /> : <div class="prose" lang={text} set:html={fig} />}</div>

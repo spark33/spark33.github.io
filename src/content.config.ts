@@ -34,7 +34,7 @@ const writing = defineCollection({
   }),
 });
 
-// The Korean version of each piece (/ko/writing/<slug>/): same file name as the English one, words only.
+// The Korean version of each piece (/ko/work/<slug>/): same file name as the English one, words only.
 // Order, project, specimen and dates come from the English file. A piece with no Korean file shows in English.
 const writingKo = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing-ko' }),

@@ -11,7 +11,7 @@ assembled from those two files; never edit a token there by hand, change the des
 `src/styles/site.css` holds what the prototype doesn't have: this site's page layouts, a piece and its figures, the demos, the viewer.
 
 1. **Palette:** Riso original on white. Ink #111 for type, graphite #5C5C66 for the one secondary role, Riso Blue #0078BF for
-   links, Sean's hand, the one filled action (Email) and the footer field; yellow, green and fluorescent pink only in marks.
+   links, Sean's hand, and the footer field; yellow, green and fluorescent pink only in marks.
 2. **Type:** six sizes (display 64, title 48, h2 30, hand and leads 24, body 18, small 14; phones 34/32/26/22/17/14; from 768 to 1080 a title is at least 36 and the hello at least 42, so both stay above an h2). Display is the
    home's hello and the glance card's one figure; every other h1 and the footer's email are title size. Host Grotesk + Pretendard for
    reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand). No mono in v2.
@@ -28,8 +28,9 @@ assembled from those two files; never edit a token there by hand, change the des
    highlight, on the sentence to remember, and none where a heading, italics or a caption already does that. A picture gets a mark only when one spot in it is the point.
    Options that lost are set in type and struck, and the one that won gets the pink circle. A word that was dropped is a `<del>`. On paper and without script a mark is its
    plain version: a yellow background, a line through, a ring; arrows are for screens.
-5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
-   other language is the same page under /ko/ (or without it), and switching keeps your place. Beside the footer's address a quiet Copy button copies it, for anyone whose mail isn't set up
+5. **The frame:** nav (moon + name, Work, About, the other language) and the footer field on every page. Work is one list: the Baze case
+   study, then the pieces (2026-12-28: there was a Writing page beside it, and an Email button, which the footer already does). The other language goes by its shortest
+   name, 한 or EN, never a flag, with its full name for screen readers. On a phone it all fits one row. The other language is the same page under /ko/ (or without it), and switching keeps your place. Beside the footer's address a quiet Copy button copies it, for anyone whose mail isn't set up
    on that machine; when the browser won't copy, it selects the address and says that (2026-12-27). A jump down a page is a jump: nothing scrolls by itself.
 6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
    dialog: Esc, Close or a click off the picture (over or under a wide one) closes it. From 768px up, a phone on its side included, it opens at the capture's own width, bigger than the window or not
@@ -113,7 +114,7 @@ assembled from those two files; never edit a token there by hand, change the des
 
 The site goes live only when everything on it is real (Sean: "I want all the real content to be completed before the site is live").
 
-- A piece is listed only once it has a body: `stage: essay` (a full piece) or `stage: note` (150–300 words). An `idea` keeps its page for the preview but stays off the home, the writing index, Keep reading and the case study.
+- A piece is listed only once it has a body: `stage: essay` (a full piece) or `stage: note` (150–300 words). An `idea` keeps its page for the preview but stays off the home, Work, Keep reading and the case study.
 - Nothing on the site says it's a draft (Sean, 2026-12-28), and copy that isn't written yet isn't shown: the case study has no call until Sean has told it. A "To write" box still catches a placeholder in the TL;DR, the bet or About's "How I work", and the site can't go live while one is left.
 - Inside a draft, a paragraph that starts with `[Sean:` is a note about what's still to write. The preview shows it as a dashed "To write" box (`src/lib/todo.mjs`).
 - `src/lib/launch.ts` fails the build if `UNDER_CONSTRUCTION` is false while any of the above is left.
@@ -148,7 +149,7 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`
 - **Space around a figure is one group gap over it and the same under it** (64px, 48 on phones), and a block gap (128, 80) when a section starts right after. A figure, an empty frame and a code block set the gap over themselves and none under (`site.css`), because grid margins add up instead of collapsing. Only a taller neighbor makes it more: a heading beside its text, or a long margin note. The lead picture keeps its own block gap. `tests/e2e/rhythm.mjs` measures it.
 - **A visual that doesn't exist yet is a slot**, never a stand-in. In the markdown, a paragraph that starts with `[Screenshot:`, `[Video:`, `[Diagram:`, `[Photo:` or `[Chart:` and says what the real thing has to show. The preview draws it as an empty dashed 16:9 frame across the text and the margin (`src/lib/todo.mjs`, `.prose p.slot`). Sean supplies the material; the paragraph is then replaced by a `<figure>`. Slots count as gaps in `src/lib/launch.ts`, so the site can't go live with one left, and they don't count toward reading time.
 
-## The writing rows never move (2026-11-30)
+## The rows never move (2026-11-30)
 
 Sean: rows that opened on hover pushed the list around. So a row is a title with its dek beside it (under it on a phone), the whole row is the link, and
 pointing at it only underlines the title. `tests/e2e/rows.mjs` checks that every row's box stays the same on pointer and keyboard.
@@ -167,7 +168,7 @@ The hello, a strip of five pictures, five stories, a short About. It replaced on
 - **A story** (`Story.astro`) has no words of its own: the piece's title and dek, one of its paragraphs, the link, and one of its figures, cut out of the built piece. To change a story, change the piece. Which paragraph and figure is `PICK` in `src/views/Home.astro`; the build stops when one is gone, or when a listed piece has no story.
 - **One short film**, on the Baze story (`.clip`, `src/lib/figures.ts`): it plays once, silent, when you reach it, because it shows the change from the old look to the new one. The planning board keeps its picture here, and its film is in the piece (Sean, 2026-12-28): the board only shows up 11 seconds in.
 - **One hand note on the page**, the planning board's own. Marks in the text stay in the piece.
-- **The order is the home's own**, Baze first. The writing index keeps its order.
+- **The order is the home's own**, Baze first. Work keeps the pieces' own order after it.
 
 ## The library (2026-12-27)
 
@@ -177,7 +178,7 @@ Its own bar keeps the groups, the part you're in and a step either way on screen
 
 - **It never keeps a copy.** Components are cut out of the real pages while the site builds, sizes and colors are read from the stylesheets, and the annotations come from `src/annotate/variants.ts`. Change the site and the library has changed.
 - **A new component gets a line in `src/library/parts.ts`**: where it is on a page, and when to use it. The `library` tests fail when a component or a class name isn't shown.
-- **The pieces in Writing use the annotations**: put `data-pen` on words the text already has, or `data-note` on a figure, and the piece brings the kit's script and styles by itself. The home brings the kit's styles for the note one of its figures carries. The case study still uses the marks in `src/scripts/hand.ts`.
+- **The pieces use the annotations**: put `data-pen` on words the text already has, or `data-note` on a figure, and the piece brings the kit's script and styles by itself. The home brings the kit's styles for the note one of its figures carries. The case study still uses the marks in `src/scripts/hand.ts`.
 
 ## Tried and cut
 

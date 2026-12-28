@@ -10,8 +10,8 @@ export default async () => {
       const a = await p.evaluate(audit);
       ok(`layout ${w} ${path}: no horizontal overflow`, a.sw <= a.W + 1 && a.n === 0, `sw=${a.sw} W=${a.W} ${a.over.join(' | ')}`);
       await p.screenshot({ path: `${OUT}/shots/${w}-${path.replace(/\W+/g, '_') || 'home'}.png`, fullPage: true });
-      const f = await p.evaluate(() => ({ vis: getComputedStyle(document.body).visibility, nav: document.querySelectorAll('.snav .links a').length, mail: !!document.querySelector('.snav a.action[href^="mailto:"]'), other: !!document.querySelector('.snav a.langto'), foot: !!document.querySelector('footer.site-foot .mail'), h1: document.querySelectorAll('h1').length }));
-      ok(`frame ${w} ${path}: visible with the key; nav (3 links, Email, other language) and the footer field; one h1`, f.vis === 'visible' && f.nav === 3 && f.mail && f.other && f.foot && f.h1 === 1, JSON.stringify(f));
+      const f = await p.evaluate(() => ({ vis: getComputedStyle(document.body).visibility, nav: document.querySelectorAll('.snav .links a').length, mail: !!document.querySelector('.snav a[href^="mailto:"]'), other: !!document.querySelector('.snav a.langto'), foot: !!document.querySelector('footer.site-foot .mail'), h1: document.querySelectorAll('h1').length }));
+      ok(`frame ${w} ${path}: visible with the key; nav (Work, About, the other language, no Email) and the footer field; one h1`, f.vis === 'visible' && f.nav === 2 && !f.mail && f.other && f.foot && f.h1 === 1, JSON.stringify(f));
     }
     await p.close();
   }

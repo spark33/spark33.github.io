@@ -52,7 +52,7 @@ Dark mode came in June 2026. It went in as a semantic layer: every color in the 
 Swapping the theme tests that layer: change the values behind the roles, and anything that isn't using a role stays as it was.
 
 <figure class="tint">
-<figcaption>The same test, on this page. Pick a color and see whether everything follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
+<figcaption>The same test, on this page. Pick a color and see whether everything follows, from the links to the footer. In ink, only the underline still says what’s a link.</figcaption>
 </figure>
 
 ## Without blue, the screens lost their hierarchy
@@ -138,7 +138,7 @@ We've been at it since late September. We flattened pills, empty states and grad
 <figcaption>app.baze.co, October 2026. The teal link and checkbox are the azure from September. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
 
-A few pages needed more than new colors. Personalize, for one, is [part of Studio](/writing/redesign-skill/) now, where people make their chatbots.
+A few pages needed more than new colors. Personalize, for one, is [part of Studio](/work/redesign-skill/) now, where people make their chatbots.
 
 Emphasis now has to come from size, weight and spacing.
 
