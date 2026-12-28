@@ -41,11 +41,13 @@ const ART = {
   resume: (r) => { const m = r.experience.map((j) => [j.org, j.role.replace(/ \(.*/, ''), j.when]); return [`<div class="jobs">${m.map(([o, ...x]) => `<div><b>${esc(o)}</b>${x.map((y) => `<span>${esc(y)}</span>`).join('')}</div>`).join('')}</div>`, m.flat()]; },
 };
 
-// The home's strip shows these small (260 to 418px wide), so what's in them is drawn bigger. The two pieces about real screens show one.
+// The home's strip shows these small (260 to 418px wide), so what's in them is drawn bigger. The three pieces about real screens show
+// them, on the same blue as the two drawings: the rebrand its before and after, the other two the screen as it is now.
 const STRIP = {
-  palette: (lang) => [`<div class="full" style="background-image:url(/writing/palette/baze-co${lang === 'ko' ? '' : '-en'}.webp)"></div>`],
-  'the-sheet': (lang) => [shot(`/writing/the-sheet/timeline${lang === 'ko' ? '.jpg' : '-en.webp'}`, 1900, 0, 0)],
-  'redesign-skill': ART['redesign-skill'], sola: ART.sola,
+  palette: (lang) => [`<div class="screens">${[['jul', 9, 172], ['nov', 360, 212]].map(([m, x, y]) => `<div style="background:url(/writing/palette/studio-${m}${lang === 'ko' ? '' : '-en'}.webp) ${-x}px ${-y}px/1533px auto no-repeat"></div>`).join('')}</div>`],
+  'the-sheet': () => [shot('/writing/the-sheet/board.webp', 2100, 0, 142)],
+  'redesign-skill': (lang) => [shot(`/writing/redesign-skill/calendar-after${lang === 'ko' ? '' : '-en'}.webp`, 1512, 220, 0)],
+  sola: ART.sola,
   'data-model': (lang) => [ART['data-model'](lang)[0].replace(/viewBox="[^"]*"/, 'viewBox="196 128 460 287.5"')],
 };
 

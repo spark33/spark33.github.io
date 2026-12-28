@@ -6,7 +6,7 @@
 // data-target is what the note points at, in % of the picture: left, top, width, height. Notes are aria-hidden: they repeat
 // what the piece or the caption says. The arrow is the kit's (src/annotate).
 // A capture whose labels would be too small to read on a phone gets a phone cut, a part of the same file, named <file>-phone.webp:
-//   <img src="/writing/the-sheet/timeline.jpg" width="1600" height="730" data-phone="539 0 534 602">
+//   <img src="/writing/the-sheet/board.webp" width="2880" height="1590" data-phone="0 195 826 1104">
 // data-phone is where the cut sits in the capture, in px: left, top, width, height. The viewer still opens the whole capture.
 // Above 560px the cut would be drawn past its own size, so the whole capture is back. data-target-phone (on the figure, in % of
 // the whole capture like data-target) points the note at something in the cut, far enough from the note for an arrow.
@@ -15,7 +15,7 @@
 // data-cut is the same thing at every width: the figure shows one part, and the viewer opens the whole of it.
 // A capture in Korean, on an English page, shows with its words translated, and a line under it brings the original back
 // (scripts/translate-shots.mjs writes <file>-en.webp and <file>-en-phone.webp):
-//   <img src="/writing/the-sheet/timeline.jpg" data-en …>
+//   <img src="/writing/the-sheet/warnings.jpg" data-en …>
 // The switch is one per figure, a link to the original file; src/scripts/hand.ts makes it a button for every such figure on the page.
 // It's a div, not a p: the language switch finds your place by counting blocks, and the Korean page has no such line (site.ts, BLOCKS).
 const MIN = 480; // px: narrower captures don't open

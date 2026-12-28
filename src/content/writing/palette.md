@@ -116,6 +116,12 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 
 We've been at it since late September. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin.
 
+<figure class="ba wide">
+<div><p class="ba-l">Blue, July</p><img src="/writing/palette/studio-jul.webp" data-en alt="A page of eight chatbots in July: four cards to a row, each with a pale green gradient across its top and a wide blue Chat button, and a blue New button above them" loading="lazy" width="1333" height="770" data-phone="11 156 500 480"></div>
+<div><p class="ba-l">Ink and cream, November</p><img src="/writing/palette/studio-nov.webp" data-en alt="The same chatbots in November on a cream page: two cards to a row, white with a thin outline and a small outlined Chat button, and one black New button above them" loading="lazy" width="1333" height="770" data-phone="316 185 500 480"></div>
+<figcaption>Your chatbots in Studio, July and November 2026. The green gradients and the blue buttons are gone, and New is the one black button. The school, the chatbots and the dates are made up.</figcaption>
+</figure>
+
 <figure class="two">
 <div><p class="ba-l">Before</p><img src="/writing/palette/modal-before.jpg" data-en alt="The top of the credit-purchase dialog before: a pile of colorful AI model logos on tiles" loading="lazy" width="368" height="264"></div>
 <div><p class="ba-l">After</p><img src="/writing/palette/modal-after.jpg" data-en alt="The same dialog after: a light bulb, a coral diamond and a sage circle collaged on a cream grid" loading="lazy" width="368" height="264"></div>
