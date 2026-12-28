@@ -124,7 +124,7 @@ export default async () => {
     const y = W.at(-1)[1], on = W.filter((x) => Math.abs(x[1] - y) < 8).length; return on === 1 && W.length > 1 ? e.textContent.trim().slice(-40) : ''; }).filter(Boolean);
   for (const [w, mobile] of [[360, true], [390, true], [430, true], [600, true], [768, false], [820, false], [1024, false], [1200, false], [1280, false], [1366, false], [1440, false]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h: 900, mobile }), bad = []; let n = 0;
-    for (const [path, sel] of [['/', '.story .dek, .story .told > p:not(.links)'], ['/work/', '.rows .de'], ['/work/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/work/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.me .lead > p, #from p']]) {
+    for (const [path, sel] of [['/', '.story .dek, .story .told > p:not(.links)'], ['/work/', '.rows .de'], ['/work/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/work/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.about-page .lead > p, #from p']]) {
       await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       n += await p.evaluate((q) => document.querySelectorAll(q).length, sel); bad.push(...(await p.evaluate(`(${lastWord})(${JSON.stringify(sel)})`)).map((x) => path + ' ' + x)); }
     ok(`line ends ${w} ${L || '/en'}: nothing ends on a line of one word`, n >= 25 && !bad.length, bad.join(' | ') || `${n} blocks`);

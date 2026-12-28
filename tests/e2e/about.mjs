@@ -4,9 +4,9 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 // the text and inside the window, and the map says where each move went. The library has the same drawings, still
 // goes to another page the way a visitor does (the script stays, the page is swapped) and counts how often what was on this one is drawn after that
 const leave = async (p) => {
-  await p.evaluate(() => { window.kept = { was: 0, after: 0 }; const seen = new MutationObserver((l) => { window.kept[document.querySelector('.me') ? 'was' : 'after'] += l.length; });
+  await p.evaluate(() => { window.kept = { was: 0, after: 0 }; const seen = new MutationObserver((l) => { window.kept[document.querySelector('.about-page') ? 'was' : 'after'] += l.length; });
     for (const e of document.querySelectorAll('.dandelion .live, .doodle svg')) seen.observe(e, { childList: true }); });
-  await sleep(700); await p.evaluate(() => document.querySelector('.snav .links a').click()); await p.waitForFunction(() => /\/work\//.test(location.pathname) && !document.querySelector('.me')); await sleep(300);
+  await sleep(700); await p.evaluate(() => document.querySelector('.snav .links a').click()); await p.waitForFunction(() => /\/work\//.test(location.pathname) && !document.querySelector('.about-page')); await sleep(300);
   return p.evaluate(async () => { const k = window.kept; if (!k) return { same: false }; k.after = 0; await new Promise((r) => setTimeout(r, 1200)); return { same: true, ...k }; });
 };
 
@@ -17,7 +17,7 @@ export default async () => {
     await p.goto(B + L + '/about/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(200);
     const s = await p.evaluate(() => {
       const R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }, hit = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
-      const lines = [...document.querySelectorAll('.me .lead > p')].flatMap((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].map((r) => ({ l: r.left, r: r.right, t: r.top, b: r.bottom })); });
+      const lines = [...document.querySelectorAll('.about-page .lead > p')].flatMap((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].map((r) => ({ l: r.left, r: r.right, t: r.top, b: r.bottom })); });
       const plant = [...document.querySelectorAll('.dandelion .rest path')].map(R), names = [...document.querySelectorAll('.route text')].map((e) => ({ name: e.textContent, ...R(e), px: parseFloat(getComputedStyle(e).fontSize) * e.getScreenCTM().a })), map = R(document.querySelector('.route svg'));
       const dots = [...document.querySelectorAll('.doodle')].map((e) => ({ n: e.querySelectorAll('path').length, mid: (R(e).t + R(e).b) / 2, word: (() => { const r = [...e.closest('.nowrap').getClientRects()]; return r.length === 1 && (r[0].top + r[0].bottom) / 2; })() }));
       return { over: document.documentElement.scrollWidth - innerWidth, plant: plant.length, off: plant.filter((q) => q.l < 0 || q.r > innerWidth || lines.some((l) => hit(q, l))).length, names: names.map((n) => n.name), px: Math.min(...names.map((n) => n.px)),
@@ -39,7 +39,7 @@ export default async () => {
       const at = () => document.querySelector('#from').getBoundingClientRect().top + scrollY, y0 = at(), live = document.querySelector('.dandelion .live');
       new MutationObserver(() => { const ps = [...live.children], k = window.kinds; if (!ps.length) { k.runs++; k.to = performance.now(); return; } if (k.runs) k.late++; k.from ??= performance.now();
         for (const e of ps) { const c = e.style.stroke; if (!k.pens.includes(c)) k.pens.push(c); } window.kinds.max = Math.max(window.kinds.max, ps.length); if (at() !== y0) window.kinds.moved++;
-        const lines = [...document.querySelectorAll('.me .lead > p')].flatMap((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
+        const lines = [...document.querySelectorAll('.about-page .lead > p')].flatMap((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
         for (const e of ps) { const r = e.getBoundingClientRect(); if (r.right > innerWidth || r.left < 0) window.kinds.off.push('window ' + Math.round(r.right)); if (lines.some((l) => r.left < l.right - 1 && l.left < r.right - 1 && r.top < l.bottom - 3 && l.top < r.bottom - 3)) window.kinds.off.push('text ' + Math.round(r.top)); }
       }).observe(live, { childList: true }); });
     await q.waitForFunction(() => window.kinds.runs === 1, { timeout: 20000 }).catch(() => {});

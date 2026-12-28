@@ -246,20 +246,20 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .drawn{ display:block; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round; }
 
 /* About's hello: a photo at the right once there is one, small drawings in the text, and the song's dandelion beside it */
-.me{ overflow-x:clip; }
-.me .page-head{ padding-bottom:var(--s5); }
-.me .photo{ grid-column:10 / -1; grid-row:1 / span 2; justify-self:end; width:200px; height:auto; border-radius:var(--r-figure); }
-.me .lead{ position:relative; }
-.me .page-head:has(> .photo) h1{ grid-column:1 / span 8; }
+.about-page{ overflow-x:clip; }
+.about-page .page-head{ padding-bottom:var(--s5); }
+.about-page .photo{ grid-column:10 / -1; grid-row:1 / span 2; justify-self:end; width:200px; height:auto; border-radius:var(--r-figure); }
+.about-page .lead{ position:relative; }
+.about-page .page-head:has(> .photo) h1{ grid-column:1 / span 8; }
 .doodle{ display:inline-block; vertical-align:-.36em; line-height:0; }
 .doodle svg{ width:auto; height:1.35em; }
 .dandelion{ position:absolute; left:calc(100% + var(--s4)); bottom:6px; display:block; width:300px; }
 @media (max-width:63.99em){   /* no room beside the text: it stands under it, on the page's own space, so nothing moves when it's gone */
   .dandelion{ position:static; max-width:100%; margin-top:var(--s2); }
-  .me .photo{ grid-row:1; width:150px; }
-  .me .page-head h1{ align-self:end; }
+  .about-page .photo{ grid-row:1; width:150px; }
+  .about-page .page-head h1{ align-self:end; }
 }
-@media (max-width:47.99em){ .me .page-head{ padding-bottom:0; } .me .photo{ grid-column:1 / -1; grid-row:auto; justify-self:start; width:132px; } .me .page-head:has(> .photo) h1{ grid-column:1 / -1; } }
+@media (max-width:47.99em){ .about-page .page-head{ padding-bottom:0; } .about-page .photo{ grid-column:1 / -1; grid-row:auto; justify-self:start; width:132px; } .about-page .page-head:has(> .photo) h1{ grid-column:1 / -1; } }
 /* the page comes with the plant as a seed head. The script takes that one down when it starts (data-on) and draws the rest; if it never does (the library,
    a script that didn't load, reduced motion, paper) the seed head stays. It waits a second to show, so it doesn't flash before the plant grows */
 @media screen and (scripting:enabled){ html:not(.still) .dandelion .rest{ animation:rest-late 1s step-end; } }

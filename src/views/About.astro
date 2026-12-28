@@ -18,7 +18,7 @@ const hello = v.helloText.map((p) => p.replace(/\[(.+?)\]/g, '<span class="nowra
 const D = DANDELION;
 ---
 <Base lang={lang} page="about" type="profile" title={v.aboutTitle} description={v.aboutDesc}>
-  <section class="me" aria-labelledby="claim">
+  <section class="about-page" aria-labelledby="claim">
     <div class="wrap grid page-head">
       <h1 class="t-title" id="claim">{v.hello}</h1>
       {PHOTO.src && <img class="photo" src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={v.photoAlt} />}
