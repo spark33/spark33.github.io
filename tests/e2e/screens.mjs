@@ -1,4 +1,4 @@
-import { B, CARDS, EN, KO, size, gone, sleep, ok, mk, audit, colLeft } from '../helpers.mjs';
+import { B, CARDS, EN, KO, LISTED, size, gone, sleep, ok, mk, audit, colLeft } from '../helpers.mjs';
 
 // Real Baze screens, the case study's edges, tonight's moon, share cards per piece
 export default async () => {
@@ -22,7 +22,7 @@ export default async () => {
     ok(`screens ${lang || '/'}: the card says Sean's part`, mine.length > 40, mine);
     ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && /picker/.test(cs.srcs[0]) && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
-    ok(`screens ${lang || '/'}: copy still to be written shows as To write slots, never as invented text`, cs.tw <= 3, JSON.stringify(cs));
+    ok(`screens ${lang || '/'}: nothing on it is still to be written`, cs.tw === 0, JSON.stringify(cs));
     await p.close();
   }
   // the footer's moon: tonight's phase, lit side filled in the field's colour
@@ -56,7 +56,6 @@ export default async () => {
     const ko = (s) => /[가-힣]/.test(s);
     ok(`ko meta ${path}: description, og, twitter, image alt and JSON-LD are Korean; Korean card`, [k.d, k.og, k.tw, k.alt, k.twAlt, k.ld].every(ko) && /\/og-ko\.png$|\/og\/ko\/baze\.jpg$/.test(k.img), JSON.stringify(k));
   }
-  await p.close();
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
     const s = await mk({ w, h, mobile });
     await s.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
@@ -64,4 +63,13 @@ export default async () => {
     const a = await s.evaluate(audit); ok(`screens ${w}: case study has no overflow`, a.sw <= a.W + 1 && a.n === 0, a.over.join(' | '));
     await s.close();
   }
+
+  // nothing says it's unfinished: no box to fill, no draft label, in the text or in what search engines read
+  for (const path of ['/', '/work/baze/', '/writing/', '/about/', ...LISTED.map((x) => `/writing/${x}/`)].flatMap((x) => [x, '/ko' + x])) {
+    await p.goto(B + path, { waitUntil: 'load' });
+    const m = await p.evaluate(() => ({ boxes: document.querySelectorAll('.towrite, .todo, .slot').length,
+      said: [...document.querySelectorAll('.meta, .me, .sec-head, .page-head, .prose > p:last-child, script[type="application/ld+json"]')].map((e) => e.textContent).join(' ').match(/\bdraft\w*|to write:|placeholder|초고|초안|작성 예정/gi) }));
+    ok(`${path}: nothing on it says it's a draft`, !m.boxes && !m.said, JSON.stringify(m));
+  }
+  await p.close();
 };

@@ -179,7 +179,7 @@ Filing work is now easier than deciding on it. The agent can write a good task i
 
 The question I had in mind for this piece was what comes after waterfall and agile. My guess is something like how we work now. The agent keeps the plan up to date from work people are doing anyway, and an engineer gets a day with the problem and the AI before anyone meets about it. We're one team, though, and we've only worked this way since October 2026.
 
-*Drafted with my agent from an interview.*
+*Written with my agent from an interview.*
 
 [^2]: A teammate helped me move it from a standalone app to behind Cloudflare Access.
 [^3]: One backend engineer wanted a status filter on "My tasks," so they opened a pull request and added it.

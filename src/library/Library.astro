@@ -15,6 +15,7 @@ import { parts, TRIED, UNSEEN } from './parts';
 import { contents, groupId, triedId, GONE } from './contents';
 import { cut, usedOn } from './cut';
 import { pages } from './pages';
+import { UNDER_CONSTRUCTION } from '../data/site';
 import { loc, LANGS, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -29,7 +30,7 @@ const count = (n: number) => (n === list.length ? 'On every page' : n === 1 ? 'O
 const pieces = list.filter((p) => /\/writing\/./.test(p.path));
 const links = (at: typeof list): { name: string; path?: string }[] => {
   if (at.length === list.length) return [{ name: 'Every page' }];
-  const named = at.map((p) => ({ name: p.name + (p.draft ? ' (draft)' : ''), path: p.path }));
+  const named = at.map((p) => ({ name: p.name, path: p.path }));
   return pieces.every((p) => at.includes(p)) ? [...named.filter((_, i) => !pieces.includes(at[i])), { name: 'Every piece', path: loc('/writing/', lang) }] : named;
 };
 ---
@@ -75,12 +76,12 @@ const links = (at: typeof list): { name: string; path?: string }[] => {
           </section>;
         })}
       </>)}
-      <section class="lib-part" id="holding" data-part aria-labelledby="h-holding">
+      {UNDER_CONSTRUCTION && <section class="lib-part" id="holding" data-part aria-labelledby="h-holding">
         <div class="wrap grid lib-cap" lang="en"><h4 class="col-head t-strong" id="h-holding">Holding page</h4>
           <div class="col-body"><p class="measure">What everyone without the key sees until the site is live. English only.</p><p class="t-small"><a class="link" href="/under-construction/">Open it</a></p></div></div>
         <div class="wrap lib-wide"><Frame src="/under-construction/" title="The holding page" h={680} fixed /></div>
         <div class="wrap grid lib-phone"><p class="col-head t-small t-muted" lang="en">On a phone</p><div class="col-body"><Frame src="/under-construction/" title="The holding page on a phone" h={700} phone fixed /></div></div>
-      </section>
+      </section>}
       <section class="lib-part" id="resume" data-part aria-labelledby="h-resume">
         <div class="wrap grid lib-cap" lang="en"><h4 class="col-head t-strong" id="h-resume">Resume</h4>
           <div class="col-body"><p class="measure">A document with a stylesheet of its own. Two versions, English only.</p><p class="t-small"><a class="link" href="/resume/">Engineering</a> <a class="link" href="/resume/pm/">Product</a></p></div></div>

@@ -8,8 +8,7 @@ import { forLang, isPh } from '../data/site';
 import { UI, loc, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang], v = t.v2, { EXPERIENCE, EDUCATION } = forLang(lang);
-const places = [...EXPERIENCE, EDUCATION];
+const t = UI[lang], v = t.v2, { EXPERIENCE } = forLang(lang);
 const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
 ---
 <Base lang={lang} page="about" type="profile" title={v.aboutTitle} description={v.aboutDesc}>
@@ -29,7 +28,7 @@ const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\
       <h2 class="t-h2 col-head">{v.places}</h2>
       <div class="col-body">
         <ul class="cv">
-          {places.map((e) => (
+          {EXPERIENCE.map((e) => (
             <li>
               <span class="org">{e.company}, {e.where}</span>
               <span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span>

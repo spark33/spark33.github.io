@@ -2,9 +2,10 @@
 import type { InferGetStaticPropsType } from 'astro';
 import Post from '../../../views/Post.astro';
 import { getPosts } from '../../../lib/posts';
+import { UNDER_CONSTRUCTION } from '../../../data/site';
 export async function getStaticPaths() {
-  // every piece gets a page (ideas too, for the preview)
-  const posts = await getPosts('ko', { all: true });
+  // every listed piece gets a page; ideas get one too, but only behind the gate
+  const posts = await getPosts('ko', { all: UNDER_CONSTRUCTION });
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;

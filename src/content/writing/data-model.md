@@ -27,8 +27,6 @@ Engineers will recognize an ERD with the engineering taken out, on purpose. Once
 
 For every entity and relationship, I ask CRRUD: create, read list, read details, update, delete.
 
-[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
-
 CRRUD is CRUD with the read split in two.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Rails routes have a similar pair, `index` and `show`.
 
 Put the five questions across the top of a grid and the entities and relationships down the side, and every cell is <span data-pen="highlight-1">a possible use case</span>. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
@@ -133,7 +131,7 @@ Some relationships aren't stored anywhere. Radio, DJ and Discover Weekly run on 
 
 The grid also doesn't tell you which features are worth building. For that I try to say in one line what someone would get out of the feature, and if I can't, I drop it.
 
-*Drafted with my agent from an interview.*
+*Written with my agent from an interview.*
 
 [^1]: Sophia Prater's method from 2015, which I found while writing this post.
 [^2]: Some people call a version of it CRUDL.

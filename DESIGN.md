@@ -47,7 +47,7 @@ assembled from those two files; never edit a token there by hand, change the des
    there, so the picture is cut to the headline and the caption says so.
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
    A caption is as wide as about 60 characters (`--cap`), and left-aligned in the viewer too. What to follow next goes on a line of its own under it, not at the end of it (2026-12-27). The case study opens with the model picker at full width: the choice it's about.
-7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
+7. **Copy Sean hasn't written** isn't on the page, and never shows as invented text.
 8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
    back into it (200ms, and it turns around if you change your mind halfway); a row's title, or a story's on the home, goes to the top of its piece (280ms), and
    back to where it was when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
@@ -113,10 +113,10 @@ assembled from those two files; never edit a token there by hand, change the des
 The site goes live only when everything on it is real (Sean: "I want all the real content to be completed before the site is live").
 
 - A piece is listed only once it has a body: `stage: essay` (a full piece) or `stage: note` (150–300 words). An `idea` keeps its page for the preview but stays off the home, the writing index, Keep reading and the case study.
-- Copy that isn't written yet isn't shown: the case study's TL;DR, bet and call and About's "How I work" are dashed "To write" boxes in the preview, and the site can't go live while one is left.
+- Nothing on the site says it's a draft (Sean, 2026-12-28), and copy that isn't written yet isn't shown: the case study has no call until Sean has told it. A "To write" box still catches a placeholder in the TL;DR, the bet or About's "How I work", and the site can't go live while one is left.
 - Inside a draft, a paragraph that starts with `[Sean:` is a note about what's still to write. The preview shows it as a dashed "To write" box (`src/lib/todo.mjs`).
 - `src/lib/launch.ts` fails the build if `UNDER_CONSTRUCTION` is false while any of the above is left.
-- Every listed piece shows its month: "Draft · Oct 2026" until it's published, then the publish date.
+- Every listed piece shows its month: of its last edit until it's published, then of the day it was. Going live needs a `published` date on each.
 
 ## Tokens (2026-11-23)
 

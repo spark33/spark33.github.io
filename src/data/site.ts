@@ -73,7 +73,7 @@ export const EXPERIENCE: Job[] = [
 // until then About shows an empty frame where it goes.
 export const PHOTO = { src: '', width: 600, height: 750 };
 
-// Education: the last row of the jobs table, below the jobs (Sean, 2026-11-30: About is for the personal story, not the degree).
+// School, for llms.txt. On the site it's a sentence in About's story and nothing else (Sean, 2026-12-28).
 export const EDUCATION: Place = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems and Human-Computer Interaction', years: '2015–2019' };
 
 // The one project shown in depth.
@@ -121,7 +121,6 @@ const EXPERIENCE_KO: Job[] = [
     did: '통신사 프로젝트에서 프론트엔드 아키텍트 겸 리드 개발자로 일했고, 인도에 있는 개발자 여섯 명을 멘토링했어요.',
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
 ];
-const EDUCATION_KO: Place = { ...EDUCATION, company: '카네기멜런', where: '피츠버그', role: '정보시스템·HCI 학사' };
 const BAZE_KO = {
   ...BAZE,
   title: '베이즈',
@@ -153,7 +152,7 @@ const SOLA_DAY_KO = [
 export const bazeSite = (lang: 'en' | 'ko') => (lang === 'ko' ? LINKS.baze : LINKS.bazeEn);
 /** Everything above that changes with the language. */
 export const forLang = (lang: 'en' | 'ko') => lang === 'ko'
-  ? { EXPERIENCE: EXPERIENCE_KO, EDUCATION: EDUCATION_KO, BAZE: BAZE_KO, SOLA_DAY: SOLA_DAY_KO }
-  : { EXPERIENCE, EDUCATION, BAZE, SOLA_DAY };
+  ? { EXPERIENCE: EXPERIENCE_KO, BAZE: BAZE_KO, SOLA_DAY: SOLA_DAY_KO }
+  : { EXPERIENCE, BAZE, SOLA_DAY };
 /** Copy that's still to be written: shown faint. */
 export const isPh = (s: string) => /^(Placeholder|\[|작성 예정)/.test(s);

@@ -149,7 +149,7 @@ Emphasis now has to come from size, weight and spacing.
 
 One person can't check every screen. So I had the rules written down, and an agent went through the app looking for places that broke them. Some of the rules turned out to be wrong, so I changed those. Most of the rest was fixed the next morning. The next major version of logician-ui, in alpha now, builds those rules in.[^4]
 
-*Drafted with my agent from an interview.*
+*Written with my agent from an interview.*
 
 [^1]: Moving FactChat onto it took its component folders from 78 to 18 and deleted 12,892 lines.
 [^2]: A teammate built it into the library along with a Chakra UI v3 migration and wrote a migration guide good enough that another engineer moved a second product onto it in four days.

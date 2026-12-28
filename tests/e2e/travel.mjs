@@ -103,7 +103,7 @@ export default async () => {
     await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(300);
     const wr = await p.evaluate(`(${lines})('.cv .what, .story .tt, .strip span')`);
     ok(`lines ${tag}: no last line under a quarter of the longest in the places, the titles and the About lead`, wr.length >= 9 && wr.every((x) => x.n === 1 || x.last >= .25), JSON.stringify(wr.filter((x) => x.n > 1)));
-    ok(`lines ${tag}: years and hyphenated words stay in one piece`, await p.evaluate(() => { const l = [...document.querySelectorAll('main .nowrap')]; return l.length >= 4 && l.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().right <= innerWidth); }));
+    ok(`lines ${tag}: years and hyphenated words stay in one piece`, await p.evaluate(() => { const l = [...document.querySelectorAll('main .nowrap')]; return l.length >= 3 && l.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().right <= innerWidth); }));
     const tx = await p.evaluate(() => ({ n: (document.querySelector('main').innerText.match(/750,000|75만/g) || []).length, cap: [...document.querySelectorAll('.under-strip a')].map((a) => a.getAttribute('href')) }));
     ok(`repeats ${tag}: 750,000 is said once on the home at most`, tx.n <= 1, JSON.stringify(tx));
     ok(`home ${tag}: the line under the strip links to the case study first, then the product`, tx.cap.length === 2 && tx.cap[0] === L + '/work/baze/' && /baze\.co/.test(tx.cap[1]), tx.cap.join());

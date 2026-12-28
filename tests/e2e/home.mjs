@@ -17,7 +17,7 @@ export default async () => {
     ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${fs}), ${mobile ? '≤ 5' : '≤ 3'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 3) && Math.abs(r.fs - fs) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
     ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트·프론트엔드 리드/.test(r.title) && /베이즈/.test(r.desc) && /박상현/.test(r.desc) : /^Sean Park · /.test(r.title) && /I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));
-    ok(`home ${tag}: four places, Email in the first screen, nothing wider than the page`, r.places === 4 && r.email && r.over <= 0, JSON.stringify(r));
+    ok(`home ${tag}: three places, Email in the first screen, nothing wider than the page`, r.places === 3 && r.email && r.over <= 0, JSON.stringify(r));
     // the strip: five loaded pictures in the page's language, in the first screen, from the page's edge, one of them cut by the right edge
     const st = await p.evaluate(async (colLeft) => { const cl = eval(colLeft), u = document.querySelector('.strip ul'), im = [...u.querySelectorAll('img')]; await Promise.all(im.map((i) => { i.loading = 'eager'; return i.decode().catch(() => 0); })); const b = im.map((i) => i.getBoundingClientRect());
       return { to: [...u.querySelectorAll('a')].map((a) => a.getAttribute('href')), src: im.map((i) => i.getAttribute('src')), n: im.map((i) => i.naturalWidth), left: Math.round(b[0].left - cl(1)), top: Math.round(b[0].top), low: Math.round(b[0].top + b[0].height / 2), w: Math.round(b[0].width), cut: b.some((x) => x.left < innerWidth - 24 && x.right > innerWidth), words: [...u.querySelectorAll('span')].map((s) => s.textContent), titles: [...document.querySelectorAll('.story .tt')].map((s) => s.textContent) }; }, colLeft.toString());
@@ -102,7 +102,7 @@ export default async () => {
     ok(`writing ${L || 'en'}: every listed piece as a row, with its facts line and its slug as the id; the nav marks Writing`, wr.ids.join() === LISTED.join() && wr.me && wr.cur === L + '/writing/', JSON.stringify(wr));
     await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
     const ab = await p.evaluate(() => ({ blocks: [...document.querySelectorAll('.essay-block h2')].map((h) => h.textContent), places: document.querySelectorAll('.cv > li').length, did: document.querySelectorAll('.cv .did').length, story: document.querySelectorAll('#from p').length, tw: document.querySelectorAll('#how .towrite').length, cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
-    ok(`about ${L || 'en'}: where I'm from (the story), where I've worked (4 places, what I did at each job), how I work (still to write); the nav marks About`, ab.blocks.length === 3 && ab.places === 4 && ab.did === 3 && ab.story >= 3 && ab.tw <= 1 && ab.cur === L + '/about/', JSON.stringify(ab));
+    ok(`about ${L || 'en'}: where I'm from (the story), where I've worked (3 places, what I did at each job), how I work; the nav marks About`, ab.blocks.length === 3 && ab.places === 3 && ab.did === 3 && ab.story >= 3 && ab.tw === 0 && ab.cur === L + '/about/', JSON.stringify(ab));
     await p.close();
   }
 };

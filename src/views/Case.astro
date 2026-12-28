@@ -2,8 +2,8 @@
 // The Baze case study (site v2, 2026-12-21, from prototypes/seanpark-site/work/baze.html): the name (its old one struck
 // out in pen above it), the blurb's first line as the lead, the product film under it, the glance card on column 9; the model picker across the page; then TL;DR, the bet,
 // the call, the two pages we rebuilt and the result as blocks, heading on column 1 and words on column 4, with the real screens across the body.
-// Copy Sean hasn't written yet (the call) shows as a To write slot with the note from src/data/site.ts.
-// Kept from the live site beyond the prototype: the Baze mock (the rename, performed) under the call, and the full result.
+// The call isn't written yet (src/data/site.ts), so its block isn't on the page.
+// Kept from the live site beyond the prototype: the Baze mock (the rename, performed) where the rename comes up, and the full result.
 import Base from '../layouts/Base.astro';
 import BazeMock from '../components/BazeMock.astro';
 import Sketches from '../components/Sketches.astro';
@@ -22,7 +22,7 @@ const relatedHtml = related.map((p) => '<a class="link" href="' + loc('/writing/
 const lead = BAZE.blurb.split(/(?<=\.)\s/)[0].replace(/·/g, '\u2060·'); // a line never starts with the dot
 const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
 const src = (u: string) => '<a class="link nowrap" href="' + u + '" target="_blank" rel="noopener">';
-const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', t.call, BAZE.call]] as const;
+const blocks = ([['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', t.call, BAZE.call]] as const).filter(([k, , text]) => k !== 'call' || !isPh(text)); // no call on the page until Sean has told it
 ---
 <Base lang={lang} page="case" type="article" section="Work" title={t.caseTitle} description={BAZE.blurb} jsonLd={caseLd(lang)}
   image={{ url: postOg('baze', lang), alt: `${BAZE.title}: ${lead}` }}>
@@ -70,7 +70,6 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
                 <figcaption>{t.shot.agent[0]}</figcaption>
               </figure>
             )}
-            {k === 'call' && <figure class="fig"><BazeMock lang={lang} /><figcaption>{t.figcap}</figcaption></figure>}
           </div>
         </div>
       ))}
@@ -79,6 +78,7 @@ const blocks = [['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call', 
         <h2 class="t-h2 col-head">{t.rebuilt}</h2>
         <div class="col-body">
           <p class="measure">{BAZE.rebuilt[0]}</p>
+          <figure class="fig"><BazeMock lang={lang} /><figcaption>{t.figcap}</figcaption></figure>
           <p class="measure">{BAZE.rebuilt[1]}</p>
           <Sketches lang={lang} of="studio" />
           <p class="measure">{BAZE.rebuilt[2]}</p>

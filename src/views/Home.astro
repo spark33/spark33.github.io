@@ -18,10 +18,9 @@ import { UI, loc, type Lang } from '../i18n';
 import hand from '../annotate/annotate.css?inline';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang], v = t.v2, { EXPERIENCE, EDUCATION } = forLang(lang);
+const t = UI[lang], v = t.v2, { EXPERIENCE } = forLang(lang);
 const posts = await getPosts(lang);
 await assertReady(); // going live fails while anything shown is still a placeholder
-const places = [...EXPERIENCE, EDUCATION];
 // The order here, and what each story takes from its piece: a figure (words from its markup) and a paragraph. Baze comes first,
 // because it's the product I just said I lead.
 const PICK: Record<string, [pick: string, para: number]> = {
@@ -57,7 +56,6 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
   <section class="sec" id="writing" aria-labelledby="h-writing">
     <div class="wrap grid sec-head">
       <h2 class="t-h2 col-head" id="h-writing">{t.writing[0]}</h2>
-      <p class="dek">{t.writing[1]}</p>
     </div>
     {stories.map(({ post, pick, para, Content }) => <Story lang={lang} post={post} pick={pick} para={para}><Content /></Story>)}
     <div class="wrap grid"><p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{v.allWriting}</a></p></div>
@@ -72,7 +70,7 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
       <div class="col-body">
         <p class="measure">{v.aboutShort}</p>
         <ul class="cv">
-          {places.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span></li>)}
+          {EXPERIENCE.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span></li>)}
         </ul>
         <p class="links more"><a class="link" href={loc('/about/', lang)}>{v.moreAbout}</a></p>
       </div>

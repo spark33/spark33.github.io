@@ -19,7 +19,7 @@ export const postOg = (id: string, lang: Lang, fallback = false) => abs(`/og/${l
 
 export const ID = { sean: abs('/#sean'), site: abs('/#website'), mindlogic: abs('/#mindlogic'), baze: abs('/#baze') };
 
-// A piece is public once it has a `published` date. Drafts are listed on the home page but stay
+// A piece is public once it has a `published` date. Until then it's listed on the home page but stays
 // out of search, the sitemap, the feed and llms.txt, so thin placeholder pages never get indexed.
 export const isPublished = (p: CollectionEntry<'writing'>) => !UNDER_CONSTRUCTION && !!p.data.published;
 export const iso = (d?: Date) => d?.toISOString().slice(0, 10);
@@ -73,7 +73,6 @@ export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en')
     '@type': 'BlogPosting', '@id': url + '#article', url, mainEntityOfPage: url,
     headline: d.title, description: d.dek, ...(d.tldr && !d.tldr.startsWith('Placeholder') && { abstract: d.tldr }),
     articleSection: d.lens, keywords: d.keywords, wordCount: words, timeRequired: `PT${mins}M`, inLanguage: p.fallback ? 'en' : lang,
-    creativeWorkStatus: d.published ? 'Published' : 'Draft',
     ...(d.published && { datePublished: iso(d.published) }), ...((d.updated || d.published) && { dateModified: iso(d.updated || d.published) }),
     author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: postOg(p.id, lang, p.fallback),
     ...(d.project === 'baze' && { about: { '@id': ID.baze } }),
