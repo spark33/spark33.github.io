@@ -48,7 +48,7 @@ html:root:lang(ko):not(.hand-in){ --hand-ko:"Site Hangul","Pretendard Variable";
   --control:#828282;   /* the outline of a small button: 3.8:1 on white, 3.4:1 on the card */
   --cap:32em;   /* a caption: about as many characters a line as the text over it */
   --s4h:20px;   /* the half step between --s4 and --s5 */
-  --r-pill:999px;
+  --r-pill:999px; --r-picture:20px;   /* the home's strip: its pictures are bigger than a card and not framed by anything */
   --lh-solid:1; --lh-heading:var(--lh-h2); --lh-ui:1.5; --lh-read:var(--lh-body);
   /* press = small feedback, move = things changing place, one page to the next included, reveal = a whole view (/lab/, and shown in this-site) */
   --t-press:var(--dur-feedback); --t-move:280ms; --t-reveal:420ms;
@@ -139,15 +139,31 @@ header.wrap{ position:relative; z-index:2; }
   .wb .tone-design .t-pen > span{ background:var(--iface-chip); padding:0 .15em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 }
 
-/* the home's strip: five pictures in a row that starts on column 1 and runs off the right edge of the window. The fourth one shows its
-   edge, so the row says it goes on; the browser's own scrollbar is there for a mouse. Pointing at one underlines its title */
+/* the home's strip: five pictures in a row that starts on column 1 and runs off the right edge of the window. The last one in view is cut
+   by that edge, so the row says it goes on; the browser's own scrollbar is there for a mouse, which can also drag the row (strip.ts).
+   A picture is about a third of the window, and on a phone nearly all of it. The hairline is ink at 6%, only so that a white screen
+   doesn't run into the white page. Pointing at one underlines its title and brings the picture a little closer, inside the gap: nothing else moves */
 .strip{ margin-top:calc(var(--gap-group) - var(--s2)); }
 .strip ul{ --edge:max(var(--m), calc((100% - var(--maxw)) / 2 + var(--m))); display:flex; gap:var(--gutter); margin:0; padding:var(--s2) var(--edge) var(--s4); list-style:none; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:var(--edge); scrollbar-width:thin; scrollbar-color:var(--muted) transparent; }
-.strip li{ flex:0 0 clamp(16.25rem, 29vw, 26.125rem); scroll-snap-align:start; }
+.strip li{ flex:0 0 min(36rem, max(35vw, min(84vw, 26rem))); scroll-snap-align:start; }
 .strip a{ display:block; color:inherit; text-decoration:none; }
-.strip img{ display:block; width:100%; height:auto; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--action); }
+.strip img{ display:block; width:100%; height:auto; border-radius:var(--r-picture); outline:1px solid rgba(17,17,17,.06); outline-offset:-1px; background:var(--card); }
 .strip span{ display:block; margin-top:var(--s3); font-weight:var(--sans-w-strong); line-height:var(--lh-heading); text-wrap:balance; }
 @media (hover:hover){ .strip a:hover span{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.16em; text-decoration-color:var(--link); } }
+@media (hover:hover) and (pointer:fine){
+  .strip ul{ -webkit-user-select:none; user-select:none; }
+  html:not(.still) .strip img{ transition:scale var(--t-move) var(--ease-out); }
+  html:not(.still) .strip a:hover img{ scale:1.03; }
+}
+.strip .held{ scroll-snap-type:none; cursor:grabbing; }
+.strip .held a{ cursor:grabbing; }
+/* once, on the first page of a visit: the row closes up toward its first picture, which doesn't move */
+@keyframes strip-in{ from{ transform:translateX(calc(var(--i) * var(--s7))); } }
+html:not(.still, .been) .strip li{ animation:strip-in var(--t-reveal) var(--ease-out) backwards; }
+.strip li:nth-child(1){ --i:0; } .strip li:nth-child(2){ --i:1; } .strip li:nth-child(3){ --i:2; } .strip li:nth-child(n+4){ --i:3; }
+/* the picture on its way to its story (strip.ts): in the page, not the window, and as wide as it, so it never makes the page wider */
+.strip-fly{ position:absolute; left:0; width:100%; z-index:3; overflow:clip; pointer-events:none; }
+.strip-fly img{ position:absolute; max-width:none; transform-origin:0 0; will-change:transform; }
 .under-strip{ margin-top:var(--s3); }
 @media (max-width:47.99em){ .strip{ margin-top:var(--s6); } }
 

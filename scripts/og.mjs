@@ -45,7 +45,7 @@ const ART = {
 // around it: the rebrand its before and after side by side, two screens cut from the story's own figure (CUT), and two drawings on the card gray.
 const cut = (file, w, [x, y, cw]) => shot(file, w * 1200 / cw, x * 1200 / cw, y * 1200 / cw);
 const STRIP = {
-  palette: (lang) => [`<div class="screens">${[['jul', 9, 172], ['nov', 360, 199]].map(([m, x, y]) => `<div style="background:url(/writing/palette/studio-${m}${lang === 'ko' ? '' : '-en'}.webp) ${-x}px ${-y}px/1533px auto no-repeat"></div>`).join('')}</div>`],
+  palette: (lang) => [`<div class="screens">${[['jul', 10, 184], ['nov', 384, 197]].map(([m, x, y]) => `<div style="background:url(/writing/palette/studio-${m}${lang === 'ko' ? '' : '-en'}.webp) ${-x}px ${-y}px/1640px auto no-repeat"></div>`).join('')}</div>`],
   'the-sheet': () => [cut('/writing/the-sheet/board.webp', 2880, CUT['the-sheet'].at)],
   'redesign-skill': (lang) => [cut(`/writing/redesign-skill/calendar-after${lang === 'ko' ? '' : '-en'}.webp`, 1440, CUT['redesign-skill'].at)],
   sola: ART.sola,

@@ -22,6 +22,7 @@ document.addEventListener('astro:before-swap', (e) => {
   leaving.splice(0).forEach((f) => f()); loaded = false;
   const h = e.newDocument.documentElement;
   if (document.documentElement.classList.contains('still')) h.classList.add('still');
+  h.classList.add('been'); // not the first page of the visit: the home's row is simply there
 });
 
 // ── the title you click travels (2026-12-24): from its story on the home, or its row on the writing index, to the top of the piece, and back to its
