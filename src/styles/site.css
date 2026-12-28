@@ -155,11 +155,12 @@ header.wrap{ position:relative; z-index:2; }
   html:not(.still) .strip img{ transition:scale var(--t-move) var(--ease-out); }
   html:not(.still) .strip a:hover img{ scale:1.03; }
 }
-.strip .held{ scroll-snap-type:none; cursor:grabbing; }
+.strip :is(.held, .glides){ scroll-snap-type:none; }
+.strip .held{ cursor:grabbing; }
 .strip .held a{ cursor:grabbing; }
 /* once, on the first page of a visit: the row closes up toward its first picture, which doesn't move */
 @keyframes strip-in{ from{ transform:translateX(calc(var(--i) * var(--s7))); } }
-html:not(.still, .been) .strip li{ animation:strip-in var(--t-reveal) var(--ease-out) backwards; }
+html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-reveal) var(--ease-out) backwards; }
 .strip li:nth-child(1){ --i:0; } .strip li:nth-child(2){ --i:1; } .strip li:nth-child(3){ --i:2; } .strip li:nth-child(n+4){ --i:3; }
 /* the picture on its way to its story (strip.ts): in the page, not the window, and as wide as it, so it never makes the page wider */
 .strip-fly{ position:absolute; left:0; width:100%; z-index:3; overflow:clip; pointer-events:none; }

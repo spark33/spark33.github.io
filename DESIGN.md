@@ -49,9 +49,9 @@ assembled from those two files; never edit a token there by hand, change the des
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
    A caption is as wide as about 60 characters (`--cap`), and left-aligned in the viewer too. What to follow next goes on a line of its own under it, not at the end of it (2026-12-27). The case study opens with the model picker at full width: the choice it's about.
 7. **Copy Sean hasn't written** isn't on the page, and never shows as invented text.
-8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
+8. **A few things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
    back into it (200ms, and it turns around if you change your mind halfway); a row's title, or a story's on the home, goes to the top of its piece (280ms), and
-   back to where it was when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
+   back to where it was when you go back. Each shows where you came from. A picture in the home's strip also travels, into its story (2026-12-28, "The strip" below). Nothing else on the page moves with them, nothing moves on hover except that strip's pictures,
    and reduced motion and `?still=1` skip both.
 9. **A heading's line adds something.** It doesn't repeat what the lead just said (a role, a number, a name); if it has nothing new, the heading stands alone, as Keep reading does.
 10. **No last line of one word.** One rule sets it for the whole page (`text-wrap:pretty` on `main` and the footer, 2026-12-27); titles, headings and hand notes balance instead. A paragraph
@@ -159,7 +159,9 @@ clearly belongs to its own title (2026-12-26). It's measured there too. The home
 
 The hello, a strip of five pictures, five stories, a short About. It replaced one big picture of the model picker, a section on Baze and the list of rows; the picker is on the case study.
 
-- **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture jumps to its story. Three pictures are real screens and two are drawn, all put together by `scripts/og.mjs` into `public/strip/`; run it when a title or a piece's picture changes. The case study and baze.co are linked right under it.
+- **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture is 35% of the window wide (up to 576px, 84% of a phone), so about two and a half show. A picture jumps to its story. Three pictures are real screens and two are drawn, all put together by `scripts/og.mjs` into `public/strip/`; run it when a title or a piece's picture changes.
+  The work fills the picture to every edge: no colored field, frame or border around it (Sean, 2026-12-28: "get rid of the blue borders"). The drawings are ink on `--card`, and a 6% ink hairline keeps a white screen off the white page. The share cards keep the blue field.
+  **How it moves** (from julius.fm, at Sean's ask, 2026-12-28; `src/scripts/strip.ts`): a picture you click leaves the row, grows and lands on its story's figure, on the very part it was cut from when it's a cut of it (`src/data/strip.ts`, which `og.mjs` draws from too), or fades into it when it isn't. It's a copy (420ms, `--ease-inout`); the link itself is a plain jump, so the address, focus and scrolling never wait. Pointing at a picture brings it 3% closer, inside the gap, so no box moves. A mouse can drag the row; it glides on and stops on a picture. On the first page of a visit the row closes up toward its first picture, which stays where it is. Reduced motion, `?still=1` and the keyboard get none of it. Left out on purpose: his row drifts by itself and his cards tilt on the way. The case study and baze.co are linked right under it.
 - **A story** (`Story.astro`) has no words of its own: the piece's title and dek, one of its paragraphs, the link, and one of its figures, cut out of the built piece. To change a story, change the piece. Which paragraph and figure is `PICK` in `src/views/Home.astro`; the build stops when one is gone, or when a listed piece has no story.
 - **One short film**, on the Baze story (`.clip`, `src/lib/figures.ts`): it plays once, silent, when you reach it, because it shows the change from the old look to the new one. The planning board keeps its picture here, and its film is in the piece (Sean, 2026-12-28): the board only shows up 11 seconds in.
 - **One hand note on the page**, the planning board's own. Marks in the text stay in the piece.
@@ -182,7 +184,7 @@ What the first design had (October to December 2026) and v2 doesn't. The code is
 - **A fixed rail** beside the page with the section, the contents and the email. v2 has a nav and a footer on every page, and no contents list.
 - **Cream paper, a serif and one seal-red accent, with a dark theme.** v2 is ink on white, and the color is in the marks.
 - **Titles that acted out their claim** when you pointed at them, **hover cards** on links, and an opening animation of the moon. In v2 nothing moves on hover, and the page shows at once.
-- **A tilted wall of drifting screens** as the home page's picture. v2 showed one real screen, big enough to read, until the strip (2026-12-28). The strip stands still.
+- **A tilted wall of drifting screens** as the home page's picture. v2 showed one real screen, big enough to read, until the strip (2026-12-28). The strip never moves by itself, apart from closing up once when the page opens.
 - **A strip of sample decks** in that spot, and until 2026-12-27 on the case study. Sean: it "doesn't really represent my work".
 - **A schematic with invented tool names.** Sean: "If we don't have materials, then we shouldn't just make it up". Everything shown as the product is a real capture, and a drawing says it's a drawing.
 

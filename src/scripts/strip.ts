@@ -5,7 +5,8 @@
 //    halfway takes it along; the next click sends the next copy and drops this one. Not for the keyboard, a click with a modifier key,
 //    reduced motion or ?still=1.
 // 2. A mouse can drag the row. Let go and it glides on and stops on a picture. A finger, a trackpad and the arrow keys already scroll it.
-import { everyPage, onLeave, T, EASE, RM } from './site';
+import { everyPage, onLeave, T, RM } from './site';
+const EASE = 'cubic-bezier(.65,0,.35,1)'; // --ease-inout: it starts slowly enough to see which picture leaves
 const still = () => RM() || document.documentElement.classList.contains('still');
 type Box = { left: number; top: number; width: number; height: number };
 
@@ -91,6 +92,7 @@ everyPage(() => {
         ul.addEventListener('click', no, { capture: true, once: true }); setTimeout(() => ul.removeEventListener('click', no, true));
       }
       if (!held) return;
+      ul.classList.remove('held');
       const a = at[0], b = at[at.length - 1], fresh = u.timeStamp - b.t < 80 && b.t > a.t;
       glide(fresh ? (a.x - b.x) / (b.t - a.t) : 0);
     };
@@ -104,13 +106,14 @@ everyPage(() => {
     const spots = [...ul!.children].map((li) => Math.min(max, (li as HTMLElement).offsetLeft - first.offsetLeft));
     const to = spots.reduce((a, b) => (Math.abs(b - aim) < Math.abs(a - aim) ? b : a));
     let id = 0, t0 = 0;
-    const rest = () => { cancelAnimationFrame(id); ul!.classList.remove('held'); stop = () => false; };
+    const rest = () => { cancelAnimationFrame(id); ul!.classList.remove('glides'); stop = () => false; };
     stop = () => { rest(); return true; };
-    if (still()) { ul!.scrollLeft = to; rest(); return; }
+    if (still()) { ul!.scrollLeft = to; return rest(); }
+    ul!.classList.add('glides');
     const step = (t: number) => {
       t0 ||= t; const left = (from - to) * Math.exp(-(t - t0) / TAU);
       ul!.scrollLeft = to + left;
-      if (Math.abs(left) < .5) { ul!.scrollLeft = to; rest(); } else id = requestAnimationFrame(step);
+      if (Math.abs(left) < 1) { ul!.scrollLeft = to; rest(); } else id = requestAnimationFrame(step);
     };
     id = requestAnimationFrame(step);
   }
