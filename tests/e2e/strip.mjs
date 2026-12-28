@@ -1,4 +1,4 @@
-import { B, sleep, ok, mk } from '../helpers.mjs';
+import { B, sleep, ok, mk, launch } from '../helpers.mjs';
 
 // The home's strip: the pictures have no blue around them, one you click travels to its story, a mouse can drag the row, and nothing
 // moves with reduced motion. (What the strip shows is checked in home, a finger on it in touch.)
@@ -65,13 +65,16 @@ export default async () => {
     await sleep(500); const [cx, cy] = await p.$$eval('.strip img', (l) => { const b = l.map((e) => e.getBoundingClientRect()).find((b) => b.left >= 0 && b.right < innerWidth); return [b.left + 100, b.top + 60]; });
     await p.mouse.move(cx, cy); await p.mouse.down(); await p.mouse.move(cx + 3, cy); await p.mouse.up(); await sleep(400);
     ok('strip: a press that moves 3px is still a click', /^#story-/.test((await row(p)).hash));
-    // pointing at a picture: it comes closer inside its gap, and no box moves
+    ok('strip: five pictures of one size', r0.length === 5 && new Set(r0).size === 1, r0.join());
+    await p.close(); }
+
+  // pointing at a picture: it comes closer inside its gap, and no box moves (headless Chrome has no mouse unless it's told so)
+  { const b = await launch('--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'), p = await mk({ ctx: b });
     await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600); await p.mouse.move(700, 100); await sleep(400);
     const boxes = () => p.$$eval('.strip :is(li, a, span), .under-strip', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(Math.round).join(); }).join('|')), im = () => p.$$eval('.strip img', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.right, b.width]; }));
     const b0 = await boxes(), i0 = await im(); await p.mouse.move(...await at(p, 'the-sheet')); await sleep(500); const i1 = await im();
     ok('strip: pointing at a picture brings only that one closer, clear of its neighbors, and moves no box', b0 === await boxes() && i1[1][2] > i0[1][2] * 1.02 && i1[1][2] < i0[1][2] * 1.04 && i1[0].join() === i0[0].join() && i1[2].join() === i0[2].join() && i1[1][0] > i1[0][1] + 8 && i1[1][1] < i1[2][0] - 8, JSON.stringify([i0, i1, await p.evaluate(() => ['(hover:hover)', '(pointer:fine)'].map((q) => matchMedia(q).matches).concat(document.querySelectorAll('.strip a:hover').length, document.documentElement.className))]));
-    ok('strip: five pictures of one size', r0.length === 5 && new Set(r0).size === 1, r0.join());
-    await p.close(); }
+    await b.close(); }
 
   // reduced motion and ?still=1: the same jump and the same drag, and nothing travels; the keyboard gets the plain jump too
   for (const [name, o, q] of [['reduced motion', { reduced: true }, '/'], ['?still=1', {}, '/?still=1'], ['keyboard', {}, '/']]) {
