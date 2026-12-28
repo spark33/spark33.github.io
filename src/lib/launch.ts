@@ -23,7 +23,6 @@ export async function contentLeft(): Promise<string[]> {
   for (const lang of ['en', 'ko'] as const) {
     const { BAZE } = forLang(lang);
     for (const k of ['tldr', 'bet', 'result'] as const) /* the call has no block on the page until it's written */ if (isPh(BAZE[k])) left.push(`Baze case study (${lang}): ${k}`);
-    if (isPh(UI[lang].aboutPh)) left.push(`About (${lang}): how I work`);
     if (isPh(UI[lang].journey[0])) left.push(`About (${lang}): the cities, why Seoul, what's next`);
   }
   return left;

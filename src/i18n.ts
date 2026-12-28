@@ -36,14 +36,11 @@ export const UI = {
     writing: ['Writing'],
     caseStudy: 'Case study',
     about: ['About'],
-    // How I work, on About: one paragraph per line. Drafted 2026-12-27 from what Sean said about the team and about agents.
-    aboutPh: 'When we meet about a feature, the engineer building it has already had a day with the problem, so we spend the time on whether the design solves it. A lot of people on our product team like to move fast. I set up regular user testing and architecture reviews, so they can go at their own speed in between, and in those sessions I’m the careful one. Otherwise we’d ship too many wrong features.\nI used to keep checking on my agents during long runs, because I was afraid they’d do something badly. By now I’ve taught them everything I know, and it rarely takes me more than a minute to review what they did.',
     // About's story, from Sean's notes (2026-11-30): Singapore, Pittsburgh, Chicago, New York, why Seoul now, and his parents in Jeju. One string per paragraph.
     journey: [
       'I grew up in Singapore and went to an American school there. After graduating I moved to Pittsburgh for Carnegie Mellon, where I studied information systems and human-computer interaction. My first job took me to Chicago, and my second to New York.',
       'I came to Seoul to complete my military service, which I finished in 2026, and to spend more time with my extended family. I’m blessed to say I get to see my grandparents on both sides. My parents live in Jeju now, and I spend more time with them than I ever have in my life.',
     ],
-    songs: 'I released one song when I lived in New York, and I’ve written a few more that I haven’t recorded.',
     // case study
     caseTitle: 'Baze (formerly FactChat): case study · Sean Park',
     formerly: 'Formerly FactChat.',
@@ -84,11 +81,20 @@ export const UI = {
       },
       readCase: 'Read the Baze case study', allWriting: 'All writing',
       strip: 'Five pieces', readAll: 'Read the full piece', readMins: (m: number) => `${m} min`,
-      aboutDek: 'I started out as a frontend engineer. These days I work across product, UI/UX design, frontend and backend architecture.',
+      // About's hello (Sean with Informe, 2026-12-28). {ball}, {pad} and {piece} are drawings (src/lib/drawings.ts); {song} is the link
+      hello: 'I’m Sean.', helloText: [
+        'I lead product and frontend for Baze in Seoul. I’m not that great of a developer, but I’m good at drawing connections between unrelated things. You’ll probably recognize a few in my designs: a store like Netflix, a studio like a GitHub profile, navigation like Vercel’s.',
+        'I’m a [Chelsea fan {ball},] a [casual gamer {pad}] and a big fan of brainteaser [puzzles {piece}.]',
+        'I’m also a big music fan. I released one song, {song}, when I lived in New York, and I’ve written a few more that I haven’t recorded.',
+      ],
+      photoAlt: 'Sean Park', route: {
+        alt: 'A hand-drawn map of my moves: Singapore to Pittsburgh, then Chicago, New York and Seoul. Jeju, where my parents live, is marked just south of Seoul.',
+        singapore: 'Singapore', pittsburgh: 'Pittsburgh', chicago: 'Chicago', newyork: 'New York', seoul: 'Seoul', jeju: 'Jeju', parents: 'my parents',
+      },
       aboutShort: 'I grew up in Singapore, worked in Chicago and New York, and live in Seoul now. I’ve released one song.',
       moreAbout: 'More about me', aboutTitle: 'About · Sean Park', aboutDesc: 'Sean Park: where I grew up, where I’ve worked, and how I got to Seoul.',
       writingTitle: 'Writing · Sean Park', writingDesc: 'Essays by Sean Park about building Baze and working with AI agents.', places: 'Where I’ve worked', glance: 'At a glance', caseFig: ['750K', 'users so far, by Mindlogic’s count'], part: ['My part', PART.en], tldr: 'TL;DR', toWrite: 'To write: ',
-      tw: { tldr: 'TL;DR', bet: 'the bet', call: 'the call', how: 'how I work' }, from: 'Where I’m from', how: 'How I work',
+      tw: { tldr: 'TL;DR', bet: 'the bet', call: 'the call' }, from: 'Where I’m from',
     },
   },
   ko: {
@@ -101,12 +107,10 @@ export const UI = {
     writing: ['글'],
     caseStudy: '케이스 스터디',
     about: ['소개'],
-    aboutPh: '기능 회의를 할 때쯤이면 담당 엔지니어가 이미 하루 정도 고민해 본 뒤예요. 그래서 회의에서는 이 설계로 문제가 풀리는지를 주로 얘기해요. 저희 프로덕트 팀에는 빨리 움직이는 사람이 많아요. 그래서 사용자 테스트와 아키텍처 리뷰를 정기적으로 열기 시작했어요. 평소에는 각자 속도대로 만들고, 그 자리에서는 제가 꼼꼼하게 따져요. 안 그러면 엉뚱한 기능이 너무 많이 나가거든요.\n예전에는 에이전트에게 긴 작업을 맡기면 잘못될까 봐 자꾸 들여다봤어요. 지금은 제가 아는 걸 다 가르쳐 둬서, 결과를 검토하는 데 1분 넘게 걸리는 일이 드물어요.',
     journey: [
       '싱가포르에서 자랐고 거기서 미국계 국제학교를 다녔어요. 졸업하고 피츠버그에 있는 카네기멜런대학교에 가서 정보시스템과 HCI를 전공했어요. 첫 직장은 시카고, 두 번째 직장은 뉴욕이었어요.',
       '서울에는 군 복무 때문에 왔고 2026년에 마쳤어요. 친척들과 시간을 더 보내고 싶기도 했어요. 친가와 외가 조부모님을 다 뵐 수 있어서 감사해요. 부모님은 지금 제주에 사시는데, 요즘처럼 부모님과 시간을 많이 보낸 적이 없어요.',
     ],
-    songs: '뉴욕에 살 때 노래를 한 곡 냈어요. 써 놓고 아직 녹음하지 않은 곡도 몇 개 있어요.',
     caseTitle: '베이즈(구 팩트챗): 케이스 스터디 · 박상현',
     formerly: '옛 이름은 팩트챗이에요.',
     dl: ['역할', '팀', '기간', '스택', '성과', '링크'],
@@ -142,11 +146,19 @@ export const UI = {
       },
       readCase: '베이즈 케이스 스터디 읽기', allWriting: '글 전체 보기',
       strip: '글 다섯 편', readAll: '글 읽기', readMins: (m: number) => `${m}분`,
-      aboutDek: '프론트엔드 엔지니어로 시작했어요. 요즘은 제품 방향부터 UI·UX 디자인, 프론트엔드, 백엔드 아키텍처까지 같이 봐요.',
+      hello: '박상현이에요.', helloText: [
+        '서울에서 베이즈의 프로덕트와 프론트엔드를 이끌고 있어요. 개발을 그렇게 잘하는 편은 아닌데, 상관없어 보이는 것들을 잇는 건 잘해요. 제가 디자인한 화면에서도 몇 개는 알아보실 거예요. 스토어는 넷플릭스, 스튜디오는 GitHub 프로필, 내비게이션은 Vercel을 닮았어요.',
+        '축구는 첼시를 [응원하고 {ball},] 게임은 가볍게 [즐겨요 {pad}.] 머리 쓰는 퍼즐도 아주 [좋아해요 {piece}.]',
+        '음악도 정말 좋아해요. 뉴욕에 살 때 {song}이라는 노래를 한 곡 냈고, 써 놓고 아직 녹음하지 않은 곡도 몇 개 있어요.',
+      ],
+      photoAlt: '박상현', route: {
+        alt: '지금까지 옮겨 다닌 길을 손으로 그린 지도. 싱가포르에서 피츠버그, 시카고, 뉴욕을 거쳐 서울로 이어져요. 서울 바로 아래에는 부모님이 사시는 제주가 표시돼 있어요.',
+        singapore: '싱가포르', pittsburgh: '피츠버그', chicago: '시카고', newyork: '뉴욕', seoul: '서울', jeju: '제주', parents: '부모님',
+      },
       aboutShort: '싱가포르에서 자랐고 시카고와 뉴욕에서 일하다가 지금은 서울에 살아요. 발표한 노래도 한 곡 있어요.',
       moreAbout: '소개 전체 보기', aboutTitle: '소개 · 박상현', aboutDesc: '싱가포르에서 자라 지금은 서울에서 일하는 박상현의 소개와 이력이에요.',
       writingTitle: '글 · 박상현', writingDesc: '박상현이 베이즈를 만들고 AI 에이전트와 일하면서 쓴 글이에요.', places: '이력', glance: '한눈에 보기', caseFig: ['75만 명', '누적 이용자(마인드로직 집계)'], part: ['하는 일', PART.ko], tldr: '요약', toWrite: '작성 예정: ',
-      tw: { tldr: '요약', bet: '왜 계정 하나로 모았나', call: '가장 어려웠던 결정', how: '일하는 방식' }, from: '살아온 곳', how: '일하는 방식',
+      tw: { tldr: '요약', bet: '왜 계정 하나로 모았나', call: '가장 어려웠던 결정' }, from: '살아온 곳',
     },
   },
 };

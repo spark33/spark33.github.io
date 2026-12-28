@@ -200,14 +200,51 @@ header.wrap{ position:relative; z-index:2; }
 /* tablets: the blocks' headings go above their text on About and the case study too ("Where I've / worked", "가장 어려웠던 / 결정") */
 @media (min-width:48em) and (max-width:74.99em){ .essay-block > .col-head{ grid-column:1 / -1; } }
 
-/* About: the places, with what I did at each and what you can open */
+/* About: the places */
 .cv > li + li{ margin-top:var(--gap-in); }
 .cv .what{ text-wrap:balance; }
-.cv .did{ grid-column:1 / -1; margin-top:var(--s2); color:var(--ink); }
-.cv .art{ grid-column:1 / -1; margin-top:var(--s2); }
-.cv .did a{ color:var(--link); }
-.cv .art a{ color:var(--link); min-height:44px; display:inline-flex; align-items:center; margin-right:var(--s5); }
-.about-body .col-body > p + p{ margin-top:var(--gap-in); }
+.about-body .col-body p + p{ margin-top:var(--gap-in); }
+
+/* a drawing in the pen's line (src/lib/pen.ts): the paths bring their own color and width */
+.drawn{ --pen-gray:#A9A9B2; display:block; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+
+/* About's hello: a photo at the right once there is one, small drawings in the text, and the song's dandelion beside it */
+.me{ overflow-x:clip; }
+.me .page-head{ padding-bottom:var(--s5); }
+.me .photo{ grid-column:10 / -1; grid-row:1 / span 2; justify-self:end; width:200px; height:auto; border-radius:var(--r-figure); }
+.me .lead{ position:relative; }
+.me .page-head:has(> .photo) h1{ grid-column:1 / span 8; }
+.doodle{ display:inline-block; vertical-align:-.36em; line-height:0; }
+.doodle svg{ width:auto; height:1.35em; }
+.dandelion{ position:absolute; left:calc(100% + var(--s4)); bottom:6px; display:block; width:300px; }
+@media (max-width:63.99em){   /* no room beside the text: it stands under it, on the page's own space, so nothing moves when it's gone */
+  .dandelion{ position:static; max-width:100%; margin-top:var(--s2); }
+  .me .photo{ grid-row:1; width:150px; }
+  .me .page-head h1{ align-self:end; }
+}
+@media (max-width:47.99em){ .me .page-head{ padding-bottom:0; } .me .photo{ grid-column:1 / -1; grid-row:auto; justify-self:start; width:132px; } .me .page-head:has(> .photo) h1{ grid-column:1 / -1; } }
+/* what's drawn when: with script the plant isn't there until it grows. Without it, with reduced motion and on paper it's a seed head */
+@media screen and (scripting:enabled){ html:not(.still) .dandelion .rest{ display:none; } }
+.dandelion[data-on] .rest{ display:none; }
+@media print{ .dandelion .rest{ display:inline !important; } .dandelion .live{ display:none; } }
+
+/* the way here: the map beside the story, under it where there's no room */
+.beside{ display:grid; grid-template-columns:minmax(0, 34em) minmax(0, 320px); justify-content:space-between; column-gap:var(--s7); }
+.beside .measure{ max-width:34em; text-wrap:pretty; }
+.route{ margin-top:0; }
+.route svg{ width:100%; height:auto; }
+.route text{ paint-order:stroke; stroke:var(--ground); stroke-width:4px; }
+.route .city{ font-size:14px; font-weight:var(--sans-w-strong); fill:var(--ink); }
+.route .hand{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:17px; fill:var(--note); }
+@media (max-width:74.99em){ .beside{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s6); } .route{ max-width:400px; } }
+/* its line, move by move, the first time it's on the screen */
+@media screen{
+  .route.waits .hops path{ stroke-dasharray:1; stroke-dashoffset:1; visibility:hidden; }
+  .route.goes .hops path{ stroke-dashoffset:0; visibility:visible; transition:stroke-dashoffset .7s var(--ease-out); }
+  .route.goes .hops path:nth-child(2){ transition-delay:.7s; transition-duration:.35s; }
+  .route.goes .hops path:nth-child(3){ transition-delay:1.05s; transition-duration:.45s; }
+  .route.goes .hops path:nth-child(4){ transition-delay:1.5s; transition-duration:.9s; }
+}
 
 /* 404 */
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; justify-items:start; row-gap:var(--s4); }

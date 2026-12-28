@@ -50,28 +50,27 @@ export const LINKS = {
 
 interface Place {
   company: string; url: string; where: string; role: string; years: string; did?: string;
-  art?: [label: string, url: string][];
 }
 export interface Job extends Place { did: string; card: string; line?: string }
 
 // Where I've worked, newest first. Roles and years from Sean's LinkedIn (2026-10-26). `line` is a shorter version (only /lab/ shows it).
-// `art` = public things you can open from that job, [label, url]; only where one exists (Deloitte was client work, so none).
 export const EXPERIENCE: Job[] = [
   { company: 'Mindlogic', url: LINKS.mindlogicEn, card: 'mindlogic', where: 'Seoul', role: 'Product & Frontend Lead', years: '2024–now',
-    did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span> started as an AI service for universities. I decide its direction and schedule with the team, and lead the five people on its frontend, four of whom I hired. I made the first version of our design system, logician-ui, from what I’d learned at MongoDB, and teammates have worked on it with me since.',
-    art: [['mindlogic.ai', LINKS.mindlogicEn], ['Baze docs', 'https://docs.mindlogic.ai']] },
+    did: '<a href="/work/baze/" data-card="case" style="view-transition-name:baze-title">Baze</a> <span class="faint">(formerly FactChat)</span> started as an AI service for universities. I decide its direction and schedule with the team, and lead the five people on its frontend, four of whom I hired. I made the first version of our design system, logician-ui, from what I’d learned at MongoDB, and teammates have worked on it with me since.', },
   { company: 'MongoDB', url: 'https://www.mongodb.com', card: 'mongodb', where: 'New York', role: 'UI Engineer', years: '2022–2024',
     did: 'I led lg-chat, MongoDB’s first AI chat UI library. It’s now in MongoDB Compass and the docs chatbot. I also worked on LeafyGreen, the design system, and built a docs site in Next.js.',
-    line: 'Led the architecture of lg-chat, MongoDB’s first reusable AI chatbot UI library, and worked on LeafyGreen, its design system.',
-    art: [['lg-chat', 'https://github.com/mongodb/leafygreen-ui/tree/main/chat'], ['LeafyGreen design system', 'https://www.mongodb.design']] },
+    line: 'Led the architecture of lg-chat, MongoDB’s first reusable AI chatbot UI library, and worked on LeafyGreen, its design system.', },
   { company: 'Deloitte Digital', url: 'https://www.deloittedigital.com', card: 'deloitte', where: 'Chicago', role: 'Frontend Engineer', years: '2019–2022',
     did: 'I was frontend architect and lead developer for a telecom client, and mentored six developers in India.',
     line: 'Frontend architect and lead developer on client builds. Mentored six developers.' },
 ];
 
-// The photo in About. Drop the file in public/ (e.g. public/sean.jpg, ~4:5, at least 600px wide) and set src;
-// until then About shows an empty frame where it goes.
-export const PHOTO = { src: '', width: 600, height: 750 };
+// The photo in About, beside the hello. Drop the file in public/ (e.g. public/sean.jpg, at least 400px wide) and set src and the
+// file's own size; until then About shows nothing there.
+export const PHOTO = { src: '', width: 600, height: 600 };
+
+// Sean's song, linked from About (Sean confirmed the link, 2026-12-28).
+export const SONG = { title: 'Dandelion', url: 'https://music.apple.com/us/album/dandelion/1706693579?i=1706693580' };
 
 // School, for llms.txt. On the site it's a sentence in About's story and nothing else (Sean, 2026-12-28).
 export const EDUCATION: Place = { company: 'Carnegie Mellon', url: 'https://www.cmu.edu', where: 'Pittsburgh', role: 'BS, Information Systems and Human-Computer Interaction', years: '2015–2019' };
@@ -111,12 +110,10 @@ export const SOLA_DAY = [
 // ── 한국어 (/ko/). The same facts, said in Korean, roles included. Names of products stay as they are.
 const EXPERIENCE_KO: Job[] = [
   { ...EXPERIENCE[0], company: '마인드로직', url: LINKS.mindlogic, where: '서울', role: '프로덕트·프론트엔드 리드', years: '2024–현재',
-    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>는 대학용 AI 서비스로 시작했어요. 팀과 함께 제품 방향과 일정을 정하고, 다섯 명인 프론트엔드 팀을 이끌고 있어요. 그중 네 명은 제가 뽑았어요. 디자인 시스템 logician-ui의 첫 버전은 MongoDB에서 배운 걸 바탕으로 만들었고, 그 뒤로는 동료들과 함께 다듬고 있어요.',
-    art: [['mindlogic.ai', LINKS.mindlogic], ['베이즈 사용 가이드', 'https://docs.mindlogic.ai']] },
+    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>는 대학용 AI 서비스로 시작했어요. 팀과 함께 제품 방향과 일정을 정하고, 다섯 명인 프론트엔드 팀을 이끌고 있어요. 그중 네 명은 제가 뽑았어요. 디자인 시스템 logician-ui의 첫 버전은 MongoDB에서 배운 걸 바탕으로 만들었고, 그 뒤로는 동료들과 함께 다듬고 있어요.', },
   { ...EXPERIENCE[1], where: '뉴욕', role: 'UI 엔지니어',
     did: 'MongoDB의 첫 AI 챗봇 UI 라이브러리 lg-chat 개발을 이끌었어요. 지금은 MongoDB Compass와 문서 챗봇에 쓰이고 있어요. 디자인 시스템 LeafyGreen 작업도 했고, Next.js로 문서 사이트도 만들었어요.',
-    line: 'MongoDB에서 처음 만든 공용 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고 디자인 시스템 LeafyGreen 작업도 했어요.',
-    art: [['lg-chat', 'https://github.com/mongodb/leafygreen-ui/tree/main/chat'], ['디자인 시스템 LeafyGreen', 'https://www.mongodb.design']] },
+    line: 'MongoDB에서 처음 만든 공용 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고 디자인 시스템 LeafyGreen 작업도 했어요.', },
   { ...EXPERIENCE[2], where: '시카고', role: '프론트엔드 엔지니어',
     did: '통신사 프로젝트에서 프론트엔드 아키텍트 겸 리드 개발자로 일했고, 인도에 있는 개발자 여섯 명을 멘토링했어요.',
     line: '클라이언트 프로젝트에서 프론트엔드 아키텍트이자 리드 개발자로 일하며 개발자 여섯 명을 멘토링했어요.' },
