@@ -239,7 +239,7 @@ header.wrap{ position:relative; z-index:2; }
 .route .stop.home{ fill:var(--ground); stroke:var(--ink); stroke-width:1.5; }
 .route .city{ font-size:14px; font-weight:var(--sans-w-strong); fill:var(--ink); paint-order:stroke; stroke:color-mix(in srgb, var(--ink) 8%, var(--ground)); stroke-width:4px; stroke-linejoin:round; }
 @media (max-width:74.99em){ .beside{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s5); } .route{ max-width:400px; } }
-@media (max-width:23em){ .route .city{ font-size:16px; } }   /* the map shrinks with the phone, its names don't go under 13 */
+@media (max-width:23em){ .route .city{ font-size:16.5px; } }   /* the map shrinks with the phone, its names don't go under 13 */
 @media print{ .beside{ display:block; } .essay-block .beside > .route{ max-width:270px; margin-top:var(--s4); } .route svg{ -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
 
 /* 404 */
