@@ -1,4 +1,4 @@
-// The pen (2026-12-28): small drawings in the hand's own line, for the pages. A drawing is a list of strokes, a stroke a few points;
+// The pen (2026-12-28): About's small drawings, in the hand's own line. A drawing is a list of strokes, a stroke a few points;
 // `ink()` turns them into SVG paths whose line goes a little off at every point, a different way for every seed. It's pure, so a page
 // draws its still when it's built (no script needed) and the browser can draw it again: a few seeds in turn make it move like a flip book.
 // The marks on words are a kit of their own (src/annotate/); this is for things. The drawings are in src/lib/drawings.ts.
@@ -12,7 +12,7 @@ export interface Stroke {
   part?: number;    // how much of the line is there yet, 0 to 1
   alpha?: number;
 }
-const PENS = { blue: 'var(--note)', green: 'var(--code-text)', yellow: 'var(--hilite)', ink: 'var(--ink)', gray: 'var(--pen-gray)' };
+const PENS = { blue: 'var(--note)', green: 'var(--code-text)', yellow: 'var(--hilite)', ink: 'var(--ink)' };
 export type Pen = keyof typeof PENS;
 
 /** The same numbers every time for the same seed, so the page that's built and the browser draw the same line. */

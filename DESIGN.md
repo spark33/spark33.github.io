@@ -21,7 +21,7 @@ assembled from those two files; never edit a token there by hand, change the des
    From 768 to 1023 the glance card has its own row, so a lead takes columns 4-12. The case study's facts, a few words each, go in two columns there.
    The holding page has nothing in its margin, so all its text is on column 1 (2026-12-27: the step in to column 4 looked like a mistake).
 4. **The hand:** a mark or note shows a decision, a change, a rejected option or Sean's aside, and repeats what the page already
-   says. Never decoration, never a note about the site itself. (Drawings of things are rule 23.) Each mark edits, stresses or points, and there's no count per screen (2026-12-27). Notes are
+   says. Never decoration, never a note about the site itself. (About's small drawings are rule 23.) Each mark edits, stresses or points, and there's no count per screen (2026-12-27). Notes are
    2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
    at, or above the picture on phones and on a piece's lead picture. Marks draw once, the first time they're on screen; `?still=1` and reduced
    motion show them drawn. **In a piece** they're the kit's (`data-pen`, `src/annotate/`), and few: two or three marked spots from top to bottom. At most one yellow
@@ -108,13 +108,11 @@ assembled from those two files; never edit a token there by hand, change the des
 21. **The grid is read without scrolling** (`.crrud`, 2026-12-27). Its empty cell is the point of the piece, so from 360px up all five columns are on the screen: from 768 to 1023 it takes the page's full width, on a
    phone each name goes over its five answers, which stay in their columns. It's one `<table>` at every width, with its roles written out (`tables` in `src/lib/figures.ts`), because a table laid out as a grid stops being one for some screen readers.
 22. **A message Sean typed is set as a message** (`.prose blockquote`, 2026-12-27): his exact words in quote marks, at the text's size, on the card gray. Never at a heading's size: readers took it for one.
-23. **The pen can also draw a thing** (`src/lib/pen.ts`, 2026-12-28, the first ones on About). A mark (rule 4) is on words and shows a decision; a drawing is of something real in Sean's
-   life, and the text next to it names it: a ball, a controller, a puzzle piece, the dandelion of the song, the places on the map. It never stands for an idea, fills a gap or repeats as
-   a pattern. One line in the pens the marks use (blue; green, yellow and ink where the thing has them; coasts in gray), a little off at every point, no
-   fills. `pen.ts` turns points into that line, the same line for the same seed; the drawings are lists of points in `src/lib/drawings.ts` and `src/lib/route.ts`. The page is built
-   with every drawing done, so without a script, with reduced motion, with `?still=1` and on paper it's all there. `src/scripts/drawn.ts` only makes it move, at 8 frames a second: a drawing in the text
-   wiggles once for three seconds, the map's line goes down move by move, the dandelion plays once, and again when you point at the song or tap by it. Nothing loops, a timer ends with
-   its drawing, nothing on the page moves to make room, and nothing crosses the text or the edge of the window. A drawing in or by the text is hidden from screen readers; the map says its places and their order in words.
+23. **About has four small drawings in the pen** (`src/lib/pen.ts`, `src/lib/drawings.ts`, 2026-12-28), from the page Sean had Informe draw: a ball, a controller and a puzzle piece in the hello, each after the
+   word it draws, and the dandelion of Sean's song. `pen.ts` turns a few points into the hand's line, a little off at every point and the same for the same seed. The page is built with each of them drawn, so without a
+   script, with reduced motion, with `?still=1` and on paper they're all there. `src/scripts/drawn.ts` makes them move, at 8 frames a second: the three wiggle once for three seconds; the dandelion plays once, and again
+   when you point at the song or tap by it. Nothing loops, a timer ends with its drawing, nothing on the page moves to make room, and nothing crosses the text or the edge of the window. Screen readers skip them.
+   The map beside the story isn't a drawing: gray land, one blue line for each move, no line through a name, names at 13px or more, and the route in words for screen readers (`src/lib/route.ts`).
 
 ## Nothing unfinished shows (2026-11-22)
 

@@ -14,12 +14,13 @@ export default async () => {
       const dots = [...document.querySelectorAll('.doodle')].map((e) => ({ n: e.querySelectorAll('path').length, mid: (R(e).t + R(e).b) / 2, word: (() => { const r = [...e.closest('.nowrap').getClientRects()]; return r.length === 1 && (r[0].top + r[0].bottom) / 2; })() }));
       return { over: document.documentElement.scrollWidth - innerWidth, plant: plant.length, off: plant.filter((q) => q.l < 0 || q.r > innerWidth || lines.some((l) => hit(q, l))).length, names: names.map((n) => n.name), px: Math.min(...names.map((n) => n.px)),
         cross: names.flatMap((a, i) => names.slice(i + 1).filter((b) => hit({ ...a, t: a.t + 4, b: a.b - 4 }, b)).map((b) => a.name + '/' + b.name)), out: names.filter((n) => n.l < Math.max(0, map.l - 1) || n.r > Math.min(innerWidth, map.r + 1)).map((n) => n.name),
+        lined: names.filter((n) => [...document.querySelectorAll('.hops path')].some((h) => { const m = h.getScreenCTM(), k = n.b - n.t; for (let d = 0, end = h.getTotalLength(); d <= end; d++) { const q = h.getPointAtLength(d).matrixTransform(m); if (q.x > n.l && q.x < n.r && q.y > n.t + k * .2 && q.y < n.b - k * .24) return true; } return false; })).map((n) => n.name),
         hops: document.querySelectorAll('.hops path').length, alt: document.querySelector('.route svg').getAttribute('aria-label'), role: document.querySelector('.route svg').getAttribute('role'), dots,
         song: document.querySelector('#song').href, quiet: [...document.querySelectorAll('.doodle, .dandelion')].every((e) => e.getAttribute('aria-hidden') === 'true') };
     });
     ok(`${tag}: at rest the dandelion is a seed head, inside the window and off the text`, s.plant > 5 && !s.off && s.over <= 0, JSON.stringify([s.plant, s.off, s.over]));
     ok(`${tag}: the three small drawings are there, each on the line of its word, and a screen reader skips them all`, s.dots.length === 3 && s.dots.every((d) => d.n > 0 && d.word && Math.abs(d.mid - d.word) < 8) && s.quiet, JSON.stringify(s.dots));
-    ok(`${tag}: the map has four moves and seven names, none over another or cut off, none under 13px, and says itself in words`, s.hops === 4 && s.names.length === 7 && !s.cross.length && !s.out.length && s.px >= 13 && s.role === 'img' && s.names.slice(0, 6).every((n) => s.alt.includes(n)), JSON.stringify([s.names, s.cross, s.out, s.px]));
+    ok(`${tag}: the map has four moves and six names, none over another, on a line or cut off, none under 13px, and says itself in words`, s.hops === 4 && s.names.length === 6 && !s.lined.length && !s.cross.length && !s.out.length && s.px >= 13 && s.role === 'img' && s.names.every((n) => s.alt.includes(n)), JSON.stringify([s.names, s.cross, s.lined, s.out, s.px]));
     ok(`${tag}: the song's link goes to the song`, /music\.apple\.com\/.*\/dandelion\/1706693579\?i=1706693580$/.test(s.song), s.song);
     await p.close();
     if (L && w !== 390) continue;

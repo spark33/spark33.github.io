@@ -206,7 +206,7 @@ header.wrap{ position:relative; z-index:2; }
 .about-body .col-body p + p{ margin-top:var(--gap-in); }
 
 /* a drawing in the pen's line (src/lib/pen.ts): the paths bring their own color and width */
-.drawn{ --pen-gray:#A9A9B2; display:block; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.drawn{ display:block; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round; }
 
 /* About's hello: a photo at the right once there is one, small drawings in the text, and the song's dandelion beside it */
 .me{ overflow-x:clip; }
@@ -228,24 +228,19 @@ header.wrap{ position:relative; z-index:2; }
 .dandelion[data-on] .rest{ display:none; }
 @media print{ .dandelion .rest{ display:inline !important; } .dandelion .live{ display:none; } .dandelion svg{ width:auto; height:80px; } }
 
-/* the way here: the map beside the story, under it where there's no room */
+/* the moves: the map beside the story, under it where there's no room */
 .beside{ display:grid; grid-template-columns:minmax(0, 34em) minmax(0, 336px); justify-content:space-between; column-gap:var(--s7); }
 .beside .measure{ max-width:34em; text-wrap:pretty; }
-.essay-block .beside > .route{ margin-top:0; }
-.route svg{ width:100%; height:auto; }
-.route .city{ paint-order:stroke; stroke:var(--ground); stroke-width:6px; font-size:14px; font-weight:var(--sans-w-strong); fill:var(--ink); }
-.route .hand{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:17px; fill:var(--note); }
-@media (max-width:74.99em){ .beside{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s6); } .route{ max-width:400px; } }
-@media (max-width:22.49em){ .route .city{ font-size:16px; } }   /* the drawing shrinks with the phone, its names don't go under 13 */
-@media print{ .beside{ display:block; } .essay-block .beside > .route{ max-width:270px; margin-top:var(--s4); } }
-/* its line, move by move, the first time it's on the screen */
-@media screen{
-  .route.waits .hops path{ stroke-dasharray:1; stroke-dashoffset:1; visibility:hidden; }
-  .route.goes .hops path{ stroke-dashoffset:0; visibility:visible; transition:stroke-dashoffset .7s var(--ease-out); }
-  .route.goes .hops path:nth-child(2){ transition-delay:.7s; transition-duration:.35s; }
-  .route.goes .hops path:nth-child(3){ transition-delay:1.05s; transition-duration:.45s; }
-  .route.goes .hops path:nth-child(4){ transition-delay:1.5s; transition-duration:.9s; }
-}
+.essay-block .beside > .route{ margin-top:var(--s2); }
+.route svg{ display:block; width:100%; height:auto; background:color-mix(in srgb, var(--ink) 4%, var(--ground)); clip-path:inset(0 round var(--r-figure)); }
+.route .land{ fill:color-mix(in srgb, var(--ink) 12%, var(--ground)); }
+.route .hops{ fill:none; stroke:var(--note); stroke-width:2; stroke-linecap:round; }
+.route .stop{ fill:var(--ink); }
+.route .stop.home{ fill:var(--ground); stroke:var(--ink); stroke-width:1.5; }
+.route .city{ font-size:14px; font-weight:var(--sans-w-strong); fill:var(--ink); paint-order:stroke; stroke:color-mix(in srgb, var(--ink) 8%, var(--ground)); stroke-width:4px; stroke-linejoin:round; }
+@media (max-width:74.99em){ .beside{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s5); } .route{ max-width:400px; } }
+@media (max-width:23em){ .route .city{ font-size:16px; } }   /* the map shrinks with the phone, its names don't go under 13 */
+@media print{ .beside{ display:block; } .essay-block .beside > .route{ max-width:270px; margin-top:var(--s4); } .route svg{ -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
 
 /* 404 */
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; justify-items:start; row-gap:var(--s4); }

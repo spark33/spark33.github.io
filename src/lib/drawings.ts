@@ -1,5 +1,5 @@
-// What the pen (src/lib/pen.ts) draws on the pages: the three things in About's hello and the dandelion for Sean's song, both from
-// the page Sean had Informe draw (2026-12-28). The map is in route.ts.
+// What the pen (src/lib/pen.ts) draws on About: the three things in About's hello and the dandelion for Sean's song, both from
+// the page Sean had Informe draw (2026-12-28).
 import { clamp, ease, ring, rng, type Pt, type Stroke } from './pen';
 
 // ── in the text: 40 units tall. f is the frame, 0 the one they rest on

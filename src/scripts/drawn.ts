@@ -1,6 +1,5 @@
 // About's drawings, moving (2026-12-28). The page has each of them drawn already (src/views/About.astro), and with reduced motion or
-// ?still=1 that's all there is. Otherwise: the three in the text wiggle for three seconds and sit still; the map's line is drawn move
-// by move; and the dandelion grows, goes to seed and blows away, once, and again when you point at the song or the flower, or tap by them.
+// ?still=1 that's all there is. Otherwise: the three in the text wiggle for three seconds and sit still; and the dandelion grows, goes to seed and blows away, once, and again when you point at the song or the flower, or tap by them.
 import { everyPage, onLeave } from './site';
 import { ink } from '../lib/pen';
 import { DOODLES, DANDELION, dandelion } from '../lib/drawings';
@@ -25,8 +24,6 @@ everyPage(() => {
     const svg = el.querySelector('svg')!, d = DOODLES[el.dataset.doodle!];
     seen(el, 1, () => wait(600 + n * 500, () => onLeave(flip(24, (f) => { svg.innerHTML = ink(d.at(f > 23 ? 0 : f), 5 + f % 4); }))));
   });
-
-  document.querySelectorAll('.route').forEach((map) => { map.classList.add('waits'); seen(map, .6, () => map.classList.add('goes')); });
 
   const plant = document.querySelector<HTMLElement>('.dandelion'); if (!plant) return;
   const live = plant.querySelector<SVGGElement>('.live')!, link = plant.parentElement!.querySelector<HTMLElement>('a')!, words = link.closest('p')!;

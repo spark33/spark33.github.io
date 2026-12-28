@@ -80,7 +80,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'records', name: 'Records', use: 'What a tool says, field by field. A gray bar is private.', samples: [{ sel: '.hits' }], phone: 1200 },
       { id: 'grades', name: 'Grades', use: 'A line per case: a full dot passed, a half dot partly.', samples: [{ sel: '.replays' }], phone: 900 },
       { id: 'model', name: 'Data model', use: 'Things in ink boxes, what happens between them in the pen.', samples: [{ sel: '.model', from: '/writing/data-model/' }], phone: 780 },
-      { id: 'way-here', name: 'Sketch map', use: 'Places from my life, and one line in the pen for each move. A drawing like this shows a thing the words beside it name.', samples: [{ sel: '.beside', from: '/about/' }], phone: 720 },
+      { id: 'way-here', name: 'Map', use: 'Where I’ve lived, and a line for each move.', samples: [{ sel: '.beside', from: '/about/' }], phone: 720 },
       { id: 'missing-screen', name: 'A screen that doesn’t exist', use: 'A sketch. The caption says the numbers are made up.', samples: [{ sel: '.song' }], phone: 740 },
       { id: 'paints', name: 'Swatches', use: 'Colors a piece is about, big enough to judge.', samples: [{ sel: '.paints' }], phone: 520 },
       { id: 'skins', name: 'One screen, many colors', use: 'The same drawn screen in each set of colors, so only the color changes.', samples: [{ sel: '.skins' }], phone: 1280 },

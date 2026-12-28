@@ -88,8 +88,8 @@ export const UI = {
         'I’m also a big music fan. I released one song, {song}, when I lived in New York, and I’ve written a few more that I haven’t recorded.',
       ],
       photoAlt: 'Sean Park', route: {
-        alt: 'A hand-drawn map of my moves: Singapore to Pittsburgh, then Chicago, New York and Seoul. Jeju, where my parents live, is marked just south of Seoul.',
-        singapore: 'Singapore', pittsburgh: 'Pittsburgh', chicago: 'Chicago', newyork: 'New York', seoul: 'Seoul', jeju: 'Jeju', parents: 'my parents',
+        alt: 'A map of my moves: Singapore to Pittsburgh, then Chicago, New York and Seoul. Jeju, where my parents live, is marked just south of Seoul.',
+        singapore: 'Singapore', pittsburgh: 'Pittsburgh', chicago: 'Chicago', newyork: 'New York', seoul: 'Seoul', jeju: 'Jeju',
       },
       aboutShort: 'I grew up in Singapore, worked in Chicago and New York, and live in Seoul now. I’ve released one song.',
       moreAbout: 'More about me', aboutTitle: 'About · Sean Park', aboutDesc: 'Sean Park: where I grew up, where I’ve worked, and how I got to Seoul.',
@@ -152,8 +152,8 @@ export const UI = {
         '음악도 정말 좋아해요. 뉴욕에 살 때 {song}이라는 노래를 한 곡 냈고, 써 놓고 아직 녹음하지 않은 곡도 몇\u00a0개 있어요.',
       ],
       photoAlt: '박상현', route: {
-        alt: '지금까지 옮겨 다닌 길을 손으로 그린 지도. 싱가포르에서 피츠버그, 시카고, 뉴욕을 거쳐 서울로 이어져요. 서울 바로 아래에는 부모님이 사시는 제주가 표시돼 있어요.',
-        singapore: '싱가포르', pittsburgh: '피츠버그', chicago: '시카고', newyork: '뉴욕', seoul: '서울', jeju: '제주', parents: '부모님',
+        alt: '살아온 곳을 이은 지도. 싱가포르에서 시작해 피츠버그, 시카고, 뉴욕을 거쳐 서울로 와요. 서울 바로 아래에는 부모님이 사시는 제주가 표시돼 있어요.',
+        singapore: '싱가포르', pittsburgh: '피츠버그', chicago: '시카고', newyork: '뉴욕', seoul: '서울', jeju: '제주',
       },
       aboutShort: '싱가포르에서 자랐고 시카고와 뉴욕에서 일하다가 지금은 서울에 살아요. 발표한 노래도 한 곡 있어요.',
       moreAbout: '소개 전체 보기', aboutTitle: '소개 · 박상현', aboutDesc: '싱가포르에서 자라 지금은 서울에서 일하는 박상현의 소개와 이력이에요.',
