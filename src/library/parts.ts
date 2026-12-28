@@ -60,7 +60,8 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'language', name: 'Language switch', use: 'A Korean screen on an English page. The translated one shows first.', samples: [{ sel: '.prose figure:has(.swap):not(:has(.mnote))' }], phone: 640, onlyEn: true },
       { id: 'pair', name: 'Two pictures', use: 'Two things to compare, the same size.', samples: [{ sel: '.fig.two' }, { sel: '.prose figure.two' }], phone: 720 },
       { id: 'before-after', name: 'Before and after', use: 'The same thing, twice, at the same size, each with its name.', samples: [{ sel: 'figure.ba' }], phone: 980 },
-      { id: 'recording', name: 'Recording', use: 'Waits as a picture with one button. Never plays by itself.', samples: [{ sel: '.prose figure:has(.vplay)' }], phone: 380 },
+      { id: 'recording', name: 'Recording', use: 'Waits as a picture with one button. Never plays by itself.', samples: [{ sel: '.prose figure:has(.vplay):not(:has(.clip))' }], phone: 380 },
+      { id: 'clip', name: 'Clip', use: 'A short silent film. Plays once when you reach it, and a button stops it or plays it again. With reduced motion or data saver it’s a picture with a play button.', samples: [{ sel: '.prose figure:has(.clip)' }], phone: 380 },
       { id: 'references', name: 'References', use: 'Products I learned from, one crop each, with what to look at.', samples: [{ sel: '.refs:not(.drained)' }, { sel: '.drained' }], phone: 1500 },
     ]],
     ['Tables and drawings', [

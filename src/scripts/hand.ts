@@ -4,6 +4,7 @@
 //   Generators are the design system's (prototypes/seanpark-ds/index.html).
 // - expandable figures (a.zoom): a click opens the picture at full size in a native <dialog>
 // - recordings (a.vplay): a click plays the video in place
+// - clips (.clip): a short silent film plays once when it comes into view, with a button to stop it or see it again
 // - the whiteboard (.wb): the asks arrive and point at the one answer, finished by 1.2s, once
 // ?still=1 or reduced motion: everything shows in its finished state. Runs on every page (Astro swaps pages in place).
 import { EASE, RM, everyPage, onLeave } from './site';
@@ -238,6 +239,28 @@ function whiteboard(wb: HTMLElement) {
   o.observe(wb); onLeave(() => o.disconnect());
 }
 
+// A clip (src/lib/figures.ts): plays once when most of it is on screen, stops while it's off screen, and keeps its last frame. The film only loads when it
+// starts. Reduced motion, ?still=1, data saver and, for a "wide" one, a phone: none of this, the picture keeps its play button (the click is below).
+const PLAY = 'M22 17v30l25-15z', ICON = { play: PLAY, pause: 'M21 18h7v28h-7zM36 18h7v28h-7z', again: 'M32 19a13 13 0 1 0 13 13h-4.5A8.5 8.5 0 1 1 32 23.5V29l9-7.7L32 13.6z' };
+const phone = () => matchMedia('(max-width:35em)').matches;
+const lighter = (v: HTMLVideoElement) => { if (phone() && v.dataset.small) { v.src = v.dataset.small; delete v.dataset.small; } };
+function clip(box: HTMLElement) {
+  const v = box.querySelector('video')!, a = box.querySelector<HTMLAnchorElement>('a.vplay')!, L = client().clip;
+  if (still() || RM() || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || (phone() && box.dataset.clip === 'wide')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'clip-b';
+  const say = (k: keyof typeof ICON) => { if (b.dataset.s === k) return; b.dataset.s = k; b.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="${ICON[k]}"/></svg><span class="sr-only">${L[k]}</span>`; };
+  let held = false, seen = false; // held: you stopped it, so scrolling doesn't start it again
+  const go = () => { lighter(v); v.play().catch((e) => { if (e.name === 'NotAllowedError') { o.disconnect(); b.remove(); box.append(a); } }); }; // refused (a phone saving power): the picture and its play button
+  say('play'); a.remove(); box.append(b);
+  b.onclick = () => { if (v.paused) { held = false; seen = true; go(); } else { held = true; v.pause(); } };
+  v.addEventListener('playing', () => { box.classList.add('on'); say('pause'); });
+  v.addEventListener('pause', () => say(v.ended ? 'again' : 'play'));
+  v.addEventListener('ended', () => say('again'));
+  const o = new IntersectionObserver((es) => { const r = es[es.length - 1].intersectionRatio;
+    if (r >= .6 && v.paused && !v.ended && !held) { seen = true; go(); } else if (r < .2 && seen && !v.paused) v.pause(); }, { threshold: [0, .2, .6] });
+  o.observe(box); onLeave(() => { o.disconnect(); v.pause(); });
+}
+
 let started = false;
 export function initHand() {
   if (started) return; started = true;
@@ -277,7 +300,15 @@ export function initHand() {
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a.vplay'), v = a?.parentElement?.querySelector('video');
     if (!a || !v || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); v.controls = true; v.removeAttribute('aria-hidden'); v.removeAttribute('tabindex'); v.focus({ preventScroll: true }); a.remove();
+    e.preventDefault();
+    if (a.closest('.clip')) { // full screen on a phone, where its words can be read; its picture and button come back after. Anywhere else, in place
+      const box = a.closest<HTMLElement>('.clip')!, big = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void }, full = phone() && box.dataset.clip === 'wide';
+      const back = () => { if (document.fullscreenElement === v) return; document.removeEventListener('fullscreenchange', back); v.pause(); v.controls = false; v.currentTime = 0; v.setAttribute('aria-hidden', 'true'); v.setAttribute('tabindex', '-1'); box.classList.remove('on'); box.append(a); };
+      lighter(v); box.classList.add('on');
+      if (full && v.requestFullscreen) v.requestFullscreen().then(() => document.addEventListener('fullscreenchange', back), () => {});
+      else if (full && big.webkitEnterFullscreen) { v.addEventListener('loadedmetadata', () => big.webkitEnterFullscreen!(), { once: true }); v.addEventListener('webkitendfullscreen', back, { once: true }); }
+    }
+    v.controls = true; v.removeAttribute('aria-hidden'); v.removeAttribute('tabindex'); v.focus({ preventScroll: true }); a.remove();
     if (v.error || v.networkState === v.NETWORK_NO_SOURCE) v.load(); // Firefox gives up on a video that came in with a page swap; ask again
     v.play().catch(() => {}); // refused: the controls are there to press
   }, true);
@@ -300,6 +331,7 @@ export function initHand() {
     onLeave(() => io.disconnect());
     onLeave(() => { from = null; land(); viewer?.close(); viewer?.remove(); viewer = null; document.documentElement.classList.remove('viewing'); });
     document.querySelectorAll<HTMLElement>('.wb').forEach(whiteboard);
+    document.querySelectorAll<HTMLElement>('.clip').forEach(clip);
     fitAll();
     requestAnimationFrame(fitAll);
     document.fonts.ready.then(() => requestAnimationFrame(fitAll));

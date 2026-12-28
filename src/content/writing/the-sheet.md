@@ -109,6 +109,11 @@ The first version needed a lot more to feel intuitive, like hotkeys and notifica
 
 A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. A task holds what to build, how we'll know it's done and the decisions so far. Quotes and transcripts are one click away, and contract and pricing details stay out.
 
+<figure>
+<video data-clip="wide" src="/writing/the-sheet/request.mp4" width="1600" height="900" data-phone="0 0 656 850" data-play="58.5" aria-label="A request in a chat channel. The agent finds two earlier ones like it, and a task called ‘Owner-paid chatbots’ lands on the planning board for two people. Its details open, and when its pull request is merged its status changes from Planning to Merged to dev"></video>
+<figcaption>One request on its way to the board. Our agent finds two earlier ones like it, the task lands on the board for two people, and merging its pull request updates the status. The people, schools and tasks are made up, and the labels are translated from Korean. The chat and the search are illustrations.</figcaption>
+</figure>
+
 Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment. People still move and edit tasks by hand too, and the agent follows the same rules they do: it can't double-book someone or start work on their day off, and its edits show up in the same history.
 
 <figure>

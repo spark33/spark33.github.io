@@ -157,11 +157,13 @@ export const CLIENT = {
   en: {
     phases: ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'],
     copied: 'Copied', picked: 'Selected', mailCopied: 'Email address copied', mailPicked: 'Email address selected, ready to copy', close: 'Close', pan: 'Drag or scroll to see the rest', pressC: 'Press ⌘C or Ctrl+C', copy: 'Copy', copyCode: 'Copy the code',
+    clip: { play: 'Play the video', pause: 'Pause the video', again: 'Play the video again' },
     copySection: 'Copy a link to this section', copySectionAria: (t: string) => `Copy a link to “${t}”`,
   },
   ko: {
     phases: ['삭', '초승달', '상현달', '차오르는 달', '보름달', '기우는 달', '하현달', '그믐달'],
     copied: '복사됨', picked: '선택됨', mailCopied: '메일 주소를 복사했어요', mailPicked: '메일 주소를 선택했어요. 바로 복사할 수 있어요', close: '닫기', pan: '끌거나 스크롤해서 나머지 보기', pressC: '⌘C나 Ctrl+C를 누르세요', copy: '복사', copyCode: '코드 복사',
+    clip: { play: '영상 재생', pause: '영상 멈추기', again: '영상 다시 보기' },
     copySection: '이 섹션의 링크 복사', copySectionAria: (t: string) => `“${t}” 섹션의 링크 복사`,
   },
 };
