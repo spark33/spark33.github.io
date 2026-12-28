@@ -103,9 +103,9 @@ const [linkedin, github] = PERSON.sameAs;
   <Analytics />
   {/* Pages swap in place with a crossfade (no reloads). Timing lives in site.css. */}
   <ClientRouter />
-  {/* the two Latin faces of the first screen; Pretendard (Hangul) and the rest load by unicode-range as needed */}
+  {/* the two Latin faces of a page, the hand only where there is some (the home has none); Pretendard (Hangul) and the rest load by unicode-range as needed */}
   <link rel="preload" href="/fonts/v2/host-latin-a0e7a9.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/v2/shantell-latin-8d3e33.woff2" as="font" type="font/woff2" crossorigin />
+  {page !== 'home' && <link rel="preload" href="/fonts/v2/shantell-latin-8d3e33.woff2" as="font" type="font/woff2" crossorigin />}
   {/* Korean pages: one file with all their Hangul (scripts/ko-font.py) */}
   {lang === 'ko' && <link rel="preload" href={koFont.file} as="font" type="font/woff2" crossorigin />}
 </head>

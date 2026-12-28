@@ -18,7 +18,7 @@ export default async () => {
     if (tap) {
       await sleep(900); const z = await at(p, sel);
       ok(`${tag}: a phone gets the part of the board with the new tasks and a play button; nothing plays or loads`, z.paused && !z.on && !z.b && z.a === W[0] && z.pic === 'request-phone.webp' && z.img === z.box && z.alt > 60 && !mine().length, JSON.stringify([z, asked]));
-      await p.tap(sel + ' a.vplay'); const went = await until(p, sel, 'v.currentTime > .2'), y = await at(p, sel);
+      await p.tap(sel + ' .clip a.vplay'); const went = await until(p, sel, 'v.currentTime > .2'), y = await at(p, sel);
       ok(`${tag}: a tap plays it, with the browser's controls`, went && y.on && y.controls && !y.a, JSON.stringify(y));
       const full = await p.evaluate(() => document.fullscreenElement?.tagName); if (full) { await p.evaluate(() => document.exitFullscreen()); await sleep(500); const x = await at(p, sel); ok(`${tag}: leaving full screen brings the picture and its button back`, x.paused && !x.on && x.a === W[0] && !x.controls, JSON.stringify(x)); } else ok(`${tag}: full screen, where a phone can read it`, false, String(full));
     } else {
@@ -42,7 +42,7 @@ export default async () => {
     if (how === 'data saver') await p.evaluateOnNewDocument(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
     await p.goto(B + path + (how === '?still=1' ? how : ''), { waitUntil: 'networkidle0' }); await show(p, sel); await sleep(1200); const z = await at(p, sel);
     ok(`clip ${how}, ${name}: it stays a picture with a play button, and nothing loads`, z.paused && !z.on && !z.b && z.a === 'Play the video' && !asked.length, JSON.stringify([z, asked]));
-    await p.click(sel + ' a.vplay'); ok(`clip ${how}, ${name}: a click plays it`, await until(p, sel, 'v.currentTime > .2') && (await at(p, sel)).controls); await p.close();
+    await p.click(sel + ' .clip a.vplay'); ok(`clip ${how}, ${name}: a click plays it`, await until(p, sel, 'v.currentTime > .2') && (await at(p, sel)).controls); await p.close();
   }
   // a page swap: the next page's clip works, and the way back starts afresh
   { const p = await mk(); await p.goto(B + '/', { waitUntil: 'networkidle0' }); await show(p, '#story-palette'); await until(p, '#story-palette', 'v.currentTime > .2');

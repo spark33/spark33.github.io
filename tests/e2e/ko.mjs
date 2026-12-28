@@ -25,10 +25,10 @@ export default async () => {
     const q = await mk(), seen = [];
     await q.evaluateOnNewDocument(() => { addEventListener('load', () => { window.__early = document.documentElement.classList.contains('hand-in') || performance.getEntriesByType('resource').some((r) => /Hyemin/.test(r.name)); }, true); });
     q.on('request', (r) => { if (/Hyemin/.test(r.url())) seen.push(r.url()); });
-    await q.goto(B + '/ko/', { waitUntil: 'networkidle0' }); await q.evaluate(() => document.fonts.ready);
+    await q.goto(B + '/ko/work/baze/', { waitUntil: 'networkidle0' }); await q.evaluate(() => document.fonts.ready);
     const m = await q.evaluate(() => ({ early: window.__early, on: document.documentElement.classList.contains('hand-in'), face: [...document.fonts].some((f) => /IMHyemin/.test(f.family) && f.status === 'loaded'),
       stack: getComputedStyle(document.querySelector('.t-pen')).fontFamily }));
-    ok('ko home: the pen notes get their Korean hand, after the page has loaded', m.early === false && m.on && m.face && seen.length > 0 && /IMHyemin.*Site Hangul/.test(m.stack), JSON.stringify(m));
+    ok('ko case study: the pen notes get their Korean hand, after the page has loaded', m.early === false && m.on && m.face && seen.length > 0 && /IMHyemin.*Site Hangul/.test(m.stack), JSON.stringify(m));
     await q.close();
   }
   // English pages point 한국어 at their Korean twin, and keep it current across soft navigation

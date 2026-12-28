@@ -1,6 +1,6 @@
 import { B, sleep, ok, mk } from '../helpers.mjs';
 
-// The color essay's pictures (2026-12-27): sharp on a 2x screen, small on a phone (230KB, 275KB since 2026-12-28 for the Personalize pair, 310KB for the Studio one), and no picture drawn past its own pixels
+// The color essay's pictures (2026-12-27): sharp on a 2x screen, small on a phone (230KB, 275KB since 2026-12-28 for the Personalize pair, 310KB for the Studio one, 350KB for the film's picture), and no picture drawn past its own pixels
 const sharpness = async () => {
   for (const L of ['', '/ko']) for (const [w, h, mobile, dpr] of [[1440, 900, false, 1], [1440, 900, false, 2], [820, 1180, true, 2], [390, 844, true, 3], [390, 844, true, 2]]) {
     const p = await mk({ w, h, mobile }); await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: dpr }); await p.goto(B + L + '/writing/palette/?still=1', { waitUntil: 'networkidle0' });
@@ -9,7 +9,7 @@ const sharpness = async () => {
     const big = m.filter((x) => /^(baze-co|mindlogic|factchat-2026)/.test(x.f)), modal = m.filter((x) => /^modal/.test(x.f)), btn = m.filter((x) => /^factchat-buttons/.test(x.f));
     ok(`pictures ${w}@${dpr} ${L || '/en'}: three pages with enough pixels for the screen${mobile && w < 768 ? ', from the small files' : ''}`, big.length === 3 && big.every((x) => x.nat >= Math.min(x.w * dpr, 2624) - 1 && (w > 767 || /-1200\.webp$/.test(x.f))) && btn.length === 2 && btn.every((x) => x.nat === 952), JSON.stringify(big.concat(btn)));
     ok(`pictures ${w}@${dpr} ${L || '/en'}: the two dialogs side by side, at most their own size`, modal.length === 2 && modal.every((x) => x.w <= 368) && modal[0].top === modal[1].top && modal[1].left > modal[0].left + modal[0].w, JSON.stringify(modal));
-    if (w < 768) ok(`pictures ${w}@${dpr} ${L || '/en'}: all of them come to less than 310KB`, m.reduce((n, x) => n + x.kb, 0) < 310, m.map((x) => x.f + ' ' + x.kb).join());
+    if (w < 768) ok(`pictures ${w}@${dpr} ${L || '/en'}: all of them come to less than 350KB`, m.reduce((n, x) => n + x.kb, 0) < 350, m.map((x) => x.f + ' ' + x.kb).join());
     if (w < 768) { const v = await p.evaluate(async () => { document.querySelector('.pbody > .lead a.zoom').click(); const i = document.querySelector('.viewer img'), o = [/-1200\.webp/.test(i.style.background)]; await i.decode(); o.push(/baze-co(-en)?\.webp$/.test(i.currentSrc), i.naturalWidth === 2880); return o; }); ok(`pictures ${w}@${dpr} ${L || '/en'}: the viewer opens the big file, with the small one in its place until it's there`, v.every(Boolean), v.join()); }
     await p.close();
   }
