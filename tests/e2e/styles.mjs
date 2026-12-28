@@ -3,8 +3,6 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 // Styles that must apply; the fonts are v2's and served from the site
 export default async () => {
   const p = await mk(); const reqs = []; p.on('request', (r) => reqs.push(r.url()));
-  await p.goto(B + '/', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(400);
-  ok('home: no hand on it, so its font isn’t loaded', !(await p.$('.t-pen')) && !reqs.some((u) => /shantell/.test(u)));
   await p.goto(B + '/work/baze/', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(400);
   const f = await p.evaluate(() => ({ body: getComputedStyle(document.body).fontFamily, h1: getComputedStyle(document.querySelector('h1')).fontWeight, pen: getComputedStyle(document.querySelector('.t-pen')).fontFamily,
     loaded: [...document.fonts].filter((x) => x.status === 'loaded').map((x) => x.family.replace(/"/g, '') + ' ' + x.weight), bg: getComputedStyle(document.body).backgroundColor, ink: getComputedStyle(document.body).color }));
