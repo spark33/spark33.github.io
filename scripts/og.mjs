@@ -16,7 +16,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 // Node runs the site's TypeScript as it is; its imports only need the .ts they leave out
 registerHooks({ resolve: (id, context, next) => next(/^\.{1,2}\/[^.]+$/.test(id) ? id + '.ts' : id, context) });
-const [{ UI }, { forLang }, { resumeFor }, { models }] = await Promise.all(['i18n', 'data/site', 'data/resume', 'lib/model'].map((f) => import(`../src/${f}.ts`)));
+const [{ UI }, { forLang }, { resumeFor }, { models }, { CUT }] = await Promise.all(['i18n', 'data/site', 'data/resume', 'lib/model', 'data/strip'].map((f) => import(`../src/${f}.ts`)));
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const front = (md) => {
@@ -41,14 +41,15 @@ const ART = {
   resume: (r) => { const m = r.experience.map((j) => [j.org, j.role.replace(/ \(.*/, ''), j.when]); return [`<div class="jobs">${m.map(([o, ...x]) => `<div><b>${esc(o)}</b>${x.map((y) => `<span>${esc(y)}</span>`).join('')}</div>`).join('')}</div>`, m.flat()]; },
 };
 
-// The home's strip shows these small (260 to 418px wide), so what's in them is drawn bigger. The three pieces about real screens show
-// them, on the same blue as the two drawings: the rebrand its before and after, the other two the screen as it is now.
+// The home's strip shows these at 325 to 576px wide, so what's in them is drawn bigger. The work fills the picture, edge to edge, with nothing
+// around it: the rebrand its before and after side by side, two screens cut from the story's own figure (CUT), and two drawings on the card gray.
+const cut = (file, w, [x, y, cw]) => shot(file, w * 1200 / cw, x * 1200 / cw, y * 1200 / cw);
 const STRIP = {
   palette: (lang) => [`<div class="screens">${[['jul', 9, 172], ['nov', 360, 199]].map(([m, x, y]) => `<div style="background:url(/writing/palette/studio-${m}${lang === 'ko' ? '' : '-en'}.webp) ${-x}px ${-y}px/1533px auto no-repeat"></div>`).join('')}</div>`],
-  'the-sheet': () => [shot('/writing/the-sheet/board.webp', 2100, 0, 0)],
-  'redesign-skill': (lang) => [shot(`/writing/redesign-skill/calendar-after${lang === 'ko' ? '' : '-en'}.webp`, 1512, 220, 0)],
+  'the-sheet': () => [cut('/writing/the-sheet/board.webp', 2880, CUT['the-sheet'].at)],
+  'redesign-skill': (lang) => [cut(`/writing/redesign-skill/calendar-after${lang === 'ko' ? '' : '-en'}.webp`, 1440, CUT['redesign-skill'].at)],
   sola: ART.sola,
-  'data-model': (lang) => [ART['data-model'](lang)[0].replace(/viewBox="[^"]*"/, 'viewBox="196 128 460 287.5"')],
+  'data-model': (lang) => [ART['data-model'](lang)[0].replace(/viewBox="[^"]*"/, `viewBox="${CUT['data-model'].at.join(' ')}"`)],
 };
 
 const cards = [];
