@@ -2,7 +2,8 @@
 // public/og/ (Korean in public/og/ko/) every piece, the Baze case study and the two resumes. The words, the drawing, the
 // colors and the message come from the site's own sources (imported below), so nothing is typed twice. The fonts are the
 // site's: {{fonts}} gets the @font-face rules from src/styles/v2.css, and a small local server over public/ serves them.
-// The home page's strip (public/strip/) is drawn here too, from the same parts: a picture per piece, 1200×750, with no words around it.
+// The home page's strip (public/strip/) is drawn here too, from the same parts: a picture per piece, 1200×750, with no words around it,
+// and the old screen for the two that change from old to new.
 // Run it again whenever a title, a dek, the home claim, or a resume's line or jobs change, or a piece is added. Each run writes what
 // the cards say to scripts/og-cards.json, and tests/e2e/screens.mjs and resume.mjs fail when that no longer matches the site.
 // Needs `npm ci` and Chrome at /usr/bin/google-chrome: node scripts/og.mjs
@@ -42,12 +43,15 @@ const ART = {
 };
 
 // The home's strip shows these at 325 to 576px wide, so what's in them is drawn bigger. The work fills the picture, edge to edge, with nothing
-// around it: the rebrand its before and after side by side, two screens cut from the story's own figure (CUT), and two drawings on the card gray.
+// around it: the rebrand's new screen, two screens cut from the story's own figure (CUT), and two drawings on the card gray.
+// BEFORE is the same spot in the old screen, for the two that change from old to new (src/scripts/strip-play.ts).
 const cut = (file, w, [x, y, cw]) => shot(file, w * 1200 / cw, x * 1200 / cw, y * 1200 / cw);
+const en = (lang) => (lang === 'ko' ? '' : '-en'), studio = (m) => (lang) => [shot(`/writing/palette/studio-${m}${en(lang)}.webp`, 1560, 352, 70)], calendar = (m) => (lang) => [cut(`/writing/redesign-skill/calendar-${m}${en(lang)}.webp`, 1440, CUT['redesign-skill'].at)];
+const BEFORE = { palette: studio('jul'), 'redesign-skill': calendar('before') };
 const STRIP = {
-  palette: (lang) => [`<div class="screens">${[['jul', 10, 191], ['nov', 398, 230]].map(([m, x, y]) => `<div style="background:url(/writing/palette/studio-${m}${lang === 'ko' ? '' : '-en'}.webp) ${-x}px ${-y}px/1700px auto no-repeat"></div>`).join('')}</div>`],
+  palette: studio('nov'),
   'the-sheet': () => [cut('/writing/the-sheet/board.webp', 2880, CUT['the-sheet'].at)],
-  'redesign-skill': (lang) => [cut(`/writing/redesign-skill/calendar-after${lang === 'ko' ? '' : '-en'}.webp`, 1440, CUT['redesign-skill'].at)],
+  'redesign-skill': calendar('after'),
   sola: ART.sola,
   'data-model': (lang) => [ART['data-model'](lang)[0].replace(/viewBox="[^"]*"/, `viewBox="${CUT['data-model'].at.join(' ')}"`)],
 };
@@ -62,6 +66,7 @@ for (const lang of ['en', 'ko']) {
     const slug = f.replace(/\.md$/, ''), md = read(src + f), d = front(md), [art, shows] = ART[slug]?.(lang, md) || [];
     cards.push({ out: dir + slug + '.jpg', lang, title: d.title, ...(art ? { art, shows } : { dek: d.dek }) });
     if (STRIP[slug]) { const [pic, has] = STRIP[slug](lang, md); cards.push({ out: `public/strip/${slug}-${lang}.webp`, lang, strip: true, title: d.title, art: pic, shows: has }); }
+    if (BEFORE[slug]) cards.push({ out: `public/strip/${slug}-before-${lang}.webp`, lang, strip: true, title: d.title, art: BEFORE[slug](lang)[0] });
   }
 }
 for (const [v, f] of [['eng', 'resume'], ['pm', 'resume-pm']]) { const r = resumeFor(v), [art, shows] = ART.resume(r); cards.push({ out: `public/og/${f}.jpg`, lang: 'en', title: r.line, art, shows }); }

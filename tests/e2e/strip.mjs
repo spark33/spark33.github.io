@@ -1,7 +1,7 @@
 import { B, sleep, ok, mk, launch } from '../helpers.mjs';
 
 // The home's strip: the pictures have no blue around them, one you click travels to its story, a mouse can drag the row, and nothing
-// moves with reduced motion. (What the strip shows is checked in home, a finger on it in touch.)
+// moves with reduced motion. (What moves inside the pictures is in strip-play, what the strip shows in home, a finger on it in touch.)
 const row = (p) => p.evaluate(() => { const u = document.querySelector('.strip ul'), f = u.firstElementChild; return { x: u.scrollLeft, cls: u.className, stops: [...u.children].map((l) => Math.min(l.offsetLeft - f.offsetLeft, u.scrollWidth - u.clientWidth)), hash: location.hash, y: scrollY, fly: document.querySelectorAll('.strip-fly').length, over: document.documentElement.scrollWidth - innerWidth }; });
 const at = (p, s) => p.$eval(`.strip a[href="#story-${s}"] img`, (e) => { const b = e.getBoundingClientRect(); return [Math.min(b.left + b.width / 2, innerWidth - 40), b.top + Math.min(b.height / 2, 120)]; });
 const slow = async (p) => { const c = await p.createCDPSession(); await c.send('Animation.enable'); await c.send('Animation.setPlaybackRate', { playbackRate: .1 }); return c; };
@@ -15,8 +15,8 @@ export default async () => {
         return { size: [c.width, c.height].join(), edge, share: +(all / (c.width * c.height)).toFixed(4) }; }, `/strip/${s}-${l}.webp`);
       ok(`strip ${s} ${l}: no blue around the picture`, r.size === '1200,750' && r.edge < 400 && r.share < .01, JSON.stringify(r));
     }
-    const css = await p.evaluate(() => [...document.querySelectorAll('.strip img')].map((i) => { const c = getComputedStyle(i); return [c.borderTopWidth, c.outlineColor, c.backgroundColor, c.borderRadius].join(' '); }));
-    ok('strip: no border, a hairline of ink at 6%, on the card gray', css.every((c) => /^0px rgba\(17, 17, 17, 0\.06\) rgb\(243, 243, 243\) 20px$/.test(c)), css[0]);
+    const css = await p.evaluate(() => [...document.querySelectorAll('.strip-pic')].map((i) => { const c = getComputedStyle(i), l = getComputedStyle(i, '::after'); return [c.borderTopWidth, l.boxShadow, c.backgroundColor, c.borderRadius].join(' '); }));
+    ok('strip: no border, a hairline of ink at 6%, on the card gray', css.every((c) => /^0px rgba\(17, 17, 17, 0\.06\) 0px 0px 0px 1px inset rgb\(243, 243, 243\) 20px$/.test(c)), css[0]);
     await p.close(); }
 
   // a click: the page jumps at once, the copy starts on the picture and ends on its figure, then it's gone
@@ -28,7 +28,7 @@ export default async () => {
       const c = await slow(p), xy = await at(p, s); if (!mobile) { await p.mouse.move(...xy); await sleep(100); }
       const was = await p.$eval(`.strip a[href="#story-${s}"] img`, (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width]; });
       await (mobile ? p.touchscreen.tap(...xy) : p.mouse.click(...xy)); await sleep(150);
-      const r = await p.evaluate((s) => { const im = document.querySelector('.strip-fly img'), top = document.querySelector(`#story-${s} h3`).getBoundingClientRect().top, base = { hash: location.hash, top: Math.round(top), over: document.documentElement.scrollWidth - innerWidth };
+      const r = await p.evaluate((s) => { const im = document.querySelector('.strip-fly > .strip-pic'), top = document.querySelector(`#story-${s} h3`).getBoundingClientRect().top, base = { hash: location.hash, top: Math.round(top), over: document.documentElement.scrollWidth - innerWidth };
         if (!im) return base; const a = im.getAnimations()[0]; a.pause(); const b = (t) => { a.currentTime = t; const r = im.getBoundingClientRect(); return [r.left, r.top, r.width]; }, from = b(0), to = b(a.effect.getTiming().duration); a.play();
         const f = [...document.querySelectorAll(`#story-${s} .pbody :is(img, svg, figure)`)].map((e) => e.getBoundingClientRect()).filter((x) => x.width).map((x) => [x.left, x.top, x.right, x.bottom]);
         return { ...base, from, to, on: f.some((x) => to[0] >= x[0] - 1 && to[1] >= x[1] - 1 && to[0] < x[2] && to[1] < x[3]) }; }, s);
@@ -62,7 +62,7 @@ export default async () => {
     ok('strip: a drag is not a click', z.hash === '' && z.y === 0 && z.fly === 0, JSON.stringify(z));
     await p.mouse.move(400, y); await p.mouse.down(); await p.mouse.move(900, y, { steps: 5 }); await p.mouse.up(); await sleep(60); await p.mouse.down(); await p.mouse.up(); await sleep(300); const k = await row(p);
     ok('strip: pressing the row while it glides only stops it', k.hash === '' && k.cls === '', JSON.stringify(k));
-    await sleep(500); const [cx, cy] = await p.$$eval('.strip img', (l) => { const b = l.map((e) => e.getBoundingClientRect()).find((b) => b.left >= 0 && b.right < innerWidth); return [b.left + 100, b.top + 60]; });
+    await sleep(500); const [cx, cy] = await p.$$eval('.strip-pic > img', (l) => { const b = l.map((e) => e.getBoundingClientRect()).find((b) => b.left >= 0 && b.right < innerWidth); return [b.left + 100, b.top + 60]; });
     await p.mouse.move(cx, cy); await p.mouse.down(); await p.mouse.move(cx + 3, cy); await p.mouse.up(); await sleep(400);
     ok('strip: a press that moves 3px is still a click', /^#story-/.test((await row(p)).hash));
     ok('strip: five pictures of one size', r0.length === 5 && new Set(r0).size === 1, r0.join());
@@ -71,7 +71,7 @@ export default async () => {
   // pointing at a picture: it comes closer inside its gap, and no box moves (headless Chrome has no mouse unless it's told so)
   { const b = await launch('--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'), p = await mk({ ctx: b });
     await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600); await p.mouse.move(700, 100); await sleep(400);
-    const boxes = () => p.$$eval('.strip :is(li, a, span), .under-strip', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(Math.round).join(); }).join('|')), im = () => p.$$eval('.strip img', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.right, b.width]; }));
+    const boxes = () => p.$$eval('.strip :is(li, a, span), .under-strip', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(Math.round).join(); }).join('|')), im = () => p.$$eval('.strip-pic > img', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.right, b.width]; }));
     const b0 = await boxes(), i0 = await im(); await p.mouse.move(...await at(p, 'the-sheet')); await sleep(500); const i1 = await im();
     ok('strip: pointing at a picture brings only that one closer, clear of its neighbors, and moves no box', b0 === await boxes() && i1[1][2] > i0[1][2] * 1.02 && i1[1][2] < i0[1][2] * 1.04 && i1[0].join() === i0[0].join() && i1[2].join() === i0[2].join() && i1[1][0] > i1[0][1] + 8 && i1[1][1] < i1[2][0] - 8, JSON.stringify([i0, i1, await p.evaluate(() => ['(hover:hover)', '(pointer:fine)'].map((q) => matchMedia(q).matches).concat(document.querySelectorAll('.strip a:hover').length, document.documentElement.className))]));
     await b.close(); }
@@ -84,7 +84,7 @@ export default async () => {
     await sleep(500); const r = await row(p);
     ok(`strip, ${name}: a plain jump, nothing travels`, r.hash === '#story-palette' && (await p.evaluate(() => window.__fly)) === 0 && n === 0, JSON.stringify(r));
     if (name === 'reduced motion') { await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); const [, y] = await at(p, 'palette'); await p.mouse.move(1000, y); await p.mouse.down(); await p.mouse.move(600, y, { steps: 6 }); await p.mouse.up(); await sleep(150); const z = await row(p);
-      ok('strip, reduced motion: a drag goes straight to a picture, and pointing changes no size', z.x > 0 && z.stops.some((s) => Math.abs(s - z.x) <= 1.5) && z.cls === '' && await p.$$eval('.strip img', (l) => new Set(l.map((e) => Math.round(e.getBoundingClientRect().width))).size === 1), JSON.stringify(z)); }
+      ok('strip, reduced motion: a drag goes straight to a picture, and pointing changes no size', z.x > 0 && z.stops.some((s) => Math.abs(s - z.x) <= 1.5) && z.cls === '' && await p.$$eval('.strip-pic > img', (l) => new Set(l.map((e) => Math.round(e.getBoundingClientRect().width))).size === 1), JSON.stringify(z)); }
     await p.close();
   }
 

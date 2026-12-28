@@ -41,18 +41,19 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
     <div class="lead t-h2-plain"><p>{v.lead}</p></div>
   </section>
 
-  {/* five pictures; the row runs off the right edge and scrolls sideways. A picture you click travels to its story (src/scripts/strip.ts) */}
+  {/* five pictures; the row runs off the right edge and scrolls sideways. A picture you click travels to its story (src/scripts/strip.ts), and each
+      has one small motion (src/scripts/strip-play.ts), which the button under the row stops */}
   <nav class="strip" aria-label={v.strip}>
     <ul role="list">
       {stories.map(({ post }, i) => (
         <li><a href={`#story-${post.id}`} data-on={CUT[post.id]?.on} data-at={CUT[post.id]?.at.join(' ')} lang={post.fallback ? 'en' : undefined}>
-          <img src={`/strip/${post.id}-${post.fallback ? 'en' : lang}.webp`} width="1200" height="750" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i ? undefined : 'high'} />
+          <div class="strip-pic"><img src={`/strip/${post.id}-${post.fallback ? 'en' : lang}.webp`} width="1200" height="750" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i ? undefined : 'high'} /></div>
           <span>{post.data.title}</span>
         </a></li>
       ))}
     </ul>
   </nav>
-  <p class="wrap links under-strip"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={bazeSite(lang)}>{v.picker.try}</a></p>
+  <p class="wrap links under-strip"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={bazeSite(lang)}>{v.picker.try}</a><button class="strip-b" type="button"></button></p>
 
   {/* the five, told */}
   <section class="sec" id="writing" aria-labelledby="h-writing">
