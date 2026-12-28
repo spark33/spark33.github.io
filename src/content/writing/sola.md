@@ -4,7 +4,7 @@ dek: sola is a Slack bot I built to look after my mail, my calendar and shared e
 lens: Building
 order: 8
 stage: essay
-updated: 2026-11-26
+updated: 2026-12-28
 keywords: ["AI chief of staff", "personal AI agent in Slack", "one reminder a morning", "designing when an AI agent interrupts you"]
 specimen: agent
 tldr: "sola is a Slack bot I built for my mail, calendar and shared expenses. It sends me one reminder a morning. When I correct it, it writes the correction down as a rule, and it has been tested again on nine of its old mistakes."
@@ -16,7 +16,7 @@ sola runs on Claude Code, and I talk to it in Slack. It reads my calendar and Gm
 
 ## One message a morning
 
-I was getting several separate messages every morning, and I asked sola twice to stop. Since October 13 it has had a rule: one reminder a morning.
+sola used to send me several separate messages every morning, and I asked it twice to stop. Since October 13 it has had a rule: one reminder a morning.
 
 At 9:17 every morning sola posts one message. A line only shows up if there's something to put in it. A new kind of reminder becomes a line in this message, never a message of its own.[^2]
 
@@ -35,7 +35,7 @@ On October 16 the mail routine went back to its own time, 7:43, and posted what 
 
 ## When sola gets something wrong
 
-I treat sola like <span data-pen="highlight-1">a teammate who needs to be taught</span>. When I correct it, it writes the correction down as a rule with the reason attached. Two of them, in my words at the time:
+To me, sola is like <span data-pen="highlight-1">a teammate who needs to be taught</span>. When I correct it, it writes the correction down as a rule with the reason attached. Two of them, in my words at the time:
 
 - "make sure your responses to me are a lot shorter and easier to review. I really care what you did, why, and what you recommend I do with it." Now every report has three parts: did, why, you should.
 - "Why don't you be the judge of these types of things before you bring them to me?" Now it makes the call itself and brings me the reasoning.
@@ -44,7 +44,7 @@ About thirty rules sit in one file now.
 
 [Screenshot: The rules file. A few rules in view, each with its reason and the note it came from.]
 
-On November 16 sola got my mail wrong three times. I wrote back, "You keep getting things wrong. Why??"
+On November 16 sola got my mail wrong three times. My reply: "You keep getting things wrong. Why??"
 
 [Screenshot: The Slack exchange from November 16: the three wrong claims about your mail, and your reply, "You keep getting things wrong. Why??"]
 
@@ -75,10 +75,10 @@ Then sola turned nine of the mistakes I'd caught into replays: the same situatio
 
 ## What's still open
 
-Some things on my list need booking, and I keep moving them to a later date. sola can't book or pay for anything itself. I've asked for bookings to go to an agent, so the plan is that sola writes a brief, and a browser agent fills in the forms and stops at the pay button.
+Some things on my list need booking, and I keep moving them to a later date. sola can't book or pay for anything itself. My request was for bookings to go to an agent, so the plan is that sola writes a brief, and a browser agent fills in the forms and stops at the pay button.
 
 *Drafted by sola from its own logs and my notes to it.*
 
-[^1]: I started it on July 4, 2026.
+[^1]: Work on it started on July 4, 2026.
 [^2]: The morning message costs about 40 cents in model time. There's also a shorter reminder on some evenings, which costs 29.
 [^3]: One of them quoted a line that isn't in the email.

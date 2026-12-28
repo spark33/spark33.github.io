@@ -15,7 +15,7 @@ lead: /writing/palette/baze-co-en.webp
 
 In June 2026 we built a way for each university on FactChat, the AI app we've since renamed Baze, to recolor the product in its own school color. At the end of August we used it to try Baze's colors on the whole app, and on September 11 those went live. Around then we also decided customers wouldn't get custom colors after all. The product would have two looks, the brand and dark mode.
 
-The colors changed in one place. The screens are taking longer, and we're still fixing those one at a time. I led the design system side of the rebrand and the rollout in the app. The brand itself came from our designer and brand team.
+The colors changed in one place. The screens are taking longer, and we're still fixing those one at a time.
 
 ## From mint to blue
 
@@ -129,7 +129,7 @@ We've been at it since late September. We flattened pills, empty states and grad
 <figcaption>app.baze.co, October 2026. The teal link and checkbox are the azure from September. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
 
-A few pages needed more than new colors. For one, I [merged Personalize into Studio](/writing/redesign-skill/), where people make their chatbots.
+A few pages needed more than new colors. Personalize, for one, is [part of Studio](/writing/redesign-skill/) now, where people make their chatbots.
 
 Emphasis now has to come from size, weight and spacing.
 
@@ -149,7 +149,7 @@ Emphasis now has to come from size, weight and spacing.
 <figcaption>Cut from the FactChat homepage and the Baze login page above, in color and then in gray. They’re different kinds of page, so compare each one with itself.</figcaption>
 </figure>
 
-One person can't check every screen. So I had the rules written down, and an agent went through the app looking for places that broke them. I read what it found and changed the rules that were wrong. Most of the rest was fixed the next morning. The next major version of logician-ui, in alpha now, builds those rules in.[^4]
+One person can't check every screen. So I had the rules written down, and an agent went through the app looking for places that broke them. Some of the rules turned out to be wrong, so I changed those. Most of the rest was fixed the next morning. The next major version of logician-ui, in alpha now, builds those rules in.[^4]
 
 *Drafted with my agent from an interview.*
 

@@ -1,13 +1,13 @@
 ---
 title: We replaced Jira with a board that updates itself
-dek: I kept the parts of our spreadsheet and Jira that worked, fixed the parts that were a pain, and connected it all to GitHub and Slack. Now anyone in the company can look up what’s going out when.
+dek: It keeps the parts of our spreadsheet and Jira that worked, fixes the parts that were a pain, and connects to GitHub and Slack. Now anyone in the company can look up what’s going out when.
 lens: Building
 order: 1
 stage: essay
 updated: 2026-12-28
 project: baze
 keywords: ["what comes after agile", "AI agent project management", "building internal tools with an AI agent", "double diamond for engineering teams", "replacing Jira with an internal tool"]
-tldr: "I built a planning tool from the parts of our spreadsheet and Jira that worked, and connected it to GitHub and Slack. Pull requests move tasks along, and our company agent turns Slack threads into tasks. Engineers get the background on a feature before we meet, so feature meetings start from the design."
+tldr: "Our planning tool is built from the parts of our spreadsheet and Jira that worked, and connected to GitHub and Slack. Pull requests move tasks along, and our company agent turns Slack threads into tasks. Engineers get the background on a feature before we meet, so feature meetings start from the design."
 glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Directed the build; set up and run the feature meetings"], ["Connected to", "GitHub, Slack and our company agent"]]
 figure: ["1½", "weeks to the first version"]
 links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
@@ -40,7 +40,7 @@ So I built one tool for all of it, laid out like the sheet.
 
 ## The parts I kept and the parts I fixed
 
-I first moved over what already worked, the timeline and the side drawer with a task's details. Then I fixed what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
+What already worked moved over first: the timeline and the side drawer with a task's details. Then came fixes for what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
 
 <figure>
 <video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
@@ -71,7 +71,7 @@ There wasn't much to teach. The rows and columns were the sheet everyone had loo
 
 ## How I work on it with our agent
 
-I work on the tool the way I now do most of my frontend work: through the agent in our team's Slack. My requests rarely start as specs. Usually it's a screenshot and a note, or a screen I've noticed that wastes space.
+Work on the tool goes through the agent in our team's Slack, like most of my frontend work now. My requests rarely start as specs. Usually it's a screenshot and a note, or a screen I've noticed that wastes space.
 
 <figure class="lanes">
 <p class="key"><span class="me">Me</span><span class="ag">The agent</span></p>
@@ -85,7 +85,7 @@ I work on the tool the way I now do most of my frontend work: through the agent 
 <li class="me">Say “merge”</li>
 <li class="me">Turn the miss into a rule</li>
 </ol>
-<figcaption>One loop, from a screenshot to merged code. I do four of the steps and the agent does the rest.</figcaption>
+<figcaption>One loop, from a screenshot to merged code. Four of the steps are mine and the agent does the rest.</figcaption>
 </figure>
 
 It draws two or three options, and I choose one ([another piece](/writing/redesign-skill/) is about how it learned to do that). Then the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
@@ -113,7 +113,7 @@ Every weekday evening it reads the day's team channels and meeting notes, applie
 
 <figure>
 <img src="/writing/the-sheet/merged-task.jpg" data-en alt="The detail panel of a task in R28 titled ‘Mail-bounce page improvements’. Its spec opens by saying three improvements were bundled into one task and why, then begins the first section, on hiding old bounce rows for people who have since signed up" loading="lazy" width="1274" height="547">
-<figcaption>A teammate suggested three fixes to the mail-bounce page in Slack. I replied “do it. R28”, and the agent made three tasks, each split into FE and BE. I asked for one, since it was one screen’s work. This is the merged task, with the three fixes as sections of its spec.</figcaption>
+<figcaption>A teammate suggested three fixes to the mail-bounce page in Slack. After my “do it. R28”, the agent made three tasks, each split into FE and BE. It was one screen’s work, so I asked for one. This is the merged task, with the three fixes as sections of its spec.</figcaption>
 </figure>
 
 Anyone in the company, sales included, can open the releases page or ask the agent what goes out when.
@@ -137,7 +137,7 @@ Customers rarely ask for the same thing in the same words, or through the same c
 <figcaption>What a search turns up: three messages, one need. A drawing, with made-up messages.</figcaption>
 </figure>
 
-In October, two customers raised the same problem a day apart, in separate threads. Everyday use was draining credits they'd set aside for specific projects. The agent compared the two, recommended one setting for both, and listed what it wouldn't solve. I approved the direction, and both pull requests were up that evening. Other times it tells me we're already building it.
+In October, two customers raised the same problem a day apart, in separate threads. Everyday use was draining credits they'd set aside for specific projects. The agent compared the two, recommended one setting for both, and listed what it wouldn't solve. Both pull requests were up that evening, after I approved the direction. Other times it tells me we're already building it.
 
 The requests stay attached to the feature, so whoever builds it can see who asked and why.
 
@@ -179,7 +179,7 @@ Filing work is now easier than deciding on it. The agent can write a good task i
 
 Testing items don't always get closed, either. A merged pull request moves its task by itself, and what we find in testing needs something like that too.
 
-The question I had in mind for this piece was what comes after waterfall and agile. I think it'll look something like how we work now. The agent keeps the plan up to date from work people are doing anyway, and an engineer gets a day with the problem and the AI before anyone meets about it. We're one team, though, and we've only worked this way since October 2026.
+The question I had in mind for this piece was what comes after waterfall and agile. My guess is something like how we work now. The agent keeps the plan up to date from work people are doing anyway, and an engineer gets a day with the problem and the AI before anyone meets about it. We're one team, though, and we've only worked this way since October 2026.
 
 *Drafted with my agent from an interview.*
 

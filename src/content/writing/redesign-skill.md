@@ -78,7 +78,7 @@ The evening it merged, I had sent the agent one more message:
 
 ## Each rule is a step it skipped once
 
-The next day I asked for a list page with fewer status colors, and told it to use its UX design skills. Three minutes later there was a pull request against the real repo, with every status turned gray, before I'd seen a single alternative. I had it closed and asked for prototypes. They copied the products any AI model would name first, so I asked:
+The next day I asked for a list page with fewer status colors, and told it to use its UX design skills. Three minutes later there was a pull request against the real repo, with every status turned gray, before I'd seen a single alternative. That pull request got closed. The prototypes that came next copied the products any AI model would name first, so I asked:
 
 > Did you really run my redesign skill? Can we look for other comparable sites too? Anything with a similar IA even if they're not in the AI space?
 
@@ -108,18 +108,18 @@ npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 
 ## Eighteen layouts for a page we removed
 
-Baze had a page called Personalize, for what the AI remembers about you and the data it can use. I went through eighteen layouts for it in three rounds. The first six showed the data well but felt flat. I told it:
+Baze had a page called Personalize, for what the AI remembers about you and the data it can use. The page went through eighteen layouts in three rounds. The first six showed the data well but felt flat. My note:
 
 > Great for displaying data, but doesn't really represent the personality behind each data type, and doesn't quite feel like a "Personalize" page.
 
-One reason was that the agent had drawn letters in place of the connector logos the product already had. I liked a layout from the second round, but the agent opened the third by correcting itself. The categories and dates that made that one look rich were made up, and our API had neither.
+One reason was that the agent had drawn letters in place of the connector logos the product already had. A layout from the second round looked good, but the agent opened the third by correcting itself. The categories and dates that made that one look rich were made up, and our API had neither.
 
 <figure>
 <img src="/writing/redesign-skill/studio-18.webp" alt="Eighteen small pictures of the Personalize page in three rows of six, from plain lists in the first row to profile pages with a blue-green orb and charts in the other two" loading="lazy" width="1480" height="466">
 <figcaption>All eighteen, October 2026, one round to a row. Blurred so that nobody’s name or saved memories can be read.</figcaption>
 </figure>
 
-None of them shipped as its own page. I merged Personalize into Studio, where people already make their chatbots. The overview mostly counted what was on the other tabs, so it went. Old links still land in the right place.
+None of them shipped as its own page. Personalize is part of Studio now, where people already make their chatbots. The overview mostly counted what was on the other tabs, so it went. Old links still land in the right place.
 
 <figure class="mo mo-join" data-a="Two pages" data-b="One page">
 <div class="mo-s">
@@ -164,7 +164,7 @@ The question library was one page with every question on it, each as a full card
 <figcaption>Each box in the first view is one 1080px screen of the old page, which measured 126,461px.</figcaption>
 </figure>
 
-The agent's first full version fixed the structure, then filled it to the edges. I told it:
+The agent's first full version fixed the structure, then filled it to the edges. My note this time:
 
 > Some of the designs have resulted in some very dense and verbose pages.
 
@@ -195,9 +195,9 @@ A teammate ran the skill on this one. The other coding tools it studied treat a 
 
 ## What I'd do differently
 
-I'd narrow the scope before anything gets built. On the training tool I asked for the layout, the colors and the usability all at once, which made the request too general. Next time I'd start with the big picture, then go through one concern at a time.
+First, narrow the scope before anything gets built. On the training tool I asked for the layout, the colors and the usability all at once, which made the request too general. Next time I'd start with the big picture, then go through one concern at a time.
 
-I'd also record how people use the old page before drawing a new one. I can show what changed here and why, but not by how much.
+Then, record how people use the old page before drawing a new one. This piece can show what changed and why, but not by how much.
 
 *Drafted with my agent from an interview and our work logs.*
 
