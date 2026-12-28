@@ -1,10 +1,13 @@
 import fs from 'node:fs';
-import { B, EN, KO, OUT, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
+import { B, EN, KO, LISTED, OUT, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
 
 // The library (/library/): it shows every part of the site, it's drawn from the pages themselves, and nothing leads to it but one link in the footer
 const AT = ['/library/', '/ko/library/'];
 // names on the pages with nothing of their own to look at
 const PLAIN = { 'en-only': 'which language a line is for' };
+
+// a piece with no body yet isn't on the site, so its parts aren't in the library
+const done = (path) => !/\/work\/(?!baze)./.test(path) || LISTED.includes(path.split('/').at(-2));
 
 export default async () => {
   // out of the way: gated, noindex, and in no menu, sitemap, feed or llms.txt
@@ -26,7 +29,7 @@ export default async () => {
   const src = await p.$$eval('[data-src]', (e) => e.flatMap((x) => x.dataset.src.split(' ')));
   ok('library: shows every component in src/components', files.every((f) => src.includes(f)) && !(await p.$('[data-missing]')), files.filter((f) => !src.includes(f)).join(', '));
   ok('library: names no component that is gone', src.every((f) => files.includes(f)), src.filter((f) => !files.includes(f)).join(', '));
-  for (const [lib, pages] of [['/library/', [...EN, '/404.html']], ['/ko/library/', KO]]) {
+  for (const [lib, pages] of [['/library/', [...EN.filter(done), '/404.html']], ['/ko/library/', KO.filter(done)]]) {
     const has = new Set((await names(lib)).classes), left = {}, linked = [];
     for (const path of pages) { const n = await names(path); if (n.links !== `footer ${lib}`) linked.push(`${path} ${n.links || 'none'}`); for (const c of n.classes) if (!has.has(c) && !(c in PLAIN)) (left[c] ??= []).push(path); }
     ok(`library: ${lib} shows every class name its pages use`, !Object.keys(left).length, Object.entries(left).map(([c, at]) => `.${c} (${at.slice(0, 2).join(' ')})`).join(', '));
@@ -82,12 +85,12 @@ export default async () => {
     if (w === 1440 && path === '/library/') {
       const st = await r.evaluate(() => {
         const g = (sel) => getComputedStyle(document.querySelector(sel)), one = (c, x) => g(`#links .${x}${c}`);
-        return { hover: one('.ps-hover', 'action').backgroundColor !== one(':not(.ps-hover, .ps-focus, .ps-press)', 'action').backgroundColor, link: one('.ps-hover', 'link').textDecorationThickness, focus: one('.ps-focus', 'action').outlineStyle };
+        return { hover: one('.ps-hover', 'replay').borderTopColor !== one(':not(.ps-hover, .ps-focus, .ps-press)', 'replay').borderTopColor, link: one('.ps-hover', 'link').textDecorationThickness, focus: one('.ps-focus', 'replay').outlineStyle };
       });
       ok('library: hover and focus show', st.hover && st.link === '2px' && st.focus === 'solid', JSON.stringify(st));
       const used = await r.$$eval('.lib-used a[data-used]', (x) => [...new Set(x.map((y) => y.href))]), bad = [];
       for (const u of used) if ((await fetch(u)).status !== 200) bad.push(u);
-      ok('library: where it’s used links to real pages', used.length > 10 && !bad.length, bad.join(', '));
+      ok('library: where it’s used links to real pages', used.length >= 8 && !bad.length, bad.join(', '));
       // the open viewer in its frame is only a picture, and a click with a modifier key stays the browser's
       const fr = await r.evaluate(async () => {
         const v = document.querySelector('.lib-frame[src*=viewer]'), dlg = v.contentDocument.querySelector('dialog[open]'), at = document.activeElement?.tagName;

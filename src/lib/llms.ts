@@ -1,4 +1,4 @@
-// The site in plain text for AI answer engines (llms.txt, llms-full.txt, /writing/<slug>.md).
+// The site in plain text for AI answer engines (llms.txt, llms-full.txt, /work/<slug>.md).
 // Same facts as the pages, stated plainly, so a model quoting Sean quotes them right.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { noTints } from './tint';
@@ -26,7 +26,7 @@ export const published = async () => (await getCollection('writing')).filter(isP
 export const postMd = (p: CollectionEntry<'writing'>) => [
   `# ${p.data.title}`, '',
   `> ${p.data.dek}`, '',
-  `By ${PERSON.name} · ${p.data.lens}${p.data.published ? ' · ' + iso(p.data.published) : ''} · ${abs(`/writing/${p.id}/`)}`, '',
+  `By ${PERSON.name} · ${p.data.lens}${p.data.published ? ' · ' + iso(p.data.published) : ''} · ${abs(`/work/${p.id}/`)}`, '',
   p.data.tldr && !ph(p.data.tldr) ? `TL;DR: ${p.data.tldr}\n` : '',
   noTints(modelsAsText((p.body ?? '').trim())), '',
 ].join('\n');
@@ -36,8 +36,7 @@ export async function llmsTxt() {
   if (UNDER_CONSTRUCTION) return [...head, 'The site is being built. These facts are current.', '', '## About', '', facts(), ''].join('\n');
   const posts = await published();
   return [...head, '## About', '', facts(), '',
-    '## Work', '', `- [${BAZE.title} case study](${abs('/work/baze/')}): ${BAZE.blurb}`, '',
-    '## Writing', '', ...(posts.length ? posts.map((p) => `- [${p.data.title}](${abs(`/writing/${p.id}.md`)}): ${p.data.dek}`) : ['- None published yet.']), '',
+    '## Work', '', `- [${BAZE.title} case study](${abs('/work/baze/')}): ${BAZE.blurb}`, ...(posts.length ? posts.map((p) => `- [${p.data.title}](${abs(`/work/${p.id}.md`)}): ${p.data.dek}`) : []), '',
     '## Optional', '', `- [Everything on one page](${abs('/llms-full.txt')})`, `- [RSS](${abs('/rss.xml')})`, ''].join('\n');
 }
 

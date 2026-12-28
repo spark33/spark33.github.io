@@ -1,7 +1,7 @@
 // The pieces of writing, in a language. The English files hold the order, project, specimen, stage and dates;
 // a Korean file (src/content/writing-ko/<same slug>.md) supplies the words. With no Korean file, the
 // Korean site shows the English piece (`fallback`, so the page can mark it lang="en").
-// Lists (home, the writing index, keep reading, the case study) only get essays and notes: an `idea` has no
+// Lists (home, Work, keep reading, the case study) only get essays and notes: an `idea` has no
 // body yet, so it's left off until it's written. Its page still builds (`all`) for the preview.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { UI, type Lang } from '../i18n';
@@ -40,10 +40,10 @@ export function readMins(p: Piece, lang: Lang): number {
 /** How many sections (h2s) a piece has, outside code blocks. */
 export const sections = (p: Piece): number => ((p.entry.body ?? '').replace(/```[\s\S]*?```/g, '').match(/^## /gm) || []).length;
 
-/** The short label beside a piece: lens, "Note" for notes, then the month it came out (or "Draft · <month>" before that). */
+/** The short label beside a piece: lens, "Note" for notes, then the month it came out (the month of the last edit before that). */
 export function pieceMeta(d: Piece['data'], lang: Lang): string {
   const t = UI[lang];
   const month = (x: Date) => x.toLocaleDateString(t.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
-  const when = d.published ? month(d.published) : d.updated ? `${d.status} · ${month(d.updated)}` : d.status;
+  const date = d.published ?? d.updated, when = date ? month(date) : '';
   return [d.lens, d.stage === 'note' ? t.note : '', when].filter(Boolean).join(' · ');
 }

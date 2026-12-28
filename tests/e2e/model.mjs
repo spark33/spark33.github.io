@@ -7,7 +7,7 @@ export default async () => {
     '/ko': ['사용자 좋아한다 곡', '사용자 누른다 재생', '재생 기록한다 곡', '사용자 팔로우한다 아티스트', '아티스트 낸다 앨범', '곡 들어 있다 앨범', '사용자 편집한다 플레이리스트', '곡 들어 있다 플레이리스트', '기기 담고 있다 곡', '요금제 묶는다 사용자', '사용자 참여한다 세션', '사용자 팔로우한다 사용자', '곡 비슷하다 곡 (dashed)'],
   };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [600, 900, true], [390, 844, true], [320, 640, true]]) {
-    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
+    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/work/data-model/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => {
       await document.fonts.ready; const f = document.querySelector('figure.model'), shown = [...f.querySelectorAll('svg')].filter((s) => s.getBoundingClientRect().width > 0), s = shown[0], F = f.getBoundingClientRect(), S = s.getBoundingClientRect(), k = S.width / s.viewBox.baseVal.width;
       const R = (e) => { const b = e.getBoundingClientRect(); return { n: e.textContent, l: b.left, r: b.right, t: b.top + b.height * .2, b: b.bottom - b.height * .2 }; }, hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;

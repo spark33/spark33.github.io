@@ -24,8 +24,6 @@ glance: [["방법", "CRRUD: CRUD에서 조회를 목록과 상세로 나눠, 엔
 
 정리할 때는 CRRUD를 쓴다. 생성, 목록 조회, 상세 조회, 수정, 삭제, 이렇게 다섯 가지다.
 
-[Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
-
 CRRUD는 CRUD에서 조회(Read)를 둘로 나눈 것이다.[^2] 목록을 볼 때는 “어떤 것들이 있지?”가 궁금하고, 상세 페이지를 볼 때는 “이건 어떤 거지?”가 궁금하다. 화면도 따로 있고 아예 다른 기능일 때도 많다. Rails 라우트에도 비슷하게 `index`와 `show`가 따로 있다.
 
 이 다섯 가지를 가로에, 엔티티와 관계를 세로에 놓고 표를 만들면 <span data-pen="highlight-1">칸 하나하나가 유스케이스 후보가 된다</span>. 대부분은 시시하거나 말이 안 된다. 이미 있는 기능도 있고, 아직 아무도 안 만든 기능도 몇 개 나온다.
@@ -130,7 +128,7 @@ CRRUD는 CRUD에서 조회(Read)를 둘로 나눈 것이다.[^2] 목록을 볼 �
 
 어떤 기능이 만들 만한지도 표만 봐서는 모른다. 그건 사용자에게 뭐가 좋은지 한 줄로 써 보고 정한다. 한 줄로 설명이 안 되면 뺀다.
 
-*에이전트와 인터뷰하며 초안을 썼다.*
+*에이전트와 인터뷰하며 썼다.*
 
 [^1]: 소피아 프레이터(Sophia Prater)가 2015년에 내놓은 방법인데 이 글을 쓰다가 알게 됐다.
 [^2]: 비슷한 걸 CRUDL이라고 부르는 사람도 있다.

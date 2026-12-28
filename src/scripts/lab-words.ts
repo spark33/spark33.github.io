@@ -32,7 +32,7 @@ const WORDS = {
       mindlogic: (D: SiteData) => `<p><b>Mindlogic</b>, Seoul, since 2019. It makes Baze, used by 750K people at 100+ universities, and Informe, the customer-service agent taking the call above. I lead product and frontend there.</p>
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogicEn)}</p>`,
       email: (D: SiteData, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">Write an email</a><button data-copy="${D.email}">Copy address</button></p>`,
-      writing: (n: number) => `<p><b>Writing.</b> ${n} pieces, all drafts for now. The moon fills as you read.</p>`,
+      writing: (n: number) => `<p><b>Writing.</b> ${n} pieces. The moon fills as you read.</p>`,
       moon: 'My Korean name is <span lang="ko">상현</span> (Sanghyun), and it sounds like <span lang="ko">상현달</span>, the Korean word for a half-moon. I’ve always tried to see both sides of every coin, and my story has always felt like one where my Korean and American sides sometimes clash and sometimes work together. So a moon felt like the right symbol to sit behind my portfolio.',
       mongodbClip: 'Above: MongoDB’s docs chatbot in 2023, built on lg-chat.',
     },
@@ -59,7 +59,7 @@ const WORDS = {
       mindlogic: (D: SiteData) => `<p><b>마인드로직</b>. 2019년 서울에서 시작한 AI 회사예요. 대학 100곳 이상, 75만 명이 쓰는 베이즈와 위 영상에서 전화를 받는 고객 상담 에이전트 Informe를 만들어요. 저는 여기서 프로덕트·프론트엔드 리드로 일해요.</p>
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: SiteData, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
-      writing: (n: number) => `<p><b>글.</b> 모두 ${n}편, 아직은 전부 초고예요. 읽을수록 달이 차요.</p>`,
+      writing: (n: number) => `<p><b>글.</b> 모두 ${n}편이에요. 읽을수록 달이 차요.</p>`,
       moon: '제 이름 상현은 반달을 뜻하는 상현달과 소리가 같아요. 저는 늘 어떤 일이든 양쪽을 다 보려고 했어요. 돌아보면 제가 걸어온 길도 제 안의 한국인과 미국인이 때로는 부딪히고 때로는 손을 잡는 이야기였어요. 그래서 이 포트폴리오의 상징으로 달이 잘 어울린다고 생각했어요.',
       mongodbClip: '위 영상: lg-chat으로 만든 2023년 MongoDB 문서 챗봇.',
     },

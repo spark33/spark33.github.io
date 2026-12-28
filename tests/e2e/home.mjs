@@ -12,21 +12,21 @@ export default async () => {
       return { text: h1.textContent, lines: Math.round(R('#claim').height / lh), fs: parseFloat(getComputedStyle(h1).fontSize), leadFs: parseFloat(getComputedStyle(q('.page-head .lead p')).fontSize), marks,
         title: document.title, desc: q('meta[name=description]').content, og: q('meta[property="og:title"]').content, ogd: q('meta[property="og:description"]').content,
         leadL: Math.round(R('.page-head .lead').left - (innerWidth > 767 ? cl(4) : cl(1))), places: document.querySelectorAll('#about .cv > li').length, over: document.documentElement.scrollWidth - innerWidth,
-        email: R('.snav .action').bottom < innerHeight }; }, colLeft.toString());
+        nav: R('.snav .langto').bottom < innerHeight }; }, colLeft.toString());
     const tag = `${w} ${L || 'en'}`, fs = { 1440: 63.94, 820: 42, 390: 33.93 }[w];
     ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${fs}), ${mobile ? '≤ 5' : '≤ 3'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 3) && Math.abs(r.fs - fs) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
     ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트·프론트엔드 리드/.test(r.title) && /베이즈/.test(r.desc) && /박상현/.test(r.desc) : /^Sean Park · /.test(r.title) && /I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));
-    ok(`home ${tag}: four places, Email in the first screen, nothing wider than the page`, r.places === 4 && r.email && r.over <= 0, JSON.stringify(r));
+    ok(`home ${tag}: three places, the menu in the first screen, nothing wider than the page`, r.places === 3 && r.nav && r.over <= 0, JSON.stringify(r));
     // the strip: five loaded pictures in the page's language, in the first screen, from the page's edge, one of them cut by the right edge
-    const st = await p.evaluate(async (colLeft) => { const cl = eval(colLeft), u = document.querySelector('.strip ul'), im = [...u.querySelectorAll('img')]; await Promise.all(im.map((i) => { i.loading = 'eager'; return i.decode().catch(() => 0); })); const b = im.map((i) => i.getBoundingClientRect());
+    const st = await p.evaluate(async (colLeft) => { const cl = eval(colLeft), u = document.querySelector('.strip ul'), im = [...u.querySelectorAll('.strip-pic > img')]; await Promise.all(im.map((i) => { i.loading = 'eager'; return i.decode().catch(() => 0); })); const b = im.map((i) => i.getBoundingClientRect());
       return { to: [...u.querySelectorAll('a')].map((a) => a.getAttribute('href')), src: im.map((i) => i.getAttribute('src')), n: im.map((i) => i.naturalWidth), left: Math.round(b[0].left - cl(1)), top: Math.round(b[0].top), low: Math.round(b[0].top + b[0].height / 2), w: Math.round(b[0].width), cut: b.some((x) => x.left < innerWidth - 24 && x.right > innerWidth), words: [...u.querySelectorAll('span')].map((s) => s.textContent), titles: [...document.querySelectorAll('.story .tt')].map((s) => s.textContent) }; }, colLeft.toString());
     ok(`home ${tag}: the strip has a picture per piece, in the page's language, starts on column 1 in the first screen, and shows that it goes on`, st.to.join() === STORIES.map((s) => '#story-' + s).join() && st.src.every((s, i) => s === `/strip/${STORIES[i]}-${L ? 'ko' : 'en'}.webp`) && st.n.every((x) => x === 1200) && Math.abs(st.left) <= 1 && st.low < h && st.w >= 260 && st.cut && st.words.join() === st.titles.join(), JSON.stringify(st));
     // the stories: the piece's words, one figure each, the way in; pictures from column 1, drawings from column 4
     const so = await p.evaluate(async (colLeft) => { const cl = eval(colLeft), out = []; for (const s of document.querySelectorAll('.story')) { s.scrollIntoView({ behavior: 'instant' }); const im = s.querySelector('.pbody img'); if (im) for (let k = 0; k < 40 && !(im.complete && im.naturalWidth); k++) await new Promise((r) => setTimeout(r, 100));
       const f = s.querySelector('.pbody figure').getBoundingClientRect(), a = s.querySelector('.links a'), t = s.querySelector('.told').getBoundingClientRect(), lead = !!s.querySelector('.lead');
       out.push({ id: s.dataset.s, href: a.getAttribute('href'), says: a.textContent, dek: s.querySelector('.dek').textContent, p: s.querySelector('.dek + p').textContent, figs: s.querySelectorAll('.pbody figure').length, h: Math.round(f.height), pic: !im || im.naturalWidth > 0, cap: s.querySelector('figcaption').textContent.length, edge: Math.round(f.left - (lead || innerWidth < 768 ? cl(1) : cl(4))), text: Math.round(t.left - (innerWidth < 768 ? cl(1) : cl(4))), note: s.querySelectorAll('.mnote').length, foot: s.querySelectorAll('.told :is(.sn, .snref, .sntoggle, [data-pen])').length }); } return out; }, colLeft.toString());
-    ok(`home ${tag}: five stories in the strip's order, each with its words, a way into the piece and one figure`, so.map((x) => x.id).join() === STORIES.join() && so.every((x) => x.href === `${L}/writing/${x.id}/` && x.says.length > 20 && /\d/.test(x.says) && x.dek.length > 30 && x.p.length > 40 && x.figs === 1 && x.h > 120 && x.pic && x.cap > 10 && !x.foot), JSON.stringify(so));
+    ok(`home ${tag}: five stories in the strip's order, each with its words, a way into the piece and one figure`, so.map((x) => x.id).join() === STORIES.join() && so.every((x) => x.href === `${L}/work/${x.id}/` && x.says.length > 20 && /\d/.test(x.says) && x.dek.length > 30 && x.p.length > 40 && x.figs === 1 && x.h > 120 && x.pic && x.cap > 10 && !x.foot), JSON.stringify(so));
     ok(`home ${tag}: a story's words on column 4, its picture from column 1 or its drawing from column 4; one hand note on the page`, so.every((x) => Math.abs(x.edge) <= 1 && Math.abs(x.text) <= 1) && so.reduce((n, x) => n + x.note, 0) === 1, JSON.stringify(so.map((x) => [x.id, x.edge, x.text, x.note])));
     // each story's words are the piece's own
     for (const x of so) { const html = await (await fetch(B + x.href)).text(), flat = (t) => t.replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;|’/g, "'").replace(/&quot;|[“”]/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); ok(`home ${tag}: the ${x.id} story says what the piece says`, flat(html).includes(flat(x.dek)) && flat(html).includes(flat(x.p).slice(0, 60)), x.p.slice(0, 60)); }
@@ -39,7 +39,7 @@ export default async () => {
   }
   // h1 sizes: display (64) is the home's; every other page's h1 is title size (48), and so is the footer's email
   { const p = await mk();
-    for (const L of ['', '/ko']) for (const path of ['/writing/', '/about/', '/work/baze/', '/writing/the-sheet/', '/writing/attention/']) {
+    for (const L of ['', '/ko']) for (const path of ['/work/', '/about/', '/work/baze/', '/work/the-sheet/', '/work/attention/']) {
       await p.goto(B + L + path, { waitUntil: 'networkidle0' });
       const z = await p.evaluate(() => ['h1', '.site-foot .mail'].map((s) => Math.round(parseFloat(getComputedStyle(document.querySelector(s)).fontSize) * 10) / 10));
       ok(`sizes ${L}${path}: the h1 and the footer's email are 48 at 1440`, z.every((x) => Math.abs(x - 48) < .1), z.join('/'));
@@ -47,7 +47,7 @@ export default async () => {
     await p.close(); }
   // the viewer: a click or Enter opens the picture at full size in a dialog with its caption; the page behind doesn't scroll;
   // Esc, Close and a click beside the picture close it, and focus goes back to the figure. Pointing at the picture moves nothing.
-  for (const [path, sel] of [['/', '.story a.zoom'], ['/ko/', '.story a.zoom'], ['/work/baze/', '.case a.zoom'], ['/writing/the-sheet/', '.prose a.zoom'], ['/ko/writing/the-sheet/', '.pbody > .lead a.zoom']]) {
+  for (const [path, sel] of [['/', '.story a.zoom'], ['/ko/', '.story a.zoom'], ['/work/baze/', '.case a.zoom'], ['/work/the-sheet/', '.prose a.zoom'], ['/ko/work/the-sheet/', '.pbody > .lead a.zoom']]) {
     const p = await mk(); const ko = path.startsWith('/ko/');
     await p.goto(B + path, { waitUntil: 'networkidle0' });
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(900);
@@ -68,7 +68,7 @@ export default async () => {
     const mod = await p.evaluate((s) => { let kept = null; const f = (e) => { kept = !e.defaultPrevented; e.preventDefault(); }; addEventListener('click', f); document.querySelector(s).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true })); removeEventListener('click', f); return { kept, open: !!document.querySelector('dialog.viewer')?.open }; }, sel);
     ok(`viewer ${path}: a Ctrl-click is left to the browser (new tab)`, mod.kept === true && !mod.open, JSON.stringify(mod));
     if (path === '/') { // after a page change the next page's own viewer works; leaving with it open leaves nothing behind
-      await p.evaluate(() => document.querySelector('.snav .links a[href="/work/baze/"]').click()); await sleep(1500);
+      await p.evaluate(() => document.querySelector('.under-strip a[href="/work/baze/"]').click()); await sleep(1500);
       ok('viewer: gone after a page change', await p.evaluate(() => !document.querySelector('dialog.viewer') && location.pathname === '/work/baze/'));
       await p.evaluate(() => document.querySelector('.case a.zoom').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(400);
       await p.click('.case a.zoom'); await sleep(400);
@@ -80,7 +80,7 @@ export default async () => {
   }
   // Sean's hand on the case study and the-sheet: notes in the margin (above the picture on phones and on the lead picture), never
   // on the picture; their arrows drawn; the old name struck; the options that lost struck and the grid circled once
-  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [360, 800, true], [320, 640, true]]) for (const L of ['', '/ko']) for (const [path, n] of [['/work/baze/', 1], ['/writing/the-sheet/', 2]]) {
+  for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, false], [390, 844, true], [360, 800, true], [320, 640, true]]) for (const L of ['', '/ko']) for (const [path, n] of [['/work/baze/', 1], ['/work/the-sheet/', 2]]) {
     const p = await mk({ w, h, mobile });
     await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(500);
     const r = await p.evaluate(() => { const q = (s) => [...document.querySelectorAll(s)], bx = (e) => e.getBoundingClientRect();
@@ -94,15 +94,15 @@ export default async () => {
     ok(`${tag}: ${n === 1 ? 'the old name is struck out' : 'no crossed-out options'}`, n === 1 ? r.strikes === 1 && r.circles === 0 : r.strikes === 0 && r.circles === 0, JSON.stringify(r));
     await p.close();
   }
-  // the writing index and About
+  // Work and About
   for (const L of ['', '/ko']) {
     const p = await mk();
-    await p.goto(B + L + '/writing/', { waitUntil: 'networkidle0' });
-    const wr = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, ids: [...document.querySelectorAll('.rows > li')].map((l) => l.id), me: [...document.querySelectorAll('.rows .me')].map((m) => m.textContent.length > 4).every(Boolean), cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
-    ok(`writing ${L || 'en'}: every listed piece as a row, with its facts line and its slug as the id; the nav marks Writing`, wr.ids.join() === LISTED.join() && wr.me && wr.cur === L + '/writing/', JSON.stringify(wr));
+    await p.goto(B + L + '/work/', { waitUntil: 'networkidle0' });
+    const wr = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent, kase: document.querySelector('.rows > li:first-child a').getAttribute('href'), ids: [...document.querySelectorAll('.rows > li')].map((l) => l.id), me: [...document.querySelectorAll('.rows .me')].map((m) => m.textContent.length > 4).every(Boolean), cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
+    ok(`work ${L || 'en'}: the case study, then every listed piece as a row, with its facts line and its slug as the id; the nav marks Work`, wr.h1 === (L ? '작업' : 'Work') && wr.kase === L + '/work/baze/' && wr.ids.join() === ['baze', ...LISTED].join() && wr.me && wr.cur === L + '/work/', JSON.stringify(wr));
     await p.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
     const ab = await p.evaluate(() => ({ blocks: [...document.querySelectorAll('.essay-block h2')].map((h) => h.textContent), places: document.querySelectorAll('.cv > li').length, did: document.querySelectorAll('.cv .did').length, story: document.querySelectorAll('#from p').length, tw: document.querySelectorAll('#how .towrite').length, cur: document.querySelector('.snav [aria-current="page"]')?.getAttribute('href') }));
-    ok(`about ${L || 'en'}: where I'm from (the story), where I've worked (4 places, what I did at each job), how I work (still to write); the nav marks About`, ab.blocks.length === 3 && ab.places === 4 && ab.did === 3 && ab.story >= 3 && ab.tw <= 1 && ab.cur === L + '/about/', JSON.stringify(ab));
+    ok(`about ${L || 'en'}: where I'm from (the story), where I've worked (3 places, what I did at each job), how I work; the nav marks About`, ab.blocks.length === 3 && ab.places === 3 && ab.did === 3 && ab.story >= 3 && ab.tw === 0 && ab.cur === L + '/about/', JSON.stringify(ab));
     await p.close();
   }
 };

@@ -1,9 +1,4 @@
 {
- "timeline": {
-  "words": "79e9fd4638b02b33",
-  "all": "5d0e69c0b93c3e08",
-  "phone": "75864d08b61625e1"
- },
  "warnings": {
   "words": "94bf69c58cb8a86c",
   "all": "b027070fdabe9ad9",
@@ -67,5 +62,15 @@
   "words": "f92dddf913595313",
   "all": "dbc4ac26707df471",
   "phone": "b50c3bdd5480005b"
+ },
+ "studio-jul": {
+  "words": "1e99cd5ebf09f9a2",
+  "all": "0cdbbad5e709fbb2",
+  "phone": "4c7bfb4e6a610afd"
+ },
+ "studio-nov": {
+  "words": "bb0336b2c89f72bc",
+  "all": "acd7c4f4f7043b00",
+  "phone": "6f664d0ad182651c"
  }
 }

@@ -22,18 +22,19 @@ document.addEventListener('astro:before-swap', (e) => {
   leaving.splice(0).forEach((f) => f()); loaded = false;
   const h = e.newDocument.documentElement;
   if (document.documentElement.classList.contains('still')) h.classList.add('still');
+  h.classList.add('been'); // not the first page of the visit: the home's row is simply there
 });
 
-// ── the title you click travels (2026-12-24): from its story on the home, or its row on the writing index, to the top of the piece, and back to its
+// ── the title you click travels (2026-12-24): from its story on the home, or its row on Work, to the top of the piece, and back to its
 // row when you go back. Only that one title gets a view-transition-name, so no other title moves. Reduced motion and ?still=1: none does.
-export const slugOf = (path: string) => path.match(/^(?:\/ko)?\/writing\/([^/]+)\/?$/)?.[1] || '';
+export const slugOf = (path: string) => path.match(/^(?:\/ko)?\/work\/([^/]+)\/?$/)?.[1] || '';
 let trip = '';
 const titleOf = (doc: Document, s: string) => doc.querySelector<HTMLElement>(`.ptitle[data-s="${s}"]`) || doc.querySelector<HTMLElement>(`:is(.rows, .sec) [data-s="${s}"] .tt`);
 document.addEventListener('astro:before-preparation', (e) => {
   $$('.tt, .ptitle').forEach((el) => (el.style.viewTransitionName = '')); trip = '';
   if (RM() || document.documentElement.classList.contains('still')) return;
   const here = $('.ptitle')?.dataset.s, to = slugOf(e.to.pathname);
-  if (here) { if (e.direction === 'back' && /^(\/ko)?\/(writing\/)?$/.test(e.to.pathname)) trip = here; }
+  if (here) { if (e.direction === 'back' && /^(\/ko)?\/(work\/)?$/.test(e.to.pathname)) trip = here; }
   else if (to && e.sourceElement?.closest(`:is(.rows, .sec) [data-s="${to}"]`)) trip = to;
   const el = trip && titleOf(document, trip); if (el) el.style.viewTransitionName = 'piece-title';
 });

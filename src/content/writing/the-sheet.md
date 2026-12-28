@@ -10,8 +10,8 @@ keywords: ["what comes after agile", "AI agent project management", "building in
 tldr: "Our planning tool is built from the parts of our spreadsheet and Jira that worked, and connected to GitHub and Slack. Pull requests move tasks along, and our company agent turns Slack threads into tasks. Engineers get the background on a feature before we meet, so feature meetings start from the design."
 glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Directed the build; set up and run the feature meetings"], ["Connected to", "GitHub, Slack and our company agent"]]
 figure: ["1½", "weeks to the first version"]
-links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
-lead: /writing/the-sheet/timeline.jpg
+links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/work/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
+lead: /writing/the-sheet/board.webp
 ---
 
 Our team makes Baze, which puts a lot of AI models in one account, and we ship almost every week. We used to plan those releases in a Google Sheet, track the work in Jira and keep our testing notes in Notion. In September 2026 I started on one tool to replace all three. The first version took a week and a half, and we closed Jira in mid-October.
@@ -33,9 +33,9 @@ Notes from testing a release went to a third place, Notion. Initials in brackets
 
 So I built one tool for all of it, laid out like the sheet.
 
-<figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4">
-<img src="/writing/the-sheet/timeline.jpg" data-en alt="The tool’s timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person’s row below holds task cards that stretch across their days, each labeled with its release and ship date, like ‘R32 · out 12/15’" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
-<figcaption>The same layout in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names, avatars and six task titles blurred.</figcaption>
+<figure data-note="releases get their own row" data-target="17.6 11.2 3.2 2.6" data-target-phone="17.6 11.2 3.2 2.6">
+<img src="/writing/the-sheet/board.webp" alt="The tool’s timeline for three weeks in November. Days run across the top, and a release row under them marks QA and the day each release ships. Below, each of four people has a row of task cards that stretch across their days, each labeled with its release and ship date, like ‘R12 · 11/27 ships’" loading="lazy" width="2880" height="1395" data-small="1200" data-phone="0 0 826 1104">
+<figcaption>The same layout in the tool. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. The tasks and everyone but me are made up, and the labels are translated from Korean.</figcaption>
 </figure>
 
 ## The parts I kept and the parts I fixed
@@ -88,7 +88,7 @@ Work on the tool goes through the agent in our team's Slack, like most of my fro
 <figcaption>One loop, from a screenshot to merged code. Four of the steps are mine and the agent does the rest.</figcaption>
 </figure>
 
-It draws two or three options, and I choose one ([another piece](/writing/redesign-skill/) is about how it learned to do that). Then the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
+It draws two or three options, and I choose one ([another piece](/work/redesign-skill/) is about how it learned to do that). Then the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
 
 When all of that is true and I say "merge", it merges. Most of these habits came from something I typed to it while we were working, and at least one I had to say twice.
 
@@ -108,6 +108,11 @@ The first version needed a lot more to feel intuitive, like hotkeys and notifica
 ## Updates from GitHub and Slack
 
 A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. A task holds what to build, how we'll know it's done and the decisions so far. Quotes and transcripts are one click away, and contract and pricing details stay out.
+
+<figure>
+<video data-clip="wide" src="/writing/the-sheet/request.mp4" width="1600" height="900" data-phone="0 0 656 850" data-play="58.5" aria-label="A request in a chat channel. The agent finds two earlier ones like it, and a task called ‘Owner-paid chatbots’ lands on the planning board for two people. Its details open, and when its pull request is merged its status changes from Planning to Merged to dev"></video>
+<figcaption>One request on its way to the board. Our agent finds two earlier ones like it, the task lands on the board for two people, and merging its pull request updates the status. The people, schools and tasks are made up, and the labels are translated from Korean. The chat and the search are illustrations.</figcaption>
+</figure>
 
 Every weekday evening it reads the day's team channels and meeting notes, applies what's clearly settled (a decision, a release that moved, a merged PR) and asks the owner about anything that needs judgment. People still move and edit tasks by hand too, and the agent follows the same rules they do: it can't double-book someone or start work on their day off, and its edits show up in the same history.
 
@@ -179,7 +184,7 @@ Filing work is now easier than deciding on it. The agent can write a good task i
 
 The question I had in mind for this piece was what comes after waterfall and agile. My guess is something like how we work now. The agent keeps the plan up to date from work people are doing anyway, and an engineer gets a day with the problem and the AI before anyone meets about it. We're one team, though, and we've only worked this way since October 2026.
 
-*Drafted with my agent from an interview.*
+*Written with my agent from an interview.*
 
 [^2]: A teammate helped me move it from a standalone app to behind Cloudflare Access.
 [^3]: One backend engineer wanted a status filter on "My tasks," so they opened a pull request and added it.

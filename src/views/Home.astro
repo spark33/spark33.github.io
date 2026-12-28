@@ -2,7 +2,8 @@
 // Home (2026-12-27). Sean says hi in the first person, then five pictures in a strip, one per piece of writing. A picture jumps to
 // that piece's story further down the page: what it's about, a way in, and one of its figures, big. Then a short About and the footer.
 // The words and figures of a story come from the piece itself (Story.astro). The strip's pictures are drawn by scripts/og.mjs from the
-// same sources as the share cards. The case study is one click from the first screen and in the menu (Work).
+// same sources as the share cards. The case study is one click from the first screen and first on Work.
+// Baze's story shows a short film that plays once when you reach it (.clip, src/lib/figures.ts). The planning board's film is in its piece.
 // Hand: one pen note, the one on the planning board's screen.
 // The hello and the lead (v.claim, v.lead) are only words here: change them in src/i18n.ts and nothing else moves.
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
@@ -12,20 +13,20 @@ import Story from '../components/Story.astro';
 import { render } from 'astro:content';
 import { bazeSite, forLang } from '../data/site';
 import { homeLd } from '../lib/seo';
+import { CUT } from '../data/strip';
 import { getPosts } from '../lib/posts';
 import { assertReady } from '../lib/launch';
 import { UI, loc, type Lang } from '../i18n';
 import hand from '../annotate/annotate.css?inline';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang], v = t.v2, { EXPERIENCE, EDUCATION } = forLang(lang);
+const t = UI[lang], v = t.v2, { EXPERIENCE } = forLang(lang);
 const posts = await getPosts(lang);
 await assertReady(); // going live fails while anything shown is still a placeholder
-const places = [...EXPERIENCE, EDUCATION];
 // The order here, and what each story takes from its piece: a figure (words from its markup) and a paragraph. Baze comes first,
 // because it's the product I just said I lead.
 const PICK: Record<string, [pick: string, para: number]> = {
-  palette: ['/writing/palette/baze-co', 2], 'the-sheet': ['/writing/the-sheet/timeline.jpg', 1], 'redesign-skill': ['mo-nav', 1],
+  palette: ['/writing/palette/screens.mp4', 2], 'the-sheet': ['/writing/the-sheet/board.webp', 1], 'redesign-skill': ['/writing/redesign-skill/calendar-before', 1],
   'data-model': ['class="model"', 1], sola: ['class="mornings"', 3],
 };
 const lost = posts.filter((p) => !PICK[p.id]);
@@ -40,27 +41,27 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
     <div class="lead t-h2-plain"><p>{v.lead}</p></div>
   </section>
 
-  {/* five pictures; the row runs off the right edge and scrolls sideways */}
+  {/* five pictures; the row runs off the right edge and scrolls sideways. A picture you click travels to its story (src/scripts/strip.ts), and each
+      has one small motion (src/scripts/strip-play.ts), which the button under the row stops */}
   <nav class="strip" aria-label={v.strip}>
     <ul role="list">
       {stories.map(({ post }, i) => (
-        <li><a href={`#story-${post.id}`} lang={post.fallback ? 'en' : undefined}>
-          <img src={`/strip/${post.id}-${post.fallback ? 'en' : lang}.webp`} width="1200" height="750" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i ? undefined : 'high'} />
+        <li><a href={`#story-${post.id}`} data-on={CUT[post.id]?.on} data-at={CUT[post.id]?.at.join(' ')} lang={post.fallback ? 'en' : undefined}>
+          <div class="strip-pic"><img src={`/strip/${post.id}-${post.fallback ? 'en' : lang}.webp`} width="1200" height="750" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : i > 2 ? 'low' : undefined} /></div>
           <span>{post.data.title}</span>
         </a></li>
       ))}
     </ul>
   </nav>
-  <p class="wrap links under-strip"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={bazeSite(lang)}>{v.picker.try}</a></p>
+  <p class="wrap links under-strip"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={bazeSite(lang)}>{v.picker.try}</a><button class="strip-b" type="button"></button></p>
 
-  {/* the five, told */}
+  {/* the five, told (the id is from when this was called Writing, so old links still land) */}
   <section class="sec" id="writing" aria-labelledby="h-writing">
     <div class="wrap grid sec-head">
-      <h2 class="t-h2 col-head" id="h-writing">{t.writing[0]}</h2>
-      <p class="dek">{t.writing[1]}</p>
+      <h2 class="t-h2 col-head" id="h-writing">{v.work}</h2>
     </div>
     {stories.map(({ post, pick, para, Content }) => <Story lang={lang} post={post} pick={pick} para={para}><Content /></Story>)}
-    <div class="wrap grid"><p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{v.allWriting}</a></p></div>
+    <div class="wrap grid"><p class="col-body links more"><a class="link" href={loc('/work/', lang)}>{v.allWork}</a></p></div>
   </section>
 
   {/* about */}
@@ -72,7 +73,7 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
       <div class="col-body">
         <p class="measure">{v.aboutShort}</p>
         <ul class="cv">
-          {places.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span></li>)}
+          {EXPERIENCE.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span></li>)}
         </ul>
         <p class="links more"><a class="link" href={loc('/about/', lang)}>{v.moreAbout}</a></p>
       </div>
@@ -80,4 +81,4 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
   </section>
 </Base>
 
-<script>import '../scripts/post'; import '../scripts/moves';</script>
+<script>import '../scripts/post'; import '../scripts/moves'; import '../scripts/strip';</script>

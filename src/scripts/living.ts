@@ -204,7 +204,7 @@ const NAME = (s: string) => 'lt-' + s;
 const lt = (doc: Document, s: string) => doc.querySelector<HTMLElement>(`.ptitle[data-s="${s}"] .lt`) || doc.querySelector<HTMLElement>(`.livel [data-s="${s}"] .lt`);
 document.addEventListener('astro:before-preparation', (e) => {
   document.querySelectorAll<HTMLElement>('.lt').forEach((el) => (el.style.viewTransitionName = ''));
-  const to = e.to.pathname.match(/^(?:\/ko)?\/writing\/([^/.]+)\/?$/), here = document.querySelector<HTMLElement>('.ptitle')?.dataset.s;
+  const to = e.to.pathname.match(/^(?:\/ko)?\/work\/([^/.]+)\/?$/), here = document.querySelector<HTMLElement>('.ptitle')?.dataset.s;
   morph = to ? to[1] : here && /^(\/ko)?\/$/.test(e.to.pathname) ? here : '';
   const el = morph && lt(document, morph); if (el) el.style.viewTransitionName = NAME(morph); else morph = '';
 });

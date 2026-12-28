@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 // Writing. The title says what the piece covers, so a reader knows what they'll get before opening it;
 // the dek adds the argument (and shouldn't repeat the title).
 // specimen: a live demo shown inside the piece (sparkle | agent | system).
-// published: set it (YYYY-MM-DD) when the piece is out. Until then it's a draft: listed on the
+// published: set it (YYYY-MM-DD) when the piece is out. Until then it's listed on the
 // home page, but noindex and left out of the sitemap, feed and llms.txt. updated: last real edit.
 // keywords: a few search phrases the piece answers (JSON-LD + meta).
 // glance: [label, fact] pairs shown under the dek in the text column (what I built, my part, team, time); links: [label, href]
@@ -19,7 +19,6 @@ const writing = defineCollection({
     title: z.string(),
     dek: z.string(),
     lens: z.string(),
-    status: z.string().default('Drafting'),
     stage: z.enum(['essay', 'note', 'idea']).default('idea'),
     order: z.number(),
     tldr: z.string().optional(),
@@ -35,7 +34,7 @@ const writing = defineCollection({
   }),
 });
 
-// The Korean version of each piece (/ko/writing/<slug>/): same file name as the English one, words only.
+// The Korean version of each piece (/ko/work/<slug>/): same file name as the English one, words only.
 // Order, project, specimen and dates come from the English file. A piece with no Korean file shows in English.
 const writingKo = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing-ko' }),
@@ -43,7 +42,6 @@ const writingKo = defineCollection({
     title: z.string(),
     dek: z.string(),
     lens: z.string(),
-    status: z.string().default('초고'),
     tldr: z.string().optional(),
     keywords: z.array(z.string()).default([]),
     glance: z.array(z.tuple([z.string(), z.string()])).optional(),

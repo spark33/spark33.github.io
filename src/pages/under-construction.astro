@@ -7,7 +7,7 @@
 import '../annotate/annotate.css';
 import Analytics from '../components/Analytics.astro';
 // While the site is gated this is the one page search engines can see, so it carries the
-// person entity (JSON-LD) and canonicals to itself. After launch it steps aside (noindex).
+// person entity (JSON-LD) and canonicals to itself. After launch it steps aside (noindex) and sends people home.
 import { UNDER_CONSTRUCTION, PERSON, EMAIL } from '../data/site';
 import { UI, CLIENT, ROLE } from '../i18n';
 import { holdingLd, OG_IMAGE } from '../lib/seo';
@@ -24,6 +24,7 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!UNDER_CONSTRUCTION && <meta http-equiv="refresh" content="0; url=/" />}
     <title>Sean Park · Product & Frontend Lead at Mindlogic, Seoul</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={UNDER_CONSTRUCTION ? self : home} />

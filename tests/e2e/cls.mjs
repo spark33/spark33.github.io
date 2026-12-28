@@ -4,7 +4,7 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 export default async () => {
   const p = await mk();
   await p.evaluateOnNewDocument(() => { window.__cls = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
-  for (const path of ['/', '/writing/', '/writing/the-sheet/', '/about/', '/work/baze/']) {
+  for (const path of ['/', '/work/', '/work/the-sheet/', '/about/', '/work/baze/']) {
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await sleep(1500);
     const cls = await p.evaluate(() => window.__cls);
     ok(`${path}: layout shift on load is tiny (CLS < 0.02)`, cls < 0.02, 'CLS=' + cls.toFixed(4));
@@ -12,7 +12,7 @@ export default async () => {
   // slow fonts: every web font is held back until the first measurement, then let through. The stand-ins (site.css, 1)
   // keep the title and the lead on the same number of lines, so nothing below them moves. Needs Liberation Sans and
   // Noto Sans CJK on the machine (tests/run.sh installs them and stops if it can't).
-  for (const [w, h] of [[390, 844], [1440, 900]]) for (const path of ['/', '/work/baze/', '/writing/the-sheet/', '/ko/', '/ko/about/', '/ko/writing/the-sheet/', '/ko/writing/sola/']) {
+  for (const [w, h] of [[390, 844], [1440, 900]]) for (const path of ['/', '/work/baze/', '/work/the-sheet/', '/ko/', '/ko/about/', '/ko/work/the-sheet/', '/ko/work/sola/']) {
     const s = await mk({ w, h, mobile: w < 500 });
     let hold = true; const held = [];
     await s.setRequestInterception(true);

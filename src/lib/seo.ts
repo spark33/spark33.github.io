@@ -19,7 +19,7 @@ export const postOg = (id: string, lang: Lang, fallback = false) => abs(`/og/${l
 
 export const ID = { sean: abs('/#sean'), site: abs('/#website'), mindlogic: abs('/#mindlogic'), baze: abs('/#baze') };
 
-// A piece is public once it has a `published` date. Drafts are listed on the home page but stay
+// A piece is public once it has a `published` date. Until then it's listed on the home page but stays
 // out of search, the sitemap, the feed and llms.txt, so thin placeholder pages never get indexed.
 export const isPublished = (p: CollectionEntry<'writing'>) => !UNDER_CONSTRUCTION && !!p.data.published;
 export const iso = (d?: Date) => d?.toISOString().slice(0, 10);
@@ -58,26 +58,25 @@ const graph = (...nodes: object[]) => ({ '@context': 'https://schema.org', '@gra
 export const homeLd = (posts: Piece[], lang: Lang = 'en') => graph({
   '@type': 'ProfilePage', '@id': abs(loc('/#page', lang)), url: abs(loc('/', lang)), name: UI[lang].name, description: UI[lang].v2.homeDesc,
   inLanguage: lang, isPartOf: { '@id': ID.site }, mainEntity: { '@id': ID.sean }, about: { '@id': ID.sean },
-  hasPart: posts.filter((p) => isPublished(p.en)).map((p) => ({ '@id': abs(loc(`/writing/${p.id}/#article`, lang)) })),
+  hasPart: posts.filter((p) => isPublished(p.en)).map((p) => ({ '@id': abs(loc(`/work/${p.id}/#article`, lang)) })),
 }, baze);
 
 export const caseLd = (lang: Lang = 'en') => graph(baze, {
   '@type': 'Article', '@id': abs(loc('/work/baze/#article', lang)), url: abs(loc('/work/baze/', lang)), mainEntityOfPage: abs(loc('/work/baze/', lang)),
   headline: `${UI[lang].baze}: ${UI[lang].caseStudy}`, description: forLang(lang).BAZE.blurb, about: { '@id': ID.baze },
   author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: postOg('baze', lang), inLanguage: lang,
-}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].baze, loc('/work/baze/', lang)]]));
+}, crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].v2.work, loc('/work/', lang)], [UI[lang].baze, loc('/work/baze/', lang)]]));
 
 export const postLd = (p: Piece, words: number, mins: number, lang: Lang = 'en') => {
-  const url = abs(loc(`/writing/${p.id}/`, lang)), d = p.data;
+  const url = abs(loc(`/work/${p.id}/`, lang)), d = p.data;
   return graph({
     '@type': 'BlogPosting', '@id': url + '#article', url, mainEntityOfPage: url,
     headline: d.title, description: d.dek, ...(d.tldr && !d.tldr.startsWith('Placeholder') && { abstract: d.tldr }),
     articleSection: d.lens, keywords: d.keywords, wordCount: words, timeRequired: `PT${mins}M`, inLanguage: p.fallback ? 'en' : lang,
-    creativeWorkStatus: d.published ? 'Published' : 'Draft',
     ...(d.published && { datePublished: iso(d.published) }), ...((d.updated || d.published) && { dateModified: iso(d.updated || d.published) }),
     author: { '@id': ID.sean }, publisher: { '@id': ID.sean }, isPartOf: { '@id': ID.site }, image: postOg(p.id, lang, p.fallback),
     ...(d.project === 'baze' && { about: { '@id': ID.baze } }),
-  }, ...(d.project === 'baze' ? [baze] : []), crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].writing[0], loc('/writing/', lang)], [d.title, loc(`/writing/${p.id}/`, lang)]]));
+  }, ...(d.project === 'baze' ? [baze] : []), crumbs([[UI[lang].name, loc('/', lang)], [UI[lang].v2.work, loc('/work/', lang)], [d.title, loc(`/work/${p.id}/`, lang)]]));
 };
 
 // The holding page: just the person, so a search for Sean already finds the right one.

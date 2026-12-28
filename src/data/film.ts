@@ -1,7 +1,7 @@
 // The filmstrip hero's screens (src/components/FilmStrip.astro), in order. One line per thing to swap:
 // - still: the poster, shown at once and all that reduced motion gets; clip: the take it plays (normal speed, 3:2,
 //   1080×720 like the stills). No clip: the still stays a few seconds, then the strip moves on.
-// - href: where the screen is written up, as a path on the site (Korean pages add /ko); a post is '/writing/<slug>/'.
+// - href: where the screen is written up, as a path on the site (Korean pages add /ko); a post is '/work/<slug>/'.
 // - alt: what's on the screen, for screen readers. caption: what the screen is, the start of the line under the strip.
 // - part: Sean's part in it, in his words. Placeholders until he writes them (shown faint; nothing is made up).
 // Screens from Baze's product walkthrough (Nov 2026), the same as the wall's (public/work/baze/reel/).

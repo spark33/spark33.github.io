@@ -48,7 +48,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 이 레이어가 빠짐없이 깔렸는지는 테마를 바꿔 보면 안다. 역할 뒤의 값을 바꾸면 역할을 쓰지 않는 곳만 예전 색으로 남는다.
 
 <figure class="tint">
-<figcaption>이 페이지에서도 똑같이 해 볼 수 있다. 색을 고르고 메뉴부터 푸터까지 다 따라 바뀌는지 보면 된다. 먹색을 고르면 링크를 알아볼 단서는 밑줄뿐이다.</figcaption>
+<figcaption>이 페이지에서도 똑같이 해 볼 수 있다. 색을 고르고 링크부터 푸터까지 다 따라 바뀌는지 보면 된다. 먹색을 고르면 링크를 알아볼 단서는 밑줄뿐이다.</figcaption>
 </figure>
 
 ## 파란색이 빠지자 화면의 위계가 무너졌다
@@ -112,6 +112,17 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 9월 말부터 하고 있는 일이다. 알약 모양 버튼, 빈 상태 화면, 그라데이션 카드를 평평하게 만들었다. 그라데이션과 색 카드가 있던 자리에는 이제 콜라주 일러스트 서른세 점이 들어간다. 로그인 배너, 요금제 카드, 크레딧 구매 코인 같은 곳이다.
 
+<figure>
+<video data-clip src="/writing/palette/screens.mp4" width="1600" height="900" data-phone="0 0 960 540" data-small aria-label="흰색과 파란색이던 7월의 스토어가 크림색 바탕에 흑백 산 콜라주가 있는 11월의 스토어로 바뀐다. 이어서 앱 화면 아홉 개가 파란색에서 먹색과 크림색으로 차례차례 바뀐다"></video>
+<figcaption>2026년 7월과 11월의 스토어. 이어서 앱 화면 아홉 개가 차례로 바뀐다. 학교와 사람, 숫자는 지어냈다. 일러스트는 우리 팀 디자이너가 작업했다.</figcaption>
+</figure>
+
+<figure class="ba wide">
+<div><p class="ba-l">파랑, 7월</p><img src="/writing/palette/studio-jul.webp" alt="7월의 챗봇 목록. 한 줄에 카드가 네 장씩 있고, 카드마다 위쪽에 연한 초록 그라데이션과 넓은 파란색 채팅하기 버튼이 있다. 그 위에 파란색 새 챗봇 버튼이 있다" loading="lazy" width="1333" height="770" data-phone="11 156 500 480"></div>
+<div><p class="ba-l">먹색과 크림색, 11월</p><img src="/writing/palette/studio-nov.webp" alt="11월의 같은 목록. 크림색 바탕에 카드가 두 장씩 있고, 흰 카드에 가는 테두리와 테두리만 있는 작은 채팅하기 버튼이 있다. 그 위에 검은색 새 챗봇 버튼 하나가 있다" loading="lazy" width="1333" height="770" data-phone="316 185 500 480"></div>
+<figcaption>스튜디오의 내 챗봇 목록, 2026년 7월과 11월. 초록 그라데이션과 파란 버튼을 없앴고, 검은 버튼은 새 챗봇 하나뿐이다. 학교와 챗봇, 날짜는 지어냈다.</figcaption>
+</figure>
+
 <figure class="two">
 <div><p class="ba-l">바뀌기 전</p><img src="/writing/palette/modal-before.jpg" alt="바뀌기 전 크레딧 구매 창의 윗부분. 알록달록한 AI 모델 로고 타일이 쌓여 있다" loading="lazy" width="368" height="264"></div>
 <div><p class="ba-l">바뀐 뒤</p><img src="/writing/palette/modal-after.jpg" alt="바뀐 뒤의 같은 창. 크림색 격자 위에 전구와 코랄색 마름모, 세이지색 원이 콜라주로 놓여 있다" loading="lazy" width="368" height="264"></div>
@@ -123,7 +134,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 <figcaption>app.baze.co, 2026년 10월. 청록색 링크와 체크박스는 9월에 입힌 색이 아직 남아 있던 것이다. 12월에 보니 링크는 브랜드 가이드의 #48607A로 바뀌어 있었다.</figcaption>
 </figure>
 
-색만 바꿔서는 안 되는 페이지도 있었다. 그중 Personalize는 챗봇을 만드는 [스튜디오에 합쳤다](/ko/writing/redesign-skill/).
+색만 바꿔서는 안 되는 페이지도 있었다. 그중 Personalize는 챗봇을 만드는 [스튜디오에 합쳤다](/ko/work/redesign-skill/).
 
 이제 강조는 크기와 굵기, 여백으로 해야 한다.
 
@@ -145,7 +156,7 @@ links: [["베이즈 케이스 스터디", "/work/baze/"], ["baze.co", "https://b
 
 모든 화면을 한 사람이 확인할 수는 없다. 그래서 규칙을 글로 적어 두고, 에이전트가 앱을 돌며 규칙에 어긋나는 데를 찾게 했다. 찾아온 걸 읽다 보니 규칙 쪽이 틀린 경우도 있어서 그런 규칙은 고쳤다. 나머지는 대부분 다음 날 아침에 고쳐졌다. 지금 알파 단계인 logician-ui의 다음 메이저 버전에는 이 규칙이 들어가 있다.[^4]
 
-*에이전트와 인터뷰하며 초안을 썼다.*
+*에이전트와 인터뷰하며 썼다.*
 
 [^1]: 팩트챗을 이 라이브러리로 옮기자 컴포넌트 폴더가 78개에서 18개로 줄었고 12,892줄이 지워졌다.
 [^2]: 한 동료가 이걸 Chakra UI v3 마이그레이션과 함께 라이브러리에 넣고 마이그레이션 가이드도 썼다. 가이드가 워낙 잘되어 있어서 다른 엔지니어가 두 번째 제품을 나흘 만에 옮겼다.

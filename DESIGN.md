@@ -11,7 +11,7 @@ assembled from those two files; never edit a token there by hand, change the des
 `src/styles/site.css` holds what the prototype doesn't have: this site's page layouts, a piece and its figures, the demos, the viewer.
 
 1. **Palette:** Riso original on white. Ink #111 for type, graphite #5C5C66 for the one secondary role, Riso Blue #0078BF for
-   links, Sean's hand, the one filled action (Email) and the footer field; yellow, green and fluorescent pink only in marks.
+   links, Sean's hand, and the footer field; yellow, green and fluorescent pink only in marks.
 2. **Type:** six sizes (display 64, title 48, h2 30, hand and leads 24, body 18, small 14; phones 34/32/26/22/17/14; from 768 to 1080 a title is at least 36 and the hello at least 42, so both stay above an h2). Display is the
    home's hello and the glance card's one figure; every other h1 and the footer's email are title size. Host Grotesk + Pretendard for
    reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand). No mono in v2.
@@ -28,8 +28,9 @@ assembled from those two files; never edit a token there by hand, change the des
    highlight, on the sentence to remember, and none where a heading, italics or a caption already does that. A picture gets a mark only when one spot in it is the point.
    Options that lost are set in type and struck, and the one that won gets the pink circle. A word that was dropped is a `<del>`. On paper and without script a mark is its
    plain version: a yellow background, a line through, a ring; arrows are for screens.
-5. **The frame:** nav (moon + name, Work, Writing, About, Email, the other language) and the footer field on every page. The
-   other language is the same page under /ko/ (or without it), and switching keeps your place. Beside the footer's address a quiet Copy button copies it, for anyone whose mail isn't set up
+5. **The frame:** nav (moon + name, Work, About, the other language) and the footer field on every page. Work is one list: the Baze case
+   study, then the pieces (2026-12-28: there was a Writing page beside it, and an Email button, which the footer already does). The other language goes by its shortest
+   name, 한 or EN, never a flag, with its full name for screen readers. On a phone it all fits one row. The other language is the same page under /ko/ (or without it), and switching keeps your place. Beside the footer's address a quiet Copy button copies it, for anyone whose mail isn't set up
    on that machine; when the browser won't copy, it selects the address and says that (2026-12-27). A jump down a page is a jump: nothing scrolls by itself.
 6. **Real screens** are shown big and open at full size on a click (`Zoom.astro`; in a piece, `src/lib/figures.ts`), in a native
    dialog: Esc, Close or a click off the picture (over or under a wide one) closes it. From 768px up, a phone on its side included, it opens at the capture's own width, bigger than the window or not
@@ -42,15 +43,16 @@ assembled from those two files; never edit a token there by hand, change the des
    things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds
    what's around it and never makes it smaller. A capture with its own baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
    with one play button in ink (`.vplay`, `src/lib/figures.ts`), in the middle, or lower when the middle has words on it (`data-play`), never under the browser's control bar; the bar comes with the first play. The case study's film waits on an answer, where the button in the middle covers no words, on a phone too.
+   A clip (`data-clip`, since 2026-12-28) is the one film that starts by itself (the strip's pictures on the home move too, but they aren't films): under 20 seconds, no sound, once, when most of it is on screen. It loads nothing before that and shows a picture until then, holds its last frame, stops while it's off screen, and has one small button in the corner to stop it or see it again. With reduced motion, data saver, no script or on paper it's the picture (with a play button on screen). If its words can't be read on a phone (`data-clip="wide"`), a phone shows a readable part of the frame and a tap opens the film full screen. One film per story, and never the place where a thing is explained: the text says it too.
    From a tablet up, a picture in a page is never wider, in CSS pixels, than its file. A page that still shows what the piece says is captured at 2x and its caption gets the new month, with a 1200px copy for phones (`data-small`), as lossless WebP: lossy files shift a flat color by a step or two, and the color essay is about those colors. When the
    piece is about how a page looked then (the login page's teal, October 2026), the old capture and its date stay. An archived page is shown only as far as the archive kept it: mindlogic.ai's 2023 logo is a file from 2025
    there, so the picture is cut to the headline and the caption says so.
    An English page shows and links to the English version of a thing when there is one (baze.co/en/, 2026-12-26), and a caption says the month of a screen that will age.
    A caption is as wide as about 60 characters (`--cap`), and left-aligned in the viewer too. What to follow next goes on a line of its own under it, not at the end of it (2026-12-27). The case study opens with the model picker at full width: the choice it's about.
-7. **Copy Sean hasn't written** shows as a "To write" slot, never as invented text.
-8. **Two things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
+7. **Copy Sean hasn't written** isn't on the page, and never shows as invented text.
+8. **A few things travel, and only when you click** (2026-12-24): a picture grows out of its figure into the viewer (250ms) and goes
    back into it (200ms, and it turns around if you change your mind halfway); a row's title, or a story's on the home, goes to the top of its piece (280ms), and
-   back to where it was when you go back. Each shows where you came from. Nothing else on the page moves with them, nothing moves on hover,
+   back to where it was when you go back. Each shows where you came from. A picture in the home's strip also travels, into its story (2026-12-28, "The strip" below). Nothing else on the page moves with them, nothing moves on hover except that strip's pictures,
    and reduced motion and `?still=1` skip both.
 9. **A heading's line adds something.** It doesn't repeat what the lead just said (a role, a number, a name); if it has nothing new, the heading stands alone, as Keep reading does.
 10. **No last line of one word.** One rule sets it for the whole page (`text-wrap:pretty` on `main` and the footer, 2026-12-27); titles, headings and hand notes balance instead. A paragraph
@@ -112,11 +114,11 @@ assembled from those two files; never edit a token there by hand, change the des
 
 The site goes live only when everything on it is real (Sean: "I want all the real content to be completed before the site is live").
 
-- A piece is listed only once it has a body: `stage: essay` (a full piece) or `stage: note` (150–300 words). An `idea` keeps its page for the preview but stays off the home, the writing index, Keep reading and the case study.
-- Copy that isn't written yet isn't shown: the case study's TL;DR, bet and call and About's "How I work" are dashed "To write" boxes in the preview, and the site can't go live while one is left.
+- A piece is listed only once it has a body: `stage: essay` (a full piece) or `stage: note` (150–300 words). An `idea` keeps its page for the preview but stays off the home, Work, Keep reading and the case study.
+- Nothing on the site says it's a draft (Sean, 2026-12-28), and copy that isn't written yet isn't shown: the case study has no call until Sean has told it. A "To write" box still catches a placeholder in the TL;DR, the bet or About's "How I work", and the site can't go live while one is left.
 - Inside a draft, a paragraph that starts with `[Sean:` is a note about what's still to write. The preview shows it as a dashed "To write" box (`src/lib/todo.mjs`).
 - `src/lib/launch.ts` fails the build if `UNDER_CONSTRUCTION` is false while any of the above is left.
-- Every listed piece shows its month: "Draft · Oct 2026" until it's published, then the publish date.
+- Every listed piece shows its month: of its last edit until it's published, then of the day it was. Going live needs a `published` date on each.
 
 ## Tokens (2026-11-23)
 
@@ -147,7 +149,7 @@ Now everything comes from tokens, and `node tests/tokens.mjs` (run by `npm test`
 - **Space around a figure is one group gap over it and the same under it** (64px, 48 on phones), and a block gap (128, 80) when a section starts right after. A figure, an empty frame and a code block set the gap over themselves and none under (`site.css`), because grid margins add up instead of collapsing. Only a taller neighbor makes it more: a heading beside its text, or a long margin note. The lead picture keeps its own block gap. `tests/e2e/rhythm.mjs` measures it.
 - **A visual that doesn't exist yet is a slot**, never a stand-in. In the markdown, a paragraph that starts with `[Screenshot:`, `[Video:`, `[Diagram:`, `[Photo:` or `[Chart:` and says what the real thing has to show. The preview draws it as an empty dashed 16:9 frame across the text and the margin (`src/lib/todo.mjs`, `.prose p.slot`). Sean supplies the material; the paragraph is then replaced by a `<figure>`. Slots count as gaps in `src/lib/launch.ts`, so the site can't go live with one left, and they don't count toward reading time.
 
-## The writing rows never move (2026-11-30)
+## The rows never move (2026-11-30)
 
 Sean: rows that opened on hover pushed the list around. So a row is a title with its dek beside it (under it on a phone), the whole row is the link, and
 pointing at it only underlines the title. `tests/e2e/rows.mjs` checks that every row's box stays the same on pointer and keyboard.
@@ -158,10 +160,15 @@ clearly belongs to its own title (2026-12-26). It's measured there too. The home
 
 The hello, a strip of five pictures, five stories, a short About. It replaced one big picture of the model picker, a section on Baze and the list of rows; the picker is on the case study.
 
-- **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture jumps to its story. Two pictures are real screens and three are drawn, all by `scripts/og.mjs` into `public/strip/`; run it when a title or a piece's picture changes. The case study and baze.co are linked right under it.
+- **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture is 35% of the window wide (up to 576px, 84% of a phone), so about two and a half show. A picture jumps to its story, and the case study and baze.co are linked right under the row. Three pictures are real screens and two are drawn, all put together by `scripts/og.mjs` into `public/strip/`, with the old screen (`-before-`) for the two that change from old to new; run it when a title or a piece's picture changes.
+  The work fills the picture to every edge: no colored field, frame or border around it (Sean, 2026-12-28: "get rid of the blue borders"). The drawings are ink on `--card`, and a 6% ink hairline keeps a white screen off the white page. The share cards keep the blue field.
+  **How it moves** (from julius.fm, at Sean's ask, 2026-12-28; `src/scripts/strip.ts`): a picture you click leaves the row, grows and lands on its story's figure, on the very part it was cut from when it's a cut of it (`src/data/strip.ts`, which `og.mjs` draws from too), or fades into it when it isn't. It's a copy (420ms, `--ease-inout`); the link itself is a plain jump, so the address, focus and scrolling never wait. Pointing at a picture brings it 3% closer, inside the gap, so no box moves. A mouse can drag the row; it glides on and stops on a picture. On the first page of a visit the row closes up toward its first picture, which stays where it is. Reduced motion, `?still=1` and the keyboard get none of it. Left out on purpose: his row drifts by itself and his cards tilt on the way.
+  **What moves inside the pictures** (Sean, 2026-12-28: "can we have each gallery item lightly animated like julius.fm?"; `src/scripts/strip-play.ts`). His cards are short silent films of the work. Here each picture has one small motion that says what its piece is about, made only from what the site already shows: the old Studio changes into the new one, the same new task lands on two people's rows, the old calendar lifts off the new one, the lines get drawn with the ring last, the message arrives under the time. It's a layer over the still picture, it ends on the still picture, and then it's gone, so the still picture is the first and the last thing you see. No film: the board is the capture itself, moved the way the piece's recording shows it, because the recording is too small and soft at this size.
+  They take turns from left to right: one starts every 2.4 seconds, each lasts about 3 to 4 and then rests at least 7. Only pictures at least half on screen, after the page has loaded. All of it holds still while the row moves, while a picture travels (it leaves as it is at that moment) and in a hidden tab. It repeats, so a small button at the end of the links' row stops it (WCAG 2.2.2), for the rest of the visit. Reduced motion, `?still=1`, data saver, paper and no script: the still pictures, and no button.
 - **A story** (`Story.astro`) has no words of its own: the piece's title and dek, one of its paragraphs, the link, and one of its figures, cut out of the built piece. To change a story, change the piece. Which paragraph and figure is `PICK` in `src/views/Home.astro`; the build stops when one is gone, or when a listed piece has no story.
+- **One short film**, on the Baze story (`.clip`, `src/lib/figures.ts`): it plays once, silent, when you reach it, because it shows the change from the old look to the new one. The planning board keeps its picture here, and its film is in the piece (Sean, 2026-12-28): the board only shows up 11 seconds in.
 - **One hand note on the page**, the planning board's own. Marks in the text stay in the piece.
-- **The order is the home's own**, Baze first. The writing index keeps its order.
+- **The order is the home's own**, Baze first. Work keeps the pieces' own order after it.
 
 ## The library (2026-12-27)
 
@@ -171,7 +178,7 @@ Its own bar keeps the groups, the part you're in and a step either way on screen
 
 - **It never keeps a copy.** Components are cut out of the real pages while the site builds, sizes and colors are read from the stylesheets, and the annotations come from `src/annotate/variants.ts`. Change the site and the library has changed.
 - **A new component gets a line in `src/library/parts.ts`**: where it is on a page, and when to use it. The `library` tests fail when a component or a class name isn't shown.
-- **The pieces in Writing use the annotations**: put `data-pen` on words the text already has, or `data-note` on a figure, and the piece brings the kit's script and styles by itself. The home brings the kit's styles for the note one of its figures carries. The case study still uses the marks in `src/scripts/hand.ts`.
+- **The pieces use the annotations**: put `data-pen` on words the text already has, or `data-note` on a figure, and the piece brings the kit's script and styles by itself. The home brings the kit's styles for the note one of its figures carries. The case study still uses the marks in `src/scripts/hand.ts`.
 
 ## Tried and cut
 
@@ -180,7 +187,7 @@ What the first design had (October to December 2026) and v2 doesn't. The code is
 - **A fixed rail** beside the page with the section, the contents and the email. v2 has a nav and a footer on every page, and no contents list.
 - **Cream paper, a serif and one seal-red accent, with a dark theme.** v2 is ink on white, and the color is in the marks.
 - **Titles that acted out their claim** when you pointed at them, **hover cards** on links, and an opening animation of the moon. In v2 nothing moves on hover, and the page shows at once.
-- **A tilted wall of drifting screens** as the home page's picture. v2 showed one real screen, big enough to read, until the strip (2026-12-28). The strip stands still.
+- **A tilted wall of drifting screens** as the home page's picture. v2 showed one real screen, big enough to read, until the strip (2026-12-28). The strip's row never moves by itself, apart from closing up once when the page opens. Since 2026-12-28 something small moves inside its pictures.
 - **A strip of sample decks** in that spot, and until 2026-12-27 on the case study. Sean: it "doesn't really represent my work".
 - **A schematic with invented tool names.** Sean: "If we don't have materials, then we shouldn't just make it up". Everything shown as the product is a real capture, and a drawing says it's a drawing.
 

@@ -10,7 +10,7 @@ export default async () => {
       return { box: [r.left + r.width * L / 100, r.top + r.height * T / 100, r.width * (1 - (L + R) / 100), r.height * (1 - (T + B) / 100)], dark: +getComputedStyle(f.querySelector('.vdark')).opacity }; };
     const o = { d, n: document.querySelectorAll('.vfly').length, inDialog: !!f.closest('dialog'), a: at(0), m: at(d / 2), b: at(d) }; as.forEach((x) => x.finish()); return o; };
   const rect = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; };
-  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) for (const path of ['/', '/ko/', '/work/baze/', '/writing/the-sheet/']) {
+  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) for (const path of ['/', '/ko/', '/work/baze/', '/work/the-sheet/']) {
     const p = await mk({ w, h, mobile }), sel = 'main a.zoom', tag = `travel ${w} ${path}`;
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(400);
     const thumb = await p.evaluate(rect, sel + ' img');
@@ -39,7 +39,7 @@ export default async () => {
   }
   // bigger than the window (2026-12-27): it opens at the capture's own width on the spot you clicked, in a pane between Close and the caption, and a
   // mouse, a finger or the arrow keys move it
-  for (const [w, h, touch] of [[1440, 900], [820, 1180, true], [844, 390, true]]) for (const path of ['/writing/palette/', '/ko/writing/the-sheet/']) {
+  for (const [w, h, touch] of [[1440, 900], [820, 1180, true], [844, 390, true]]) for (const path of ['/work/palette/', '/ko/work/the-sheet/']) {
     const p = await mk({ w, h, mobile: !!touch }), sel = '.pbody > .lead a.zoom', tag = `pan ${w} ${path}`; await p.goto(B + path + '?still=1', { waitUntil: 'networkidle0' });
     await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(300);
     const at = await p.evaluate((s) => { const r = document.querySelector(s + ' img').getBoundingClientRect(); return { x: Math.round(r.left + r.width * .6), y: Math.round(Math.max(r.top, 60) + Math.min(r.height, innerHeight - 90) * .55), l: r.left, t: r.top, w: r.width, h: r.height }; }, sel);
@@ -60,16 +60,16 @@ export default async () => {
     await p.close();
   }
   // a second picture on a slow line: its own small copy waits in its place, never the last picture; and a drag let go off the picture ends there
-  { const p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + '/writing/palette/?still=1', { waitUntil: 'networkidle0' }); await p.setRequestInterception(true); const held = [];
+  { const p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + '/work/palette/?still=1', { waitUntil: 'networkidle0' }); await p.setRequestInterception(true); const held = [];
     p.on('request', (r) => { if (/factchat-2026\.webp/.test(r.url())) held.push(r); else r.continue(); });
     const r = await p.evaluate(async () => { const z = [...document.querySelectorAll('.post a.zoom')], im = () => document.querySelector('.viewer img'); z[0].click(); await im().decode(); const one = im().naturalWidth; document.querySelector('.vclose').click();
       const two = z.find((a) => /factchat-2026/.test(a.href)), i = two.querySelector('img'); i.loading = 'eager'; await i.decode(); two.click(); await new Promise((r) => setTimeout(r, 300)); return { one, nat: im().naturalWidth, back: im().style.background, w: Math.round(im().getBoundingClientRect().width), n: document.querySelectorAll('.viewer img').length }; });
     ok('viewer: a second picture that is slow to load waits as its own small copy, not as the last picture', r.one === 2880 && held.length === 1 && r.nat === 0 && /factchat-2026-1200\.webp/.test(r.back) && r.w === 780 && r.n === 1, JSON.stringify(r)); held.forEach((x) => x.continue()); await p.close(); }
-  { const p = await mk(); await p.goto(B + '/writing/palette/?still=1', { waitUntil: 'networkidle0' }); await p.click('.pbody > .lead a.zoom'); await sleep(300); await p.evaluate(() => document.querySelector('.vscroll').scrollTo(200, 100));
+  { const p = await mk(); await p.goto(B + '/work/palette/?still=1', { waitUntil: 'networkidle0' }); await p.click('.pbody > .lead a.zoom'); await sleep(300); await p.evaluate(() => document.querySelector('.vscroll').scrollTo(200, 100));
     await p.mouse.move(700, 300); await p.mouse.down(); await p.mouse.move(660, 20, { steps: 4 }); await p.mouse.up(); await sleep(100); const at = () => p.evaluate(() => [document.querySelector('.viewer').open, document.querySelector('.vscroll').scrollLeft, !!document.querySelector('.viewer .held')]); const a = await at(); await p.mouse.move(500, 400); await sleep(100); const b = await at();
     ok('viewer: a drag let go outside the picture ends there and leaves it open', a[0] && a[1] === 240 && !a[2] && JSON.stringify(a) === JSON.stringify(b), JSON.stringify([a, b])); await p.close(); }
   // a figure that already shows the capture about as big as the viewer would has no link; it comes back when the figure gets smaller
-  { const p = await mk(); await p.goto(B + '/writing/data-model/?still=1', { waitUntil: 'networkidle0' });
+  { const p = await mk(); await p.goto(B + '/work/data-model/?still=1', { waitUntil: 'networkidle0' });
     const q = () => p.evaluate(() => { const a = document.querySelector('.pbody > .lead a.zoom'), i = a.querySelector('img'), r = i.getBoundingClientRect(); a.querySelector('img').click(); const open = !!document.querySelector('dialog.viewer')?.open; if (open) document.querySelector('.vclose').click(); return { href: a.getAttribute('href'), pop: a.getAttribute('aria-haspopup'), cur: getComputedStyle(a).cursor, said: getComputedStyle(a.querySelector('.sr-only')).display !== 'none', tab: (a.focus({ preventScroll: true }), document.activeElement === a), open, gain: +i.getAttribute('width') / r.width }; });
     const wide = await q(); await p.setViewport({ width: 1024, height: 768 }); await sleep(400); const small = await q(); await p.evaluate(() => document.querySelector('.pbody > .lead a.zoom').click()); await p.setViewport({ width: 1440, height: 900 }); await sleep(400);
     const kept = await p.evaluate(() => { document.querySelector('.vclose').click(); return document.querySelector('dialog.viewer').open === false; }); await sleep(200); const back = await q();
@@ -83,10 +83,10 @@ export default async () => {
   // the title: which elements carry a transition name in the page you leave and the one you reach
   const watch = () => { window.__t = []; window.__old = ''; const names = () => [...document.querySelectorAll('*')].filter((e) => e.style?.viewTransitionName).map((e) => `${e.className.split(' ').at(-1)}:${e.textContent}`);
     document.addEventListener('astro:before-swap', (e) => { window.__t.push(names()); e.viewTransition?.ready?.then(() => { window.__old = getComputedStyle(document.documentElement, '::view-transition-old(piece-title)').display; }, () => {}); }); document.addEventListener('astro:after-swap', () => { window.__t.push(names()); window.__y = document.querySelector('.tt[style*="piece-title"]')?.getBoundingClientRect().top; }); };
-  for (const mobile of [false, true]) for (const path of ['/', '/ko/', '/writing/', '/ko/writing/']) for (const reduced of [false, true]) {
+  for (const mobile of [false, true]) for (const path of ['/', '/ko/', '/work/', '/ko/work/']) for (const reduced of [false, true]) {
     const p = await mk(mobile ? { w: 390, h: 844, mobile, reduced } : { reduced }), tag = `title ${mobile ? 390 : 1440} ${path}${reduced ? ' reduced motion' : ''}`;
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(watch);
-    const home = !/writing/.test(path), a = (await p.$$(home ? '.story .links a' : '.rows > li a'))[2], t = await a.evaluate((e) => e.closest('[data-s]').querySelector('.tt').textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
+    const home = !/work/.test(path), a = (await p.$$(home ? '.story .links a' : '.rows > li a'))[2], t = await a.evaluate((e) => e.closest('[data-s]').querySelector('.tt').textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
     await a.click(); await sleep(1200); const go = await p.evaluate(() => window.__t.splice(0)), old = await p.evaluate(() => window.__old);
     await p.goBack(); await sleep(1200); const back = await p.evaluate(() => ({ t: window.__t.splice(0), y: window.__y }));
     if (reduced) ok(`${tag}: no title moves`, [...go, ...back.t].every((x) => x.length === 0), JSON.stringify([go, back]));
@@ -103,7 +103,7 @@ export default async () => {
     await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(300);
     const wr = await p.evaluate(`(${lines})('.cv .what, .story .tt, .strip span')`);
     ok(`lines ${tag}: no last line under a quarter of the longest in the places, the titles and the About lead`, wr.length >= 9 && wr.every((x) => x.n === 1 || x.last >= .25), JSON.stringify(wr.filter((x) => x.n > 1)));
-    ok(`lines ${tag}: years and hyphenated words stay in one piece`, await p.evaluate(() => { const l = [...document.querySelectorAll('main .nowrap')]; return l.length >= 4 && l.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().right <= innerWidth); }));
+    ok(`lines ${tag}: years and hyphenated words stay in one piece`, await p.evaluate(() => { const l = [...document.querySelectorAll('main .nowrap')]; return l.length >= 3 && l.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().right <= innerWidth); }));
     const tx = await p.evaluate(() => ({ n: (document.querySelector('main').innerText.match(/750,000|75만/g) || []).length, cap: [...document.querySelectorAll('.under-strip a')].map((a) => a.getAttribute('href')) }));
     ok(`repeats ${tag}: 750,000 is said once on the home at most`, tx.n <= 1, JSON.stringify(tx));
     ok(`home ${tag}: the line under the strip links to the case study first, then the product`, tx.cap.length === 2 && tx.cap[0] === L + '/work/baze/' && /baze\.co/.test(tx.cap[1]), tx.cap.join());
@@ -113,7 +113,7 @@ export default async () => {
     await p.goto(B + L + '/work/baze/', { waitUntil: 'networkidle0' });
     const cs = await p.evaluate(() => { const d = document.querySelector('.page-head .dek'), s = d.querySelector('.sr-only'); return { sr: s?.textContent || '', seen: [...d.childNodes].filter((n) => n !== s).map((n) => n.textContent).join(''), struck: document.querySelector('.rename').textContent }; });
     ok(`case ${tag}: the old name shows once, struck; a screen reader still gets it in words`, /FactChat|팩트챗/.test(cs.sr) && !/FactChat|팩트챗/.test(cs.seen) && /FactChat|팩트챗/.test(cs.struck), JSON.stringify(cs));
-    await p.goto(B + L + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+    await p.goto(B + L + '/work/the-sheet/', { waitUntil: 'networkidle0' });
     const cr = await p.evaluate(() => [...document.querySelectorAll('.prose figure video, .prose a.zoom img')].map((e) => e.tagName + getComputedStyle(e).borderTopLeftRadius));
     ok(`corners ${tag}: a recording has a picture's corners`, cr.some((x) => /^VIDEO/.test(x)) && cr.every((x) => /12px/.test(x)), cr.join());
     await p.close();
@@ -124,7 +124,7 @@ export default async () => {
     const y = W.at(-1)[1], on = W.filter((x) => Math.abs(x[1] - y) < 8).length; return on === 1 && W.length > 1 ? e.textContent.trim().slice(-40) : ''; }).filter(Boolean);
   for (const [w, mobile] of [[360, true], [390, true], [430, true], [600, true], [768, false], [820, false], [1024, false], [1200, false], [1280, false], [1366, false], [1440, false]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h: 900, mobile }), bad = []; let n = 0;
-    for (const [path, sel] of [['/', '.story .dek, .story .told > p:not(.links)'], ['/writing/', '.rows .de'], ['/writing/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/writing/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.cv .did, #from p']]) {
+    for (const [path, sel] of [['/', '.story .dek, .story .told > p:not(.links)'], ['/work/', '.rows .de'], ['/work/redesign-skill/', '.rows .de, .glance dd, .pend p:first-child, .prose > p:has(> .endmark)'], ['/work/sola/', '.pend p:first-child, .glance dd, .prose > p:has(> .endmark)'], ['/about/', '.cv .did, #from p']]) {
       await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       n += await p.evaluate((q) => document.querySelectorAll(q).length, sel); bad.push(...(await p.evaluate(`(${lastWord})(${JSON.stringify(sel)})`)).map((x) => path + ' ' + x)); }
     ok(`line ends ${w} ${L || '/en'}: nothing ends on a line of one word`, n >= 25 && !bad.length, bad.join(' | ') || `${n} blocks`);

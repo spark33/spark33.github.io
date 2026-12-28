@@ -4,7 +4,7 @@ import { B, LISTED, sleep, ok, mk } from '../helpers.mjs';
 // finger and by keyboard: until 2026-12-27 a phone showed them one word to a line, because nothing had ever opened one
 export default async () => {
   for (const [w, h] of [[390, 844], [820, 1180], [1024, 768]]) for (const l of ['', '/ko']) for (const s of LISTED) {
-    const path = `${l}/writing/${s}/`, p = await mk({ w, h, mobile: w < 1024 });
+    const path = `${l}/work/${s}/`, p = await mk({ w, h, mobile: w < 1024 });
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
     const shut = await p.$$eval('.prose .sn', (ns) => ns.every((n) => getComputedStyle(n).display === 'none'));
     const refs = await p.$$('.prose .snref'), bad = [];
@@ -24,7 +24,7 @@ export default async () => {
     await p.close();
   }
   // the keyboard: Tab stops on every number, the ring is on the number, Enter and Space open and close its note
-  for (const path of ['/writing/the-sheet/', '/ko/writing/sola/']) {
+  for (const path of ['/work/the-sheet/', '/ko/work/sola/']) {
     const p = await mk({ w: 820, h: 900 }); await p.goto(B + path, { waitUntil: 'networkidle0' });
     const n = await p.$$eval('.prose .snref', (r) => r.length), seen = [];
     for (let i = 0; i < 120 && seen.length < n; i++) {
@@ -40,7 +40,7 @@ export default async () => {
     await p.close();
   }
   // from 1200px the notes are all in the margin, so a number is no stop
-  const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+  const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/work/the-sheet/', { waitUntil: 'networkidle0' });
   ok('notes 1440: always open in the margin, and the numbers are no Tab stop', await p.evaluate(() => [...document.querySelectorAll('.prose .sntoggle')].every((c) => getComputedStyle(c).display === 'none' && getComputedStyle(c.nextElementSibling).display === 'block')));
   await p.close();
   await holding();

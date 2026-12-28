@@ -1,13 +1,8 @@
 ---
-import type { InferGetStaticPropsType } from 'astro';
-import Post from '../../views/Post.astro';
+import Moved from '../../layouts/Moved.astro';
 import { getPosts } from '../../lib/posts';
-export async function getStaticPaths() {
-  // every piece gets a page (ideas too, for the preview)
-  const posts = await getPosts('en', { all: true });
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
-}
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { post } = Astro.props;
+import { loc } from '../../i18n';
+import { UNDER_CONSTRUCTION } from '../../data/site';
+export const getStaticPaths = async () => (await getPosts('en', { all: UNDER_CONSTRUCTION })).map((p) => ({ params: { slug: p.id } }));
 ---
-<Post lang="en" post={post} />
+<Moved lang="en" to={loc(`/work/${Astro.params.slug}/`, 'en')} />

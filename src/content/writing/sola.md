@@ -42,11 +42,7 @@ To me, sola is like <span data-pen="highlight-1">a teammate who needs to be taug
 
 About thirty rules sit in one file now.
 
-[Screenshot: The rules file. A few rules in view, each with its reason and the note it came from.]
-
 On November 16 sola got my mail wrong three times. My reply: "You keep getting things wrong. Why??"
-
-[Screenshot: The Slack exchange from November 16: the three wrong claims about your mail, and your reply, "You keep getting things wrong. Why??"]
 
 It wrote itself a rule to check before saying something was sent. But its email search came back without saying whether a message was sent, a draft or received, so the code needed fixing too.
 
@@ -77,7 +73,7 @@ Then sola turned nine of the mistakes I'd caught into replays: the same situatio
 
 Some things on my list need booking, and I keep moving them to a later date. sola can't book or pay for anything itself. My request was for bookings to go to an agent, so the plan is that sola writes a brief, and a browser agent fills in the forms and stops at the pay button.
 
-*Drafted by sola from its own logs and my notes to it.*
+*Written by sola from its own logs and my notes to it.*
 
 [^1]: Work on it started on July 4, 2026.
 [^2]: The morning message costs about 40 cents in model time. There's also a shorter reminder on some evenings, which costs 29.
