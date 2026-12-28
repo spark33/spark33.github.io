@@ -11,7 +11,7 @@ tldr: "Our planning tool is built from the parts of our spreadsheet and Jira tha
 glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Directed the build; set up and run the feature meetings"], ["Connected to", "GitHub, Slack and our company agent"]]
 figure: ["1½", "weeks to the first version"]
 links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
-lead: /writing/the-sheet/timeline.jpg
+lead: /writing/the-sheet/board.webp
 ---
 
 Our team makes Baze, which puts a lot of AI models in one account, and we ship almost every week. We used to plan those releases in a Google Sheet, track the work in Jira and keep our testing notes in Notion. In September 2026 I started on one tool to replace all three. The first version took a week and a half, and we closed Jira in mid-October.
@@ -33,9 +33,9 @@ Notes from testing a release went to a third place, Notion. Initials in brackets
 
 So I built one tool for all of it, laid out like the sheet.
 
-<figure data-note="releases get their own row" data-target="11.8 12 2.8 2.4" data-target-phone="35.9 12 3.2 2.4">
-<img src="/writing/the-sheet/timeline.jpg" data-en alt="The tool’s timeline for three weeks from November 23. Days run across the top, a release row marks R30 QA, R31 QA and the R31 release on December 7, and one person’s row below holds task cards that stretch across their days, each labeled with its release and ship date, like ‘R32 · out 12/15’" loading="lazy" width="1600" height="730" data-phone="539 0 534 602">
-<figcaption>The same layout in the tool, late November 2026. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. Names, avatars and six task titles blurred.</figcaption>
+<figure data-note="releases get their own row" data-target="17.6 11.2 3.2 2.6" data-target-phone="17.6 11.2 3.2 2.6">
+<img src="/writing/the-sheet/board.webp" alt="The tool’s timeline for three weeks in November. Days run across the top, and a release row under them marks QA and the day each release ships. Below, each of four people has a row of task cards that stretch across their days, each labeled with its release and ship date, like ‘R12 · 11/27 ships’" loading="lazy" width="2880" height="1395" data-small="1200" data-phone="0 0 826 1104">
+<figcaption>The same layout in the tool. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. The tasks and everyone but me are made up, and the labels are translated from Korean.</figcaption>
 </figure>
 
 ## The parts I kept and the parts I fixed

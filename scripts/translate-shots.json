@@ -1,23 +1,4 @@
 {
-  "timeline": { "file": "writing/the-sheet/timeline.jpg", "phone": [539, 0, 534, 602], "font": "Pretendard", "size": 14, "boxes": [
-    [202,9,40,19,"Nov",{"s":13,"b":700}], [1083,9,40,19,"Dec",{"s":13,"b":700}], [12,46,60,17,"Week",{"s":12}], [12,87,80,18,"Releases",{"s":12}],
-    [190,59,60,16,"Mon 23",{"s":12}], [278,59,60,16,"Tue 24",{"s":12}], [367,59,60,16,"Wed 25",{"s":12}], [456,59,60,16,"Thu 26",{"s":12}], [545,59,60,16,"Fri 27",{"s":12}],
-    [635,59,60,16,"Mon 30",{"s":12,"b":700}], [724,59,60,16,"Tue 1",{"s":12}], [812,59,60,16,"Wed 2",{"s":12}], [901,59,60,16,"Thu 3",{"s":12}], [990,59,60,16,"Fri 4",{"s":12}],
-    [1080,59,60,16,"Mon 7",{"s":12}], [1169,59,60,16,"Tue 8",{"s":12}], [1257,59,60,16,"Wed 9",{"s":12}], [1346,59,60,16,"Thu 10",{"s":12}], [1435,59,60,16,"Fri 11",{"s":12}], [1525,59,60,16,"Mon 14",{"s":12}],
-    [588,88,39,17,"R30 out",{"s":13}], [1122,89,50,16,"R31 out",{"s":13,"b":700}],
-    [552,151,157,34,"Clear prompt and search\nhistory on logout"], 
-    [552,607,157,34,"Custom-domain tenants:\npayment relay page"], [551,681,70,35,"Admin bot\nmgmt, e…"], [640,681,69,35,"School\n→BAZE…"],
-    [1087,151,157,34,"Copied AI answers: fix\nmid-sentence breaks"],
-    [197,223,156,18,"ZDR routing by tenant"], [197,290,156,34,"Match delete wording\nto actual soft delete"], [197,354,156,18,"Group-admin bot approval",{"s":13}], [197,420,156,35,"Embed widget bubble\ntext (tooltipText)"],
-    [731,223,400,18,"Pick the purchase that org credits come from"], [731,288,400,18,"Group credits for a set period"], [731,353,400,18,"Grant wallet credits from a parent group to a subgroup"],
-    [731,418,400,18,"First-visit onboarding, tailored start screen"], [731,484,400,18,"Take back granted credits"], [731,549,400,18,"Redistribute credits between members"],
-    [731,614,400,18,"Set an expiry date on granted credits"], [731,679,400,18,"Pick members by condition, grant in bulk"],
-    ["tag",202,246,103,14,"R30 · out 11/27"], ["tag",202,376,103,14,"R30 · out 11/27"],
-    ["tag",558,189,96,14,"R31 · out 12/7"], ["tag",558,254,96,14,"R31 · out 12/7"], ["tag",558,320,96,14,"R31 · out 12/7"], ["tag",558,385,96,14,"R31 · out 12/7"], ["tag",558,450,96,14,"R31 · out 12/7"],
-    ["tag",558,515,96,14,"R31 · out 12/7"], ["tag",558,580,96,14,"R31 · out 12/7"], ["tag",558,646,96,14,"R31 · out 12/7"], ["tag",1092,189,104,14,"R32 · out 12/15"],
-    ["tag",736,246,103,14,"R32 · out 12/15"], ["tag",736,311,103,14,"R32 · out 12/15"], ["tag",736,376,103,14,"R32 · out 12/15"], ["tag",736,441,103,14,"R32 · out 12/15"], ["tag",736,507,103,14,"R32 · out 12/15"],
-    ["tag",736,572,103,14,"R32 · out 12/15"], ["tag",736,637,103,14,"R32 · out 12/15"], ["tag",736,702,103,14,"R32 · out 12/15"]
-  ] },
   "warnings": { "file": "writing/the-sheet/warnings.jpg", "phone": [580, 513, 560, 626], "font": "Pretendard", "size": 14, "boxes": [
     [16,63,50,17,"Fri 27",{"s":12}], [112,63,50,17,"Mon 30",{"s":12,"b":700}], [206,63,50,17,"Tue 1",{"s":12}], [301,63,50,17,"Wed 2",{"s":12}], [396,63,50,17,"Thu 3",{"s":12}], [490,63,50,17,"Fri 4",{"s":12}],
     [586,63,50,17,"Mon 7",{"s":12}], [681,63,50,17,"Tue 8",{"s":12}], [776,63,50,17,"Wed 9",{"s":12}], [588,10,40,19,"Dec",{"s":13,"b":700}],
@@ -120,5 +101,36 @@
     [617,627,88,16,"Univ. C #3",{"s":13,"b":500}], [756,627,150,16,"All day Fdn. J #4–6",{"s":13,"b":500}], [966,651,78,16,"Univ. A #2",{"s":13,"b":500}], [966,675,88,16,"Univ. B talk",{"s":13,"b":500}], [966,699,88,16,"City H #3",{"s":13,"b":500}],
     [928,723,80,17,"+2 more",{"s":13,"b":500}], [407,780,82,16,"Trainer 3 off",{"s":13,"b":500,"c":[190,40,40]}], [617,804,88,16,"Univ. B #2",{"s":13,"b":500}], [966,780,88,16,"Org I #1",{"s":13,"b":500}], [1140,780,88,16,"Univ. F #4",{"s":13,"b":500}],
     [1104,804,120,16,"Maybe Org I #1",{"s":13,"b":500}]
+  ] },
+  "studio-jul": { "file": "writing/palette/studio-jul.webp", "phone": [11, 156, 500, 480], "font": "Pretendard", "size": 14, "boxes": [
+    [21,14,70,26,"Studio",{"s":18,"b":700}], [101,17,120,20,"Showing 8 of 8",{"s":13}], [822,18,100,18,"Search chats",{"s":13}], [1240,16,46,22,"Minji",{"s":15}],
+    [57,100,130,22,"Search chatbots…",{"s":15}], [607,100,60,20,"Show:"], [733,100,34,20,"All",{"b":600,"a":"right"}], [818,100,80,20,"Visibility:"],
+    [945,100,34,20,"All",{"b":600,"a":"right"}], [1030,100,50,20,"Sort:"], [1119,100,50,20,"Newest",{"b":600,"s":13,"a":"right"}], [1250,99,52,22,"New",{"s":15,"b":600}],
+    [30,178,33,18,"Public",{"s":11}], [158,244,34,28,"A",{"s":22,"b":700,"a":"center"}], [80,305,145,27,"Academic rules",{"s":18,"b":700,"a":"right"}], [33,340,286,46,"Explains school rules, from\ncourse signup to graduation.",{"s":15,"a":"center"}],
+    [139,406,50,22,"Chat",{"s":14,"b":600}], [357,178,33,18,"Public",{"s":11}], [485,244,34,28,"A",{"s":22,"b":700,"a":"center"}], [360,305,286,27,"Abstract editor",{"s":18,"b":700,"a":"center"}],
+    [360,340,286,46,"Polishes English abstracts in a\njournal’s style, and says why.",{"s":15,"a":"center"}], [466,406,50,22,"Chat",{"s":14,"b":600}], [684,178,33,18,"Public",{"s":11}], [812,244,34,28,"C",{"s":22,"b":700,"a":"center"}],
+    [687,305,286,27,"Cover letter coach",{"s":18,"b":700,"a":"center"}], [687,340,286,46,"Paste a job post, and it edits\nyour cover letter with you.",{"s":15,"a":"center"}], [793,406,50,22,"Chat",{"s":14,"b":600}], [1012,178,33,18,"Public",{"s":11}],
+    [1140,244,34,28,"S",{"s":22,"b":700,"a":"center"}], [1015,305,286,27,"Statistics tutor",{"s":18,"b":700,"a":"center"}], [1015,340,286,46,"Explains regression and t-tests\nstep by step, with R and Python.",{"s":15,"a":"center"}], [1121,406,50,22,"Chat",{"s":14,"b":600}],
+    [30,482,33,18,"Public",{"s":11}], [158,548,34,28,"C",{"s":22,"b":700,"a":"center"}], [33,609,286,27,"Campus food guide",{"s":18,"b":700,"a":"center"}], [33,644,286,22,"Suggests places to eat near campus.",{"s":15,"a":"center"}],
+    [139,710,50,22,"Chat",{"s":14,"b":600}], [357,482,33,18,"Public",{"s":11}], [360,609,286,27,"English practice partner",{"s":18,"b":700,"a":"center"}], [360,644,286,46,"Practice conversations in English,\nwith corrections as you go.",{"s":15,"a":"center"}],
+    [466,710,50,22,"Chat",{"s":14,"b":600}], [684,482,33,18,"Public",{"s":11}], [812,548,34,28,"L",{"s":22,"b":700,"a":"center"}], [687,609,286,27,"Lab safety training",{"s":18,"b":700,"a":"center"}],
+    [687,644,286,46,"Quizzes on lab safety rules and\nwhat to do in an accident.",{"s":15,"a":"center"}], [793,710,50,22,"Chat",{"s":14,"b":600}], [1012,482,33,18,"Public",{"s":11}], [1140,548,34,28,"L",{"s":22,"b":700,"a":"center"}],
+    [1015,609,286,27,"Lecture notes",{"s":18,"b":700,"a":"center"}], [1015,644,286,46,"Upload a lecture and get the key\nideas and likely exam questions.",{"s":15,"a":"center"}], [1121,710,50,22,"Chat",{"s":14,"b":600}]
+  ] },
+  "studio-nov": { "file": "writing/palette/studio-nov.webp", "phone": [316, 185, 500, 480], "font": "Pretendard", "size": 14, "boxes": [
+    [15,12,70,28,"Studio",{"s":18,"b":700}], [1240,15,46,22,"Minji",{"s":15}], [45,105,20,20,"M",{"s":15,"a":"center"}], [85,94,100,24,"Minji Kim",{"s":17,"b":700}],
+    [85,119,110,16,"Hanbit University",{"s":12}], [35,161,100,22,"Use memory",{"s":15,"b":600}], [35,211,80,20,"Chats"], [35,238,80,20,"Memories"],
+    [35,266,100,20,"Data sources"], [55,330,120,22,"My chatbots",{"s":15,"b":600}], [55,371,80,20,"Memory",{"s":15}], [55,412,100,20,"Data sources",{"s":15}],
+    [55,453,60,20,"Skills",{"s":15}], [321,86,119,32,"My chatbots",{"s":19,"b":700}], [442,94,100,20,"Showing 8 of 8",{"s":13}], [361,140,130,22,"Search chatbots…",{"s":15}],
+    [985,140,38,20,"Filter",{"b":600}], [1053,140,36,20,"Sort:"], [1119,140,50,20,"Newest",{"b":600,"s":13,"a":"right"}], [1252,140,52,22,"New",{"s":15,"b":600}],
+    [388,209,126,27,"Academic rules",{"s":17,"b":700}], [415,241,41,18,"Private",{"s":12}], [347,216,24,24,"A",{"s":18,"b":700,"a":"center"}], [338,273,440,45,"Explains school rules, from course signup to\ngraduation, and cites them.",{"s":15}],
+    [338,336,160,18,"Last saved Nov 20, 2025",{"s":12}], [735,335,50,20,"Chat",{"b":600}], [892,209,250,27,"Abstract editor",{"s":18,"b":700}], [919,241,41,18,"Private",{"s":12}],
+    [851,216,24,24,"A",{"s":18,"b":700,"a":"center"}], [842,273,440,22,"Polishes English abstracts in a journal’s style, and says why.",{"s":15}], [842,336,160,18,"Last saved Nov 20, 2025",{"s":12}], [1239,335,50,20,"Chat",{"b":600}],
+    [388,409,250,27,"Cover letter coach",{"s":18,"b":700}], [415,441,41,18,"Private",{"s":12}], [347,416,24,24,"C",{"s":18,"b":700,"a":"center"}], [338,473,440,22,"Paste a job post, and it edits your cover letter with you.",{"s":15}],
+    [338,528,160,18,"Last saved Nov 20, 2025",{"s":12}], [735,527,50,20,"Chat",{"b":600}], [892,409,250,27,"Statistics tutor",{"s":18,"b":700}], [919,441,41,18,"Private",{"s":12}],
+    [851,416,24,24,"S",{"s":18,"b":700,"a":"center"}], [842,473,440,22,"Explains regression and t-tests step by step, with R and Python.",{"s":15}], [842,528,160,18,"Last saved Nov 20, 2025",{"s":12}], [1239,527,50,20,"Chat",{"b":600}],
+    [388,602,250,27,"Campus food guide",{"s":18,"b":700}], [415,634,41,18,"Private",{"s":12}], [347,609,24,24,"C",{"s":18,"b":700,"a":"center"}], [338,666,440,22,"Suggests places to eat near campus.",{"s":15}],
+    [338,721,160,18,"Last saved Nov 20, 2025",{"s":12}], [735,720,50,20,"Chat",{"b":600}], [892,602,250,27,"English practice partner",{"s":18,"b":700}], [919,634,41,18,"Private",{"s":12}],
+    [842,666,440,22,"Practice conversations in English, with corrections.",{"s":15}], [842,721,160,18,"Last saved Nov 20, 2025",{"s":12}], [1239,720,50,20,"Chat",{"b":600}]
   ] }
 }
