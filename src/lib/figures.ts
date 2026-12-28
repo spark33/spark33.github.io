@@ -6,7 +6,7 @@
 // data-target is what the note points at, in % of the picture: left, top, width, height. Notes are aria-hidden: they repeat
 // what the piece or the caption says. The arrow is the kit's (src/annotate).
 // A capture whose labels would be too small to read on a phone gets a phone cut, a part of the same file, named <file>-phone.webp:
-//   <img src="/writing/the-sheet/board.webp" width="2880" height="1590" data-phone="0 195 826 1104">
+//   <img src="/writing/the-sheet/board.webp" width="2880" height="1395" data-phone="0 0 826 1104">
 // data-phone is where the cut sits in the capture, in px: left, top, width, height. The viewer still opens the whole capture.
 // Above 560px the cut would be drawn past its own size, so the whole capture is back. data-target-phone (on the figure, in % of
 // the whole capture like data-target) points the note at something in the cut, far enough from the note for an arrow.

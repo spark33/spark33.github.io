@@ -45,7 +45,7 @@ const ART = {
 // them, on the same blue as the two drawings: the rebrand its before and after, the other two the screen as it is now.
 const STRIP = {
   palette: (lang) => [`<div class="screens">${[['jul', 9, 172], ['nov', 360, 199]].map(([m, x, y]) => `<div style="background:url(/writing/palette/studio-${m}${lang === 'ko' ? '' : '-en'}.webp) ${-x}px ${-y}px/1533px auto no-repeat"></div>`).join('')}</div>`],
-  'the-sheet': () => [shot('/writing/the-sheet/board.webp', 2100, 0, 142)],
+  'the-sheet': () => [shot('/writing/the-sheet/board.webp', 2100, 0, 0)],
   'redesign-skill': (lang) => [shot(`/writing/redesign-skill/calendar-after${lang === 'ko' ? '' : '-en'}.webp`, 1512, 220, 0)],
   sola: ART.sola,
   'data-model': (lang) => [ART['data-model'](lang)[0].replace(/viewBox="[^"]*"/, 'viewBox="196 128 460 287.5"')],

@@ -33,8 +33,8 @@ Notes from testing a release went to a third place, Notion. Initials in brackets
 
 So I built one tool for all of it, laid out like the sheet.
 
-<figure data-note="releases get their own row" data-target="17.6 22.1 3.2 2.3" data-target-phone="17.6 22.1 3.2 2.3">
-<img src="/writing/the-sheet/board.webp" alt="The tool’s timeline for three weeks in November. Days run across the top, and a release row under them marks QA and the day each release ships. Below, each of four people has a row of task cards that stretch across their days, each labeled with its release and ship date, like ‘R12 · 11/27 ships’" loading="lazy" width="2880" height="1590" data-small="1200" data-phone="0 195 826 1104">
+<figure data-note="releases get their own row" data-target="17.6 11.2 3.2 2.6" data-target-phone="17.6 11.2 3.2 2.6">
+<img src="/writing/the-sheet/board.webp" alt="The tool’s timeline for three weeks in November. Days run across the top, and a release row under them marks QA and the day each release ships. Below, each of four people has a row of task cards that stretch across their days, each labeled with its release and ship date, like ‘R12 · 11/27 ships’" loading="lazy" width="2880" height="1395" data-small="1200" data-phone="0 0 826 1104">
 <figcaption>The same layout in the tool. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. The tasks and everyone but me are made up, and the labels are translated from Korean.</figcaption>
 </figure>
 
