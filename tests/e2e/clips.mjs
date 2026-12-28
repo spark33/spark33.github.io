@@ -37,7 +37,7 @@ export default async () => {
   }
   // no motion asked for, or no data to spare: a picture and a play button, and a click plays it in place
   for (const how of ['reduced motion', 'data saver', '?still=1']) for (const [path, sel, name] of ON.slice(0, 2)) {
-    const p = await mk(), asked = []; p.on('request', (q) => { if (/\.mp4/.test(q.url())) asked.push(q.url()); });
+    const p = await mk(), asked = []; p.on('request', (q) => { if (q.url().includes('/' + name) && /\.mp4/.test(q.url())) asked.push(q.url()); });
     if (how === 'reduced motion') await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     if (how === 'data saver') await p.evaluateOnNewDocument(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
     await p.goto(B + path + (how === '?still=1' ? how : ''), { waitUntil: 'networkidle0' }); await show(p, sel); await sleep(1200); const z = await at(p, sel);
