@@ -3,7 +3,8 @@
 // that piece's story further down the page: what it's about, a way in, and one of its figures, big. Then a short About and the footer.
 // The words and figures of a story come from the piece itself (Story.astro). The strip's pictures are drawn by scripts/og.mjs from the
 // same sources as the share cards. The case study is one click from the first screen and in the menu (Work).
-// Hand: one pen note, the one on the planning board's screen.
+// Baze's story and the planning board's show a short film that plays once when you reach it (.clip, src/lib/figures.ts).
+// Hand: none at the moment; the board with the pen note opens its piece.
 // The hello and the lead (v.claim, v.lead) are only words here: change them in src/i18n.ts and nothing else moves.
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
@@ -24,7 +25,7 @@ await assertReady(); // going live fails while anything shown is still a placeho
 // The order here, and what each story takes from its piece: a figure (words from its markup) and a paragraph. Baze comes first,
 // because it's the product I just said I lead.
 const PICK: Record<string, [pick: string, para: number]> = {
-  palette: ['/writing/palette/studio-jul', 2], 'the-sheet': ['/writing/the-sheet/board.webp', 1], 'redesign-skill': ['/writing/redesign-skill/calendar-before', 1],
+  palette: ['/writing/palette/screens.mp4', 2], 'the-sheet': ['/writing/the-sheet/request.mp4', 1], 'redesign-skill': ['/writing/redesign-skill/calendar-before', 1],
   'data-model': ['class="model"', 1], sola: ['class="mornings"', 3],
 };
 const lost = posts.filter((p) => !PICK[p.id]);

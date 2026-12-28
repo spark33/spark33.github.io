@@ -42,6 +42,7 @@ assembled from those two files; never edit a token there by hand, change the des
    things far apart both have to be in it. The viewer opens the whole capture at the cut's size and on the cut's spot, so a tap adds
    what's around it and never makes it smaller. A capture with its own baked-in corners is framed at their radius or a little more (`corner`), so no second corner shows. A recording waits as its poster
    with one play button in ink (`.vplay`, `src/lib/figures.ts`), in the middle, or lower when the middle has words on it (`data-play`), never under the browser's control bar; the bar comes with the first play. The case study's film waits on an answer, where the button in the middle covers no words, on a phone too.
+   A clip (`data-clip`, since 2026-12-28) is the one film that starts by itself: under 20 seconds, no sound, once, when most of it is on screen. It loads nothing before that and shows a picture until then, holds its last frame, stops while it's off screen, and has one small button in the corner to stop it or see it again. With reduced motion, data saver, no script or on paper it's the picture (with a play button on screen). If its words can't be read on a phone (`data-clip="wide"`), a phone shows a readable part of the frame and a tap opens the film full screen. One film per story, and never the place where a thing is explained: the text says it too.
    From a tablet up, a picture in a page is never wider, in CSS pixels, than its file. A page that still shows what the piece says is captured at 2x and its caption gets the new month, with a 1200px copy for phones (`data-small`), as lossless WebP: lossy files shift a flat color by a step or two, and the color essay is about those colors. When the
    piece is about how a page looked then (the login page's teal, October 2026), the old capture and its date stay. An archived page is shown only as far as the archive kept it: mindlogic.ai's 2023 logo is a file from 2025
    there, so the picture is cut to the headline and the caption says so.
@@ -160,7 +161,7 @@ The hello, a strip of five pictures, five stories, a short About. It replaced on
 
 - **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture jumps to its story. Two pictures are real screens and three are drawn, all by `scripts/og.mjs` into `public/strip/`; run it when a title or a piece's picture changes. The case study and baze.co are linked right under it.
 - **A story** (`Story.astro`) has no words of its own: the piece's title and dek, one of its paragraphs, the link, and one of its figures, cut out of the built piece. To change a story, change the piece. Which paragraph and figure is `PICK` in `src/views/Home.astro`; the build stops when one is gone, or when a listed piece has no story.
-- **One hand note on the page**, the planning board's own. Marks in the text stay in the piece.
+- **Two short films**, on the Baze and planning board stories (`.clip`, `src/lib/figures.ts`). Each plays once, silent, when you reach it. No hand notes: a film has nothing still to point at, and the planning board with its note opens the piece.
 - **The order is the home's own**, Baze first. The writing index keeps its order.
 
 ## The library (2026-12-27)
