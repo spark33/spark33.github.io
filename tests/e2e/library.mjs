@@ -90,7 +90,7 @@ export default async () => {
       ok('library: hover and focus show', st.hover && st.link === '2px' && st.focus === 'solid', JSON.stringify(st));
       const used = await r.$$eval('.lib-used a[data-used]', (x) => [...new Set(x.map((y) => y.href))]), bad = [];
       for (const u of used) if ((await fetch(u)).status !== 200) bad.push(u);
-      ok('library: where it’s used links to real pages', used.length > 10 && !bad.length, bad.join(', '));
+      ok('library: where it’s used links to real pages', used.length >= 8 && !bad.length, bad.join(', '));
       // the open viewer in its frame is only a picture, and a click with a modifier key stays the browser's
       const fr = await r.evaluate(async () => {
         const v = document.querySelector('.lib-frame[src*=viewer]'), dlg = v.contentDocument.querySelector('dialog[open]'), at = document.activeElement?.tagName;

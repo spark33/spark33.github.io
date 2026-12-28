@@ -56,7 +56,6 @@ export default async () => {
     const ko = (s) => /[가-힣]/.test(s);
     ok(`ko meta ${path}: description, og, twitter, image alt and JSON-LD are Korean; Korean card`, [k.d, k.og, k.tw, k.alt, k.twAlt, k.ld].every(ko) && /\/og-ko\.png$|\/og\/ko\/baze\.jpg$/.test(k.img), JSON.stringify(k));
   }
-  await p.close();
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
     const s = await mk({ w, h, mobile });
     await s.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
@@ -72,4 +71,5 @@ export default async () => {
       said: [...document.querySelectorAll('.meta, .me, .sec-head, .page-head, .prose > p:last-child, script[type="application/ld+json"]')].map((e) => e.textContent).join(' ').match(/\bdraft\w*|to write:|placeholder|초고|초안|작성 예정/gi) }));
     ok(`${path}: nothing on it says it's a draft`, !m.boxes && !m.said, JSON.stringify(m));
   }
+  await p.close();
 };
