@@ -233,12 +233,11 @@ header.wrap{ position:relative; z-index:2; }
 .beside .measure{ max-width:34em; text-wrap:pretty; }
 .essay-block .beside > .route{ margin-top:0; }
 .route svg{ width:100%; height:auto; }
-.route text{ paint-order:stroke; stroke:var(--ground); stroke-width:6px; }
-.route .city{ font-size:14px; font-weight:var(--sans-w-strong); fill:var(--ink); }
+.route .city{ paint-order:stroke; stroke:var(--ground); stroke-width:6px; font-size:14px; font-weight:var(--sans-w-strong); fill:var(--ink); }
 .route .hand{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); font-size:17px; fill:var(--note); }
 @media (max-width:74.99em){ .beside{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s6); } .route{ max-width:400px; } }
 @media (max-width:22.49em){ .route .city{ font-size:16px; } }   /* the drawing shrinks with the phone, its names don't go under 13 */
-@media print{ .route{ max-width:250px; } }
+@media print{ .beside{ display:block; } .essay-block .beside > .route{ max-width:270px; margin-top:var(--s4); } }
 /* its line, move by move, the first time it's on the screen */
 @media screen{
   .route.waits .hops path{ stroke-dasharray:1; stroke-dashoffset:1; visibility:hidden; }

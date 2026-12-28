@@ -17,7 +17,7 @@ const seen = (el: Element, part: number, go: () => void) => {
 };
 
 everyPage(() => {
-  const plant = document.querySelector<HTMLElement>('.dandelion'); if (!plant || document.documentElement.classList.contains('still')) return;
+  if (document.documentElement.classList.contains('still')) return;
   let left = false; onLeave(() => { left = true; });
   const wait = (ms: number, go: () => void) => { const t = setTimeout(() => { if (!left) go(); }, ms); onLeave(() => clearTimeout(t)); };
 
@@ -26,10 +26,10 @@ everyPage(() => {
     seen(el, 1, () => wait(600 + n * 500, () => onLeave(flip(24, (f) => { svg.innerHTML = ink(d.at(f > 23 ? 0 : f), 5 + f % 4); }))));
   });
 
-  const map = document.querySelector<HTMLElement>('.route')!;
-  map.classList.add('waits'); seen(map, .6, () => map.classList.add('goes'));
+  document.querySelectorAll('.route').forEach((map) => { map.classList.add('waits'); seen(map, .6, () => map.classList.add('goes')); });
 
-  const live = plant.querySelector<SVGGElement>('.live')!, link = document.querySelector<HTMLElement>('#song')!, words = link.closest('p')!;
+  const plant = document.querySelector<HTMLElement>('.dandelion'); if (!plant) return;
+  const live = plant.querySelector<SVGGElement>('.live')!, link = plant.parentElement!.querySelector<HTMLElement>('a')!, words = link.closest('p')!;
   let stop: (() => void) | null = null, first = true;
   const play = () => {
     if (stop) return;

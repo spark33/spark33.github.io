@@ -31,7 +31,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
     ]],
     ['Page heads', [
       { id: 'hello', name: 'Hello', use: 'The home page only. The one line at display size.', used: 'h1.t-display', samples: [{ sel: '.page-head > h1', from: '/', take: 2 }], phone: 330 },
-      { id: 'head', name: 'Page head', use: 'Title on column 1, lead on column 4.', used: '.page-head:not(.essay-head) > h1:not(.t-display)', samples: [{ sel: '.page-head', from: '/about/' }], phone: 240 },
+      { id: 'head', name: 'Page head', use: 'Title on column 1, lead on column 4. On About the lead has small drawings in it, and my song’s dandelion.', used: '.page-head:not(.essay-head) > h1:not(.t-display)', samples: [{ sel: '.page-head', from: '/about/' }], phone: 560 },
       { id: 'piece-head', name: 'Head of a piece', use: 'Title, dek, the facts line, and the glance card on column 9.', src: ['Title', 'PostMeta'], used: '.post .essay-head', samples: [{ sel: '.essay-head', from: '/writing/the-sheet/' }], phone: 960 },
       { id: 'case-head', name: 'Head of the case study', use: 'The old name struck out, the film, and the facts.', used: '.case .essay-head', samples: [{ sel: '.essay-head', from: '/work/baze/' }], phone: 1080 },
       { id: 'glance', name: 'Glance card', use: 'The facts behind a piece: one number, then who, how long and where to look. Never a summary.', samples: [{ sel: '.glance', from: '/writing/sola/' }], phone: 560 },
@@ -49,7 +49,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'rows', name: 'Writing rows', use: 'Any list of pieces. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
         { sel: '.rows > li', from: '/writing/', take: 2 }, { sel: '.keep .rows > li', wide: true, states: press('.row') },
       ] },
-      { id: 'places', name: 'Places', use: 'Where I’ve worked: short on the home page, with the story on About.', samples: [{ sel: '.cv', from: '/' }, { sel: '.cv', from: '/about/' }], phone: 520 },
+      { id: 'places', name: 'Places', use: 'Where I’ve worked, the same on the home page and on About.', samples: [{ sel: '.cv', from: '/' }], phone: 520 },
       { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then the other pieces.', samples: [{ sel: '.prose > p:last-child', from: '/writing/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
     ]],
     ['Pictures', [
@@ -80,6 +80,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'records', name: 'Records', use: 'What a tool says, field by field. A gray bar is private.', samples: [{ sel: '.hits' }], phone: 1200 },
       { id: 'grades', name: 'Grades', use: 'A line per case: a full dot passed, a half dot partly.', samples: [{ sel: '.replays' }], phone: 900 },
       { id: 'model', name: 'Data model', use: 'Things in ink boxes, what happens between them in the pen.', samples: [{ sel: '.model', from: '/writing/data-model/' }], phone: 780 },
+      { id: 'way-here', name: 'Sketch map', use: 'Places from my life, and one line in the pen for each move. A drawing like this shows a thing the words beside it name.', samples: [{ sel: '.beside', from: '/about/' }], phone: 720 },
       { id: 'missing-screen', name: 'A screen that doesn’t exist', use: 'A sketch. The caption says the numbers are made up.', samples: [{ sel: '.song' }], phone: 740 },
       { id: 'paints', name: 'Swatches', use: 'Colors a piece is about, big enough to judge.', samples: [{ sel: '.paints' }], phone: 520 },
       { id: 'skins', name: 'One screen, many colors', use: 'The same drawn screen in each set of colors, so only the color changes.', samples: [{ sel: '.skins' }], phone: 1280 },
