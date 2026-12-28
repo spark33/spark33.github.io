@@ -58,6 +58,7 @@ export default async () => {
     await q.close();
   }
   // the three small drawings: each moves, for about three seconds, and ends as the page was built. Leaving in the middle stops them too
+  // the ball turns all the way, so nearly every frame is new; the controller repeats four (its two buttons go down in turn), the puzzle piece twelve
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
     const d = await mk({ w, h, mobile });
     await d.evaluateOnNewDocument(() => { window.small = []; document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.doodle svg').forEach((e, i) => {
@@ -65,7 +66,7 @@ export default async () => {
     await d.goto(B + '/about/', { waitUntil: 'networkidle0' }); await d.evaluate(() => document.querySelector('.doodle').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(6000);
     const read = () => d.evaluate(() => window.small.map((o, i) => ({ n: o.n, looks: o.looks.size, ms: Math.round(o.to - o.from), end: document.querySelectorAll('.doodle svg')[i].innerHTML === o.built })));
     const one = await read(); await sleep(1500); const two = await read();
-    ok(`about ${w}: each of the three small drawings moves for about three seconds, then sits still as it was built`, one.length === 3 && one.every((o, i) => o.looks > 8 && o.ms > 2000 && o.ms < 4500 && o.end && two[i].n === o.n), JSON.stringify([one, two.map((o) => o.n)]));
+    ok(`about ${w}: each of the three small drawings moves for about three seconds, then sits still as it was built`, one.length === 3 && one.every((o, i) => o.looks >= [20, 4, 10][i] && o.ms > 2000 && o.ms < 4500 && o.end && two[i].n === o.n), JSON.stringify([one, two.map((o) => o.n)]));
     await d.goto(B + '/about/', { waitUntil: 'networkidle0' }); await d.evaluate(() => document.querySelector('.doodle').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(500);
     const kept = await leave(d); ok(`about ${w}: leaving while the small drawings move stops them`, kept.same && kept.was > 0 && !kept.after, JSON.stringify(kept)); await d.close();
   }
