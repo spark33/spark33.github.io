@@ -75,7 +75,7 @@ export const playLink = (src: string, name: string, down?: string) =>
 const clip = (all: string, src: string, play: string) => {
   const base = src.replace(/\.mp4$/, ''), W = attr(all, 'width'), H = attr(all, 'height'), [, , w, h] = nums(attr(all, 'data-phone') || `0 0 ${W} ${H}`), small = / data-small/.test(all);
   return `<div class="figbox clip" data-clip="${attr(all, 'data-clip') || ''}"><picture><source media="(max-width:35em)" srcset="${base}-phone.webp" width="${w}" height="${h}"><img src="${base}.webp" alt="${attr(all, 'aria-label')}" width="${W}" height="${H}" loading="lazy"></picture>`
-    + `<video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" src="${src}"${small ? ` data-small="${base}-small.mp4"` : ''}></video>${playLink(src, play.replace(/: $/, ''))}</div>`;
+    + `<video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" src="${src}"${small ? ` data-small="${base}-small.mp4"` : ''}></video>${playLink(src, play.replace(/: $/, ''), attr(all, 'data-play'))}</div>`;
 };
 export const playable = (html: string, play: string) => html.replace(/<video\b((?:"[^"]*"|[^">])*)>([\s\S]*?)<\/video>/g, (all, attrs, inner) => {
   if (/ data-clip/.test(attrs)) return clip(all, attr(all, 'src')!, play);
