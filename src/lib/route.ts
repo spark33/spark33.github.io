@@ -3,7 +3,7 @@
 type Stop = { at: [x: number, y: number]; name: [x: number, y: number, anchor: 'start' | 'end'] };
 export const STOPS: Record<'singapore' | 'pittsburgh' | 'chicago' | 'newyork' | 'seoul', Stop> = {
   singapore: { at: [23, 141.5], name: [29, 131, 'start'] },
-  pittsburgh: { at: [316.7, 50.4], name: [342, 82, 'end'] },
+  pittsburgh: { at: [316.7, 50.4], name: [343, 86, 'end'] },
   chicago: { at: [304, 46.9], name: [295, 50, 'end'] },
   newyork: { at: [326.7, 49.7], name: [342, 22, 'end'] },
   seoul: { at: [61.7, 57.2], name: [52.7, 54.2, 'end'] },
