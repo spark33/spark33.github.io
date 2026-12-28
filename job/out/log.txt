@@ -1,0 +1,1 @@
+Missing packages. Run: sudo apt-get install fonts-liberation fonts-noto-cjk poppler-utils

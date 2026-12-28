@@ -1,0 +1,59 @@
+
+> spark33-site@0.1.0 test
+> npm run check && node tests/tokens.mjs
+
+
+> spark33-site@0.1.0 check
+> astro check
+
+[2m09:27:04[22m [34m[content][39m Syncing content
+[2m09:27:04[22m [34m[content][39m Synced content
+[2m09:27:04[22m [34m[types][39m Generated [2m1.02s[22m
+[2m09:27:04[22m [34m[check][39m Getting diagnostics for Astro files in /home/runner/work/spark33.github.io/spark33.github.io/job/site...
+[96mscripts/translate-shots.mjs[0m:[93m61[0m:[93m208[0m - [93mwarning[0m[90m ts(2568): [0mProperty 'small' may not exist on type '{ all: string; fails: any[]; }'. Did you mean 'all'?
+
+[7m61[0m   lock[name] = { words: sha(JSON.stringify(shot)), all: sha(Buffer.from(res.all, 'base64')), ...(res.phone && { phone: sha(Buffer.from(res.phone, 'base64')) }), ...(res.small && { small: sha(Buffer.from(res.small, 'base64')) }) };
+[7m  [0m [93m                                                                                                                                                                                                               ~~~~~[0m
+[96mscripts/translate-shots.mjs[0m:[93m61[0m:[93m170[0m - [93mwarning[0m[90m ts(2568): [0mProperty 'small' may not exist on type '{ all: string; fails: any[]; }'. Did you mean 'all'?
+
+[7m61[0m   lock[name] = { words: sha(JSON.stringify(shot)), all: sha(Buffer.from(res.all, 'base64')), ...(res.phone && { phone: sha(Buffer.from(res.phone, 'base64')) }), ...(res.small && { small: sha(Buffer.from(res.small, 'base64')) }) };
+[7m  [0m [93m                                                                                                                                                                         ~~~~~[0m
+[96mscripts/translate-shots.mjs[0m:[93m60[0m:[93m81[0m - [93mwarning[0m[90m ts(2568): [0mProperty 'small' may not exist on type '{ all: string; fails: any[]; }'. Did you mean 'all'?
+
+[7m60[0m   if (res.small) fs.writeFileSync(`${stem}-${shot.small}.webp`, Buffer.from(res.small, 'base64'));
+[7m  [0m [93m                                                                                ~~~~~[0m
+[96mscripts/translate-shots.mjs[0m:[93m60[0m:[93m11[0m - [93mwarning[0m[90m ts(2568): [0mProperty 'small' may not exist on type '{ all: string; fails: any[]; }'. Did you mean 'all'?
+
+[7m60[0m   if (res.small) fs.writeFileSync(`${stem}-${shot.small}.webp`, Buffer.from(res.small, 'base64'));
+[7m  [0m [93m          ~~~~~[0m
+[96mscripts/translate-shots.mjs[0m:[93m55[0m:[93m261[0m - [93mwarning[0m[90m ts(2568): [0mProperty 'small' may not exist on type '{ all: string; fails: any[]; }'. Did you mean 'all'?
+
+[7m55[0m     if (shot.small) { const v = document.createElement('canvas'), k = shot.small / c.width; v.width = shot.small; v.height = Math.round(c.height * k); const g = v.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, v.width, v.height); out.small = v.toDataURL('image/webp', .88).split(',')[1]; }
+[7m  [0m [93m                                                                                                                                                                                                                                                                    ~~~~~[0m
+
+[96msrc/annotate/annotate.ts[0m:[93m10[0m:[93m30[0m - [93mwarning[0m[90m ts(6133): [0m'Room' is declared but its value is never read.
+
+[7m10[0m import { PENS, type Pt, type Room, type Stroke } from './pens';
+[7m  [0m [93m                             ~~~~[0m
+
+[96msrc/scripts/strip-play.ts[0m:[93m93[0m:[93m9[0m - [93mwarning[0m[90m ts(6133): [0m'lang' is declared but its value is never read.
+
+[7m93[0m   const lang = document.documentElement.lang === 'ko' ? 'ko' : 'en', held = new Set<string>(['load']), end = new AbortController(), how = { signal: end.signal };
+[7m  [0m [93m        ~~~~[0m
+
+[96mtests/e2e/home.mjs[0m:[93m1[0m:[93m13[0m - [93mwarning[0m[90m ts(6133): [0m'OUT' is declared but its value is never read.
+
+[7m1[0m import { B, OUT, LISTED, sleep, ok, mk, colLeft } from '../helpers.mjs';
+[7m [0m [93m            ~~~[0m
+
+[96mtests/e2e/play.mjs[0m:[93m1[0m:[93m24[0m - [93mwarning[0m[90m ts(6133): [0m'setPhase' is declared but its value is never read.
+
+[7m1[0m import { B, sleep, ok, setPhase, mk } from '../helpers.mjs';
+[7m [0m [93m                       ~~~~~~~~[0m
+
+Result (158 files): 
+- 0 errors
+- 0 warnings
+- 9 hints
+
+PASS tokens: type, leading, spacing and radii all come from the scale
