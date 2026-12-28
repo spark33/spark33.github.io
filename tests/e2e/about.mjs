@@ -6,7 +6,7 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 const leave = async (p) => {
   await p.evaluate(() => { window.kept = { was: 0, after: 0 }; const seen = new MutationObserver((l) => { window.kept[document.querySelector('.me') ? 'was' : 'after'] += l.length; });
     for (const e of document.querySelectorAll('.dandelion .live, .doodle svg')) seen.observe(e, { childList: true }); });
-  await sleep(700); await p.evaluate(() => document.querySelector('.snav .links a').click()); await p.waitForFunction(() => /baze/.test(location.pathname) && !document.querySelector('.me')); await sleep(300);
+  await sleep(700); await p.evaluate(() => document.querySelector('.snav .links a').click()); await p.waitForFunction(() => /\/work\//.test(location.pathname) && !document.querySelector('.me')); await sleep(300);
   return p.evaluate(async () => { const k = window.kept; if (!k) return { same: false }; k.after = 0; await new Promise((r) => setTimeout(r, 1200)); return { same: true, ...k }; });
 };
 
