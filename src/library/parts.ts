@@ -8,7 +8,7 @@ export interface State { name: string; on: string; cls?: string; text?: string; 
 /** sel: where it is on a page; from: which page (else the first that has it); take: this many elements from there; label: what tells it from the
  *  part's other samples; small: sits in a row with the others; whole: a piece's own end, moon included; wide: not in the phone frame;
  *  drop: a class its parents lose, so a script doesn't take one button for the whole demo. live: a component with a script, rendered itself. */
-export interface Sample { sel: string; from?: string; take?: number; label?: string; small?: boolean; whole?: boolean; wide?: boolean; drop?: string; live?: 'mock' | 'doors'; states?: State[] }
+export interface Sample { sel: string; from?: string; take?: number; label?: string; small?: boolean; whole?: boolean; wide?: boolean; drop?: string; live?: 'mock'; states?: State[] }
 /** src: the components it's made of. used: what to look for on the pages, when the samples' own selectors say too much. phone: the height of its phone frame until the frame has measured itself; 0: no frame. */
 export interface Part { id: string; name: string; use: string; src?: string[]; used?: string; samples: Sample[]; phone: number; phoneState?: State; onlyEn?: true }
 
@@ -31,7 +31,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
     ]],
     ['Page heads', [
       { id: 'hello', name: 'Hello', use: 'The home page only. The one line at display size.', used: 'h1.t-display', samples: [{ sel: '.page-head > h1', from: '/', take: 2 }], phone: 330 },
-      { id: 'head', name: 'Page head', use: 'Title on column 1, lead on column 4.', used: '.page-head:not(.essay-head) > h1:not(.t-display)', samples: [{ sel: '.page-head', from: '/writing/' }], phone: 240 },
+      { id: 'head', name: 'Page head', use: 'Title on column 1, lead on column 4.', used: '.page-head:not(.essay-head) > h1:not(.t-display)', samples: [{ sel: '.page-head', from: '/about/' }], phone: 240 },
       { id: 'piece-head', name: 'Head of a piece', use: 'Title, dek, the facts line, and the glance card on column 9.', src: ['Title', 'PostMeta'], used: '.post .essay-head', samples: [{ sel: '.essay-head', from: '/writing/the-sheet/' }], phone: 960 },
       { id: 'case-head', name: 'Head of the case study', use: 'The old name struck out, the film, and the facts.', used: '.case .essay-head', samples: [{ sel: '.essay-head', from: '/work/baze/' }], phone: 1080 },
       { id: 'glance', name: 'Glance card', use: 'The facts behind a piece: one number, then who, how long and where to look. Never a summary.', samples: [{ sel: '.glance', from: '/writing/sola/' }], phone: 560 },
@@ -51,7 +51,6 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       ] },
       { id: 'places', name: 'Places', use: 'Where I’ve worked: short on the home page, with the story on About.', samples: [{ sel: '.cv', from: '/' }, { sel: '.cv', from: '/about/' }], phone: 520 },
       { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then the other pieces.', samples: [{ sel: '.prose > p:last-child', from: '/writing/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
-      { id: 'to-write', name: 'To write', use: 'Words or a picture still to come. The site can’t go live with one left.', phone: 380, samples: [{ sel: '.towrite', label: 'On a page' }, { sel: 'p.todo', from: '/writing/redesign-skill/', label: 'In a piece' }, { sel: 'p.slot', label: 'A picture' }] },
     ]],
     ['Pictures', [
       { id: 'picture', name: 'Picture', use: 'A real screen, big. A click opens it at full size; a phone gets a cut it can read.', src: ['Zoom'], samples: [{ sel: '.fig.expand', from: '/work/baze/' }], phone: 700 },
@@ -88,7 +87,6 @@ export const parts = (lang: Lang): [string, Part[]][] => {
     ['Demos', [
       { id: 'mock', name: 'Baze demo', use: 'Plays once when you reach it, and stops when you touch it.', src: ['BazeMock'], samples: [{ sel: '.mock', live: 'mock' }], phone: 380 },
       { id: 'tint', name: 'Color choice', use: 'Pick one and every blue on this page follows.', samples: [{ sel: '.tint' }], phone: 640 },
-      { id: 'doors', name: 'Two doors', use: 'One feature behind an icon, and behind words. In a draft.', src: ['SparkleDoors'], samples: [{ sel: '.doors', live: 'doors' }], phone: 520 },
     ]],
     ['Pages of their own', [
       { id: 'not-found', name: '404', use: 'Any address that isn’t there, in either language.', samples: [{ sel: '.nf' }], phone: 520 },
@@ -99,6 +97,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
 export const TRIED: { name: string; src: string; use: string; h: number }[] = [
   { name: 'Filmstrip', src: 'FilmStrip', use: 'Tried on the home page: one screen at a time.', h: 720 },
   { name: 'Wall of screens', src: 'WorkReel', use: 'Tried on the home page: many screens, drifting.', h: 720 },
+  { name: 'Two doors', src: 'SparkleDoors', use: 'One feature behind an icon, and behind words.', h: 420 },
   { name: 'First glance card', src: 'Glance', use: 'The first design’s card. Pieces draw their own now.', h: 420 },
 ];
 /** Components with nothing to look at. */

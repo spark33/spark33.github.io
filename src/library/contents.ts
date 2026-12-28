@@ -1,5 +1,6 @@
 // What's in the library, in the page's order. The list at the top, the bar that stays on screen and the full list it opens all come from here.
 import { GROUPS } from '../annotate/variants';
+import { UNDER_CONSTRUCTION } from '../data/site';
 import { parts, TRIED } from './parts';
 import type { Lang } from '../i18n';
 
@@ -8,7 +9,7 @@ export interface Entry { id: string; name: string }
 export interface Group extends Entry { parts: Entry[] }
 
 export const BASICS: Entry[] = [['colors', 'Colors'], ['type', 'Type'], ['spacing', 'Spacing'], ['grid', 'Grid'], ['corners', 'Corners'], ['motion', 'Motion']].map(([id, name]) => ({ id, name }));
-export const OWN: Entry[] = [{ id: 'holding', name: 'Holding page' }, { id: 'resume', name: 'Resume' }];
+export const OWN: Entry[] = [...(UNDER_CONSTRUCTION ? [{ id: 'holding', name: 'Holding page' }] : []), { id: 'resume', name: 'Resume' }];
 export const triedId = (src: string) => `tried-${src.toLowerCase()}`;
 export const groupId = (name: string) => `g-${name.toLowerCase().replace(/\W+/g, '-')}`;
 export const GONE = 'Not on the site now';

@@ -1,10 +1,13 @@
 import fs from 'node:fs';
-import { B, EN, KO, OUT, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
+import { B, EN, KO, LISTED, OUT, ROOT, sleep, browser, ok, mk, audit, penLines } from '../helpers.mjs';
 
 // The library (/library/): it shows every part of the site, it's drawn from the pages themselves, and nothing leads to it but one link in the footer
 const AT = ['/library/', '/ko/library/'];
 // names on the pages with nothing of their own to look at
 const PLAIN = { 'en-only': 'which language a line is for' };
+
+// a piece with no body yet isn't on the site, so its parts aren't in the library
+const done = (path) => !/\/writing\/./.test(path) || LISTED.includes(path.split('/').at(-2));
 
 export default async () => {
   // out of the way: gated, noindex, and in no menu, sitemap, feed or llms.txt
@@ -26,7 +29,7 @@ export default async () => {
   const src = await p.$$eval('[data-src]', (e) => e.flatMap((x) => x.dataset.src.split(' ')));
   ok('library: shows every component in src/components', files.every((f) => src.includes(f)) && !(await p.$('[data-missing]')), files.filter((f) => !src.includes(f)).join(', '));
   ok('library: names no component that is gone', src.every((f) => files.includes(f)), src.filter((f) => !files.includes(f)).join(', '));
-  for (const [lib, pages] of [['/library/', [...EN, '/404.html']], ['/ko/library/', KO]]) {
+  for (const [lib, pages] of [['/library/', [...EN.filter(done), '/404.html']], ['/ko/library/', KO.filter(done)]]) {
     const has = new Set((await names(lib)).classes), left = {}, linked = [];
     for (const path of pages) { const n = await names(path); if (n.links !== `footer ${lib}`) linked.push(`${path} ${n.links || 'none'}`); for (const c of n.classes) if (!has.has(c) && !(c in PLAIN)) (left[c] ??= []).push(path); }
     ok(`library: ${lib} shows every class name its pages use`, !Object.keys(left).length, Object.entries(left).map(([c, at]) => `.${c} (${at.slice(0, 2).join(' ')})`).join(', '));

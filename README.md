@@ -60,13 +60,14 @@ On the built site, `UNDER_CONSTRUCTION` in `src/data/site.ts` sends every visito
 anyone with the link. Open a page once with `?preview=<key>` and the browser remembers it; `?preview=off` forgets. Only the key's SHA-256 is in the repo.
 It's a curtain, not a lock: the built HTML is public.
 
-To publish, set `UNDER_CONSTRUCTION = false`. The build fails if a placeholder or an empty figure is still on the site (`src/lib/launch.ts`).
+To publish, set `UNDER_CONSTRUCTION = false`. The build fails if a placeholder or an empty figure is still on the site, or a listed piece has no `published` date (`src/lib/launch.ts`).
+A live build leaves out the workbench (`/lab/`, `/v6-preview/`: `src/lib/workbench.mjs`) and the pieces with no body yet.
 
 ## Search and AI answers
 
 - `src/lib/seo.ts` decides what's indexable and writes the JSON-LD. The facts about Sean are in `PERSON` in `src/data/site.ts`.
 - `src/lib/llms.ts` writes `/llms.txt`, `/llms-full.txt` and `/writing/<slug>.md`, the site as plain text.
-- A piece is a draft until its frontmatter has `published: YYYY-MM-DD`: listed on the site, but noindex and left out of the sitemap, the feed and `llms.txt`.
+- A piece isn't published until its frontmatter has `published: YYYY-MM-DD`: it's listed on the site, but noindex and left out of the sitemap, the feed and `llms.txt`.
 - The case study's picture of Baze's model picker is recaptured from baze.co by `node scripts/picker.mjs`. Run it when the models in it look old, update the month in the
   caption, then remake the share cards.
 - Share cards come from one template, `scripts/og-card.html`, filled in by `node scripts/og.mjs`. Rerun it when a title, a dek or a figure a card

@@ -38,11 +38,7 @@ sola는 <span data-pen="highlight-1">가르쳐 가며 같이 일하는 팀원</s
 
 이런 규칙이 이제 서른 개쯤 파일 하나에 모여 있다.
 
-[Screenshot: The rules file. A few rules in view, each with its reason and the note it came from.]
-
 11월 16일, sola는 내 메일 내용을 세 번이나 잘못 말했다. 그래서 이렇게 답했다. “왜 자꾸 틀려??”
-
-[Screenshot: The Slack exchange from November 16: the three wrong claims about your mail, and your reply, "You keep getting things wrong. Why??"]
 
 sola는 메일을 보냈다고 말하기 전에 먼저 확인한다는 규칙을 적었다. 그런데 메일 검색 결과에 보낸 메일인지, 초안인지, 받은 메일인지가 안 나왔다. 그래서 코드도 고쳤다.
 
@@ -73,7 +69,7 @@ sola는 메일을 보냈다고 말하기 전에 먼저 확인한다는 규칙을
 
 할 일 목록에는 예약해야 할 것들이 있는데 자꾸 뒤로 미룬다. sola는 직접 예약하거나 결제할 수 없다. 그래서 예약은 다른 에이전트에게 맡겨 달라고 해 뒀다. sola가 요청서를 써 주면 브라우저 에이전트가 양식을 채우고 결제 버튼 앞에서 멈추게 할 계획이다.
 
-*sola가 자기 기록과 내가 준 피드백을 바탕으로 초안을 썼다.*
+*sola가 자기 기록과 내가 준 피드백을 바탕으로 썼다.*
 
 [^1]: 2026년 7월 4일에 시작했다.
 [^2]: 모델 비용은 아침 메시지가 40센트쯤이다. 일주일에 몇 번 저녁에 오는 짧은 알림은 29센트다.

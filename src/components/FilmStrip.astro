@@ -4,7 +4,7 @@
 // the edge of the screen. The current screen plays its own clip at normal speed (its still is the poster, so it shows at
 // once and is all that reduced motion gets); when the clip ends the strip slides one step, and loops. Pointing at the
 // strip or tabbing into it holds it; pause/play, previous and next sit under it, and phones swipe. Each screen opens the
-// case study it belongs to. The line under it says what the screen is, then Sean's part in it (placeholders until he
+// case study it belongs to. The line under it says what the screen is, then Sean's part in it (left out until he
 // writes them; nothing here is made up). The screens, their clips, words and links: src/data/film.ts.
 import { isPh } from '../data/site';
 import { FILM, type FilmItem } from '../data/film';
@@ -34,7 +34,7 @@ const TRACK = [...items, items[0], items[1]];
   </div>
   <div class="fbar">
     <p class="fcap" aria-live="off">
-      {items.map((it, i) => <span hidden={i !== 0}>{it.caption[lang]} <span class={isPh(it.part[lang]) ? 'ph' : undefined}>{it.part[lang]}</span></span>)}
+      {items.map((it, i) => <span hidden={i !== 0}>{it.caption[lang]}{!isPh(it.part[lang]) && <> <span>{it.part[lang]}</span></>}</span>)}
     </p>
     <div class="fctl">
       <span class="fnum num" aria-hidden="true">1 / {N}</span>

@@ -16,12 +16,13 @@ export async function contentLeft(): Promise<string[]> {
       const meta = en.find((x) => x.id === p.id);
       if (!meta || !listed(meta)) continue;
       const n = (p.body ?? '').split(GAP).length - 1 + (p.data.tldr && isPh(p.data.tldr) ? 1 : 0);
+      if (c === 'writing' && !p.data.published) left.push(`${c}/${p.id}: no \`published\` date`); // without one it stays out of search
       if (n) left.push(`${c}/${p.id}: ${n} gap${n > 1 ? 's' : ''}`);
     }
   }
   for (const lang of ['en', 'ko'] as const) {
     const { BAZE } = forLang(lang);
-    for (const k of ['tldr', 'bet', 'call', 'result'] as const) if (isPh(BAZE[k])) left.push(`Baze case study (${lang}): ${k}`);
+    for (const k of ['tldr', 'bet', 'result'] as const) /* the call has no block on the page until it's written */ if (isPh(BAZE[k])) left.push(`Baze case study (${lang}): ${k}`);
     if (isPh(UI[lang].aboutPh)) left.push(`About (${lang}): how I work`);
     if (isPh(UI[lang].journey[0])) left.push(`About (${lang}): the cities, why Seoul, what's next`);
   }

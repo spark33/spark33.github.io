@@ -5,6 +5,7 @@ import '../styles/lab-hero.css';
 import Bare from './Bare.astro';
 import FilmStrip from '../components/FilmStrip.astro';
 import WorkReel from '../components/WorkReel.astro';
+import SparkleDoors from '../components/SparkleDoors.astro';
 import Glance from '../components/Glance.astro';
 import { TRIED } from './parts';
 import { getPosts } from '../lib/posts';
@@ -17,6 +18,7 @@ const d = (await getPosts(lang)).find((p) => p.id === 'the-sheet')!.data;
   <div class="wrap lib-tried" data-stage>
     {src === 'FilmStrip' && <FilmStrip lang={lang} />}
     {src === 'WorkReel' && <WorkReel lang={lang} />}
+    {src === 'SparkleDoors' && <SparkleDoors lang={lang} />}
     {src === 'Glance' && <Glance lang={lang} glance={d.glance} links={d.links} figure={d.figure} />}
   </div>
 </Bare>

@@ -199,7 +199,7 @@ First, narrow the scope before anything gets built. On the training tool I asked
 
 Then, record how people use the old page before drawing a new one. This piece can show what changed and why, but not by how much.
 
-*Drafted with my agent from an interview and our work logs.*
+*Written with my agent from an interview and our work logs.*
 
 [^1]: Jakob Nielsen wrote this down in 2000. It's known as Jakob's Law.
 [^2]: A skill is a markdown file with a name, a trigger and a procedure, which loads into any session that matches.
