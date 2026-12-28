@@ -159,9 +159,10 @@ clearly belongs to its own title (2026-12-26). It's measured there too. The home
 
 The hello, a strip of five pictures, five stories, a short About. It replaced one big picture of the model picker, a section on Baze and the list of rows; the picker is on the case study.
 
-- **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture jumps to its story. Two pictures are real screens and three are drawn, all by `scripts/og.mjs` into `public/strip/`; run it when a title or a piece's picture changes. The case study and baze.co are linked right under it.
+- **The strip** (`.strip`) is the one thing that leaves the margins: it starts on column 1 and runs off the right edge of the window, with part of the next picture showing. A picture jumps to its story. Three pictures are real screens and two are drawn, all put together by `scripts/og.mjs` into `public/strip/`; run it when a title or a piece's picture changes. The case study and baze.co are linked right under it.
 - **A story** (`Story.astro`) has no words of its own: the piece's title and dek, one of its paragraphs, the link, and one of its figures, cut out of the built piece. To change a story, change the piece. Which paragraph and figure is `PICK` in `src/views/Home.astro`; the build stops when one is gone, or when a listed piece has no story.
-- **Two short films**, on the Baze and planning board stories (`.clip`, `src/lib/figures.ts`). Each plays once, silent, when you reach it. No pen note in the margin: a film has nothing still to point at, and the planning board with its note opens the piece.
+- **One short film**, on the Baze story (`.clip`, `src/lib/figures.ts`): it plays once, silent, when you reach it, because it shows the change from the old look to the new one. The planning board keeps its picture here, and its film is in the piece (Sean, 2026-12-28): the board only shows up 11 seconds in.
+- **One hand note on the page**, the planning board's own. Marks in the text stay in the piece.
 - **The order is the home's own**, Baze first. The writing index keeps its order.
 
 ## The library (2026-12-27)
