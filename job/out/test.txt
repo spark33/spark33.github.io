@@ -1,0 +1,59 @@
+PASS home: Host Grotesk for reading, Shantell Sans for the hand, both loaded  {"body":"\"Host Grotesk\", \"Host Stand-in Arial\", \"Host Stand-in Roboto\", \"Pretendard Variable\", Pretendard, \"Pretendard Stand-in\", \"Malgun Stand-in\", system-ui, sans-serif","h1":"600","pen":"\"Shantell Sans\", IMHyemin, system-ui, sans-serif","loaded":["Host Grotesk 400","Host Grotesk 600","Shantell Sans 400","Pretendard Variable 45 920","Pretendard Variable 45 920","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Pretendard Stand-in 100 500"],"bg":"rgb(255, 255, 255)","ink":"rgb(17, 17, 17)"}
+PASS home: white paper, ink type  {"body":"\"Host Grotesk\", \"Host Stand-in Arial\", \"Host Stand-in Roboto\", \"Pretendard Variable\", Pretendard, \"Pretendard Stand-in\", \"Malgun Stand-in\", system-ui, sans-serif","h1":"600","pen":"\"Shantell Sans\", IMHyemin, system-ui, sans-serif","loaded":["Host Grotesk 400","Host Grotesk 600","Shantell Sans 400","Pretendard Variable 45 920","Pretendard Variable 45 920","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Pretendard Stand-in 100 500"],"bg":"rgb(255, 255, 255)","ink":"rgb(17, 17, 17)"}
+PASS fonts are served from the site (no Google Fonts requests)
+PASS /: nothing of the first design is loaded: no old styles, no hover-card data  css=154909
+PASS /writing/sola/: nothing of the first design is loaded: no old styles, no hover-card data  css=154909
+PASS /work/baze/: nothing of the first design is loaded: no old styles, no hover-card data  css=154909
+PASS nav home→case
+PASS case: the nav marks Work
+PASS browser Back → home, content matches
+PASS browser Forward → case, content matches
+PASS case: the pieces about Baze are linked after the result, not under the bet
+PASS case → linked piece
+PASS the nav's Writing goes to /writing/, which lists every piece  http://localhost:4390/writing/palette/ → http://localhost:4390/writing/
+PASS home → piece → Back restores scroll  y0=1112 y1=1112
+PASS a #section link scrolls to its heading  top=72
+PASS no full reloads during all of the above  loads=0
+PASS paper /: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS paper /writing/the-sheet/: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS paper /ko/about/: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS copy: label comes back after a double click  Copy link
+PASS hover .snav .action: no card, nothing moves  {"card":false}
+PASS hover .snav .links a: no card, nothing moves  {"card":false}
+PASS hover .under-strip a.link: no card, nothing moves  {"card":false}
+PASS hover .site-foot .mail: no card, nothing moves  {"card":false}
+PASS mail 1440 /: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail /: when the browser won't copy, the address is selected instead, and it says that  {"was":"Copy","name":"Copy the email address","now":"Selected","said":"Email address selected, ready to copy","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"Copy","quiet":""}
+PASS mail 1440 /writing/sola/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail 1440 /about/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail /about/: when the browser won't copy, the address is selected instead, and it says that  {"was":"Copy","name":"Copy the email address","now":"Selected","said":"Email address selected, ready to copy","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"Copy","quiet":""}
+PASS mail 1440 /ko/: Copy copies the address, says so, and nothing beside it moves  {"was":"복사","name":"메일 주소 복사","now":"복사됨","said":"메일 주소를 복사했어요","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"복사","quiet":""}
+PASS mail /ko/: when the browser won't copy, the address is selected instead, and it says that  {"was":"복사","name":"메일 주소 복사","now":"선택됨","said":"메일 주소를 선택했어요. 바로 복사할 수 있어요","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"복사","quiet":""}
+PASS mail 1440 /ko/work/baze/: Copy copies the address, says so, and nothing beside it moves  {"was":"복사","name":"메일 주소 복사","now":"복사됨","said":"메일 주소를 복사했어요","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"복사","quiet":""}
+PASS mail /ko/work/baze/: when the browser won't copy, the address is selected instead, and it says that  {"was":"복사","name":"메일 주소 복사","now":"선택됨","said":"메일 주소를 선택했어요. 바로 복사할 수 있어요","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"복사","quiet":""}
+PASS mail 1440 /404.html: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail /404.html: when the browser won't copy, the address is selected instead, and it says that  {"was":"Copy","name":"Copy the email address","now":"Selected","said":"Email address selected, ready to copy","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"Copy","quiet":""}
+PASS mail 1440 /under-construction/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail /under-construction/: when the browser won't copy, the address is selected instead, and it says that  {"was":"Copy","name":"Copy the email address","now":"Selected","said":"Email address selected, ready to copy","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"Copy","quiet":""}
+PASS mail 390 /: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail 390 /writing/sola/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail 390 /about/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail 390 /ko/: Copy copies the address, says so, and nothing beside it moves  {"was":"복사","name":"메일 주소 복사","now":"복사됨","said":"메일 주소를 복사했어요","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"복사","quiet":""}
+PASS mail 390 /ko/work/baze/: Copy copies the address, says so, and nothing beside it moves  {"was":"복사","name":"메일 주소 복사","now":"복사됨","said":"메일 주소를 복사했어요","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"복사","quiet":""}
+PASS mail 390 /404.html: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail 390 /under-construction/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail, text at 16px, /under-construction/: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":2,"words":["Copied","Selected"],"fs":"17px","lang":"en","bad":0,"first":[]}
+PASS mail, text at 16px, /404.html: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":2,"words":["Copied","Selected"],"fs":"17px","lang":"en","bad":0,"first":[]}
+PASS mail, text at 16px, /: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":2,"words":["Copied","Selected"],"fs":"17px","lang":"en","bad":0,"first":[]}
+PASS mail, text at 16px, /ko/: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":2,"words":["복사됨","선택됨"],"fs":"17px","lang":"ko","bad":0,"first":[]}
+PASS mail, text at 20px, /under-construction/: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":2,"words":["Copied","Selected"],"fs":"21.25px","lang":"en","bad":0,"first":[]}
+PASS mail, text at 20px, /404.html: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":1,"words":["Copied","Selected"],"fs":"21.25px","lang":"en","bad":0,"first":[]}
+PASS mail, text at 20px, /: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":1,"words":["Copied","Selected"],"fs":"21.25px","lang":"en","bad":0,"first":[]}
+PASS mail, text at 20px, /ko/: pressing Copy moves nothing at any width from 320 to 540, copied or refused  {"n":221,"wraps":1,"words":["복사됨","선택됨"],"fs":"21.25px","lang":"ko","bad":0,"first":[]}
+PASS keyboard: the skip link comes first  A.skip:Skip to the co:ring
+PASS keyboard: every stop shows a focus ring  A.skip:Skip to the co:ring > A.name:Sean Park:ring > A:Work:ring > A:Writing:ring > A:About:ring > A.action:Email:ring > A.langto:한국어:ring > A:Rebranding Fac:ring > A:We replaced Ji:ring > A:Teaching an AI:ring > A:Finding use ca:ring > A:Building an AI:ring > A.link:Read the Baze :ring > A.link:Try it at baze:ring > A.link:Read the full :ring > A.zoom:Open at full s:ring
+PASS keyboard: the picture that opens at full size is a stop  A.skip:Skip to the co:ring > A.name:Sean Park:ring > A:Work:ring > A:Writing:ring > A:About:ring > A.action:Email:ring > A.langto:한국어:ring > A:Rebranding Fac:ring > A:We replaced Ji:ring > A:Teaching an AI:ring > A:Finding use ca:ring > A:Building an AI:ring > A.link:Read the Baze :ring > A.link:Try it at baze:ring > A.link:Read the full :ring > A.zoom:Open at full s:ring
+PASS keyboard: Enter on the link of a story opens the piece  http://localhost:4390/writing/palette/
+PASS no JS errors anywhere
+
+57 passing, 0 failing
