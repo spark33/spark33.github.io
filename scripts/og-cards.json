@@ -45,11 +45,7 @@
   ]
  },
  "/strip/redesign-skill-en.webp": {
-  "title": "Teaching an AI agent to research before it redesigns a UI",
-  "shows": [
-   "287px of header",
-   "104px at most"
-  ]
+  "title": "Teaching an AI agent to research before it redesigns a UI"
  },
  "/og/sola.jpg": {
   "title": "Building an AI assistant that sends me one reminder a morning",
@@ -139,11 +135,7 @@
   ]
  },
  "/strip/redesign-skill-ko.webp": {
-  "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
-  "shows": [
-   "헤더 287px",
-   "104px 이하"
-  ]
+  "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기"
  },
  "/og/ko/sola.jpg": {
   "title": "아침에 한 번만 알리는 AI 비서 만들기",
