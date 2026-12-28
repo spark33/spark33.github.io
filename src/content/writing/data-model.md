@@ -7,7 +7,7 @@ stage: essay
 updated: 2026-12-28
 keywords: ["designing with an engineering mindset", "use cases from an entity relationship diagram", "product design from the data model", "CRUD for product design", "object-oriented UX"]
 tldr: "Draw the product’s entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Every answer is a possible use case. Then look at what the user is waiting for, and add the data that’s missing."
-glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every entity and relationship"], ["Example", "Spotify, from my own model of it"], ["Also used on", "The wait for a preview in an AI app builder"]]
+glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every entity and relationship"], ["My part", "Came up with the split between list and details"], ["Example", "Spotify, from my own model of it"], ["Also used on", "The wait for a preview in an AI app builder"]]
 ---
 
 Every December, millions of people post a screenshot of a database query. Spotify Wrapped is a year of your plays, grouped by song and artist and ranked.
