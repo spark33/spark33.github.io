@@ -72,5 +72,40 @@
   "words": "bb0336b2c89f72bc",
   "all": "acd7c4f4f7043b00",
   "phone": "6f664d0ad182651c"
+ },
+ "case-studio-a": {
+  "words": "1e0876c9eec26ee6",
+  "all": "42647391561deb05",
+  "phone": "fc4b41ae3e213b4a"
+ },
+ "case-studio-b": {
+  "words": "5f28dfd7f0dbff16",
+  "all": "b5996f7e0c5f83c3",
+  "phone": "e38bfbab2368fc1c"
+ },
+ "case-studio-c": {
+  "words": "8781c9a734987da1",
+  "all": "3aff4c0f22ffd213",
+  "phone": "b29c5b3c2b56da9a"
+ },
+ "case-store-before": {
+  "words": "c56dc784258e7c87",
+  "all": "7da4f413c3d018c5",
+  "phone": "4737bed938785698"
+ },
+ "case-store-after": {
+  "words": "39fe038e6b1633df",
+  "all": "d22a279eb2748ac1",
+  "phone": "a8454f55d434a9a1"
+ },
+ "case-search-before": {
+  "words": "29377c0593f6632a",
+  "all": "9bff80c51a525c1d",
+  "phone": "7685127b5e84413e"
+ },
+ "case-search-after": {
+  "words": "04f564c8b7212ef2",
+  "all": "31539af6e1d498ed",
+  "phone": "b66d5c9abeacdb3e"
  }
 }

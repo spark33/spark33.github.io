@@ -20,7 +20,7 @@ export default async () => {
     ok(`screens ${lang || '/'}: every fact on the glance card sits the same distance under its label, the link too`, rows.length === 6 && Math.max(...rows) - Math.min(...rows) <= 1, JSON.stringify(rows));
     const mine = await p.$eval('.case .g-list > div:nth-child(2) dd', (e) => e.textContent);
     ok(`screens ${lang || '/'}: the card says Sean's part`, mine.length > 40, mine);
-    ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && /picker/.test(cs.srcs[0]) && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
+    ok(`screens ${lang || '/'}: the case study has 10 real screens, all loaded, in its language`, cs.n === 10 && cs.srcs.filter((s) => /baze\/(studio|store|search)-/.test(s)).length === 7 && cs.srcs.filter((s) => /baze\/(studio|store|search)-/.test(s)).every((s) => /-en\.webp$/.test(s) === !lang) && cs.loaded && /picker/.test(cs.srcs[0]) && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
     ok(`screens ${lang || '/'}: nothing on it is still to be written`, cs.tw === 0, JSON.stringify(cs));
     await p.close();
