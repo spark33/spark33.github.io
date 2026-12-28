@@ -1,10 +1,10 @@
 ---
 title: "Finding use cases in the data model: a walkthrough with Spotify"
-dek: I draw the things in a product and the relationships between them, then ask the same five questions of each one. Here it is on Spotify, and on the wait for a preview in an AI app builder.
+dek: Draw the things in a product and the relationships between them, then ask the same five questions of each one. Here it is on Spotify, and on the wait for a preview in an AI app builder.
 lens: Design
 order: 6
 stage: essay
-updated: 2026-12-27
+updated: 2026-12-28
 keywords: ["designing with an engineering mindset", "use cases from an entity relationship diagram", "product design from the data model", "CRUD for product design", "object-oriented UX"]
 tldr: "Draw the product’s entities and the relationships between them, then ask Create, Read list, Read details, Update and Delete of each one. Every answer is a possible use case. Then look at what the user is waiting for, and add the data that’s missing."
 glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of every entity and relationship"], ["Example", "Spotify, from my own model of it"], ["Also used on", "The wait for a preview in an AI app builder"]]
@@ -17,19 +17,19 @@ Every December, millions of people post a screenshot of a database query. Spotif
 <figcaption>Listening Receipts, the numbers behind the 2026 Wrapped. Songs and playlists are ranked by streams; the other three have formulas of their own. <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">From Spotify’s explainer, December 2026.</a></figcaption>
 </figure>
 
-I look for use cases in that kind of data. I draw the things a product is about and how they relate, which is an entity-relationship diagram, or ERD. Then I ask the same five questions of every entity and every relationship. Everyone knows Spotify, so I've modeled it here to show each step.
+That kind of data is where I look for use cases. First comes a drawing of the things a product is about and how they relate, which is an entity-relationship diagram, or ERD. Then every entity and every relationship gets the same five questions. Everyone knows Spotify, so I've modeled it here to show each step.
 
 ## Five questions for every box and line
 
 The drawing has no columns, types or foreign keys. An entity is a thing the product is about, in the words people use for it: a song, a playlist, a person. A relationship is a line between two things, and I write on the line what it is: likes, follows, edits.
 
-Engineers will recognize an ERD with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/), which lists what people can do with each object.[^1] I make that list for the relationships too.
+Engineers will recognize an ERD with the engineering taken out, on purpose. Once it's columns and keys it describes storage, and I want it to describe the product. Designers may recognize [Object-Oriented UX](https://alistapart.com/article/ooux-a-foundation-for-interaction-design/), which lists what people can do with each object.[^1] Here the relationships get that list too.
 
 For every entity and relationship, I ask CRRUD: create, read list, read details, update, delete.
 
 [Screenshot: CRRUD on one box. Five real Spotify screens for Playlist in a row, labeled: New playlist (Create), Your Library (Read list), a playlist page (Read details), rename and reorder (Update), delete (Delete).]
 
-CRRUD is CRUD with the read split in two. I came up with the split myself.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Rails routes have a similar pair, `index` and `show`.
+CRRUD is CRUD with the read split in two.[^2] A list answers "which ones?" and a detail page answers "tell me about this one." On screen they're different pages, and they're often different features. Rails routes have a similar pair, `index` and `show`.
 
 Put the five questions across the top of a grid and the entities and relationships down the side, and every cell is <span data-pen="highlight-1">a possible use case</span>. Most will be boring or impossible, and some will already exist. A few will be things nobody has built.
 
@@ -135,6 +135,6 @@ The grid also doesn't tell you which features are worth building. For that I try
 
 *Drafted with my agent from an interview.*
 
-[^1]: Sophia Prater's method from 2015. I found it while writing this post.
+[^1]: Sophia Prater's method from 2015, which I found while writing this post.
 [^2]: Some people call a version of it CRUDL.
 [^4]: Spotify calls it [Top Song Journey](https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/). The Listening Receipts at the top of this page also break down the streams of up to 20 top songs by month.

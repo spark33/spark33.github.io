@@ -1,6 +1,6 @@
 import { B, sleep, ok, mk } from '../helpers.mjs';
 
-// The color essay's pictures (2026-12-27): sharp on a 2x screen, small on a phone, and no picture drawn past its own pixels
+// The color essay's pictures (2026-12-27): sharp on a 2x screen, small on a phone (230KB, 275KB since 2026-12-28 for the Personalize pair), and no picture drawn past its own pixels
 const sharpness = async () => {
   for (const L of ['', '/ko']) for (const [w, h, mobile, dpr] of [[1440, 900, false, 1], [1440, 900, false, 2], [820, 1180, true, 2], [390, 844, true, 3], [390, 844, true, 2]]) {
     const p = await mk({ w, h, mobile }); await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: dpr }); await p.goto(B + L + '/writing/palette/?still=1', { waitUntil: 'networkidle0' });
@@ -9,7 +9,7 @@ const sharpness = async () => {
     const big = m.filter((x) => /^(baze-co|mindlogic|factchat-2026)/.test(x.f)), modal = m.filter((x) => /^modal/.test(x.f)), btn = m.filter((x) => /^factchat-buttons/.test(x.f));
     ok(`pictures ${w}@${dpr} ${L || '/en'}: three pages with enough pixels for the screen${mobile && w < 768 ? ', from the small files' : ''}`, big.length === 3 && big.every((x) => x.nat >= Math.min(x.w * dpr, 2624) - 1 && (w > 767 || /-1200\.webp$/.test(x.f))) && btn.length === 2 && btn.every((x) => x.nat === 952), JSON.stringify(big.concat(btn)));
     ok(`pictures ${w}@${dpr} ${L || '/en'}: the two dialogs side by side, at most their own size`, modal.length === 2 && modal.every((x) => x.w <= 368) && modal[0].top === modal[1].top && modal[1].left > modal[0].left + modal[0].w, JSON.stringify(modal));
-    if (w < 768) ok(`pictures ${w}@${dpr} ${L || '/en'}: all of them come to less than 230KB`, m.reduce((n, x) => n + x.kb, 0) < 230, m.map((x) => x.f + ' ' + x.kb).join());
+    if (w < 768) ok(`pictures ${w}@${dpr} ${L || '/en'}: all of them come to less than 275KB`, m.reduce((n, x) => n + x.kb, 0) < 275, m.map((x) => x.f + ' ' + x.kb).join());
     if (w < 768) { const v = await p.evaluate(async () => { document.querySelector('.pbody > .lead a.zoom').click(); const i = document.querySelector('.viewer img'), o = [/-1200\.webp/.test(i.style.background)]; await i.decode(); o.push(/baze-co(-en)?\.webp$/.test(i.currentSrc), i.naturalWidth === 2880); return o; }); ok(`pictures ${w}@${dpr} ${L || '/en'}: the viewer opens the big file, with the small one in its place until it's there`, v.every(Boolean), v.join()); }
     await p.close();
   }
@@ -39,14 +39,11 @@ const phoneCuts = async () => {
     ok(`cuts ${L || '/en'}: the same after an in-site page change`, await p.evaluate(() => window.__same === 1) && c.length === 4 && c.every((x) => /-phone\.webp$/.test(x.src) && x.shape && x.target && x.arrow), JSON.stringify(c));
     await p.close();
     for (const w of [600, 768]) { p = await mk({ w, h: 1024 }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); c = await read(p);
-      ok(`cuts ${w} ${L || '/en'}: anything wider than a phone keeps the whole capture, but for the one card cut out at every width`, c.length === 4 && c.every((x) => /^option-b/.test(x.src) === /-phone\.webp$/.test(x.src) && x.shape && x.target), JSON.stringify(c)); await p.close(); }
-    // the project card before and after: one card each, the same width on the page, neither past its own pixels; the after opens the page it's from
-    for (const [w, h, mobile] of [[1440, 900], [1024, 768], [820, 1180], [390, 844, true], [320, 640, true]]) { p = await mk({ w, h, mobile: !!mobile }); await p.goto(B + L + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' });
-      const v = await p.evaluate(async () => { const f = document.querySelector('.post figure.ba'), o = []; f.scrollIntoView({ block: 'center', behavior: 'instant' });
-        for (const [k, i] of [...f.querySelectorAll('a.zoom img')].entries()) { i.loading = 'eager'; await i.decode(); const b = i.getBoundingClientRect(), n = new Image(); n.src = i.currentSrc; await n.decode(); o.push({ card: +(b.width * (k ? 372 / 390 : 530 / 560)).toFixed(1), over: +(b.width / n.naturalWidth).toFixed(3), top: Math.round(b.top), left: Math.round(b.left) }); }
-        f.querySelectorAll('a.zoom')[1].click(); const im = document.querySelector('.viewer img'); await im.decode(); const b = im.getBoundingClientRect(), sc = document.querySelector('.vscroll'), all = [im.naturalWidth, +(b.width * 372 / 1194).toFixed(1), Math.round(b.left + b.width * 22 / 1194)]; sc.scrollLeft = 9999; all.push(Math.round(im.getBoundingClientRect().right)); document.querySelector('.vclose').click();
-        return { o, all, sw: document.documentElement.scrollWidth - innerWidth }; });
-      const [x, y] = v.o; ok(`cuts ${w} ${L || '/en'}: the project card before and after are one size, ${mobile ? 'one over the other' : 'side by side'}, at most their own pixels, and the after opens its whole page, its card no smaller and all of it in reach`, Math.abs(x.card / y.card - 1) < .02 && x.over <= 1.001 && y.over <= 1.001 && (mobile ? x.left === y.left && y.top > x.top + 100 : x.top === y.top && y.left > x.left + 100) && v.all[0] === 1194 && v.all[1] >= y.card - 1 && v.all[2] >= 0 && v.all[2] < w / 2 && v.all[3] <= w && v.sw <= 0, JSON.stringify(v)); await p.close(); }
+      ok(`cuts ${w} ${L || '/en'}: anything wider than a phone keeps the whole capture`, c.length === 4 && c.every((x) => !/-phone\.webp$/.test(x.src) && x.shape && x.target), JSON.stringify(c)); await p.close(); }
+    // two whole screens, before and after (2026-12-28): the same size, side by side or one over the other, at most their own pixels, and each opens
+    for (const [w, h, mobile] of [[1440, 900], [1024, 768], [820, 1180], [390, 844, true], [320, 640, true]]) for (const [path, n] of [['/writing/redesign-skill/', 2], ['/writing/palette/', 1]]) { p = await mk({ w, h, mobile: !!mobile }); await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' });
+      const v = await p.evaluate(async () => { const o = []; for (const f of document.querySelectorAll('.post figure.ba.wide')) { f.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = []; for (const i of f.querySelectorAll('a.zoom img')) { i.loading = 'eager'; await i.decode(); const b = i.getBoundingClientRect(), q = new Image(); q.src = i.currentSrc; await q.decode(); r.push({ w: Math.round(b.width), h: Math.round(b.height), top: Math.round(b.top), left: Math.round(b.left), over: b.width / q.naturalWidth, cut: /-phone\.webp$/.test(i.currentSrc), name: i.closest('div').querySelector('.ba-l, p')?.textContent || i.closest('figure > div').querySelector('.ba-l').textContent }); } o.push(r); } return { o, sw: document.documentElement.scrollWidth - innerWidth }; });
+      ok(`cuts ${w} ${L || '/en'} ${path}: ${n} before-and-after pairs of whole screens, one size, ${mobile ? 'one over the other' : 'side by side'}, never past their own pixels${mobile && n === 2 ? ', cut to a part you can read' : ''}`, v.o.length === n && v.sw <= 0 && v.o.every(([a, b]) => a.w === b.w && a.h === b.h && a.over <= 1 && b.over <= 1 && a.cut === (!!mobile && n === 2) && b.cut === a.cut && a.name && b.name && (mobile ? a.left === b.left && b.top > a.top + 100 : a.top === b.top && b.left > a.left + 100)), JSON.stringify(v)); await p.close(); }
   }
 };
 

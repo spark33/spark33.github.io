@@ -1,21 +1,21 @@
 ---
 title: "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen"
-dek: FactChat, our AI app for universities, is now called Baze. We changed its colors with a feature we’d built for customers and then decided not to give them.
+dek: FactChat, our AI app for universities, is now called Baze. The colors changed in one place, but the screens needed more than new colors.
 lens: Design
 order: 2
 stage: essay
-updated: 2026-12-27
+updated: 2026-12-28
 project: baze
-keywords: ["design system rebrand", "per-tenant theming", "semantic color tokens", "color as hierarchy"]
-tldr: "We built dark mode and per-customer colors for FactChat, and used the same work to switch the app to Baze’s colors in one place. Customers didn’t get the colors. On the old screens we had used blue to show people where to look first, so we’re still redoing those one at a time."
-glance: [["Built", "Dark mode as semantic color roles, then per-customer theming on top"], ["My part", "The first version of the system in 2024, a new palette in 2025, and shipping the theming"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The color swap took a few pull requests. We’re still moving the screens over one at a time"]]
+keywords: ["design system rebrand", "design system migration", "semantic color tokens", "color as hierarchy"]
+tldr: "We moved the app onto our design system and swapped its theme to check that nothing had been missed. That let the rebrand change the colors in one place. The screens needed more than a new color, so we’re still redoing those one at a time."
+glance: [["Built", "Dark mode as semantic color roles, on our own design system"], ["My part", "The first design system in 2024, a new palette in 2025, then the design system side of the rebrand and its rollout in the app"], ["Team", "Teammates on the library; our designer and brand team on Baze"], ["Result", "The color swap took a few pull requests. We’re still moving the screens over one at a time"]]
 links: [["Baze case study", "/work/baze/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/palette/baze-co-en.webp
 ---
 
-In June 2026 we built a way for each university on FactChat, the AI app we've since renamed Baze, to recolor the product in its own school color. At the end of August we used it to try Baze's colors on the whole app, and on September 11 those went live. Around then we also decided customers wouldn't get custom colors after all. The product would have two looks, the brand and dark mode.
+To check that all of FactChat, the AI app we've since renamed Baze, had moved onto our design system, we swapped its theme. Anything that kept its old color wasn't using the system yet.
 
-The colors changed in one place, but a lot of screens lost their hierarchy: you couldn't tell what to look at first. We're still fixing those one screen at a time.
+At the end of August 2026 we tried Baze's colors on the whole app, and on September 11 they went live. The colors changed in one place. The screens are taking longer, and we're still fixing those one at a time.
 
 ## From mint to blue
 
@@ -27,8 +27,6 @@ The codebase that became Baze started as a console for building chatbots, and it
 </figure>
 
 In mid-2024 I built the first version of our design system, based on what I learned working on LeafyGreen, MongoDB's design system. Then other teammates helped out. The blue we used in it became FactChat's color when we started building the chat product in January 2025.
-
-[Screenshot: The console after the 2024 reorganization: the 15-step gray, the blue ramp on #1751D0, Pretendard. A Storybook page or a product screen from then.]
 
 In August 2025 we pulled FactChat's components out into their own library, logician-ui, so other Mindlogic products could use them.[^1] In December I made a new palette, Golden Ratio, with Claude: five hues, including a violet secondary, and a 16-step cool slate, with every pair passing WCAG AA.[^2]
 
@@ -51,27 +49,23 @@ In August 2025 we pulled FactChat's components out into their own library, logic
 
 Dark mode came in June 2026. It went in as a semantic layer: every color in the library became a role, like a background, a foreground or a border, with a light value and a dark value.[^3]
 
-[Screenshot: One color as a role, in Storybook: a single token (a background, say) with its light value and its dark value, and a component reading it in both modes.]
-
-Per-customer colors came straight after. The version that shipped retints the whole blue scale on the server before the page renders, so every component that uses the primary color changes together and nothing flashes blue first.
+Swapping the theme tests that layer: change the values behind the roles, and anything that isn't using a role stays as it was.
 
 <figure class="tint">
-<figcaption>This page gets its blue from one place too. Pick a color and all of it follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
+<figcaption>The same test, on this page. Pick a color and see whether everything follows, from the menu to the footer. In ink, only the underline still says what’s a link.</figcaption>
 </figure>
-
-That's a lot of machinery for something we didn't end up giving customers. But we needed it ourselves about two months later.
 
 ## Without blue, the screens lost their hierarchy
 
-In July Mindlogic decided on a new consumer brand for FactChat, Baze. It came with a logo and four colors, and no rules yet for how they'd work on a product screen. At the end of August we set Baze up as if it were one customer's colors and tried it on the whole app.
+In July Mindlogic decided on a new consumer brand for FactChat, Baze. It came with a logo and four colors, and no rules yet for how they'd work on a product screen. At the end of August we tried it on the whole app.
 
 Pages built on the old blues and violets lost their structure. We had been using blue to show people where to look first, and now it was gone.
 
-On September 1 we put coral where the blue had been, and dropped it the same day. A main color needs a whole range, from pale backgrounds to dark buttons, and the dark end of coral was almost our error red. A mock in black looked like grayscale. My note in the team channel that day was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary."
+By September 1 we had tried coral where the blue had been, and dropped it. A main color needs a whole range, from pale backgrounds to dark buttons, and the dark end of coral was almost our error red. A mock in black looked like grayscale. My note in the team channel on September 1 was “<span lang="ko">돌고 돌아 다시 파란색을 primary로,</span>” roughly, "after all that, back to blue for primary."
 
 <figure class="skins">
 <ol role="list">
-<li style="--p:#1751D0;--q:#9117D0;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>FactChat</b> Blue and violet say where to look.</p></li>
+<li style="--p:#1751D0;--q:#9117D0;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>FactChat</b> The app as it was.</p></li>
 <li style="--p:#C40019;--q:#C40019;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Coral</b> Start could be Delete.</p></li>
 <li style="--p:#1D1D1D;--q:#1D1D1D;--on:#FFFFFF;--g:#FFFFFF"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Black</b> Nothing stands out.</p></li>
 <li style="--p:#006A80;--q:#007963;--on:#FFFFFF;--g:#FFFFFF" class="g"><div class="scr" aria-hidden="true"><i class="ban"></i><i class="ln"></i><i class="ln s"></i><span>Learn more</span><u>Start</u><u class="del">Delete</u></div><p><b>Azure and mint</b> The old layout still works.</p></li>
@@ -81,6 +75,12 @@ On September 1 we put coral where the blue had been, and dropped it the same day
 </figure>
 
 What got us through was the brand's other two colors, an azure and a mint. They worked in the same places the blue and violet had, so the old layouts held up while we rebuilt what was underneath. That's the version that went live in September.
+
+<figure class="ba wide">
+<div><p class="ba-l">Blue and violet, July</p><img src="/writing/palette/personalize-blue.webp" alt="The Personalize page in blue: a banner that runs from navy to violet, with a glowing blue ball, and two cards under it" loading="lazy" width="1280" height="784"></div>
+<div><p class="ba-l">Azure and mint, September</p><img src="/writing/palette/personalize-azure.webp" alt="The same page: the banner now runs from dark teal to green, and the layout is the same" loading="lazy" width="1280" height="784"></div>
+<figcaption>Personalize, a page about what the AI remembers, in the builds of July and September 2026. The screens are in Korean, with made-up data.</figcaption>
+</figure>
 
 ## Each color got one job
 
@@ -127,9 +127,9 @@ We've been at it since late September. We flattened pills, empty states and grad
 <figcaption>app.baze.co, October 2026. The teal link and checkbox are the azure from September. By December the links had moved to the brand guide’s #48607A.</figcaption>
 </figure>
 
-A few pages needed more than new colors. Personalize and Studio had been splitting one job, so [I merged them](/writing/redesign-skill/).
+A few pages needed more than new colors. Personalize, for one, is [part of Studio](/writing/redesign-skill/) now, where people make their chatbots.
 
-Without the blue, emphasis has to come from size, weight and spacing.
+Emphasis now has to come from size, weight and spacing.
 
 <figure class="refs drained">
 <ul role="list">
@@ -147,7 +147,7 @@ Without the blue, emphasis has to come from size, weight and spacing.
 <figcaption>Cut from the FactChat homepage and the Baze login page above, in color and then in gray. They’re different kinds of page, so compare each one with itself.</figcaption>
 </figure>
 
-One person can't check every screen. So I had the rules written down, and an agent went through the app looking for places that broke them. I read what it found and changed the rules that were wrong. Most of the rest was fixed the next morning. The next major version of logician-ui, in alpha now, builds those rules in.[^4]
+One person can't check every screen. So I had the rules written down, and an agent went through the app looking for places that broke them. Some of the rules turned out to be wrong, so I changed those. Most of the rest was fixed the next morning. The next major version of logician-ui, in alpha now, builds those rules in.[^4]
 
 *Drafted with my agent from an interview.*
 

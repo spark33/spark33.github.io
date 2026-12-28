@@ -87,10 +87,10 @@ export default async () => {
   // the lead picture: the frontmatter's lead (or the first picture) opens the page across the grid, after the head, and
   // isn't repeated in the body; a piece without a picture (or one that opens with its live demo) has none
   { const p = await mk({ w: 1440, h: 900 });
-    for (const [path, src] of [['/writing/the-sheet/', 'timeline-en.webp'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co-en.webp'], ['/ko/writing/palette/', 'baze-co.webp'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', null], ['/writing/sola/', null]]) {
+    for (const [path, src] of [['/writing/the-sheet/', 'timeline-en.webp'], ['/ko/writing/the-sheet/', 'timeline.jpg'], ['/writing/palette/', 'baze-co-en.webp'], ['/ko/writing/palette/', 'baze-co.webp'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', 'calendar-before-en.webp'], ['/ko/writing/redesign-skill/', 'calendar-before.webp'], ['/writing/sola/', null]]) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const l = await p.evaluate((src) => { const lead = document.querySelector('.pbody > .lead'), head = document.querySelector('.essay-head'), pr = document.querySelector('.post .prose');
-        return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && [src, src.replace('-en.webp', '.jpg')].some((s) => pr.querySelector(`img[src*="${s}"]`)), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
+        return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && [src, src.replace('-en.webp', '.jpg'), src.replace('-en', '')].some((s) => pr.querySelector(`img[src*="${s}"]`)), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
       ok(`lead ${path}: ${src ? 'opens with ' + src + ' across the page, after the head, not repeated' : 'no lead picture'}`, src ? l.has && !l.dup && l.order && l.w > 900 : !l.lead, JSON.stringify(l));
     }
     await p.close(); }

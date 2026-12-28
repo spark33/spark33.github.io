@@ -47,5 +47,25 @@
  "baze-buttons-gray": {
   "words": "9e881ce825e253bf",
   "all": "61f0b3d057adf5f9"
+ },
+ "studio-before": {
+  "words": "20dc699a4b494415",
+  "all": "06e30ba48c51415b",
+  "phone": "4f481b7263e0dbd3"
+ },
+ "studio-after": {
+  "words": "ea2673bb9cfbd495",
+  "all": "79080084ce011d84",
+  "phone": "63ed614c74611819"
+ },
+ "calendar-before": {
+  "words": "c3dd96432ffc8e9d",
+  "all": "7b19c6f09bd0e7fe",
+  "phone": "2f3e1c4297321725"
+ },
+ "calendar-after": {
+  "words": "f92dddf913595313",
+  "all": "dbc4ac26707df471",
+  "phone": "b50c3bdd5480005b"
  }
 }
