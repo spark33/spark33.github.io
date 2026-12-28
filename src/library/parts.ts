@@ -71,7 +71,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'diamond', name: 'Double diamond', use: 'Where a team opens up and where it closes.', samples: [{ sel: '.dd' }], phone: 340 },
       { id: 'heights', name: 'Screen heights', use: 'How much of a screen something takes, to scale.', samples: [{ sel: '.pxs' }], phone: 400 },
       { id: 'match', name: 'Many messages, one task', use: 'Requests in different words, and the one thing they ask for. The messages are made up, and the caption says so.', samples: [{ sel: '.match' }], phone: 640 },
-      { id: 'sketches', name: 'Layouts side by side', use: 'Layouts I compared, as plain boxes. The one I chose has the ink edge. For pages with no screen on the site.', src: ['Sketches'], samples: [{ sel: '.sketches' }], phone: 760 },
+      { id: 'screens', name: 'Screens side by side', use: 'Versions of a page I compared, as real screens, each with its name and what it was like. The one I chose is the biggest.', src: ['Screens'], samples: [{ sel: '.screens', from: '/work/baze/' }], phone: 1500 },
       { id: 'kept', name: 'Kept and reworked', use: 'Two short lists side by side.', samples: [{ sel: '.kept' }], phone: 480 },
       { id: 'moves', name: 'A drawing that changes', use: 'A layout before and after. It stays on the before long enough to read, then changes once; the buttons go back.', samples: [{ sel: '.mo-nav', from: '/work/redesign-skill/' }, { sel: '.mo-len', wide: true }, { sel: '.mo-bars', wide: true }, { sel: '.mo-card', wide: true }, { sel: '.mo-join', wide: true }, { sel: '.mo-mix', wide: true }], phone: 620 },
       { id: 'messages', name: 'A day of messages', use: 'Few moments in a long day, to scale.', src: ['AgentDay'], samples: [{ sel: '.sday' }], phone: 620 },

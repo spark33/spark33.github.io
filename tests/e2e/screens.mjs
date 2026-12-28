@@ -7,7 +7,7 @@ export default async () => {
     await p.goto(B + lang + '/work/baze/', { waitUntil: 'networkidle0' });
     const cs = await p.evaluate(async (colLeft) => {
       const cl = eval(colLeft);
-      const imgs = [...document.querySelectorAll('.case .fig img')];
+      const imgs = [...document.querySelectorAll('.case :is(.fig, .screens) img')];
       for (const i of imgs) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 250)); }
       const L = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
       return { n: imgs.length, loaded: imgs.every((i) => i.complete && i.naturalWidth > 0), srcs: imgs.map((i) => i.getAttribute('src')), c1: Math.round(cl(1)), c4: Math.round(cl(4)), c9: Math.round(cl(9)), h1: L('.case h1'), h2: L('.case .essay-block h2'), lead: L('.case .lead'), p: L('.case .col-body p.measure'), fig: L('.case .col-body .fig'), glance: L('.case .glance'), tw: document.querySelectorAll('.case .towrite').length };
@@ -20,7 +20,7 @@ export default async () => {
     ok(`screens ${lang || '/'}: every fact on the glance card sits the same distance under its label, the link too`, rows.length === 6 && Math.max(...rows) - Math.min(...rows) <= 1, JSON.stringify(rows));
     const mine = await p.$eval('.case .g-list > div:nth-child(2) dd', (e) => e.textContent);
     ok(`screens ${lang || '/'}: the card says Sean's part`, mine.length > 40, mine);
-    ok(`screens ${lang || '/'}: the case study has 3 real screens, all loaded, in its language`, cs.n === 3 && cs.loaded && /picker/.test(cs.srcs[0]) && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
+    ok(`screens ${lang || '/'}: the case study has 10 real screens, all loaded, in its language`, cs.n === 10 && cs.srcs.filter((s) => /baze\/(studio|store|search)-/.test(s)).length === 7 && cs.srcs.filter((s) => /baze\/(studio|store|search)-/.test(s)).every((s) => /-en\.webp$/.test(s) === !lang) && cs.loaded && /picker/.test(cs.srcs[0]) && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
     ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
     ok(`screens ${lang || '/'}: nothing on it is still to be written`, cs.tw === 0, JSON.stringify(cs));
     await p.close();
@@ -59,7 +59,7 @@ export default async () => {
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
     const s = await mk({ w, h, mobile });
     await s.goto(B + '/work/baze/', { waitUntil: 'networkidle0' });
-    await s.evaluate(async () => { for (const i of document.querySelectorAll('.case .fig img')) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 200)); } scrollTo(0, 0); }); await sleep(400);
+    await s.evaluate(async () => { for (const i of document.querySelectorAll('.case :is(.fig, .screens) img')) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 200)); } scrollTo(0, 0); }); await sleep(400);
     const a = await s.evaluate(audit); ok(`screens ${w}: case study has no overflow`, a.sw <= a.W + 1 && a.n === 0, a.over.join(' | '));
     await s.close();
   }

@@ -6,6 +6,7 @@
 // moved, added or unblurred, and words too small to read in the capture itself stay as they are. A box is [x, y, width, height, words, options] in the capture's px; ["tag", …] is a task's small release tag.
 // Options: s size, b weight, a align, clip "top" for a line the capture itself cuts, g the ground when it can't be read off the box, c the words' color when something
 // else in the box is stronger, strike a line through the words, hl [top, height, r, g, b] a marker line behind the words, as long as they are. pad px cleared around the box too, for the faint noise a JPEG leaves around letters.
+// v: the ground fades from top to bottom, so the box is filled with a fade between the colors of its first and last rows.
 // On a capture: small also writes <file>-en-<small>.webp (data-small),
 // lossless is for one so small that compression would show. The run fails when words don't fit their box.
 import fs from 'node:fs';
@@ -36,6 +37,7 @@ for (const name of names) {
       const far = []; for (let i = 0; i < d.length; i += 4) far.push([Math.hypot(d[i] - ground[0], d[i + 1] - ground[1], d[i + 2] - ground[2]), i]);
       far.sort((p, q) => q[0] - p[0]); const best = far.slice(0, Math.max(4, far.length * .003 | 0)), ink = [0, 1, 2].map((j) => Math.round(best.reduce((s, [, i]) => s + d[i + j], 0) / best.length));
       x.fillStyle = `rgb(${ground})`; const p = o.pad || 0; x.fillRect(bx - p, by - p, w + 2 * p, h + 2 * p);
+      if (o.v) { const row = (j) => [0, 1, 2].map((c) => { let n = 0; for (let k = 0; k < w; k++) n += d[(j * w + k) * 4 + c]; return Math.round(n / w); }), g = x.createLinearGradient(0, by, 0, by + h); g.addColorStop(0, `rgb(${row(0)})`); g.addColorStop(1, `rgb(${row(h - 1)})`); x.fillStyle = g; x.fillRect(bx, by, w, h); }
       x.save(); x.beginPath(); x.rect(bx, by, w, h); x.clip();
       const size = o.s || (tag ? 11 : shot.size), align = o.a || (tag ? 'center' : shot.align || 'left'), lines = words.split('\n');
       x.font = `${o.b || (tag ? 700 : 400)} ${size}px ${tag ? '"JetBrains Mono"' : family}`; x.textBaseline = 'alphabetic'; x.textAlign = align;

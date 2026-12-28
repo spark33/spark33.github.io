@@ -72,5 +72,40 @@
   "words": "bb0336b2c89f72bc",
   "all": "acd7c4f4f7043b00",
   "phone": "6f664d0ad182651c"
+ },
+ "case-studio-a": {
+  "words": "3c03d0964f49eb82",
+  "all": "9f3beb98128b8106",
+  "phone": "0120cf80a45b038f"
+ },
+ "case-studio-b": {
+  "words": "02c279116e05645b",
+  "all": "4471329568e8a198",
+  "phone": "6cf69f993cb2f8fc"
+ },
+ "case-studio-c": {
+  "words": "d1f4eed7ff0f89c5",
+  "all": "4c19660966bdd667",
+  "phone": "2b9987a2adb03d52"
+ },
+ "case-store-before": {
+  "words": "9795de0a8394943c",
+  "all": "0a9ffc673a837853",
+  "phone": "005db667aacbc53b"
+ },
+ "case-store-after": {
+  "words": "8a374341edfbf044",
+  "all": "5e0065ab71bfeb82",
+  "phone": "af10e5aadcd64352"
+ },
+ "case-search-before": {
+  "words": "70476dea42d211ce",
+  "all": "9bff80c51a525c1d",
+  "phone": "dfbaae438c7039d2"
+ },
+ "case-search-after": {
+  "words": "dfd8dd8bd2ed2c24",
+  "all": "31539af6e1d498ed",
+  "phone": "532e48282c123a54"
  }
 }
