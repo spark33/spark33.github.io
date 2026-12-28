@@ -47,7 +47,7 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
     <ul role="list">
       {stories.map(({ post }, i) => (
         <li><a href={`#story-${post.id}`} data-on={CUT[post.id]?.on} data-at={CUT[post.id]?.at.join(' ')} lang={post.fallback ? 'en' : undefined}>
-          <div class="strip-pic"><img src={`/strip/${post.id}-${post.fallback ? 'en' : lang}.webp`} width="1200" height="750" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i ? undefined : 'high'} /></div>
+          <div class="strip-pic"><img src={`/strip/${post.id}-${post.fallback ? 'en' : lang}.webp`} width="1200" height="750" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : i > 2 ? 'low' : undefined} /></div>
           <span>{post.data.title}</span>
         </a></li>
       ))}

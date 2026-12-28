@@ -7,7 +7,7 @@
 //    It leaves as it is right then, in the middle of its motion too (strip-play.ts), which holds still until it has landed.
 // 2. A mouse can drag the row. Let go and it glides on and stops on a picture. A finger, a trackpad and the arrow keys already scroll it.
 import { everyPage, onLeave, T, RM } from './site';
-import { player, type Player } from './strip-play';
+import type { Player } from './strip-play';
 const EASE = 'cubic-bezier(.65,0,.35,1)'; // --ease-inout: it starts slowly enough to see which picture leaves
 const still = () => RM() || document.documentElement.classList.contains('still');
 type Box = { left: number; top: number; width: number; height: number };
@@ -61,7 +61,11 @@ function travel(a: HTMLAnchorElement, im: HTMLElement, corners: number, from: DO
 const NEAR = 5, TAU = 220; // px before a press is a drag; ms the glide takes to lose most of its speed
 everyPage(() => {
   const ul = document.querySelector<HTMLElement>('main > .strip ul'); if (!ul) return;
-  const play: Player = player(ul, document.querySelector<HTMLButtonElement>('.strip-b')!);
+  // what moves inside the pictures comes after everything the page needs, its script too
+  let play: Player | null = null, here = true; const off = new AbortController();
+  const moves = () => void import('./strip-play').then((m) => { if (here) play = m.player(ul, document.querySelector<HTMLButtonElement>('.strip-b')!); }, () => {});
+  if (!still()) { if (document.readyState === 'complete') moves(); else addEventListener('load', moves, { once: true, signal: off.signal }); }
+  onLeave(() => { here = false; off.abort(); });
   let stop = () => false; // stops the glide; says if there was one
   onLeave(() => { stop(); land(); run++; });
 
@@ -69,7 +73,7 @@ everyPage(() => {
     const a = (e.target as Element).closest?.('a'), pic = a?.querySelector<HTMLElement>('.strip-pic'); if (!a || !pic || still()) return;
     if (!e.detail || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const from = pic.getBoundingClientRect(), corners = radius(pic), me = ++run; let tries = 0;
-    play.hold('trip', true); const im = play.copy(pic); setTimeout(() => { if (me === run) play.hold('trip', false); }, T.reveal + 400);
+    play?.hold('trip', true); const im = play?.copy(pic) ?? pic.cloneNode(true) as HTMLElement; setTimeout(() => { if (me === run) play?.hold('trip', false); }, T.reveal + 400);
     document.querySelectorAll<HTMLImageElement>(`${a.hash} img[loading=lazy]`).forEach((i) => { i.loading = 'eager'; });
     // after the jump
     const wait = () => { if (me !== run) return; if (location.hash === a.hash) travel(a, im, corners, from); else if (tries++ < 30) requestAnimationFrame(wait); };
@@ -85,7 +89,7 @@ everyPage(() => {
     ul.addEventListener('pointermove', (m) => {
       if (!held) {
         if (Math.abs(m.clientX - x0) < NEAR) return;
-        held = true; ul.setPointerCapture(e.pointerId); ul.classList.add('held'); play.hold('drag', true);
+        held = true; ul.setPointerCapture(e.pointerId); ul.classList.add('held'); play?.hold('drag', true);
       }
       ul.scrollLeft = s0 + x0 - m.clientX;
       at = [...at.filter((p) => m.timeStamp - p.t < 80), { x: m.clientX, t: m.timeStamp }];
@@ -97,7 +101,7 @@ everyPage(() => {
         ul.addEventListener('click', no, { capture: true, once: true }); setTimeout(() => ul.removeEventListener('click', no, true));
       }
       if (!held) return;
-      ul.classList.remove('held'); play.hold('drag', false);
+      ul.classList.remove('held'); play?.hold('drag', false);
       const a = at[0], b = at[at.length - 1], fresh = u.timeStamp - b.t < 80 && b.t > a.t;
       glide(fresh ? (a.x - b.x) / (b.t - a.t) : 0);
     };

@@ -3,7 +3,7 @@
 // message arrives. It's a layer over the still picture (.strip-lay), made of the same pictures and the story's own drawing, it ends on the still
 // picture, and then it's gone. So the still picture is what you see first, last and most of the time.
 // They take turns from left to right: one starts every GAP, and none again before REST is over. Only pictures at least half on screen move, once
-// the page is loaded. All of it holds still while the row moves, while a picture travels and in a hidden tab. The button under the row stops it.
+// the page is loaded (strip.ts fetches this script then too). All of it holds still while the row moves, while a picture travels and in a hidden tab. The button under the row stops it.
 // Reduced motion, ?still=1, data saver, paper and no script: the still picture, and no button.
 import { EASE as OUT, RM, T, onLeave } from './site';
 import { client } from '../i18n';
@@ -119,7 +119,7 @@ export function player(ul: HTMLElement, button: HTMLButtonElement): Player {
   // the next one: of the pictures on screen, the one that has waited longest, or the leftmost
   function tick() {
     clearTimeout(timer); if (!moving()) return;
-    const next = cards.filter((c) => c.seen && c.state === 'ready' && !c.on.length).sort((a, b) => a.due - b.due)[0]; if (!next) return;
+    const next = cards.filter((c) => c.seen && c.state !== 'failed' && !c.on.length).sort((a, b) => a.due - b.due)[0]; if (next?.state !== 'ready') return; // still loading: it calls back
     const wait = Math.max(next.due, last + GAP) - performance.now();
     if (wait > 0) timer = window.setTimeout(tick, wait); else { start(next); tick(); }
   }
@@ -140,9 +140,7 @@ export function player(ul: HTMLElement, button: HTMLButtonElement): Player {
     if (stopped) { clearTimeout(timer); cards.forEach(settle); } else { last = -GAP; cards.forEach((c) => { if (!c.on.length) c.due = 0; }); update(); }
   }, how);
   label();
-  // after everything the page needs, and after the row has closed up
-  let first = 0; const go = () => { first = window.setTimeout(() => hold('load', false), 900); };
-  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true, ...how });
+  const first = window.setTimeout(() => hold('load', false), 900); // after the row has closed up
   onLeave(() => { end.abort(); io.disconnect(); clearTimeout(timer); clearTimeout(slide); clearTimeout(first); cards.forEach((c) => c.on.forEach((a) => a.cancel())); });
   return { hold, copy };
 }
