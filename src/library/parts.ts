@@ -30,7 +30,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
     ]],
     ['Page heads', [
       { id: 'hello', name: 'Hello', use: 'The home page only. The one line at display size.', used: 'h1.t-display', samples: [{ sel: '.page-head > h1', from: '/', take: 2 }], phone: 330 },
-      { id: 'head', name: 'Page head', use: 'Title on column 1, lead on column 4. On About the lead has small drawings in it, and my song’s dandelion.', used: '.page-head:not(.essay-head) > h1:not(.t-display)', samples: [{ sel: '.page-head', from: '/about/' }], phone: 560 },
+      { id: 'head', name: 'Page head', use: 'Title on column 1, lead on column 4. On About the lead has small drawings in it, and my song’s dandelion.', used: '.page-head:not(.essay-head) > h1:not(.t-display)', samples: [{ sel: '.page-head', from: '/about/' }], phone: 920 },
       { id: 'piece-head', name: 'Head of a piece', use: 'Title, dek, the facts line, and the glance card on column 9.', src: ['Title', 'PostMeta'], used: '.post .essay-head', samples: [{ sel: '.essay-head', from: '/work/the-sheet/' }], phone: 960 },
       { id: 'case-head', name: 'Head of the case study', use: 'The old name struck out, the film, and the facts.', used: '.case .essay-head', samples: [{ sel: '.essay-head', from: '/work/baze/' }], phone: 1080 },
       { id: 'glance', name: 'Glance card', use: 'The facts behind a piece: one number, then who, how long and where to look. Never a summary.', samples: [{ sel: '.glance', from: '/work/sola/' }], phone: 560 },

@@ -30,8 +30,16 @@ export default async () => {
     ok(`${tag}: the three small drawings are there, each on the line of its word, and a screen reader skips them all`, s.dots.length === 3 && s.dots.every((d) => d.n > 0 && d.word && Math.abs(d.mid - d.word) < 8) && s.quiet, JSON.stringify(s.dots));
     ok(`${tag}: the map has four moves and six names, none over another, on a line or cut off, none under 13px, and says itself in words`, s.hops === 4 && s.names.length === 6 && !s.lined.length && !s.cross.length && !s.out.length && s.px >= 13 && s.role === 'img' && s.names.every((n) => s.alt.includes(n)), JSON.stringify([s.names, s.cross, s.lined, s.out, s.px]));
     ok(`${tag}: the song's link goes to the song`, /music\.apple\.com\/.*\/dandelion\/1706693579\?i=1706693580$/.test(s.song), s.song);
+    // the photos: all there, off the words and the plant, the first one showing, and nothing to press
+    const f = await p.evaluate(() => {
+      const R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }, hit = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
+      const box = document.querySelector('.photos'), at = R(box), imgs = [...box.querySelectorAll('img')], h = document.createRange(); h.selectNodeContents(document.querySelector('.about-page h1'));
+      return { loaded: imgs.every((i) => i.complete && i.naturalWidth === 640), files: new Set(imgs.map((i) => i.src)).size, loop: imgs[0].src === imgs.at(-1).src, alts: imgs.map((i) => i.alt).filter(Boolean).length, w: at.r - at.l, in: at.l >= 0 && at.r <= innerWidth,
+        first: Math.abs(R(imgs[0]).l - at.l) < 1, hits: [R(h), R(document.querySelector('.lead')), ...[...document.querySelectorAll('.dandelion .rest path')].map(R)].filter((q) => hit(at, q)).length, runs: box.getAnimations({ subtree: true }).length, press: box.querySelectorAll('button, a, [tabindex]').length };
+    });
+    ok(`${tag}: three photos beside the hello, loaded, off the words and the plant, one name for a screen reader; held still they show the first`, f.loaded && f.files === 3 && f.loop && f.alts === 1 && f.in && f.w >= 140 && f.first && !f.hits && !f.runs && !f.press, JSON.stringify(f));
     await p.close();
-    if (L && w !== 390) continue;
+    if (L && w !== 390 && w !== 1440) continue;
 
     // playing: nothing on the page moves, no seed crosses the text or leaves the window, and it ends
     const q = await mk({ w, h, mobile }); await q.goto(B + L + '/about/', { waitUntil: 'networkidle0' });
@@ -40,7 +48,8 @@ export default async () => {
       new MutationObserver(() => { const ps = [...live.children], k = window.kinds; if (!ps.length) { k.runs++; k.to = performance.now(); return; } if (k.runs) k.late++; k.from ??= performance.now();
         for (const e of ps) { const c = e.style.stroke; if (!k.pens.includes(c)) k.pens.push(c); } window.kinds.max = Math.max(window.kinds.max, ps.length); if (at() !== y0) window.kinds.moved++;
         const lines = [...document.querySelectorAll('.about-page .lead > p')].flatMap((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
-        for (const e of ps) { const r = e.getBoundingClientRect(); if (r.right > innerWidth || r.left < 0) window.kinds.off.push('window ' + Math.round(r.right)); if (lines.some((l) => r.left < l.right - 1 && l.left < r.right - 1 && r.top < l.bottom - 3 && l.top < r.bottom - 3)) window.kinds.off.push('text ' + Math.round(r.top)); }
+        const ph = document.querySelector('.photos').getBoundingClientRect();
+        for (const e of ps) { const r = e.getBoundingClientRect(); if (r.left < ph.right && ph.left < r.right && r.top < ph.bottom && ph.top < r.bottom) window.kinds.off.push('photo ' + Math.round(ph.bottom - r.top)); if (r.right > innerWidth || r.left < 0) window.kinds.off.push('window ' + Math.round(r.right)); if (lines.some((l) => r.left < l.right - 1 && l.left < r.right - 1 && r.top < l.bottom - 3 && l.top < r.bottom - 3)) window.kinds.off.push('text ' + Math.round(r.top)); }
       }).observe(live, { childList: true }); });
     await q.waitForFunction(() => window.kinds.runs === 1, { timeout: 20000 }).catch(() => {});
     await sleep(2500); // long enough for a second run to show, if there were one
@@ -56,6 +65,22 @@ export default async () => {
     const kept = await leave(q);
     ok(`${tag}: leaving halfway stops the dandelion's timer`, kept.same && kept.was > 0 && !kept.after, JSON.stringify(kept));
     await q.close();
+  }
+  // the photos pass by themselves: each rests whole in the frame, they start over without a jump, and nothing on the page moves with them
+  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) {
+    const c = await mk({ w, h, mobile }); await c.goto(B + '/about/', { waitUntil: 'networkidle0' });
+    const m = await c.evaluate(async () => {
+      const row = document.querySelector('.photos-row'), box = row.parentElement, a = row.getAnimations()[0]; if (!a) return null;
+      const off = () => { const b = box.getBoundingClientRect(); return [...row.children].map((i) => Math.abs(i.getBoundingClientRect().left - b.left)); }, top = () => document.querySelector('#from').getBoundingClientRect().top, y = top();
+      const runs = a.playState === 'running', t0 = a.currentTime; await new Promise((r) => setTimeout(r, 500)); const goes = a.currentTime > t0; a.pause();
+      const at = (t) => { a.currentTime = t; const o = off(), i = o.indexOf(Math.min(...o)); return o[i] < 1 ? i : -1; };
+      const { duration, iterations } = a.effect.getTiming();
+      return { runs, goes, forever: iterations === Infinity, seen: [0, 4900, 6000, 10700, 11800, 16500, duration - .01].map(at), mid: at(5400), still: top() === y };
+    });
+    ok(`about ${w}: the photos pass by themselves, five seconds each, and start over on the first`, m && m.runs && m.goes && m.forever && m.seen.join() === '0,0,1,1,2,2,3' && m.mid === -1 && m.still, JSON.stringify(m));
+    await c.close();
+    const r = await mk({ w, h, mobile, reduced: true }); await r.goto(B + '/about/', { waitUntil: 'load' });
+    ok(`about ${w}: with reduced motion the first photo stays`, await r.evaluate(() => !document.querySelector('.photos').getAnimations({ subtree: true }).length)); await r.close();
   }
   // the three small drawings: each moves, for about three seconds, and ends as the page was built. Leaving in the middle stops them too
   // the ball turns all the way, so nearly every frame is new; the controller repeats four (its two buttons go down in turn), the puzzle piece twelve
