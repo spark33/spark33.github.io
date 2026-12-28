@@ -17,6 +17,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # two at once: in one job they take twelve minutes
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['layout,notes,links', 'nav,gate,about,library']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -32,11 +37,11 @@ jobs:
         run: npm run test:e2e
         timeout-minutes: 12 # shorter than the job's, so a run that hangs still leaves its logs
         env:
-          PART: layout,notes,links,nav,gate,library
+          PART: ${{ matrix.part }}
       - name: Keep the logs and screenshots of a failed run
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: test-results
+          name: test-results-${{ strategy.job-index }}
           path: test-results/
           retention-days: 7

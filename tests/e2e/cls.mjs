@@ -28,10 +28,9 @@ export default async () => {
     await sleep(1500); await s.evaluate(() => document.fonts.ready); await sleep(300);
     const z = await state(), cls = await s.evaluate(() => window.__cls);
     const real = !a.loaded.length && z.loaded.includes('Host Grotesk') && (!path.startsWith('/ko') || z.loaded.includes('Site Hangul'));
-    // one known miss: "UI·UX" is 47px wide in Arial and 39px in Host Grotesk, so on a phone the Korean About lead shows one
-    // line more until the font arrives. No width setting fixes it; the page may move by that one line there, no more.
-    // The new English hello (2026-12-27) is a word short of a line in Arial, so its lead shows one line less until then.
-    const known = (path === '/ko/about/' && w === 390) || (path === '/' && w === 1440);
+    // one known miss: the English hello (2026-12-27) is a word short of a line in Arial, so its lead shows one line less until
+    // the font arrives. The page may move by that one line there, no more.
+    const known = path === '/' && w === 1440;
     if (known) { ok(`${path} ${w}: slow fonts move the page by one line of the lead at most (CLS < 0.03; known miss)`, real && cls < 0.03, `${a.box} -> ${z.box} CLS=${cls.toFixed(4)}`); await s.close(); continue; }
     ok(`${path} ${w}: slow fonts don't rewrap the title or lead, or move the page (CLS < 0.02)`, real && a.box === z.box && cls < 0.02, `${a.box} -> ${z.box} CLS=${cls.toFixed(4)} fonts ${a.loaded.length} -> ${z.loaded.join('+')}`);
     await s.close();

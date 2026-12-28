@@ -1,52 +1,58 @@
 ---
-// About (site v2, 2026-12-21, from prototypes/seanpark-site/about.html): the claim, the lead on column 4, then three
-// blocks, heading on column 1: where I'm from (Sean's own story and songs, src/i18n.ts), where I've worked (the places,
-// with what I did at each and what you can open from it, src/data/site.ts), and how I work (drafted for Sean on
-// 2026-12-27; a To write slot when the copy in src/i18n.ts is a placeholder).
+// About (2026-12-28, from the page Sean had Informe draw): a hello with three small drawings in it, the song with its dandelion, then
+// where I'm from (Sean's own story, with the moves on a map) and where I've worked (three rows, as on the home).
+// The words are in src/i18n.ts, the jobs in src/data/site.ts, the drawings in src/lib/drawings.ts, the map in src/lib/route.ts.
 import Base from '../layouts/Base.astro';
-import { forLang, isPh } from '../data/site';
+import { forLang, isPh, PHOTO, SONG } from '../data/site';
 import { UI, loc, type Lang } from '../i18n';
+import { ink } from '../lib/pen';
+import { DOODLES, DANDELION, dandelion } from '../lib/drawings';
+import { LAND, STOPS, JEJU, HOPS } from '../lib/route';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang], v = t.v2, { EXPERIENCE } = forLang(lang);
-const what = (s: string) => { const x = s.replace(/^(Placeholder|작성 예정)\s*:\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+const t = UI[lang], v = t.v2, r = v.route, { EXPERIENCE } = forLang(lang);
+const doodle = (k: string) => `<span class="doodle" data-doodle="${k}" aria-hidden="true"><svg class="drawn" viewBox="0 0 ${DOODLES[k].w} 40" width="${DOODLES[k].w}" height="40">${ink(DOODLES[k].at(0), 5)}</svg></span>`;
+const song = `<a class="link" id="song" href="${SONG.url}" target="_blank" rel="noopener"${lang === 'ko' ? ' lang="en"' : ''}>${SONG.title}</a>`;
+// [ ] keeps a drawing on the line of its word
+const hello = v.helloText.map((p) => p.replace(/\[(.+?)\]/g, '<span class="nowrap">$1</span>').replace(/\{(\w+)\}/g, (_, k) => (k === 'song' ? song : doodle(k))));
+const D = DANDELION;
 ---
 <Base lang={lang} page="about" type="profile" title={v.aboutTitle} description={v.aboutDesc}>
-  <section class="wrap grid page-head" aria-labelledby="claim">
-    <h1 class="t-title" id="claim">{t.about[0]}</h1>
-    <div class="lead t-h2-plain"><p>{v.aboutDek}</p></div>
+  <section class="about-page" aria-labelledby="claim">
+    <div class="wrap grid page-head">
+      <h1 class="t-title" id="claim">{v.hello}</h1>
+      {PHOTO.src && <img class="photo" src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={v.photoAlt} />}
+      <div class="lead t-h2-plain">
+        {hello.map((p) => <p set:html={p} />)}
+        <span class="dandelion" aria-hidden="true"><svg class="drawn" viewBox={`0 0 ${D.w} ${D.h}`} width={D.w} height={D.h}><g class="rest" set:html={ink(dandelion(D.still), 3)} /><g class="live" /></svg></span>
+      </div>
+    </div>
   </section>
   <section class="wrap sec first essay about-body">
     <div class="grid block essay-block" id="from">
       <h2 class="t-h2 col-head">{v.from}</h2>
-      <div class="col-body">
-        {!isPh(t.journey[0]) && t.journey.map((p) => <p class="measure" set:html={p} />)}
-        <p class="measure">{t.songs}</p>
+      <div class="col-body beside">
+        <div>{!isPh(t.journey[0]) && t.journey.map((p) => <p class="measure" set:html={p} />)}</div>
+        <figure class="route">
+          <svg viewBox="0 0 350 168" role="img" aria-label={r.alt}>
+            <path class="land" d={LAND} />
+            <g class="hops">{HOPS.map((d) => <path d={d} />)}</g>
+            {Object.values(STOPS).map(({ at }) => <circle class="stop" cx={at[0]} cy={at[1]} r="4" />)}
+            <circle class="stop home" cx={JEJU.at[0]} cy={JEJU.at[1]} r="2.8" />
+            {Object.entries({ ...STOPS, jeju: JEJU }).map(([k, s]) => <text class="city" x={s.name[0]} y={s.name[1]} text-anchor={s.name[2]}>{r[k as keyof typeof r]}</text>)}
+          </svg>
+        </figure>
       </div>
     </div>
     <div class="grid block essay-block" id="places">
       <h2 class="t-h2 col-head">{v.places}</h2>
       <div class="col-body">
         <ul class="cv">
-          {EXPERIENCE.map((e) => (
-            <li>
-              <span class="org">{e.company}, {e.where}</span>
-              <span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span>
-              {e.did && <p class="did measure" set:html={e.did.replace(/ data-card="[^"]*"| style="view-transition-name:[^"]*"/g, '')} />}
-              {e.art && <p class="art">{e.art.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}</p>}
-            </li>
-          ))}
+          {EXPERIENCE.map((e) => <li><span class="org">{e.company}, {e.where}</span><span class="what t-num">{e.role.replace(/ \+ /g, '\u00a0+\u00a0')} · <span class="nowrap">{e.years}</span></span></li>)}
         </ul>
         <p class="links more"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a></p>
       </div>
     </div>
-    <div class="grid block essay-block" id="how">
-      <h2 class="t-h2 col-head">{v.how}</h2>
-      <div class="col-body">
-        {isPh(t.aboutPh)
-          ? <div class="towrite" role="note"><p class="tw-label">{v.toWrite}{v.tw.how}</p><p class="tw-what">{what(t.aboutPh)}</p></div>
-          : t.aboutPh.split('\n').map((p) => <p class="measure">{p}</p>)}
-      </div>
-    </div>
   </section>
 </Base>
+<script>import '../scripts/drawn';</script>
