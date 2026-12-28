@@ -495,7 +495,7 @@ main{ overflow-x:clip; }
 .skip:focus{ top:var(--s2); }
 
 /* ---- nav: moon + name on edge A; Work, About; the other language, its letters on the page's right edge ---- */
-.snav{ display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--s6); padding-top:var(--s3); min-height:72px; }
+.snav{ display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--s4); padding-top:var(--s3); min-height:72px; }
 .snav .name{ display:inline-flex; align-items:center; gap:var(--s3); min-height:44px; margin-right:auto;
   font-weight:var(--sans-w-strong); text-decoration:none; }
 .moon{ width:18px; height:18px; flex:none; overflow:visible; }
@@ -507,8 +507,8 @@ main{ overflow-x:clip; }
 @media (hover:hover){ .snav .links a:hover, .snav .langto:hover{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.3em; } }
 .snav .langto{ justify-content:flex-end; }
 @media (max-width:47.99em){
-  .snav{ column-gap:var(--s3); padding-top:var(--s2); }
-  .snav .links{ gap:var(--s3); }
+  .snav{ column-gap:var(--s2); padding-top:var(--s2); }
+  .snav .links{ gap:var(--s4); }   /* the name, both links and the other language fit one row from 320 up */
 }
 
 /* ---- page head: the h1 (display on the home, title everywhere else), the lead on edge B (column 4), notes on edge C (column 9) ---- */
