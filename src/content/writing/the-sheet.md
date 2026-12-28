@@ -1,6 +1,6 @@
 ---
 title: We replaced Jira with a board that updates itself
-dek: It keeps the parts of our spreadsheet and Jira that worked, fixes the parts that were a pain, and connects to GitHub and Slack. Now anyone in the company can look up what’s going out when.
+dek: It keeps what worked in our spreadsheet and Jira, fixes what was a pain, and connects to GitHub and Slack. Now anyone in the company can look up what’s going out when.
 lens: Building
 order: 1
 stage: essay
