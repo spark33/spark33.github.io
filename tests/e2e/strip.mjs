@@ -23,7 +23,7 @@ export default async () => {
   for (const [w, h, mobile] of [[1440, 900, false], [820, 1180, false], [390, 844, true]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h, mobile });
     for (const s of ['palette', 'the-sheet', 'redesign-skill', 'data-model', 'sola']) {
-      await p.goto('about:blank'); await p.goto(B + L + '/', { waitUntil: 'networkidle0' }); await sleep(600);
+      await p.goto(B + L + '/', { waitUntil: 'networkidle0' }); await sleep(600);
       await p.evaluate((s) => { const u = document.querySelector('.strip ul'), l = document.querySelector(`.strip a[href="#story-${s}"]`).parentElement; u.scrollTo({ left: l.offsetLeft - u.firstElementChild.offsetLeft, behavior: 'instant' }); }, s); await sleep(250);
       const c = await slow(p), xy = await at(p, s); if (!mobile) { await p.mouse.move(...xy); await sleep(100); }
       const was = await p.$eval(`.strip a[href="#story-${s}"] img`, (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width]; });
@@ -66,10 +66,10 @@ export default async () => {
     await p.mouse.move(cx, cy); await p.mouse.down(); await p.mouse.move(cx + 3, cy); await p.mouse.up(); await sleep(400);
     ok('strip: a press that moves 3px is still a click', /^#story-/.test((await row(p)).hash));
     // pointing at a picture: it comes closer inside its gap, and no box moves
-    await p.goto('about:blank'); await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600); await p.mouse.move(700, 100); await sleep(400);
+    await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600); await p.mouse.move(700, 100); await sleep(400);
     const boxes = () => p.$$eval('.strip :is(li, a, span), .under-strip', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(Math.round).join(); }).join('|')), im = () => p.$$eval('.strip img', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.right, b.width]; }));
     const b0 = await boxes(), i0 = await im(); await p.mouse.move(...await at(p, 'the-sheet')); await sleep(500); const i1 = await im();
-    ok('strip: pointing at a picture brings only that one closer, clear of its neighbors, and moves no box', b0 === await boxes() && i1[1][2] > i0[1][2] * 1.02 && i1[1][2] < i0[1][2] * 1.04 && i1[0].join() === i0[0].join() && i1[2].join() === i0[2].join() && i1[1][0] > i1[0][1] + 8 && i1[1][1] < i1[2][0] - 8, JSON.stringify([i0, i1]));
+    ok('strip: pointing at a picture brings only that one closer, clear of its neighbors, and moves no box', b0 === await boxes() && i1[1][2] > i0[1][2] * 1.02 && i1[1][2] < i0[1][2] * 1.04 && i1[0].join() === i0[0].join() && i1[2].join() === i0[2].join() && i1[1][0] > i1[0][1] + 8 && i1[1][1] < i1[2][0] - 8, JSON.stringify([i0, i1, await p.evaluate(() => ['(hover:hover)', '(pointer:fine)'].map((q) => matchMedia(q).matches).concat(document.querySelectorAll('.strip a:hover').length, document.documentElement.className))]));
     ok('strip: five pictures of one size', r0.length === 5 && new Set(r0).size === 1, r0.join());
     await p.close(); }
 

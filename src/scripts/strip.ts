@@ -16,9 +16,10 @@ const radius = (e: Element) => parseFloat(getComputedStyle(e).borderTopLeftRadiu
 
 // where the picture lands: the figure's own box, and the picture's place in it
 function landing(story: Element, a: HTMLElement, shape: number): { pic: Element; fig: DOMRect; to: Box } | null {
-  const seen = (e: Element | null) => !!e && e.getClientRects().length > 0;
+  const inView = (e: Element | null) => { const r = e?.getBoundingClientRect(); return !!r && r.width > 0 && r.top < innerHeight - 80 && r.bottom > 80; };
   const cut = a.dataset.on ? story.querySelector(`.pbody ${a.dataset.on}`) : null;
-  const pic = seen(cut) ? cut! : [...story.querySelectorAll('.pbody :is(img, svg[role=img]), .pbody figure')].find(seen);
+  // the part it was cut from, or else the figure's first picture: on a phone the calendar's after is a screen further down than its before
+  const pic = inView(cut) ? cut! : [...story.querySelectorAll('.pbody :is(img, svg[role=img]), .pbody figure')].find(inView);
   if (!pic) return null;
   const fig = pic.getBoundingClientRect(), whole = { left: fig.left, top: fig.top, width: fig.width, height: fig.width * shape };
   if (pic !== cut) return { pic, fig, to: whole };
@@ -36,7 +37,7 @@ function landing(story: Element, a: HTMLElement, shape: number): { pic: Element;
 function travel(a: HTMLAnchorElement, img: HTMLImageElement, from: DOMRect) {
   land();
   const story = document.getElementById(a.hash.slice(1)), end = story && landing(story, a, from.height / from.width);
-  if (!end || end.fig.top > innerHeight - 80 || end.fig.bottom < 80) return; // it would land where you can't see it
+  if (!end) return; // nowhere in view to land
   const { pic, fig, to } = end, box = document.createElement('div'), im = img.cloneNode() as HTMLImageElement;
   const top = Math.min(from.top, to.top), low = Math.max(from.bottom, to.top + to.height), px = (n: number) => n.toFixed(1) + 'px';
   box.className = 'strip-fly'; box.setAttribute('aria-hidden', 'true'); im.removeAttribute('fetchpriority'); im.loading = 'eager';
