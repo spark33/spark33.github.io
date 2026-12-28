@@ -9,8 +9,8 @@ import { drawn } from '../lib/essay';
 interface Props { lang: Lang; of: 'studio' | 'store' }
 const { lang, of } = Astro.props;
 type Shot = [file: string, name: string, note: string, alt: string];
-const H: Record<string, number> = { studio: 648, store: 708, search: 762 };
-const PHONE: Record<string, string> = { studio: '0 0 600 466', 'store-before': '580 0 620 400', 'store-after': '0 0 620 400', 'search-before': '580 0 620 394', 'search-after': '0 0 620 394' }; // the Store's cut follows its search box
+const H: Record<string, number> = { studio: 664, store: 708, search: 762 };
+const PHONE: Record<string, string> = { studio: '0 0 600 482', 'store-before': '580 0 620 400', 'store-after': '0 0 620 400', 'search-before': '580 0 620 394', 'search-after': '0 0 620 394' }; // the Store's cut follows its search box
 const W: Record<Lang, Record<Props['of'], { cap: string; shots: Shot[] }>> = {
   en: {
     studio: { cap: 'Three layouts for Studio, as prototypes. The school, the student and the chatbots are made up.', shots: [
