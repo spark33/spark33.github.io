@@ -107,7 +107,7 @@ for (const c of cards) {
   if (!fit.ok) { bad++; console.error('does not fit', c.out); }
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   fs.mkdirSync(path.dirname(path.join(root, c.out)), { recursive: true });
-  await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : c.strip ? { type: 'webp', quality: 82 } : { type: 'jpeg', quality: 88 }) });
+  await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : c.strip ? { type: 'webp', quality: 76 } : { type: 'jpeg', quality: 88 }) });
   console.log(c.out, fit.s, c.title);
 }
 await browser.close();
