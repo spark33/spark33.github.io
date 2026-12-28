@@ -17,14 +17,14 @@ interface Run { a: End; b: End; bend?: number; c?: [Pt, Pt]; at?: number; off?: 
 /** own: a box as wide as its name needs. */
 interface Layout { w: number; h: number; top: number; box: [number, number]; own?: Record<string, number>; at: Record<string, Pt>; runs: Run[] }
 
-const NOUNS: Record<Lang, Record<string, string>> = {
+export const NOUNS: Record<Lang, Record<string, string>> = {
   en: { user: 'User', track: 'Track', play: 'Play', artist: 'Artist', album: 'Album', playlist: 'Playlist', device: 'Device', plan: 'Plan', session: 'Session' },
   ko: { user: '사용자', track: '곡', play: '재생', artist: '아티스트', album: '앨범', playlist: '플레이리스트', device: '기기', plan: '요금제', session: '세션' },
 };
 const lines = (v: string[]): Line[] => ([['user', 'track'], ['user', 'play'], ['play', 'track'], ['user', 'artist'], ['artist', 'album'], ['track', 'album'], ['user', 'playlist'],
   ['track', 'playlist'], ['device', 'track'], ['plan', 'user'], ['user', 'session'], ['user', 'user'], ['track', 'track']] as const)
   .map(([from, to], i) => ({ from, to, verb: v[i], ...(i === 12 ? { dashed: true as const } : {}) }));
-const LINES: Record<Lang, Line[]> = {
+export const LINES: Record<Lang, Line[]> = {
   en: lines(['likes', 'presses', 'is of', 'follows', 'makes', 'is in', 'edits', 'is in', 'has', 'covers', 'is in', 'follows', 'is like']),
   ko: lines(['좋아한다', '누른다', '기록한다', '팔로우한다', '낸다', '들어 있다', '편집한다', '들어 있다', '담고 있다', '묶는다', '참여한다', '팔로우한다', '비슷하다']),
 };

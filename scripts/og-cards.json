@@ -15,9 +15,30 @@
   "dek": "Deloitte’s Business Chemistry, and how the mix came together on the team I lead."
  },
  "/og/data-model.jpg": {
-  "title": "Finding use cases in the data model: a walkthrough with Spotify"
+  "title": "Finding use cases in the data model: a walkthrough with Spotify",
+  "shows": [
+   "User",
+   "Play",
+   "Track",
+   "presses",
+   "is of"
+  ]
  },
  "/strip/data-model-en.webp": {
+  "title": "Finding use cases in the data model: a walkthrough with Spotify",
+  "shows": [
+   "User",
+   "Play",
+   "Track",
+   "Playlist",
+   "presses",
+   "is of",
+   "likes",
+   "edits",
+   "is in"
+  ]
+ },
+ "/strip/data-model-before-en.webp": {
   "title": "Finding use cases in the data model: a walkthrough with Spotify"
  },
  "/og/palette.jpg": {
@@ -56,16 +77,25 @@
  "/og/sola.jpg": {
   "title": "Building an AI assistant that sends me one reminder a morning",
   "shows": [
-   "09:17",
-   "Overdue: Wednesday’s bookings block. Done, or move to Sat 09:30?"
+   "9:17",
+   "Money tasks",
+   "Tonight",
+   "Key dates",
+   "Overdue"
   ]
  },
  "/strip/sola-en.webp": {
   "title": "Building an AI assistant that sends me one reminder a morning",
   "shows": [
-   "09:17",
-   "Overdue: Wednesday’s bookings block. Done, or move to Sat 09:30?"
+   "9:17",
+   "Money tasks",
+   "Tonight",
+   "Key dates",
+   "Overdue"
   ]
+ },
+ "/strip/sola-before-en.webp": {
+  "title": "Building an AI assistant that sends me one reminder a morning"
  },
  "/og/sparkle.jpg": {
   "title": "The sparkle icon was a shrug",
@@ -111,9 +141,30 @@
   "dek": "딜로이트의 Business Chemistry 이야기, 그리고 내가 이끄는 팀이 그 조합을 맞춰 간 과정."
  },
  "/og/ko/data-model.jpg": {
-  "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로"
+  "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로",
+  "shows": [
+   "사용자",
+   "재생",
+   "곡",
+   "누른다",
+   "기록한다"
+  ]
  },
  "/strip/data-model-ko.webp": {
+  "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로",
+  "shows": [
+   "사용자",
+   "재생",
+   "곡",
+   "플레이리스트",
+   "누른다",
+   "기록한다",
+   "좋아한다",
+   "편집한다",
+   "들어 있다"
+  ]
+ },
+ "/strip/data-model-before-ko.webp": {
   "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로"
  },
  "/og/ko/palette.jpg": {
@@ -152,16 +203,25 @@
  "/og/ko/sola.jpg": {
   "title": "아침에 한 번만 알리는 AI 비서 만들기",
   "shows": [
-   "09:17",
-   "밀린 일: 수요일에 하려던 예약. 다 하셨나요?"
+   "9:17",
+   "돈 관련 할 일",
+   "오늘 저녁",
+   "기념일",
+   "밀린 일"
   ]
  },
  "/strip/sola-ko.webp": {
   "title": "아침에 한 번만 알리는 AI 비서 만들기",
   "shows": [
-   "09:17",
-   "밀린 일: 수요일에 하려던 예약. 다 하셨나요?"
+   "9:17",
+   "돈 관련 할 일",
+   "오늘 저녁",
+   "기념일",
+   "밀린 일"
   ]
+ },
+ "/strip/sola-before-ko.webp": {
+  "title": "아침에 한 번만 알리는 AI 비서 만들기"
  },
  "/og/ko/sparkle.jpg": {
   "title": "반짝이 아이콘은 사실 ‘글쎄요’였다",

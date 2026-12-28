@@ -27,7 +27,6 @@ function landing(story: Element, a: HTMLElement, shape: number): { pic: Element;
   if (pic !== cut) return { pic, fig, to: whole };
   // the part of the file the figure shows: a phone may show a cut of it (figures.ts, data-phone)
   let [x, y, w, h] = a.dataset.at!.split(' ').map(Number), W = +pic.getAttribute('width')!, H = +pic.getAttribute('height')!;
-  if (pic instanceof SVGSVGElement) { const v = pic.viewBox.baseVal; [x, y, W, H] = [x - v.x, y - v.y, v.width, v.height]; }
   const src = [...(pic.closest('picture')?.querySelectorAll<HTMLSourceElement>('source[data-crop]') ?? [])].find((s) => matchMedia(s.media).matches);
   if (src) { const [cx, cy, cw, ch] = src.dataset.crop!.split(' ').map(Number); [x, y, W, H] = [x - cx * W, y - cy * H, cw * W, ch * H]; }
   const k = fig.width / W, to = { left: fig.left + x * k, top: fig.top + y * k, width: w * k, height: h * k };

@@ -1,6 +1,6 @@
 // What moves inside the pictures of the home's strip (from julius.fm, whose cards are short silent films; 2026-12-28). Each picture has one
 // small motion that says what its piece is about: the old screen changes into the new one, tasks land on the board, lines get drawn, the
-// message arrives. It's a layer over the still picture (.strip-lay), made of the same pictures and the story's own drawing, it ends on the still
+// message arrives. It's a layer over the still picture (.strip-lay), made of the same pictures, it ends on the still
 // picture, and then it's gone. So the still picture is what you see first, last and most of the time.
 // They take turns from left to right: one starts every GAP, and none again before REST is over. Only pictures at least half on screen move, once
 // the page is loaded (strip.ts fetches this script then too). All of it holds still while the row moves, while a picture travels and in a hidden tab. The button under the row stops it.
@@ -17,7 +17,7 @@ const pc = (n: number) => +(n * 100).toFixed(3) + '%';
 
 type Step = [el: Element, frames: PropertyIndexedKeyframes, at: number, ms: number, easing: string];
 /** Puts a picture's layers in `lay` and says how they move, and when it's over. */
-type Scene = (lay: HTMLElement, src: string, lang: 'en' | 'ko') => Promise<[Step[], number]>;
+type Scene = (lay: HTMLElement, src: string) => Promise<[Step[], number]>;
 
 // one more copy of a picture, exactly over the still one; clip: the only part of it that shows
 async function layer(to: HTMLElement, src: string, clip = '') {
@@ -44,29 +44,12 @@ const SCENES: Record<string, Scene> = {
     }
     return [steps, 3900];
   },
-  // the nouns, then the lines between them and their verbs, and the ring last. The drawing is the story's own
-  'data-model': async (lay) => {
-    const { on, at: [X, Y, W, H] } = CUT['data-model'], svg = document.querySelector(`#story-data-model ${on}`)!.cloneNode(true) as SVGSVGElement, steps: Step[] = [];
-    for (const a of ['class', 'role', 'aria-label']) svg.removeAttribute(a);
-    svg.setAttribute('viewBox', [X, Y, W, H].join(' ')); svg.querySelector('.nouns')!.setAttribute('font-size', '20'); lay.append(part('strip-ground'), svg);
-    const lines = [...svg.querySelectorAll<SVGPathElement>('.lines path')], words = [...svg.querySelectorAll<SVGElement>('.verbs > *')], ring = svg.querySelector('.ring')!;
-    const draw = (p: Element, t: number, ms: number) => { p.setAttribute('pathLength', '1'); p.classList.add('drawn'); steps.push([p, { strokeDashoffset: [1, 0] }, t, ms, DRAW], [p, { opacity: [0, 1] }, t, 1, 'linear']); };
-    let t = 700;
-    for (let i = 0; i < lines.length; i += 2) {
-      const b = lines[i].getBBox(), [patch, verb] = [words[i], words[i + 1]], [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => +patch.getAttribute(k)!);
-      if (x < X + 3 || x + w > X + W - 3 || y < Y + 3 || y + h > Y + H - 3) { patch.remove(); verb.remove(); } // the edge would cut it (og.mjs does the same)
-      else steps.push([patch, { opacity: [0, 1] }, t + 200, 1, 'linear'], [verb, { opacity: [0, 1] }, t + 250, 300, 'ease']);
-      if (b.x > X + W || b.x + b.width < X || b.y > Y + H || b.y + b.height < Y) continue; // not in this part of the drawing
-      if (!lines[i].matches('.inferred')) draw(lines[i], t, 600);
-      steps.push([lines[i + 1], { opacity: [0, 1] }, t + 450, 150, 'linear']); t += 130;
-    }
-    draw(ring, t + 500, 800);
-    return [steps, t + 500 + 800 + 500];
-  },
-  // the time is there; the message comes in under it
-  sola: async (lay, src, lang) => {
-    const top = pc(MESSAGE[lang]); lay.append(part('strip-ground', { top }));
-    return [[[await layer(lay, src, `inset(${top} 0 0 0)`), { opacity: [0, 1], transform: ['translateY(6%)', 'none'] }, 1300, 700, OUT]], 2600];
+  // the things, then the lines between them and their verbs, from left to right
+  'data-model': async (lay, src) => [[[await layer(lay, before(src)), { clipPath: ['inset(0 0 0 0)', 'inset(0 0 0 100%)'] }, 1100, 1700, DRAW]], 3300],
+  // the clock is there; the message comes in beside it
+  sola: async (lay, src) => {
+    await layer(lay, before(src));
+    return [[[await layer(lay, src, `inset(0 0 0 ${pc(MESSAGE)})`), { opacity: [0, 1], transform: ['translateX(8%)', 'none'] }, 1300, 700, OUT]], 2600];
   },
 };
 
@@ -90,7 +73,7 @@ function copy(pic: HTMLElement): HTMLElement {
 export function player(ul: HTMLElement, button: HTMLButtonElement): Player {
   const none = { hold() {}, copy };
   if (still() || saver()) return none;
-  const lang = document.documentElement.lang === 'ko' ? 'ko' : 'en', held = new Set<string>(['load']), end = new AbortController(), how = { signal: end.signal };
+  const held = new Set<string>(['load']), end = new AbortController(), how = { signal: end.signal };
   const cards: Card[] = [...ul.querySelectorAll<HTMLElement>('.strip-pic')].map((pic) => {
     const lay = part('strip-lay'); lay.setAttribute('aria-hidden', 'true');
     return { pic, lay, id: pic.closest('a')!.hash.replace('#story-', ''), ms: 0, state: 'no' as const, seen: false, due: 0, on: [] };
@@ -107,7 +90,7 @@ export function player(ul: HTMLElement, button: HTMLButtonElement): Player {
 
   async function load(c: Card) {
     if (c.state !== 'no') return; c.state = 'loading';
-    try { c.pic.append(c.lay); const img = c.pic.querySelector('img')!; await img.decode(); [c.steps, c.ms] = await SCENES[c.id](c.lay, img.currentSrc || img.src, img.src.endsWith('-ko.webp') ? 'ko' : 'en'); c.state = 'ready'; } catch { c.state = 'failed'; c.lay.remove(); } // it stays a still picture
+    try { c.pic.append(c.lay); const img = c.pic.querySelector('img')!; await img.decode(); [c.steps, c.ms] = await SCENES[c.id](c.lay, img.currentSrc || img.src); c.state = 'ready'; } catch { c.state = 'failed'; c.lay.remove(); } // it stays a still picture
     tick();
   }
   function start(c: Card) {

@@ -152,17 +152,7 @@ header.wrap{ position:relative; z-index:2; }
 .strip-lay{ position:absolute; inset:0; overflow:clip; border-radius:var(--r-picture); visibility:hidden; }   /* rounded itself too: Chrome paints black corners on a drawing that moves in a rounded box */
 .strip-lay.on{ visibility:visible; }
 .strip-lay > *, .strip-task > img{ position:absolute; inset:0; }
-.strip-ground{ background:var(--card); }
 .strip-ring{ position:absolute; border:2px solid #D15F42; border-radius:var(--r-control); }   /* the ring in the piece's film */
-.strip-lay svg{ width:100%; height:100%; }   /* the data model as og-card.html draws it: ink on the card gray */
-.strip-lay svg path{ fill:none; stroke:var(--ink); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-.strip-lay svg .ring{ stroke-width:2.4; }
-.strip-lay svg .drawn{ stroke-dasharray:1; }
-.strip-lay svg rect{ fill:var(--ground); stroke:var(--ink); stroke-width:1.5; }
-.strip-lay svg .verbs rect{ fill:var(--card); stroke:none; }
-.strip-lay svg text{ fill:var(--ink); text-anchor:middle; }
-.strip-lay .nouns text{ font-family:var(--sans); font-weight:var(--sans-w-strong); }
-.strip-lay .verbs text{ font-family:var(--hand-live); font-weight:var(--hand-pen-w); }
 .strip span{ display:block; margin-top:var(--s3); font-weight:var(--sans-w-strong); line-height:var(--lh-heading); text-wrap:balance; }
 @media (hover:hover){ .strip a:hover span{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.16em; text-decoration-color:var(--link); } }
 @media (hover:hover) and (pointer:fine){

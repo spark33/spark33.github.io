@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { B, CARDS, EN, KO, LISTED, size, gone, sleep, ok, mk, audit, colLeft } from '../helpers.mjs';
 
 // Real Baze screens, the case study's edges, tonight's moon, share cards per piece
@@ -31,6 +32,10 @@ export default async () => {
     const m = await p.evaluate(() => { const s = document.querySelector('.site-foot svg.moon'), c = s.querySelector('circle'), pth = s.querySelector('path'); return { d: pth.getAttribute('d'), lit: getComputedStyle(pth).fill, ring: getComputedStyle(c).stroke, dark: getComputedStyle(c).fill, field: getComputedStyle(document.querySelector('.site-foot')).backgroundColor }; });
     ok('moon: the footer moon draws tonight\'s lit side in the field\'s ink, the rest open', /^M /.test(m.d) && m.lit === 'rgb(255, 255, 255)' && m.dark === 'none' && m.field === 'rgb(0, 120, 191)', JSON.stringify(m));
     await p.close(); }
+  // the cutouts in the home's and the share cards' pictures: every file has its source and a license that lets it be used
+  { const dir = new URL('../../scripts/pictures/', import.meta.url), rows = readFileSync(new URL('CREDITS.csv', dir), 'utf8').trim().split('\n').slice(1), files = readdirSync(dir).filter((f) => f.endsWith('.webp'));
+    ok('cutouts: every file is credited, public domain or CC0', files.length > 0 && rows.length === files.length && files.every((f) => rows.some((r) => r.startsWith(f + ',') && /,(Public domain|CC0),https:\/\//.test(r))), files.join()); }
+
   // every piece has its own share card, in its language, and the file is there; so do the case study and the resumes
   // what each card says (scripts/og-cards.json, written with the pictures) is still what its page says
   const p = await mk();
