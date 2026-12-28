@@ -1,0 +1,2 @@
+export PATH=$(ls -d /opt/hostedtoolcache/node/24.*/x64/bin | tail -1):$PATH
+git clone -q --depth 1 -b lab/20261228-gallery https://github.com/spark33/spark33.github.io site; export OUT=$PWD/out PART=strip-play; mkdir -p out; cd site; git apply --whitespace=nowarn ../p.patch; npm ci --no-audit --no-fund >../out/npm.txt 2>&1; npm test >../out/npm-test.txt 2>&1; N=$?; bash tests/run.sh; C=$?; echo npm-test=$N >> ../out/summary.txt; exit $((C+N))
