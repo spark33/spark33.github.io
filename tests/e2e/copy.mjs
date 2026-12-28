@@ -53,13 +53,13 @@ export default async () => {
   // keyboard: the skip link first, then every stop shows a focus ring
   await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
   const seen = [];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 21; i++) {
     await p.keyboard.press('Tab'); await sleep(120);
     seen.push(await p.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); return `${a.tagName}${a.id ? '#' + a.id : ''}${a.className ? '.' + String(a.className).split(' ')[0] : ''}:${(a.textContent || '').trim().slice(0, 14)}:${(cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none' ? 'ring' : 'NORING'}`; }));
   }
   ok('keyboard: the skip link comes first', /^A\.skip/.test(seen[0]), seen[0]);
   ok('keyboard: every stop shows a focus ring', seen.every((s) => s.endsWith('ring') && !s.endsWith('NORING')), seen.join(' > '));
-  ok('keyboard: the picture that opens at full size is a stop', seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
+  ok('keyboard: a film’s button and the picture that opens at full size are stops', seen.some((s) => s.startsWith('BUTTON.clip-b')) && seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
   // Enter on the link of a story opens the piece
   await p.evaluate(() => document.querySelector('#writing .story .links a').focus()); await sleep(200);
   await p.keyboard.press('Enter'); await sleep(1000);
