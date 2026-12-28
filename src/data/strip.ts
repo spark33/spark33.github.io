@@ -11,5 +11,5 @@ export const CUT: Record<string, Cut> = {
 /** The two boxes for one new task on the planning board, in the figure's own px: left, top, width, height. Under each of them the same day's
  *  second lane is empty, `below` px further down: that's what the board looks like before the task is on it. */
 export const TASKS: { at: [number, number, number, number]; below: number }[] = [{ at: [1820, 574, 314, 102], below: 116 }, { at: [1656, 1174, 314, 102], below: 112 }];
-/** Where the clock ends and the hand with the message starts in sola's picture, as a share of its width. */
-export const MESSAGE = 366 / 1200;
+/** The empty gap between the clock and the hand with the message in sola's picture (374 to 404 of its 1200px), as a share of its width. */
+export const MESSAGE = 390 / 1200;
