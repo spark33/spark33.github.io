@@ -5,9 +5,9 @@ import { BASICS } from './contents';
 import { UI, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const v = UI[lang].v2, words = UI[lang].writing[0] + ' · ' + v.work + ' · ' + UI[lang].about[0];
+const v = UI[lang].v2, words = UI[lang].name + ' · ' + v.work + ' · ' + UI[lang].about[0];
 const ROLE: Record<string, string> = {
-  '--ground': 'The page', '--ink': 'Text', '--muted': 'Captions, deks, facts', '--line': 'Edges that only divide', '--spec': 'Links, the hand, the filled button, the footer',
+  '--ground': 'The page', '--ink': 'Text', '--muted': 'Captions, deks, facts', '--line': 'Edges that only divide', '--spec': 'Links, the hand, the footer',
   '--iface': 'Highlighter. A fill, with ink on it', '--code': 'A mark, never words', '--code-text': 'Green as words', '--decide-ink': 'The one decision mark. Never words',
   '--card': 'Cards, and behind demos', '--wash': 'Behind code and picked rows', '--hatch': 'Stripes behind a demo', '--control': 'Outline of a small button',
 };

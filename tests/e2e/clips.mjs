@@ -2,7 +2,7 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 
 // Clips (2026-12-28): a short silent film in a picture's place. Nothing of it loads before you reach it; it plays once by itself, a button stops it and
 // plays it again, and it stops while it's off screen. Reduced motion, data saver and, for the planning board's, a phone: a picture with a play button.
-const ON = [['/', '#story-palette', 'screens'], ['/writing/the-sheet/', 'main', 'request'], ['/writing/palette/', 'main', 'screens']];
+const ON = [['/', '#story-palette', 'screens'], ['/work/the-sheet/', 'main', 'request'], ['/work/palette/', 'main', 'screens']];
 const at = (p, sel) => p.evaluate((sel) => { const c = document.querySelector(sel + ' .clip'), v = c.querySelector('video'), b = c.querySelector('.clip-b'), a = c.querySelector('a.vplay'), r = (e) => { const x = e.getBoundingClientRect(); return [x.left, x.top + scrollY, x.width, x.height].map(Math.round).join(); }, s = b?.getBoundingClientRect(), k = c.getBoundingClientRect(), i = c.querySelector('img');
   return { on: c.classList.contains('on'), paused: v.paused, ended: v.ended, t: v.currentTime, dur: v.duration, src: v.currentSrc.split('/').at(-1), sound: v.muted, controls: v.controls, b: b && b.textContent, bs: s && [s.width, s.height].join(), inside: !s || (s.right <= k.right && s.bottom <= k.bottom), a: a && a.textContent, box: r(c), img: r(i), pic: i.currentSrc.split('/').at(-1), alt: i.alt.length, cap: r(c.closest('figure').querySelector('figcaption')), h: document.documentElement.scrollHeight }; }, sel);
 const show = async (p, sel) => { await p.evaluate((s) => document.querySelector(s + ' .clip').scrollIntoView({ block: 'center', behavior: 'instant' }), sel); await sleep(300); };
@@ -46,6 +46,6 @@ export default async () => {
   }
   // a page swap: the next page's clip works, and the way back starts afresh
   { const p = await mk(); await p.goto(B + '/', { waitUntil: 'networkidle0' }); await show(p, '#story-palette'); await until(p, '#story-palette', 'v.currentTime > .2');
-    await p.evaluate(() => document.querySelector('#story-palette .links a').click()); await p.waitForFunction(() => location.pathname === '/writing/palette/', { timeout: 6000 }); await sleep(900); await show(p, 'main'); ok('clip: plays after a page swap', await until(p, 'main', 'v.currentTime > .2'));
+    await p.evaluate(() => document.querySelector('#story-palette .links a').click()); await p.waitForFunction(() => location.pathname === '/work/palette/', { timeout: 6000 }); await sleep(900); await show(p, 'main'); ok('clip: plays after a page swap', await until(p, 'main', 'v.currentTime > .2'));
     await p.goBack(); await p.waitForFunction(() => location.pathname === '/', { timeout: 6000 }); await sleep(900); await show(p, '#story-palette'); ok('clip: and on the way back', await until(p, '#story-palette', 'v.currentTime > .2')); await p.close(); }
 };

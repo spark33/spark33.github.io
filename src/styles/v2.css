@@ -181,8 +181,6 @@
   --decide:#FF48B0;       /* the one decision mark (stroke, 3.09:1). Never on static text. */
   --hilite:#FFE800;       /* highlighter: "agreed". Fill only, ink on top */
   --link:var(--spec-text);
-  --action:var(--spec);
-  --action-on:var(--spec-on);
   --focus:var(--spec-text);
 
   /* one colour per meaning (marks) */
@@ -336,13 +334,6 @@ a{ color:inherit; }
 }
 .link.is-hover{ text-decoration-thickness:2px; }
 .plain.is-hover{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em; }
-.action{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px;
-  border-radius:var(--r-control); background:var(--action); color:var(--action-on);
-  font-weight:var(--sans-w-strong); text-decoration:none; border:0; cursor:pointer;
-  transition:transform var(--dur-feedback) var(--ease-out), background-color var(--dur-feedback) var(--ease-out); }
-@media (hover:hover){ .action:hover{ background:color-mix(in srgb, var(--action) 86%, #000); } }
-.action.is-hover{ background:color-mix(in srgb, var(--action) 86%, #000); }
-.action:active, .action.is-press{ transform:scale(.97); }
 :focus-visible, .is-focus{ outline:3px solid var(--focus); outline-offset:3px; border-radius:var(--r-control); }
 
 /* ---------------------------------------------------------------------
@@ -503,7 +494,7 @@ main{ overflow-x:clip; }
 .skip{ position:absolute; left:var(--m); top:-80px; z-index:10; background:var(--ground); padding:var(--s2) var(--s3); }
 .skip:focus{ top:var(--s2); }
 
-/* ---- nav: moon + name on edge A; Work, Writing, About; Email is the one filled action; the other language ---- */
+/* ---- nav: moon + name on edge A; Work, About; the other language, its letters on the page's right edge ---- */
 .snav{ display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--s6); padding-top:var(--s3); min-height:72px; }
 .snav .name{ display:inline-flex; align-items:center; gap:var(--s3); min-height:44px; margin-right:auto;
   font-weight:var(--sans-w-strong); text-decoration:none; }
@@ -514,12 +505,10 @@ main{ overflow-x:clip; }
 .snav .links a, .snav .langto{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; text-decoration:none; }
 .snav .links a[aria-current="page"]{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
 @media (hover:hover){ .snav .links a:hover, .snav .langto:hover{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.3em; } }
-.snav .action{ min-height:44px; padding:0 18px; }
-.snav .acts{ gap:var(--s5); }
+.snav .langto{ justify-content:flex-end; }
 @media (max-width:47.99em){
-  .snav{ column-gap:var(--s4); padding-top:var(--s2); }
-  .snav .links{ order:3; flex-basis:100%; gap:var(--s5); }
-  .snav .acts{ gap:var(--s4); }
+  .snav{ column-gap:var(--s3); padding-top:var(--s2); }
+  .snav .links{ gap:var(--s3); }
 }
 
 /* ---- page head: the h1 (display on the home, title everywhere else), the lead on edge B (column 4), notes on edge C (column 9) ---- */

@@ -1,4 +1,4 @@
-// Each published piece as plain Markdown (/writing/<slug>.md), linked from llms.txt.
+// Each published piece as plain Markdown (/work/<slug>.md), linked from llms.txt.
 import type { APIRoute } from 'astro';
 import { postMd, published } from '../../lib/llms';
 

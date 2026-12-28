@@ -6,7 +6,7 @@ const strip = async () => {
   const PAINTS = { '': '2023 mint #45EC88,Console dark #343543,FactChat blue #1751D0,Violet secondary #9117D0,Cream #F5EDE0,Ink #252525,Coral #FF8680,Coral, strong #DA483E,Link #48607A',
     '/ko': '2023년 민트 #45EC88,콘솔 배경색 #343543,팩트챗 파랑 #1751D0,보라 보조 색상 #9117D0,크림 #F5EDE0,먹색 #252525,코랄 #FF8680,진한 코랄 #DA483E,링크 #48607A' };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [600, 900, true], [390, 844, true], [320, 640, true]]) {
-    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
+    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/work/palette/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => {
       await document.fonts.ready; const bad = [], hex = (c) => '#' + c.match(/\d+/g).slice(0, 3).map((v) => (+v).toString(16).padStart(2, '0')).join('').toUpperCase();
       const words = (e) => { const k = document.createTreeWalker(e, 4), o = []; while (k.nextNode()) { const r = document.createRange(); r.selectNodeContents(k.currentNode); o.push(...r.getClientRects()); } return o.filter((x) => x.width > 1); }, col = (e) => e.closest('.prose').getBoundingClientRect();
@@ -35,14 +35,14 @@ const strip = async () => {
   }
 };
 
-// One color, the whole page (2026-12-26): a choice in the color piece changes the real menu button, links, notes and footer, and the parts shown under it
+// One color, the whole page (2026-12-26): a choice in the color piece changes the real links, notes and footer, and the parts shown under it
 const tint = async () => {
   setPhase('tint');
   const WANT = [['site', 'rgb(0, 120, 191)'], ['factchat', 'rgb(23, 81, 208)'], ['violet', 'rgb(145, 23, 208)'], ['ink', 'rgb(17, 17, 17)']];
   const paint = () => { const g = (q, k) => { const e = document.querySelector(q); return e ? getComputedStyle(e)[k] : 'none'; };
-    return { real: [g('.snav .action', 'backgroundColor'), g('.site-foot', 'backgroundColor'), g('.pend .acts a', 'color')], shown: [g('.tp-nav i', 'backgroundColor'), g('.tp-links u', 'color'), g('.tp-foot', 'backgroundColor')] }; };
+    return { real: [g('.prose p a', 'color'), g('.site-foot', 'backgroundColor'), g('.pend .acts a', 'color')], shown: [g('.tp-links u', 'color'), g('.tp-foot', 'backgroundColor')] }; };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
-    const tag = `tint ${w} ${L || '/en'}`, p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/palette/', { waitUntil: 'networkidle0' });
+    const tag = `tint ${w} ${L || '/en'}`, p = await mk({ w, h, mobile }); await p.goto(B + L + '/work/palette/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready; const f = document.querySelector('.tint'), P = f.querySelector('.tint-page').getBoundingClientRect(), bad = [];
       const walk = document.createTreeWalker(f, 4); while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (!walk.currentNode.data.trim() || e.closest('.sr-only') || getComputedStyle(e).display === 'none') continue; const r = document.createRange(); r.selectNodeContents(walk.currentNode); const inPage = e.closest('.tint-page');
         for (const b of r.getClientRects()) if (b.right > (inPage ? P.right - 8 : f.getBoundingClientRect().right + 1) || b.left < (inPage ? P.left + 8 : f.getBoundingClientRect().left - 1)) bad.push(walk.currentNode.data); if (parseFloat(getComputedStyle(e).fontSize) < 14) bad.push('small ' + walk.currentNode.data); }
@@ -55,7 +55,7 @@ const tint = async () => {
     const before = (await left()).length, seen = [], sizes = new Set(); let blue = [];
     for (const [k] of WANT) { await p.evaluate((k) => document.querySelector(`.tint-${k}`).scrollIntoView({ block: 'center', behavior: 'instant' }), k); await p.click(`.tint-${k}`); await new Promise((r) => setTimeout(r, 260)); seen.push(await p.evaluate(paint)); sizes.add(await size()); if (k !== 'site') blue.push(...await left()); }
     ok(`${tag}: every element that was the site's blue took the choice, none was missed`, before > 20 && !blue.length, JSON.stringify([before, blue.slice(0, 8)]));
-    ok(`${tag}: a click recolors the real menu button, links and footer, and the parts, all alike; nothing moves`, seen.every((s, i) => [...s.real, ...s.shown].every((c) => c === WANT[i][1])) && sizes.size === 1, JSON.stringify([seen, [...sizes]]));
+    ok(`${tag}: a click recolors the real links and footer, and the parts, all alike; nothing moves`, seen.every((s, i) => [...s.real, ...s.shown].every((c) => c === WANT[i][1])) && sizes.size === 1, JSON.stringify([seen, [...sizes]]));
     if (w === 1440) {
       await p.focus('.tint-ink input'); await p.keyboard.press('ArrowLeft'); await new Promise((r) => setTimeout(r, 260));
       ok(`${tag}: arrow keys choose too, with a ring around the choice`, (await p.evaluate(paint)).real[0] === WANT[2][1] && await p.evaluate(() => getComputedStyle(document.querySelector('.tint-violet')).outlineStyle === 'solid'));

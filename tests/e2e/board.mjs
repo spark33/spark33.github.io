@@ -4,7 +4,7 @@ import { B, sleep, ok, mk } from '../helpers.mjs';
 export default async () => {
   const N = { github: 'GitHub', spaces: 'Hugging Face Spaces', 'app-store': 'App Store Connect', polaris: 'Shopify Polaris' };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
-    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/redesign-skill/', { waitUntil: 'networkidle0' });
+    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/work/redesign-skill/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready;
       const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; }, ink = (e) => { const r = document.createRange(); r.selectNodeContents(e); return box(r); };
       const cells = []; for (const e of document.querySelectorAll('.refs li')) { const i = e.querySelector('img'); i.loading = 'eager'; await i.decode(); cells.push({ name: e.querySelector('b').textContent, src: i.currentSrc.match(/([^/]+)\.webp/)[1], alt: i.alt, nat: i.naturalWidth / i.naturalHeight, natW: i.naturalWidth, ...box(i), textT: ink(e.querySelector('p')).t, textR: ink(e.querySelector('p')).r }); }
@@ -24,11 +24,11 @@ export default async () => {
     await p.close();
   }
   // by itself: the before stays long enough to read, then it changes once; pointing at it first leaves it alone
-  for (const touch of [false, true]) { const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/writing/redesign-skill/', { waitUntil: 'networkidle0' });
+  for (const touch of [false, true]) { const p = await mk({ w: 1440, h: 900 }); await p.goto(B + '/work/redesign-skill/', { waitUntil: 'networkidle0' });
     const at = () => p.evaluate(() => document.querySelector('.mo-nav').classList.contains('is-a')); const was = await at();
     await p.evaluate(() => document.querySelector('.mo-nav').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(1500); const read = await at();
     if (touch) { const r = await p.evaluate(() => { const r = document.querySelector('.mo-nav .mo-s').getBoundingClientRect(); return [r.left + 40, r.top + 40]; }); await p.mouse.move(...r); }
     await sleep(2200); const end = await at(); ok(`board: a drawing waits, then changes once by itself${touch ? '; pointing at it stops that' : ''}`, was && read && end === touch, JSON.stringify([was, read, end])); await p.close(); }
-  { const p = await mk({ w: 1440, h: 900, reduced: true }); await p.goto(B + '/writing/redesign-skill/', { waitUntil: 'networkidle0' });
+  { const p = await mk({ w: 1440, h: 900, reduced: true }); await p.goto(B + '/work/redesign-skill/', { waitUntil: 'networkidle0' });
     ok('board: with reduced motion every drawing starts on the after', await p.evaluate(() => [...document.querySelectorAll('.prose figure.mo')].every((f) => !f.classList.contains('is-a')))); await p.close(); }
 };

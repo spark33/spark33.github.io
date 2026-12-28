@@ -33,7 +33,6 @@ export const UI = {
     theme: 'Switch theme',
     // only the lab shows these three: the Seoul clock on /lab/hero/, the back button on /lab/popovers/
     clock: '{now} in Seoul', back: '← Back', backFF: 'Back to where you were',
-    writing: ['Writing'],
     caseStudy: 'Case study',
     about: ['About'],
     // How I work, on About: one paragraph per line. Drafted 2026-12-27 from what Sean said about the team and about agents.
@@ -68,9 +67,9 @@ export const UI = {
     keep: 'Keep reading',
     // 404
     nf: 'There’s nothing at this address.', nfBack: 'Back to the home page',
-    // ── site v2 (2026-12-21, ported from prototypes/seanpark-site): the shell, the home, the writing index, About
+    // ── site v2 (2026-12-21, ported from prototypes/seanpark-site): the shell, the home, Work, About
     v2: {
-      skip: 'Skip to the content', nav: 'Main', work: 'Work', writing: 'Writing', about: 'About', email: 'Email', otherLang: '한국어',
+      skip: 'Skip to the content', nav: 'Main', work: 'Work', about: 'About', otherLang: ['한', '한국어로 보기'],
       foot: 'Email me.', tonight: 'Tonight’s moon: ', copy: ['Copy', 'Copy the email address'], library: 'Library',
       homeTitle: 'Sean Park · Product & Frontend Lead at Mindlogic, Seoul',
       homeDesc: 'I lead product and frontend for Baze, one account for 80+ AI models, at Mindlogic in Seoul. My site has a case study on Baze, a few essays, and a page about me.',
@@ -82,12 +81,12 @@ export const UI = {
         alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models in groups: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud and more.',
         cap: 'Baze’s model picker in December 2026. Super Agent, at the top, picks the model for each step of a job.', try: 'Try it at baze.co',
       },
-      readCase: 'Read the Baze case study', allWriting: 'All writing',
+      readCase: 'Read the Baze case study', allWork: 'All work',
       strip: 'Five pieces', readAll: 'Read the full piece', readMins: (m: number) => `${m} min`,
       aboutDek: 'I started out as a frontend engineer. These days I work across product, UI/UX design, frontend and backend architecture.',
       aboutShort: 'I grew up in Singapore, worked in Chicago and New York, and live in Seoul now. I’ve released one song.',
       moreAbout: 'More about me', aboutTitle: 'About · Sean Park', aboutDesc: 'Sean Park: where I grew up, where I’ve worked, and how I got to Seoul.',
-      writingTitle: 'Writing · Sean Park', writingDesc: 'Essays by Sean Park about building Baze and working with AI agents.', places: 'Where I’ve worked', glance: 'At a glance', caseFig: ['750K', 'users so far, by Mindlogic’s count'], part: ['My part', PART.en], tldr: 'TL;DR', toWrite: 'To write: ',
+      workTitle: 'Work · Sean Park', workDesc: 'A case study on Baze, and essays by Sean Park about building it and working with AI agents.', places: 'Where I’ve worked', glance: 'At a glance', caseFig: ['750K', 'users so far, by Mindlogic’s count'], part: ['My part', PART.en], tldr: 'TL;DR', toWrite: 'To write: ',
       tw: { tldr: 'TL;DR', bet: 'the bet', call: 'the call', how: 'how I work' }, from: 'Where I’m from', how: 'How I work',
     },
   },
@@ -98,7 +97,6 @@ export const UI = {
     baze: '베이즈',
     theme: '테마 바꾸기',
     clock: '서울 {now}', back: '← 돌아가기', backFF: '보던 곳으로',
-    writing: ['글'],
     caseStudy: '케이스 스터디',
     about: ['소개'],
     aboutPh: '기능 회의를 할 때쯤이면 담당 엔지니어가 이미 하루 정도 고민해 본 뒤예요. 그래서 회의에서는 이 설계로 문제가 풀리는지를 주로 얘기해요. 저희 프로덕트 팀에는 빨리 움직이는 사람이 많아요. 그래서 사용자 테스트와 아키텍처 리뷰를 정기적으로 열기 시작했어요. 평소에는 각자 속도대로 만들고, 그 자리에서는 제가 꼼꼼하게 따져요. 안 그러면 엉뚱한 기능이 너무 많이 나가거든요.\n예전에는 에이전트에게 긴 작업을 맡기면 잘못될까 봐 자꾸 들여다봤어요. 지금은 제가 아는 걸 다 가르쳐 둬서, 결과를 검토하는 데 1분 넘게 걸리는 일이 드물어요.',
@@ -128,7 +126,7 @@ export const UI = {
     keep: '다른 글',
     nf: '없는 페이지예요.', nfBack: '첫 화면으로',
     v2: {
-      skip: '본문으로 건너뛰기', nav: '주 메뉴', work: '작업', writing: '글', about: '소개', email: '이메일', otherLang: 'English',
+      skip: '본문으로 건너뛰기', nav: '주 메뉴', work: '작업', about: '소개', otherLang: ['EN', 'View in English'],
       foot: '메일 주세요.', tonight: '오늘 밤 달: ', copy: ['복사', '메일 주소 복사'], library: '라이브러리',
       homeTitle: '박상현 · 베이즈 프로덕트·프론트엔드 리드',
       homeDesc: '서울 마인드로직에서 베이즈(구 팩트챗)의 프로덕트와 프론트엔드를 이끌고 있는 박상현이에요. 베이즈는 계정 하나로 AI 모델 80여 개를 쓰는 서비스예요. 이 사이트에는 베이즈 케이스 스터디와 제가 쓴 글, 소개가 있어요.',
@@ -140,12 +138,12 @@ export const UI = {
         alt: '베이즈 모델 선택 화면: 맨 위에 Super Agent와 Super Agent Lite, 그 아래로 OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud 등으로 묶인 모델 목록.',
         cap: '2026년 12월 베이즈 모델 선택 화면. 맨 위에 있는 Super Agent를 고르면 단계마다 맞는 모델을 알아서 써요.', try: 'baze.co에서 써 보기',
       },
-      readCase: '베이즈 케이스 스터디 읽기', allWriting: '글 전체 보기',
+      readCase: '베이즈 케이스 스터디 읽기', allWork: '작업 전체 보기',
       strip: '글 다섯 편', readAll: '글 읽기', readMins: (m: number) => `${m}분`,
       aboutDek: '프론트엔드 엔지니어로 시작했어요. 요즘은 제품 방향부터 UI·UX 디자인, 프론트엔드, 백엔드 아키텍처까지 같이 봐요.',
       aboutShort: '싱가포르에서 자랐고 시카고와 뉴욕에서 일하다가 지금은 서울에 살아요. 발표한 노래도 한 곡 있어요.',
       moreAbout: '소개 전체 보기', aboutTitle: '소개 · 박상현', aboutDesc: '싱가포르에서 자라 지금은 서울에서 일하는 박상현의 소개와 이력이에요.',
-      writingTitle: '글 · 박상현', writingDesc: '박상현이 베이즈를 만들고 AI 에이전트와 일하면서 쓴 글이에요.', places: '이력', glance: '한눈에 보기', caseFig: ['75만 명', '누적 이용자(마인드로직 집계)'], part: ['하는 일', PART.ko], tldr: '요약', toWrite: '작성 예정: ',
+      workTitle: '작업 · 박상현', workDesc: '베이즈 케이스 스터디와, 박상현이 베이즈를 만들고 AI 에이전트와 일하면서 쓴 글이에요.', places: '이력', glance: '한눈에 보기', caseFig: ['75만 명', '누적 이용자(마인드로직 집계)'], part: ['하는 일', PART.ko], tldr: '요약', toWrite: '작성 예정: ',
       tw: { tldr: '요약', bet: '왜 계정 하나로 모았나', call: '가장 어려웠던 결정', how: '일하는 방식' }, from: '살아온 곳', how: '일하는 방식',
     },
   },

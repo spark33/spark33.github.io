@@ -16,6 +16,6 @@ export default async () => {
   ok('gate: key remembered', new URL(p.url()).pathname === '/');
   await p.goto(B + '/?preview=off', { waitUntil: 'networkidle0' }); await sleep(300);
   ok('gate: ?preview=off forgets', p.url().endsWith('/under-construction/'));
-  for (const path of ['/writing/', '/about/', '/ko/about/']) { await p.goto(B + path).catch(() => {}); await sleep(1200); ok(`gate: ${path} is gated too`, p.url().endsWith('/under-construction/'), p.url()); }
+  for (const path of ['/work/', '/about/', '/ko/about/', '/writing/', '/ko/writing/sola/']) { await p.goto(B + path).catch(() => {}); await sleep(1200); ok(`gate: ${path} is gated too`, p.url().endsWith('/under-construction/'), p.url()); }
   await p.close();
 };

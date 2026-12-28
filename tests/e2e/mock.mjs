@@ -50,7 +50,7 @@ export default async () => {
     ok(`mock: ${how} in the demo's open menu stops the demo; the menu stays and nothing is picked for you`, s.open && s.btn === took && (how !== 'Tab' || s.in), JSON.stringify([took, s]));
   }
   // sparkle reset mid-typing
-  await p.goto(B + '/writing/sparkle/', { waitUntil: 'networkidle0' });
+  await p.goto(B + '/work/sparkle/', { waitUntil: 'networkidle0' });
   await p.click('.doors .txt'); await sleep(300); await p.click('.doors .sp-reset'); await sleep(2500);
   ok('sparkle: Reset mid-typing really resets', await p.evaluate(() => document.querySelector('.doors .out').textContent === '' && !document.querySelector('.doors .txt').disabled));
   await p.close();

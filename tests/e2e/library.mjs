@@ -7,7 +7,7 @@ const AT = ['/library/', '/ko/library/'];
 const PLAIN = { 'en-only': 'which language a line is for' };
 
 // a piece with no body yet isn't on the site, so its parts aren't in the library
-const done = (path) => !/\/writing\/./.test(path) || LISTED.includes(path.split('/').at(-2));
+const done = (path) => !/\/work\/(?!baze)./.test(path) || LISTED.includes(path.split('/').at(-2));
 
 export default async () => {
   // out of the way: gated, noindex, and in no menu, sitemap, feed or llms.txt

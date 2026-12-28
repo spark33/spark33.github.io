@@ -9,7 +9,7 @@ export const OUT = process.env.OUT || 'test-results';
 export const ROOT = fileURLToPath(new URL('../', import.meta.url)); // the repo
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 
-export const EN = ['/', '/work/baze/', '/writing/', '/about/', '/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/attention/', '/writing/sparkle/', '/writing/data-model/', '/writing/chemistry/', '/writing/sola/', '/writing/this-site/'];
+export const EN = ['/', '/work/baze/', '/work/', '/about/', '/work/the-sheet/', '/work/palette/', '/work/redesign-skill/', '/work/attention/', '/work/sparkle/', '/work/data-model/', '/work/chemistry/', '/work/sola/', '/work/this-site/'];
 export const KO = EN.map((p) => '/ko' + p);
 export const PAGES = [...EN, ...KO, '/404.html'];
 export const LISTED = ['the-sheet', 'palette', 'redesign-skill', 'data-model', 'sola']; // essays (stage: essay), in order
