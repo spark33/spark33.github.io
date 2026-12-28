@@ -2,7 +2,7 @@ import { B, sleep, ok, setPhase, mk } from '../helpers.mjs';
 
 // Recordings (2026-12-25): at rest a poster and one play button, no browser bar; a click or Enter plays it in place
 const recordings = async () => {
-  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) for (const L of ['', '/ko']) for (const path of ['/work/baze/', '/writing/the-sheet/']) {
+  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) for (const L of ['', '/ko']) for (const path of ['/work/baze/', '/work/the-sheet/']) {
     const p = await mk({ w, h, mobile }), tag = `play ${w} ${L}${path}`, low = /the-sheet/.test(path); // its poster has a card in the middle, so the button goes lower
     await p.goto(B + L + path, { waitUntil: 'networkidle0' });
     const state = () => p.evaluate((down) => { const v = document.querySelector('main video[poster]:not(.vid)'), f = v.closest('figure'), a = f.querySelector('a.vplay'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); };

@@ -7,7 +7,7 @@ const AT = ['/library/', '/ko/library/'];
 const PLAIN = { 'en-only': 'which language a line is for' };
 
 // a piece with no body yet isn't on the site, so its parts aren't in the library
-const done = (path) => !/\/writing\/./.test(path) || LISTED.includes(path.split('/').at(-2));
+const done = (path) => !/\/work\/(?!baze)./.test(path) || LISTED.includes(path.split('/').at(-2));
 
 export default async () => {
   // out of the way: gated, noindex, and in no menu, sitemap, feed or llms.txt
@@ -85,7 +85,7 @@ export default async () => {
     if (w === 1440 && path === '/library/') {
       const st = await r.evaluate(() => {
         const g = (sel) => getComputedStyle(document.querySelector(sel)), one = (c, x) => g(`#links .${x}${c}`);
-        return { hover: one('.ps-hover', 'action').backgroundColor !== one(':not(.ps-hover, .ps-focus, .ps-press)', 'action').backgroundColor, link: one('.ps-hover', 'link').textDecorationThickness, focus: one('.ps-focus', 'action').outlineStyle };
+        return { hover: one('.ps-hover', 'replay').borderTopColor !== one(':not(.ps-hover, .ps-focus, .ps-press)', 'replay').borderTopColor, link: one('.ps-hover', 'link').textDecorationThickness, focus: one('.ps-focus', 'replay').outlineStyle };
       });
       ok('library: hover and focus show', st.hover && st.link === '2px' && st.focus === 'solid', JSON.stringify(st));
       const used = await r.$$eval('.lib-used a[data-used]', (x) => [...new Set(x.map((y) => y.href))]), bad = [];

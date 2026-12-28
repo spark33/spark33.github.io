@@ -10,7 +10,7 @@ export default async () => {
   ok('first visit: the first screen has no hand marks (the hello is words only)', await p.evaluate(() => !document.querySelector('.page-head .mk, .page-head [data-arrow-to]')));
   // marks and arrows wait until they're on screen, then draw once (the old name on Baze is in the first screen; the-sheet's come on the way down)
   { const s = await mk({ intro: true });
-    for (const path of ['/work/baze/', '/writing/the-sheet/']) {
+    for (const path of ['/work/baze/', '/work/the-sheet/']) {
       await s.goto(B + path, { waitUntil: 'networkidle0' }); await sleep(900);
       const sel = '.mk[data-mark]:not([data-seq]), [data-arrow-to]:not([data-seq]), [data-pen]';
       const state = () => s.evaluate((q) => { return [...document.querySelectorAll(q)].map((h) => { const b = h.getBoundingClientRect(); if (h.dataset.pen) return { on: b.top >= 0 && b.bottom <= innerHeight * .9, below: b.top > innerHeight, cls: [...h.querySelectorAll('svg.pen path')].some((x) => x.getAttribute('d')?.length > 20) ? 'draw' : 'pending' }; const m = h.matches('[data-arrow-to]') ? h.closest('.mk-layer').querySelector('svg.arrows > svg') : h.querySelector(':scope > svg.mark'); return { on: b.top >= 0 && b.bottom <= innerHeight * .9, below: b.top > innerHeight, cls: m?.getAttribute('class') || '' }; }); }, sel);

@@ -5,7 +5,7 @@ export default async () => {
   const N = { '': { 'liked-songs': 'Liked Songs', 'collaborative-playlist': 'Collaborative playlist', jam: 'Jam', blend: 'Blend' }, '/ko': { 'liked-songs': '좋아요 표시한 곡', 'collaborative-playlist': '공유 플레이리스트', jam: 'Jam', blend: 'Blend' } };
   const ROW = { '': ['User likes Track', 'User edits Playlist', 'User is in Session', 'User + User, via Plays'], '/ko': ['사용자가 곡을 좋아함', '사용자가 플레이리스트를 편집함', '사용자가 세션에 참여함', '두 사용자의 재생 기록을 합침'] };
   for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1920, 1000, false], [1440, 900, false], [1200, 900, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
-    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/writing/data-model/', { waitUntil: 'networkidle0' });
+    const p = await mk({ w, h, mobile }); await p.goto(B + L + '/work/data-model/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready;
       const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY, w: r.width, h: r.height }; }, ink = (e) => { const r = document.createRange(); r.selectNodeContents(e); return box(r); };
       const cells = []; for (const e of document.querySelectorAll('.refs li')) { const i = e.querySelector('img'); i.loading = 'eager'; await i.decode(); cells.push({ name: e.querySelector('b').textContent, line: e.querySelector('p').textContent, src: i.currentSrc.match(/([^/]+)\.webp/)[1], alt: i.alt.length, nat: i.naturalWidth / i.naturalHeight, natW: i.naturalWidth, ...box(i), textT: ink(e.querySelector('p')).t, textR: ink(e.querySelector('p')).r }); }

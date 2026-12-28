@@ -3,7 +3,7 @@ import { B, LISTED, sleep, ok, mk } from '../helpers.mjs';
 // Reduced motion: every mark and sequence shows its end state; things still work
 export default async () => {
   const p = await mk({ reduced: true, intro: true });
-  await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(300);
+  await p.goto(B + '/work/the-sheet/', { waitUntil: 'networkidle0' }); await sleep(300);
   const sh = await p.evaluate(() => { const ms = [...document.querySelectorAll('[data-pen]')]; return { marks: ms.length, drawn: ms.filter((m) => m.querySelector(':scope > svg.pen path')?.getAttribute('d')?.length > 20).length }; });
   ok('reduced motion: a piece shows its notes and arrows drawn', sh.marks === 2 && sh.drawn === 2, JSON.stringify(sh));
   // what a mark lies next to is still there: the pixels the words fill (or one letter of them), with the mark and without it
@@ -20,7 +20,7 @@ export default async () => {
   for (const w of [1440, 390]) { await p.setViewport({ width: w, height: 900, deviceScaleFactor: 2 });
     const stops = [], notes = [];
     for (const l of ['', '/ko']) for (const e of LISTED) {
-      await p.goto(`${B}${l}/writing/${e}/`, { waitUntil: 'networkidle0' });
+      await p.goto(`${B}${l}/work/${e}/`, { waitUntil: 'networkidle0' });
       const n = await p.$$eval('.post [data-pen^=highlight]', (x) => x.length);
       for (let i = 0; i < n; i++) { const at = await beside('.post [data-pen^=highlight]', i, true); if (at) { await sleep(150); stops.push([l + e, ...await seen(await shoot(at, HIDE))]); } }
       // a note's arrow stays clear of the note's own words: 3px or more (6 at this scale)

@@ -45,7 +45,7 @@ export default async () => {
       const a = await state(p), size = await p.$eval('.strip-b', (e) => { const b = e.getBoundingClientRect(); return [b.width, b.height]; });
       await p.focus('.under-strip a:last-of-type'); await p.keyboard.press('Tab'); const there = await p.evaluate(() => document.activeElement.className); await p.keyboard.press('Enter'); await sleep(500); const b = await state(p); await sleep(3000); const c = await state(p);
       ok(`strip-play ${L || 'en'}: the button is the next stop after the links, 44px, and stops everything on the still pictures`, a.on.length > 0 && a.shown && a.label === stop && /strip-b/.test(there) && size.join() === '44,44' && b.label === go && !b.on.length && !c.on.length, JSON.stringify([a, there, size, b, c]));
-      await p.evaluate(() => document.querySelector('.snav .links a[href$="/writing/"]').click()); await sleep(1200); await p.goBack(); await sleep(3500); const d = await state(p);
+      await p.evaluate(() => document.querySelector('.snav .links a[href$="/work/"]').click()); await sleep(1200); await p.goBack(); await sleep(3500); const d = await state(p);
       ok(`strip-play ${L || 'en'}: still stopped after another page`, !d.on.length && d.label === go && d.shown, JSON.stringify(d));
       await p.focus('.strip-b'); await p.keyboard.press('Space'); await sleep(700); const e = await state(p);
       ok(`strip-play ${L || 'en'}: and it starts again from there`, e.on.length === 1 && e.on[0].run === 'running' && e.label === stop, JSON.stringify(e));

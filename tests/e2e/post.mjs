@@ -3,15 +3,15 @@ import { B, ok, mk, colLeft } from '../helpers.mjs';
 // A piece: the head (title as the claim, dek as the lead, the facts line, the glance card), the prose on the grid
 export default async () => {
   const p = await mk({ w: 1024, h: 768 });
-  await p.goto(B + '/writing/sola/', { waitUntil: 'networkidle0' });
+  await p.goto(B + '/work/sola/', { waitUntil: 'networkidle0' });
   const wd = await p.$eval('.post .prose > p', (e) => Math.round(e.getBoundingClientRect().width));
   ok('1024: post text column is readable', wd >= 480 && wd <= 660, 'width=' + wd);
-  ok('post: the nav marks Writing as the page you are in', await p.$eval('.snav [aria-current="page"]', (a) => a.getAttribute('href')) === '/writing/');
+  ok('post: the nav marks Work as the page you are in', await p.$eval('.snav [aria-current="page"]', (a) => a.getAttribute('href')) === '/work/');
   ok('post: no TL;DR on the page (the dek says it)', !(await p.$('.post .tldr')));
   ok('post: no breadcrumb, rail or % read (the nav says where you are)', await p.evaluate(() => !document.querySelector('.crumbs,.rail,#pct') && !/% read/.test(document.body.textContent)));
   await p.close();
   // the title is at title size (48 at 1440), at most three lines; the dek is the lead on column 4
-  for (const w of [1440, 1920]) for (const path of ['/writing/palette/', '/ko/writing/palette/', '/writing/the-sheet/']) {
+  for (const w of [1440, 1920]) for (const path of ['/work/palette/', '/ko/work/palette/', '/work/the-sheet/']) {
     const p = await mk({ w, h: 900 });
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate((colLeft) => { const cl = eval(colLeft); const h = document.querySelector('.post h1'), d = document.querySelector('.post .dek'), lh = parseFloat(getComputedStyle(h).lineHeight);
@@ -22,7 +22,7 @@ export default async () => {
   // wide screens: the glance card on column 9 beside the dek, the facts line under the dek, margin notes in the margin (10-12)
   for (const w of [1200, 1440]) {
     const p = await mk({ w, h: 900 });
-    for (const path of ['/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/sola/', '/writing/data-model/', '/ko/writing/the-sheet/', '/ko/writing/palette/', '/ko/writing/sola/']) {
+    for (const path of ['/work/the-sheet/', '/work/palette/', '/work/redesign-skill/', '/work/sola/', '/work/data-model/', '/ko/work/the-sheet/', '/ko/work/palette/', '/ko/work/sola/']) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const g = await p.evaluate((colLeft) => { const cl = eval(colLeft); const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const d = r('.post .dek'), m = r('.post .pside'), gl = r('.post .glance');
         const first = document.querySelector('.pspec, .pbody').getBoundingClientRect();
@@ -38,7 +38,7 @@ export default async () => {
     await p.close();
   }
   { const p = await mk({ w: 390, h: 844, mobile: true });
-    for (const path of ['/writing/sola/', '/writing/the-sheet/']) {
+    for (const path of ['/work/sola/', '/work/the-sheet/']) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const g = await p.evaluate(() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(), d = r('.post .dek'), m = r('.post .pside'), a = r('.post .glance'), nx = document.querySelector('.pspec, .pbody').getBoundingClientRect();
         return a ? { l: Math.round(a.left), dekL: Math.round(d.left), t: Math.round(a.top), dekB: Math.round(d.bottom), b: Math.round(a.bottom), nextT: Math.round(nx.top), rows: document.querySelectorAll('.post .glance dt').length, sw: document.documentElement.scrollWidth, metaT: Math.round(m.top) } : null; });
@@ -52,7 +52,7 @@ export default async () => {
   // ends d·font-size under its baseline; d is measured on the first paragraph with a zero-size probe).
   for (const w of [1440, 1920]) {
     const p = await mk({ w, h: 900 });
-    for (const path of ['/writing/the-sheet/', '/writing/palette/', '/writing/redesign-skill/', '/writing/sola/', '/writing/data-model/', '/ko/writing/the-sheet/', '/ko/writing/palette/', '/ko/writing/redesign-skill/']) {
+    for (const path of ['/work/the-sheet/', '/work/palette/', '/work/redesign-skill/', '/work/sola/', '/work/data-model/', '/ko/work/the-sheet/', '/ko/work/palette/', '/ko/work/redesign-skill/']) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const a = await p.evaluate(() => {
         const chars = (root) => { const t = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), out = []; let n; while ((n = t.nextNode())) for (let i = 0; i < n.data.length; i++) if (n.data[i].trim()) out.push([n, i]); return out; };
@@ -87,7 +87,7 @@ export default async () => {
   // the lead picture: the frontmatter's lead (or the first picture) opens the page across the grid, after the head, and
   // isn't repeated in the body; a piece without a picture (or one that opens with its live demo) has none
   { const p = await mk({ w: 1440, h: 900 });
-    for (const [path, src] of [['/writing/the-sheet/', 'board.webp'], ['/ko/writing/the-sheet/', 'board.webp'], ['/writing/palette/', 'baze-co-en.webp'], ['/ko/writing/palette/', 'baze-co.webp'], ['/writing/data-model/', 'wrapped.webp'], ['/ko/writing/data-model/', 'wrapped.webp'], ['/writing/redesign-skill/', 'calendar-before-en.webp'], ['/ko/writing/redesign-skill/', 'calendar-before.webp'], ['/writing/sola/', null]]) {
+    for (const [path, src] of [['/work/the-sheet/', 'board.webp'], ['/ko/work/the-sheet/', 'board.webp'], ['/work/palette/', 'baze-co-en.webp'], ['/ko/work/palette/', 'baze-co.webp'], ['/work/data-model/', 'wrapped.webp'], ['/ko/work/data-model/', 'wrapped.webp'], ['/work/redesign-skill/', 'calendar-before-en.webp'], ['/ko/work/redesign-skill/', 'calendar-before.webp'], ['/work/sola/', null]]) {
       await p.goto(B + path, { waitUntil: 'networkidle0' });
       const l = await p.evaluate((src) => { const lead = document.querySelector('.pbody > .lead'), head = document.querySelector('.essay-head'), pr = document.querySelector('.post .prose');
         return { lead: !!lead, has: !!lead && !!src && !!lead.querySelector(`img[src*="${src}"]`), dup: !!src && [src, src.replace('-en.webp', '.jpg'), src.replace('-en', '')].some((s) => pr.querySelector(`img[src*="${s}"]`)), order: lead ? !!(head.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(lead.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING) : null, w: lead ? Math.round(lead.querySelector('figure').getBoundingClientRect().width) : 0 }; }, src);
@@ -96,7 +96,7 @@ export default async () => {
     await p.close(); }
   // big screens: the grid stops at 1440 and stays centred; the text column stays one measure; figures reach column 12
   { const p = await mk({ w: 1920, h: 1080 });
-    await p.goto(B + '/writing/the-sheet/', { waitUntil: 'networkidle0' });
+    await p.goto(B + '/work/the-sheet/', { waitUntil: 'networkidle0' });
     const g = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const w = document.querySelector('.pbody'), cs = getComputedStyle(w), wr = w.getBoundingClientRect(), L = wr.left + parseFloat(cs.paddingLeft), R = wr.right - parseFloat(cs.paddingRight), pr = r('.post .prose > p'), f = r('.prose figure.flow');
       return { L: Math.round(L), R: Math.round(R), textW: Math.round(pr.width), figR: Math.round(f.right), sw: document.documentElement.scrollWidth }; });
     ok('1920: the grid is centred, the text column stays one measure, figures reach the grid\'s right edge', Math.abs(g.L - (1920 - g.R)) <= 1 && g.textW >= 600 && g.textW <= 660 && Math.abs(g.figR - g.R) <= 1 && g.sw === 1920, JSON.stringify(g));

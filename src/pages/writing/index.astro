@@ -1,4 +1,5 @@
 ---
-import Writing from '../../views/Writing.astro';
+import Moved from '../../layouts/Moved.astro';
+import { loc } from '../../i18n';
 ---
-<Writing lang="en" />
+<Moved lang="en" to={loc('/work/', 'en')} />

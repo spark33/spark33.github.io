@@ -4,7 +4,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { parse, type HTMLElement } from 'node-html-parser';
 import Home from '../views/Home.astro';
 import Case from '../views/Case.astro';
-import Writing from '../views/Writing.astro';
+import Work from '../views/Work.astro';
 import About from '../views/About.astro';
 import Post from '../views/Post.astro';
 import NotFound from '../pages/404.astro';
@@ -23,9 +23,9 @@ async function render(lang: Lang): Promise<Page[]> {
     const html = await box.renderToString(view, { props: { lang, ...props }, request: new Request(new URL(loc(path, lang), site)) });
     return { path: path === '/404.html' ? path : loc(path, lang), name, root: parse(html) };
   };
-  const out = [await page('Home', '/', Home), await page(t.baze, '/work/baze/', Case), await page(t.v2.writing, '/writing/', Writing), await page(t.v2.about, '/about/', About)];
+  const out = [await page('Home', '/', Home), await page(t.v2.work, '/work/', Work), await page(t.baze, '/work/baze/', Case), await page(t.v2.about, '/about/', About)];
   const titles = new Map((await getPosts('en')).map((p) => [p.id, p.data.title]));
-  for (const post of await getPosts(lang)) out.push(await page(titles.get(post.id)!, `/writing/${post.id}/`, Post, { post }));
+  for (const post of await getPosts(lang)) out.push(await page(titles.get(post.id)!, `/work/${post.id}/`, Post, { post }));
   out.push(await page('404', '/404.html', NotFound));
   return out;
 }

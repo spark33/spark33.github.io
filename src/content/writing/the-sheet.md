@@ -10,7 +10,7 @@ keywords: ["what comes after agile", "AI agent project management", "building in
 tldr: "Our planning tool is built from the parts of our spreadsheet and Jira that worked, and connected to GitHub and Slack. Pull requests move tasks along, and our company agent turns Slack threads into tasks. Engineers get the background on a feature before we meet, so feature meetings start from the design."
 glance: [["Built", "A planning tool shaped like our spreadsheet, in place of Jira"], ["My part", "Directed the build; set up and run the feature meetings"], ["Connected to", "GitHub, Slack and our company agent"]]
 figure: ["1½", "weeks to the first version"]
-links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/writing/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
+links: [["Baze case study", "/work/baze/"], ["How the agent learned to redesign", "/work/redesign-skill/"], ["baze.co", "https://baze.co/en/"]]
 lead: /writing/the-sheet/board.webp
 ---
 
@@ -88,7 +88,7 @@ Work on the tool goes through the agent in our team's Slack, like most of my fro
 <figcaption>One loop, from a screenshot to merged code. Four of the steps are mine and the agent does the rest.</figcaption>
 </figure>
 
-It draws two or three options, and I choose one ([another piece](/writing/redesign-skill/) is about how it learned to do that). Then the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
+It draws two or three options, and I choose one ([another piece](/work/redesign-skill/) is about how it learned to do that). Then the work goes into the tool as tasks, one per screen. Every PR has the same definition of done: the reviews pass, every comment is fixed or answered, CI is green, and anything visual comes with before and after captures from the real app.
 
 When all of that is true and I say "merge", it merges. Most of these habits came from something I typed to it while we were working, and at least one I had to say twice.
 

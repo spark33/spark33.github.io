@@ -13,7 +13,7 @@ export default async () => {
     return { o, n: document.querySelectorAll('.swap').length, h: document.documentElement.scrollHeight }; });
   const stem = (x) => x.other.replace(/(-en)?\.\w+$/, '');
   for (const [w, h, mobile] of [[1440, 900, false], [820, 1100, true], [390, 844, true], [320, 640, true]]) {
-    const p = await mk({ w, h, mobile }); await p.goto(B + '/writing/the-sheet/?still=1', { waitUntil: 'networkidle0' }); const a = await state(p), phone = w <= 560;
+    const p = await mk({ w, h, mobile }); await p.goto(B + '/work/the-sheet/?still=1', { waitUntil: 'networkidle0' }); const a = await state(p), phone = w <= 560;
     const en = (x) => x.src === stem(x) + '-en.webp' && x.open === x.src && x.other === stem(x) + '.jpg' && /-en(-phone)?\.webp$/.test(x.shown) && (!x.cut || (x.cut === stem(x) + '-en-phone.webp' && /-en-phone/.test(x.shown) === (phone || x.always))) && x.label === 'Show the original' && x.note === 'Words translated.' && x.line < 40;
     const ko = (x) => x.src === stem(x) + '.jpg' && x.open === x.src && x.other === stem(x) + '-en.webp' && !/-en/.test(x.shown) && (!x.cut || (x.cut === stem(x) + '-phone.webp' && /-phone/.test(x.shown) === (phone || x.always))) && x.label === 'Show in English' && !x.note && x.line < 40;
     ok(`swap ${w}: three Korean captures in three figures, in English first, each figure saying so with one switch on one line`, a.n === 3 && a.o.length === 3 && a.o.every((x) => en(x) && x.link.endsWith('.jpg')), JSON.stringify(a.o));
@@ -31,13 +31,13 @@ export default async () => {
     await p.close();
   }
   // the color essay (2026-12-27): its seven Korean screens too, also the ones too small to open, which switch where they stand
-  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) { const p = await mk({ w, h, mobile }); await p.goto(B + '/writing/palette/?still=1', { waitUntil: 'networkidle0' });
+  for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) { const p = await mk({ w, h, mobile }); await p.goto(B + '/work/palette/?still=1', { waitUntil: 'networkidle0' });
     const see = () => p.evaluate(async () => { const o = []; for (const s of document.querySelectorAll('.swap')) for (const i of s.closest('figure').querySelectorAll('img[data-other], a[data-other] img')) { i.loading = 'eager'; await new Promise((r) => setTimeout(r, 80)); await i.decode(); o.push({ s: i.getAttribute('src'), now: new URL(i.currentSrc).pathname, set: i.srcset, open: i.closest('a.zoom')?.getAttribute('href') || '', nat: i.naturalWidth, box: [i.offsetWidth, i.offsetHeight].join(), says: [...s.children].filter((e) => !e.hidden).map((e) => e.textContent.trim()).join(' ') }); } return { n: document.querySelectorAll('.swap').length, o, h: document.documentElement.scrollHeight }; });
     const a = await see(); await p.evaluate(() => document.querySelector('.swap a').click()); const b = await see(); await p.evaluate(() => document.querySelectorAll('.swap a')[2].click()); const c = await see(), is = (x, en) => [x.s, x.now, ...(x.open ? [x.open] : [])].every((f) => /-en(-1200|-phone)?\.webp$/.test(f) === en) && (!x.set || (x.set.split(',').every((f) => /-en[-.]/.test(f) === en))) && x.nat > 0;
     ok(`swap palette ${w}: seven screens in four figures, English first, one press for the originals and another back, nothing moves`, a.n === 4 && a.o.length === 7 && a.o.every((x) => is(x, true) && x.says.startsWith('Words translated.')) && b.o.every((x, i) => is(x, false) && x.box === a.o[i].box && x.says === 'Show in English') && a.h === b.h && JSON.stringify(c) === JSON.stringify(a), JSON.stringify([a, b])); await p.close(); }
   const p = await mk({ w: 1440, h: 900 });
-  await p.goto(B + '/ko/writing/the-sheet/', { waitUntil: 'load' }); ok('swap: the Korean page has none', await p.evaluate(() => !document.querySelector('.swap')));
-  await p.goto(B + '/ko/writing/palette/', { waitUntil: 'load' }); ok('swap: nor does the Korean color essay', await p.evaluate(() => !document.querySelector('.swap') && !/-en\.webp/.test(document.querySelector('main').innerHTML)));
+  await p.goto(B + '/ko/work/the-sheet/', { waitUntil: 'load' }); ok('swap: the Korean page has none', await p.evaluate(() => !document.querySelector('.swap')));
+  await p.goto(B + '/ko/work/palette/', { waitUntil: 'load' }); ok('swap: nor does the Korean color essay', await p.evaluate(() => !document.querySelector('.swap') && !/-en\.webp/.test(document.querySelector('main').innerHTML)));
   for (const [name, s] of Object.entries(spec)) { // the files were drawn from these words; outside the listed boxes the two are the same picture, inside each they differ
     const en = ROOT + 'public/' + s.file.replace(/\.\w+$/, '-en'), l = lock[name], is = [l.words === sha(JSON.stringify(s)), l.all === sha(fs.readFileSync(en + '.webp')), !s.phone || l.phone === sha(fs.readFileSync(en + '-phone.webp')), !s.small || l.small === sha(fs.readFileSync(`${en}-${s.small}.webp`))];
     ok(`swap ${name}: the English files are as new as their words (node scripts/translate-shots.mjs)`, is.every(Boolean), is.join());

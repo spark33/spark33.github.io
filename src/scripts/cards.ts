@@ -35,7 +35,7 @@ export function cardContent(el: HTMLElement) {
     deloitte: () => job('deloitte', 'deloittedigital.com'),
     email: () => C.email(D, seoulNow(L)),
     moon: () => `<p>${C.moon}</p>`,
-    writing: () => C.writing(D.posts.length) + `<ul class="cl wl">${D.posts.map((p) => `<li><a href="${D.base}/writing/${p.s}/">${moonIcon(read[p.s] || 0)}<span>${p.t}</span></a></li>`).join('')}</ul>`,
+    writing: () => C.writing(D.posts.length) + `<ul class="cl wl">${D.posts.map((p) => `<li><a href="${D.base}/work/${p.s}/">${moonIcon(read[p.s] || 0)}<span>${p.t}</span></a></li>`).join('')}</ul>`,
   };
   const postCard = (slug: string) => { const p = D.posts.find((x) => x.s === slug); return p ? `<p><b>${p.t}</b></p><p>${p.x}</p>${readLine(p)}<p class="faint">${p.l}</p>` : ''; };
   const note = (el: HTMLElement) => {

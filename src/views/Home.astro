@@ -2,7 +2,7 @@
 // Home (2026-12-27). Sean says hi in the first person, then five pictures in a strip, one per piece of writing. A picture jumps to
 // that piece's story further down the page: what it's about, a way in, and one of its figures, big. Then a short About and the footer.
 // The words and figures of a story come from the piece itself (Story.astro). The strip's pictures are drawn by scripts/og.mjs from the
-// same sources as the share cards. The case study is one click from the first screen and in the menu (Work).
+// same sources as the share cards. The case study is one click from the first screen and first on Work.
 // Baze's story shows a short film that plays once when you reach it (.clip, src/lib/figures.ts). The planning board's film is in its piece.
 // Hand: one pen note, the one on the planning board's screen.
 // The hello and the lead (v.claim, v.lead) are only words here: change them in src/i18n.ts and nothing else moves.
@@ -55,13 +55,13 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
   </nav>
   <p class="wrap links under-strip"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={bazeSite(lang)}>{v.picker.try}</a><button class="strip-b" type="button"></button></p>
 
-  {/* the five, told */}
+  {/* the five, told (the id is from when this was called Writing, so old links still land) */}
   <section class="sec" id="writing" aria-labelledby="h-writing">
     <div class="wrap grid sec-head">
-      <h2 class="t-h2 col-head" id="h-writing">{t.writing[0]}</h2>
+      <h2 class="t-h2 col-head" id="h-writing">{v.work}</h2>
     </div>
     {stories.map(({ post, pick, para, Content }) => <Story lang={lang} post={post} pick={pick} para={para}><Content /></Story>)}
-    <div class="wrap grid"><p class="col-body links more"><a class="link" href={loc('/writing/', lang)}>{v.allWriting}</a></p></div>
+    <div class="wrap grid"><p class="col-body links more"><a class="link" href={loc('/work/', lang)}>{v.allWork}</a></p></div>
   </section>
 
   {/* about */}

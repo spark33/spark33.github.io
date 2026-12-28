@@ -1,6 +1,6 @@
 ---
 // The frame every page shares (site v2, 2026-12-21, from prototypes/seanpark-site): head, the preview gate, the nav
-// (moon + name, Work / Writing / About, Email, the other language) and the footer (the one colour field), plus the
+// (moon + name, Work, About, the other language) and the footer (the one colour field), plus the
 // site-wide behaviour (src/scripts/site.ts) and the hand marks, picture viewer and whiteboard (src/scripts/hand.ts).
 // Styles, in this order: v2.css (the design system and shell, assembled from the prototype), site.css (what this site adds), print.css.
 import '../styles/v2.css';
@@ -17,7 +17,7 @@ import { UI, CLIENT, loc, strip, other, type Lang } from '../i18n';
 import type { SiteData } from '../scripts/lab-words';
 
 interface Props {
-  title?: string; description?: string; page?: 'home' | 'case' | 'post' | 'writing' | 'about' | '404' | 'lab' | 'library' | 'library-part';
+  title?: string; description?: string; page?: 'home' | 'case' | 'post' | 'work' | 'about' | '404' | 'lab' | 'library' | 'library-part';
   type?: 'website' | 'profile' | 'article'; noindex?: boolean; jsonLd?: object;
   published?: Date; updated?: Date; section?: string; keywords?: string[]; lang?: Lang;
   image?: { url: string; alt: string }; // the share card; the site-wide one unless a page has its own (posts do)
@@ -38,8 +38,8 @@ const posts = (await getPosts(lang)).map((p) => ({ s: p.id, t: p.data.title, x: 
 const { EXPERIENCE: JOBS } = forLang(lang);
 // tonight's moon, baked at build time so it shows without script (site.ts redraws it for the real night)
 const ph = Math.min(Math.max(phaseNow(), .001), .999), moonD = moonPath(ph, 7.25, 9), moonName = CLIENT[lang].phases[phaseIndex(phaseNow())];
-const here = { case: 'work', post: 'writing', writing: 'writing', about: 'about' }[page as string] || '';
-const nav = [['work', '/work/baze/', v.work], ['writing', '/writing/', v.writing], ['about', '/about/', v.about]] as const;
+const here = { case: 'work', post: 'work', work: 'work', about: 'about' }[page as string] || '';
+const nav = [['work', '/work/', v.work], ['about', '/about/', v.about]] as const;
 const [linkedin, github] = PERSON.sameAs;
 ---
 <!doctype html>
@@ -55,7 +55,7 @@ const [linkedin, github] = PERSON.sameAs;
   <meta name="author" content={PERSON.name} />
   {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="alternate" type="application/rss+xml" title="Sean Park · Writing" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Sean Park · Work" href="/rss.xml" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <meta name="theme-color" content="#ffffff" />
   <meta property="og:site_name" content={t.name} />
@@ -118,9 +118,8 @@ const [linkedin, github] = PERSON.sameAs;
         {nav.map(([k, href, label]) => <li><a href={loc(href, lang)} aria-current={here === k ? 'page' : undefined}>{label}</a></li>)}
       </ul>
       <ul class="acts">
-        <li><a class="action" href={`mailto:${EMAIL}`}>{v.email}</a></li>
-        {/* the other language: the same page there; switching keeps your place (site.ts) */}
-        {!oneLanguage && <li><a class="langto" href={alt} lang={other(lang)} hreflang={other(lang)} data-lang={other(lang)} data-astro-reload>{v.otherLang}</a></li>}
+        {/* the other language, by its shortest name: the same page there; switching keeps your place (site.ts) */}
+        {!oneLanguage && <li><a class="langto" href={alt} lang={other(lang)} hreflang={other(lang)} data-lang={other(lang)} aria-label={v.otherLang[1]} data-astro-reload>{v.otherLang[0]}</a></li>}
       </ul>
     </nav>
   </header>

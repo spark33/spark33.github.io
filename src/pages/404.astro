@@ -10,17 +10,16 @@ const K = UI.ko, V = K.v2;
     <h1 id="claim">{UI.en.nf}</h1>
     <p><a class="link" href="/">{UI.en.nfBack}</a></p>
   </section>
-  <script is:inline define:vars={{ K: { nf: K.nf, back: K.nfBack, name: K.name, skip: V.skip, work: V.work, writing: V.writing, about: V.about, email: V.email, foot: V.foot, tonight: V.tonight, copy: V.copy } }}>
+  <script is:inline define:vars={{ K: { nf: K.nf, back: K.nfBack, name: K.name, skip: V.skip, work: V.work, about: V.about, other: V.otherLang, foot: V.foot, tonight: V.tonight, copy: V.copy } }}>
     if (/^\/ko(\/|$)/.test(location.pathname)) {
       var $ = function (s) { return document.querySelector(s); }, set = function (el, x) { if (el) el.textContent = x; };
       document.documentElement.lang = 'ko'; document.title = K.nf + ' · ' + K.name;
       set($('.nf h1'), K.nf); var a = $('.nf a'); a.textContent = K.back; a.href = '/ko/';
       set($('.skip'), K.skip);
       var me = $('.snav .name'); me.lastChild.textContent = K.name; me.href = '/ko/';
-      var ls = document.querySelectorAll('.snav .links a'), p = ['/ko/work/baze/', '/ko/writing/', '/ko/about/'], w = [K.work, K.writing, K.about];
+      var ls = document.querySelectorAll('.snav .links a'), p = ['/ko/work/', '/ko/about/'], w = [K.work, K.about];
       ls.forEach(function (l, i) { l.textContent = w[i]; l.href = p[i]; });
-      set($('.snav .action'), K.email);
-      var o = $('a.langto'); o.textContent = 'English'; o.href = '/'; o.lang = 'en'; o.hreflang = 'en'; o.dataset.lang = 'en';
+      var o = $('a.langto'); o.textContent = K.other[0]; o.setAttribute('aria-label', K.other[1]); o.href = '/'; o.lang = 'en'; o.hreflang = 'en'; o.dataset.lang = 'en';
       // this script sits above the footer in the page, so the footer isn't there yet
       addEventListener('DOMContentLoaded', function () {
         set($('.site-foot h2'), K.foot);

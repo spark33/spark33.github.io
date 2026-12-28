@@ -33,9 +33,26 @@ const links = async () => {
   }
   // after soft nav, head matches the new page
   await p.goto(B + '/', { waitUntil: 'networkidle0' });
-  await p.evaluate(() => document.querySelector('#writing a[href="/writing/the-sheet/"]').click()); await sleep(900);
+  await p.evaluate(() => document.querySelector('#writing a[href="/work/the-sheet/"]').click()); await sleep(900);
   const hm = await p.evaluate(() => ({ t: document.title, c: document.querySelector('link[rel=canonical]')?.href, ld: document.querySelectorAll('script[type="application/ld+json"]').length, desc: document.querySelector('meta[name=description]').content }));
-  ok('soft nav swaps title/canonical/JSON-LD', /board/i.test(hm.t) && hm.c.endsWith('/writing/the-sheet/') && hm.ld === 1, JSON.stringify(hm));
+  ok('soft nav swaps title/canonical/JSON-LD', /board/i.test(hm.t) && hm.c.endsWith('/work/the-sheet/') && hm.ld === 1, JSON.stringify(hm));
+  await p.close();
+};
+
+// The pieces moved from /writing/ to /work/ (2026-12-28): each old address goes to the same page there, with its #section, in its language, and says so
+// without script too. The home's #writing still lands on the pieces
+const moved = async () => {
+  setPhase('moved');
+  const p = await mk(), old = [...EN, ...KO].filter((x) => !/\/work\/baze/.test(x) && /\/work\//.test(x)).map((x) => [x.replace('/work/', '/writing/'), x]), bad = [];
+  for (const [from, to] of old) { const html = await (await fetch(B + from)).text();
+    if (!html.includes(`content="0; url=${to}"`) || !html.includes(`<link rel="canonical" href="https://seanpark.page${to}"`) || !/noindex/.test(html)) bad.push(`${from}: no refresh, canonical or noindex`);
+    await p.goto(B + from + '?still=1#main').catch(() => {}); await p.waitForFunction(() => /\/work\//.test(location.pathname) && document.querySelector('h1'), { timeout: 5000 }).catch(() => {});
+    const at = await p.evaluate(() => location.pathname + location.search + location.hash); if (at !== to + '?still=1#main') bad.push(`${from} → ${at}`); }
+  ok('every old /writing/ address goes to its page under /work/, with what came after it', old.length === 20 && !bad.length, bad.join(', ') || `${old.length} addresses`);
+  const left = []; for (const path of PAGES) { const html = await (await fetch(B + path)).text(); for (const [, h] of html.matchAll(/(?:href|content)="([^"]*\/writing\/(?:[a-z-]+\/)?(?:#[^"]*)?)"/g)) left.push(`${path} ${h}`); }
+  ok('no page links to an old address', !left.length, left.slice(0, 5).join(', '));
+  for (const L of ['/', '/ko/']) { await p.goto(B + L + '#writing', { waitUntil: 'networkidle0' }); await sleep(300); const r = await p.evaluate(() => ({ t: Math.round(document.querySelector('#writing').getBoundingClientRect().top), h: document.querySelector('#h-writing').textContent }));
+    ok(`${L}#writing lands on the pieces, now called Work`, r.t >= -2 && r.t < 140 && r.h === (L === '/' ? 'Work' : '작업'), JSON.stringify(r)); }
   await p.close();
 };
 
@@ -61,5 +78,6 @@ const marks = async () => {
 
 export default async () => {
   await links();
+  await moved();
   await marks();
 };
