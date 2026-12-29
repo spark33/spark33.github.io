@@ -1,0 +1,8 @@
+PASS about 1440 /en: at rest the dandelion is a seed head, inside the window and off the text  [36,0,0]
+PASS about 1440 /en: the three small drawings are there, each on the line of its word, and a screen reader skips them all  [{"n":1,"mid":478.1015625,"word":477.671875},{"n":1,"mid":478.1015625,"word":477.671875},{"n":1,"mid":511.6953125,"word":511.265625}]
+PASS about 1440 /en: the map has four moves and six names, none over another, on a line or cut off, none under 13px, and says itself in words  [["Singapore","Pittsburgh","Chicago","New York","Seoul","Jeju"],[],[],[],13.438802083333334]
+PASS about 1440 /en: the song's link goes to the song  https://music.apple.com/us/album/dandelion/1706693579?i=1706693580
+PASS about 1440 /en: three photos beside the hello, loaded, off the words and the plant, one name for a screen reader; held still they show the first  {"loaded":true,"files":3,"n":3,"top":true,"alts":1,"w":310,"in":true,"first":true,"hits":0,"runs":0,"press":0}
+PASS about 1440 /en: it plays once, off the text and inside the window, moves nothing and leaves nothing behind  {"max":56,"off":[],"moved":0,"runs":1,"late":0,"pens":["var(--code-text)","var(--hilite)","var(--ink)","var(--note)"],"from":885.7999999999884,"to":5201.599999999991,"over":0,"rest":"none"}
+PASS about 1440 /en: by itself it's over within five seconds, the whole story in it: the stem, the flower, then the seeds  4316ms var(--code-text),var(--hilite),var(--ink),var(--note)
+PASS about 1440 /en: it plays again when you point at the song, and the link is still what's under the pointer  [2,true]
