@@ -67,7 +67,7 @@ export const EXPERIENCE: Job[] = [
 
 // The photos in About, beside the hello, in the order they pass (Sean's own, 2026-12-29). Files in public/, all 640x800. The timing in
 // site.css (photos-3) is for three: another number of photos needs its own keyframes.
-export const PHOTOS = ['/about/maples.webp', '/about/sea.webp', '/about/rooftop.webp'];
+export const PHOTOS = ['/about/rooftop.webp', '/about/maples.webp', '/about/sea.webp'];
 
 // Sean's song, linked from About (Sean confirmed the link, 2026-12-28).
 export const SONG = { title: 'Dandelion', url: 'https://music.apple.com/us/album/dandelion/1706693579?i=1706693580' };
