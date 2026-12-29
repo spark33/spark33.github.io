@@ -1,0 +1,3 @@
+DIFF 820-_library_ 820x112140 -> 820x112219
+DIFF 768-_library_ 768x112669 -> 768x112748
+same 60 different 2

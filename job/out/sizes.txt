@@ -1,0 +1,115 @@
+a/dist/_astro:
+total 380
+drwxr-xr-x  2 runner runner   4096 Dec 29 04:59 .
+drwxr-xr-x 16 runner runner   4096 Dec 29 04:59 ..
+-rw-r--r--  1 runner runner   5898 Dec 29 04:59 About.astro_astro_type_script_index_0_lang.ChwR3zaU.js
+-rw-r--r--  1 runner runner     30 Dec 29 04:59 Bare.astro_astro_type_script_index_0_lang.CCTreD-n.js
+-rw-r--r--  1 runner runner  15963 Dec 29 04:59 Base.astro_astro_type_script_index_0_lang.DhUCx-AO.js
+-rw-r--r--  1 runner runner   2148 Dec 29 04:59 BazeMock.astro_astro_type_script_index_0_lang.Bl0GJSe4.js
+-rw-r--r--  1 runner runner  17277 Dec 29 04:59 ClientRouter.astro_astro_type_script_index_0_lang.uf3fb4eh.js
+-rw-r--r--  1 runner runner   4109 Dec 29 04:59 FilmStrip.astro_astro_type_script_index_0_lang.D84DNlKG.js
+-rw-r--r--  1 runner runner   5205 Dec 29 04:59 Home.astro_astro_type_script_index_0_lang.CvQzkz8a.js
+-rw-r--r--  1 runner runner    484 Dec 29 04:59 LabHero.astro_astro_type_script_index_0_lang.wShsWEvY.js
+-rw-r--r--  1 runner runner     57 Dec 29 04:59 Library.astro_astro_type_script_index_0_lang.CBT6d_jg.js
+-rw-r--r--  1 runner runner     55 Dec 29 04:59 One.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js
+-rw-r--r--  1 runner runner     55 Dec 29 04:59 Post.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js
+-rw-r--r--  1 runner runner   4840 Dec 29 04:59 Resume.BFFDZf5k.css
+-rw-r--r--  1 runner runner    954 Dec 29 04:59 SparkleDoors.astro_astro_type_script_index_0_lang.BSr7m-vv.js
+-rw-r--r--  1 runner runner   1998 Dec 29 04:59 WorkReel.astro_astro_type_script_index_0_lang.S16RA_-_.js
+-rw-r--r--  1 runner runner  15367 Dec 29 04:59 annotate.CosYwYZk.js
+-rw-r--r--  1 runner runner  16227 Dec 29 04:59 lab.JPxBP8xO.css
+-rw-r--r--  1 runner runner   5742 Dec 29 04:59 library.C1r5pYHT.js
+-rw-r--r--  1 runner runner   2195 Dec 29 04:59 moves.0YOumS2W.js
+-rw-r--r--  1 runner runner  10244 Dec 29 04:59 parts.Pem42K6c.css
+-rw-r--r--  1 runner runner  18686 Dec 29 04:59 popovers.astro_astro_type_script_index_0_lang.DyjwjOcb.js
+-rw-r--r--  1 runner runner   4081 Dec 29 04:59 post.DcBeFscF.js
+-rw-r--r--  1 runner runner 158513 Dec 29 04:59 site.BEnTFnp_.css
+-rw-r--r--  1 runner runner   5278 Dec 29 04:59 site.D1VywHd-.js
+-rw-r--r--  1 runner runner  23089 Dec 29 04:59 strip-play.BjDhlB8J.js
+-rw-r--r--  1 runner runner     99 Dec 29 04:59 under-construction.astro_astro_type_script_index_0_lang.B4vZ4UBP.js
+
+b/dist/_astro:
+total 380
+drwxr-xr-x  2 runner runner   4096 Dec 29 04:59 .
+drwxr-xr-x 16 runner runner   4096 Dec 29 04:59 ..
+-rw-r--r--  1 runner runner   5886 Dec 29 04:59 About.astro_astro_type_script_index_0_lang.CAY2dHp7.js
+-rw-r--r--  1 runner runner     30 Dec 29 04:59 Bare.astro_astro_type_script_index_0_lang.CCTreD-n.js
+-rw-r--r--  1 runner runner  15963 Dec 29 04:59 Base.astro_astro_type_script_index_0_lang.DhUCx-AO.js
+-rw-r--r--  1 runner runner   2148 Dec 29 04:59 BazeMock.astro_astro_type_script_index_0_lang.Bl0GJSe4.js
+-rw-r--r--  1 runner runner  17277 Dec 29 04:59 ClientRouter.astro_astro_type_script_index_0_lang.uf3fb4eh.js
+-rw-r--r--  1 runner runner   4109 Dec 29 04:59 FilmStrip.astro_astro_type_script_index_0_lang.D84DNlKG.js
+-rw-r--r--  1 runner runner   5205 Dec 29 04:59 Home.astro_astro_type_script_index_0_lang.CvQzkz8a.js
+-rw-r--r--  1 runner runner    484 Dec 29 04:59 LabHero.astro_astro_type_script_index_0_lang.wShsWEvY.js
+-rw-r--r--  1 runner runner     57 Dec 29 04:59 Library.astro_astro_type_script_index_0_lang.CBT6d_jg.js
+-rw-r--r--  1 runner runner     55 Dec 29 04:59 One.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js
+-rw-r--r--  1 runner runner     55 Dec 29 04:59 Post.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js
+-rw-r--r--  1 runner runner   4840 Dec 29 04:59 Resume.BFFDZf5k.css
+-rw-r--r--  1 runner runner    954 Dec 29 04:59 SparkleDoors.astro_astro_type_script_index_0_lang.BSr7m-vv.js
+-rw-r--r--  1 runner runner   1998 Dec 29 04:59 WorkReel.astro_astro_type_script_index_0_lang.S16RA_-_.js
+-rw-r--r--  1 runner runner  15367 Dec 29 04:59 annotate.CosYwYZk.js
+-rw-r--r--  1 runner runner  16227 Dec 29 04:59 lab.JPxBP8xO.css
+-rw-r--r--  1 runner runner   5742 Dec 29 04:59 library.C1r5pYHT.js
+-rw-r--r--  1 runner runner   2195 Dec 29 04:59 moves.0YOumS2W.js
+-rw-r--r--  1 runner runner  10517 Dec 29 04:59 parts.C981T-oo.css
+-rw-r--r--  1 runner runner  18686 Dec 29 04:59 popovers.astro_astro_type_script_index_0_lang.DyjwjOcb.js
+-rw-r--r--  1 runner runner   4081 Dec 29 04:59 post.DcBeFscF.js
+-rw-r--r--  1 runner runner 159372 Dec 29 04:59 site.C9EObO4k.css
+-rw-r--r--  1 runner runner   5278 Dec 29 04:59 site.D1VywHd-.js
+-rw-r--r--  1 runner runner  23089 Dec 29 04:59 strip-play.BjDhlB8J.js
+-rw-r--r--  1 runner runner     99 Dec 29 04:59 under-construction.astro_astro_type_script_index_0_lang.B4vZ4UBP.js
+a/dist/_astro/About.astro_astro_type_script_index_0_lang.ChwR3zaU.js 3029
+a/dist/_astro/Bare.astro_astro_type_script_index_0_lang.CCTreD-n.js 104
+a/dist/_astro/Base.astro_astro_type_script_index_0_lang.DhUCx-AO.js 6075
+a/dist/_astro/BazeMock.astro_astro_type_script_index_0_lang.Bl0GJSe4.js 1023
+a/dist/_astro/ClientRouter.astro_astro_type_script_index_0_lang.uf3fb4eh.js 5959
+a/dist/_astro/FilmStrip.astro_astro_type_script_index_0_lang.D84DNlKG.js 1853
+a/dist/_astro/Home.astro_astro_type_script_index_0_lang.CvQzkz8a.js 2501
+a/dist/_astro/LabHero.astro_astro_type_script_index_0_lang.wShsWEvY.js 373
+a/dist/_astro/Library.astro_astro_type_script_index_0_lang.CBT6d_jg.js 124
+a/dist/_astro/One.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js 118
+a/dist/_astro/Post.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js 119
+a/dist/_astro/Resume.BFFDZf5k.css 1712
+a/dist/_astro/SparkleDoors.astro_astro_type_script_index_0_lang.BSr7m-vv.js 577
+a/dist/_astro/WorkReel.astro_astro_type_script_index_0_lang.S16RA_-_.js 1097
+a/dist/_astro/annotate.CosYwYZk.js 6880
+a/dist/_astro/lab.JPxBP8xO.css 4267
+a/dist/_astro/library.C1r5pYHT.js 2571
+a/dist/_astro/moves.0YOumS2W.js 1143
+a/dist/_astro/parts.Pem42K6c.css 2718
+a/dist/_astro/popovers.astro_astro_type_script_index_0_lang.DyjwjOcb.js 7962
+a/dist/_astro/post.DcBeFscF.js 1900
+a/dist/_astro/site.BEnTFnp_.css 36673
+a/dist/_astro/site.D1VywHd-.js 2518
+a/dist/_astro/strip-play.BjDhlB8J.js 7556
+a/dist/_astro/under-construction.astro_astro_type_script_index_0_lang.B4vZ4UBP.js 186
+38430 a/dist/index.html
+  538 a/dist/writing/sola/index.html
+38968 total
+b/dist/_astro/About.astro_astro_type_script_index_0_lang.CAY2dHp7.js 3035
+b/dist/_astro/Bare.astro_astro_type_script_index_0_lang.CCTreD-n.js 104
+b/dist/_astro/Base.astro_astro_type_script_index_0_lang.DhUCx-AO.js 6075
+b/dist/_astro/BazeMock.astro_astro_type_script_index_0_lang.Bl0GJSe4.js 1023
+b/dist/_astro/ClientRouter.astro_astro_type_script_index_0_lang.uf3fb4eh.js 5959
+b/dist/_astro/FilmStrip.astro_astro_type_script_index_0_lang.D84DNlKG.js 1853
+b/dist/_astro/Home.astro_astro_type_script_index_0_lang.CvQzkz8a.js 2501
+b/dist/_astro/LabHero.astro_astro_type_script_index_0_lang.wShsWEvY.js 373
+b/dist/_astro/Library.astro_astro_type_script_index_0_lang.CBT6d_jg.js 124
+b/dist/_astro/One.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js 118
+b/dist/_astro/Post.astro_astro_type_script_index_0_lang.Cf0fQM8Q.js 119
+b/dist/_astro/Resume.BFFDZf5k.css 1712
+b/dist/_astro/SparkleDoors.astro_astro_type_script_index_0_lang.BSr7m-vv.js 577
+b/dist/_astro/WorkReel.astro_astro_type_script_index_0_lang.S16RA_-_.js 1097
+b/dist/_astro/annotate.CosYwYZk.js 6880
+b/dist/_astro/lab.JPxBP8xO.css 4267
+b/dist/_astro/library.C1r5pYHT.js 2571
+b/dist/_astro/moves.0YOumS2W.js 1143
+b/dist/_astro/parts.C981T-oo.css 2760
+b/dist/_astro/popovers.astro_astro_type_script_index_0_lang.DyjwjOcb.js 7962
+b/dist/_astro/post.DcBeFscF.js 1900
+b/dist/_astro/site.C9EObO4k.css 36828
+b/dist/_astro/site.D1VywHd-.js 2518
+b/dist/_astro/strip-play.BjDhlB8J.js 7556
+b/dist/_astro/under-construction.astro_astro_type_script_index_0_lang.B4vZ4UBP.js 186
+38430 b/dist/index.html
+  538 b/dist/writing/sola/index.html
+38968 total
