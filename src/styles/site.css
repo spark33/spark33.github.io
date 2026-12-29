@@ -195,6 +195,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .story .told > .links{ margin-top:var(--s4); }
 .story .pbody{ margin-top:var(--gap-group); }
 .story .pbody > .lead{ margin-bottom:0; }
+.story .pbody > .lead:has(.mnote){ margin-top:calc(-1 * var(--s5)); }   /* a note over a picture brings 24 of its own above it: here the story's gap is all of it */
 .story.post .prose > figure{ margin-block:0; }   /* .post outranks the piece's own figure margin (section 6), which doubled the gap over a drawing until 2026-12-29 */
 .story ~ .grid .more{ margin-top:var(--gap-block); }
 @media (max-width:74.99em){ .story .told{ grid-column:4 / -1; } }
