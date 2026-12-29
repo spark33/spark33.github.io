@@ -19,15 +19,15 @@ export default async () => {
   const jobs = [
     // turns, at 1440: only the pictures at least half on screen, left to right, never close together, and nothing before the page is in
     async () => { const p = await mk(), got = []; await watch(p); p.on('response', async (r) => { if (/\/strip\//.test(r.url())) got.push([r.url().split('/').pop(), +(r.headers()['content-length'] || 0)]); });
-      let early = 0; p.on('request', (r) => { if (/-before-/.test(r.url()) && !loaded) early++; }); let loaded = false; p.on('load', () => { loaded = true; });
+      let early = 0; p.on('request', (r) => { if (/-bare-/.test(r.url()) && !loaded) early++; }); let loaded = false; p.on('load', () => { loaded = true; });
       await p.goto(B + '/', { waitUntil: 'load' }); await sleep(15000);
       const log = await p.evaluate(() => window.__log), on = log.filter((x) => x[1]), half = await p.$$eval('.strip-pic', (l) => l.filter((e) => { const b = e.getBoundingClientRect(); return (Math.min(innerWidth, b.right) - b.left) / b.width >= .5; }).length);
       let now = 0, most = 0; for (const [, x] of log) { now += x ? 1 : -1; most = Math.max(most, now); }
       ok('strip-play: the pictures on screen take turns from left to right, at least 2.3s apart, never more than two at once', half === 3 && on.slice(0, 3).map((x) => x[0]).join() === IDS.slice(0, 3).join() && on.every((x) => IDS.indexOf(x[0]) < half) && on.every((x, i) => !i || x[2] - on[i - 1][2] >= 2300) && most <= 2, JSON.stringify([log, most, half]));
       const rest = IDS.slice(0, 3).map((s) => { const a = on.filter((x) => x[0] === s), off = log.filter((x) => x[0] === s && !x[1]); return a[1] ? a[1][2] - off[0][2] : 99999; });
       ok('strip-play: and each rests at least 7s before it goes again', rest.every((x) => x >= 6950) && on.length > 3, rest.join());
-      const extra = got.filter((x) => /-before-/.test(x[0])), kb = extra.reduce((n, x) => n + x[1], 0) / 1000;
-      ok('strip-play: it loads two more pictures, after the page, under 70KB in all', !early && extra.length === 2 && kb > 10 && kb < 70, JSON.stringify([early, kb, extra]));
+      const extra = got.filter((x) => /-bare-/.test(x[0])), kb = extra.reduce((n, x) => n + x[1], 0) / 1000;
+      ok('strip-play: it loads one more picture for each of them, after the page, under 70KB in all', !early && extra.length === 3 && kb > 10 && kb < 70, JSON.stringify([early, kb, extra]));
       await p.close(); },
 
     // each one starts on the still picture and ends on it, in both languages; and its layers sit where the picture's parts are
@@ -39,6 +39,14 @@ export default async () => {
         ok(`strip-play ${L || 'en'} ${s}: it starts on the still picture, shows something else, and ends on the still picture`, a < .002 && mid > .004 && z < .015, JSON.stringify([a, mid, z]));
       }
       await p.close(); }),
+
+    // the pen: every line in the order it was drawn, one at a time, and nothing else in the picture moves. On a phone that turns, the wide picture gets the wide one's
+    async () => { const p = await mk(); await p.goto(B + '/', { waitUntil: 'networkidle0' });
+      for (const s of IDS.slice(0, 4)) { await show(p, s); await playing(p, s); const r = await p.$eval(pic(s) + ' .strip-lay', (l) => { const all = l.getAnimations({ subtree: true }), at = [...l.querySelectorAll('mask path')].map((e) => { const t = e.getAnimations().find((a) => a.effect.getKeyframes().some((k) => 'strokeDashoffset' in k)).effect.getTiming(); return [t.delay, t.delay + t.duration]; }); return { at, ms: all[0].effect.getTiming().duration, other: all.filter((a) => a.effect.target !== l && !a.effect.target.closest('mask')).length }; });
+        ok(`strip-play ${s}: the pen draws one line after another, in under 5s, and the screen doesn't move`, r.at.length >= 3 && r.at.every((x, i) => !i || x[0] >= r.at[i - 1][1]) && r.at[0][0] >= 300 && r.at.at(-1)[1] < r.ms - 180 && r.ms < 5000 && !r.other, JSON.stringify(r)); }
+      await p.close(); },
+    async () => { const p = await mk({ w: 390, h: 844 }); await p.goto(B + '/', { waitUntil: 'networkidle0' }); await playing(p, 'palette'); const src = () => p.$eval(pic('palette'), (e) => [e.querySelector('img').currentSrc, e.querySelector('image').getAttribute('href')].map((x) => x.split('/').pop())), a = await src();
+      await p.setViewport({ width: 1024, height: 844 }); await sleep(1500); const up = await playing(p, 'palette'), b = await src(); ok('strip-play: a phone that turns gets the wide picture and the wide motion', a.every((x) => x === 'palette-en-phone.webp') && up && b.every((x) => x === 'palette-en.webp'), JSON.stringify([a, b])); await p.close(); },
 
     // the button: its name in both languages, the keyboard, and it stays stopped on the next pages
     ...[['', 'Pause the animation', 'Play the animation'], ['/ko', '애니메이션 멈추기', '애니메이션 재생']].map(([L, stop, go]) => async () => { const p = await mk(); await p.goto(B + L + '/', { waitUntil: 'networkidle0' }); await playing(p, 'palette'); await sleep(500);
@@ -78,7 +86,7 @@ export default async () => {
       await p.close(); },
 
     // nothing of it with reduced motion, ?still=1 or data saver: no layer, no extra file, no button; and none of it on paper
-    ...[['reduced motion', { reduced: true }, '/'], ['?still=1', {}, '/?still=1'], ['data saver', {}, '/']].map(([name, o, q]) => async () => { const p = await mk(o); let extra = 0; p.on('request', (r) => { if (/-before-/.test(r.url())) extra++; });
+    ...[['reduced motion', { reduced: true }, '/'], ['?still=1', {}, '/?still=1'], ['data saver', {}, '/']].map(([name, o, q]) => async () => { const p = await mk(o); let extra = 0; p.on('request', (r) => { if (/-bare-/.test(r.url())) extra++; });
       if (name === 'data saver') await p.evaluateOnNewDocument(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
       await p.goto(B + q, { waitUntil: 'networkidle0' }); await sleep(3500); const s = await state(p);
       ok(`strip-play, ${name}: the still pictures and no button`, !s.layers && !extra && !s.shown, JSON.stringify([s, extra])); await p.close(); }),
