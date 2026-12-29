@@ -1,0 +1,7 @@
+PASS 1440 /work/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS rows: pointing at a row underlines its title (and changes nothing else)
+PASS 1440 /ko/work/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1440 /work/palette/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1440 /ko/work/palette/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1024 /work/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
+PASS 1024 /ko/work/: no row moves on pointer or keyboard  pointer 0px, keyboard 0px
