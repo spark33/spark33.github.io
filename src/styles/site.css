@@ -243,12 +243,15 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 /* About's hello: photos at the right, small drawings in the text, and the song's dandelion beside it */
 .about-page{ overflow-x:clip; }
 .about-page .page-head{ padding-bottom:var(--s5); }
-.photos{ grid-column:10 / -1; grid-row:1 / span 2; align-self:start; aspect-ratio:4 / 5; overflow:clip; border-radius:var(--r-figure); background:var(--card); }
-.photos-row{ display:flex; width:400%; height:100%; }
-.photos-row img{ width:25%; height:100%; object-fit:cover; object-position:50% 35%; }
-/* each photo stays five seconds, then the next one pushes it out. The fourth is the first again, so starting over doesn't show */
-@media screen and (prefers-reduced-motion:no-preference){ html:not(.still) .photos-row:not(.lib-part *){ animation:photos-3 17.4s var(--ease-inout) infinite; } }
-@keyframes photos-3{ 0%, 28.74%{ transform:none; } 33.33%, 62.07%{ transform:translateX(-25%); } 66.67%, 95.4%{ transform:translateX(-50%); } 100%{ transform:translateX(-75%); } }
+.photos{ grid-column:10 / -1; grid-row:1 / span 2; align-self:start; display:grid; aspect-ratio:4 / 5; overflow:clip; border-radius:var(--r-figure); background:var(--card); }
+.photos img{ grid-area:1 / 1; width:100%; height:100%; min-height:0; object-fit:cover; object-position:50% 35%; }
+.photos img + img{ opacity:0; }
+/* they lie on each other and fade in over the first: five seconds each, 0.8 between. Nothing moves, so reduced motion gets it too (a row that slid
+   showed those visitors one photo, and Safari lost track of where it was); ?still=1 and paper hold the first */
+@media screen and (prefers-reduced-motion:no-preference){ html:not(.still) .photos:not(.lib-part *) img + img{ animation:photo-2 17.4s linear infinite; } html:not(.still) .photos:not(.lib-part *) img:nth-child(3){ animation-name:photo-3; } }
+@media screen and (prefers-reduced-motion:reduce){ .photos:not(.lib-part *) img + img{ animation:photo-2 17.4s linear infinite !important; } .photos:not(.lib-part *) img:nth-child(3){ animation-name:photo-3 !important; } }   /* the one animation the rule at the top lets through */
+@keyframes photo-2{ 0%, 28.74%{ opacity:0; } 33.33%, 80%{ opacity:1; } 80.01%, 100%{ opacity:0; } }   /* it goes while the third covers it */
+@keyframes photo-3{ 0%, 62.07%{ opacity:0; } 66.67%, 95.4%{ opacity:1; } 100%{ opacity:0; } }
 .about-page .lead{ position:relative; }
 .about-page .page-head h1{ grid-column:1 / span 8; }
 .doodle{ display:inline-block; vertical-align:-.36em; line-height:0; }

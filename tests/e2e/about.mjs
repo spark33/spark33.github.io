@@ -34,10 +34,10 @@ export default async () => {
     const f = await p.evaluate(() => {
       const R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }, hit = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
       const box = document.querySelector('.photos'), at = R(box), imgs = [...box.querySelectorAll('img')], h = document.createRange(); h.selectNodeContents(document.querySelector('.about-page h1'));
-      return { loaded: imgs.every((i) => i.complete && i.naturalWidth === 640), files: new Set(imgs.map((i) => i.src)).size, loop: imgs[0].src === imgs.at(-1).src, alts: imgs.map((i) => i.alt).filter(Boolean).length, w: at.r - at.l, in: at.l >= 0 && at.r <= innerWidth,
+      return { loaded: imgs.every((i) => i.complete && i.naturalWidth === 960), files: new Set(imgs.map((i) => i.src)).size, n: imgs.length, top: imgs.filter((i) => +getComputedStyle(i).opacity === 1).length === 1 && getComputedStyle(imgs[0]).opacity === '1', alts: imgs.map((i) => i.alt).filter(Boolean).length, w: at.r - at.l, in: at.l >= 0 && at.r <= innerWidth,
         first: Math.abs(R(imgs[0]).l - at.l) < 1, hits: [R(h), R(document.querySelector('.lead')), ...[...document.querySelectorAll('.dandelion .rest path')].map(R)].filter((q) => hit(at, q)).length, runs: box.getAnimations({ subtree: true }).length, press: box.querySelectorAll('button, a, [tabindex]').length };
     });
-    ok(`${tag}: three photos beside the hello, loaded, off the words and the plant, one name for a screen reader; held still they show the first`, f.loaded && f.files === 3 && f.loop && f.alts === 1 && f.in && f.w >= 140 && f.first && !f.hits && !f.runs && !f.press, JSON.stringify(f));
+    ok(`${tag}: three photos beside the hello, loaded, off the words and the plant, one name for a screen reader; held still they show the first`, f.loaded && f.files === 3 && f.n === 3 && f.top && f.alts === 1 && f.in && f.w >= 140 && f.first && !f.hits && !f.runs && !f.press, JSON.stringify(f));
     await p.close();
     if (L && w !== 390 && w !== 1440) continue;
 
@@ -66,21 +66,19 @@ export default async () => {
     ok(`${tag}: leaving halfway stops the dandelion's timer`, kept.same && kept.was > 0 && !kept.after, JSON.stringify(kept));
     await q.close();
   }
-  // the photos pass by themselves: each rests whole in the frame, they start over without a jump, and nothing on the page moves with them
-  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) {
-    const c = await mk({ w, h, mobile }); await c.goto(B + '/about/', { waitUntil: 'networkidle0' });
+  // the photos change by themselves: each is whole for five seconds, then the next fades in, nothing moves, and all of it with reduced motion too
+  for (const [w, h, mobile] of [[1440, 900, false], [768, 1024, false], [390, 844, true]]) for (const reduced of [false, true]) {
+    const c = await mk({ w, h, mobile, reduced }); await c.goto(B + '/about/', { waitUntil: 'networkidle0' });
     const m = await c.evaluate(async () => {
-      const row = document.querySelector('.photos-row'), box = row.parentElement, a = row.getAnimations()[0]; if (!a) return null;
-      const off = () => { const b = box.getBoundingClientRect(); return [...row.children].map((i) => Math.abs(i.getBoundingClientRect().left - b.left)); }, top = () => document.querySelector('#from').getBoundingClientRect().top, y = top();
-      const runs = a.playState === 'running', t0 = a.currentTime; await new Promise((r) => setTimeout(r, 500)); const goes = a.currentTime > t0; a.pause();
-      const at = (t) => { a.currentTime = t; const o = off(), i = o.indexOf(Math.min(...o)); return o[i] < 1 ? i : -1; };
-      const { duration, iterations } = a.effect.getTiming();
-      return { runs, goes, forever: iterations === Infinity, seen: [0, 4900, 6000, 10700, 11800, 16500, duration - .01].map(at), mid: at(5400), still: top() === y };
+      const imgs = [...document.querySelectorAll('.photos img')], as = imgs.flatMap((i) => i.getAnimations()); if (as.length !== 2) return { n: as.length };
+      const runs = as.every((a) => a.playState === 'running'), t0 = as[0].currentTime; await new Promise((r) => setTimeout(r, 500)); const goes = as[0].currentTime > t0; as.forEach((a) => a.pause());
+      const top = () => document.querySelector('#from').getBoundingClientRect().top, y = top(), box = document.querySelector('.photos').getBoundingClientRect();
+      const see = (t) => { as.forEach((a) => { a.currentTime = t; }); const o = imgs.map((i) => +getComputedStyle(i).opacity), k = o.findLastIndex((x) => x > 0); return o[k] === 1 ? k : 'fade'; };
+      const { duration, iterations } = as[0].effect.getTiming();
+      return { runs, goes, forever: iterations === Infinity, seen: [0, 4900, 5400, 5900, 10700, 11200, 11700, 16500, 17000, duration - .01].map(see).join(), same: imgs.every((i) => { const r = i.getBoundingClientRect(); return Math.abs(r.left - box.left) < 1 && Math.abs(r.top - box.top) < 1 && Math.abs(r.width - box.width) < 1 && Math.abs(r.height - box.height) < 1; }), still: top() === y };
     });
-    ok(`about ${w}: the photos pass by themselves, five seconds each, and start over on the first`, m && m.runs && m.goes && m.forever && m.seen.join() === '0,0,1,1,2,2,3' && m.mid === -1 && m.still, JSON.stringify(m));
+    ok(`about ${w}${reduced ? ' reduced motion' : ''}: the three photos take turns by themselves, five seconds each, in one place`, m.runs && m.goes && m.forever && m.seen.startsWith('0,0,fade,1,1,fade,2,2,fade,') && m.same && m.still, JSON.stringify(m));
     await c.close();
-    const r = await mk({ w, h, mobile, reduced: true }); await r.goto(B + '/about/', { waitUntil: 'load' });
-    ok(`about ${w}: with reduced motion the first photo stays`, await r.evaluate(() => !document.querySelector('.photos').getAnimations({ subtree: true }).length)); await r.close();
   }
   // the three small drawings: each moves, for about three seconds, and ends as the page was built. Leaving in the middle stops them too
   // the ball turns all the way, so nearly every frame is new; the controller repeats four (its two buttons go down in turn), the puzzle piece twelve
