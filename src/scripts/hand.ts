@@ -4,7 +4,7 @@
 //   Generators are the design system's (prototypes/seanpark-ds/index.html).
 // - expandable figures (a.zoom): a click opens the picture at full size in a native <dialog>
 // - recordings (a.vplay): a click plays the video in place
-// - clips (.clip): a short silent film plays once when it comes into view, with a button to stop it or see it again
+// - clips (.clip): a short silent film plays once when it comes into view, with a button to stop it or see it again; one marked "wait" stays a picture until it's pressed
 // - the whiteboard (.wb): the asks arrive and point at the one answer, finished by 1.2s, once
 // ?still=1 or reduced motion: everything shows in its finished state. Runs on every page (Astro swaps pages in place).
 import { EASE, RM, everyPage, onLeave } from './site';

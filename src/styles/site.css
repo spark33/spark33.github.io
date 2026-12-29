@@ -113,9 +113,9 @@ header.wrap{ position:relative; z-index:2; }
 @media (min-width:48em) and (max-width:63.99em){ .page-head .lead{ grid-column:4 / -1; } }
 @media (max-width:47.99em){ .page-head .glance{ grid-column:1 / -1; } }
 
-/* the writing index and Keep reading: rows with a facts line */
+/* the writing index and Keep reading: rows, on Work with the kind of piece under the title */
 .rows .row .ti{ text-wrap:balance; }
-.rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without its facts line */
+.rows .row .tt{ display:block; }   /* a box of its own: the title travels to the piece's h1 without the line under it */
 /* a group gap between pieces on every page: `.block .col-body > * + *` (the gap between paragraphs, 24) used to win on the home
    and in Keep reading, and five pieces ran together */
 .rows.col-body > li + li{ margin-top:var(--gap-group); }

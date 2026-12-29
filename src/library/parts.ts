@@ -48,7 +48,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'rows', name: 'Rows', use: 'Any list of pieces; on Work the case study comes first. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
         { sel: '.rows > li', from: '/work/', take: 2 }, { sel: '.keep .rows > li', wide: true, states: press('.row') },
       ] },
-      { id: 'places', name: 'Places', use: 'Where I’ve worked, the same on the home page and on About.', samples: [{ sel: '.cv', from: '/' }], phone: 520 },
+      { id: 'places', name: 'Places', use: 'Where I’ve worked, the same on the home page and on About, and what I measured on the case study.', samples: [{ sel: '.cv', from: '/' }], phone: 520 },
       { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then the other pieces.', samples: [{ sel: '.prose > p:last-child', from: '/work/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
     ]],
     ['Pictures', [
@@ -60,7 +60,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'pair', name: 'Two pictures', use: 'Two things to compare, the same size.', samples: [{ sel: '.fig.two' }, { sel: '.prose figure.two' }], phone: 720 },
       { id: 'before-after', name: 'Before and after', use: 'The same thing, twice, at the same size, each with its name.', samples: [{ sel: 'figure.ba' }], phone: 980 },
       { id: 'recording', name: 'Recording', use: 'Waits as a picture with one button. Never plays by itself.', samples: [{ sel: '.prose figure:has(.vplay):not(:has(.clip))' }], phone: 380 },
-      { id: 'clip', name: 'Clip', use: 'A short silent film. Plays once when you reach it, and a button stops it or plays it again. With reduced motion or data saver it’s a picture with a play button.', samples: [{ sel: '.prose figure:has(.clip)' }], phone: 380 },
+      { id: 'clip', name: 'Clip', use: 'A short silent film. Plays once when you reach it, and a button stops it or plays it again. The color essay’s waits for a press in English. With reduced motion or data saver it’s a picture with a play button.', samples: [{ sel: '.prose figure:has(.clip)' }], phone: 380 },
       { id: 'references', name: 'References', use: 'Products I learned from, one crop each, with what to look at.', samples: [{ sel: '.refs:not(.drained)' }, { sel: '.drained' }], phone: 1500 },
     ]],
     ['Tables and drawings', [

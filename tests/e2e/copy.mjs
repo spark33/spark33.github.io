@@ -50,16 +50,18 @@ export default async () => {
       return { n: was.length, wraps, words: Object.keys(words), fs: getComputedStyle(b).fontSize, lang: d.documentElement.lang, bad: bad.length, first: bad.slice(0, 4) }; }, path);
       ok(`mail, text at ${size}px, ${path}: pressing Copy moves nothing at any width from 320 to 540, copied or refused`, r.n === 221 && r.words.length === 2 && !r.bad, JSON.stringify(r)); }
     await ctx.close(); }
-  // keyboard: the skip link first, then every stop shows a focus ring
-  await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(300);
-  const seen = [];
-  for (let i = 0; i < 21; i++) {
-    await p.keyboard.press('Tab'); await sleep(120);
-    seen.push(await p.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); return `${a.tagName}${a.id ? '#' + a.id : ''}${a.className ? '.' + String(a.className).split(' ')[0] : ''}:${(a.textContent || '').trim().slice(0, 14)}:${(cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none' ? 'ring' : 'NORING'}`; }));
+  // keyboard: the skip link first, then every stop shows a focus ring. The film on the way has a play button in English, where it waits, and a stop button in Korean, where it plays
+  for (const [url, film] of [['/ko/', 'BUTTON.clip-b'], ['/', 'A.vplay']]) {
+    await p.goto(B + url, { waitUntil: 'networkidle0' }); await sleep(300);
+    const seen = [];
+    for (let i = 0; i < 21; i++) {
+      await p.keyboard.press('Tab'); await sleep(120);
+      seen.push(await p.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); return `${a.tagName}${a.id ? '#' + a.id : ''}${a.className ? '.' + String(a.className).split(' ')[0] : ''}:${(a.textContent || '').trim().slice(0, 14)}:${(cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none' ? 'ring' : 'NORING'}`; }));
+    }
+    ok(`keyboard ${url}: the skip link comes first`, /^A\.skip/.test(seen[0]), seen[0]);
+    ok(`keyboard ${url}: every stop shows a focus ring`, seen.every((s) => s.endsWith('ring') && !s.endsWith('NORING')), seen.join(' > '));
+    ok(`keyboard ${url}: a film’s button and the picture that opens at full size are stops`, seen.some((s) => s.startsWith(film)) && seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
   }
-  ok('keyboard: the skip link comes first', /^A\.skip/.test(seen[0]), seen[0]);
-  ok('keyboard: every stop shows a focus ring', seen.every((s) => s.endsWith('ring') && !s.endsWith('NORING')), seen.join(' > '));
-  ok('keyboard: a film’s button and the picture that opens at full size are stops', seen.some((s) => s.startsWith('A.vplay')) && seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
   // Enter on the link of a story opens the piece
   await p.evaluate(() => document.querySelector('#writing .story .links a').focus()); await sleep(200);
   await p.keyboard.press('Enter'); await sleep(1000);
