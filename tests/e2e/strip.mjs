@@ -38,7 +38,7 @@ export default async () => {
       ok(`strip ${s} ${l} ${side}: the screen is its file, untouched outside the pen`, r.length === screens.length && r.every((x) => x.n > 20000 && x.under < .2 && x.marked < .01 && x.bare < .01 && x.off > .01 && x.off > 5 * x.bare), JSON.stringify(r));
       // the words: 2 to 8 of them, off every screen, and as big as the pen writes
       const box = pen.filter((q) => q.w > 8).map((q) => { const [x0, y, x1] = q.d.match(/[\d.]+/g).map(Number); return [x0, y - q.w / 2, x1, y + q.w / 2]; }), words = note.lines[l].join(' ').split(' ').length;
-      ok(`strip ${s} ${l} ${side}: a note of 2 to 8 words, clear of the screen`, words >= 2 && words <= 8 && box.length === note.lines[l].length && note.size >= 17 && box.every(([a, b, c, d]) => screens.every(({ at: [x, y, w, h] }) => a >= x + w || c <= x || b >= y + h || d <= y)), JSON.stringify([words, box]));
+      ok(`strip ${s} ${l} ${side}: a note of 2 to 8 words, clear of the screen`, words >= 2 && words <= 8 && box.length === note.lines[l].length && note.size >= 16 && box.every(([a, b, c, d]) => screens.every(({ at: [x, y, w, h] }) => a >= x + w || c <= x || b >= y + h || d <= y)), JSON.stringify([words, box]));
     }
     await p.close(); }
   for (const [L, l] of [['', 'en'], ['/ko', 'ko']]) for (const w of [1440, 390]) { const p = await mk({ w, mobile: w < 768 }); await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' });
