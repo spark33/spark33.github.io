@@ -88,7 +88,7 @@ export const BAZE = {
   tldr: 'We started building it in January 2025, and universities got it that March, as FactChat. In October 2026 we renamed it Baze and opened it to individuals. The team and I decide what goes in next, I lead the frontend side, and agents write the code now.',
   bet: 'I think the best model will keep changing, and most people can’t pay for all of them. So we bet on the account, and change the models inside it as new ones come out. The universities, the Ministry of Education program for 120,000 students and the ₩5,900 plan for individuals all run on that same product.',
   call: 'Placeholder: the hardest call. The rename is a candidate: FactChat for institutions becoming Baze for everyone at ₩5,900 a month.',
-  // rebuilt: from the write-up Sean sent on 2026-12-27 (the redesign during the rename). Its counts and its screens stay out until the company says yes.
+  // rebuilt: from the write-up Sean sent on 2026-12-27 (the redesign during the rename). Its counts stay out. Its screens are in Screens.astro (2026-12-29).
   rebuilt: [
     'The rename meant touching every screen anyway, so on Studio and the Store we fixed how they worked as well as how they looked.',
     'Studio is where people build chatbots. We merged Personalize into it, the page for what Baze remembers about you. I had three layouts built for the merged page and compared them.',

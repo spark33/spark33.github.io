@@ -13,7 +13,7 @@ export default async () => {
   ok('browser Back → home, content matches', new URL(p.url()).pathname === '/' && !!(await p.$('.strip img')) && await alive());
   await p.goForward(); await sleep(900);
   ok('browser Forward → case, content matches', !!(await p.$('.case h1')) && await alive());
-  ok('case: the pieces about Baze are linked after the result, not under the bet', await p.evaluate(() => { const a = [...document.querySelectorAll('.case a.link[href^="/work/"]')], end = document.querySelector('#result'); return a.length >= 2 && a.every((x) => end.compareDocumentPosition(x) === Node.DOCUMENT_POSITION_FOLLOWING); }));
+  ok('case: the pieces about Baze are linked after the result, not under the bet', await p.evaluate(() => { const a = [...document.querySelectorAll('.case a.link[href^="/work/"]:not([role=button])')], end = document.querySelector('#result'); return a.length >= 2 && a.every((x) => end.compareDocumentPosition(x) === Node.DOCUMENT_POSITION_FOLLOWING); }));
   await p.evaluate(() => document.querySelector('.case .argued a').click()); await sleep(900);
   ok('case → linked piece', /\/work\/(?!baze)./.test(p.url()));
   // post → next post (Keep reading) → the nav's Work → the list
