@@ -40,7 +40,7 @@ export default async () => {
       ok(`strip ${s} ${l} ${side}: the screen is its file, untouched outside the pen`, r.length === screens.length && r.every((x) => x.n > 20000 && x.under < .2 && x.marked < .01 && x.bare < .01 && x.off > .01 && x.off > 5 * x.bare), JSON.stringify(r));
       // the words: 8 at most to a note, as big as the pen writes, on nothing the screen says. And every stroke is whole, off the picture's edges
       const says = steps.filter((x) => x.say), at = pen.flatMap((q) => (q.w > 8 ? [] : q.d.match(/-?[\d.]+ -?[\d.]+/g).map((x) => x.split(' ').map(Number))));
-      ok(`strip ${s} ${l} ${side}: notes of 8 words at most, over nothing on the screen`, says.every((x) => x.size >= 16 && pick(x.say, l).join(' ').split(' ').length <= 8) && boxes.length === says.flatMap((x) => pick(x.say, l)).length && bare.every((x) => x < .02), JSON.stringify(bare));
+      ok(`strip ${s} ${l} ${side}: notes of 8 words at most, over nothing on the screen`, says.every((x) => pick(x.size, l) >= 16 && pick(x.say, l).join(' ').split(' ').length <= 8) && boxes.length === says.flatMap((x) => pick(x.say, l)).length && bare.every((x) => x < .02), JSON.stringify(bare));
       ok(`strip ${s} ${l} ${side}: no mark or word is cut off at an edge`, at.every(([x, y]) => x >= 2 && y >= 2 && x <= W - 2 && y <= H - 2) && boxes.every(([a, b, c, d]) => a >= 0 && b >= 0 && c <= W && d <= H), JSON.stringify([at.map((x) => x[0]), at.map((x) => x[1])].map((x) => [Math.min(...x), Math.max(...x)])));
     }
     await p.close(); }

@@ -20,6 +20,6 @@ export function noted({ screen, pen, by }: Side, lang: Lang, [W, H]: readonly [n
     }
     if ('line' in s) { const [[p, q], [p2, q2]] = s.line; return end(id, X(p2), Y(q2)) + `<i class="spot" data-pen="connector-3" data-to="#${id}" data-from="right" data-at="left" data-flip style="font-size:${px(W < 400 ? 18 : 25)};${box(X(p), Y(q), 1, 1)}"></i>`; }
     const [p, q] = pick(s.at, lang);
-    return (s.arrow ? end(id, ...s.arrow[1]) : '') + `<span class="n" data-pen="note-1${s.arrow ? ` arrow-1" data-to="#${id}" data-from="${s.arrow[0]}` : ''}" style="left:${px(p)};top:${px(q)};font-size:${px(s.size)}">${pick(s.say, lang).join('<br>')}</span>`;
+    return (s.arrow ? end(id, ...s.arrow[1]) : '') + `<span class="n" data-pen="note-1${s.arrow ? ` arrow-1" data-to="#${id}" data-from="${s.arrow[0]}` : ''}" style="left:${px(p)};top:${px(q)};font-size:${px(pick(s.size, lang))}">${pick(s.say, lang).join('<br>')}</span>`;
   }).join('');
 }
