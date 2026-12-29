@@ -52,12 +52,12 @@ export const NOTED: Record<string, Noted> = {
     from: { en: ['a title, a month picker and a legend above the first day'], ko: ['첫 날짜가 나오기 전에 제목과 월 선택, 범례가 있었다'] },
     alt: { en: 'The old training calendar. A pen circles October in the title, in the month picker and in the line over the days, and numbers them 1, 2 and 3, with the note: why three times? where’s the 1st?', ko: '예전 교육 캘린더. 펜으로 제목과 월 선택, 날짜 바로 위 글에 나온 10월에 동그라미를 치고 1, 2, 3이라고 번호를 매긴 다음 이렇게 적었다: 왜 세 번이나? 1일은 어디?' },
     wide: { screen: { file: BEFORE, wide: 1440, at: [24, 28, 480, 287], from: [262, 10], scale: 2.06 }, pen: [
-      { ring: { en: [274, 83, 214, 62], ko: [264, 78, 148, 70] } }, { say: ['1'], at: { en: [142, 54], ko: [104, 54] }, size: 24 },
+      { ring: { en: [274, 83, 214, 62], ko: [266, 82, 144, 63] } }, { say: ['1'], at: { en: [142, 54], ko: [104, 54] }, size: 24 },
       { ring: [1042, 69, 192, 45], open: true }, { say: ['2'], at: [385, 50], size: 24 },
       { ring: { en: [279, 251, 164, 38], ko: [276, 249, 144, 40] } }, { say: ['3'], at: { en: [121, 145], ko: [109, 145] }, size: 24 },
       { say: thrice, at: [174, 80], size: 23.5 }] },
     phone: { screen: { file: BEFORE, wide: 1440, at: [12, 18, 316, 187], from: [262, 10], scale: 3.13 }, pen: [
-      { ring: { en: [268, 80, 226, 66], ko: [262, 74, 154, 77] } }, { say: ['1'], at: { en: [91, 30], ko: [66, 30] }, size: 17 },
+      { ring: { en: [268, 80, 226, 66], ko: [264, 79, 148, 68] } }, { say: ['1'], at: { en: [91, 30], ko: [66, 34] }, size: 17 },
       { ring: [1040, 64, 194, 55], open: true }, { say: ['2'], at: [248, 32], size: 17 },
       { ring: { en: [274, 246, 172, 49], ko: [272, 244, 152, 52] } }, { say: ['3'], at: { en: [76, 91], ko: [69, 91] }, size: 17 },
       { say: thrice, at: [102, 53], size: 16.5 }] },

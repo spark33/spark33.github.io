@@ -11,13 +11,13 @@ const at = (p, s) => p.$eval(`.strip a[href="#story-${s}"] img`, (e) => { const 
 const slow = async (p) => { const c = await p.createCDPSession(); await c.send('Animation.enable'); await c.send('Animation.setPlaybackRate', { playbackRate: .1 }); return c; };
 
 export default async () => {
-  // the pictures: work out to every edge. The site's blue is nowhere along the edges, and hardly anywhere else (the pen is blue too, so it's looked for without the pen)
+  // the pictures: work out to every edge. The site's blue doesn't run along the edges (a blue button may reach them: a line 1px wide all round would be 3,900), and it's hardly anywhere else (the pen is blue too, so it's looked for without the pen)
   { const p = await mk(); await p.goto(B + '/?still=1', { waitUntil: 'networkidle0' });
     for (const l of ['en', 'ko']) for (const s of ['palette', 'the-sheet', 'redesign-skill', 'data-model', 'sola']) {
       const r = await p.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0);
         const d = x.getImageData(0, 0, c.width, c.height).data; let edge = 0, all = 0; for (let n = 0; n < d.length; n += 4) { if (Math.abs(d[n]) > 45 || Math.abs(d[n + 1] - 120) > 45 || Math.abs(d[n + 2] - 191) > 45) continue; const q = n / 4, X = q % c.width, Y = (q - X) / c.width; all++; if (Math.min(X, Y, c.width - 1 - X, c.height - 1 - Y) < 40) edge++; }
         return { size: [c.width, c.height].join(), edge, share: +(all / (c.width * c.height)).toFixed(4) }; }, `/strip/${s}${NOTED[s] ? '-bare' : ''}-${l}.webp`);
-      ok(`strip ${s} ${l}: no blue around the picture`, r.size === '1200,750' && r.edge < 400 && r.share < .03, JSON.stringify(r));
+      ok(`strip ${s} ${l}: no blue around the picture`, r.size === '1200,750' && r.edge < 1500 && r.share < .03, JSON.stringify(r));
     }
     const css = await p.evaluate(() => [...document.querySelectorAll('.strip-pic')].map((i) => { const c = getComputedStyle(i), l = getComputedStyle(i, '::after'); return [c.borderTopWidth, l.boxShadow, c.backgroundColor, c.borderRadius].join(' '); }));
     ok('strip: no border, a hairline of ink at 6%, on the card gray', css.every((c) => /^0px rgba\(17, 17, 17, 0\.06\) 0px 0px 0px 1px inset rgb\(243, 243, 243\) 20px$/.test(c)), css[0]);
