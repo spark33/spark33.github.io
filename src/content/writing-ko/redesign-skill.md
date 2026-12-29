@@ -160,13 +160,10 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 
 문항 목록은 한 페이지였다. 모든 문항이 큰 카드로 펼쳐져 있었고, 승인도 카드마다 하나씩 해야 했다.
 
-<figure class="mo mo-len" data-a="한 페이지" data-b="50개씩">
-<div class="mo-s">
-<div class="cells"><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i></div>
-<p class="only-a">모든 문항이 한 페이지에, 화면 <b>117개</b> 길이.</p>
-<p class="only-b"><b>한 페이지에 50개.</b> 한 화면에 스무 줄이 보이고, 여러 개를 한꺼번에 승인할 수 있다.</p>
-</div>
-<figcaption>첫 그림의 네모 하나가 예전 페이지의 1080px 화면 하나다. 페이지 전체 길이는 126,461px이었다.</figcaption>
+<figure class="ba lens">
+<div><p class="ba-l">이전 <span>모든 문항이 한 페이지에, 화면 <b>117개</b> 길이.</span></p><div class="len" data-n="117" aria-hidden="true"></div></div>
+<div><p class="ba-l">이후 <span><b>한 페이지에 50개.</b> 한 화면에 스무 줄이 보이고, 여러 개를 한꺼번에 승인할 수 있다.</span></p><div class="len" data-n="2.5" aria-hidden="true"></div></div>
+<figcaption>네모 하나가 1080px 화면 하나다. 예전 페이지는 126,461px이었다. 지금은 한 화면에 스무 줄, 한 페이지가 두 화면 반이다.</figcaption>
 </figure>
 
 에이전트가 처음 완성한 버전은 구조는 바로잡았는데 화면을 빈틈없이 채워 놨다. 그래서 이렇게 말했다.
@@ -187,14 +184,9 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 
 우리 코딩 에이전트는 일하다가 API 키 같은 게 필요하면 멈추고 물어본다. 메시지 입력창 위에 카드를 띄우는데, 그 자리의 높이가 360px이다. 카드는 542px이었다.
 
-<figure class="mo mo-card" data-a="이전" data-b="에이전트 시안">
-<div class="mo-s">
-<div class="win"></div>
-<div class="crd"><p class="hd">API 키</p><div class="fl"><span class="tx only-a"></span><span></span><span></span><span></span></div><p class="ft"><u data-f>저장</u></p></div>
-<div class="crd two"><p class="hd">다음 카드</p></div>
-<p class="say only-a">검은 네모가 실제로 보이던 부분이다. <b>저장</b>도, 다음 카드도 그 아래에 있었다.</p>
-<p class="say only-b">카드는 한 번에 하나만 뜬다. 입력란은 스크롤되고 제목과 <b>저장</b>은 제자리에 있다.</p>
-</div>
+<figure class="ba">
+<div><p class="ba-l">이전 <span>검은 네모가 실제로 보이던 부분이다. <b>저장</b>도, 다음 카드도 그 아래에 있었다.</span></p><div class="edge past" aria-hidden="true"><div class="crd"><b>API 키</b><div class="fl"><i class="tx"></i><i></i><i></i><i></i></div><u>저장</u></div><div class="crd next"><b>다음 카드</b></div></div></div>
+<div><p class="ba-l">에이전트 시안 <span>카드는 한 번에 하나만 뜬다. 입력란은 스크롤되고 제목과 <b>저장</b>은 제자리에 있다.</span></p><div class="edge" aria-hidden="true"><div class="crd"><b>API 키</b><div class="fl"><i></i><i></i><i></i></div><u>저장</u></div></div></div>
 <figcaption>캡처가 아니라 그림이다. ‘이전’은 실제 비율에 맞췄다.</figcaption>
 </figure>
 

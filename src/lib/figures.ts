@@ -90,3 +90,6 @@ const ROLE: Record<string, string> = { table: 'table', thead: 'rowgroup', tbody:
 export const tables = (html: string) => html.replace(/<table>[\s\S]*?<\/table>/g, (t) => t
   .replace(/<(table|thead|tbody|tr|td)(?=[ >])/g, (m, k) => `${m} role="${ROLE[k]}"`)
   .replace(/<th\b[^>]*>/g, (m) => m.replace('<th', `<th role="${/scope="row"/.test(m) ? 'rowheader' : 'columnheader'}"`).replace(/colspan="(\d+)"/, '$& aria-colspan="$1"')));
+
+/** A page's length in screens: <div class="len" data-n="2.5"> gets a box for each, the last one cut to the half that's left. */
+export const lengths = (html: string) => html.replace(/(<div class="len" data-n="([\d.]+)"[^>]*>)(?=<\/div>)/g, (_, open, n) => open + '<i></i>'.repeat(Math.floor(n)) + (n % 1 ? '<i class="half"></i>' : ''));

@@ -67,6 +67,6 @@
   .wb.armed .ask{ opacity:1; }
   .fig.shot.two{ align-items:end; }   /* the note over one picture doesn't push it below the other */
   /* the gray bars over private words, and the fills a figure is read by */
-  .hits .bar, .hits dl, .mornings ul span, .specimen, .medium, .prose .px i, .prose .px i span, .mmsg.u{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .hits .bar, .hits dl, .mornings ul span, .specimen, .medium, .prose .px i, .prose .px i span, .mmsg.u, .len i, .edge, .edge *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .model .nouns text{ font-size:10.5pt; }
 }
