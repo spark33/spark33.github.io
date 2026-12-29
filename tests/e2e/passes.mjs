@@ -53,7 +53,7 @@ export default async () => {
     ok(`passes 768 ${L || '/en'}: the home fits the page`, home.over <= 0, JSON.stringify(home));
     await p.close();
     p = await open(L + '/about/', 768, 1024); const ab = await p.evaluate(() => ['h1', 'main h2'].map((s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize)));
-    ok(`passes 768 ${L || '/en'}: hello > title > section heading`, home.h1 > ab[0] && ab[0] > ab[1], [home.h1, ...ab].join(' > '));
+    ok(`passes 768 ${L || '/en'}: the hello is title size, the Korean one a px less so that it stays on two lines, and both are above a section heading`, home.h1 === ab[0] - (L ? 1 : 0) && home.h1 > ab[1], [home.h1, ...ab].join(' > '));
     await p.close();
     p = await open(L + '/work/baze/', 1440, 900); ok(`passes ${L || '/en'}: the mock's model button doesn't promise a listbox`, await p.evaluate(() => { const b = document.querySelector('.mbtn'); return !b.hasAttribute('aria-haspopup') && b.hasAttribute('aria-expanded'); })); await p.close();
     p = await open(L + '/work/palette/', 1440, 900); const im = await p.evaluate(async () => { const i = document.querySelector('img[src*="/palette/baze-co"]'), f = new Image(); f.src = i.src; await f.decode(); return [f.naturalWidth, f.naturalHeight, i.width / i.height]; }); ok(`passes ${L || '/en'}: the baze.co picture is a sharp one, twice the pixels it's drawn at on the page`, im[0] >= 2600 && Math.abs(im[2] - 1.6) < .01, im.join()); await p.close();

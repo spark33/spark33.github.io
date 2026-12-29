@@ -43,7 +43,7 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
   </section>
 
   {/* five pictures; the row runs off the right edge and scrolls sideways. A picture you click travels to its story (src/scripts/strip.ts), and each
-      has one small motion (src/scripts/strip-play.ts), which the button under the row stops */}
+      has one small motion (src/scripts/strip-play.ts). The row moves by itself (src/scripts/strip-drift.ts). The button under it stops both */}
   <nav class="strip" aria-label={v.strip}>
     <ul role="list">
       {stories.map(({ post }, i) => {
