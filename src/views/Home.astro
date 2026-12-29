@@ -1,10 +1,10 @@
 ---
 // Home (2026-12-27). Sean says hi in the first person, then five pictures in a strip, one per piece of writing. A picture jumps to
 // that piece's story further down the page: what it's about, a way in, and one of its figures, big. Then a short About and the footer.
-// The words and figures of a story come from the piece itself (Story.astro). The strip's pictures are drawn by scripts/og.mjs from the
-// same sources as the share cards. The case study is one click from the first screen and first on Work.
+// The words and figures of a story come from the piece itself (Story.astro). The strip's pictures are drawn by scripts/og.mjs: real screens with
+// pen notes (src/data/noted.ts), and sola's message. The case study is one click from the first screen and first on Work.
 // Baze's story shows a short film that plays once when you reach it (.clip, src/lib/figures.ts). The planning board's film is in its piece.
-// Hand: one pen note, the one on the planning board's screen.
+// Hand: pen notes on the strip's screens, and the one on the planning board further down.
 // The hello and the lead (v.claim, v.lead) are only words here: change them in src/i18n.ts and nothing else moves.
 // One template for both languages (src/pages/index.astro, src/pages/ko/index.astro).
 // Under construction: Base.astro hides this behind the preview gate (see src/data/site.ts).
@@ -14,6 +14,7 @@ import { render } from 'astro:content';
 import { bazeSite, forLang } from '../data/site';
 import { homeLd } from '../lib/seo';
 import { CUT } from '../data/strip';
+import { NOTED } from '../data/noted';
 import { getPosts } from '../lib/posts';
 import { assertReady } from '../lib/launch';
 import { UI, loc, type Lang } from '../i18n';
@@ -45,12 +46,13 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
       has one small motion (src/scripts/strip-play.ts), which the button under the row stops */}
   <nav class="strip" aria-label={v.strip}>
     <ul role="list">
-      {stories.map(({ post }, i) => (
-        <li><a href={`#story-${post.id}`} data-on={CUT[post.id]?.on} data-at={CUT[post.id]?.at.join(' ')} lang={post.fallback ? 'en' : undefined}>
-          <div class="strip-pic"><img src={`/strip/${post.id}-${post.fallback ? 'en' : lang}.webp`} width="1200" height="750" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : i > 2 ? 'low' : undefined} /></div>
+      {stories.map(({ post }, i) => {
+        const l = post.fallback ? 'en' : lang, pic = `/strip/${post.id}-${l}`, note = NOTED[post.id];
+        return <li><a href={`#story-${post.id}`} data-on={CUT[post.id]?.on} data-at={CUT[post.id]?.at?.join(' ')} data-at-phone={CUT[post.id]?.phone?.join(' ')} lang={post.fallback ? 'en' : undefined}>
+          <div class="strip-pic"><picture>{note && <source media="(max-width:47.99em)" srcset={`${pic}-phone.webp`} width="984" height="615" />}<img src={`${pic}.webp`} width="1200" height="750" alt={note?.alt[l] ?? ''} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : i > 2 ? 'low' : undefined} /></picture></div>
           <span>{post.data.title}</span>
-        </a></li>
-      ))}
+        </a></li>;
+      })}
     </ul>
   </nav>
   <p class="wrap links under-strip"><a class="link" href={loc('/work/baze/', lang)}>{v.readCase}</a><a class="link" href={bazeSite(lang)}>{v.picker.try}</a><button class="strip-b" type="button"></button></p>
