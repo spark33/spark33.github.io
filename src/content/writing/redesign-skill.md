@@ -157,8 +157,8 @@ The question library was one page with every question on it, each as a full card
 
 <figure class="ba lens">
 <div><p class="ba-l">Before <span>Every question on one page, <b class="nowrap">117 screens</b> long.</span></p><div class="len" data-n="117" aria-hidden="true"></div></div>
-<div><p class="ba-l">After <span><b>Pages of 50.</b> Twenty rows show at once, and you can approve them in bulk.</span></p><div class="len" data-n="2.5" aria-hidden="true"></div></div>
-<figcaption>Each box is one 1080px screen. The old page measured 126,461px. A page of 50, at twenty rows a screen, is two and a half.</figcaption>
+<div><p class="ba-l">After <span><b>Pages of 50.</b> This is one. Twenty rows show at once, and you can approve them in bulk.</span></p><div class="len" data-n="2.5" aria-hidden="true"></div></div>
+<figcaption>Each box is one 1080px screen. The old page measured 126,461px. At twenty rows a screen, a page of 50 is about two and a half screens.</figcaption>
 </figure>
 
 The agent's first full version fixed the structure, then filled it to the edges. My note this time:

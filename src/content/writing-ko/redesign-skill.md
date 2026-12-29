@@ -162,8 +162,8 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 
 <figure class="ba lens">
 <div><p class="ba-l">이전 <span>모든 문항이 한 페이지에, 화면 <b>117개</b> 길이.</span></p><div class="len" data-n="117" aria-hidden="true"></div></div>
-<div><p class="ba-l">이후 <span><b>한 페이지에 50개.</b> 한 화면에 스무 줄이 보이고, 여러 개를 한꺼번에 승인할 수 있다.</span></p><div class="len" data-n="2.5" aria-hidden="true"></div></div>
-<figcaption>네모 하나가 1080px 화면 하나다. 예전 페이지는 126,461px이었다. 지금은 한 화면에 스무 줄, 한 페이지가 두 화면 반이다.</figcaption>
+<div><p class="ba-l">이후 <span><b>한 페이지에 50개.</b> 그림은 그중 한 페이지다. 한 화면에 스무 줄이 보이고, 여러 개를 한꺼번에 승인할 수 있다.</span></p><div class="len" data-n="2.5" aria-hidden="true"></div></div>
+<figcaption>네모 하나가 1080px 화면 하나다. 예전 페이지는 126,461px이었다. 한 화면에 스무 줄씩 보이니 50개짜리 한 페이지는 두 화면 반쯤 된다.</figcaption>
 </figure>
 
 에이전트가 처음 완성한 버전은 구조는 바로잡았는데 화면을 빈틈없이 채워 놨다. 그래서 이렇게 말했다.

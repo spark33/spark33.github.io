@@ -432,7 +432,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 /* how long a page is: a box for every screen of it, the same size on both sides (src/lib/figures.ts puts them in) */
 .len{ display:grid; grid-template-columns:repeat(13, minmax(0, 1fr)); gap:var(--s1); align-content:start; align-items:start; }
 .len i{ aspect-ratio:16 / 9; border:1px solid var(--ink); background:var(--card); }
-.len .half{ aspect-ratio:32 / 9; border-bottom:0; }
+.len .half{ aspect-ratio:32 / 9; }
 /* a card in the space it has, at 0.6 of its size: 360px of room is the black box, and the old card's 542 run on past it, under the hatching */
 .edge{ position:relative; width:100%; max-width:240px; height:216px; font-size:var(--fs-small); line-height:var(--lh-ui); }
 .edge.past{ height:381px; }
@@ -444,7 +444,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .edge b{ font-weight:var(--sans-w-strong); color:var(--ink); }
 .edge .fl{ flex:1; min-height:0; overflow:hidden; margin:var(--s2) 0; }
 .edge .fl i{ display:block; height:36px; margin-bottom:var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--wash); }
-.edge .fl .tx{ height:88px; border:0; background:repeating-linear-gradient(var(--line) 0 8px, transparent 8px 20px); }
+.edge .fl .tx{ height:84px; border:0; background:repeating-linear-gradient(var(--line) 0 8px, transparent 8px 20px); }
 .edge u{ align-self:flex-end; padding:var(--s1) var(--s4); border-radius:var(--r-control); background:var(--spec); color:var(--spec-on); text-decoration:none; }
 /* whole screens instead of cards: half the figure each, one over the other on a phone. As the lead picture too */
 :is(.prose, .pbody > .lead) figure.ba.wide{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s3) var(--s5); align-items:start; }

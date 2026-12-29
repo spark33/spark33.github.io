@@ -69,4 +69,5 @@
   /* the gray bars over private words, and the fills a figure is read by */
   .hits .bar, .hits dl, .mornings ul span, .specimen, .medium, .prose .px i, .prose .px i span, .mmsg.u, .len i, .edge, .edge *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .model .nouns text{ font-size:10.5pt; }
+  .edge{ font-size:10.5pt; }   /* as on the screen: any smaller and all its fields fit, and it's a card that scrolls */
 }
