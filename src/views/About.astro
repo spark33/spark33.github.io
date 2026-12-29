@@ -1,9 +1,10 @@
 ---
-// About (2026-12-28, from the page Sean had Informe draw): a hello with three small drawings in it, the song with its dandelion, then
+// About (2026-12-28, from the page Sean had Informe draw): a hello with three small drawings in it, Sean's photos passing beside it (CSS only,
+// the first one again at the end so the row can start over unseen), the song with its dandelion, then
 // where I'm from (Sean's own story, with the moves on a map) and where I've worked (three rows, as on the home).
 // The words are in src/i18n.ts, the jobs in src/data/site.ts, the drawings in src/lib/drawings.ts, the map in src/lib/route.ts.
 import Base from '../layouts/Base.astro';
-import { forLang, isPh, PHOTO, SONG } from '../data/site';
+import { forLang, isPh, PHOTOS, SONG } from '../data/site';
 import { UI, loc, type Lang } from '../i18n';
 import { ink } from '../lib/pen';
 import { DOODLES, DANDELION, dandelion } from '../lib/drawings';
@@ -21,7 +22,11 @@ const D = DANDELION;
   <section class="about-page" aria-labelledby="claim">
     <div class="wrap grid page-head">
       <h1 class="t-title" id="claim">{v.hello}</h1>
-      {PHOTO.src && <img class="photo" src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={v.photoAlt} />}
+      <div class="photos">
+        <div class="photos-row">
+          {[...PHOTOS, PHOTOS[0]].map((src, i) => <img src={src} width="640" height="800" alt={i ? '' : v.photoAlt} fetchpriority={i ? 'low' : 'high'} decoding="async" />)}
+        </div>
+      </div>
       <div class="lead t-h2-plain">
         {hello.map((p) => <p set:html={p} />)}
         <span class="dandelion" aria-hidden="true"><svg class="drawn" viewBox={`0 0 ${D.w} ${D.h}`} width={D.w} height={D.h}><g class="rest" set:html={ink(dandelion(D.still), 3)} /><g class="live" /></svg></span>

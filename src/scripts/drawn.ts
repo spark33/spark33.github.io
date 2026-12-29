@@ -34,8 +34,9 @@ everyPage(() => {
   const play = (byItself = false) => {
     if (stop) return;
     first = false;
-    // beside the text the seeds have the open page; under it they stay low, and either way they fade before the edge of the window
-    const room = Math.min(DANDELION.w, document.documentElement.clientWidth - plant.getBoundingClientRect().left - 4), lift = getComputedStyle(plant).position === 'absolute' ? 1 : .2;
+    // beside the text the seeds have the open page, up to the photos: where those end close over the plant (the Korean text is shorter), they stay
+    // lower. Under the text they stay low, and either way they fade before the edge of the window
+    const room = Math.min(DANDELION.w, document.documentElement.clientWidth - plant.getBoundingClientRect().left - 4), lift = getComputedStyle(plant).position !== 'absolute' ? .2 : document.querySelector('.photos')!.getBoundingClientRect().bottom + 8 > plant.getBoundingClientRect().top ? .4 : 1;
     // by itself it goes by the clock, so a slow machine skips a frame and doesn't run over
     const fps = byItself ? 12 : FPS, t0 = performance.now();
     stop = flip(Infinity, (n) => {

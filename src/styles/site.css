@@ -240,27 +240,32 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 /* a drawing in the pen's line (src/lib/pen.ts): the paths bring their own color and width */
 .drawn{ display:block; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round; }
 
-/* About's hello: a photo at the right once there is one, small drawings in the text, and the song's dandelion beside it */
+/* About's hello: photos at the right, small drawings in the text, and the song's dandelion beside it */
 .about-page{ overflow-x:clip; }
 .about-page .page-head{ padding-bottom:var(--s5); }
-.about-page .photo{ grid-column:10 / -1; grid-row:1 / span 2; justify-self:end; width:200px; height:auto; border-radius:var(--r-figure); }
+.photos{ grid-column:10 / -1; grid-row:1 / span 2; align-self:start; aspect-ratio:4 / 5; overflow:clip; border-radius:var(--r-figure); background:var(--card); }
+.photos-row{ display:flex; width:400%; height:100%; }
+.photos-row img{ width:25%; height:100%; object-fit:cover; object-position:50% 35%; }
+/* each photo stays five seconds, then the next one pushes it out. The fourth is the first again, so starting over doesn't show */
+@media screen and (prefers-reduced-motion:no-preference){ html:not(.still) .photos-row:not(.lib-part *){ animation:photos-3 17.4s var(--ease-inout) infinite; } }
+@keyframes photos-3{ 0%, 28.74%{ transform:none; } 33.33%, 62.07%{ transform:translateX(-25%); } 66.67%, 95.4%{ transform:translateX(-50%); } 100%{ transform:translateX(-75%); } }
 .about-page .lead{ position:relative; }
-.about-page .page-head:has(> .photo) h1{ grid-column:1 / span 8; }
+.about-page .page-head h1{ grid-column:1 / span 8; }
 .doodle{ display:inline-block; vertical-align:-.36em; line-height:0; }
 .doodle svg{ width:auto; height:1.35em; }
 .dandelion{ position:absolute; left:calc(100% + var(--s4)); bottom:6px; display:block; width:300px; }
 @media (max-width:63.99em){   /* no room beside the text: it stands under it, on the page's own space, so nothing moves when it's gone */
   .dandelion{ position:static; max-width:100%; margin-top:var(--s2); }
-  .about-page .photo{ grid-row:1; width:150px; }
-  .about-page .page-head h1{ align-self:end; }
+  .photos{ grid-column:1 / span 3; grid-row:2; }   /* the lead starts on column 4, so they stand in the space beside it */
 }
-@media (max-width:47.99em){ .about-page .page-head{ padding-bottom:0; } .about-page .photo{ grid-column:1 / -1; grid-row:auto; justify-self:start; width:132px; } .about-page .page-head:has(> .photo) h1{ grid-column:1 / -1; } }
+@media (max-width:47.99em){ .about-page .page-head{ padding-bottom:0; } .photos{ grid-column:1 / -1; grid-row:auto; aspect-ratio:1; } .about-page .page-head h1{ grid-column:1 / -1; } }
 /* the page comes with the plant as a seed head. The script takes that one down when it starts (data-on) and draws the rest; if it never does (the library,
    a script that didn't load, reduced motion, paper) the seed head stays. It waits a second to show, so it doesn't flash before the plant grows */
 @media screen and (scripting:enabled){ html:not(.still) .dandelion .rest{ animation:rest-late 1s step-end; } }
 @keyframes rest-late{ from{ visibility:hidden; } }
 .dandelion[data-on] .rest{ display:none; }
-@media print{ .dandelion .rest{ display:inline !important; } .dandelion .live{ display:none; } .dandelion svg{ width:auto; height:80px; } }
+@media print{ .dandelion .rest{ display:inline !important; } .dandelion .live{ display:none; } .dandelion svg{ width:auto; height:80px; }
+  .photos{ grid-column:1 / span 3; grid-row:2; aspect-ratio:4 / 5; } .about-page .page-head .lead{ grid-row:2; } }
 
 /* the moves: the map beside the story, under it where there's no room */
 .beside{ display:grid; grid-template-columns:minmax(0, 34em) minmax(0, 336px); justify-content:space-between; column-gap:var(--s7); }
