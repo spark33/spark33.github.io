@@ -120,6 +120,8 @@ header.wrap{ position:relative; z-index:2; }
    and in Keep reading, and five pieces ran together */
 .rows.col-body > li + li{ margin-top:var(--gap-group); }
 .block .col-body > :is(p + .cv, .cv + .links){ margin-top:var(--gap-group); }   /* the home's places: the same slip, over and under them */
+[data-page=home] .block .col-body > p + .cv{ margin-top:var(--s7); }
+[data-page=home] .block .col-body > .cv + .links{ margin-top:var(--s6); }
 .keep{ max-width:none; margin-left:0; }
 @media (min-width:48em) and (max-width:83.99em){   /* up to small laptops: Keep reading goes above its line */
   .keep .sec-head .col-head{ grid-column:1 / -1; }
@@ -186,18 +188,18 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .story{ margin-top:var(--gap-block); scroll-margin-top:var(--s7); }
 .sec-head + .story{ margin-top:var(--gap-group); }
 .story h3{ grid-column:1 / span 8; max-width:26em; }
-.story .told{ grid-column:var(--col-text) / span 6; margin-top:var(--gap-in); }
+.story .told{ grid-column:var(--col-text) / span 6; margin-top:var(--s7); }   /* title to words: twice the gap between paragraphs, so it reads as the title of all of it (Sean, 2026-12-29: "a bit narrow") */
 .story .told > p{ max-width:calc(var(--fs-body) * 34); }
-.story .told > p + p{ margin-top:var(--s4); }
+.story .told > p + p{ margin-top:var(--gap-in); }
 .story .told > .dek{ font-size:var(--fs-lead); line-height:var(--lh-ui); }
-.story .told > .links{ margin-top:var(--s2); }
+.story .told > .links{ margin-top:var(--s4); }
 .story .pbody{ margin-top:var(--gap-group); }
 .story .pbody > .lead{ margin-bottom:0; }
-.story .prose > figure{ margin-block:0; }
+.story.post .prose > figure{ margin-block:0; }   /* .post outranks the piece's own figure margin (section 6), which doubled the gap over a drawing until 2026-12-29 */
 .story ~ .grid .more{ margin-top:var(--gap-block); }
 @media (max-width:74.99em){ .story .told{ grid-column:4 / -1; } }
 @media (max-width:63.99em){ .story h3{ grid-column:1 / -1; } }
-@media (max-width:47.99em){ .story .told{ grid-column:1 / -1; } .story .told > .dek{ font-size:var(--fs-body); line-height:var(--lh-body); } }
+@media (max-width:47.99em){ .story .told{ grid-column:1 / -1; margin-top:var(--s5); } .story .told > .links{ margin-top:var(--s2); } .story .told > .dek{ font-size:var(--fs-body); line-height:var(--lh-body); } }
 
 /* the case study (and any page with real screens) */
 /* the head ends with the film and the glance card, so the first block starts a block gap under it, not a group gap */
