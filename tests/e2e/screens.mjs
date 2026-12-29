@@ -10,7 +10,7 @@ export default async () => {
       const imgs = [...document.querySelectorAll('.case :is(.fig, .screens) img')];
       for (const i of imgs) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 250)); }
       const L = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().left) : null; };
-      return { n: imgs.length, loaded: imgs.every((i) => i.complete && i.naturalWidth > 0), srcs: imgs.map((i) => i.getAttribute('src')), c1: Math.round(cl(1)), c4: Math.round(cl(4)), c9: Math.round(cl(9)), h1: L('.case h1'), h2: L('.case .essay-block h2'), lead: L('.case .lead'), p: L('.case .col-body p.measure'), fig: L('.case .col-body .fig'), glance: L('.case .glance'), tw: document.querySelectorAll('.case .towrite').length };
+      return { n: imgs.length, loaded: imgs.every((i) => i.complete && i.naturalWidth > 0), srcs: imgs.map((i) => i.getAttribute('src')), c1: Math.round(cl(1)), c3: Math.round(cl(3)), c9: Math.round(cl(9)), h1: L('.case h1'), h2: L('.case .essay-block h2'), lead: L('.case .lead'), p: L('.case .col-body p.measure'), fig: L('.case .col-body .fig'), glance: L('.case .glance'), tw: document.querySelectorAll('.case .towrite').length };
     }, colLeft.toString());
     const film = await p.evaluate(() => { const v = document.querySelector('.case video.film'); return { controls: v.controls, poster: !!v.poster, label: (v.getAttribute('aria-label') || '').length, src: v.getAttribute('src') }; });
     const fp = await p.evaluate(() => { scrollTo(0, 0); const f = document.querySelector('.page-head .headfig'), v = f?.querySelector('video').getBoundingClientRect(), g = document.querySelector('.page-head .glance').getBoundingClientRect(); return f ? { top: Math.round(v.top), left: Math.round(v.left), right: Math.round(v.right), g: Math.round(g.left), n: document.querySelectorAll('.case video.film').length } : null; });
@@ -21,7 +21,7 @@ export default async () => {
     const mine = await p.$eval('.case .g-list > div:nth-child(2) dd', (e) => e.textContent);
     ok(`screens ${lang || '/'}: the card says Sean's part`, mine.length > 40, mine);
     ok(`screens ${lang || '/'}: the case study has 10 real screens, all loaded, in its language`, cs.n === 10 && cs.srcs.filter((s) => /baze\/(studio|store|search)-/.test(s)).length === 7 && cs.srcs.filter((s) => /baze\/(studio|store|search)-/.test(s)).every((s) => /-en\.webp$/.test(s) === !lang) && cs.loaded && /picker/.test(cs.srcs[0]) && cs.srcs.filter((s) => /-(en|ko)\.webp$/.test(s)).every((s) => s.endsWith((lang ? 'ko' : 'en') + '.webp')), JSON.stringify(cs));
-    ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 4, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c4) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
+    ok(`screens ${lang || '/'}: case study on the three edges: name and headings on column 1, lead and body on column 3, the card on column 9`, Math.abs(cs.h1 - cs.c1) <= 6 && Math.abs(cs.h2 - cs.c1) <= 1 && [cs.lead, cs.p, cs.fig].every((x) => Math.abs(x - cs.c3) <= 1) && Math.abs(cs.glance - cs.c9) <= 1, JSON.stringify(cs));
     ok(`screens ${lang || '/'}: nothing on it is still to be written`, cs.tw === 0, JSON.stringify(cs));
     await p.close();
   }

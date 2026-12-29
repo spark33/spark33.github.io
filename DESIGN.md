@@ -12,17 +12,20 @@ assembled from those two files; never edit a token there by hand, change the des
 
 1. **Palette:** Riso original on white. Ink #111 for type, graphite #5C5C66 for the one secondary role, Riso Blue #0078BF for
    links, Sean's hand, and the footer field; yellow, green and fluorescent pink only in marks.
-2. **Type:** six sizes (display 64, title 48, h2 30, hand and leads 24, body 18, small 14; phones 34/32/26/22/17/14; from 768 to 1080 a title is at least 36 and the hello at least 42, so both stay above an h2). Display is the
+2. **Type:** six sizes (display 64, title 48, h2 30, hand, leads and a section's heading beside its text 24, body 18, small 14; phones 34/32/26/22/17/14; from 768 to 1080 a title is at least 36 and the hello at least 42, so both stay above an h2). Display is the
    home's hello and the glance card's one figure; every other h1 and the footer's email are title size. Host Grotesk + Pretendard for
    reading, Shantell Sans + IM혜민체 for the hand. Weights 400/600 (sans), 400 pen / 700 marker (hand). No mono in v2.
 3. **Grid:** 12 columns, 64px margins (48 under 1200, 20 and 4 columns on phones), 24px gutter. Three text edges only:
-   column 1 (headings), column 4 (leads, body, rows), column 9 (hand notes, the glance card). Margin notes in a piece sit on 10-12.
-   From 768 to 1199 section headings, in a piece, on About and in the case study, go above their text, still on column 1: beside it they'd break over up to six lines.
+   column 1 (headings), column 3 (leads, body, rows; `--col-text`), column 9 (the glance card, hand notes, a row's second fact). Margin notes in a piece sit on 10-12, so column 9
+   stays empty between them and the text. Figures run from column 3 to 12. The text was on column 4 until 2026-12-29 (Sean: "that's a lot of room on the left and not a lot on the right"), and still is
+   under 1200px and on paper. A lead picture's note stays on column 4 too, so its arrow has room to reach back.
+   A section heading beside its text has two columns and is 24 (`--fs-side`), at most three lines. From 768 to 1343 section headings, in a piece, on About and in the case study, go above their text
+   at h2 size, still on column 1: beside it they'd break over four lines or more. Headings with a row to themselves (Work, About on the home, Keep reading) are h2 size everywhere.
    From 768 to 1023 the glance card has its own row, so a lead takes columns 4-12. The case study's facts, a few words each, go in two columns there.
    The holding page has nothing in its margin, so all its text is on column 1 (2026-12-27: the step in to column 4 looked like a mistake).
 4. **The hand:** a mark or note shows a decision, a change, a rejected option or Sean's aside, and repeats what the page already
    says. Never decoration, never a note about the site itself. (About's small drawings are rule 23.) Each mark edits, stresses or points, and there's no count per screen (2026-12-27). Notes are
-   2-8 words, set straight, and never sit on a screenshot: they hang in the margin (columns 1-3) with an arrow to what they point
+   2-8 words, set straight, and never sit on a screenshot: they hang in the margin (the columns left of the text) with an arrow to what they point
    at, or above the picture on phones and on a piece's lead picture. Marks draw once, the first time they're on screen; `?still=1` and reduced
    motion show them drawn. **In a piece** they're the kit's (`data-pen`, `src/annotate/`), and few: two or three marked spots from top to bottom. At most one yellow
    highlight, on the sentence to remember, and none where a heading, italics or a caption already does that. A picture gets a mark only when one spot in it is the point.

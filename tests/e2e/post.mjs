@@ -10,13 +10,13 @@ export default async () => {
   ok('post: no TL;DR on the page (the dek says it)', !(await p.$('.post .tldr')));
   ok('post: no breadcrumb, rail or % read (the nav says where you are)', await p.evaluate(() => !document.querySelector('.crumbs,.rail,#pct') && !/% read/.test(document.body.textContent)));
   await p.close();
-  // the title is at title size (48 at 1440), at most three lines; the dek is the lead on column 4
+  // the title is at title size (48 at 1440), at most three lines; the dek is the lead on column 3 (2026-12-29; 4 before)
   for (const w of [1440, 1920]) for (const path of ['/work/palette/', '/ko/work/palette/', '/work/the-sheet/']) {
     const p = await mk({ w, h: 900 });
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate((colLeft) => { const cl = eval(colLeft); const h = document.querySelector('.post h1'), d = document.querySelector('.post .dek'), lh = parseFloat(getComputedStyle(h).lineHeight);
-      return { fs: parseFloat(getComputedStyle(h).fontSize), lines: Math.round(h.getBoundingClientRect().height / lh), h1L: Math.round(h.getBoundingClientRect().left - cl(1)), dekL: Math.round(d.getBoundingClientRect().left - cl(4)) }; }, colLeft.toString());
-    ok(`post ${w} ${path}: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 4`, Math.abs(r.fs - 48) < .1 && r.lines <= 3 && Math.abs(r.h1L) <= 6 && Math.abs(r.dekL) <= 1, JSON.stringify(r));
+      return { fs: parseFloat(getComputedStyle(h).fontSize), lines: Math.round(h.getBoundingClientRect().height / lh), h1L: Math.round(h.getBoundingClientRect().left - cl(1)), dekL: Math.round(d.getBoundingClientRect().left - cl(3)) }; }, colLeft.toString());
+    ok(`post ${w} ${path}: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 3`, Math.abs(r.fs - 48) < .1 && r.lines <= 3 && Math.abs(r.h1L) <= 6 && Math.abs(r.dekL) <= 1, JSON.stringify(r));
     await p.close();
   }
   // wide screens: the glance card on column 9 beside the dek, the facts line under the dek, margin notes in the margin (10-12)
@@ -94,11 +94,11 @@ export default async () => {
       ok(`lead ${path}: ${src ? 'opens with ' + src + ' across the page, after the head, not repeated' : 'no lead picture'}`, src ? l.has && !l.dup && l.order && l.w > 900 : !l.lead, JSON.stringify(l));
     }
     await p.close(); }
-  // big screens: the grid stops at 1440 and stays centred; the text column stays one measure; figures reach column 12
+  // big screens: the grid stops at 1440 and stays centred; the text column stays one measure; figures run from the text's edge to column 12
   { const p = await mk({ w: 1920, h: 1080 });
     await p.goto(B + '/work/the-sheet/', { waitUntil: 'networkidle0' });
-    const g = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const w = document.querySelector('.pbody'), cs = getComputedStyle(w), wr = w.getBoundingClientRect(), L = wr.left + parseFloat(cs.paddingLeft), R = wr.right - parseFloat(cs.paddingRight), pr = r('.post .prose > p'), f = r('.prose figure.flow');
-      return { L: Math.round(L), R: Math.round(R), textW: Math.round(pr.width), figR: Math.round(f.right), sw: document.documentElement.scrollWidth }; });
-    ok('1920: the grid is centred, the text column stays one measure, figures reach the grid\'s right edge', Math.abs(g.L - (1920 - g.R)) <= 1 && g.textW >= 600 && g.textW <= 660 && Math.abs(g.figR - g.R) <= 1 && g.sw === 1920, JSON.stringify(g));
+    const g = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const w = document.querySelector('.pbody'), cs = getComputedStyle(w), wr = w.getBoundingClientRect(), L = wr.left + parseFloat(cs.paddingLeft), R = wr.right - parseFloat(cs.paddingRight), pr = r('.post .prose > p'), f = r('.prose figure.flow'), c3 = L + (R - L + 24) / 6;
+      return { L: Math.round(L), R: Math.round(R), textW: Math.round(pr.width), textL: Math.round(pr.left - c3), figL: Math.round(f.left - c3), figR: Math.round(f.right), sw: document.documentElement.scrollWidth }; });
+    ok('1920: the grid is centred, the text column stays one measure on column 3, figures run from there to the grid\'s right edge', Math.abs(g.L - (1920 - g.R)) <= 1 && g.textW >= 600 && g.textW <= 660 && Math.abs(g.textL) <= 1 && Math.abs(g.figL) <= 1 && Math.abs(g.figR - g.R) <= 1 && g.sw === 1920, JSON.stringify(g));
     await p.close(); }
 };

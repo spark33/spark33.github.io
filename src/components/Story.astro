@@ -2,7 +2,7 @@
 // One piece of writing, told on the home page: its title, its dek, one of its own paragraphs, the way in, and one of its figures, big.
 // Nothing here is a second copy. The words and the figure are cut out of the piece as it's built, so a change to the piece changes
 // this too, and the build stops if the figure or the paragraph it asks for is gone.
-// The figure keeps the piece's own styles: a picture is as wide as the page (.lead), a drawing starts on column 4 (.prose).
+// The figure keeps the piece's own styles: a picture is as wide as the page (.lead), a drawing starts on the text's edge (.prose).
 // .tt is the title that travels to the piece's h1 (src/scripts/site.ts).
 import { parse } from 'node-html-parser';
 import { drawn, noteOver } from '../lib/essay';
