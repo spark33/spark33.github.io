@@ -1,0 +1,3 @@
+PASS /: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS /work/: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
+PASS /work/the-sheet/: layout shift on load is tiny (CLS < 0.02)  CLS=0.0000
