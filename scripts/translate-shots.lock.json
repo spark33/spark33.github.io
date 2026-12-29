@@ -107,5 +107,19 @@
   "words": "dfd8dd8bd2ed2c24",
   "all": "31539af6e1d498ed",
   "phone": "532e48282c123a54"
+ },
+ "case-picker": {
+  "words": "807816360684f6ef",
+  "all": "1fc973628da988cf",
+  "phone": "942ec2c678a7f657"
+ },
+ "case-film": {
+  "words": "e93aa0c92f4c03c2",
+  "all": "04e8211c96b729c6"
+ },
+ "store-film": {
+  "words": "62beaa0011a60768",
+  "all": "c4c67f254bd9296a",
+  "phone": "e37cba6a851098c7"
  }
 }

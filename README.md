@@ -69,6 +69,6 @@ A live build leaves out the workbench (`/lab/`, `/v6-preview/`: `src/lib/workben
 - `src/lib/llms.ts` writes `/llms.txt`, `/llms-full.txt` and `/work/<slug>.md`, the site as plain text.
 - A piece isn't published until its frontmatter has `published: YYYY-MM-DD`: it's listed on the site, but noindex and left out of the sitemap, the feed and `llms.txt`.
 - The case study's picture of Baze's model picker is recaptured from baze.co by `node scripts/picker.mjs`. Run it when the models in it look old, update the month in the
-  caption, then remake the share cards.
+  caption, translate it for the English page (`node scripts/translate-shots.mjs case-picker`), then remake the share cards.
 - Share cards come from one template, `scripts/og-card.html`, filled in by `node scripts/og.mjs`. Rerun it when a title, a dek or a figure a card
   shows changes; the e2e suite fails when a card is missing or out of date. Only pictures with nothing private go on a card.

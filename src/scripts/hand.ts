@@ -4,7 +4,7 @@
 //   Generators are the design system's (prototypes/seanpark-ds/index.html).
 // - expandable figures (a.zoom): a click opens the picture at full size in a native <dialog>
 // - recordings (a.vplay): a click plays the video in place
-// - clips (.clip): a short silent film plays once when it comes into view, with a button to stop it or see it again
+// - clips (.clip): a short silent film plays once when it comes into view, with a button to stop it or see it again; one marked "wait" stays a picture until it's pressed
 // - the whiteboard (.wb): the asks arrive and point at the one answer, finished by 1.2s, once
 // ?still=1 or reduced motion: everything shows in its finished state. Runs on every page (Astro swaps pages in place).
 import { EASE, RM, everyPage, onLeave } from './site';
@@ -240,13 +240,13 @@ function whiteboard(wb: HTMLElement) {
 }
 
 // A clip (src/lib/figures.ts): plays once when most of it is on screen, stops while it's off screen, and keeps its last frame. The film only loads when it
-// starts. Reduced motion, ?still=1, data saver and, for a "wide" one, a phone: none of this, the picture keeps its play button (the click is below).
+// starts. Reduced motion, ?still=1, data saver, one marked "wait" and, for a "wide" one, a phone: none of this, the picture keeps its play button (the click is below).
 const PLAY = 'M22 17v30l25-15z', ICON = { play: PLAY, pause: 'M21 18h7v28h-7zM36 18h7v28h-7z', again: 'M32 19a13 13 0 1 0 13 13h-4.5A8.5 8.5 0 1 1 32 23.5V29l9-7.7L32 13.6z' };
 const phone = () => matchMedia('(max-width:35em)').matches;
 const lighter = (v: HTMLVideoElement) => { if (phone() && v.dataset.small) { v.src = v.dataset.small; delete v.dataset.small; } };
 function clip(box: HTMLElement) {
   const v = box.querySelector('video')!, a = box.querySelector<HTMLAnchorElement>('a.vplay')!, L = client().clip;
-  if (still() || RM() || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || (phone() && box.dataset.clip === 'wide')) return;
+  if (still() || RM() || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || box.dataset.clip === 'wait' || (phone() && box.dataset.clip === 'wide')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'clip-b';
   const say = (k: keyof typeof ICON) => { if (b.dataset.s === k) return; b.dataset.s = k; b.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="${ICON[k]}"/></svg><span class="sr-only">${L[k]}</span>`; };
   let held = false, seen = false; // held: you stopped it, so scrolling doesn't start it again

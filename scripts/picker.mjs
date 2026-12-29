@@ -1,5 +1,6 @@
 // The case study's picture of Baze's model picker, captured from baze.co, where it's drawn in HTML and lists what the app has
-// that week. Run `node scripts/picker.mjs` when the models in it look old, then `node scripts/og.mjs` (the home card shows it),
+// that week. Run `node scripts/picker.mjs` when the models in it look old, then `node scripts/translate-shots.mjs case-picker`
+// (the English page's copy; check that its boxes still sit on the words) and `node scripts/og.mjs` (the home card shows it),
 // and update the month in the caption (v2.picker.cap in src/i18n.ts, both languages). Needs puppeteer-core and Chrome.
 // Nothing is redrawn: baze.co cuts the window off at the bottom of its panel, so that clip is lifted, and that's all.
 import fs from 'node:fs';

@@ -43,9 +43,9 @@ export async function llmsTxt() {
 export async function llmsFull() {
   if (UNDER_CONSTRUCTION) return llmsTxt();
   const posts = await published();
-  const cs = [BAZE.tldr, BAZE.bet, BAZE.call, BAZE.result].filter((s) => !ph(s));
+  const cs = [BAZE.tldr, BAZE.bet, BAZE.call, BAZE.engineering, BAZE.result].filter((s) => !ph(s));
   return [`# ${PERSON.name}`, '', `> ${PERSON.description}`, '', '## About', '', facts(), '',
     '## Where I have worked', '', ...EXPERIENCE.map((e) => `- ${e.company}, ${e.where}${ph(e.role) ? '' : ': ' + e.role}${ph(e.years) ? '' : ' (' + e.years + ')'}${ph(e.did) ? '' : '. ' + text(e.did)}`), '',
-    `## ${BAZE.title} (case study, ${abs('/work/baze/')})`, '', BAZE.blurb, ...cs.map((s) => '\n' + s), '',
+    `## ${BAZE.title} (case study, ${abs('/work/baze/')})`, '', BAZE.blurb, ...cs.map((s) => '\n' + s + (s === BAZE.engineering ? '\n\n' + BAZE.measured.map(([what, how]) => `- ${what}: ${how}`).join('\n') : '')), '',
     ...posts.map((p) => '---\n\n' + postMd(p).replace(/^# /, '## ').replace(/\n## /g, '\n### ')), ''].join('\n');
 }

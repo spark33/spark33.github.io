@@ -71,10 +71,11 @@ export const playLink = (src: string, name: string, down?: string) =>
 //   <video data-clip src="/writing/palette/screens.mp4" width="1600" height="900" data-phone="0 0 1600 900" data-small aria-label="…"></video>
 // The picture is <file>.webp and, on a phone, <file>-phone.webp: data-phone is the part of the frame it shows. data-small says there is a lighter
 // <file>-small.mp4 for phones. data-clip="wide" is for one whose words a phone can't show: there it waits for a tap and opens full screen.
+// data-clip="wait" never starts by itself: the color essay's in English, whose picture is translated (data-en, <file>-en.webp) and whose film isn't.
 // Nothing of the film loads before it plays. With reduced motion, data saver or no script it stays a picture with a play button.
 const clip = (all: string, src: string, play: string) => {
-  const base = src.replace(/\.mp4$/, ''), W = attr(all, 'width'), H = attr(all, 'height'), [, , w, h] = nums(attr(all, 'data-phone') || `0 0 ${W} ${H}`), small = / data-small/.test(all);
-  return `<div class="figbox clip" data-clip="${attr(all, 'data-clip') || ''}"><picture><source media="(max-width:35em)" srcset="${base}-phone.webp" width="${w}" height="${h}"><img src="${base}.webp" alt="${attr(all, 'aria-label')}" width="${W}" height="${H}" loading="lazy"></picture>`
+  const base = src.replace(/\.mp4$/, ''), pic = base + (/ data-en/.test(all) ? '-en' : ''), W = attr(all, 'width'), H = attr(all, 'height'), [, , w, h] = nums(attr(all, 'data-phone') || `0 0 ${W} ${H}`), small = / data-small/.test(all);
+  return `<div class="figbox clip" data-clip="${attr(all, 'data-clip') || ''}"><picture><source media="(max-width:35em)" srcset="${pic}-phone.webp" width="${w}" height="${h}"><img src="${pic}.webp" alt="${attr(all, 'aria-label')}" width="${W}" height="${H}" loading="lazy"></picture>`
     + `<video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" src="${src}"${small ? ` data-small="${base}-small.mp4"` : ''}></video>${playLink(src, play.replace(/: $/, ''), attr(all, 'data-play'))}</div>`;
 };
 export const playable = (html: string, play: string) => html.replace(/<video\b((?:"[^"]*"|[^">])*)>([\s\S]*?)<\/video>/g, (all, attrs, inner) => {

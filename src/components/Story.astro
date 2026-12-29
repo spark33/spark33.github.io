@@ -1,24 +1,19 @@
 ---
-// One piece of writing, told on the home page: its title, its dek, one of its own paragraphs, the way in, and one of its figures, big.
+// One piece of writing, told on the home page: its title, its dek, the way in, and one of its figures, big.
 // Nothing here is a second copy. The words and the figure are cut out of the piece as it's built, so a change to the piece changes
-// this too, and the build stops if the figure or the paragraph it asks for is gone.
+// this too, and the build stops if the figure it asks for is gone.
 // The figure keeps the piece's own styles: a picture is as wide as the page (.lead), a drawing starts on the text's edge (.prose).
 // .tt is the title that travels to the piece's h1 (src/scripts/site.ts).
-import { parse } from 'node-html-parser';
 import { drawn, noteOver } from '../lib/essay';
 import { readMins, type Piece } from '../lib/posts';
 import { UI, loc, type Lang } from '../i18n';
 import Title from './Title.astro';
-/** pick: what the figure's markup contains. para: which paragraph of the piece, from 1. */
-interface Props { lang: Lang; post: Piece; pick: string; para: number }
-const { lang, post, pick, para } = Astro.props;
+/** pick: what the figure's markup contains. */
+interface Props { lang: Lang; post: Piece; pick: string }
+const { lang, post, pick } = Astro.props;
 const FIG = /<figure[\s\S]*?<\/figure>/g, raw = await Astro.slots.render('default');
-const found = [...raw.matchAll(FIG)].find((f) => f[0].includes(pick))?.[0], p = parse(raw.replace(FIG, '')).querySelectorAll('p')[para - 1];
-if (!found || !p) throw new Error(`Home: ${post.id} has no ${found ? `paragraph ${para}` : pick}. The piece changed; pick again in src/views/Home.astro`);
-p.querySelectorAll('.snref, .sntoggle, .sn').forEach((e) => e.remove()); // its notes and marks stay in the piece
-p.querySelectorAll('[data-pen]').forEach((e) => e.replaceWith(e.innerHTML));
-// a hyphenated word stays in one piece, so a last line is never half of one
-const words = p.innerHTML.trim().replace(/[A-Za-z]+-[A-Za-z]+(?![^<]*>)/g, '<span class="nowrap">$&</span>');
+const found = [...raw.matchAll(FIG)].find((f) => f[0].includes(pick))?.[0];
+if (!found) throw new Error(`Home: ${post.id} has no ${pick}. The piece changed; pick again in src/views/Home.astro`);
 const text = post.fallback ? 'en' : undefined, fig = drawn(found, lang, text ?? lang), wide = /<(img|video)\b/.test(found);
 ---
 <article class="story post" id={`story-${post.id}`} data-s={post.id} aria-labelledby={`t-${post.id}`}>
@@ -26,7 +21,6 @@ const text = post.fallback ? 'en' : undefined, fig = drawn(found, lang, text ?? 
     <h3 class="t-h2 tt" id={`t-${post.id}`} lang={text}><Title text={post.data.title} /></h3>
     <div class="told">
       <p class="dek" lang={text}>{post.data.dek}</p>
-      <p lang={text} set:html={words} />
       <p class="links"><a class="link" href={loc(`/work/${post.id}/`, lang)}><span class="t-num">{UI[lang].v2.readAll}<span class="sr-only"> ({post.data.title})</span>{`, ${UI[lang].v2.readMins(readMins(post, lang))}`}</span></a></p>
     </div>
   </div>
