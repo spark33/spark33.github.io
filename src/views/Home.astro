@@ -60,7 +60,7 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
   {/* the five, told (the id is from when this was called Writing, so old links still land) */}
   <section class="sec" id="writing" aria-labelledby="h-writing">
     <div class="wrap grid sec-head">
-      <h2 class="t-h2 col-head" id="h-writing">{v.work}</h2>
+      <h2 class="t-title col-head" id="h-writing">{v.work}</h2>
     </div>
     {stories.map(({ post, pick, para, Content }) => <Story lang={lang} post={post} pick={pick} para={para}><Content /></Story>)}
     <div class="wrap grid"><p class="col-body links more"><a class="link" href={loc('/work/', lang)}>{v.allWork}</a></p></div>
@@ -69,7 +69,7 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
   {/* about */}
   <section class="wrap sec" id="about" aria-labelledby="h-about">
     <div class="grid sec-head">
-      <h2 class="t-h2 col-head" id="h-about">{t.about[0]}</h2>
+      <h2 class="t-title col-head" id="h-about">{t.about[0]}</h2>
     </div>
     <div class="grid block">
       <div class="col-body">

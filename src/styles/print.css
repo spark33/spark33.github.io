@@ -39,6 +39,11 @@
   .pbody .prose > :is(figure, p.slot, p:has(> img:only-child)), .pbody > .lead figure{ width:auto; }   /* on the screen they reach into the margin; here there is none */
   .pbody > .prose > h2{ margin-left:0; }
   .prose > h2 + *, .case .essay-block > .col-head + *{ margin-top:var(--gap-in); }
+  /* the home's stories and places, on the paper's smaller steps */
+  .story .told{ margin-top:var(--gap-in); }
+  .story .told > .links{ margin-top:var(--s2); }
+  .story .pbody > .lead:has(.mnote){ margin-top:0; }
+  [data-page=home] .block .col-body > :is(p + .cv, .cv + .links){ margin-top:var(--gap-group); }
   /* the grid of use cases needs the whole width for its last two columns: paper doesn't scroll */
   .pbody > .prose > .crrud{ margin-left:0; }
   .prose .crrud table{ min-width:0; width:100%; }

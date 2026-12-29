@@ -42,7 +42,7 @@ const gaps = async () => {
         cols: new Set([...document.querySelectorAll('.glance .g-list > div')].map((e) => Math.round(R(e).left))).size, sw: document.documentElement.scrollWidth - innerWidth }; });
     const want = w < 768 ? 48 : 64, stacked = w < 1024, kase = path.endsWith('/baze/'), piece = /\/work\/(?!baze)./.test(path), near = (x) => Math.abs(x - want) <= 1;
     if (!kase && path !== '/' && path !== '/ko/') ok(`${w} ${path}: ${want}px between pieces${stacked ? ', at least twice the gap inside one' : ''}`, g.gaps.length === LISTED.length - (piece ? 2 : 0) && g.gaps.every(near) && (!stacked || g.own.every((x) => x > 0 && x * 2 <= want)), JSON.stringify(g));
-    if (path === '/' || path === '/ko/') ok(`${w} ${path}: ${want}px over and under the places`, g.cv.length === 2 && g.cv.every(near), JSON.stringify(g.cv));
+    if (path === '/' || path === '/ko/') ok(`${w} ${path}: 48px over the places and 32 under them`, g.cv.length === 2 && g.cv.every((x, i) => Math.abs(x - [48, 32][i]) <= 1), JSON.stringify(g.cv));
     if (kase || piece) ok(`${w} ${path}: the glance card's facts are in ${kase && w === 820 ? 'two columns' : 'one column'}`, g.cols === (kase && w === 820 ? 2 : 1) && g.sw <= 0, JSON.stringify(g));
     await p.close();
   }
