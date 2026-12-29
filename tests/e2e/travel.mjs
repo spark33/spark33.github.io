@@ -87,11 +87,12 @@ export default async () => {
     const p = await mk(mobile ? { w: 390, h: 844, mobile, reduced } : { reduced }), tag = `title ${mobile ? 390 : 1440} ${path}${reduced ? ' reduced motion' : ''}`;
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(watch);
     const home = !/work/.test(path), a = (await p.$$(home ? '.story .links a' : '.rows > li a'))[2], t = await a.evaluate((e) => e.closest('[data-s]').querySelector('.tt').textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);
+    const was = await a.evaluate((e) => e.closest('[data-s]').querySelector('.tt').getBoundingClientRect().top); // where the title stood when you left (its top may be over the window's edge)
     await a.click(); await sleep(1200); const go = await p.evaluate(() => window.__t.splice(0)), old = await p.evaluate(() => window.__old);
     await p.goBack(); await sleep(1200); const back = await p.evaluate(() => ({ t: window.__t.splice(0), y: window.__y }));
     if (reduced) ok(`${tag}: no title moves`, [...go, ...back.t].every((x) => x.length === 0), JSON.stringify([go, back]));
     else { ok(`${tag}: only the clicked piece's title travels to the piece's h1, as one title and not two crossing`, JSON.stringify(go) === JSON.stringify([['tt:' + t], ['ptitle:' + t]]) && old === 'none', JSON.stringify([go, old]));
-      ok(`${tag}: and back to its row, where you left it`, JSON.stringify(back.t) === JSON.stringify([['ptitle:' + t], ['tt:' + t]]) && back.y > 0 && back.y < 900, JSON.stringify(back));
+      ok(`${tag}: and back to its row, where you left it`, JSON.stringify(back.t) === JSON.stringify([['ptitle:' + t], ['tt:' + t]]) && Math.abs(back.y - was) <= 2, JSON.stringify({ was, ...back }));
       await p.evaluate(() => document.querySelector('.snav .links a[href$="/about/"]').click()); await sleep(1000);
       ok(`${tag}: no title moves on the way to another page`, JSON.stringify(await p.evaluate(() => window.__t)) === '[[],[]]'); }
     await p.close();
