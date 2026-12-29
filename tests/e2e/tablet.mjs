@@ -27,7 +27,7 @@ export default async () => {
       await p.goto(B + L + path, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       const hs = await p.evaluate((colLeft) => { const cl = eval(colLeft), R = (e) => e.getBoundingClientRect(), rd = Math.round;
         return [...document.querySelectorAll('.prose > h2, .essay-block > .col-head')].map((h) => { const n = h.nextElementSibling, r = document.createRange(); r.selectNodeContents(h); const box = r.getBoundingClientRect();
-          return { t: h.textContent.slice(0, 24), n: rd((R(h).height - parseFloat(getComputedStyle(h).paddingTop)) / parseFloat(getComputedStyle(h).lineHeight)), l: rd(R(h).left - cl(1)), over: Math.max(0, rd(box.right - R(n).left)), nl: rd(R(n).left - cl(3)), beside: R(n).top < R(h).bottom }; }); }, colLeft.toString());
+          return { t: h.textContent.slice(0, 24), n: rd(box.height / parseFloat(getComputedStyle(h).lineHeight)), l: rd(R(h).left - cl(1)), over: Math.max(0, rd(box.right - R(n).left)), nl: rd(R(n).left - cl(3)), beside: R(n).top < box.bottom }; }); }, colLeft.toString());
       const bad = hs.filter((h) => h.n > 3 || Math.abs(h.l) > 1 || h.over || Math.abs(h.nl) > 1 || !h.beside);
       ok(`wide ${w} ${L}${path}: a section heading sits beside its text, three lines at most, and the text is on column 3`, hs.length > 1 && !bad.length, bad.length ? JSON.stringify(bad) : `${hs.length} headings`);
     }
