@@ -155,13 +155,10 @@ The agent looked at how Canvas and Blackboard organize the same work. There, a c
 
 The question library was one page with every question on it, each as a full card, approved one card at a time.
 
-<figure class="mo mo-len" data-a="One page" data-b="Pages of 50">
-<div class="mo-s">
-<div class="cells"><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i><i data-f></i></div>
-<p class="only-a">Every question on one page, <b>117 screens</b> long.</p>
-<p class="only-b"><b>Pages of 50.</b> Twenty rows show at once, and you can approve them in bulk.</p>
-</div>
-<figcaption>Each box in the first view is one 1080px screen of the old page, which measured 126,461px.</figcaption>
+<figure class="ba lens">
+<div><p class="ba-l">Before <span>Every question on one page, <b class="nowrap">117 screens</b> long.</span></p><div class="len" data-n="117" aria-hidden="true"></div></div>
+<div><p class="ba-l">After <span><b>Pages of 50.</b> This is one. Twenty rows show at once, and you can approve them in bulk.</span></p><div class="len" data-n="2.5" aria-hidden="true"></div></div>
+<figcaption>Each box is one 1080px screen. The old page measured 126,461px. At twenty rows a screen, a page of 50 is about two and a half screens.</figcaption>
 </figure>
 
 The agent's first full version fixed the structure, then filled it to the edges. My note this time:
@@ -180,15 +177,10 @@ The agent's first full version fixed the structure, then filled it to the edges.
 
 Our coding agent sometimes stops to ask for something, like an API key. It asks in a card over the message box, in a space 360px tall. This card was 542px.
 
-<figure class="mo mo-card" data-a="Before" data-b="The version it drew">
-<div class="mo-s">
-<div class="win"></div>
-<div class="crd"><p class="hd">API keys</p><div class="fl"><span class="tx only-a"></span><span></span><span></span><span></span></div><p class="ft"><u data-f>Save</u></p></div>
-<div class="crd two"><p class="hd">The next card</p></div>
-<p class="say only-a">The black box is what you could see. <b>Save</b> was under it, and so was the next card.</p>
-<p class="say only-b">One card at a time. The fields scroll, and the title and <b>Save</b> stay put.</p>
-</div>
-<figcaption>A drawing. The first view is to scale.</figcaption>
+<figure class="ba">
+<div><p class="ba-l">Before <span>The black box is what you could see. <b>Save</b> was under it, and so was the next card.</span></p><div class="edge past" aria-hidden="true"><div class="crd"><b>API keys</b><div class="fl"><i class="tx"></i><i></i><i></i><i></i></div><u>Save</u></div><div class="crd next"><b>The next card</b></div></div></div>
+<div><p class="ba-l">The version it drew <span>One card at a time. The fields scroll, and the title and <b>Save</b> stay put.</span></p><div class="edge" aria-hidden="true"><div class="crd"><b>API keys</b><div class="fl"><i></i><i></i><i></i></div><u>Save</u></div></div></div>
+<figcaption>A drawing. Before is to scale.</figcaption>
 </figure>
 
 A teammate ran the skill on this one. The other coding tools it studied treat a request as one decision, with the buttons right there. The version it drew does the same.

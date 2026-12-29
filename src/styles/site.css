@@ -228,7 +228,6 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
    when one of a pair wraps, the pictures still start on one line */
 .prose figure.screens.screens.ba.wide{ align-items:end; row-gap:var(--s6); }
 .prose .screens > div:nth-of-type(3):has(+ :is(.swap, figcaption)){ grid-column:1 / -1; }
-.prose .screens .ba-l span{ display:block; font-weight:400; color:var(--muted); text-wrap:pretty; }
 .prose figure.screens.ba > :is(.swap, figcaption){ margin-top:calc(var(--s3) - var(--s6)); }
 .prose:has(> .screens) + *{ margin-top:var(--gap-group); }
 
@@ -424,6 +423,29 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .prose figure.ba{ display:grid; grid-template-columns:repeat(2, minmax(0, 390px)); gap:var(--s3) var(--s5); align-items:start; }
 @media (max-width:40em){ .prose figure.ba{ grid-template-columns:minmax(0, 390px); } }
 .prose figure.ba :is(.swap, figcaption){ grid-column:1 / -1; margin-top:0; }
+.prose .ba-l span{ display:block; font-weight:400; color:var(--muted); text-wrap:pretty; }   /* a line on what it was like, under its name */
+.prose .ba-l b{ font-weight:var(--sans-w-strong); color:var(--ink); }
+/* two drawings: the lines over them can run to different lengths, and the drawings still start level */
+.prose figure.ba > div:has(> :is(.len, .edge)){ display:grid; grid-row:span 2; grid-template-rows:subgrid; }
+.prose figure.ba > div:has(> :is(.len, .edge)) > .ba-l{ margin-bottom:0; }
+@media (max-width:40em){ .prose figure.ba > div:has(> :is(.len, .edge)) + div{ margin-top:var(--s5); } }
+/* how long a page is: a box for every screen of it, the same size on both sides (src/lib/figures.ts puts them in) */
+.len{ display:grid; grid-template-columns:repeat(13, minmax(0, 1fr)); gap:var(--s1); align-content:start; align-items:start; }
+.len i{ aspect-ratio:16 / 9; border:1px solid var(--ink); background:var(--card); }
+.len .half{ aspect-ratio:32 / 9; }
+/* a card in the space it has, at 0.6 of its size: 360px of room is the black box, and the old card's 542 run on past it, under the hatching */
+.edge{ position:relative; width:100%; max-width:240px; height:216px; font-size:var(--fs-small); line-height:var(--lh-ui); }
+.edge.past{ height:381px; }
+.edge::before{ content:""; position:absolute; z-index:2; inset:0 0 auto; height:216px; border:2px solid var(--ink); border-radius:var(--r-control); }
+.edge.past::after{ content:""; position:absolute; z-index:1; inset:216px -1px 0; background:repeating-linear-gradient(135deg, var(--hatch) 0 6px, transparent 6px 12px), color-mix(in srgb, var(--ground) 45%, transparent); }
+.edge .crd{ display:flex; flex-direction:column; height:216px; padding:var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--ground); }
+.edge.past .crd{ height:325px; }
+.edge.past .next{ height:56px; border-bottom:0; border-radius:var(--r-control) var(--r-control) 0 0; }
+.edge b{ font-weight:var(--sans-w-strong); color:var(--ink); }
+.edge .fl{ flex:1; min-height:0; overflow:hidden; margin:var(--s2) 0; }
+.edge .fl i{ display:block; height:36px; margin-bottom:var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--wash); }
+.edge .fl .tx{ height:84px; border:0; background:repeating-linear-gradient(var(--line) 0 8px, transparent 8px 20px); }
+.edge u{ align-self:flex-end; padding:var(--s1) var(--s4); border-radius:var(--r-control); background:var(--spec); color:var(--spec-on); text-decoration:none; }
 /* whole screens instead of cards: half the figure each, one over the other on a phone. As the lead picture too */
 :is(.prose, .pbody > .lead) figure.ba.wide{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s3) var(--s5); align-items:start; }
 @media (max-width:40em){ :is(.prose, .pbody > .lead) figure.ba.wide{ grid-template-columns:minmax(0, 1fr); } }
@@ -1086,37 +1108,12 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .mo-nav.is-a :is(.g, .i){ display:contents; }
 .mo-nav.is-a .g > b{ display:none; }
 .mo-nav.is-a .i span{ order:var(--o); width:14em; }
-/* the length of a page */
-.mo-len .cells{ display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); gap:var(--s2); }
-.mo-len .cells i{ display:block; aspect-ratio:16 / 9; border:1px solid var(--ink); border-radius:var(--r-tiny); background:var(--card); }
-.mo-len.is-a .cells{ grid-template-columns:repeat(13, minmax(0, 1fr)); gap:var(--s1); }
-.mo-len:not(.is-a) .cells .x{ display:none; }
-.mo-len p{ margin-top:var(--s4); font-size:var(--fs-body); }
 /* counted controls */
 .mo-bars .bar{ display:grid; grid-template-columns:7em minmax(0, 1fr) 2.5em; gap:var(--s3); align-items:center; }
 .mo-bars .bar + .bar{ margin-top:var(--s3); }
 .mo-bars i{ display:block; height:32px; background:var(--ink); transform-origin:0 50%; transform:scaleX(calc(var(--b) / 108)); transition:transform var(--t-slow) var(--ease-inout); }
 .mo-bars.is-a i{ transform:scaleX(calc(var(--a) / 108)); }
 .mo-bars em{ font-style:normal; font-size:var(--fs-body); font-weight:var(--sans-w-strong); font-variant-numeric:tabular-nums lining-nums; }
-/* a card taller than its box: 1px here is .6 of the real one */
-.mo-card .mo-s{ height:452px; }
-.mo-card .win{ position:absolute; z-index:2; top:0; left:0; width:240px; height:216px; border:2px solid var(--ink); border-radius:var(--r-control); pointer-events:none; }
-.mo-card .crd{ position:absolute; top:0; left:0; width:240px; height:216px; display:flex; flex-direction:column; padding:var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--ground); transition:height var(--t-slow) var(--ease-inout), opacity var(--t-slow) var(--ease-inout); }
-.mo-card .hd{ font-weight:var(--sans-w-strong); }
-.mo-card .fl > span:not(.only-a), .mo-card.is-a .fl > span{ display:block; }
-.mo-card .fl{ flex:1; min-height:0; overflow:hidden; margin:var(--s2) 0; }
-.mo-card .fl span{ height:36px; margin-bottom:var(--s3); border:1px solid var(--control); border-radius:var(--r-control); background:var(--wash); }
-.mo-card .fl .tx{ height:88px; border:0; background:repeating-linear-gradient(var(--line) 0 8px, transparent 8px 20px); }
-.mo-card .ft{ text-align:right; }
-.mo-card .ft u{ display:inline-block; padding:var(--s1) var(--s4); border-radius:var(--r-control); background:var(--spec); color:var(--spec-on); text-decoration:none; }
-.mo-card.is-a .crd{ height:325px; }
-.mo-card .mo-s .two{ top:325px; height:126px; opacity:0; }
-.mo-card.is-a .mo-s .two{ opacity:1; }
-/* what's outside the box is there, but you couldn't see it */
-.mo-card .mo-s::after{ content:""; position:absolute; z-index:1; top:216px; left:-1px; width:242px; height:236px; background:repeating-linear-gradient(135deg, var(--hatch) 0 6px, transparent 6px 12px), color-mix(in srgb, var(--ground) 45%, transparent); opacity:0; transition:opacity var(--t-slow) var(--ease-inout); }
-.mo-card.is-a .mo-s::after{ opacity:1; }
-.mo-card .say{ position:absolute; left:272px; top:0; max-width:18em; font-size:var(--fs-body); }
-@media (max-width:40em){ .mo-card .mo-s{ height:570px; } .mo-card .say{ left:0; top:468px; } }
 /* two pages into one */
 .mo-join .mo-s{ display:grid; gap:var(--s2); max-width:22em; padding:var(--s4); border:1px solid var(--ink); border-radius:var(--r-figure); }
 .mo-join .pg{ display:contents; }

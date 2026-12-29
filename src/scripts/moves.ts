@@ -10,9 +10,6 @@ const seen = (r: DOMRect) => r.width > 0 && r.height > 0;
 everyPage(() => document.querySelectorAll<HTMLElement>('.prose figure.mo').forEach((fig) => {
   const stage = fig.querySelector<HTMLElement>('.mo-s');
   if (!stage || fig.querySelector('.mo-c')) return;
-  // the old page's other 108 screens
-  const cells = fig.querySelector('.cells');
-  if (cells) cells.insertAdjacentHTML('beforeend', '<i class="x"></i>'.repeat(108));
   const bar = document.createElement('div');
   bar.className = 'mo-c'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', document.documentElement.lang === 'ko' ? '이전과 이후' : 'Before and after');
   const btn = [fig.dataset.a!, fig.dataset.b!].map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; bar.append(b); return b; });
@@ -21,7 +18,7 @@ everyPage(() => document.querySelectorAll<HTMLElement>('.prose figure.mo').forEa
 
   const all = (q: string) => [...stage.querySelectorAll<HTMLElement>(q)];
   const parts = all('[data-f]'), made = all('[data-from]'), late = all('.flag, .g > b');
-  const go = (e: HTMLElement, a: DOMRect, delay: number, size: boolean) => {
+  const go = (e: HTMLElement, a: DOMRect, delay: number, size = false) => {
     const b = e.getBoundingClientRect(); if (!seen(a) || !seen(b)) return;
     const s = size ? ` scale(${a.width / b.width}, ${a.height / b.height})` : '';
     e.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)${s}`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: MS, delay, easing: EASE, fill: 'backwards' });
@@ -32,7 +29,7 @@ everyPage(() => document.querySelectorAll<HTMLElement>('.prose figure.mo').forEa
     fig.classList.toggle('is-a', before);
     btn.forEach((b, i) => b.setAttribute('aria-pressed', String(before === (i === 0))));
     if (!move || still()) return;
-    parts.forEach((e, i) => go(e, from[i], i * 35, e.matches('.cells i')));
+    parts.forEach((e, i) => go(e, from[i], i * 35));
     if (before) return;
     made.forEach((e) => { const src = stage.querySelector(e.dataset.from!); if (src) go(e, src.getBoundingClientRect(), 0, true); });
     late.forEach((e, i) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: MS * .8 + i * 100, fill: 'backwards' }));
