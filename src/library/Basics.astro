@@ -12,7 +12,8 @@ const ROLE: Record<string, string> = {
   '--card': 'Cards, and behind demos', '--wash': 'Behind code and picked rows', '--hatch': 'Stripes behind a demo', '--control': 'Outline of a small button',
 };
 const name = (k: string) => k.slice(2), both = (x: { wide: number; phone: number }) => (x.wide === x.phone ? `${x.wide}px` : `${x.wide}px, phone ${x.phone}px`);
-const EDGES: Record<number, string> = { 1: 'Headings', 4: 'Text', 9: 'Notes' };
+// the text's edge is column 3, and column 4 under 1200px: both are here and library.css shows the one this width uses
+const EDGES: Record<number, string> = { 1: 'Headings', 3: 'Text', 4: 'Text', 9: 'Notes' };
 ---
 <section id="basics" aria-labelledby="h-basics" lang="en">
   <div class="wrap lib-top"><h2 class="t-title" id="h-basics">Basics</h2></div>

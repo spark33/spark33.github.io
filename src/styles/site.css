@@ -121,7 +121,7 @@ header.wrap{ position:relative; z-index:2; }
 .rows.col-body > li + li{ margin-top:var(--gap-group); }
 .block .col-body > :is(p + .cv, .cv + .links){ margin-top:var(--gap-group); }   /* the home's places: the same slip, over and under them */
 .keep{ max-width:none; margin-left:0; }
-@media (min-width:48em) and (max-width:74.99em){   /* tablets: Keep reading goes above its line */
+@media (min-width:48em) and (max-width:83.99em){   /* up to small laptops: Keep reading goes above its line */
   .keep .sec-head .col-head{ grid-column:1 / -1; }
   .keep .sec-head .dek{ margin-top:var(--gap-in); }
 }
@@ -181,12 +181,12 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 @media (hover:hover){ .strip-b:hover{ color:var(--ink); } }
 @media (max-width:47.99em){ .strip{ margin-top:var(--s6); } }
 
-/* a story: the head of a piece at section size (the title from column 1, the words on column 4), then one figure. Its figure
+/* a story: the head of a piece at section size (the title from column 1, the words on the text edge), then one figure. Its figure
    is styled as in the piece (section 6); only the space around it is the home's */
 .story{ margin-top:var(--gap-block); scroll-margin-top:var(--s7); }
 .sec-head + .story{ margin-top:var(--gap-group); }
 .story h3{ grid-column:1 / span 8; max-width:26em; }
-.story .told{ grid-column:4 / span 6; margin-top:var(--gap-in); }
+.story .told{ grid-column:var(--col-text) / span 6; margin-top:var(--gap-in); }
 .story .told > p{ max-width:calc(var(--fs-body) * 34); }
 .story .told > p + p{ margin-top:var(--s4); }
 .story .told > .dek{ font-size:var(--fs-lead); line-height:var(--lh-ui); }
@@ -222,8 +222,9 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .prose figure.screens.ba > :is(.swap, figcaption){ margin-top:calc(var(--s3) - var(--s6)); }
 .prose:has(> .screens) + *{ margin-top:var(--gap-group); }
 
-/* tablets: the blocks' headings go above their text on About and the case study too ("Where I've / worked", "가장 어려웠던 / 결정") */
-@media (min-width:48em) and (max-width:74.99em){ .essay-block > .col-head{ grid-column:1 / -1; } }
+/* About and the case study: the blocks' headings as in a piece (section 6), above their text up to small laptops, beside it and smaller on wider screens */
+@media (min-width:48em) and (max-width:83.99em){ .essay-block > .col-head{ grid-column:1 / -1; } }
+@media (min-width:84em){ .essay-block > .col-head{ font-size:var(--fs-side); } }
 
 /* About: the places */
 .cv > li + li{ margin-top:var(--gap-in); }
@@ -247,9 +248,11 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 @keyframes photo-3{ 0%, 62.07%{ opacity:0; } 66.67%, 95.4%{ opacity:1; } 100%{ opacity:0; } }
 .about-page .lead{ position:relative; }
 .about-page .page-head h1{ grid-column:1 / span 8; }
+@media screen and (min-width:75em){ .about-page .page-head .lead{ grid-column:var(--col-text) / span 6; } }   /* up to the photos' own gutter column, where the dandelion stands */
 .doodle{ display:inline-block; vertical-align:-.36em; line-height:0; }
 .doodle svg{ width:auto; height:1.35em; }
 .dandelion{ position:absolute; left:calc(100% + var(--s4)); bottom:6px; display:block; width:300px; }
+@media screen and (min-width:75em){ .dandelion{ bottom:-8px; } .dandelion:lang(ko){ bottom:-20px; } }   /* the wider hello is a line shorter, the Korean one two: a little lower, so the seeds have room to fly under the photos */
 @media (max-width:63.99em){   /* no room beside the text: it stands under it, on the page's own space, so nothing moves when it's gone */
   .dandelion{ position:static; max-width:100%; margin-top:var(--s2); }
   .photos{ grid-column:1 / span 3; grid-row:2; }   /* the lead starts on column 4, so they stand in the space beside it */
@@ -280,15 +283,16 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 /* 404 */
 .nf{ min-height:60vh; padding-top:var(--gap-hero); align-content:start; justify-items:start; row-gap:var(--s4); }
 .nf h1{ font-size:var(--fs-title); line-height:var(--lh-title); letter-spacing:var(--sans-title-track); font-weight:var(--sans-w-strong); grid-column:1 / -1; text-wrap:balance; }
-.nf p{ grid-column:4 / -1; margin-top:var(--s7); font-size:var(--fs-body); }
+.nf p{ grid-column:var(--col-text) / -1; margin-top:var(--s7); font-size:var(--fs-body); }
 @media (max-width:47.99em){ .nf p{ grid-column:1 / -1; } }   /* four columns there: column 4 is a sliver at the right edge */
 .nf .link{ display:inline-flex; align-items:center; min-height:44px; }
 
 
 /* ============ 6. A piece of writing ============ */
 
-/* The claim, then its dek on column 4 and the glance card on column 9. The prose is on column 4 with its section headings on column 1,
-   beside the section's first lines (above them under 1200); figures take columns 4-12 and margin notes 10-12. */
+/* The claim, then its dek on the text edge (column 3; 4 under 1200) and the glance card on column 9. The prose is on the text edge with its
+   section headings on column 1, beside the section's first lines (above them under 1344px); figures run from the text edge to column 12, margin
+   notes sit on 10-12. */
 .essay-head .ptitle{ max-width:20em; }
 [lang=en] .ptitle{ letter-spacing:-.015em; }
 .essay-head .dek{ color:var(--ink); }
@@ -301,7 +305,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 
 /* a demo that opens the piece */
 .pspec{ margin-top:var(--gap-block); }
-.pspec > .wide{ grid-column:4 / -1; }
+.pspec > .wide{ grid-column:var(--col-text) / -1; }
 .pspec > .wide:has(> .sday){ grid-column:1 / -1; }   /* it opens the piece, so it's as wide as a lead picture */
 @media (max-width:47.99em){ .pspec > .wide{ grid-column:1 / -1; } }
 
@@ -315,24 +319,26 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
    frame at every width, as it does on phones, and its arrow stops on the frame's top edge */
 .pbody > .lead .figbox.mk-layer:has(> .mnote){ margin-top:calc(var(--fs-pen) * var(--hand-note-scale) * var(--lh-pen) + var(--s6) + var(--s5)); }
 .pbody > .lead .mnote{ top:auto; bottom:calc(100% + var(--s6)); left:0; right:0; translate:none; width:auto; text-align:left; }
-@media (min-width:48em){ .pbody > .lead .mnote{ left:calc((100% + var(--gutter)) / 4); } }   /* on column 4, so its arrow has room to reach back */
+@media (min-width:48em){ .pbody > .lead .mnote{ left:calc((100% + var(--gutter)) / 4); } }   /* on column 4 at every width, one in from the text on a wide screen, so its arrow has room to reach back */
 
-/* The prose shares the page's columns (subgrid; no size containment on it, which would turn the subgrid off). --margin is columns 10-12
-   and the gutter before them: half the text column's width W (6 columns, 5 gutters) plus half a gutter. .pbody is the container it's
-   measured from, W = 50cqw - gutter/2. Under 1200 there is no margin. */
+/* The prose shares the page's columns (subgrid; no size containment on it, which would turn the subgrid off). .pbody is the container the two
+   lengths are measured from, one column and its gutter being (100cqw + gutter) / 12:
+   --reach   from the text column's right edge (the end of column 8) to the page's: how far a figure goes on, and where a margin note ends
+   --note-w  columns 10-12, a margin note's own width. Column 9 stays empty between the text and its notes
+   Under 1200 there is no margin. */
 .pbody > .prose{ grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:start; font-size:var(--fs-body); line-height:var(--lh-body); }
 @media (min-width:75em){
   .pbody{ container-type:inline-size; }
-  .pbody > .prose{ --margin:calc(25cqw + var(--gutter) / 4); }
+  .pbody > .prose{ --reach:calc((100cqw + var(--gutter)) / 3); --note-w:calc((100cqw + var(--gutter)) / 4 - var(--gutter)); }
 }
-@media (max-width:74.99em){ .pbody > .prose{ --margin:0px; } }
-.prose > *{ grid-column:4 / span 6; min-width:0; }
+@media (max-width:74.99em){ .pbody > .prose{ --reach:0px; } }
+.prose > *{ grid-column:var(--col-text) / span 6; min-width:0; }
 .prose > * + *{ margin-top:var(--gap-in); }
 
 /* text */
 :is(.prose, .pbody > .lead) a{ color:var(--link); }
 .prose strong{ font-weight:var(--sans-w-strong); }
-.prose > h2{ position:relative; grid-column:1 / span 3; font-family:var(--h2-font); font-weight:var(--h2-w); font-size:var(--fs-h2); line-height:var(--lh-h2);
+.prose > h2{ position:relative; grid-column:1 / var(--col-text); font-family:var(--h2-font); font-weight:var(--h2-w); font-size:var(--fs-side); line-height:var(--lh-h2);
   letter-spacing:var(--h2-track); text-wrap:balance; margin-top:var(--gap-block); align-self:baseline; scroll-margin-top:var(--s7); }
 .prose > h2 + *{ margin-top:var(--gap-block); align-self:baseline; }
 .prose > :first-child, .prose > h2:first-child + *{ margin-top:0; }
@@ -381,14 +387,14 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .prose p.todo{ padding:var(--s5); border:1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); border-radius:var(--r-figure); font-size:var(--fs-body); color:var(--muted); }
 .prose p.todo::before{ content:"To write"; display:block; font-size:var(--fs-small); letter-spacing:.04em; color:var(--muted); margin-bottom:2px; }
 :lang(ko) .prose p.todo::before{ content:"쓸 것"; letter-spacing:0; }
-.prose p.slot{ width:calc(100% + var(--margin)); margin:0; aspect-ratio:16 / 9; padding:var(--s5) max(var(--s5), 12%); border:1px dashed var(--muted); border-radius:var(--r-figure); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:var(--fs-body); line-height:var(--lh-ui); color:var(--muted); }
+.prose p.slot{ width:calc(100% + var(--reach)); margin:0; aspect-ratio:16 / 9; padding:var(--s5) max(var(--s5), 12%); border:1px dashed var(--muted); border-radius:var(--r-figure); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:var(--fs-body); line-height:var(--lh-ui); color:var(--muted); }
 .prose p.slot::before{ content:attr(data-kind); font-size:var(--fs-small); letter-spacing:.04em; text-transform:uppercase; color:var(--link); margin-bottom:var(--s2); }
 @media (max-width:40em){ .prose p.slot{ aspect-ratio:4 / 3; padding:var(--s4); font-size:var(--fs-small); } }
 
-/* pictures and figures reach into the margin */
+/* pictures and figures reach across the margin */
 .prose :is(img, video){ display:block; width:100%; height:auto; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--card); }
 .prose figure video{ aspect-ratio:16 / 9; }   /* a recording: shaped like a screenshot, never autoplays */
-.prose figure, .prose p:has(> img:only-child){ width:calc(100% + var(--margin)); }
+.prose figure, .prose p:has(> img:only-child){ width:calc(100% + var(--reach)); }
 .prose figcaption{ margin-top:var(--gap-in); font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted); max-width:var(--cap); }
 .prose :is(figure, p.slot, p:has(> img:only-child)){ margin-block:var(--gap-group) 0; }   /* the gap under it is the next block's own; grid margins add up */
 .prose :is(figure, p.slot, p:has(> img:only-child)) + *{ margin-top:var(--gap-group); }
@@ -419,21 +425,24 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 @media (max-width:74.99em){
   .prose > *{ grid-column:4 / -1; max-width:var(--measure); }
   .prose > :is(figure, p.slot, p:has(> img:only-child), .crrud){ max-width:none; }
-  /* columns 1-3 are 150-250px here, which broke a heading over three to six lines: it goes above its text, still on column 1 */
-  .prose > h2{ grid-column:1 / -1; max-width:none; }
+}
+/* up to small laptops the columns before the text are 160-250px, which broke a heading over four to six lines: it goes above its text, still on
+   column 1, at the full heading size */
+@media (max-width:83.99em){
+  .prose > h2{ grid-column:1 / -1; max-width:none; font-size:var(--fs-h2); }
   .prose > h2 + *, .prose > h2:first-child + *{ margin-top:var(--gap-in); }
 }
 @media (max-width:47.99em){ .prose > *, .prose > h2{ grid-column:1 / -1; } }
 
 /* margin notes (footnotes in markdown; src/lib/sidenotes.mjs). Wide screens: beside the line, its baseline on the line's. Narrow: tap the number */
 .sntoggle{ display:none; }
-.sn{ display:block; float:right; clear:right; width:calc(var(--margin) - var(--gutter)); margin:calc(.3em + 1.5px) calc(-1 * var(--margin)) 0 0; font-size:var(--fs-small); line-height:var(--lh-ui); font-style:normal; color:var(--muted); transition:color var(--t-press) var(--ease-out); }
+.sn{ display:block; float:right; clear:right; width:var(--note-w); margin:calc(.3em + 1.5px) calc(-1 * var(--reach)) 0 0; font-size:var(--fs-small); line-height:var(--lh-ui); font-style:normal; color:var(--muted); transition:color var(--t-press) var(--ease-out); }
 .snref sup, .sn sup{ font-size:var(--fs-small); line-height:0; color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
 .snref sup{ padding:0 .1em; transition:color var(--t-press) var(--ease-out); }
 .sn sup{ margin-right:.25em; }
 .snref.hl sup, .sn.hl, .sn.hl sup{ color:var(--ink); }
 @media (min-width:75em){
-  .prose .sn{ margin-right:calc(-1 * var(--margin) - max(0px, 50cqw - var(--gutter) / 2 - var(--fs-body) * 34)); }   /* out past the column, by what the paragraph is short of it */
+  .prose .sn{ margin-right:calc(-1 * var(--reach) - max(0px, 50cqw - var(--gutter) / 2 - var(--fs-body) * 34)); }   /* out past the column, by what the paragraph is short of it */
   .prose :is(p, li):has(> .sn){ display:flow-root; }   /* a paragraph holds its own notes, so a note never runs on beside the next block */
   .prose :is(figure:not(.dd, .pxs, .kept), p.slot, p:has(> img:only-child)){ clear:right; }
 }
@@ -457,7 +466,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .endmark circle{ fill:none; stroke:currentColor; stroke-width:1.25px; }
 .endmark path{ fill:currentColor; }
 .pfoot{ margin-top:var(--gap-block); }
-.pfoot > .pend{ grid-column:4 / span 6; display:flex; flex-direction:column; gap:var(--s3); padding-top:var(--s5); border-top:1px solid var(--line); color:var(--muted); font-size:var(--fs-body); }
+.pfoot > .pend{ grid-column:var(--col-text) / span 6; display:flex; flex-direction:column; gap:var(--s3); padding-top:var(--s5); border-top:1px solid var(--line); color:var(--muted); font-size:var(--fs-body); }
 .pend p, .prose > p:has(> em:first-child):has(> .endmark){ text-wrap:balance; }   /* the two short lines that close a piece. In the credit, pretty lets "me." go when the moon is on its line */
 .pend .acts{ display:flex; gap:var(--s5); font-size:var(--fs-small); }
 .pend p a{ color:var(--link); }
@@ -479,9 +488,9 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 /* a diagram keeps the text column; from 1200 its caption sits in the margin, the last baseline on the diagram's bottom edge
    (6.7px of its 14px x 1.5 line sits under the baseline) */
 .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules){ width:100%; }
-@media (min-width:75em){
+@media screen and (min-width:75em){
   .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules){ position:relative; }
-  .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules) > figcaption{ position:absolute; left:calc(100% + var(--gutter)); bottom:-.476em; width:calc(var(--margin) - var(--gutter)); max-width:none; margin:0; }
+  .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules) > figcaption{ position:absolute; left:calc(100% + var(--reach) - var(--note-w)); bottom:-.476em; width:var(--note-w); max-width:none; margin:0; }
 }
 
 /* the-sheet: the statuses, dashed boxes in a row. Three to a row on a tablet, two on a phone like the lanes, an arrow only between neighbours */
@@ -687,7 +696,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 @media (max-width:40em){ .prose figure.kept{ grid-template-columns:1fr; } }
 
 /* redesign-skill: the references side by side, each a crop of the public page at its own size, with what it does under it */
-.prose .refs ul{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s6) var(--gutter); margin:0; padding:0; }
+.prose .refs ul{ display:grid; grid-template-columns:repeat(2, minmax(0, 476px)); gap:var(--s6) var(--gutter); margin:0; padding:0; }   /* the crops' own size: wider, their text blurs */
 .prose .refs li{ margin:0; padding:0; }
 .prose .refs li::before{ content:none; }
 .prose .drained img + img{ margin-top:var(--s2); }   /* palette: the same crop in color, then in gray */
@@ -754,6 +763,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .prose .tp-nav{ display:flex; align-items:center; gap:var(--s5); padding:var(--s4) var(--s6); }
 .prose .tp-nav b{ margin-right:auto; }
 .prose .tp-body{ display:grid; grid-template-columns:1fr 3fr; column-gap:var(--gutter); padding:var(--s7) var(--s6) var(--s8); font-size:var(--fs-lead); line-height:var(--lh-h2); }
+@media (min-width:75em){ .prose .tp-body{ grid-template-columns:1fr 5fr; } }   /* the page's own columns, in small */
 .prose .tp-links{ display:flex; flex-wrap:wrap; gap:var(--s2) var(--s5); margin-top:var(--s5); font-size:var(--fs-body); }
 .prose .tp-links u{ color:var(--link); text-decoration-thickness:1px; text-underline-offset:.22em; }
 .prose .tp-foot{ padding:var(--s7) var(--s6); background:var(--spec); color:var(--spec-on); font-size:var(--fs-body); }

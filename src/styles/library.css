@@ -1,11 +1,11 @@
 /* The library (/library/, src/library/): how it lays out its samples. The samples themselves get nothing from here but their place:
    the space around them on their own page is taken off, and what's inside stays the site's. */
 
-.lib .lib-index{ grid-column:4 / -1; display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); gap:var(--s2) var(--gutter); }
+.lib .lib-index{ grid-column:var(--col-text) / -1; display:grid; grid-template-columns:repeat(var(--col-body), minmax(0, 1fr)); gap:var(--s2) var(--gutter); }
 .lib-index > p:nth-child(odd){ grid-column:1 / span 2; }
 .lib-index > p:nth-child(even){ grid-column:3 / -1; }
 .lib-links{ display:flex; flex-wrap:wrap; column-gap:var(--s5); }
-.lib-lang{ grid-column:4 / -1; }
+.lib-lang{ grid-column:var(--col-text) / -1; }
 .lib-lang [aria-current]{ color:var(--ink); font-weight:var(--sans-w-strong); text-decoration:none; }
 .lib-top{ margin-top:var(--gap-section); row-gap:var(--s5); }
 .lib-group{ margin-top:var(--gap-block); }
@@ -93,6 +93,8 @@ body[data-page=library-part] > :is(header, .site-foot, .skip){ display:none; }
 .lib-grid{ margin-top:var(--s6); }
 .lib-grid div{ height:var(--s11); padding:var(--s3); background:var(--card); font-size:var(--fs-small); line-height:var(--lh-small); white-space:nowrap; }
 .lib-grid div.edge{ position:relative; z-index:1; border-left:2px solid var(--link); }
+@media (min-width:75em){ .lib-grid div:nth-child(4){ border-left:0; } .lib-grid div:nth-child(4) span{ display:none; } }
+@media (max-width:74.99em){ .lib-grid div:nth-child(3){ border-left:0; } .lib-grid div:nth-child(3) span{ display:none; } }
 .lib-grid b{ display:block; font-weight:var(--sans-w-strong); }
 .lib-play, .lib-say button{ min-width:44px; min-height:44px; text-align:left; }
 .lib-times .run{ position:relative; height:var(--s3); border-bottom:1px dashed var(--line); }

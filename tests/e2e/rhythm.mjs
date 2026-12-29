@@ -9,7 +9,7 @@ export default async () => {
       await p.goto(`${B}${L}/work/${x}/`, { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready);
       const r = await p.evaluate(() => { const kids = [...document.querySelectorAll('.prose > *')].filter((e) => e.getClientRects().length), R = (e) => e.getBoundingClientRect(), out = [];
         kids.forEach((e, i) => { const pre = e.matches('pre'); if (!pre && !e.matches('figure, p.slot, p:has(> img:only-child)')) return; const a = kids[i - 1], z = kids[i + 1], t = (e.className || e.tagName) + ' ' + i;
-          const b = kids[i - 2], head = b && b.tagName === 'H2' && innerWidth >= 1200 ? R(b).bottom : 0, sn = a && a.querySelector('.sn');
+          const b = kids[i - 2], head = b && b.tagName === 'H2' && innerWidth >= 1344 ? R(b).bottom : 0, sn = a && a.querySelector('.sn');
           if (a && a.tagName !== 'H2') out.push({ t, side: 'over', pre, g: Math.round(R(e).top - Math.max(R(a).bottom, head)), note: !!sn && getComputedStyle(sn).display !== 'none' });
           if (z) out.push({ t, side: z.tagName === 'H2' ? 'section' : 'under', pre, g: Math.round(R(z).top - R(e).bottom) }); });
         return out; });
