@@ -1,0 +1,8 @@
+PASS 1024: post text column is readable  width=612
+PASS post: the nav marks Work as the page you are in
+PASS post: no TL;DR on the page (the dek says it)
+PASS post: no breadcrumb, rail or % read (the nav says where you are)
+PASS post 1440 /work/palette/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 3  {"fs":47.952,"lines":2,"h1L":-1,"dekL":0}
+PASS post 1440 /ko/work/palette/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 3  {"fs":47.952,"lines":2,"h1L":0,"dekL":0}
+PASS post 1440 /work/the-sheet/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 3  {"fs":47.952,"lines":2,"h1L":-1,"dekL":0}
+PASS post 1920 /work/palette/: the title is at title size (48, ≤ 3 lines) on column 1, the dek on column 3  {"fs":48,"lines":2,"h1L":-1,"dekL":0}
