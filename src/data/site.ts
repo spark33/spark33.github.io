@@ -65,8 +65,8 @@ export const EXPERIENCE: Job[] = [
     line: 'Frontend architect and lead developer on client builds. Mentored six developers.' },
 ];
 
-// The photos in About, beside the hello, in the order they pass (Sean's own, 2026-12-29). Files in public/, all 640x800. The timing in
-// site.css (photos-3) is for three: another number of photos needs its own keyframes.
+// The photos in About, beside the hello, in the order they pass (Sean's own, 2026-12-29). Files in public/, all 960x1200. The timing in
+// site.css (photo-2, photo-3) is for three: another number of photos needs its own keyframes.
 export const PHOTOS = ['/about/rooftop.webp', '/about/maples.webp', '/about/sea.webp'];
 
 // Sean's song, linked from About (Sean confirmed the link, 2026-12-28).

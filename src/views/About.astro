@@ -1,6 +1,6 @@
 ---
-// About (2026-12-28, from the page Sean had Informe draw): a hello with three small drawings in it, Sean's photos passing beside it (CSS only,
-// the first one again at the end so the row can start over unseen), the song with its dandelion, then
+// About (2026-12-28, from the page Sean had Informe draw): a hello with three small drawings in it, Sean's photos beside it, one fading into
+// the next (CSS only), the song with its dandelion, then
 // where I'm from (Sean's own story, with the moves on a map) and where I've worked (three rows, as on the home).
 // The words are in src/i18n.ts, the jobs in src/data/site.ts, the drawings in src/lib/drawings.ts, the map in src/lib/route.ts.
 import Base from '../layouts/Base.astro';
@@ -23,9 +23,7 @@ const D = DANDELION;
     <div class="wrap grid page-head">
       <h1 class="t-title" id="claim">{v.hello}</h1>
       <div class="photos">
-        <div class="photos-row">
-          {[...PHOTOS, PHOTOS[0]].map((src, i) => <img src={src} width="640" height="800" alt={i ? '' : v.photoAlt} fetchpriority={i ? 'low' : 'high'} decoding="async" />)}
-        </div>
+        {PHOTOS.map((src, i) => <img src={src} width="960" height="1200" alt={i ? '' : v.photoAlt} fetchpriority={i ? 'low' : 'high'} />)}
       </div>
       <div class="lead t-h2-plain">
         {hello.map((p) => <p set:html={p} />)}
