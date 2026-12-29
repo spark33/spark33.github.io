@@ -3,7 +3,7 @@
 // the dandelion grows, goes to seed and blows away: once by itself, in under five seconds, and again at its own pace when you point at the
 // song or the flower, or tap by them. The library shows the same drawings, still.
 import { everyPage, onLeave } from './site';
-import { ink } from '../lib/pen';
+import { clamp, ink } from '../lib/pen';
 import { DOODLES, DANDELION, dandelion, runFrame } from '../lib/drawings';
 
 const FPS = DANDELION.fps;
@@ -34,9 +34,11 @@ everyPage(() => {
   const play = (byItself = false) => {
     if (stop) return;
     first = false;
-    // beside the text the seeds have the open page, up to the photos: where those end close over the plant (the Korean text is shorter), they stay
-    // lower. Under the text they stay low, and either way they fade before the edge of the window
-    const room = Math.min(DANDELION.w, document.documentElement.clientWidth - plant.getBoundingClientRect().left - 4), lift = getComputedStyle(plant).position !== 'absolute' ? .2 : document.querySelector('.photos')!.getBoundingClientRect().bottom + 8 > plant.getBoundingClientRect().top ? .4 : 1;
+    // beside the text the seeds have the open page, up to the photos. Those can end lower than the plant's top (`under`), so the seeds fly only as
+    // high as keeps them clear: at lift 1 they reach 3px over the drawing's top, and each tenth less keeps them 3px lower. Under the text they
+    // stay low, and either way they fade before the edge of the window
+    const box = plant.getBoundingClientRect(), under = document.querySelector('.photos')!.getBoundingClientRect().bottom - box.top;
+    const room = Math.min(DANDELION.w, document.documentElement.clientWidth - box.left - 4), lift = getComputedStyle(plant).position !== 'absolute' ? .2 : clamp((24 - under) / 30);
     // by itself it goes by the clock, so a slow machine skips a frame and doesn't run over
     const fps = byItself ? 12 : FPS, t0 = performance.now();
     stop = flip(Infinity, (n) => {

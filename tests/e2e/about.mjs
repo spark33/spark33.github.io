@@ -11,7 +11,7 @@ const leave = async (p) => {
 };
 
 export default async () => {
-  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1024, 800, false], [820, 1100, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900, false], [1200, 800, false], [1024, 800, false], [820, 1100, false], [768, 1024, false], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }), tag = `about ${w} ${L || '/en'}`;
     // at rest: everything's there, nothing is over anything
     await p.goto(B + L + '/about/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(200);

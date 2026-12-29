@@ -259,6 +259,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .doodle{ display:inline-block; vertical-align:-.36em; line-height:0; }
 .doodle svg{ width:auto; height:1.35em; }
 .dandelion{ position:absolute; left:calc(100% + var(--s4)); bottom:6px; display:block; width:300px; }
+@media screen and (min-width:75em){ .dandelion{ bottom:-8px; } }   /* the wider hello is a line shorter: a little lower, so the seeds have room to fly under the photos */
 @media (max-width:63.99em){   /* no room beside the text: it stands under it, on the page's own space, so nothing moves when it's gone */
   .dandelion{ position:static; max-width:100%; margin-top:var(--s2); }
   .photos{ grid-column:1 / span 3; grid-row:2; }   /* the lead starts on column 4, so they stand in the space beside it */
