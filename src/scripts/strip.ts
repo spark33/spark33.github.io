@@ -24,9 +24,9 @@ function landing(story: Element, a: HTMLElement, shape: number): { pic: Element;
   const pic = inView(cut) ? cut! : [...story.querySelectorAll('.pbody :is(img, svg[role=img]), .pbody figure')].find(inView);
   if (!pic) return null;
   const fig = pic.getBoundingClientRect(), whole = { left: fig.left, top: fig.top, width: fig.width, height: fig.width * shape };
-  if (pic !== cut) return { pic, fig, to: whole };
+  if (pic !== cut || !a.dataset.at) return { pic, fig, to: whole };
   // the part of the file the figure shows: a phone may show a cut of it (figures.ts, data-phone)
-  let [x, y, w, h] = a.dataset.at!.split(' ').map(Number), W = +pic.getAttribute('width')!, H = +pic.getAttribute('height')!;
+  let [x, y, w, h] = (innerWidth < 768 ? a.dataset.atPhone! : a.dataset.at!).split(' ').map(Number), W = +pic.getAttribute('width')!, H = +pic.getAttribute('height')!;
   if (pic instanceof SVGSVGElement) { const v = pic.viewBox.baseVal; [x, y, W, H] = [x - v.x, y - v.y, v.width, v.height]; }
   const src = [...(pic.closest('picture')?.querySelectorAll<HTMLSourceElement>('source[data-crop]') ?? [])].find((s) => matchMedia(s.media).matches);
   if (src) { const [cx, cy, cw, ch] = src.dataset.crop!.split(' ').map(Number); [x, y, W, H] = [x - cx * W, y - cy * H, cw * W, ch * H]; }
