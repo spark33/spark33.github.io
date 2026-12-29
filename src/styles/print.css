@@ -6,7 +6,7 @@
 @media print{
   @page{ margin:16mm 18mm 18mm; }
   :root{ --m:0px; --cols:12; --gutter:16px; --col-text:4; --col-body:9;
-    --fs-display:26pt; --fs-title:24pt; --fs-h2:15pt; --fs-lead:13pt; --fs-body:10.5pt; --fs-small:8.5pt;
+    --fs-display:26pt; --fs-title:24pt; --fs-h2:15pt; --fs-side:15pt; --fs-lead:13pt; --fs-body:10.5pt; --fs-small:8.5pt;
     --gap-in:12px; --gap-group:24px; --gap-block:36px; --gap-section:40px; --gap-hero:40px; }
   html, body{ background:none; }
   p, li, dd, figcaption{ orphans:3; widows:3; }

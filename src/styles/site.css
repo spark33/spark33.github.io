@@ -255,7 +255,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 @keyframes photo-3{ 0%, 62.07%{ opacity:0; } 66.67%, 95.4%{ opacity:1; } 100%{ opacity:0; } }
 .about-page .lead{ position:relative; }
 .about-page .page-head h1{ grid-column:1 / span 8; }
-@media (min-width:75em){ .about-page .page-head .lead{ grid-column:var(--col-text) / span 6; } }   /* up to the photos' own gutter column, where the dandelion stands */
+@media screen and (min-width:75em){ .about-page .page-head .lead{ grid-column:var(--col-text) / span 6; } }   /* up to the photos' own gutter column, where the dandelion stands */
 .doodle{ display:inline-block; vertical-align:-.36em; line-height:0; }
 .doodle svg{ width:auto; height:1.35em; }
 .dandelion{ position:absolute; left:calc(100% + var(--s4)); bottom:6px; display:block; width:300px; }
@@ -494,7 +494,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 /* a diagram keeps the text column; from 1200 its caption sits in the margin, the last baseline on the diagram's bottom edge
    (6.7px of its 14px x 1.5 line sits under the baseline) */
 .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules){ width:100%; }
-@media (min-width:75em){
+@media screen and (min-width:75em){
   .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules){ position:relative; }
   .prose :is(figure.dd, figure.pxs, figure.kept, figure.rules) > figcaption{ position:absolute; left:calc(100% + var(--reach) - var(--note-w)); bottom:-.476em; width:var(--note-w); max-width:none; margin:0; }
 }
