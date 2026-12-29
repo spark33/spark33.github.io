@@ -6,7 +6,6 @@
 // Reduced motion, ?still=1, data saver, paper and no script: the still picture, and no button.
 import { EASE as OUT, RM, T, onLeave } from './site';
 import { client } from '../i18n';
-import { MESSAGE } from '../data/strip';
 import PEN from '../data/strip-pen.json';
 
 const GAP = 2400, REST = 7000, FADE = 300;
@@ -24,6 +23,8 @@ async function layer(to: HTMLElement, src: string, clip = '') {
   const i = new Image(); i.alt = ''; i.src = src; i.style.clipPath = clip; await i.decode(); to.append(i); return i;
 }
 const part = (cls: string, css: Partial<CSSStyleDeclaration> = {}) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); return d; };
+// where the time ends and the message starts in sola's picture, as a share of its height. It has more lines in English
+const MESSAGE = { en: 265 / 750, ko: 311 / 750 };
 const NS = 'http://www.w3.org/2000/svg', svg = (name: string, css: Record<string, string | number>) => { const e = document.createElementNS(NS, name); for (const k in css) e.setAttribute(k, String(css[k])); return e; };
 
 // The same screens without the pen, and over them the still picture through a mask, uncovered along the way the pen went (scripts/og.mjs writes it down).

@@ -53,6 +53,9 @@ html:has(body.noted),body.noted{width:auto;height:100vh}
 .noted .of{position:absolute;color:#5C5C66;line-height:1.3;white-space:nowrap;translate:0 -50%}.noted .by{text-align:right;translate:none}[data-on=blue] .of{color:#fff}[data-on=blue] .scr{box-shadow:none}
 .noted :is(.spot,.n){position:absolute;margin:0;rotate:none}
 .noted .n{line-height:1.08;white-space:nowrap}
+/* the Korean hand's bold, with its own figures and Latin: the regular is thinner than the pen, and Shantell's figures are rounder than it */
+@font-face{font-family:"Korean pen";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2106@1.1/IM_Hyemin-Bold.woff2") format("woff2")}
+:lang(ko) .n{font-family:"Korean pen","Shantell Sans",sans-serif}
 </style><style>{{pen}}</style></head><body class="{{cls}}">
 <div class="top"><span class="me"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.25"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5a3.6 7.25 0 0 0 0-14.5z"/></svg>{{name}}</span><span>seanpark.page</span></div>
 <h1>{{title}}</h1>{{dek}}
