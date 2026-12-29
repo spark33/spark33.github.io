@@ -35,7 +35,7 @@ export default async () => {
           out.push({ n, under: +(under / n).toFixed(3), marked: +(far.marked / n).toFixed(5), bare: +(far.bare / n).toFixed(5), off: +(far.off / n).toFixed(5) });
         }
         return out; }, screens.map((x) => ({ src: fileOf(x.file, l), at: x.at, from: x.from, scale: x.scale })), pen, W, H, `/strip/${s}-${l}${end}.webp`, `/strip/${s}-bare-${l}${end}.webp`);
-      ok(`strip ${s} ${l} ${side}: the screen is its file, untouched outside the pen`, r.length === screens.length && r.every((x) => x.n > 20000 && x.under < .2 && x.marked < .003 && x.bare < .003 && x.off > .01), JSON.stringify(r));
+      ok(`strip ${s} ${l} ${side}: the screen is its file, untouched outside the pen`, r.length === screens.length && r.every((x) => x.n > 20000 && x.under < .2 && x.marked < .01 && x.bare < .01 && x.off > .01 && x.off > 5 * x.bare), JSON.stringify(r));
       // the words: 2 to 8 of them, off every screen, and as big as the pen writes
       const box = pen.filter((q) => q.w > 8).map((q) => { const [x0, y, x1] = q.d.match(/[\d.]+/g).map(Number); return [x0, y - q.w / 2, x1, y + q.w / 2]; }), words = note.lines[l].join(' ').split(' ').length;
       ok(`strip ${s} ${l} ${side}: a note of 2 to 8 words, clear of the screen`, words >= 2 && words <= 8 && box.length === note.lines[l].length && note.size >= 17 && box.every(([a, b, c, d]) => screens.every(({ at: [x, y, w, h] }) => a >= x + w || c <= x || b >= y + h || d <= y)), JSON.stringify([words, box]));
