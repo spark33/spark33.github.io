@@ -47,10 +47,10 @@ body.strip{height:750px;padding:0}
 html:has(.strip){height:750px}.strip :is(.top,h1,p.dek){display:none}.strip .field{top:0;background:#F3F3F3;color:#111}
 .strip :is(.shot,.screens){inset:0;gap:0;border-radius:0}.strip .screens div{border-radius:0}
 .strip .msg{inset:24px 0;transform:none;display:flex;flex-direction:column;justify-content:center;gap:0;background:none;border-radius:0;padding:0 80px}.strip .msg time{font-size:136px;margin-bottom:40px}.strip .msg span{font-size:48px}.strip .msg q{font-size:76px;line-height:1.22}
-/* a real screen with a pen note (src/data/noted.ts), at the size it's shown on the home. The pen is the kit's */
+/* a real screen with pen notes (src/data/noted.ts), at the size it's shown on the home. The pen is the kit's */
 html:has(body.noted),body.noted{width:auto;height:100vh}
 .noted .scr{position:absolute;background-repeat:no-repeat;background-color:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.1)}
-.noted .of{position:absolute;color:#5C5C66;line-height:1.3;white-space:nowrap;translate:0 -50%}.noted .by{text-align:right;translate:none}[data-on=blue] .of{color:#fff}[data-on=blue] .scr{box-shadow:none}
+.noted .by{position:absolute;color:#5C5C66;line-height:1.3;white-space:nowrap;text-align:right}[data-on=blue] .by{color:#fff}[data-on=blue] .scr{box-shadow:none}
 .noted :is(.spot,.n){position:absolute;margin:0;rotate:none}
 .noted .n{line-height:1.08;white-space:nowrap}
 /* the Korean hand's bold, with its own figures and Latin: the regular is thinner than the pen, and Shantell's figures are rounder than it */

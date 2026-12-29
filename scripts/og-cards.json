@@ -17,13 +17,13 @@
  "/og/data-model.jpg": {
   "title": "Finding use cases in the data model: a walkthrough with Spotify",
   "shows": [
-   "User likes Track"
+   "how many times I’ve played it"
   ]
  },
  "/strip/data-model-en.webp": {
   "title": "Finding use cases in the data model: a walkthrough with Spotify",
   "shows": [
-   "User likes Track"
+   "how many times I’ve played it"
   ]
  },
  "/og/palette.jpg": {
@@ -43,7 +43,8 @@
  "/strip/palette-en.webp": {
   "title": "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen",
   "shows": [
-   "New is the one black button"
+   "using blue to show people where to look first",
+   "The green gradients and the blue buttons are gone"
   ]
  },
  "/og/redesign-skill.jpg": {
@@ -56,8 +57,7 @@
  "/strip/redesign-skill-en.webp": {
   "title": "Teaching an AI agent to research before it redesigns a UI",
   "shows": [
-   "287px of header",
-   "104px at most"
+   "a title, a month picker and a legend above the first day"
   ]
  },
  "/og/sola.jpg": {
@@ -98,7 +98,7 @@
  "/strip/the-sheet-en.webp": {
   "title": "We replaced Jira with a board that updates itself",
   "shows": [
-   "what was going out when"
+   "tell from either one alone what had shipped"
   ]
  },
  "/og/this-site.jpg": {
@@ -123,13 +123,13 @@
  "/og/ko/data-model.jpg": {
   "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로",
   "shows": [
-   "사용자가 곡을 좋아함"
+   "지금까지 몇 번 들었고"
   ]
  },
  "/strip/data-model-ko.webp": {
   "title": "데이터 모델에서 유스케이스 찾기: 스포티파이를 예로",
   "shows": [
-   "사용자가 곡을 좋아함"
+   "지금까지 몇 번 들었고"
   ]
  },
  "/og/ko/palette.jpg": {
@@ -149,7 +149,8 @@
  "/strip/palette-ko.webp": {
   "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다",
   "shows": [
-   "검은 버튼은 새 챗봇 하나뿐이다"
+   "어디부터 봐야 하는지를 파란색으로 보여 주고 있었는데",
+   "초록 그라데이션과 파란 버튼을 없앴고"
   ]
  },
  "/og/ko/redesign-skill.jpg": {
@@ -162,8 +163,7 @@
  "/strip/redesign-skill-ko.webp": {
   "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
   "shows": [
-   "헤더 287px",
-   "104px 이하"
+   "첫 날짜가 나오기 전에 제목과 월 선택, 범례가 있었다"
   ]
  },
  "/og/ko/sola.jpg": {
@@ -204,7 +204,7 @@
  "/strip/the-sheet-ko.webp": {
   "title": "Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다",
   "shows": [
-   "언제 뭐가 나가는지"
+   "뭐가 나갔는지는 어느 한쪽만 봐서는 알 수 없었다"
   ]
  },
  "/og/ko/this-site.jpg": {

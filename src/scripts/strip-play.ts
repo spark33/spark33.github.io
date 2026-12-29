@@ -1,5 +1,5 @@
 // What moves inside the pictures of the home's strip (from julius.fm, whose cards are short silent films; 2026-12-28). In a real screen the pen marks it up
-// again: the marks, then the note, then the arrow, and the screen itself never moves (2026-12-29). In sola's picture the message arrives.
+// again, in the order a person would: the marks, then the words, and the screen itself never moves (2026-12-29). In sola's picture the message arrives.
 // It's a layer over the still picture (.strip-lay) that ends on the still picture, and then it's gone. So the still picture is what you see first, last and most of the time.
 // They take turns from left to right: one starts every GAP, and none again before REST is over. Only pictures at least half on screen move, once
 // the page is loaded (strip.ts fetches this script then too). All of it holds still while the row moves, while a picture travels and in a hidden tab. The button under the row stops it.
@@ -8,7 +8,7 @@ import { EASE as OUT, RM, T, onLeave } from './site';
 import { client } from '../i18n';
 import PEN from '../data/strip-pen.json';
 
-const GAP = 2400, REST = 7000, FADE = 300;
+const GAP = 2400, REST = 7000, FADE = 300, DRAWN = 3300; // DRAWN: the longest the pen is at it. The picture is over in under two GAPs, so no three move at once
 const DRAW = 'cubic-bezier(.45,0,.2,1)'; // --ease-draw
 const still = () => RM() || document.documentElement.classList.contains('still');
 const saver = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
@@ -34,9 +34,10 @@ const pen: Scene = async (lay, src) => {
   const lines = PEN[src.match(/([^/]+)\.webp$/)![1] as keyof typeof PEN], [w, h] = src.endsWith('-phone.webp') ? [328, 205] : [504, 315], id = `strip-pen-${masks++}`, steps: Step[] = [];
   await layer(lay, src.replace(/-(en|ko)(-phone)?\.webp$/, '-bare-$1$2.webp'));
   const box = svg('svg', { viewBox: `0 0 ${w} ${h}` }), mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h }); let t = 700;
+  const time = (l: (typeof lines)[number]) => 160 + l.long * 1.5, lift = 60, quick = Math.min(1, DRAWN / lines.reduce((n, l) => n + time(l) + lift, 0)); // with a lot to write, the hand goes faster
   for (const l of lines) {
-    const p = svg('path', { d: l.d, 'stroke-width': l.w, pathLength: 1 }), ms = 160 + l.long * 1.5; mask.append(p);
-    steps.push([p, { strokeDashoffset: [1, 0] }, t, ms, DRAW], [p, { opacity: [0, 1] }, t, 1, 'linear']); t += ms + 60;
+    const p = svg('path', { d: l.d, 'stroke-width': l.w, pathLength: 1 }), ms = time(l) * quick; mask.append(p);
+    steps.push([p, { strokeDashoffset: [1, 0] }, t, ms, DRAW], [p, { opacity: [0, 1] }, t, 1, 'linear']); t += ms + lift * quick;
   }
   box.append(mask, svg('image', { href: src, width: w, height: h, mask: `url(#${id})` })); lay.append(box);
   return [steps, t + 700];

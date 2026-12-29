@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import { B, ROOT, sleep, ok, mk, launch } from '../helpers.mjs';
-import { NOTED, WIDE, PHONE } from '../../src/data/noted.ts';
+import { NOTED, WIDE, PHONE, pick } from '../../src/data/noted.ts';
 import { fileOf } from '../../src/lib/noted.ts';
 const PEN = JSON.parse(fs.readFileSync(ROOT + 'src/data/strip-pen.json', 'utf8'));
 
-// The home's strip: the pictures have no blue around them, the screens in them are the piece's own files with a pen note beside them, one you click travels to its story, a mouse can drag the row, and nothing
+// The home's strip: the pictures have no blue around them, the screens in them are the piece's own files with pen notes that cover nothing on them, one you click travels to its story, a mouse can drag the row, and nothing
 // moves with reduced motion. (What moves inside the pictures is in strip-play, what the strip shows in home, a finger on it in touch.)
 const row = (p) => p.evaluate(() => { const u = document.querySelector('.strip ul'), f = u.firstElementChild; return { x: u.scrollLeft, cls: u.className, stops: [...u.children].map((l) => Math.min(l.offsetLeft - f.offsetLeft, u.scrollWidth - u.clientWidth)), hash: location.hash, y: scrollY, fly: document.querySelectorAll('.strip-fly').length, over: document.documentElement.scrollWidth - innerWidth }; });
 const at = (p, s) => p.$eval(`.strip a[href="#story-${s}"] img`, (e) => { const b = e.getBoundingClientRect(); return [Math.min(b.left + b.width / 2, innerWidth - 40), b.top + Math.min(b.height / 2, 120)]; });
@@ -22,10 +22,10 @@ export default async () => {
     const css = await p.evaluate(() => [...document.querySelectorAll('.strip-pic')].map((i) => { const c = getComputedStyle(i), l = getComputedStyle(i, '::after'); return [c.borderTopWidth, l.boxShadow, c.backgroundColor, c.borderRadius].join(' '); }));
     ok('strip: no border, a hairline of ink at 6%, on the card gray', css.every((c) => /^0px rgba\(17, 17, 17, 0\.06\) 0px 0px 0px 1px inset rgb\(243, 243, 243\) 20px$/.test(c)), css[0]);
 
-    // the screens are the files the piece shows, only cut and sized: the same cut drawn here is the same picture everywhere the pen didn't go. Four px off and it isn't
+    // the screen is the file the piece shows, only cut and sized: the same cut drawn here is the same picture everywhere the pen didn't go. Four px off and it isn't
     for (const [s, n] of Object.entries(NOTED)) for (const l of ['en', 'ko']) for (const [side, [W, H], end] of [['wide', WIDE, ''], ['phone', PHONE, '-phone']]) {
-      const { screens, note } = n[side], pen = PEN[`${s}-${l}${end}`], r = await p.evaluate(async (screens, pen, W, H, still, bare) => {
-        const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; }, a = await load(still), k = a.naturalWidth / W, out = [];
+      const { screen, pen: steps } = n[side], screens = [screen], pen = PEN[`${s}-${l}${end}`], boxes = pen.filter((q) => q.w > 8).map((q) => { const [x0, y, x1] = q.d.match(/[\d.]+/g).map(Number); return [x0, y - q.w / 2, x1, y + q.w / 2]; }), [r, bare] = await p.evaluate(async (screens, pen, boxes, W, H, still, bare) => {
+        const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; }, a = await load(still), k = a.naturalWidth / W, a_w = a.naturalWidth, a_h = a.naturalHeight, out = [];
         const read = (draw) => { const c = document.createElement('canvas'); c.width = a.naturalWidth; c.height = a.naturalHeight; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; draw(g); return g.getImageData(0, 0, c.width, c.height).data; };
         const b = await load(bare), A = read((g) => g.drawImage(a, 0, 0)), P = read((g) => g.drawImage(b, 0, 0)), M = read((g) => { g.scale(k, k); g.lineJoin = 'round'; for (const q of pen) { g.lineWidth = q.w + 4; g.stroke(new Path2D(q.d)); } });
         for (const { src, at: [L, T, w, h], from: [x, y], scale } of screens) {
@@ -34,16 +34,19 @@ export default async () => {
             n++; if (d(P, F)) far.bare++; if (d(P, G)) far.off++; if (M[o + 3]) under++; else if (d(A, F)) far.marked++; }
           out.push({ n, under: +(under / n).toFixed(3), marked: +(far.marked / n).toFixed(5), bare: +(far.bare / n).toFixed(5), off: +(far.off / n).toFixed(5) });
         }
-        return out; }, screens.map((x) => ({ src: fileOf(x.file, l), at: x.at, from: x.from, scale: x.scale })), pen, W, H, `/strip/${s}-${l}${end}.webp`, `/strip/${s}-bare-${l}${end}.webp`);
+        // under the words, in the picture without the pen: the share of pixels that aren't the ground they stand on. A cell's thin line may be there, a word or a button may not
+        const under = boxes.map(([a, b, c, d]) => { const all = []; for (let j = Math.ceil(b * k); j < Math.min(a_h, d * k); j++) for (let i = Math.ceil(a * k); i < Math.min(a_w, c * k); i++) { const o = 4 * (j * a_w + i); all.push(P[o] + P[o + 1] + P[o + 2]); } const mid = [...all].sort((x, y) => x - y)[all.length >> 1]; return +(all.filter((x) => Math.abs(x - mid) > 90).length / all.length).toFixed(3); });
+        return [out, under]; }, screens.map((x) => ({ src: fileOf(x.file, l), at: x.at, from: x.from, scale: x.scale })), pen, boxes, W, H, `/strip/${s}-${l}${end}.webp`, `/strip/${s}-bare-${l}${end}.webp`);
       ok(`strip ${s} ${l} ${side}: the screen is its file, untouched outside the pen`, r.length === screens.length && r.every((x) => x.n > 20000 && x.under < .2 && x.marked < .01 && x.bare < .01 && x.off > .01 && x.off > 5 * x.bare), JSON.stringify(r));
-      // the words: 2 to 8 of them, off every screen, and as big as the pen writes
-      const box = pen.filter((q) => q.w > 8).map((q) => { const [x0, y, x1] = q.d.match(/[\d.]+/g).map(Number); return [x0, y - q.w / 2, x1, y + q.w / 2]; }), words = note.lines[l].join(' ').split(' ').length;
-      ok(`strip ${s} ${l} ${side}: a note of 2 to 8 words, clear of the screen`, words >= 2 && words <= 8 && box.length === note.lines[l].length && note.size >= 16 && box.every(([a, b, c, d]) => screens.every(({ at: [x, y, w, h] }) => a >= x + w || c <= x || b >= y + h || d <= y)), JSON.stringify([words, box]));
+      // the words: 8 at most to a note, as big as the pen writes, on nothing the screen says. And every stroke is whole, off the picture's edges
+      const says = steps.filter((x) => x.say), at = pen.flatMap((q) => (q.w > 8 ? [] : q.d.match(/-?[\d.]+ -?[\d.]+/g).map((x) => x.split(' ').map(Number))));
+      ok(`strip ${s} ${l} ${side}: notes of 8 words at most, over nothing on the screen`, says.every((x) => x.size >= 16 && pick(x.say, l).join(' ').split(' ').length <= 8) && boxes.length === says.flatMap((x) => pick(x.say, l)).length && bare.every((x) => x < .02), JSON.stringify(bare));
+      ok(`strip ${s} ${l} ${side}: no mark or word is cut off at an edge`, at.every(([x, y]) => x >= 2 && y >= 2 && x <= W - 2 && y <= H - 2) && boxes.every(([a, b, c, d]) => a >= 0 && b >= 0 && c <= W && d <= H), JSON.stringify([at.map((x) => x[0]), at.map((x) => x[1])].map((x) => [Math.min(...x), Math.max(...x)])));
     }
     await p.close(); }
   for (const [L, l] of [['', 'en'], ['/ko', 'ko']]) for (const w of [1440, 390]) { const p = await mk({ w, mobile: w < 768 }); await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' });
     const got = await p.$$eval('.strip a', (as) => as.map((a) => { const i = a.querySelector('img'); return { id: a.hash.slice(7), alt: i.alt, src: new URL(i.currentSrc || i.src).pathname }; }));
-    ok(`strip ${w} ${l}: a screen says in words what the pen says, and a phone gets its own cut`, got.every((g) => NOTED[g.id] ? g.alt.replace(/[.]$/, '').endsWith(NOTED[g.id].wide.note.lines[l].join(' ')) && g.src === `/strip/${g.id}-${l}${w < 768 ? '-phone' : ''}.webp` : g.alt === ''), JSON.stringify(got));
+    ok(`strip ${w} ${l}: a screen's alt says all the pen says, and a phone gets its own cut`, got.every((g) => NOTED[g.id] ? NOTED[g.id].wide.pen.every((x) => !x.say || g.alt.includes(pick(x.say, l).join(' '))) && g.src === `/strip/${g.id}-${l}${w < 768 ? '-phone' : ''}.webp` : g.alt === ''), JSON.stringify(got));
     await p.close(); }
 
   // a click: the page jumps at once, the copy starts on the picture and ends on its figure, then it's gone

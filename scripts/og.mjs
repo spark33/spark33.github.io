@@ -2,7 +2,7 @@
 // public/og/ (Korean in public/og/ko/) every piece, the Baze case study and the two resumes. The words, the drawing, the
 // colors and the message come from the site's own sources (imported below), so nothing is typed twice. The fonts are the
 // site's: {{fonts}} gets the @font-face rules from src/styles/v2.css, and a small local server over public/ serves them.
-// The home page's strip (public/strip/) is drawn here too: a picture per piece, 1200×750. Four are real screens with a pen note
+// The home page's strip (public/strip/) is drawn here too: a picture per piece, 1200×750. Four are real screens with pen notes
 // (src/data/noted.ts), each with a tighter one for phones (984×615), and the same screens without the pen (-bare-), which its motion starts from.
 // Run it again whenever a title, a dek, the home claim, or a resume's line or jobs change, or a piece is added. Each run writes what
 // the cards say to scripts/og-cards.json, and where the pen went to src/data/strip-pen.json, and tests/e2e/screens.mjs and resume.mjs fail when that no longer matches the site.
@@ -43,7 +43,7 @@ const ART = {
 };
 
 // The home's strip shows its pictures at 325 to 576px wide, so what's in them is big. sola's is its message, set in ink on the card gray; the
-// other four are real screens with a pen note, drawn at the size they're shown: the pen's line doesn't grow with the type.
+// other four are real screens with pen notes, drawn at the size they're shown: the pen's line doesn't grow with the type.
 const STRIP = { sola: ART.sola };
 
 const cards = [];
@@ -65,7 +65,9 @@ for (const lang of ['en', 'ko']) {
 for (const [v, f] of [['eng', 'resume'], ['pm', 'resume-pm']]) { const r = resumeFor(v), [art, shows] = ART.resume(r); cards.push({ out: `public/og/${f}.jpg`, lang: 'en', title: r.line, art, shows }); }
 
 // public/ on a local port, plus the card being rendered at /__card
-const fonts = (read('src/styles/v2.css').match(/@font-face\{[^}]*\}/g) || []).join('\n'), tpl = read('scripts/og-card.html'), kit = read('src/annotate/annotate.css');
+const faces = read('src/styles/v2.css').match(/@font-face\{[^}]*\}/g) || [], tpl = read('scripts/og-card.html'), kit = read('src/annotate/annotate.css');
+// the pen writes at 500, as heavy as the line it draws (annotate.css): the same variable font as the 400
+const fonts = [...faces, ...faces.filter((x) => /Shantell/.test(x) && /weight:400/.test(x)).map((x) => x.replace('weight:400', 'weight:500'))].join('\n');
 let card = '';
 const TYPES = { '.woff2': 'font/woff2', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -82,25 +84,28 @@ await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
 let bad = 0;
 page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) { bad++; console.error('missing', r.url()); } });
 
-// Where the pen went, for strip-play.ts to draw it again: the middle of each line it drew, in order, and how wide to uncover it. The marks
-// first, then the words line by line, then the arrow. In the page; px of the picture.
+// Where the pen went, for strip-play.ts to draw it again: the middle of each line it drew, in order, and how wide to uncover it. The order is
+// the one in noted.ts; a note is its words line by line, then its arrow. In the page; px of the picture.
 const PEN = {};
 async function trace() {
   const { annotate } = await import('/__annotate/annotate'); document.documentElement.classList.add('still'); annotate(document);
   await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const n = (x) => Math.round(x * 10) / 10, note = document.querySelector('.n'), marks = [], arrow = [];
-  for (const svg of document.querySelectorAll('svg.pen')) for (const path of svg.querySelectorAll('path')) {
-    const { left, top } = svg.getBoundingClientRect();
+  const n = (x) => Math.round(x * 10) / 10, field = document.querySelector('.field').getBoundingClientRect(), lines = []; let fits = true;
+  const inside = (l, t, r, b, by) => { if (l < field.left + by || t < field.top + by || r > field.right - by || b > field.bottom - by) fits = false; };
+  for (const host of document.querySelectorAll('.noted [data-pen]')) {
+   if (host.matches('.n')) for (const c of [...host.childNodes].filter((c) => c.nodeType === 3)) { const r = document.createRange(); r.selectNode(c); const b = r.getBoundingClientRect(), y = n(b.top + b.height / 2); inside(b.left, b.top, b.right, b.bottom, 3); lines.push({ d: `M${n(b.left - 3)} ${y}L${n(b.right + 3)} ${y}`, w: n(parseFloat(getComputedStyle(host).fontSize) * 1.16), long: Math.round(b.width) }); }
+   for (const path of host.querySelectorAll('svg.pen path')) {
+    const { left, top } = path.ownerSVGElement.getBoundingClientRect();
     // a line is an outline: down one side and back up the other. Halfway between the two is where the pen went
     for (const [, run] of path.getAttribute('d').matchAll(/M([^MaZ]+L[^MaZ]+)Z/g)) {
       const o = run.split('L').map((q) => q.trim().split(' ').map(Number)), half = o.length / 2, mid = [...Array(half)].map((_, i) => [0, 1].map((k) => (o[i][k] + o[o.length - 1 - i][k]) / 2 + [left, top][k]));
       const pts = mid.filter((q, i) => i % 4 === 0 || i === half - 1); let ms = 0; pts.forEach((q, i) => { if (i) ms += Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]); });
-      (note.contains(svg) ? arrow : marks).push({ d: 'M' + pts.map((q) => q.map(n).join(' ')).join('L'), w: 8, long: Math.round(ms) });
+      for (const [x, y] of pts) inside(x, y, x, y, 2);
+      lines.push({ d: 'M' + pts.map((q) => q.map(n).join(' ')).join('L'), w: 8, long: Math.round(ms) });
     }
+   }
   }
-  const words = [...note.childNodes].filter((c) => c.nodeType === 3).map((c) => { const r = document.createRange(); r.selectNode(c); const b = r.getBoundingClientRect(), y = n(b.top + b.height / 2); return { d: `M${n(b.left - 3)} ${y}L${n(b.right + 3)} ${y}`, w: n(parseFloat(getComputedStyle(note).fontSize) * 1.16), long: Math.round(b.width) }; });
-  const q = note.getBoundingClientRect(), hit = [...document.querySelectorAll('.scr')].some((s) => { const b = s.getBoundingClientRect(); return b.left < q.right && b.right > q.left && b.top < q.bottom && b.bottom > q.top; });
-  return { lines: [...marks, ...words, ...arrow], fits: q.left >= 6 && q.top >= 6 && q.right <= innerWidth - 6 && q.bottom <= innerHeight - 3 && !hit };
+  return { lines, fits };
 }
 for (const c of cards) {
   const put = { pen: c.size || c.art?.includes('class="noted"') ? kit : '', fonts, lang: c.lang, name: UI[c.lang].name, cls: c.size ? 'strip noted' : c.strip ? 'strip' : c.art ? '' : 'plain', title: esc(c.title), dek: c.dek ? `<p class="dek">${esc(c.dek)}</p>` : '', art: c.art || '' };
@@ -122,7 +127,7 @@ for (const c of cards) {
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   if (put.pen && c.pen !== '') {
     const p = await page.evaluate(trace); if (c.pen) PEN[c.pen] = p;
-    if (!p.fits) { bad++; console.error('the words run off, or into a screen they are not on', c.out); }
+    if (!p.fits) { bad++; console.error('the pen runs off the picture', c.out); }
   }
   fs.mkdirSync(path.dirname(path.join(root, c.out)), { recursive: true });
   await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : c.strip ? { type: 'webp', quality: c.size ? 82 : 76 } : { type: 'jpeg', quality: 88 }) });
