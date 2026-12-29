@@ -59,7 +59,7 @@ export default async () => {
   }
   ok('keyboard: the skip link comes first', /^A\.skip/.test(seen[0]), seen[0]);
   ok('keyboard: every stop shows a focus ring', seen.every((s) => s.endsWith('ring') && !s.endsWith('NORING')), seen.join(' > '));
-  ok('keyboard: a film’s button and the picture that opens at full size are stops', seen.some((s) => s.startsWith('BUTTON.clip-b')) && seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
+  ok('keyboard: a film’s button and the picture that opens at full size are stops', seen.some((s) => s.startsWith('A.vplay')) && seen.some((s) => s.startsWith('A.zoom')), seen.join(' > '));
   // Enter on the link of a story opens the piece
   await p.evaluate(() => document.querySelector('#writing .story .links a').focus()); await sleep(200);
   await p.keyboard.press('Enter'); await sleep(1000);

@@ -49,7 +49,7 @@ export const UI = {
     figcap: 'FactChat being renamed Baze, October 2026.',
     // from baze.co (public/work/baze/): its film and screens, and its own drawings of Super Agent
     shot: {
-      film: ['Clips from Baze’s product film, in Korean: picking a model, Super Agent planning a trip, and Baze building a budget dashboard, a video and slides.', 'Clips from Baze’s product film: the model picker; Super Agent turning one request into a Kilimanjaro trip plan; vibe coding building a budget dashboard, then recoloring it; an image becoming a video; slides made from an uploaded file.'],
+      film: ['Clips from Baze’s product film: picking a model, Super Agent planning a trip, and Baze building a budget dashboard, a video and slides. The still is translated; the film is in Korean.', 'Clips from Baze’s product film: the model picker; Super Agent turning one request into a Kilimanjaro trip plan; vibe coding building a budget dashboard, then recoloring it; an image becoming a video; slides made from an uploaded file.'],
       agent: ['Super Agent, illustrated: one request instead of four. It searches, then makes the image or video and the deck.'],
       oneRequest: 'Four separate requests (search, image, compare, PPT) beside one request that runs them all, for fewer credits.',
       oneAsk: 'One request, a trip to Sydney as a short video and a slide deck, fans out to web search, video and PPT, all done.',
@@ -78,11 +78,11 @@ export const UI = {
         alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models in groups: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud and more.',
         cap: 'Baze’s model picker in December 2026. Super Agent, at the top, picks the model for each step of a job.', try: 'Try it at baze.co',
       },
-      readCase: 'Read the Baze case study', allWork: 'All work',
+      engineering: 'The engineering', readCase: 'Read the Baze case study', allWork: 'All work',
       strip: 'Five pieces', readAll: 'Read the full piece', readMins: (m: number) => `${m} min`,
       // About's hello (Sean with Informe, 2026-12-28). {ball}, {pad} and {piece} are drawings (src/lib/drawings.ts); {song} is the link
       hello: 'I’m Sean.', helloText: [
-        'I lead product and frontend for Baze in Seoul. I’m not that great of a developer, but I’m good at drawing connections between unrelated things. You’ll probably recognize a few in my designs: a store like Netflix, a studio like a GitHub profile, navigation like Vercel’s.',
+        'I lead product and frontend for Baze in Seoul. I’m good at drawing connections between unrelated things. You’ll probably recognize a few in my designs: a store like Netflix, a studio like a GitHub profile, navigation like Vercel’s.',
         'I’m a [Chelsea fan {ball},] a [casual gamer {pad}] and a big fan of brainteaser [puzzles {piece}.]',
         'I’m also a big music fan. I released one song, {song}, when I lived in New York, and I’ve written a few more that I haven’t recorded.',
       ],
@@ -142,10 +142,10 @@ export const UI = {
         alt: '베이즈 모델 선택 화면: 맨 위에 Super Agent와 Super Agent Lite, 그 아래로 OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud 등으로 묶인 모델 목록.',
         cap: '2026년 12월 베이즈 모델 선택 화면. 맨 위에 있는 Super Agent를 고르면 단계마다 맞는 모델을 알아서 써요.', try: 'baze.co에서 써 보기',
       },
-      readCase: '베이즈 케이스 스터디 읽기', allWork: '작업 전체 보기',
+      engineering: '엔지니어링', readCase: '베이즈 케이스 스터디 읽기', allWork: '작업 전체 보기',
       strip: '글 다섯 편', readAll: '글 읽기', readMins: (m: number) => `${m}분`,
       hello: '박상현이에요.', helloText: [
-        '서울에서 베이즈의 프로덕트와 프론트엔드를 이끌고 있어요. 개발을 그렇게 잘하는 편은 아닌데, 상관없어 보이는 것들을 잇는 건 잘해요. 제가 디자인한 화면에서도 몇 개는 알아보실 거예요. 스토어는 넷플릭스, 스튜디오는 GitHub 프로필, 내비게이션은 Vercel을 닮았어요.',
+        '서울에서 베이즈의 프로덕트와 프론트엔드를 이끌고 있어요. 상관없어 보이는 것들을 잇는 걸 잘해요. 제가 디자인한 화면에서도 몇 개는 알아보실 거예요. 스토어는 넷플릭스, 스튜디오는 GitHub 프로필, 내비게이션은 Vercel을 닮았어요.',
         '축구는 첼시를 [응원하고 {ball},] 게임은 가볍게 [즐겨요 {pad}.] 머리 쓰는 퍼즐도 아주 [좋아해요 {piece}.]',
         '음악도 정말 좋아해요. 뉴욕에 살 때 {song}이라는 노래를 한 곡 냈고, 써 놓고 아직 녹음하지 않은 곡도 몇\u00a0개 있어요.',
       ],

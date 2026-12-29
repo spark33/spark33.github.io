@@ -6,6 +6,7 @@
 // moved, added or unblurred, and words too small to read in the capture itself stay as they are. A box is [x, y, width, height, words, options] in the capture's px; ["tag", …] is a task's small release tag.
 // Options: s size, b weight, a align, clip "top" for a line the capture itself cuts, g the ground when it can't be read off the box, c the words' color when something
 // else in the box is stronger, strike a line through the words, hl [top, height, r, g, b] a marker line behind the words, as long as they are. pad px cleared around the box too, for the faint noise a JPEG leaves around letters.
+// it: slanted. **Words** between double stars are set bold, one line to a box.
 // v: the ground fades from top to bottom, so the box is filled with a fade between the colors of its first and last rows.
 // On a capture: small also writes <file>-en-<small>.webp (data-small),
 // lossless is for one so small that compression would show. The run fails when words don't fit their box.
@@ -40,12 +41,18 @@ for (const name of names) {
       if (o.v) { const row = (j) => [0, 1, 2].map((c) => { let n = 0; for (let k = 0; k < w; k++) n += d[(j * w + k) * 4 + c]; return Math.round(n / w); }), g = x.createLinearGradient(0, by, 0, by + h); g.addColorStop(0, `rgb(${row(0)})`); g.addColorStop(1, `rgb(${row(h - 1)})`); x.fillStyle = g; x.fillRect(bx, by, w, h); }
       x.save(); x.beginPath(); x.rect(bx, by, w, h); x.clip();
       const size = o.s || (tag ? 11 : shot.size), align = o.a || (tag ? 'center' : shot.align || 'left'), lines = words.split('\n');
-      x.font = `${o.b || (tag ? 700 : 400)} ${size}px ${tag ? '"JetBrains Mono"' : family}`; x.textBaseline = 'alphabetic'; x.textAlign = align;
+      const face = (b) => `${o.it ? 'italic ' : ''}${b} ${size}px ${family}`; // **words** are set bold; it: slanted
+      x.font = `${o.it ? 'italic ' : ''}${o.b || (tag ? 700 : 400)} ${size}px ${tag ? '"JetBrains Mono"' : family}`; x.textBaseline = 'alphabetic'; x.textAlign = align;
       const cap = size * .72, lh = h / lines.length;
       if (o.strike) { x.fillStyle = `rgb(${o.c || ink})`; x.fillRect(bx + 2, by + (h >> 1), x.measureText(words).width, 1); }
       if (o.hl) { x.fillStyle = `rgb(${o.hl.slice(2)})`; x.fillRect(bx + 2, o.hl[0], x.measureText(words).width, o.hl[1]); }
       x.fillStyle = `rgb(${o.c || ink})`;
       lines.forEach((t, i) => {
+        if (t.includes('**')) {
+          const runs = t.split('**').map((s, k) => [s, face(k % 2 ? 700 : 400)]); let at = bx + 2;
+          for (const [s, f] of runs) { x.font = f; x.fillText(s, at, by + lh * i + (lh + cap) / 2); at += x.measureText(s).width; }
+          if (at > bx + w) fails.push(`${t}: ${Math.round(at - bx)} in ${w}`); return;
+        }
         const tw = x.measureText(t).width; if (tw > w - (align === 'center' ? 2 : 2) + .5 && !/^R30 out$/.test(t)) fails.push(`${t}: ${Math.round(tw)} in ${w}`);
         const y = o.clip === 'top' ? by + h - 2 : by + lh * i + (lh + cap) / 2;
         x.fillText(t, align === 'center' ? bx + w / 2 : align === 'right' ? bx + w - 2 : bx + 2, y);
