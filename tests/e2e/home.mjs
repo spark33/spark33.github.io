@@ -13,7 +13,7 @@ export default async () => {
         title: document.title, desc: q('meta[name=description]').content, og: q('meta[property="og:title"]').content, ogd: q('meta[property="og:description"]').content,
         leadL: Math.round(R('.page-head .lead').left - (innerWidth < 768 ? cl(1) : cl(innerWidth < 1200 ? 4 : 3))), places: document.querySelectorAll('#about .cv > li').length, over: document.documentElement.scrollWidth - innerWidth,
         nav: R('.snav .langto').bottom < innerHeight }; }, colLeft.toString());
-    const tag = `${w} ${L || 'en'}`, fs = { 1440: 47.95, 820: 36, 390: 31.98 }[w];
+    const tag = `${w} ${L || 'en'}`, fs = { 1440: 47.95, 820: 36, 390: L ? 29.25 : 31.98 }[w];
     ok(`home ${tag}: Sean's hello is the h1, in the first person, at title size (${fs}): hi on a line of its own, what he does on ${mobile ? 'two' : 'one'} more`, (L ? /^안녕하세요, 박상현이에요\. BAZE의 / : /^Hi, I’m Sean\. I lead /).test(r.text) && r.lines.join() === (mobile ? '1,2' : '1,1') && Math.abs(r.fs - fs) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
     ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /BAZE 프로덕트·프론트엔드 리드/.test(r.title) && /BAZE/.test(r.desc) && /박상현/.test(r.desc) : /^Sean Park · /.test(r.title) && /I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));

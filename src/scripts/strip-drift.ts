@@ -48,7 +48,7 @@ export function drift(ul: HTMLElement, play: Player) {
   if (matchMedia('(hover:hover)').matches && ul.matches(':hover')) hold('mouse', true); // it was there already
   const finger = (e: TouchEvent) => { hold('finger', e.touches.length > 0); moves(false); wait = performance.now() + WAIT; };
   for (const k of ['touchstart', 'touchend', 'touchcancel'] as const) ul.addEventListener(k, finger, { passive: true, ...how });
-  ul.addEventListener('focusin', () => hold('focus', !!ul.querySelector(':focus-visible')), how); ul.addEventListener('focusout', () => hold('focus', false), how);
+  ul.addEventListener('focusin', () => hold('focus', ul.matches(':focus-visible, :has(:focus-visible)')), how); ul.addEventListener('focusout', () => hold('focus', false), how);
   ul.addEventListener('click', () => { wait = Math.max(wait, performance.now() + T.reveal + 400); }, how); // a picture leaves the row
   ul.addEventListener('mousedown', (e) => { if ((e.target as Element).closest('li[aria-hidden]')) e.preventDefault(); }, how); // the ones that stand there again never take the focus
   onLeave(() => { end.abort(); io.disconnect(); run(false); });
