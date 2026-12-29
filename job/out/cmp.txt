@@ -1,0 +1,4 @@
+DIFF 1024-_library_ 1024x104928 -> 1024x105007
+DIFF 1199-_library_ 1199x104958 -> 1199x105037
+ERR 1199-_ko_work_baze_ Navigation timeout of 15000 ms exceeded
+same 59 different 3
