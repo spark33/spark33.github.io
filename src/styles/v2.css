@@ -190,8 +190,8 @@
   --mark-agreed:var(--hilite);    /* highlight */
 
   /* type scale: 6 sizes */
-  --fs-display:clamp(2.25rem, 4.44vw, 4rem);   /* the home hello only: 64 at 1440 */
-  --fs-title:clamp(1.875rem, 3.33vw, 3rem);     /* every other page's h1, the footer email: 48 at 1440 */
+  --fs-display:clamp(2.25rem, 4.44vw, 4rem);   /* the glance card's one figure: 64 at 1440 */
+  --fs-title:clamp(1.875rem, 3.33vw, 3rem);     /* every page's h1, the footer email: 48 at 1440 */
   --fs-h2:1.875rem;
   --fs-side:1.5rem;            /* a section heading beside its text, two columns wide (site.css, 6); same step as the lead */
   --fs-hand:1.5rem;

@@ -6,6 +6,7 @@
 //    reduced motion or ?still=1.
 //    It leaves as it is right then, in the middle of its motion too (strip-play.ts), which holds still until it has landed.
 // 2. A mouse can drag the row. Let go and it glides on and stops on a picture. A finger, a trackpad and the arrow keys already scroll it.
+// 3. It moves by itself (strip-drift.ts).
 import { everyPage, onLeave, T, RM } from './site';
 import type { Player } from './strip-play';
 const EASE = 'cubic-bezier(.65,0,.35,1)'; // --ease-inout: it starts slowly enough to see which picture leaves
@@ -63,7 +64,7 @@ everyPage(() => {
   const ul = document.querySelector<HTMLElement>('main > .strip ul'); if (!ul) return;
   // what moves inside the pictures comes after everything the page needs, its script too
   let play: Player | null = null, here = true; const off = new AbortController();
-  const moves = () => void import('./strip-play').then((m) => { if (here) play = m.player(ul, document.querySelector<HTMLButtonElement>('.strip-b')!); }, () => {});
+  const moves = () => void Promise.all([import('./strip-play'), import('./strip-drift')]).then(([m, d]) => { if (!here) return; const on = d.loop(ul); play = m.player(ul, document.querySelector<HTMLButtonElement>('.strip-b')!); if (on) d.drift(ul, play); }, () => {});
   if (!still()) { if (document.readyState === 'complete') moves(); else addEventListener('load', moves, { once: true, signal: off.signal }); }
   onLeave(() => { here = false; off.abort(); });
   let stop = () => false; // stops the glide; says if there was one

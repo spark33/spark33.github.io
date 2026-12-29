@@ -57,7 +57,7 @@ html:root:lang(ko):not(.hand-in){ --hand-ko:"Site Hangul","Pretendard Variable";
 :root{ --spec-text:var(--spec); --note:var(--spec); }
 /* Hangul needs more leading than Latin */
 :lang(ko){ --lh-heading:1.4; --lh-ui:1.6; --lh-read:1.7; }
-/* tablets: a page's title was the size of its section headings there (30/30). 36, and the home's hello 42, keep the order */
+/* tablets: a page's title was the size of its section headings there (30/30). 36, and the glance card's figure 42, keep the order */
 @media (min-width:48em) and (max-width:67.5em){ :root{ --fs-title:max(2.25rem, 3.33vw); --fs-display:max(2.625rem, 4.44vw); } }
 
 
@@ -139,8 +139,13 @@ header.wrap{ position:relative; z-index:2; }
   .wb .tone-design .t-pen > span{ background:var(--iface-chip); padding:0 .15em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 }
 
+/* the home's hello: Sean says hi on a line of its own, and what he does starts the next (Sean, 2026-12-29) */
+.hello span{ display:block; }
+@media (max-width:47.99em){ .hello:lang(ko){ --fs-title:clamp(1.5rem, 7.5vw, 2rem); } }   /* the Korean one is longer: two lines for what he does, not three */
+@media (min-width:48em) and (max-width:50em){ .hello:lang(ko){ --fs-title:2.1875rem; } }   /* 35: at 36 its last word drops to a line of its own there */
+
 /* the home's strip: five pictures in a row that starts on column 1 and runs off the right edge of the window. The last one in view is cut
-   by that edge, so the row says it goes on; the browser's own scrollbar is there for a mouse, which can also drag the row (strip.ts).
+   by that edge, so the row says it goes on; the browser's own scrollbar is there for a mouse, which can also drag the row (strip.ts). The row moves by itself, slowly (strip-drift.ts).
    A picture is about a third of the window, and on a phone nearly all of it. The hairline is ink at 6%, only so that a white screen
    doesn't run into the white page. Pointing at one underlines its title and brings the picture a little closer, inside the gap: nothing else moves */
 .strip{ margin-top:calc(var(--gap-group) - var(--s2)); }
@@ -165,7 +170,9 @@ header.wrap{ position:relative; z-index:2; }
   html:not(.still) .strip-pic{ transition:scale var(--t-move) var(--ease-out); }
   html:not(.still) .strip a:hover .strip-pic{ scale:1.03; }
 }
-.strip :is(.held, .glides){ scroll-snap-type:none; }
+.strip :is(.held, .glides, [data-loop]){ scroll-snap-type:none; }
+.strip [data-loop]{ padding-right:0; }   /* the row that moves by itself (strip-drift.ts) has no end, and no scrollbar running along with it unless you're there */
+.strip [data-loop]:not(:hover, :has(:focus-visible)){ scrollbar-color:transparent transparent; }
 .strip .held{ cursor:grabbing; }
 .strip .held a{ cursor:grabbing; }
 /* once, on the first page of a visit: the row closes up toward its first picture, which doesn't move */

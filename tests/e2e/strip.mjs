@@ -87,7 +87,7 @@ export default async () => {
 
   // the mouse: a drag moves the row, stops on a picture and opens nothing; a press that hardly moves is still a click
   { const p = await mk(); await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600);
-    const [, y] = await at(p, 'palette'), r0 = await p.$$eval('.strip li', (l) => l.map((e) => Math.round(e.getBoundingClientRect().width)));
+    const [, y] = await at(p, 'palette'), r0 = await p.$$eval('.strip li:not([aria-hidden])', (l) => l.map((e) => Math.round(e.getBoundingClientRect().width)));
     await p.mouse.move(1000, y); await p.mouse.down(); await p.mouse.move(700, y, { steps: 10 }); const mid = await row(p); await p.mouse.up(); await sleep(2200); const z = await row(p);
     ok('strip: a drag takes the row along and it comes to rest on a picture', mid.cls === 'held' && Math.abs(mid.x - 300) < 12 && z.x > 300 && z.stops.some((s) => Math.abs(s - z.x) <= 1.5) && z.cls === '', JSON.stringify([mid.x, z]));
     ok('strip: a drag is not a click', z.hash === '' && z.y === 0 && z.fly === 0, JSON.stringify(z));
@@ -101,7 +101,7 @@ export default async () => {
 
   // pointing at a picture: it comes closer inside its gap, and no box moves (headless Chrome has no mouse unless it's told so)
   { const b = await launch('--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'), p = await mk({ ctx: b });
-    await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600); await p.mouse.move(700, 100); await sleep(400);
+    await p.goto(B + '/', { waitUntil: 'networkidle0' }); await sleep(600); await p.mouse.move(700, await p.$eval('.strip ul', (u) => u.getBoundingClientRect().top + 3)); await sleep(400); // over the pictures: the row stands still
     const boxes = () => p.$$eval('.strip :is(li, a, span), .under-strip', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(Math.round).join(); }).join('|')), im = () => p.$$eval('.strip-pic picture img', (l) => l.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.right, b.width]; }));
     const b0 = await boxes(), i0 = await im(); await p.mouse.move(...await at(p, 'the-sheet')); await sleep(500); const i1 = await im();
     ok('strip: pointing at a picture brings only that one closer, clear of its neighbors, and moves no box', b0 === await boxes() && i1[1][2] > i0[1][2] * 1.02 && i1[1][2] < i0[1][2] * 1.04 && i1[0].join() === i0[0].join() && i1[2].join() === i0[2].join() && i1[1][0] > i1[0][1] + 8 && i1[1][1] < i1[2][0] - 8, JSON.stringify([i0, i1, await p.evaluate(() => ['(hover:hover)', '(pointer:fine)'].map((q) => matchMedia(q).matches).concat(document.querySelectorAll('.strip a:hover').length, document.documentElement.className))]));

@@ -1,4 +1,5 @@
-import { B, EN, KO, PAGES, sleep, ok, setPhase, mk } from '../helpers.mjs';
+import fs from 'node:fs';
+import { B, ROOT, EN, KO, PAGES, sleep, ok, setPhase, mk } from '../helpers.mjs';
 
 // Links, endpoints, metadata
 const links = async () => {
@@ -76,7 +77,15 @@ const marks = async () => {
   await p.close();
 };
 
+// Baze is BAZE in Korean, in capitals (Sean, 2026-12-29): on every page, in every title, alt text, feed and script of the build
+const baze = () => {
+  const files = fs.readdirSync(ROOT + 'dist', { recursive: true }).filter((f) => /\.(html|txt|xml|js|json|md|webmanifest)$/.test(f)), read = (f) => fs.readFileSync(`${ROOT}dist/${f}`, 'utf8');
+  const old = files.filter((f) => read(f).includes('베이즈')), home = read('ko/index.html');
+  ok('spelling: Baze is BAZE in Korean, everywhere in the build', files.length > 30 && !old.length && /BAZE의 프로덕트/.test(home), old.slice(0, 8).join());
+};
+
 export default async () => {
+  baze();
   await links();
   await moved();
   await marks();

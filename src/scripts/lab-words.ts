@@ -48,15 +48,15 @@ const WORDS = {
     guess: ['요약?', '번역?', '다듬기?', '설명?', '…뭐든지?'],
     sola: (h: number, m: number) => `sola · 09:17 · 다음 메시지까지 ${h}시간 ${m}분`,
     hasMany: '1 : N',
-    pal: ['2023년 민트', '팩트챗 파랑', '베이즈 코랄'],
+    pal: ['2023년 민트', '팩트챗 파랑', 'BAZE 코랄'],
     rsRead: (src: string) => `${src} 읽는 중…`,
     rsDraw: (n: number, p: number) => `시안 ${n}/20 그리는 중 · 페이지 ${p}/7`,
     rsEnd: '7개 페이지에 시안 20개, 약 35분, 22달러',
     card: {
-      baze: (D: SiteData) => `<p><b>베이즈</b>(Baze, 구 팩트챗). 계정 하나로 AI 모델 80여 개와 에이전트를 쓸 수 있어요. 대학용으로 시작했고 2026년 10월부터는 누구나 쓸 수 있어요. 요금은 월 5,900원부터예요.</p>
+      baze: (D: SiteData) => `<p><b>BAZE</b>(구 팩트챗). 계정 하나로 AI 모델 80여 개와 에이전트를 쓸 수 있어요. 대학용으로 시작했고 2026년 10월부터는 누구나 쓸 수 있어요. 요금은 월 5,900원부터예요.</p>
       <p class="acts">${ext('baze.co', D.links.baze)}<a href="${D.base}/work/baze/">케이스 스터디 →</a></p>`,
-      caseText: '<p><b>베이즈 케이스 스터디.</b> 무엇에 걸었는지, 가장 어려웠던 결정, 그리고 결과.</p>',
-      mindlogic: (D: SiteData) => `<p><b>마인드로직</b>. 2019년 서울에서 시작한 AI 회사예요. 대학 100곳 이상, 75만 명이 쓰는 베이즈와 위 영상에서 전화를 받는 고객 상담 에이전트 Informe를 만들어요. 저는 여기서 프로덕트·프론트엔드 리드로 일해요.</p>
+      caseText: '<p><b>BAZE 케이스 스터디.</b> 무엇에 걸었는지, 가장 어려웠던 결정, 그리고 결과.</p>',
+      mindlogic: (D: SiteData) => `<p><b>마인드로직</b>. 2019년 서울에서 시작한 AI 회사예요. 대학 100곳 이상, 75만 명이 쓰는 BAZE와 위 영상에서 전화를 받는 고객 상담 에이전트 Informe를 만들어요. 저는 여기서 프로덕트·프론트엔드 리드로 일해요.</p>
       <p class="acts">${ext('mindlogic.ai', D.links.mindlogic)}</p>`,
       email: (D: SiteData, now: string) => `<p><b>${D.email}</b></p><p>${now}</p><p class="acts"><a href="mailto:${D.email}">메일 쓰기</a><button data-copy="${D.email}">주소 복사</button></p>`,
       writing: (n: number) => `<p><b>글.</b> 모두 ${n}편이에요. 읽을수록 달이 차요.</p>`,

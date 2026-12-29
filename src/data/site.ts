@@ -36,7 +36,7 @@ export const PERSON = {
 };
 export const SITE_DESCRIPTION = 'Sean Park leads product and frontend for Baze at Mindlogic in Seoul. This site has a case study on Baze, a few essays, and an about page.';
 // The same, for /ko/ (meta and og/twitter descriptions, the home page's JSON-LD). Korean search and KakaoTalk previews show this.
-export const SITE_DESCRIPTION_KO = '서울 마인드로직에서 베이즈 프로덕트와 프론트엔드를 이끄는 박상현의 사이트예요. 베이즈 케이스 스터디와 글, 소개가 있어요.';
+export const SITE_DESCRIPTION_KO = '서울 마인드로직에서 BAZE 프로덕트와 프론트엔드를 이끄는 박상현의 사이트예요. BAZE 케이스 스터디와 글, 소개가 있어요.';
 export const siteDescription = (lang: 'en' | 'ko' = 'en') => (lang === 'ko' ? SITE_DESCRIPTION_KO : SITE_DESCRIPTION);
 
 export const LINKS = {
@@ -113,7 +113,7 @@ export const SOLA_DAY = [
 // ── 한국어 (/ko/). The same facts, said in Korean, roles included. Names of products stay as they are.
 const EXPERIENCE_KO: Job[] = [
   { ...EXPERIENCE[0], company: '마인드로직', url: LINKS.mindlogic, where: '서울', role: '프로덕트·프론트엔드 리드', years: '2024–현재',
-    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">베이즈</a> <span class="faint">(구 팩트챗)</span>는 대학용 AI 서비스로 시작했어요. 팀과 함께 제품 방향과 일정을 정하고, 다섯 명인 프론트엔드 팀을 이끌고 있어요. 그중 네 명은 제가 뽑았어요. 디자인 시스템 logician-ui의 첫 버전은 MongoDB에서 배운 걸 바탕으로 만들었고, 그 뒤로는 동료들과 함께 다듬고 있어요.', },
+    did: '<a href="/ko/work/baze/" data-card="case" style="view-transition-name:baze-title">BAZE</a> <span class="faint">(구 팩트챗)</span>는 대학용 AI 서비스로 시작했어요. 팀과 함께 제품 방향과 일정을 정하고, 다섯 명인 프론트엔드 팀을 이끌고 있어요. 그중 네 명은 제가 뽑았어요. 디자인 시스템 logician-ui의 첫 버전은 MongoDB에서 배운 걸 바탕으로 만들었고, 그 뒤로는 동료들과 함께 다듬고 있어요.', },
   { ...EXPERIENCE[1], where: '뉴욕', role: 'UI 엔지니어',
     did: 'MongoDB의 첫 AI 챗봇 UI 라이브러리 lg-chat 개발을 이끌었어요. 지금은 MongoDB Compass와 문서 챗봇에 쓰이고 있어요. 디자인 시스템 LeafyGreen 작업도 했고, Next.js로 문서 사이트도 만들었어요.',
     line: 'MongoDB에서 처음 만든 공용 AI 챗봇 UI 라이브러리 lg-chat을 설계부터 이끌었고 디자인 시스템 LeafyGreen 작업도 했어요.', },
@@ -123,19 +123,19 @@ const EXPERIENCE_KO: Job[] = [
 ];
 const BAZE_KO = {
   ...BAZE,
-  title: '베이즈',
+  title: 'BAZE',
   aka: '구 팩트챗',
   role: '프로덕트·프론트엔드 리드',
   team: '15명, 그중 다섯 명이 제가 이끄는 프론트엔드 팀',
   stack: 'Next.js · logician-ui(자체 디자인 시스템)',
   timeline: '2025년 1월–현재',
-  blurb: '계정 하나로 AI 모델 80여 개를 골라 쓰는 서비스예요. 리서치, 슬라이드, 이미지, 영상 작업을 맡기는 에이전트도 있어요. 2025년 3월 대학용 팩트챗으로 시작했어요. 2026년 10월에는 이름을 베이즈로 바꾸고 월 5,900원부터 시작하는 개인용 요금제를 냈어요.',
-  tldr: '2025년 1월에 만들기 시작해서 3월에 팩트챗이라는 이름으로 대학에 내놨어요. 2026년 10월에는 이름을 베이즈로 바꾸고 개인용 요금제도 냈어요. 저는 다음에 뭘 만들지 팀과 함께 정하고 프론트엔드를 이끌어요. 코드는 이제 에이전트가 써요.',
+  blurb: '계정 하나로 AI 모델 80여 개를 골라 쓰는 서비스예요. 리서치, 슬라이드, 이미지, 영상 작업을 맡기는 에이전트도 있어요. 2025년 3월 대학용 팩트챗으로 시작했어요. 2026년 10월에는 이름을 BAZE로 바꾸고 월 5,900원부터 시작하는 개인용 요금제를 냈어요.',
+  tldr: '2025년 1월에 만들기 시작해서 3월에 팩트챗이라는 이름으로 대학에 내놨어요. 2026년 10월에는 이름을 BAZE로 바꾸고 개인용 요금제도 냈어요. 저는 다음에 뭘 만들지 팀과 함께 정하고 프론트엔드를 이끌어요. 코드는 이제 에이전트가 써요.',
   bet: '제일 좋은 모델은 앞으로도 계속 바뀔 것 같은데, 모델마다 따로 구독할 수 있는 사람은 많지 않아요. 그래서 계정은 하나로 두고, 새 모델이 나올 때마다 그 안의 모델을 바꾸기로 했어요. 대학도, 고등학생 등 12만 명을 대상으로 하는 AI 온이음 사업도, 월 5,900원짜리 개인용 요금제도 모두 이 제품으로 운영해요.',
-  call: '작성 예정: 가장 어려웠던 결정. 유력한 후보는 기관용 팩트챗을 누구나 월 5,900원에 쓰는 베이즈로 바꾼 리브랜딩.',
+  call: '작성 예정: 가장 어려웠던 결정. 유력한 후보는 기관용 팩트챗을 누구나 월 5,900원에 쓰는 BAZE로 바꾼 리브랜딩.',
   rebuilt: [
     '이름을 바꾸려면 어차피 모든 화면을 손봐야 했어요. 그래서 스튜디오와 스토어는 겉모습뿐 아니라 쓰는 방식까지 고쳤어요.',
-    '스튜디오는 챗봇을 만드는 곳이에요. 여기에 베이즈가 나에 대해 뭘 기억하는지 보여 주던 Personalize 페이지를 합쳤어요. 합친 화면은 레이아웃을 세 가지로 만들어 놓고 비교했어요.',
+    '스튜디오는 챗봇을 만드는 곳이에요. 여기에 BAZE가 나에 대해 뭘 기억하는지 보여 주던 Personalize 페이지를 합쳤어요. 합친 화면은 레이아웃을 세 가지로 만들어 놓고 비교했어요.',
     '그다음엔 세부를 다듬었어요. 필터 메뉴 세 개를 하나로 줄이고 배너는 뺐어요. 숫자는 관련된 항목 옆에 한 번만 나와요. 데이터를 연동하려면 스토어에 다녀와야 할 뻔했는데, 연동 목록을 스튜디오 안으로 옮겨서 그럴 일이 없어졌어요.',
     '스토어는 챗봇과 스킬을 찾는 곳이에요. 새로 정한 디자인 규칙을 다 지켰는데도 밋밋했어요. 그래서 옅은 배경색을 깔고 맨 위에 큰 검색창을 뒀어요. 전에는 검색하면 다른 페이지로 넘어가는 것 같았어요. 이제는 윗부분만 줄어들고, 검색창은 입력하던 자리에 그대로 있어요.',
   ],
