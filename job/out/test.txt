@@ -1,0 +1,29 @@
+PASS home: Host Grotesk for reading, Shantell Sans for the hand, both loaded  {"body":"\"Host Grotesk\", \"Host Stand-in Arial\", \"Host Stand-in Roboto\", \"Pretendard Variable\", Pretendard, \"Pretendard Stand-in\", \"Malgun Stand-in\", system-ui, sans-serif","h1":"600","pen":"\"Shantell Sans\", IMHyemin, system-ui, sans-serif","loaded":["Host Grotesk 400","Host Grotesk 600","Shantell Sans 400","Pretendard Variable 45 920","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Pretendard Stand-in 100 500"],"bg":"rgb(255, 255, 255)","ink":"rgb(17, 17, 17)"}
+PASS home: white paper, ink type  {"body":"\"Host Grotesk\", \"Host Stand-in Arial\", \"Host Stand-in Roboto\", \"Pretendard Variable\", Pretendard, \"Pretendard Stand-in\", \"Malgun Stand-in\", system-ui, sans-serif","h1":"600","pen":"\"Shantell Sans\", IMHyemin, system-ui, sans-serif","loaded":["Host Grotesk 400","Host Grotesk 600","Shantell Sans 400","Pretendard Variable 45 920","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Host Stand-in Arial 100 500","Pretendard Stand-in 100 500"],"bg":"rgb(255, 255, 255)","ink":"rgb(17, 17, 17)"}
+PASS fonts are served from the site (no Google Fonts requests)
+PASS /: nothing of the first design is loaded: no old styles, no hover-card data  css=159788
+PASS /work/sola/: nothing of the first design is loaded: no old styles, no hover-card data  css=159788
+PASS /work/baze/: nothing of the first design is loaded: no old styles, no hover-card data  css=159788
+PASS nav home→case
+PASS case: the nav marks Work
+PASS browser Back → home, content matches
+PASS browser Forward → case, content matches
+PASS case: the pieces about Baze are linked after the result, not under the bet
+PASS case → linked piece
+PASS the nav's Work goes to /work/, which lists the case study and every piece  http://localhost:4390/work/palette/ → http://localhost:4390/work/
+PASS home → piece → Back restores scroll  y0=1166 y1=1166
+PASS a #section link scrolls to its heading  top=72
+PASS no full reloads during all of the above  loads=0
+PASS paper /: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS paper /work/the-sheet/: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS paper /ko/about/: white with ink, browser bar white, no theme switch  {"t":"light","bg":"rgb(255, 255, 255)","bar":["#ffffff"],"moonBtn":false}
+PASS copy: label comes back after a double click  Copy link
+PASS hover .snav .langto: no card, nothing moves  {"card":false}
+PASS hover .snav .links a: no card, nothing moves  {"card":false}
+PASS hover .under-strip a.link: no card, nothing moves  {"card":false}
+PASS hover .site-foot .mail: no card, nothing moves  {"card":false}
+PASS mail 1440 /: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail /: when the browser won't copy, the address is selected instead, and it says that  {"was":"Copy","name":"Copy the email address","now":"Selected","said":"Email address selected, ready to copy","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"Copy","quiet":""}
+PASS mail 1440 /work/sola/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail 1440 /about/: Copy copies the address, says so, and nothing beside it moves  {"was":"Copy","name":"Copy the email address","now":"Copied","said":"Email address copied","moved":false,"grew":0,"tall":true,"picked":"","clip":"seanpark1107@gmail.com","back":"Copy","quiet":""}
+PASS mail /about/: when the browser won't copy, the address is selected instead, and it says that  {"was":"Copy","name":"Copy the email address","now":"Selected","said":"Email address selected, ready to copy","moved":false,"grew":0,"tall":true,"picked":"seanpark1107@gmail.com","clip":"-","back":"Copy","quiet":""}
