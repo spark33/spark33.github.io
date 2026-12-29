@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { B, ROOT, sleep, ok, mk, launch } from '../helpers.mjs';
-import { NOTED, WIDE, PHONE, pick } from '../../src/data/noted.ts';
-import { fileOf } from '../../src/lib/noted.ts';
+import { NOTED, WIDE, PHONE } from '../../src/data/noted.ts';
+import { fileOf, pick } from '../../src/lib/noted.ts';
 const PEN = JSON.parse(fs.readFileSync(ROOT + 'src/data/strip-pen.json', 'utf8'));
 
 // The home's strip: the pictures have no blue around them, the screens in them are the piece's own files with pen notes that cover nothing on them, one you click travels to its story, a mouse can drag the row, and nothing

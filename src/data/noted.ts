@@ -9,7 +9,7 @@ export type Box = [left: number, top: number, width: number, height: number];
 export type Point = [left: number, top: number];
 type Lang = 'en' | 'ko';
 type Say<T> = Record<Lang, T>;
-type Each<T> = T | Say<T>; // the same in both languages, or one for each: the Korean captures say things in other places
+export type Each<T> = T | Say<T>; // the same in both languages, or one for each: the Korean captures say things in other places
 /** file: what the piece shows, {en} where the English page has it translated. wide: the file's own width. at: where the part sits. from: the px of the file in its top left corner. scale: file px to one px of the picture. */
 export interface Screen { file: Each<string>; wide: number; at: Box; from: Point; scale: number }
 /** What the pen does, in the order it does it. The kit's marks (src/annotate): a ring by its outside edge (open: the kit's quicker one, not quite closed), a line from one point to another, or words. */
@@ -21,7 +21,6 @@ export interface Side { screen: Screen; pen: Step[]; by?: { at: Point; size: num
 /** from: the words of the piece that answer the notes. e2e looks for them there. */
 export interface Noted { from: Say<string[]>; alt: Say<string>; wide: Side; phone: Side; card?: Side }
 export const WIDE = [504, 315] as const, PHONE = [328, 205] as const, CARD = [1200, 374] as const; // CARD: the blue field of a share card, where the pen is white
-export const pick = <T>(v: Each<T>, lang: Lang): T => (v && typeof v === 'object' && 'en' in v ? v[lang] : v) as T;
 
 const JULY = '/writing/palette/studio-jul{en}.webp', BEFORE = '/writing/redesign-skill/calendar-before{en}.webp', LIKED = '/writing/data-model/liked-songs.webp';
 const SHEET = { en: '/writing/the-sheet/old-sheet-en.webp', ko: '/writing/the-sheet/old-sheet.jpg' };
@@ -39,7 +38,7 @@ export const NOTED: Record<string, Noted> = {
       { say: blue, at: [324, 114], size: 27, arrow: ['left', [280, 158]] }, { say: green, at: [311, 38], size: 22 }] },
     phone: { screen: { file: JULY, wide: 1333, at: [0, 8, 218, 197], from: [668, 78], scale: 3.05 }, pen: [ // both Chat buttons whole, with their rings
       { ring: [1189, 76, 142, 72] }, { ring: [680, 383, 262, 68] }, { ring: [1002, 385, 274, 64], open: true }, { line: [[1000, 247], [1350, 170]] },
-      { say: blue, at: [230, 88], size: 18.5, arrow: ['left', [204, 119]] }, { say: { en: ['cut the', 'green'], ko: ['초록은', '빼자'] }, at: [228, 26], size: 16.5 }] },
+      { say: blue, at: [230, 88], size: 18.5 }, { say: { en: ['cut the', 'green'], ko: ['초록은', '빼자'] }, at: [228, 26], size: 16.5 }] },
   },
   'the-sheet': {
     from: { en: ['tell from either one alone what had shipped'], ko: ['뭐가 나갔는지는 어느 한쪽만 봐서는 알 수 없었다'] },

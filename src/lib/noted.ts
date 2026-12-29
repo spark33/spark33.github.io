@@ -1,7 +1,8 @@
 // A picture from src/data/noted.ts as HTML: the cut of the screen, and the spots and words that src/annotate draws the pen on, in the pen's order.
 // scripts/og.mjs renders it. bare: the screen alone, which the pen in src/scripts/strip-play.ts starts from.
-import { pick, type Side } from '../data/noted';
+import type { Each, Side } from '../data/noted';
 type Lang = 'en' | 'ko';
+export const pick = <T>(v: Each<T>, lang: Lang): T => (v && typeof v === 'object' && 'en' in v ? v[lang] : v) as T;
 export const fileOf = (file: Side['screen']['file'], lang: Lang) => pick(file, lang).replace('{en}', lang === 'en' ? '-en' : '');
 const px = (n: number) => +n.toFixed(2) + 'px', box = (l: number, t: number, w: number, h: number) => `left:${px(l)};top:${px(t)};width:${px(w)};height:${px(h)}`;
 

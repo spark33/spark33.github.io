@@ -91,6 +91,8 @@ async function trace() {
   const { annotate } = await import('/__annotate/annotate'); document.documentElement.classList.add('still'); annotate(document);
   await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const n = (x) => Math.round(x * 10) / 10, field = document.querySelector('.field').getBoundingClientRect(), lines = []; let fits = true;
+  // only the points a curve needs to stay within .3px of where the pen went
+  const few = (q) => { const [a, b] = [q[0], q.at(-1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let far = 0, at = 0; q.forEach((p, i) => { const d = l ? Math.abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / l : Math.hypot(p[0] - a[0], p[1] - a[1]); if (d > far) [far, at] = [d, i]; }); return far > .3 && q.length > 2 ? [...few(q.slice(0, at + 1)), ...few(q.slice(at)).slice(1)] : [a, b]; };
   const inside = (l, t, r, b, by) => { if (l < field.left + by || t < field.top + by || r > field.right - by || b > field.bottom - by) fits = false; };
   for (const host of document.querySelectorAll('.noted [data-pen]')) {
    if (host.matches('.n')) for (const c of [...host.childNodes].filter((c) => c.nodeType === 3)) { const r = document.createRange(); r.selectNode(c); const b = r.getBoundingClientRect(), y = n(b.top + b.height / 2); inside(b.left, b.top, b.right, b.bottom, 3); lines.push({ d: `M${n(b.left - 3)} ${y}L${n(b.right + 3)} ${y}`, w: n(parseFloat(getComputedStyle(host).fontSize) * 1.16), long: Math.round(b.width) }); }
@@ -99,9 +101,9 @@ async function trace() {
     // a line is an outline: down one side and back up the other. Halfway between the two is where the pen went
     for (const [, run] of path.getAttribute('d').matchAll(/M([^MaZ]+L[^MaZ]+)Z/g)) {
       const o = run.split('L').map((q) => q.trim().split(' ').map(Number)), half = o.length / 2, mid = [...Array(half)].map((_, i) => [0, 1].map((k) => (o[i][k] + o[o.length - 1 - i][k]) / 2 + [left, top][k]));
-      const pts = mid.filter((q, i) => i % 4 === 0 || i === half - 1); let ms = 0; pts.forEach((q, i) => { if (i) ms += Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]); });
-      for (const [x, y] of pts) inside(x, y, x, y, 2);
-      lines.push({ d: 'M' + pts.map((q) => q.map(n).join(' ')).join('L'), w: 8, long: Math.round(ms) });
+      const pts = few(mid); let ms = 0; mid.forEach((q, i) => { if (i) ms += Math.hypot(q[0] - mid[i - 1][0], q[1] - mid[i - 1][1]); });
+      for (const [x, y] of mid) inside(x, y, x, y, 2);
+      lines.push({ d: 'M' + pts.map((q) => q.map(n).join(' ')).join('L'), w: 5, long: Math.round(ms) }); // the line is 3 at most; wider, and it uncovers what comes next to it
     }
    }
   }
@@ -130,7 +132,7 @@ for (const c of cards) {
     if (!p.fits) { bad++; console.error('the pen runs off the picture', c.out); }
   }
   fs.mkdirSync(path.dirname(path.join(root, c.out)), { recursive: true });
-  await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : c.strip ? { type: 'webp', quality: c.size ? 82 : 76 } : { type: 'jpeg', quality: 88 }) });
+  await page.screenshot({ path: path.join(root, c.out), ...(c.out.endsWith('.png') ? { type: 'png' } : c.strip ? { type: 'webp', quality: 76 } : { type: 'jpeg', quality: 88 }) });
   console.log(c.out, fit.s, c.title);
 }
 await browser.close();
