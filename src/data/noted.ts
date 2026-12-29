@@ -38,7 +38,7 @@ export const NOTED: Record<string, Noted> = {
       { say: blue, at: [324, 114], size: 27, arrow: ['left', [280, 158]] }, { say: green, at: [311, 38], size: 22 }] },
     phone: { screen: { file: JULY, wide: 1333, at: [0, 8, 218, 197], from: [668, 78], scale: 3.05 }, pen: [ // both Chat buttons whole, with their rings
       { ring: [1189, 76, 142, 72] }, { ring: [680, 383, 262, 68] }, { ring: [1002, 385, 274, 64], open: true }, { line: [[1000, 247], [1350, 170]] },
-      { say: blue, at: [230, 88], size: 18.5 }, { say: { en: ['cut the', 'green'], ko: ['초록은', '빼자'] }, at: [228, 26], size: 16.5 }] },
+      { say: blue, at: [226, 88], size: 17.5 }, { say: { en: ['cut the', 'green'], ko: ['초록은', '빼자'] }, at: [226, 26], size: 16.5 }] },
   },
   'the-sheet': {
     from: { en: ['tell from either one alone what had shipped'], ko: ['뭐가 나갔는지는 어느 한쪽만 봐서는 알 수 없었다'] },
@@ -46,7 +46,7 @@ export const NOTED: Record<string, Noted> = {
     wide: { screen: { file: SHEET, wide: 1310, at: [156, 0, 348, 315], from: [515, 0], scale: 1.25 }, pen: [
       { ring: [519, 133, 192, 65] }, { say: shipped, at: [14, 40], size: 24, arrow: ['bottom', [156, 136]] }, { say: this2, at: [346, 177], size: 22, arrow: ['left', [302, 190]] }] },
     phone: { screen: { file: SHEET, wide: 1310, at: [108, 0, 220, 205], from: [515, 0], scale: 1.72 }, pen: [
-      { ring: [519, 132, 192, 67] }, { say: shipped, at: [8, 20], size: 18, arrow: ['bottom', [109, 97]] }, { say: this2, at: [247, 128], size: 16.5, arrow: ['left', [212, 137]] }] },
+      { ring: [519, 132, 192, 67] }, { say: shipped, at: [8, 20], size: 18, arrow: ['bottom', [109, 97]] }, { say: this2, at: [243, 128], size: 16, arrow: ['left', [212, 137]] }] },
   },
   'redesign-skill': {
     from: { en: ['a title, a month picker and a legend above the first day'], ko: ['첫 날짜가 나오기 전에 제목과 월 선택, 범례가 있었다'] },

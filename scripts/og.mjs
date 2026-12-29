@@ -95,7 +95,7 @@ async function trace() {
   const few = (q) => { const [a, b] = [q[0], q.at(-1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let far = 0, at = 0; q.forEach((p, i) => { const d = l ? Math.abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / l : Math.hypot(p[0] - a[0], p[1] - a[1]); if (d > far) [far, at] = [d, i]; }); return far > .3 && q.length > 2 ? [...few(q.slice(0, at + 1)), ...few(q.slice(at)).slice(1)] : [a, b]; };
   const inside = (l, t, r, b, by) => { if (l < field.left + by || t < field.top + by || r > field.right - by || b > field.bottom - by) fits = false; };
   for (const host of document.querySelectorAll('.noted [data-pen]')) {
-   if (host.matches('.n')) for (const c of [...host.childNodes].filter((c) => c.nodeType === 3)) { const r = document.createRange(); r.selectNode(c); const b = r.getBoundingClientRect(), y = n(b.top + b.height / 2); inside(b.left, b.top, b.right, b.bottom, 3); lines.push({ d: `M${n(b.left - 3)} ${y}L${n(b.right + 3)} ${y}`, w: n(parseFloat(getComputedStyle(host).fontSize) * 1.16), long: Math.round(b.width) }); }
+   if (host.matches('.n')) for (const c of [...host.childNodes].filter((c) => c.nodeType === 3)) { const r = document.createRange(); r.selectNode(c); const b = r.getBoundingClientRect(), y = n(b.top + b.height / 2); inside(b.left, b.top, b.right, b.bottom, 6); lines.push({ d: `M${n(b.left - 3)} ${y}L${n(b.right + 3)} ${y}`, w: n(parseFloat(getComputedStyle(host).fontSize) * 1.16), long: Math.round(b.width) }); }
    for (const path of host.querySelectorAll('svg.pen path')) {
     const { left, top } = path.ownerSVGElement.getBoundingClientRect();
     // a line is an outline: down one side and back up the other. Halfway between the two is where the pen went
