@@ -82,7 +82,7 @@ export const UI = {
       strip: 'Five pieces', readAll: 'Read the full piece', readMins: (m: number) => `${m} min`,
       // About's hello (Sean with Informe, 2026-12-28). {ball}, {pad} and {piece} are drawings (src/lib/drawings.ts); {song} is the link
       hello: 'I’m Sean.', helloText: [
-        'I lead product and frontend for Baze in Seoul. I’m good at drawing connections between unrelated things. You’ll probably recognize a few in my designs: a store like Netflix, a studio like a GitHub profile, navigation like Vercel’s.',
+        'I lead product and frontend for Baze. I’m good at drawing connections between unrelated things. You’ll probably recognize a few in my designs: a store like Netflix, a studio like a GitHub profile, navigation like Vercel’s.',
         'I’m a [Chelsea fan {ball},] a [casual gamer {pad}] and a big fan of brainteaser [puzzles {piece}.]',
         'I’m also a big music fan. I released one song, {song}, when I lived in New York, and I’ve written a few more that I haven’t recorded.',
       ],
@@ -145,7 +145,7 @@ export const UI = {
       engineering: '엔지니어링', readCase: 'BAZE 케이스 스터디 읽기', allWork: '작업 전체 보기',
       strip: '글 다섯 편', readAll: '글 읽기', readMins: (m: number) => `${m}분`,
       hello: '박상현이에요.', helloText: [
-        '서울에서 BAZE의 프로덕트와 프론트엔드를 이끌고 있어요. 상관없어 보이는 것들을 잇는 걸 잘해요. 제가 디자인한 화면에서도 몇 개는 알아보실 거예요. 스토어는 넷플릭스, 스튜디오는 GitHub 프로필, 내비게이션은 Vercel을 닮았어요.',
+        'BAZE의 프로덕트와 프론트엔드를 이끌고 있어요. 상관없어 보이는 것들을 잇는 걸 잘해요. 제가 디자인한 화면에서도 몇 개는 알아보실 거예요. 스토어는 넷플릭스, 스튜디오는 GitHub 프로필, 내비게이션은 Vercel을 닮았어요.',
         '축구는 첼시를 [응원하고 {ball},] 게임은 가볍게 [즐겨요 {pad}.] 머리 쓰는 퍼즐도 아주 [좋아해요 {piece}.]',
         '음악도 정말 좋아해요. 뉴욕에 살 때 {song}이라는 노래를 한 곡 냈고, 써 놓고 아직 녹음하지 않은 곡도 몇\u00a0개 있어요.',
       ],
