@@ -38,7 +38,7 @@ const stories = await Promise.all(Object.keys(PICK).map((id) => posts.find((p) =
 <Base lang={lang} page="home" type="profile" title={v.homeTitle} description={v.homeDesc} jsonLd={homeLd(posts, lang)}>
   <style is:inline set:html={hand} />
   <section class="wrap grid page-head" aria-labelledby="claim">
-    <h1 class="t-display" id="claim">{v.claim}</h1>
+    <h1 class="t-title hello" id="claim">{v.claim.split(/(?<=\.) /).map((s, i) => <>{i > 0 && ' '}<span>{s}</span></>)}</h1>
     <div class="lead t-h2-plain"><p>{v.lead}</p></div>
   </section>
 

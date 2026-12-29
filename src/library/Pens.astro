@@ -19,7 +19,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const mark = (text: string, ...marks: [string, string, string?][]) => marks.reduce((s, [words, id, more = '']) => s.replace(words, (all) => (pen(id) ? `<span data-pen="${pen(id)}"${more}>${all}</span>` : all)), text);
 const hello = lang === 'en'
   ? [mark(v.claim, ['Baze', 'circle-1'], ['product and frontend', 'underline-1', ' data-delay="700"']), mark(v.lead, ['one account', 'underline-3'])]
-  : [mark(v.claim, ['프로덕트와 프론트엔드', 'underline-1'], ['베이즈', 'circle-2']), mark(v.lead, ['계정 하나로', 'underline-3'])];
+  : [mark(v.claim, ['프로덕트와 프론트엔드', 'underline-1'], ['BAZE', 'circle-2']), mark(v.lead, ['계정 하나로', 'underline-3'])];
 // a section of the Jira piece
 const essay = list.find((p) => /\/the-sheet\/$/.test(p.path))?.root.querySelector('.prose'), sheet = essay?.querySelector('img[src*="old-sheet"]');
 const words = (has: string) => essay?.querySelectorAll('p').find((p) => p.innerHTML.includes(has))?.innerHTML;
@@ -41,7 +41,7 @@ const OLD: Record<string, string> = { Strike: '[data-mark=strike]', 'Arrow and n
   <section class="lib-part" id="pen-together" data-part aria-labelledby="h-pen-together">
     <div class="wrap grid lib-cap"><h3 class="col-head t-h2" id="h-pen-together">Together</h3><div class="col-body lib-say"><p class="measure">Parts of the site, marked up. The words are the site’s own.</p><button type="button" class="link" data-replay aria-label="Replay the examples">Replay</button></div></div>
     <div class="lib-example wrap grid page-head" lang={lang} data-example>
-      <p class="t-display col-all" set:html={hello[0]} />
+      <p class="t-title col-all" set:html={hello[0]} />
       <div class="lead"><p set:html={hello[1]} /></div>
       <figure class="fig expand lib-noted">
         <p class="lib-over"><span data-pen={pen('note-1', 'arrow-2')} data-to="#pen-pick" data-from="left" data-at="top" class="lib-desk">{v.picker.try}</span><span data-pen={pen('note-1', 'arrow-5')} data-to="#pen-pick-phone" data-from="left" data-at="top" class="lib-hand">{v.picker.try}</span></p>

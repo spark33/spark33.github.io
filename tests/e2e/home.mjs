@@ -9,14 +9,14 @@ export default async () => {
     await p.goto(B + L + '/?still=1', { waitUntil: 'networkidle0' }); await p.evaluate(() => document.fonts.ready); await sleep(500);
     const r = await p.evaluate((colLeft) => { const cl = eval(colLeft); const q = (s) => document.querySelector(s), R = (s) => q(s).getBoundingClientRect(); const h1 = q('#claim'), lh = parseFloat(getComputedStyle(h1).lineHeight);
       const marks = [...document.querySelectorAll('.mk[data-mark], [data-arrow-to], [data-pen]')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0; }).length;
-      return { text: h1.textContent, lines: Math.round(R('#claim').height / lh), fs: parseFloat(getComputedStyle(h1).fontSize), leadFs: parseFloat(getComputedStyle(q('.page-head .lead p')).fontSize), marks,
+      return { text: h1.textContent, lines: [...h1.children].map((s) => Math.round(s.getBoundingClientRect().height / lh)), fs: parseFloat(getComputedStyle(h1).fontSize), leadFs: parseFloat(getComputedStyle(q('.page-head .lead p')).fontSize), marks,
         title: document.title, desc: q('meta[name=description]').content, og: q('meta[property="og:title"]').content, ogd: q('meta[property="og:description"]').content,
         leadL: Math.round(R('.page-head .lead').left - (innerWidth < 768 ? cl(1) : cl(innerWidth < 1200 ? 4 : 3))), places: document.querySelectorAll('#about .cv > li').length, over: document.documentElement.scrollWidth - innerWidth,
         nav: R('.snav .langto').bottom < innerHeight }; }, colLeft.toString());
-    const tag = `${w} ${L || 'en'}`, fs = { 1440: 63.94, 820: 42, 390: 33.93 }[w];
-    ok(`home ${tag}: Sean's hello is the h1, in the first person, at display size (${fs}), ${mobile ? '≤ 5' : '≤ 3'} lines`, (L ? /^안녕하세요, 박상현이에요\./ : /^Hi, I’m Sean\./).test(r.text) && r.lines <= (mobile ? 5 : 3) && Math.abs(r.fs - fs) < .2, JSON.stringify(r));
+    const tag = `${w} ${L || 'en'}`, fs = { 1440: 47.95, 820: 36, 390: 31.98 }[w];
+    ok(`home ${tag}: Sean's hello is the h1, in the first person, at title size (${fs}): hi on a line of its own, what he does on ${mobile ? 'two' : 'one'} more`, (L ? /^안녕하세요, 박상현이에요\. BAZE의 / : /^Hi, I’m Sean\. I lead /).test(r.text) && r.lines.join() === (mobile ? '1,2' : '1,1') && Math.abs(r.fs - fs) < .2, JSON.stringify(r));
     ok(`home ${tag}: no hand marks in the first screen; the lead on its edge at ${mobile ? 17 : 24}`, r.marks === 0 && Math.abs(r.leadL) <= 1 && r.leadFs === (mobile ? 17 : 24), JSON.stringify(r));
-    ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /베이즈 프로덕트·프론트엔드 리드/.test(r.title) && /베이즈/.test(r.desc) && /박상현/.test(r.desc) : /^Sean Park · /.test(r.title) && /I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));
+    ok(`home ${tag}: title, description and share text say who and what`, r.title === r.og && r.desc === r.ogd && (L ? /BAZE 프로덕트·프론트엔드 리드/.test(r.title) && /BAZE/.test(r.desc) && /박상현/.test(r.desc) : /^Sean Park · /.test(r.title) && /I lead product and frontend for Baze/.test(r.desc)), JSON.stringify([r.title, r.desc]));
     ok(`home ${tag}: three places, the menu in the first screen, nothing wider than the page`, r.places === 3 && r.nav && r.over <= 0, JSON.stringify(r));
     // the strip: five loaded pictures in the page's language, in the first screen, from the page's edge, one of them cut by the right edge
     const st = await p.evaluate(async (colLeft) => { const cl = eval(colLeft), u = document.querySelector('.strip ul'), im = [...u.querySelectorAll('.strip-pic picture img')]; await Promise.all(im.map((i) => { i.loading = 'eager'; return i.decode().catch(() => 0); })); const b = im.map((i) => i.getBoundingClientRect());
@@ -45,9 +45,9 @@ export default async () => {
     ok(`home ${tag}: by keyboard, a picture slides into view, Enter goes to its story, and Tab goes on in that story`, seen && top >= 0 && top < 160 && await p.evaluate(() => !!document.activeElement.closest('#story-data-model')), `seen ${seen} top ${top}`);
     await p.close();
   }
-  // h1 sizes: display (64) is the home's; every other page's h1 is title size (48), and so is the footer's email
+  // h1 sizes: every page's h1 is title size (48), and so is the footer's email
   { const p = await mk();
-    for (const L of ['', '/ko']) for (const path of ['/work/', '/about/', '/work/baze/', '/work/the-sheet/', '/work/attention/']) {
+    for (const L of ['', '/ko']) for (const path of ['/', '/work/', '/about/', '/work/baze/', '/work/the-sheet/', '/work/attention/']) {
       await p.goto(B + L + path, { waitUntil: 'networkidle0' });
       const z = await p.evaluate(() => ['h1', '.site-foot .mail'].map((s) => Math.round(parseFloat(getComputedStyle(document.querySelector(s)).fontSize) * 10) / 10));
       ok(`sizes ${L}${path}: the h1 and the footer's email are 48 at 1440`, z.every((x) => Math.abs(x - 48) < .1), z.join('/'));

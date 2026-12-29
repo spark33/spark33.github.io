@@ -10,8 +10,8 @@ import PEN from '../data/strip-pen.json';
 
 const GAP = 2400, REST = 7000, FADE = 300, DRAWN = 3300; // DRAWN: the longest the pen is at it. The picture is over in under two GAPs, so no three move at once
 const DRAW = 'cubic-bezier(.45,0,.2,1)'; // --ease-draw
-const still = () => RM() || document.documentElement.classList.contains('still');
-const saver = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+export const still = () => RM() || document.documentElement.classList.contains('still');
+export const saver = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 const pc = (n: number) => +(n * 100).toFixed(3) + '%';
 
 type Step = [el: Element, frames: PropertyIndexedKeyframes, at: number, ms: number, easing: string];
@@ -55,8 +55,9 @@ const SCENES: Record<string, Scene> = {
 const ICON = { play: 'M5 3v14l12-7z', pause: 'M4 3h4v14H4zM12 3h4v14h-4z' };
 let stopped = false; // by you: it stays stopped for the rest of the visit
 
-type Card = { pic: HTMLElement; id: string; lay: HTMLElement; src: string; steps?: Step[]; ms: number; state: 'no' | 'loading' | 'ready' | 'failed'; seen: boolean; due: number; on: Animation[] };
-export interface Player { hold(why: string, on: boolean): void; copy(pic: HTMLElement): HTMLElement }
+type Card = { pic: HTMLElement; id: string; lay: HTMLElement; src: string; steps?: Step[]; ms: number; state: 'no' | 'loading' | 'ready' | 'failed'; seen: boolean; near: boolean; due: number; on: Animation[] };
+/** stopped: by the button. busy: a picture on screen is in the middle of its motion. */
+export interface Player { hold(why: string, on: boolean): void; copy(pic: HTMLElement): HTMLElement; stopped(): boolean; busy(): boolean }
 
 /** A copy of a picture as it is right now, in the middle of its motion too. What moves on it fades, so it arrives as the still picture. */
 function copy(pic: HTMLElement): HTMLElement {
@@ -71,12 +72,12 @@ function copy(pic: HTMLElement): HTMLElement {
 }
 
 export function player(ul: HTMLElement, button: HTMLButtonElement): Player {
-  const none = { hold() {}, copy };
+  const none = { hold() {}, copy, stopped: () => stopped, busy: () => false };
   if (still() || saver()) return none;
   const held = new Set<string>(['load']), end = new AbortController(), how = { signal: end.signal };
   const cards: Card[] = [...ul.querySelectorAll<HTMLElement>('.strip-pic')].map((pic) => {
     const lay = part('strip-lay'); lay.setAttribute('aria-hidden', 'true');
-    return { pic, lay, id: pic.closest('a')!.hash.replace('#story-', ''), src: '', ms: 0, state: 'no' as const, seen: false, due: 0, on: [] };
+    return { pic, lay, id: pic.closest('a')!.hash.replace('#story-', ''), src: '', ms: 0, state: 'no' as const, seen: false, near: false, due: 0, on: [] };
   }).filter((c) => SCENES[c.id]);
   let last = -GAP, timer = 0;
   const moving = () => !stopped && !held.size && !document.hidden && !still();
@@ -111,14 +112,14 @@ export function player(ul: HTMLElement, button: HTMLButtonElement): Player {
   }
   function update() {
     if (still()) { cards.forEach((c) => c.on.length && rest(c)); label(); return; }
-    for (const c of cards) { if (c.seen && !held.has('load') && !stopped) void load(c); for (const a of c.on) if (moving() && c.seen) a.play(); else a.pause(); }
+    for (const c of cards) { if (c.seen && !held.has('load') && !stopped) void load(c); for (const a of c.on) if (moving() && c.near) a.play(); else a.pause(); }
     tick();
   }
 
-  const io = new IntersectionObserver((es) => { for (const e of es) cards.find((c) => c.pic === e.target)!.seen = e.intersectionRatio >= .5; update(); }, { threshold: .5 });
+  const io = new IntersectionObserver((es) => { for (const e of es) { const c = cards.find((c) => c.pic === e.target)!; c.seen = e.intersectionRatio >= .5; c.near = e.isIntersecting; } update(); }, { threshold: [0, .5] }); // it starts when half of it is there, and may finish on its way out
   cards.forEach((c) => io.observe(c.pic));
   const hold = (why: string, on: boolean) => { if (on === held.has(why)) return; if (on) held.add(why); else held.delete(why); update(); };
-  let slide = 0; ul.addEventListener('scroll', () => { hold('slide', true); clearTimeout(slide); slide = window.setTimeout(() => hold('slide', false), 160); }, { passive: true, ...how });
+  let slide = 0; ul.addEventListener('scroll', () => { if (ul.hasAttribute('data-drift')) return; hold('slide', true); clearTimeout(slide); slide = window.setTimeout(() => hold('slide', false), 160); }, { passive: true, ...how });
   document.addEventListener('visibilitychange', update, how);
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { label(); update(); }, how);
   button.addEventListener('click', () => {
@@ -128,5 +129,5 @@ export function player(ul: HTMLElement, button: HTMLButtonElement): Player {
   label();
   const first = window.setTimeout(() => hold('load', false), 900); // after the row has closed up
   onLeave(() => { end.abort(); io.disconnect(); clearTimeout(timer); clearTimeout(slide); clearTimeout(first); cards.forEach((c) => c.on.forEach((a) => a.cancel())); });
-  return { hold, copy };
+  return { hold, copy, stopped: () => stopped, busy: () => cards.some((c) => c.on.length > 0 && c.near) };
 }

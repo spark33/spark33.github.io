@@ -111,7 +111,7 @@ npx skills add spark33/spark33.github.io --skill ui-redesign-variants
 
 ## 없앤 페이지 하나에 레이아웃 열여덟 개
 
-베이즈에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억하는 것과 AI가 쓸 수 있는 데이터를 관리하는 곳이다. 이 페이지 레이아웃을 세 번에 걸쳐 열여덟 개 봤다. 처음 여섯 개는 데이터는 잘 보여 줬지만 밋밋했다. 그래서 이렇게 말했다.
+BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억하는 것과 AI가 쓸 수 있는 데이터를 관리하는 곳이다. 이 페이지 레이아웃을 세 번에 걸쳐 열여덟 개 봤다. 처음 여섯 개는 데이터는 잘 보여 줬지만 밋밋했다. 그래서 이렇게 말했다.
 
 > Great for displaying data, but doesn't really represent the personality behind each data type, and doesn't quite feel like a "Personalize" page.
 >

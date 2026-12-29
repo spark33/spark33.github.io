@@ -1,6 +1,6 @@
 {
  "/og.png": {
-  "title": "Hi, I’m Sean. I lead product and frontend for Baze in Seoul."
+  "title": "Hi, I’m Sean. I lead product and frontend for Baze."
  },
  "/og/baze.jpg": {
   "title": "Baze",
@@ -106,10 +106,10 @@
   "dek": "How this site was made, and why it looks like 한지."
  },
  "/og-ko.png": {
-  "title": "안녕하세요, 박상현이에요. 서울에서 베이즈의 프로덕트와 프론트엔드를 이끌고 있어요."
+  "title": "안녕하세요, 박상현이에요. BAZE의 프로덕트와 프론트엔드를 이끌고 있어요."
  },
  "/og/ko/baze.jpg": {
-  "title": "베이즈",
+  "title": "BAZE",
   "dek": "계정 하나로 AI 모델 80여 개를 골라 쓰는 서비스예요."
  },
  "/og/ko/attention.jpg": {
@@ -133,7 +133,7 @@
   ]
  },
  "/og/ko/palette.jpg": {
-  "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다",
+  "title": "팩트챗이 BAZE가 되기까지: 색은 한곳에서, 위계는 화면마다",
   "shows": [
    "#45EC88",
    "#343543",
@@ -147,7 +147,7 @@
   ]
  },
  "/strip/palette-ko.webp": {
-  "title": "팩트챗이 베이즈가 되기까지: 색은 한곳에서, 위계는 화면마다",
+  "title": "팩트챗이 BAZE가 되기까지: 색은 한곳에서, 위계는 화면마다",
   "shows": [
    "어디부터 봐야 하는지를 파란색으로 보여 주고 있었는데",
    "초록 그라데이션과 파란 버튼을 없앴고"
