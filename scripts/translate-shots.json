@@ -177,7 +177,7 @@
     [826,448,210,18,"Cost accounting drills",{"s":14.5,"b":700}], [847,474,46,16,"Private",{"s":12,"b":600}], [775,504,335,18,"Sets practice problems and grades your answers.",{"s":14}], [775,562,170,17,"12 chats · edited Sep 22",{"s":12}],
     [1100,560,46,18,"Chat",{"s":13.5,"b":600}]
   ] },
-  "case-store-before": { "file": "work/baze/store-before.webp", "phone": [580, 0, 620, 400], "font": "Pretendard", "size": 14, "boxes": [
+  "case-store-before": { "file": "work/baze/store-before.webp", "font": "Pretendard", "size": 14, "boxes": [
     [29,33,28,17,"Home",{"s":9.2,"b":700,"a":"center"}], [66,31,222,22,"Chatbots      Skills      Connections",{"s":13.5,"b":600}], [946,33,220,18,"Search chatbots, skills, connections",{"s":12.5}], [27,91,200,24,"Picked for you",{"s":18,"b":700}],
     [63,137,89,17,"Deep research",{"s":12,"b":600}], [393,137,137,17,"Project tracking",{"s":12,"b":600}], [722,137,76,17,"Popular here",{"s":12,"b":600}], [1051,137,89,17,"Deep research",{"s":12,"b":600}],
     [87,169,215,18,"Fact-check a claim",{"s":14,"b":700}], [87,190,215,19,"/fact-check · Mindlogic",{"s":13.5}], [415,191,100,17,"Official",{"s":13.5}], [744,169,200,18,"Make story audiobooks",{"s":14,"b":700}],
@@ -189,7 +189,7 @@
     [686,494,120,16,"Finance",{"s":12.5}], [686,534,260,18,"Graduation checklist",{"s":14,"b":700}], [686,555,120,16,"Campus life",{"s":12.5}], [686,596,260,18,"Campus scholarships",{"s":14,"b":700}],
     [686,617,120,16,"Campus life",{"s":12.5}], [686,657,260,18,"Student discounts",{"s":14,"b":700}], [686,678,120,16,"Campus life",{"s":12.5}]
   ] },
-  "case-store-after": { "file": "work/baze/store-after.webp", "phone": [0, 0, 620, 400], "font": "Pretendard", "size": 14, "boxes": [
+  "case-store-after": { "file": "work/baze/store-after.webp", "font": "Pretendard", "size": 14, "boxes": [
     [29,33,28,17,"Home",{"s":9.2,"b":700,"a":"center"}], [66,31,222,22,"Chatbots      Skills      Connections",{"s":13.5,"b":600,"v":1}], [26,109,580,38,"Find chatbots, skills and connections for your chats",{"s":23,"b":700,"v":1}], [70,188,320,19,"Search chatbots, skills, connections",{"s":14}],
     [26,250,54,17,"Skills for",{"s":11.5,"v":1}], [116,249,54,18,"Writing",{"s":13.5,"b":600}], [221,249,49,18,"Research",{"s":10.4,"b":600}], [312,249,66,18,"Data",{"s":13.5,"b":600}],
     [431,249,78,18,"Design, images",{"s":10.7,"b":600}], [560,249,30,18,"Code",{"s":11.5,"b":600}], [27,434,200,24,"Picked for you",{"s":18,"b":700}], [63,480,89,17,"Deep research",{"s":12,"b":600}],
@@ -198,7 +198,7 @@
     [1074,512,100,18,"Competitors",{"s":14,"b":700}], [42,564,285,41,"Checks each claim against two or more\nprimary sources, step by step.",{"s":14}], [370,564,290,41,"Searches the pages, databases and\nblocks in your Notion workspace.",{"s":14}], [1028,564,146,41,"Compares rivals’\nproducts, prices",{"s":14}],
     [288,623,34,18,"Add",{"s":14,"b":600}]
   ] },
-  "case-search-before": { "file": "work/baze/search-before.webp", "phone": [580, 0, 620, 394], "font": "Pretendard", "size": 14, "boxes": [
+  "case-search-before": { "file": "work/baze/search-before.webp", "font": "Pretendard", "size": 14, "boxes": [
     [29,33,28,17,"Home",{"s":9.2,"b":700,"a":"center"}], [66,31,222,22,"Chatbots      Skills      Connections",{"s":13.5,"b":600}], [946,33,80,18,"analysis",{"s":14}], [26,87,220,18,"25 results for “analysis”",{"s":13,"b":700}],
     [27,139,140,25,"Chatbots 8",{"s":18,"b":700}], [1098,143,40,18,"More",{"s":14,"b":600}], [27,338,140,25,"Skills 16",{"s":18,"b":700}], [1098,341,40,18,"More",{"s":14,"b":600}],
     [87,198,175,18,"Portfolio analysis",{"s":14,"b":700}], [87,220,110,18,"Finance",{"s":13.5}], [42,251,250,18,"Analyzes and tunes your portfolio.",{"s":14}], [376,198,175,18,"Graduation checklist",{"s":14,"b":700}],
@@ -210,7 +210,7 @@
     [376,418,140,17,"/brief · Mindlogic",{"s":13.5}], [27,576,170,25,"Connections 1",{"s":18,"b":700}], [87,633,175,18,"Shop districts",{"s":14,"b":700}], [87,655,100,17,"Official",{"s":13.5}],
     [41,687,250,37,"Looks up shops and trade areas\nby region and radius.",{"s":14}]
   ] },
-  "case-search-after": { "file": "work/baze/search-after.webp", "phone": [0, 0, 620, 394], "font": "Pretendard", "size": 14, "boxes": [
+  "case-search-after": { "file": "work/baze/search-after.webp", "font": "Pretendard", "size": 14, "boxes": [
     [29,33,28,17,"Home",{"s":9.2,"b":700,"a":"center"}], [66,31,222,22,"Chatbots      Skills      Connections",{"s":13.5,"b":600,"v":1}], [27,95,330,31,"25 results for “analysis”",{"s":23,"b":700,"v":1}], [70,167,80,18,"analysis",{"s":14}],
     [27,224,140,25,"Chatbots 8",{"s":18,"b":700}], [1098,228,40,18,"More",{"s":14,"b":600}], [27,423,140,25,"Skills 16",{"s":18,"b":700}], [1098,426,40,18,"More",{"s":14,"b":600}],
     [87,283,175,18,"Portfolio analysis",{"s":14,"b":700}], [87,305,110,18,"Finance",{"s":13.5}], [42,336,250,18,"Analyzes and tunes your portfolio.",{"s":14}], [376,283,175,18,"Graduation checklist",{"s":14,"b":700}],

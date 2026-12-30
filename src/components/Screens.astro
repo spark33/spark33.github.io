@@ -3,14 +3,14 @@
 // studio: the two layouts I passed on, side by side, and the one I chose under them, as wide as both.
 // store: its front page before and after, and under it a search before and after.
 // The markup goes through the same steps as a piece's figures (src/lib/essay.ts), so a click opens a screen, an English page shows the words
-// translated with one switch under the figure, and a phone gets a part it can read. The files are in public/work/baze/. Styles: site.css, .screens.
+// translated with one switch under the figure, and a phone gets a part of Studio it can read. The files are in public/work/baze/. Styles: site.css, .screens.
 import type { Lang } from '../i18n';
 import { drawn } from '../lib/essay';
 interface Props { lang: Lang; of: 'studio' | 'store' }
 const { lang, of } = Astro.props;
 type Shot = [file: string, name: string, note: string, alt: string];
 const H: Record<string, number> = { studio: 664, store: 708, search: 762 };
-const PHONE: Record<string, string> = { studio: '0 0 600 482', 'store-before': '580 0 620 400', 'store-after': '0 0 620 400', 'search-before': '580 0 620 394', 'search-after': '0 0 620 394' }; // the Store's cut follows its search box
+const PHONE: Record<string, string | undefined> = { studio: '0 0 600 482' }; // the Store has no cut: its pictures are about where the search box sits on the page, and only the whole page shows that
 const W: Record<Lang, Record<Props['of'], { cap: string; shots: Shot[] }>> = {
   en: {
     studio: { cap: 'Three layouts for Studio, as prototypes. The school, the student and the chatbots are made up.', shots: [
@@ -41,7 +41,7 @@ const W: Record<Lang, Record<Props['of'], { cap: string; shots: Shot[] }>> = {
 };
 const { cap, shots } = W[lang][of];
 const en = lang === 'en' ? ' data-en' : ''; // only the English page has a translation to show
-const html = '<figure class="ba wide screens">' + shots.map(([f, name, note, alt]) => { const page = f.split('-')[0];
-  return `<div><p class="ba-l">${name}<span>${note}</span></p><img src="/work/baze/${f}.webp"${en} alt="${alt}" loading="lazy" width="1200" height="${H[page]}" data-phone="${PHONE[f] ?? PHONE.studio}"></div>`; }).join('') + `<figcaption>${cap}</figcaption></figure>`;
+const html = '<figure class="ba wide screens">' + shots.map(([f, name, note, alt]) => { const page = f.split('-')[0], cut = PHONE[page];
+  return `<div><p class="ba-l">${name}<span>${note}</span></p><img src="/work/baze/${f}.webp"${en} alt="${alt}" loading="lazy" width="1200" height="${H[page]}"${cut ? ` data-phone="${cut}"` : ''}></div>`; }).join('') + `<figcaption>${cap}</figcaption></figure>`;
 ---
 <div class="prose" set:html={drawn(html, lang, lang)} />
