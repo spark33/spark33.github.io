@@ -41,15 +41,15 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       ] },
       { id: 'story', name: 'Story', use: 'The home page: a piece told in place, in its own words, with one of its figures.', src: ['Story'], samples: [{ sel: '.story', from: '/' }], phone: 900 },
       { id: 'notes', name: 'Margin note', use: 'Sources, credits and asides. Beside the line on a wide screen; under 1200px the number opens it.', samples: [{ sel: '.prose > p:has(.sn)' }], phone: 520, phoneState: { name: 'Open', on: '.sntoggle', attr: { checked: '' } } },
-      { id: 'gray', name: 'Gray line', use: 'Under the words it belongs to: sources, more to read, where I tried it.', samples: [{ sel: '.case .src' }, { sel: '.case .argued' }, { sel: '.post .tried' }], phone: 240 },
+      { id: 'gray', name: 'Gray line', use: 'Under the words it belongs to: sources, where I tried it.', samples: [{ sel: '.case .src' }, { sel: '.post .tried' }], phone: 240 },
       { id: 'list', name: 'List', use: 'Steps or parallel things. Numbers only when the order matters.', samples: [{ sel: '.prose > ol' }, { sel: '.prose > ul' }], phone: 420 },
       { id: 'quote', name: 'Typed message', use: 'Something I typed, word for word.', samples: [{ sel: '.prose > blockquote' }], phone: 160 },
       { id: 'code', name: 'Command', use: 'Something to run. Copy sits beside it.', samples: [{ sel: '.prose > pre' }], phone: 160 },
-      { id: 'rows', name: 'Rows', use: 'Any list of pieces; on Work the case study comes first. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
+      { id: 'rows', name: 'Rows', use: 'Any list of pieces; the case study comes first. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
         { sel: '.rows > li', from: '/work/', take: 2 }, { sel: '.keep .rows > li', wide: true, states: press('.row') },
       ] },
       { id: 'places', name: 'Places', use: 'Where I’ve worked, the same on the home page and on About, and what I measured on the case study.', samples: [{ sel: '.cv', from: '/' }], phone: 520 },
-      { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then the other pieces.', samples: [{ sel: '.prose > p:last-child', from: '/work/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
+      { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then what to read next. The case study ends on three rows too.', src: ['KeepReading'], samples: [{ sel: '.prose > p:last-child', from: '/work/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
     ]],
     ['Pictures', [
       { id: 'picture', name: 'Picture', use: 'A real screen, big. A click opens it at full size; a phone gets a cut it can read.', src: ['Zoom'], samples: [{ sel: '.fig.expand', from: '/work/baze/' }], phone: 700 },

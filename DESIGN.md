@@ -95,7 +95,7 @@ assembled from those two files; never edit a token there by hand, change the des
    Only times the piece or its source gives; across from a 680px figure up, down below it.
 17. **On paper a page is a document** (`src/styles/print.css`, 2026-12-26). Printed or saved as a PDF, a piece keeps its two edges (headings on column 1,
    text on column 4), its type in pt, as plain blocks, because a grid breaks across pages badly. The head keeps the name and the address, the foot the email. The menu,
-   buttons, play buttons, Keep reading and the case study's closing links stay on the screen, and so do the hand's arrows, which are drawn for the window. A margin note sits under its
+   buttons, play buttons and Keep reading stay on the screen, and so do the hand's arrows, which are drawn for the window. A margin note sits under its
    paragraph and on the same page, a figure never splits from its caption, demos show their finished state. `tests/e2e/print.mjs` reads the PDFs.
 
 18. **Korean text arrives once** (2026-12-26). A Korean page gets its Hangul in one 92KB file with only the characters the site uses. In Pretendard's
@@ -174,6 +174,9 @@ Sean: rows that opened on hover pushed the list around. So a row is a title with
 pointing at it only underlines the title. `tests/e2e/rows.mjs` checks that every row's box stays the same on pointer and keyboard.
 Between two pieces there is a group gap (64px, 48 on phones) on every page that lists them, Keep reading included, so a dek
 clearly belongs to its own title (2026-12-26). It's measured there too. The home has no rows since 2026-12-28; its stories are further apart (next section).
+
+**The case study and every piece end the same way** (`KeepReading.astro`, 2026-12-30): three rows, then All work. A piece lists the case study first,
+because someone who opens a piece from a link has often not seen it, then the next two pieces in order. The case study lists the first three pieces.
 
 ## The home tells the pieces (2026-12-28)
 

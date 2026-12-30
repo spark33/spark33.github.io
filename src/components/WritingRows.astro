@@ -1,16 +1,17 @@
 ---
 // The writing as rows (site v2): the title at lead size, its dek beside it, the whole row the link; hover underlines the
-// title and moves nothing. `meta` adds the kind of piece (its lens) under the title, and `kase` puts the Baze case study first (Work).
+// title and moves nothing. `meta` adds the kind of piece (its lens) under the title, and `kase` puts the Baze case study first (Work and Keep reading).
 // .tt is the title alone: it's what travels to the piece's h1 (src/scripts/site.ts).
-// `after` (a piece's Keep reading): the others, starting with the one after it.
+// `after` (a piece's Keep reading): the others, starting with the one after it; `max` stops after that many.
 import { getPosts } from '../lib/posts';
 import { forLang } from '../data/site';
 import { UI, loc, type Lang } from '../i18n';
 import Title from './Title.astro';
-interface Props { lang: Lang; after?: string; meta?: boolean; kase?: boolean; cls?: string }
-const { lang, after, meta = false, kase = false, cls = '' } = Astro.props;
+interface Props { lang: Lang; after?: string; meta?: boolean; kase?: boolean; max?: number; cls?: string }
+const { lang, after, meta = false, kase = false, max, cls = '' } = Astro.props;
 let posts = await getPosts(lang);
 if (after) { const i = posts.findIndex((p) => p.id === after); posts = i >= 0 ? [...posts.slice(i + 1), ...posts.slice(0, i)] : posts.filter((p) => p.id !== after); }
+posts = posts.slice(0, max);
 const { BAZE } = forLang(lang), lead = BAZE.blurb.split(/(?<=\.)\s/)[0].replace(/·/g, '\u2060·'); // the case study's own title and first line
 ---
 <ul class:list={['rows', cls]}>
