@@ -48,7 +48,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'rows', name: 'Rows', use: 'Any list of pieces; on Work the case study comes first. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
         { sel: '.rows > li', from: '/work/', take: 2 }, { sel: '.keep .rows > li', wide: true, states: press('.row') },
       ] },
-      { id: 'places', name: 'Places', use: 'Where I’ve worked, the same on the home page and on About, and what I measured on the case study.', samples: [{ sel: '.cv', from: '/' }], phone: 520 },
+      { id: 'places', name: 'Places', use: 'Where I’ve worked, the same on the home page and on About.', samples: [{ sel: '.cv', from: '/' }], phone: 520 },
       { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then the other pieces.', samples: [{ sel: '.prose > p:last-child', from: '/work/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
     ]],
     ['Pictures', [
@@ -70,6 +70,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'rules', name: 'What I typed, what it became', use: 'A message, and the rule that came out of it.', samples: [{ sel: '.rules' }], phone: 720 },
       { id: 'diamond', name: 'Double diamond', use: 'Where a team opens up and where it closes.', samples: [{ sel: '.dd' }], phone: 340 },
       { id: 'heights', name: 'Screen heights', use: 'How much of a screen something takes, to scale.', samples: [{ sel: '.pxs' }], phone: 400 },
+      { id: 'shrunk', name: 'What’s left', use: 'Numbers that went down, each to its own scale: an outline for before, black for now.', samples: [{ sel: '.shrunk', from: '/work/baze/' }], phone: 620 },
       { id: 'match', name: 'Many messages, one task', use: 'Requests in different words, and the one thing they ask for. The messages are made up, and the caption says so.', samples: [{ sel: '.match' }], phone: 640 },
       { id: 'screens', name: 'Screens side by side', use: 'Versions of a page I compared, as real screens, each with its name and what it was like. The one I chose is the biggest.', src: ['Screens'], samples: [{ sel: '.screens', from: '/work/baze/' }], phone: 1500 },
       { id: 'kept', name: 'Kept and reworked', use: 'Two short lists side by side.', samples: [{ sel: '.kept' }], phone: 480 },

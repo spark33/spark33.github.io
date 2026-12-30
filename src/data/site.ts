@@ -95,9 +95,9 @@ export const BAZE = {
     'Then I worked through the details. Three filter menus became one, and the banner went. Your numbers show up once, next to the things they count. Connecting a data source was going to send you to the Store and back, so we put the catalog inside Studio.',
     'The Store is where people find chatbots and skills. It followed every rule we’d just written, and it was flat. So we gave it a tinted background and a big search box at the top. Searching used to feel like a jump to a different page. Now the top shrinks, and the search box stays where you’re typing.',
   ],
-  // from the resume's engineering version, numbers unchanged
+  // from the resume's engineering version, numbers unchanged. The last one in each is the share that's left, for its bar: 250 to 30 KB is .12
   engineering: 'Long chats draw only part of their history at a time. A coding agent opens more than 80% of the pull requests we merge now, and each one has to pass the type checks, lint, accessibility and AI-review gates I added.',
-  measured: [['DOM nodes, 250-turn chat', '92% fewer'], ['JS heap, 250-turn chat', '8× smaller'], ['Translations each user downloads', '~60% smaller'], ['Charting dependency', '250 KB to 30 KB'], ['TypeScript errors', '290 to 0'], ['Lint errors', '1,236 to 0']],
+  measured: [['DOM nodes, 250-turn chat', '92% fewer', .08], ['JS heap, 250-turn chat', '8× smaller', .125], ['Translations each user downloads', '~60% smaller', .4], ['Charting dependency', '250 KB to 30 KB', .12], ['TypeScript errors', '290 to 0', 0], ['Lint errors', '1,236 to 0', 0]] as [string, string, number][],
   result: '28 universities had it in October 2025, and more than 100 did a year later. Counting other institutions, it’s over 600. In September 2026 people used about 48 times as many tokens, the unit AI use is measured in, as in September 2025, six months after launch.',
   // where those numbers are public: Mindlogic's releases of 15 Oct 2026 (48x, and the glance card's 750K) and 22 Oct 2026 (28 to 100+, 600+), as reported
   releases: ['https://www.venturesquare.net/en/1120194/', 'https://www.venturesquare.net/en/1122031/'],
@@ -140,7 +140,7 @@ const BAZE_KO = {
     '스토어는 챗봇과 스킬을 찾는 곳이에요. 새로 정한 디자인 규칙을 다 지켰는데도 밋밋했어요. 그래서 옅은 배경색을 깔고 맨 위에 큰 검색창을 뒀어요. 전에는 검색하면 다른 페이지로 넘어가는 것 같았어요. 이제는 윗부분만 줄어들고, 검색창은 입력하던 자리에 그대로 있어요.',
   ],
   engineering: '긴 채팅은 대화 기록을 한 번에 다 그리지 않고 일부만 그려요. 지금 머지하는 PR은 80% 이상을 코딩 에이전트가 올려요. 모두 제가 붙인 타입 검사, 린트, 접근성 검사, AI 리뷰를 통과해야 머지돼요.',
-  measured: [['DOM 노드, 250턴 채팅', '92% 감소'], ['JS 힙, 250턴 채팅', '8분의 1로 감소'], ['사용자마다 내려받는 번역 데이터', '약 60% 감소'], ['차트 라이브러리', '250KB에서 30KB로'], ['TypeScript 에러', '290개에서 0개로'], ['린트 에러', '1,236개에서 0개로']],
+  measured: [['DOM 노드, 250턴 채팅', '92% 감소', .08], ['JS 힙, 250턴 채팅', '8분의 1로 감소', .125], ['사용자마다 내려받는 번역 데이터', '약 60% 감소', .4], ['차트 라이브러리', '250KB에서 30KB로', .12], ['TypeScript 에러', '290개에서 0개로', 0], ['린트 에러', '1,236개에서 0개로', 0]] as [string, string, number][],
   result: '2025년 10월에는 대학 28곳이 쓰고 있었고, 1년 뒤에는 100곳이 넘었어요. 다른 기관까지 합치면 600곳이 넘어요. 2026년 9월 토큰(AI 사용량을 재는 단위) 사용량은 출시 6개월째였던 2025년 9월의 약\u00a048배였어요.',
   releases: ['https://www.venturesquare.net/1120178/', 'https://www.venturesquare.net/1122024/'],
 };

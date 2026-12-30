@@ -78,7 +78,7 @@ export const UI = {
         alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models in groups: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud and more.',
         cap: 'Baze’s model picker in December 2026. Super Agent, at the top, picks the model for each step of a job.', try: 'Try it at baze.co',
       },
-      engineering: 'The engineering', readCase: 'Read the Baze case study', allWork: 'All work',
+      engineering: 'The engineering', leftCap: 'Each outline is before. The black is what’s left.', readCase: 'Read the Baze case study', allWork: 'All work',
       strip: 'Five pieces', readAll: 'Read the full piece', readMins: (m: number) => `${m} min`,
       // About's hello (Sean with Informe, 2026-12-28). {ball}, {pad} and {piece} are drawings (src/lib/drawings.ts); {song} is the link
       hello: 'I’m Sean.', helloText: [
@@ -142,7 +142,7 @@ export const UI = {
         alt: 'BAZE 모델 선택 화면: 맨 위에 Super Agent와 Super Agent Lite, 그 아래로 OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud 등으로 묶인 모델 목록.',
         cap: '2026년 12월 BAZE 모델 선택 화면. 맨 위에 있는 Super Agent를 고르면 단계마다 맞는 모델을 알아서 써요.', try: 'baze.co에서 써 보기',
       },
-      engineering: '엔지니어링', readCase: 'BAZE 케이스 스터디 읽기', allWork: '작업 전체 보기',
+      engineering: '엔지니어링', leftCap: '테두리는 줄이기 전, 검은 부분은 지금 남은 양이에요.', readCase: 'BAZE 케이스 스터디 읽기', allWork: '작업 전체 보기',
       strip: '글 다섯 편', readAll: '글 읽기', readMins: (m: number) => `${m}분`,
       hello: '박상현이에요.', helloText: [
         'BAZE의 프로덕트와 프론트엔드를 이끌고 있어요. 상관없어 보이는 것들을 잇는 걸 잘해요. 제가 디자인한 화면에서도 몇 개는 알아보실 거예요. 스토어는 넷플릭스, 스튜디오는 GitHub 프로필, 내비게이션은 Vercel을 닮았어요.',

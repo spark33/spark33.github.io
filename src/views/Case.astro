@@ -93,7 +93,11 @@ const blocks = ([['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call',
         <h2 class="t-h2 col-head">{v.engineering}</h2>
         <div class="col-body">
           <p class="measure">{BAZE.engineering}</p>
-          <ul class="cv">{BAZE.measured.map(([what, how]) => <li><span class="org">{what}</span><span class="what t-num">{how}</span></li>)}</ul>
+          {/* the words say the number, the bar shows it: an outline for before, black for what's left */}
+          <figure class="fig shrunk">
+            <ul role="list">{BAZE.measured.map(([what, how, left]) => <li><span class="of">{what}</span><span class="bar" aria-hidden="true">{left > 0 && <i style={`width:${left * 100}%`}></i>}</span><span class="how t-num">{how}</span></li>)}</ul>
+            <figcaption>{v.leftCap}</figcaption>
+          </figure>
         </div>
       </div>
       <div class="grid block essay-block" id="result">
