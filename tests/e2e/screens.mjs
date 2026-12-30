@@ -56,15 +56,14 @@ export default async () => {
     const ko = (s) => /[가-힣]/.test(s);
     ok(`ko meta ${path}: description, og, twitter, image alt and JSON-LD are Korean; Korean card`, [k.d, k.og, k.tw, k.alt, k.twAlt, k.ld].every(ko) && /\/og-ko\.png$|\/og\/ko\/baze\.jpg$/.test(k.img), JSON.stringify(k));
   }
-  // on a phone (2026-12-31): Studio shows a part big enough to read, the Store its whole page, so a before and its after can be compared; a tap still opens it bigger
+  // the Store's pictures have no phone cut (2026-12-31; "swap" checks which file shows), so a tap has to open each one on its search box: at the right in the old Store, at the left in the new one
   for (const L of ['', '/ko']) {
     const p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + L + '/work/baze/', { waitUntil: 'networkidle0' });
-    const c = await p.evaluate(async () => { const o = []; for (const i of document.querySelectorAll('.case .screens img')) { i.loading = 'eager'; await i.decode(); const b = i.getBoundingClientRect(), f = new Image(); f.src = i.currentSrc; await f.decode();
-      o.push({ f: i.currentSrc.split('/').pop(), cut: /-phone\.webp$/.test(i.currentSrc), w: Math.round(b.width), nat: f.naturalWidth, shape: Math.abs(b.width / b.height - f.naturalWidth / f.naturalHeight) < .02 }); } return o; });
-    const of = (k) => c.filter((x) => x.f.startsWith(k)), store = [...of('store'), ...of('search')];
-    ok(`screens 390 ${L || '/en'}: Studio's three show their phone cut, the Store's four the whole page, none of them stretched`, of('studio').length === 3 && of('studio').every((x) => x.cut) && store.length === 4 && store.every((x) => !x.cut && x.nat === 1200) && c.every((x) => x.shape && x.w === c[0].w), JSON.stringify(c));
-    const v = await p.evaluate(async () => { const a = document.querySelector('.case .screens a.zoom[href*="store-before"]'); a.scrollIntoView({ block: 'center', behavior: 'instant' }); a.click(); const i = document.querySelector('.viewer img'); await i.decode(); return [Math.round(i.getBoundingClientRect().width), innerWidth, i.naturalWidth]; });
-    ok(`screens 390 ${L || '/en'}: a tap on the old Store opens it at least twice the screen's width`, v[0] >= 2 * v[1] - 1 && v[2] === 1200, v.join()); await p.close();
+    for (const [f, x0, x1] of [['store-before', 912, 1172], ['search-before', 912, 1172], ['store-after', 28, 560], ['search-after', 28, 560]]) {
+      const v = await p.evaluate(async (f, x0, x1) => { const a = document.querySelector(`.case .screens a.zoom[href*="${f}"]`); a.scrollIntoView({ block: 'center', behavior: 'instant' }); a.click(); const i = document.querySelector('.viewer img'); await i.decode();
+        const b = i.getBoundingClientRect(), k = b.width / 1200; document.querySelector('.vclose').click(); return { w: Math.round(b.width), l: Math.round(b.left + x0 * k), r: Math.round(b.left + x1 * k), W: innerWidth }; }, f, x0, x1); await sleep(300);
+      ok(`screens 390 ${L || '/en'}: a tap opens ${f} at least twice the screen's width, with its search box in view`, v.w >= 2 * v.W - 1 && v.l >= 0 && v.r <= v.W, JSON.stringify(v)); }
+    await p.close();
   }
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
     const s = await mk({ w, h, mobile });

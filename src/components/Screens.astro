@@ -11,6 +11,7 @@ const { lang, of } = Astro.props;
 type Shot = [file: string, name: string, note: string, alt: string];
 const H: Record<string, number> = { studio: 664, store: 708, search: 762 };
 const PHONE: Record<string, string | undefined> = { studio: '0 0 600 482' }; // the Store has no cut: its pictures are about where the search box sits on the page, and only the whole page shows that
+const RIGHT = ['store-before', 'search-before']; // the box is at the right there, so a tap on a phone opens them at that edge (data-start, hand.ts)
 const W: Record<Lang, Record<Props['of'], { cap: string; shots: Shot[] }>> = {
   en: {
     studio: { cap: 'Three layouts for Studio, as prototypes. The school, the student and the chatbots are made up.', shots: [
@@ -42,6 +43,6 @@ const W: Record<Lang, Record<Props['of'], { cap: string; shots: Shot[] }>> = {
 const { cap, shots } = W[lang][of];
 const en = lang === 'en' ? ' data-en' : ''; // only the English page has a translation to show
 const html = '<figure class="ba wide screens">' + shots.map(([f, name, note, alt]) => { const page = f.split('-')[0], cut = PHONE[page];
-  return `<div><p class="ba-l">${name}<span>${note}</span></p><img src="/work/baze/${f}.webp"${en} alt="${alt}" loading="lazy" width="1200" height="${H[page]}"${cut ? ` data-phone="${cut}"` : ''}></div>`; }).join('') + `<figcaption>${cap}</figcaption></figure>`;
+  return `<div><p class="ba-l">${name}<span>${note}</span></p><img src="/work/baze/${f}.webp"${en} alt="${alt}" loading="lazy" width="1200" height="${H[page]}"${cut ? ` data-phone="${cut}"` : ''}${RIGHT.includes(f) ? ' data-start="right"' : ''}></div>`; }).join('') + `<figcaption>${cap}</figcaption></figure>`;
 ---
 <div class="prose" set:html={drawn(html, lang, lang)} />
