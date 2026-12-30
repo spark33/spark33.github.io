@@ -50,17 +50,17 @@ const records = async () => {
 
 // the case study's measurements: each bar as long as its words say, the same outline for all, words clear of it
 const shrunk = async () => {
-  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900], [1024, 768], [820, 1180], [390, 844, true], [320, 640, true]]) {
+  for (const L of ['', '/ko']) for (const [w, h, mobile] of [[1440, 900], [1200, 800], [1024, 768], [820, 1180], [390, 844, true], [320, 640, true]]) {
     const p = await mk({ w, h, mobile }); await p.goto(B + L + '/work/baze/', { waitUntil: 'networkidle0' });
     const m = await p.evaluate(async () => { await document.fonts.ready;
       const box = (e) => e.getBoundingClientRect(), ink = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
       return { over: document.documentElement.scrollWidth - innerWidth, rows: [...document.querySelectorAll('.shrunk li')].map((li) => { const [of, bar, how] = ['.of', '.bar', '.how'].map((s) => li.querySelector(s)), i = bar.querySelector('i'), b = box(bar), hit = (e) => { const r = ink(e); return r.left < b.right && r.right > b.left && r.top < b.bottom - 1 && r.bottom > b.top + 1; };
-        return { says: how.textContent, share: i ? Math.round(box(i).width / bar.clientWidth * 1000) / 1000 : 0, l: Math.round(b.left), w: Math.round(b.width), hit: hit(of) || hit(how), out: ink(how).right > innerWidth }; }) }; });
+        return { says: how.textContent, share: i ? Math.round(box(i).width / bar.clientWidth * 1000) / 1000 : 0, l: Math.round(b.left), w: Math.round(b.width), hit: hit(of) || hit(how), out: ink(how).right > innerWidth, lines: Math.max(...[of, how].map((e) => Math.round(ink(e).height / parseFloat(getComputedStyle(e).lineHeight)))) }; }) }; });
     // what the words say, worked out again: a percent or a multiple off, or one number to another
     const left = (s) => { const n = (s.replaceAll(',', '').match(/\d+/g) || []).map(Number); return /%/.test(s) ? 1 - n[0] / 100 : n.length === 1 ? 1 / n[0] : n[1] / n[0]; };
     const n = `shrunk ${w} ${L || '/en'}`;
     ok(`${n}: six bars, each as long as its words say`, m.rows.length === 6 && m.rows.every((r) => Math.abs(r.share - left(r.says)) < .01), JSON.stringify(m.rows));
-    ok(`${n}: every outline starts and ends in the same place, and no words sit on one`, m.rows.every((r) => r.l === m.rows[0].l && r.w === m.rows[0].w && r.w > 100 && !r.hit && !r.out) && m.over <= 0, JSON.stringify(m));
+    ok(`${n}: every outline starts and ends in the same place, and the words are on one line, clear of it`, m.rows.every((r) => r.l === m.rows[0].l && r.w === m.rows[0].w && r.w > 100 && !r.hit && !r.out && r.lines === 1) && m.over <= 0, JSON.stringify(m));
     await p.close();
   }
 };

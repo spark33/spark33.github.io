@@ -435,14 +435,20 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .len .half{ aspect-ratio:32 / 9; }
 /* what's left of a number that went down (the case study): the outline is before, the black is now, each row to its own scale */
 .shrunk ul{ display:grid; gap:var(--gap-in); margin:0; padding:0; list-style:none; }
-.shrunk li{ display:grid; grid-template-columns:minmax(0, 1fr) 8.5em; gap:var(--s2) var(--s4); align-items:center; }
+.shrunk li{ display:grid; grid-template-columns:minmax(0, 1fr) 9.25em; gap:var(--s2) var(--s4); align-items:center; }
 .shrunk .of{ grid-column:1 / -1; font-weight:var(--sans-w-strong); }
 .shrunk .bar{ height:var(--s5); border:1px solid var(--ink); background:var(--card); }
 .shrunk .bar i{ display:block; height:100%; background:var(--ink); }
 .shrunk .how{ color:var(--muted); }
 .essay-block .shrunk > figcaption{ margin-top:var(--gap-in); }
-@media (min-width:64em){
-  .shrunk li{ grid-template-columns:repeat(var(--col-body), minmax(0, 1fr)); column-gap:var(--gutter); }
+@media (min-width:64em){   /* names on one line, as wide as the longest */
+  .shrunk ul{ grid-template-columns:max-content minmax(0, 1fr) 9.25em; column-gap:var(--gutter); }
+  .shrunk li{ grid-column:1 / -1; grid-template-columns:subgrid; column-gap:var(--gutter); }
+  .shrunk .of{ grid-column:1; }
+}
+@media (min-width:84em){   /* room for the page's own columns: the numbers start where the notes do */
+  .shrunk ul{ grid-template-columns:none; }
+  .shrunk li{ grid-column:auto; grid-template-columns:repeat(var(--col-body), minmax(0, 1fr)); column-gap:var(--gutter); }
   .shrunk .of{ grid-column:1 / span 3; }
   .shrunk .bar{ grid-column:4 / span calc(var(--col-body) - 6); }
   .shrunk .how{ grid-column:calc(var(--col-body) - 2) / -1; }
