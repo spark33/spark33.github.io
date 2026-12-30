@@ -195,7 +195,8 @@ function openViewer(a: HTMLAnchorElement, at?: { clientX: number; clientY: numbe
   }
   const start = from === a ? midway() : null; land(); // still on its way back to this figure: turn it around
   const src = a.querySelector('img')!, img = new Image(), cap = a.closest('figure')?.querySelector('figcaption');
-  viewer.querySelector('img')!.replaceWith(img); // a new one each time: with a new file, a used one keeps showing the last picture until it loads
+  // a new picture in a new pane each time: a used picture keeps showing the last file until the new one loads, and in Safari a used pane keeps the last one's scroll
+  const old = pane(), fresh = old.cloneNode() as HTMLElement; fresh.append(img); old.replaceWith(fresh);
   img.draggable = false; img.addEventListener('pointerdown', grab);
   img.decoding = 'sync'; img.src = a.href; img.alt = src.alt;
   for (const k of ['width', 'height']) img.setAttribute(k, src.getAttribute(k) || '');
