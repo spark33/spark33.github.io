@@ -16,7 +16,7 @@ const { BAZE } = forLang(lang), lead = BAZE.blurb.split(/(?<=\.)\s/)[0].replace(
 ---
 <ul class:list={['rows', cls]}>
   {kase && (
-    <li id="baze">
+    <li id={meta ? 'baze' : undefined}>
       <a class="row" href={loc('/work/baze/', lang)}>
         <span class="ti t-h2-plain"><span class="tt">{BAZE.title}</span><span class="me t-num">{UI[lang].caseStudy}</span></span>
         <span class="de">{lead}</span>

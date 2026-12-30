@@ -83,7 +83,7 @@ export default async () => {
   // the title: which elements carry a transition name in the page you leave and the one you reach
   const watch = () => { window.__t = []; window.__old = ''; const names = () => [...document.querySelectorAll('*')].filter((e) => e.style?.viewTransitionName).map((e) => `${e.className.split(' ').at(-1)}:${e.textContent}`);
     document.addEventListener('astro:before-swap', (e) => { window.__t.push(names()); e.viewTransition?.ready?.then(() => { window.__old = getComputedStyle(document.documentElement, '::view-transition-old(piece-title)').display; }, () => {}); }); document.addEventListener('astro:after-swap', () => { window.__t.push(names()); window.__y = document.querySelector('.tt[style*="piece-title"]')?.getBoundingClientRect().top; }); };
-  for (const mobile of [false, true]) for (const path of ['/', '/ko/', '/work/', '/ko/work/']) for (const reduced of [false, true]) {
+  for (const mobile of [false, true]) for (const path of ['/', '/ko/', '/work/', '/ko/work/', '/work/baze/', '/ko/work/baze/']) for (const reduced of [false, true]) {
     const p = await mk(mobile ? { w: 390, h: 844, mobile, reduced } : { reduced }), tag = `title ${mobile ? 390 : 1440} ${path}${reduced ? ' reduced motion' : ''}`;
     await p.goto(B + path, { waitUntil: 'networkidle0' }); await p.evaluate(watch);
     const home = !/work/.test(path), a = (await p.$$(home ? '.story .links a' : '.rows > li a'))[2], t = await a.evaluate((e) => e.closest('[data-s]').querySelector('.tt').textContent); await a.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(300);

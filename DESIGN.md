@@ -176,7 +176,7 @@ Between two pieces there is a group gap (64px, 48 on phones) on every page that 
 clearly belongs to its own title (2026-12-26). It's measured there too. The home has no rows since 2026-12-28; its stories are further apart (next section).
 
 **The case study and every piece end the same way** (`KeepReading.astro`, 2026-12-30): three rows, then All work. A piece lists the case study first,
-because someone who opens a piece from a link has often not seen it, then the next two pieces in order. The case study lists the first three pieces.
+because someone who opens a piece from a link has often not seen it, then the next two pieces in order. The case study lists the first three pieces, with baze.co beside All work.
 
 ## The home tells the pieces (2026-12-28)
 

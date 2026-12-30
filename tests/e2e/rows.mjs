@@ -55,7 +55,7 @@ const ends = async () => {
     setPhase(`ends ${L}/${id}`); await p.goto(B + `${L}/work/${id}/`, { waitUntil: 'domcontentloaded' });
     const i = LISTED.indexOf(id), want = (i < 0 ? LISTED.slice(0, 3) : ['baze', ...[1, 2].map((n) => LISTED[(i + n) % LISTED.length])]).map((x) => `${L}/work/${x}/`);
     const got = await p.evaluate(() => ({ k: document.querySelectorAll('.keep').length, last: document.querySelector('main').lastElementChild.matches('.keep'), rows: [...document.querySelectorAll('.keep .rows a')].map((a) => a.getAttribute('href')), all: [...document.querySelectorAll('.keep .links a')].map((a) => a.getAttribute('href')) }));
-    ok(`${L}/work/${id}/ ends on ${want.map((x) => x.split('/').at(-2)).join(', ')} and All work`, got.k === 1 && got.last && got.rows.join() === want.join() && got.all.join() === `${L}/work/`, JSON.stringify(got));
+    ok(`${L}/work/${id}/ ends on ${want.map((x) => x.split('/').at(-2)).join(', ')} and All work`, got.k === 1 && got.last && got.rows.join() === want.join() && got.all[0] === `${L}/work/` && got.all.length === (i < 0 ? 2 : 1) && (i >= 0 || /baze\.co/.test(got.all[1])), JSON.stringify(got));
   }
   await p.close();
 };

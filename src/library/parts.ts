@@ -45,7 +45,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'list', name: 'List', use: 'Steps or parallel things. Numbers only when the order matters.', samples: [{ sel: '.prose > ol' }, { sel: '.prose > ul' }], phone: 420 },
       { id: 'quote', name: 'Typed message', use: 'Something I typed, word for word.', samples: [{ sel: '.prose > blockquote' }], phone: 160 },
       { id: 'code', name: 'Command', use: 'Something to run. Copy sits beside it.', samples: [{ sel: '.prose > pre' }], phone: 160 },
-      { id: 'rows', name: 'Rows', use: 'Any list of pieces; the case study comes first. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
+      { id: 'rows', name: 'Rows', use: 'Any list of pieces. Where the case study is listed, it comes first. The whole row is the link, and nothing moves.', src: ['WritingRows'], phone: 900, samples: [
         { sel: '.rows > li', from: '/work/', take: 2 }, { sel: '.keep .rows > li', wide: true, states: press('.row') },
       ] },
       { id: 'places', name: 'Places', use: 'Where I’ve worked, the same on the home page and on About, and what I measured on the case study.', samples: [{ sel: '.cv', from: '/' }], phone: 520 },
