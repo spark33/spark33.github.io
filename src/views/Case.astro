@@ -95,8 +95,8 @@ const blocks = ([['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call',
           <p class="measure">{BAZE.engineering}</p>
           {/* the words say the number, the bar shows it: an outline for before, black for what's left */}
           <figure class="fig shrunk">
+            <figcaption aria-hidden="true">{v.leftCap}</figcaption>
             <ul role="list">{BAZE.measured.map(([what, how, left]) => <li><span class="of">{what}</span><span class="bar" aria-hidden="true">{left > 0 && <i style={`width:${left * 100}%`}></i>}</span><span class="how t-num">{how}</span></li>)}</ul>
-            <figcaption>{v.leftCap}</figcaption>
           </figure>
         </div>
       </div>

@@ -78,7 +78,7 @@ export const UI = {
         alt: 'Baze’s model picker: Super Agent and Super Agent Lite at the top, then models in groups: OpenAI, Claude, Gemini, xAI, Gemma, Perplexity, Meta, Alibaba Cloud and more.',
         cap: 'Baze’s model picker in December 2026. Super Agent, at the top, picks the model for each step of a job.', try: 'Try it at baze.co',
       },
-      engineering: 'The engineering', leftCap: 'Each outline is before. The black is what’s left.', readCase: 'Read the Baze case study', allWork: 'All work',
+      engineering: 'The engineering', leftCap: 'The outline is before, the black is what’s left.', readCase: 'Read the Baze case study', allWork: 'All work',
       strip: 'Five pieces', readAll: 'Read the full piece', readMins: (m: number) => `${m} min`,
       // About's hello (Sean with Informe, 2026-12-28). {ball}, {pad} and {piece} are drawings (src/lib/drawings.ts); {song} is the link
       hello: 'I’m Sean.', helloText: [

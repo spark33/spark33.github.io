@@ -437,10 +437,10 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .shrunk ul{ display:grid; gap:var(--gap-in); margin:0; padding:0; list-style:none; }
 .shrunk li{ display:grid; grid-template-columns:minmax(0, 1fr) 9.25em; gap:var(--s2) var(--s4); align-items:center; }
 .shrunk .of{ grid-column:1 / -1; font-weight:var(--sans-w-strong); }
-.shrunk .bar{ height:var(--s5); border:1px solid var(--ink); background:var(--card); }
+.shrunk .bar{ height:var(--s5); border:1px solid var(--ink); }
 .shrunk .bar i{ display:block; height:100%; background:var(--ink); }
 .shrunk .how{ color:var(--muted); }
-.essay-block .shrunk > figcaption{ margin-top:var(--gap-in); }
+.essay-block .shrunk > figcaption{ margin:0 0 var(--gap-in); }   /* the key comes first: without it, an empty bar looks like nothing has loaded */
 @media (min-width:64em){   /* names on one line, as wide as the longest */
   .shrunk ul{ grid-template-columns:max-content minmax(0, 1fr) 9.25em; column-gap:var(--gutter); }
   .shrunk li{ grid-column:1 / -1; grid-template-columns:subgrid; column-gap:var(--gutter); }
