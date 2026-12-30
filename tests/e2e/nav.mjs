@@ -13,11 +13,12 @@ export default async () => {
   ok('browser Back → home, content matches', new URL(p.url()).pathname === '/' && !!(await p.$('.strip img')) && await alive());
   await p.goForward(); await sleep(900);
   ok('browser Forward → case, content matches', !!(await p.$('.case h1')) && await alive());
-  ok('case: the pieces about Baze are linked after the result, not under the bet', await p.evaluate(() => { const a = [...document.querySelectorAll('.case a.link[href^="/work/"]:not([role=button])')], end = document.querySelector('#result'); return a.length >= 2 && a.every((x) => end.compareDocumentPosition(x) === Node.DOCUMENT_POSITION_FOLLOWING); }));
-  await p.evaluate(() => document.querySelector('.case .argued a').click()); await sleep(900);
+  ok('case: other pieces are linked after the result, not under the bet', await p.evaluate(() => { const a = [...document.querySelectorAll('main a[href^="/work/"]:not([role=button], .zoom, .vplay)')], end = document.querySelector('#result'); return a.length >= 2 && a.every((x) => end.compareDocumentPosition(x) === Node.DOCUMENT_POSITION_FOLLOWING); }));
+  await p.evaluate(() => document.querySelector('.keep .rows a').click()); await sleep(900);
   ok('case → linked piece', /\/work\/(?!baze)./.test(p.url()));
   // post → next post (Keep reading) → the nav's Work → the list
-  await p.evaluate(() => document.querySelector('.keep .rows a').click()); await sleep(900);
+  const piece = p.url(); await p.evaluate(() => document.querySelector('.keep .rows li[data-s] a').click()); await sleep(900);
+  ok('piece → the next piece', /\/work\/(?!baze)./.test(p.url()) && p.url() !== piece, `${piece} → ${p.url()}`);
   const before = p.url();
   await p.evaluate(() => document.querySelector('.snav a[href="/work/"]').click()); await sleep(900);
   ok('the nav\'s Work goes to /work/, which lists the case study and every piece', new URL(p.url()).pathname === '/work/' && (await p.$$eval('.rows > li', (l) => l.length)) === 6, `${before} → ${p.url()}`);

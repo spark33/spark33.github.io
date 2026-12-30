@@ -45,7 +45,6 @@ export const UI = {
     formerly: 'Formerly FactChat.',
     dl: ['Role', 'Team', 'Timeline', 'Stack', 'Outcome', 'Links'],
     bet: 'The bet', call: 'The call', rebuilt: 'Two pages we rebuilt', result: 'The result',
-    moreIn: (links: string) => `More in ${links}.`, and: ' and ',
     figcap: 'FactChat being renamed Baze, October 2026.',
     // from baze.co (public/work/baze/): its film and screens, and its own drawings of Super Agent
     shot: {
@@ -113,7 +112,6 @@ export const UI = {
     formerly: '옛 이름은 팩트챗이에요.',
     dl: ['역할', '팀', '기간', '스택', '성과', '링크'],
     bet: '왜 계정 하나로 모았나', call: '가장 어려웠던 결정', rebuilt: '새로 만든 두 화면', result: '결과',
-    moreIn: (links: string) => `관련 글: ${links}.`, and: ', ',
     figcap: '2026년 10월, 이름이 팩트챗에서 BAZE로 바뀌는 장면이에요.',
     shot: {
       film: ['BAZE 소개 영상에서 잘라 왔어요. 모델 선택, Super Agent, 바이브 코딩, 이미지로 영상 만들기, 슬라이드 순서예요.', 'BAZE 소개 영상의 장면들. 모델 선택 메뉴, 요청 한 번으로 킬리만자로 여행 계획을 짜는 Super Agent, 예산 대시보드를 만들고 색을 바꾸는 바이브 코딩, 이미지로 만든 영상, 올린 파일로 만든 슬라이드.'],

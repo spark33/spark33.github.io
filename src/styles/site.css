@@ -214,8 +214,6 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .case > .screen{ margin-top:var(--gap-group); }   /* the picker clears the film's caption, and on a phone the card */
 .case .col-body > .src{ margin-top:var(--gap-in); }   /* the sources belong to the paragraph over them, not to what comes next */
 .links a{ min-width:44px; }
-.case .argued{ color:var(--muted); }
-.case .argued + .links{ margin-top:var(--s3); }
 .case video.film{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; background:var(--card); }
 .fig .figbox :is(img, video){ border:0; }   /* one hairline, the figure's own */
 .shot img{ display:block; height:auto; }

@@ -1,0 +1,20 @@
+---
+// How the case study and every piece end: three things to read next, then the way to all of them. The case study
+// comes first on every piece, then the next two in order; on the case study it's the first three pieces,
+// with the product's own site beside All work.
+import WritingRows from './WritingRows.astro';
+import { bazeSite } from '../data/site';
+import { UI, loc, type Lang } from '../i18n';
+interface Props { lang: Lang; after?: string }
+const { lang, after } = Astro.props;
+const t = UI[lang];
+---
+<section class="wrap sec keep" aria-labelledby="keep-h">
+  <div class="grid sec-head">
+    <h2 class="t-h2 col-head" id="keep-h">{t.keep}</h2>
+  </div>
+  <div class="grid block">
+    <WritingRows lang={lang} after={after} kase={!!after} max={after ? 2 : 3} cls="col-body" />
+  </div>
+  <div class="grid"><p class="col-body links more"><a class="link" href={loc('/work/', lang)}>{t.v2.allWork}</a>{!after && <a class="link" href={bazeSite(lang)}>baze.co</a>}</p></div>
+</section>

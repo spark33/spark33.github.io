@@ -5,10 +5,10 @@
 // the lead picture across the page, and the prose on column 3 with each section's heading on column 1 beside its first
 // lines; figures run across columns 3-12, footnotes sit in the margin (columns 10-12; src/lib/sidenotes.mjs). Under 1200 the text is on column 4.
 // No TL;DR on the page: the dek already says it (the TL;DR still goes to llms.txt and the JSON-LD abstract).
-// At the end: a way to write back, then the other pieces as rows.
+// At the end: a way to write back, then what to read next.
 import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
-import WritingRows from '../components/WritingRows.astro';
+import KeepReading from '../components/KeepReading.astro';
 import SparkleDoors from '../components/SparkleDoors.astro';
 import AgentDay from '../components/AgentDay.astro';
 import PostMeta from '../components/PostMeta.astro';
@@ -62,14 +62,7 @@ const textLang = post.fallback ? 'en' : undefined; // a piece not translated yet
       </div>
     </footer>
   </article>
-  <section class="wrap sec keep" aria-labelledby="keep-h">
-    <div class="grid sec-head">
-      <h2 class="t-h2 col-head" id="keep-h">{t.keep}</h2>
-    </div>
-    <div class="grid block">
-      <WritingRows lang={lang} after={post.id} cls="col-body" />
-    </div>
-  </section>
+  <KeepReading lang={lang} after={post.id} />
 </Base>
 
 <script>import '../scripts/post'; import '../scripts/moves';</script>
