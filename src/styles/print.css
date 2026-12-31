@@ -53,6 +53,7 @@
   :is(figure, .figbox, .glance, pre, .todo, .slot, .towrite, .rows > li, .hlist, .wb){ break-inside:avoid; }
   .prose :is(p, li):has(> .sn){ break-inside:avoid; }   /* a note stays on the page of the line it belongs to */
   figcaption{ break-before:avoid; }
+  .zoom img[data-spot]{ width:auto; max-width:100%; height:auto; max-height:150mm; }   /* a big capture stays on one page with its caption */
 
   /* the hand: a note sits above its picture. Its arrow is drawn for the window's layout, so it stays on the screen */
   svg.arrows{ display:none; }
