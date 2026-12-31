@@ -1,7 +1,8 @@
 import fs from 'node:fs';
-import { B, ROOT, sleep, ok, mk, launch } from '../helpers.mjs';
-import { NOTED, WIDE, PHONE } from '../../src/data/noted.ts';
-import { fileOf, pick } from '../../src/lib/noted.ts';
+import { createHash } from 'node:crypto';
+import { B, CARDS, ROOT, sleep, ok, mk, launch } from '../helpers.mjs';
+import { NOTED, WIDE, PHONE, CARD } from '../../src/data/noted.ts';
+import { fileOf, noted, pick } from '../../src/lib/noted.ts';
 const PEN = JSON.parse(fs.readFileSync(ROOT + 'src/data/strip-pen.json', 'utf8'));
 
 // The home's strip: the pictures have no blue around them, the screens in them are the piece's own files with pen notes that cover nothing on them, one you click travels to its story, a mouse can drag the row, and nothing
@@ -23,10 +24,6 @@ export default async () => {
     ok('strip: no border, a hairline of ink at 6%, on the card gray', css.every((c) => /^0px rgba\(17, 17, 17, 0\.06\) 0px 0px 0px 1px inset rgb\(243, 243, 243\) 20px$/.test(c)), css[0]);
 
     // the screen is the file the piece shows, only cut and sized: the same cut drawn here is the same picture everywhere the pen didn't go. Four px off and it isn't
-    for (const [s, n] of Object.entries(NOTED)) for (const l of ['en', 'ko']) { // the piece's share card says the same in pen, big enough for a chat preview
-      const said = (x) => x.pen.filter((q) => q.say).map((q) => pick(q.say, l).join(' ').replace(/\s+/g, ' ')).sort().join('|');
-      ok(`share card ${s} ${l}: the same notes as its picture on the home, 43px or more`, said(n.card) === said(n.wide) && n.card.pen.every((q) => !q.say || pick(q.size, l) >= 43), said(n.card));
-    }
     for (const [s, n] of Object.entries(NOTED)) for (const l of ['en', 'ko']) for (const [side, [W, H], end] of [['wide', WIDE, ''], ['phone', PHONE, '-phone']]) {
       const { screen, pen: steps } = n[side], screens = [screen], pen = PEN[`${s}-${l}${end}`], boxes = pen.filter((q) => q.w > 8).map((q) => { const [x0, y, x1] = q.d.match(/[\d.]+/g).map(Number); return [x0, y - q.w / 2, x1, y + q.w / 2]; }), [r, bare] = await p.evaluate(async (screens, pen, boxes, W, H, still, bare) => {
         const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; }, a = await load(still), k = a.naturalWidth / W, a_w = a.naturalWidth, a_h = a.naturalHeight, out = [];
@@ -53,6 +50,11 @@ export default async () => {
     ok(`strip ${w} ${l}: a screen's alt says all the pen says, and a phone gets its own cut`, got.every((g) => NOTED[g.id] ? NOTED[g.id].wide.pen.every((x) => !x.say || g.alt.includes(pick(x.say, l).join(' '))) && g.src === `/strip/${g.id}-${l}${w < 768 ? '-phone' : ''}.webp` : g.alt === ''), JSON.stringify(got));
     await p.close(); }
 
+  // a piece's share card: drawn from what noted.ts says now (og.mjs leaves a sum of it), with notes big enough for a chat preview
+  for (const [s, n] of Object.entries(NOTED)) for (const l of ['en', 'ko']) {
+    const small = n.card.pen.filter((q) => q.say && pick(q.size, l) < 43), sum = createHash('sha1').update(`<div class="noted" data-on="blue">${noted(n.card, l, CARD)}</div>`).digest('hex');
+    ok(`share card ${s} ${l}: drawn from noted.ts as it is now, its notes 43px or more`, !small.length && CARDS[`/og/${l === 'ko' ? 'ko/' : ''}${s}.jpg`].pen === sum, JSON.stringify(small));
+  }
   // a click: the page jumps at once, the copy starts on the picture and ends on its figure, then it's gone
   for (const [w, h, mobile] of [[1440, 900, false], [820, 1180, false], [390, 844, true]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h, mobile });

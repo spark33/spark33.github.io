@@ -40,6 +40,7 @@ html:has(body.noted),body.noted{width:auto;height:100vh}
 .noted .by{position:absolute;color:#5C5C66;line-height:1.3;white-space:nowrap;text-align:right}[data-on=blue] .by{color:#fff}[data-on=blue] .scr{box-shadow:none}
 /* on a share card the field is blue and so is the pen on a light screen */
 [data-on=blue] .n.on{color:#0078BF}[data-on=blue] .on .pen{--pen:#0078BF}
+[data-on=blue] .pen path{stroke:var(--pen);stroke-width:2.5;stroke-linejoin:round} /* as heavy as the words beside it, which are twice the size they are on the home */
 .noted :is(.spot,.n){position:absolute;margin:0;rotate:none}
 .noted .n{line-height:1.08;white-space:nowrap}
 /* the Korean hand's bold, with its own figures and Latin: the regular is thinner than the pen, and Shantell's figures are rounder than it */

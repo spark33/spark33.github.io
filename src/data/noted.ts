@@ -40,8 +40,8 @@ export const NOTED: Record<string, Noted> = {
       { ring: [1189, 76, 142, 72] }, { ring: [680, 383, 262, 68] }, { ring: [1002, 385, 274, 64], open: true }, { line: [[1000, 247], [1350, 170]] },
       { say: blue, at: [226, 88], size: 17.5 }, { say: { en: ['cut the', 'green'], ko: ['초록은', '빼자'] }, at: [226, 26], size: 16.5 }] },
     card: { screen: { file: JULY, wide: 1333, at: [64, 40, 578, 334], from: [668, 72], scale: 1.15 }, pen: [
-      { ring: [1191, 79, 138, 62] }, { ring: [679, 386, 262, 60] }, { ring: [1006, 389, 266, 55], open: true }, { line: [[1000, 247], [1322, 176]] },
-      { say: { en: blue.en, ko: ['다 파란데', '뭐가 메인이지?'] }, at: { en: [724, 184], ko: [724, 212] }, size: { en: 52, ko: 50 }, arrow: ['left', [654, 336]] }, { say: green, at: [724, 78], size: { en: 48, ko: 46 }, arrow: ['left', [654, 132]] }] },
+      { ring: [1191, 79, 138, 62] }, { ring: [679, 386, 262, 60] }, { ring: [1006, 389, 266, 55], open: true }, { line: [[1006, 248], [1272, 190]] },
+      { say: { en: blue.en, ko: ['다 파란데', '뭐가 메인이지?'] }, at: { en: [724, 184], ko: [724, 212] }, size: { en: 52, ko: 50 }, arrow: ['left', [654, 336]] }, { say: green, at: [724, 92], size: { en: 48, ko: 46 }, arrow: ['left', [654, 150]] }] },
   },
   'the-sheet': {
     from: { en: ['tell from either one alone what had shipped'], ko: ['뭐가 나갔는지는 어느 한쪽만 봐서는 알 수 없었다'] },
@@ -67,8 +67,8 @@ export const NOTED: Record<string, Noted> = {
       { ring: { en: [274, 246, 172, 49], ko: [272, 244, 152, 52] } }, { say: ['3'], at: { en: [76, 91], ko: [69, 91] }, size: 17 },
       { say: thrice, at: [102, 55], size: 16.5 }] },
     card: { screen: { file: BEFORE, wide: 1440, at: [64, 40, 1072, 334], from: [262, 10], scale: 1.08 }, pen: [
-      { ring: { en: [274, 83, 214, 62], ko: [266, 82, 144, 63] } }, { say: ['1'], at: { en: [288, 104], ko: [216, 104] }, size: 46 },
-      { ring: [1042, 69, 192, 45], open: true }, { say: ['2'], at: [748, 90], size: 46 },
+      { ring: { en: [274, 83, 214, 62], ko: [271, 82, 138, 63] } }, { say: ['1'], at: { en: [288, 104], ko: [216, 104] }, size: 46 },
+      { ring: [1040, 69, 184, 45], open: true }, { say: ['2'], at: [748, 90], size: 46 },
       { ring: { en: [279, 251, 164, 38], ko: [276, 249, 144, 40] } }, { say: ['3'], at: { en: [246, 254], ko: [224, 254] }, size: 46 },
       { say: thrice, at: [338, 150], size: 47 }] },
   },

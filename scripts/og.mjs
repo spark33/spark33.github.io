@@ -12,6 +12,7 @@ import { registerHooks, stripTypeScriptTypes } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -26,7 +27,7 @@ const front = (md) => {
   return { title: get('title'), dek: get('dek') };
 };
 
-// What each card shows: [the picture, the words and colors in it]. The words are taken from the page's own source, and
+// What each card shows: [the picture, the words in it]. The words are taken from the page's own source, and
 // go into og-cards.json so the e2e suite can look for them on the page. A screen is a cut of the real picture: file, its
 // width on the card, x and y in card px. Only screens with nothing private in them: a preview travels further than a page.
 const shot = (file, w, x, y) => `<div class="shot" style="background-image:url(${file});background-size:${w}px auto;background-position:${-x}px ${-y}px"></div>`;
@@ -38,7 +39,7 @@ const ART = {
   resume: (r) => { const m = r.experience.map((j) => [j.org, j.role.replace(/ \(.*/, ''), j.when]); return [`<div class="jobs">${m.map(([o, ...x]) => `<div><b>${esc(o)}</b>${x.map((y) => `<span>${esc(y)}</span>`).join('')}</div>`).join('')}</div>`, m.flat()]; },
 };
 
-// a piece with a screen marked up in pen shows that, the same thought as its picture on the home (noted.ts)
+// a piece with a screen marked up in pen shows that (noted.ts)
 for (const [slug, { card, from }] of Object.entries(NOTED)) ART[slug] = (lang) => [`<div class="noted" data-on="blue">${noted(card, lang, CARD)}</div>`, from[lang]];
 
 // The home's strip shows its pictures at 325 to 576px wide, so what's in them is big. sola's is its message, set in ink on the card gray; the
@@ -52,9 +53,9 @@ for (const lang of ['en', 'ko']) {
   const { BAZE } = forLang(lang);
   cards.push({ out: dir + 'baze.jpg', lang, title: BAZE.title, dek: BAZE.blurb.split(/(?<=\.)\s/)[0], art: ART.baze()[0] });
   for (const f of fs.readdirSync(path.join(root, src)).filter((f) => f.endsWith('.md')).sort()) {
-    const slug = f.replace(/\.md$/, ''), md = read(src + f), d = front(md), [art, shows] = ART[slug]?.(lang, md) || [];
+    const slug = f.replace(/\.md$/, ''), md = read(src + f), d = front(md), [art, shows] = ART[slug]?.(lang) || [];
     cards.push({ out: dir + slug + '.jpg', lang, title: d.title, ...(art ? { art, shows } : { dek: d.dek }) });
-    if (STRIP[slug]) { const [pic, has] = STRIP[slug](lang, md); cards.push({ out: `public/strip/${slug}-${lang}.webp`, lang, strip: true, title: d.title, art: pic, shows: has }); }
+    if (STRIP[slug]) { const [pic, has] = STRIP[slug](lang); cards.push({ out: `public/strip/${slug}-${lang}.webp`, lang, strip: true, title: d.title, art: pic, shows: has }); }
     if (NOTED[slug]) for (const [side, size, end] of [['wide', WIDE, ''], ['phone', PHONE, '-phone']]) for (const bare of ['', '-bare']) {
       const p = NOTED[slug][side], name = `${slug}${bare}-${lang}${end}`;
       cards.push({ out: `public/strip/${name}.webp`, lang, strip: true, size, title: d.title, art: noted(p, lang, size, !!bare), shows: bare ? undefined : NOTED[slug].from[lang], pen: bare ? '' : name });
@@ -137,5 +138,5 @@ for (const c of cards) {
 await browser.close();
 server.close();
 if (bad) process.exit(1); // before the record, so a bad run can't pass for a good one
-fs.writeFileSync(path.join(root, 'scripts/og-cards.json'), JSON.stringify(Object.fromEntries(cards.filter((c) => !/-bare-|-phone/.test(c.out)).map((c) => [c.out.replace('public', ''), { title: c.title, dek: c.dek, shows: c.shows }])), null, 1) + '\n');
+fs.writeFileSync(path.join(root, 'scripts/og-cards.json'), JSON.stringify(Object.fromEntries(cards.filter((c) => !/-bare-|-phone/.test(c.out)).map((c) => [c.out.replace('public', ''), { title: c.title, dek: c.dek, shows: c.shows, pen: c.art?.includes('class="noted"') ? createHash('sha1').update(c.art).digest('hex') : undefined }])), null, 1) + '\n');
 fs.writeFileSync(path.join(root, 'src/data/strip-pen.json'), '{\n' + Object.entries(PEN).map(([k, { lines }]) => `${JSON.stringify(k)}: ${JSON.stringify(lines)}`).join(',\n') + '\n}\n');
