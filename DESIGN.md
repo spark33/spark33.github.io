@@ -109,7 +109,7 @@ assembled from those two files; never edit a token there by hand, change the des
    The Korean page shows the originals and has no switch. The translations are listed box by box in `scripts/translate-shots.json` and drawn by `scripts/translate-shots.mjs`. Only words
    change: nothing is moved, added or unblurred, words too small to read in the capture stay as they are, and `tests/e2e/swap.mjs` compares the two pictures outside the boxes
    and checks that the files are as new as the words. What the capture blurs is blurred in both. A screen too small to open switches where it stands (the color essay's dialogs and buttons).
-   A film's still is translated too (2026-12-29: the case study's and the Store's), with no switch, because pressing play shows the original. Its caption says the still is translated and the film is in Korean.
+   A film's still is translated too (2026-12-29: the case study's and the Store's; the board recording's since 2027-01-01), with no switch, because pressing play shows the original. Its caption says the still is translated and the film is in Korean.
 20. **A before and an after show the same thing at the same size** (`figure.ba`, 2026-12-27): one card beside that card, or over it on a phone, neither drawn past its own pixels, and each with its name over it (`.ba-l`): Before, After. When the after
    comes from a bigger page, it's cut out of it and the caption says so.
    Two whole screens are `figure.ba.wide` (2026-12-28): half the figure each, one over the other on a phone. As a piece's first picture the pair opens it.

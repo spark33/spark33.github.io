@@ -43,8 +43,8 @@ So I built one tool for all of it, laid out like the sheet.
 The timeline and the side drawer with a task's details already worked, so I moved those over first. Then came fixes for what hurt: moving work from one release to the next, switching between Jira and the timeline to update release dates, and editing a feature's frontend and backend tasks one by one, because Jira had no subtasks on its timeline.[^2]
 
 <figure>
-<video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer.jpg" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
-<figcaption>The project board, in Korean, with throwaway test data. One drag moves a feature from one release (R32) to the next (R33). The frontend (FE) and backend (BE) tasks share one spec in the side drawer, so it’s edited once, and then each task’s status is changed. Names blurred.</figcaption>
+<video controls data-play="70" muted playsinline preload="metadata" poster="/writing/the-sheet/drag-drawer-en.webp" width="1600" height="900" aria-label="Screen recording of the project board: a feature card is dragged from R32 to R33, its side drawer opens, the shared spec is edited, then the FE and BE statuses are changed"><source src="/writing/the-sheet/drag-drawer.mp4" type="video/mp4"></video>
+<figcaption>The project board, with throwaway test data. The still is translated; the recording is in Korean. One drag moves a feature from one release (R32) to the next (R33). The frontend (FE) and backend (BE) tasks share one spec in the side drawer, so it’s edited once, and then each task’s status is changed. Names blurred.</figcaption>
 </figure>
 
 Then I added what the sheet couldn't do: one spec for both halves of a feature, status names taken from our deploy pipeline, and warnings on the cards and in a task's details when the plan doesn't add up.
