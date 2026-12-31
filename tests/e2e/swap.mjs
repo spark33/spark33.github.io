@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { B, ROOT, sleep, ok, mk } from '../helpers.mjs';
+import { B, ROOT, EN, sleep, ok, mk } from '../helpers.mjs';
 
 // Korean captures in English (2026-12-26): one switch under each, all of them together, only the words change, nothing moves
 export default async () => {
@@ -52,9 +52,9 @@ export default async () => {
   // no Korean screen left on an English page (2027-01-01): every picture a Korean page has a translation for shows it, a recording's still too
   for (const [l, want] of [['', true], ['/ko', false]]) { await p.goto(B + l + '/work/the-sheet/', { waitUntil: 'load' }); const v = await p.evaluate(() => [...document.querySelectorAll('main video[poster]')].map((x) => x.getAttribute('poster').split('/').at(-1)));
     ok(`swap the-sheet ${l || '/en'}: the board recording's still is in the page's language`, v.length === 1 && v[0] === (want ? 'drag-drawer-en.webp' : 'drag-drawer.jpg'), JSON.stringify(v)); }
-  for (const x of ['', 'work/baze/', 'work/the-sheet/', 'work/palette/', 'work/redesign-skill/', 'work/data-model/', 'work/sola/']) { await p.goto(B + '/' + x + '?still=1', { waitUntil: 'load' });
+  for (const x of EN) { await p.goto(B + x + '?still=1', { waitUntil: 'load' });
     const left = await p.evaluate((files) => [...document.querySelectorAll('main img, main video')].flatMap((e) => [e.getAttribute('src'), e.getAttribute('poster')]).filter((f) => f && files.includes(f)), Object.values(spec).map((s) => '/' + s.file));
-    ok(`swap /${x}: no picture on the English page still shows its Korean original`, !left.length, left.join()); }
+    ok(`swap ${x}: no picture on the English page still shows its Korean original`, !left.length, left.join()); }
   await p.goto(B + '/ko/work/the-sheet/', { waitUntil: 'load' }); ok('swap: the Korean page has none', await p.evaluate(() => !document.querySelector('.swap')));
   await p.goto(B + '/ko/work/palette/', { waitUntil: 'load' }); ok('swap: nor does the Korean color essay', await p.evaluate(() => !document.querySelector('.swap') && !/-en\.webp/.test(document.querySelector('main').innerHTML)));
   for (const [name, s] of Object.entries(spec)) { // the files were drawn from these words; outside the listed boxes the two are the same picture, inside each they differ

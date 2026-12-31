@@ -11,6 +11,7 @@
 // h: the ground fades at a slant, so each column of the box is filled with a fade between its own top and bottom, which have to be clear of words.
 // runs: the same words cut into pieces, [words, color, weight], for a line in more than one color; [from, to] is a color that fades along its piece.
 // On a capture: small also writes <file>-en-<small>.webp (data-small),
+// q is the quality, when .88 makes a file much bigger than the original;
 // lossless is for one so small that compression would show. The run fails when words don't fit their box.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -27,7 +28,7 @@ for (const name of names) {
   await page.setContent(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=JetBrains+Mono:wght@700&display=block"><body style="margin:0"><canvas></canvas>`, { waitUntil: 'networkidle0' });
   const res = await page.evaluate(async (src, shot) => {
-    const q = shot.lossless ? 1 : .88, im = new Image(); im.src = src; await im.decode();
+    const q = shot.lossless ? 1 : shot.q || .88, im = new Image(); im.src = src; await im.decode();
     const c = document.querySelector('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = im.naturalWidth; c.height = im.naturalHeight; x.drawImage(im, 0, 0);
     const family = { Pretendard: '"Pretendard Variable"', Lexend: 'Lexend' }[shot.font], fails = [];
     await Promise.all([400, 600, 700].flatMap((w) => [family, '"JetBrains Mono"'].map((f) => document.fonts.load(`${w} 14px ${f}`, 'Aa1·→⇧“'))));
