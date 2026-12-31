@@ -1,17 +1,15 @@
 {
  "warnings": {
-  "words": "94bf69c58cb8a86c",
-  "all": "b027070fdabe9ad9",
-  "phone": "2ef96a70349b4085"
+  "words": "168413392c9809fd",
+  "all": "b027070fdabe9ad9"
  },
  "merged-task": {
   "words": "f20fa86e024b9c4f",
   "all": "ad88597626bc62de"
  },
  "old-sheet": {
-  "words": "fb061c3c5b4760a4",
-  "all": "3ed71d31f3967846",
-  "phone": "cc652161ba2c9671"
+  "words": "03b84e6879e90939",
+  "all": "3ed71d31f3967846"
  },
  "card-before": {
   "words": "45bbd17c1203a81c",
@@ -44,34 +42,28 @@
   "all": "61f0b3d057adf5f9"
  },
  "studio-before": {
-  "words": "20dc699a4b494415",
-  "all": "06e30ba48c51415b",
-  "phone": "4f481b7263e0dbd3"
+  "words": "a8d0bc87c0b44500",
+  "all": "06e30ba48c51415b"
  },
  "studio-after": {
-  "words": "ea2673bb9cfbd495",
-  "all": "79080084ce011d84",
-  "phone": "63ed614c74611819"
+  "words": "b9ebd8d88cdd95e7",
+  "all": "79080084ce011d84"
  },
  "calendar-before": {
-  "words": "c3dd96432ffc8e9d",
-  "all": "7b19c6f09bd0e7fe",
-  "phone": "2f3e1c4297321725"
+  "words": "3f3881755fd2bcb2",
+  "all": "7b19c6f09bd0e7fe"
  },
  "calendar-after": {
-  "words": "f92dddf913595313",
-  "all": "dbc4ac26707df471",
-  "phone": "b50c3bdd5480005b"
+  "words": "ebef6c4c19f9471c",
+  "all": "dbc4ac26707df471"
  },
  "studio-jul": {
-  "words": "1e99cd5ebf09f9a2",
-  "all": "0cdbbad5e709fbb2",
-  "phone": "4c7bfb4e6a610afd"
+  "words": "627e9468255492a2",
+  "all": "0cdbbad5e709fbb2"
  },
  "studio-nov": {
-  "words": "bb0336b2c89f72bc",
-  "all": "acd7c4f4f7043b00",
-  "phone": "6f664d0ad182651c"
+  "words": "1c1a9236f9529719",
+  "all": "acd7c4f4f7043b00"
  },
  "case-studio-a": {
   "words": "4779589d9bf84749",
@@ -102,17 +94,15 @@
   "all": "31539af6e1d498ed"
  },
  "case-picker": {
-  "words": "807816360684f6ef",
-  "all": "1fc973628da988cf",
-  "phone": "942ec2c678a7f657"
+  "words": "0bba678e03cfb543",
+  "all": "1fc973628da988cf"
  },
  "case-film": {
   "words": "e93aa0c92f4c03c2",
   "all": "04e8211c96b729c6"
  },
  "store-film": {
-  "words": "62beaa0011a60768",
-  "all": "c4c67f254bd9296a",
-  "phone": "e37cba6a851098c7"
+  "words": "27d50b08ac48393d",
+  "all": "c4c67f254bd9296a"
  }
 }

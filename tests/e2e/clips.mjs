@@ -17,13 +17,13 @@ export default async () => {
     await show(p, sel); await p.evaluate((s) => document.querySelector(s + ' .clip img').decode(), sel); const a = await at(p, sel);
     if (tap) {
       await sleep(900); const z = await at(p, sel);
-      ok(`${tag}: a phone gets the part of the board with the new tasks and a play button; nothing plays or loads`, z.paused && !z.on && !z.b && z.a === W[0] && z.pic === 'request-phone.webp' && z.img === z.box && z.alt > 60 && !mine().length, JSON.stringify([z, asked]));
+      ok(`${tag}: a phone gets the picture and a play button; nothing plays or loads`, z.paused && !z.on && !z.b && z.a === W[0] && z.pic === 'request.webp' && z.img === z.box && z.alt > 60 && !mine().length, JSON.stringify([z, asked]));
       await p.tap(sel + ' .clip a.vplay'); const went = await until(p, sel, 'v.currentTime > .2'), y = await at(p, sel);
       ok(`${tag}: a tap plays it, with the browser's controls`, went && y.on && y.controls && !y.a, JSON.stringify(y));
       const full = await p.evaluate(() => document.fullscreenElement?.tagName); if (full) { await p.evaluate(() => document.exitFullscreen()); await sleep(500); const x = await at(p, sel); ok(`${tag}: leaving full screen brings the picture and its button back`, x.paused && !x.on && x.a === W[0] && !x.controls, JSON.stringify(x)); } else ok(`${tag}: full screen, where a phone can read it`, false, String(full));
     } else if (wait) {
       await sleep(1200); const z = await at(p, sel);
-      ok(`${tag}: it waits as a translated picture with a play button; nothing plays or loads`, z.paused && !z.on && !z.b && z.a === W[0] && z.pic === (mobile ? 'screens-en-phone.webp' : 'screens-en.webp') && z.img === z.box && z.alt > 60 && !mine().length, JSON.stringify([z, asked]));
+      ok(`${tag}: it waits as a translated picture with a play button; nothing plays or loads`, z.paused && !z.on && !z.b && z.a === W[0] && z.pic === 'screens-en.webp' && z.img === z.box && z.alt > 60 && !mine().length, JSON.stringify([z, asked]));
       if (mobile) await p.tap(sel + ' .clip a.vplay'); else { await p.focus(sel + ' .clip a.vplay'); await p.keyboard.press('Enter'); }
       const went = await until(p, sel, 'v.currentTime > .3'), y = await at(p, sel);
       ok(`${tag}: a press plays ${mobile ? 'the small file' : 'the big file'} where the picture was, with the browser's controls; nothing moves`, went && y.on && y.controls && y.sound && !y.a && y.src === (mobile ? 'screens-small.mp4' : 'screens.mp4') && y.box === a.box && y.cap === a.cap && y.h === a.h, JSON.stringify([a, y]));

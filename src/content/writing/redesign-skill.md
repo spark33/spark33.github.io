@@ -45,8 +45,8 @@ The agent drew three versions of the calendar, each modeled on a real product. T
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">Before</p><img src="/writing/redesign-skill/calendar-before.webp" data-en alt="The training calendar before: the month in large red type, a line about the page, a month picker and a legend, and only then the first week" loading="lazy" width="1440" height="900" data-phone="245 0 522 708"></div>
-<div><p class="ba-l">After</p><img src="/writing/redesign-skill/calendar-after.webp" data-en alt="The fourth version: one header and one toolbar, then the whole month, with small marks on the trainings that are missing something" loading="lazy" width="1440" height="900" data-phone="220 0 522 708"></div>
+<div><p class="ba-l">Before</p><img src="/writing/redesign-skill/calendar-before.webp" data-en alt="The training calendar before: the month in large red type, a line about the page, a month picker and a legend, and only then the first week" loading="lazy" width="1440" height="900" data-spot="245 0 522 708"></div>
+<div><p class="ba-l">After</p><img src="/writing/redesign-skill/calendar-after.webp" data-en alt="The fourth version: one header and one toolbar, then the whole month, with small marks on the trainings that are missing something" loading="lazy" width="1440" height="900" data-spot="220 0 522 708"></div>
 <figcaption>The training calendar, October 2026. Before is the old page with no trainings in it. After is the fourth version as a prototype, with made-up organizations and trainers.</figcaption>
 </figure>
 
@@ -130,8 +130,8 @@ None of them shipped as its own page. My call was to merge it into Studio, where
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">Before, Personalize</p><img src="/writing/redesign-skill/studio-before.webp" data-en alt="Personalize: a wide dark banner that counts chats, memories and data sources, then a sentence that counts them again and two cards" loading="lazy" width="1440" height="580" data-phone="345 76 572 340"></div>
-<div><p class="ba-l">After, Studio</p><img src="/writing/redesign-skill/studio-after.webp" data-en alt="Studio: my chatbots, memory and data connections in one side list, the counts in a small card over it, and two chatbots beside them" loading="lazy" width="1440" height="580" data-phone="246 60 572 340"></div>
+<div><p class="ba-l">Before, Personalize</p><img src="/writing/redesign-skill/studio-before.webp" data-en alt="Personalize: a wide dark banner that counts chats, memories and data sources, then a sentence that counts them again and two cards" loading="lazy" width="1440" height="580" data-spot="345 76 572 340"></div>
+<div><p class="ba-l">After, Studio</p><img src="/writing/redesign-skill/studio-after.webp" data-en alt="Studio: my chatbots, memory and data connections in one side list, the counts in a small card over it, and two chatbots beside them" loading="lazy" width="1440" height="580" data-spot="246 60 572 340"></div>
 <figcaption>A test account. The counts now show once, in one small card. Chat titles and one chatbot name blurred.</figcaption>
 </figure>
 

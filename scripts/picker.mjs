@@ -7,9 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 const out = path.join(import.meta.dirname, '../public/work/baze/'), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// in CSS px, from inside the window's own 1px line (the page draws the frame): the whole picture, and the part a phone gets
-// (the OpenAI and Claude columns, down to the gap after Grok 4.6 and Gemma 4). src/views/Home.astro has the same numbers times SCALE.
-const SCALE = 3, FULL = { x: 0, y: 0, width: 761, height: 441 }, PHONE = { x: 145, y: 0, width: 262, height: 374 };
+// in CSS px, from inside the window's own 1px line (the page draws the frame): the whole picture.
+// A tap on a phone opens it on the OpenAI and Claude columns, down to the gap after Grok 4.6 and Gemma 4 (spot in src/views/Case.astro, times SCALE).
+const SCALE = 3, FULL = { x: 0, y: 0, width: 761, height: 441 };
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 1100, deviceScaleFactor: SCALE });
@@ -23,12 +23,9 @@ const at = await page.evaluate(() => { const r = document.querySelector('.app__w
 if (at.y < 80 || at.y + FULL.height > 1100 || Math.abs(at.w - 763.8) > 1) throw new Error('baze.co has changed, look at the picture again: ' + JSON.stringify(at));
 const px = (v) => Math.ceil((v + 1) * SCALE) / SCALE;
 const shot = await page.screenshot({ type: 'png', encoding: 'base64', captureBeyondViewport: false, clip: { ...FULL, x: px(at.x), y: px(at.page + at.y) } });
-// both files are cut from that one shot, so they match to the pixel
 await page.goto('about:blank');
-for (const [name, c] of [['picker', FULL], ['picker-phone', PHONE]]) {
-  const b64 = await page.evaluate(async (src, [x, y, w, h]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode();
-    const v = document.createElement('canvas'); v.width = w; v.height = h; v.getContext('2d').drawImage(i, -x, -y); return v.toDataURL('image/webp', .86).split(',')[1]; }, shot, [c.x, c.y, c.width, c.height].map((n) => n * SCALE));
-  fs.writeFileSync(`${out}${name}.webp`, Buffer.from(b64, 'base64'));
-}
+const b64 = await page.evaluate(async (src, [x, y, w, h]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode();
+  const v = document.createElement('canvas'); v.width = w; v.height = h; v.getContext('2d').drawImage(i, -x, -y); return v.toDataURL('image/webp', .86).split(',')[1]; }, shot, [FULL.x, FULL.y, FULL.width, FULL.height].map((n) => n * SCALE));
+fs.writeFileSync(out + 'picker.webp', Buffer.from(b64, 'base64'));
 console.log(at);
 await browser.close();

@@ -13,7 +13,7 @@ const GROUPS = [
   // links, words and pages
   'links', 'ko', 'home', 'about', 'strip', 'strip-play', 'strip-drift', 'rows', 'screens', 'lab', 'library', 'resume',
   // the picture viewer, the recordings and the figures
-  'travel', 'passes', 'play', 'clips', 'cuts', 'model', 'paints', 'records', 'board', 'spotify', 'song', 'sources', 'english', 'swap',
+  'travel', 'passes', 'play', 'clips', 'pictures', 'model', 'paints', 'records', 'board', 'spotify', 'song', 'sources', 'english', 'swap',
   // on paper, and at the reader's own text size
   'print', 'textsize',
 ];

@@ -22,8 +22,8 @@ Most of the board updates itself now, from GitHub and Slack. That also changed w
 
 Our plan lived in one Google Sheet. You could see who was doing what, and when, at a glance.
 
-<figure data-note="typed in by hand, every one" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8">
-<img src="/writing/the-sheet/old-sheet.jpg" data-en alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week’s key dates and a row for the release stage, such as ‘R21 Dev + QA; R22 Dev’ and ‘R22 deploy’. Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824" data-phone="0 0 515 683">
+<figure data-note="typed in by hand, every one" data-target="12.6 21.4 7.6 2.8" data-target-phone="58.2 21.4 7.6 2.8">
+<img src="/writing/the-sheet/old-sheet.jpg" data-en alt="The September 2026 tab of the old planning sheet. Weeks run across the top from 9/1 to 9/18, with a row for the week’s key dates and a row for the release stage, such as ‘R21 Dev + QA; R22 Dev’ and ‘R22 deploy’. Below, each person has a colored block of rows, and each task is a merged cell, many with a Jira key like FTC-2055 typed under its title" loading="lazy" width="1310" height="824" data-spot="0 0 515 683">
 <figcaption>The old sheet, September 2026: a block of rows per person, the weeks across the top, and each task’s cell stretched over the days it took. The top rows hold the week’s key dates and release stage. Every Jira key was typed in by hand. Names blurred.</figcaption>
 </figure>
 
@@ -33,8 +33,8 @@ Notes from testing a release went to a third place, Notion. Initials in brackets
 
 So I built one tool for all of it, laid out like the sheet.
 
-<figure data-note="releases get their own row" data-target="17.6 11.2 3.2 2.6" data-target-phone="17.6 11.2 3.2 2.6">
-<img src="/writing/the-sheet/board.webp" alt="The tool’s timeline for three weeks in November. Days run across the top, and a release row under them marks QA and the day each release ships. Below, each of four people has a row of task cards that stretch across their days, each labeled with its release and ship date, like ‘R12 · 11/27 ships’" loading="lazy" width="2880" height="1395" data-small="1200" data-phone="0 0 826 1104">
+<figure data-note="releases get their own row" data-target="17.6 11.2 3.2 2.6" data-target-phone="74.6 11.2 3.2 2.6">
+<img src="/writing/the-sheet/board.webp" alt="The tool’s timeline for three weeks in November. Days run across the top, and a release row under them marks QA and the day each release ships. Below, each of four people has a row of task cards that stretch across their days, each labeled with its release and ship date, like ‘R12 · 11/27 ships’" loading="lazy" width="2880" height="1395" data-small="1200" data-spot="0 0 826 1104">
 <figcaption>The same layout in the tool. Each person still gets a row and the weeks still run across the top. Releases get a row of their own, and each task is a card across its days. The tasks and everyone but me are made up, and the labels are translated from Korean.</figcaption>
 </figure>
 
@@ -63,7 +63,7 @@ Then I added what the sheet couldn't do: one spec for both halves of a feature, 
 </figure>
 
 <figure>
-<img src="/writing/the-sheet/warnings.jpg" data-en alt="The timeline with a task’s detail panel open. A card for a newsletter feature in R32 has a warning triangle, and in the panel the BE tab and the backend assignee row carry the same triangle, beside the spec and its open questions" loading="lazy" width="1600" height="1139" data-phone="580 513 560 626">
+<img src="/writing/the-sheet/warnings.jpg" data-en alt="The timeline with a task’s detail panel open. A card for a newsletter feature in R32 has a warning triangle, and in the panel the BE tab and the backend assignee row carry the same triangle, beside the spec and its open questions" loading="lazy" width="1600" height="1139" data-spot="580 513 560 626">
 <figcaption>A plan check on the timeline. The backend half of a newsletter feature in R32 is scheduled to finish after its frontend, so its card and the BE tab in its details both carry a warning. Names blurred.</figcaption>
 </figure>
 
@@ -110,7 +110,7 @@ The first version needed a lot more to feel intuitive, like hotkeys and notifica
 A pull request on a branch named after the task moves the task through the statuses above. Ask the agent in a Slack thread and it turns the thread into tasks, split into FE and BE, with its reasoning on each and the thread as the source. A task holds what to build, how we'll know it's done and the decisions so far. Quotes and transcripts are one click away, and contract and pricing details stay out.
 
 <figure>
-<video data-clip="wide" src="/writing/the-sheet/request.mp4" width="1600" height="900" data-phone="0 0 656 850" data-play="58.5" aria-label="A request in a chat channel. The agent finds two earlier ones like it, and a task called ‘Owner-paid chatbots’ lands on the planning board for two people. Its details open, and when its pull request is merged its status changes from Planning to Merged to dev"></video>
+<video data-clip="wide" src="/writing/the-sheet/request.mp4" width="1600" height="900" data-play="58.5" aria-label="A request in a chat channel. The agent finds two earlier ones like it, and a task called ‘Owner-paid chatbots’ lands on the planning board for two people. Its details open, and when its pull request is merged its status changes from Planning to Merged to dev"></video>
 <figcaption>One request on its way to the board. Our agent finds two earlier ones like it, the task lands on the board for two people, and merging its pull request updates the status. The people, schools and tasks are made up, and the labels are translated from Korean. The chat and the search are illustrations.</figcaption>
 </figure>
 
@@ -153,7 +153,7 @@ We test each release together. When the notes were in Notion, the agent turned t
 Now the changes in a release sit on the left as a list of things to test. On the right you type what you found, paste a screenshot and name an owner, and it's a task when you press Enter. That has to be as quick as writing a note, or people go back to notes.
 
 <figure>
-<img src="/writing/the-sheet/testing-round.webp" alt="A testing round in the tool. On the left, the changes in the release to test, grouped by area. On the right, a box to type in, and under it the first five of ten things found, each with who reported it, its owner, its status and often a screenshot" loading="lazy" width="1920" height="688" data-phone="480 133 580 555">
+<img src="/writing/the-sheet/testing-round.webp" alt="A testing round in the tool. On the left, the changes in the release to test, grouped by area. On the right, a box to type in, and under it the first five of ten things found, each with who reported it, its owner, its status and often a screenshot" loading="lazy" width="1920" height="688" data-spot="480 133 580 555">
 <figcaption>A testing round for a release. The people, tasks and numbers are made up, and the labels are translated from Korean.</figcaption>
 </figure>
 

@@ -44,8 +44,8 @@ AI 에이전트한테 더 나은 레이아웃을 달라고 하면 몇 분 만에
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">이전</p><img src="/writing/redesign-skill/calendar-before.webp" alt="예전 교육 캘린더. 큰 빨간 글씨의 ‘10월’과 설명 한 줄, 월 선택과 범례가 먼저 나오고 그 아래에서야 첫 주가 시작된다" loading="lazy" width="1440" height="900" data-phone="245 0 522 708"></div>
-<div><p class="ba-l">이후</p><img src="/writing/redesign-skill/calendar-after.webp" alt="네 번째 시안. 헤더 한 줄과 툴바 한 줄 아래로 한 달이 다 보이고, 빠진 게 있는 교육에는 작은 표시가 붙어 있다" loading="lazy" width="1440" height="900" data-phone="220 0 522 708"></div>
+<div><p class="ba-l">이전</p><img src="/writing/redesign-skill/calendar-before.webp" alt="예전 교육 캘린더. 큰 빨간 글씨의 ‘10월’과 설명 한 줄, 월 선택과 범례가 먼저 나오고 그 아래에서야 첫 주가 시작된다" loading="lazy" width="1440" height="900" data-spot="245 0 522 708"></div>
+<div><p class="ba-l">이후</p><img src="/writing/redesign-skill/calendar-after.webp" alt="네 번째 시안. 헤더 한 줄과 툴바 한 줄 아래로 한 달이 다 보이고, 빠진 게 있는 교육에는 작은 표시가 붙어 있다" loading="lazy" width="1440" height="900" data-spot="220 0 522 708"></div>
 <figcaption>교육 캘린더, 2026년 10월. 이전은 교육을 하나도 넣지 않은 예전 화면이다. 이후는 네 번째 시안의 프로토타입이고, 기관과 강사는 지어냈다.</figcaption>
 </figure>
 
@@ -135,8 +135,8 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">이전, Personalize</p><img src="/writing/redesign-skill/studio-before.webp" alt="Personalize. 대화와 기억, 데이터 소스를 세는 넓고 어두운 배너가 있고, 그 아래 문장이 같은 수를 다시 센다. 맨 아래에는 카드 두 장이 있다" loading="lazy" width="1440" height="580" data-phone="345 76 572 340"></div>
-<div><p class="ba-l">이후, 스튜디오</p><img src="/writing/redesign-skill/studio-after.webp" alt="스튜디오. 내 챗봇, 메모리, 데이터 연동이 옆 목록 하나에 모여 있고, 그 위 작은 카드에 수가 적혀 있다. 옆에는 챗봇 두 개가 있다" loading="lazy" width="1440" height="580" data-phone="246 60 572 340"></div>
+<div><p class="ba-l">이전, Personalize</p><img src="/writing/redesign-skill/studio-before.webp" alt="Personalize. 대화와 기억, 데이터 소스를 세는 넓고 어두운 배너가 있고, 그 아래 문장이 같은 수를 다시 센다. 맨 아래에는 카드 두 장이 있다" loading="lazy" width="1440" height="580" data-spot="345 76 572 340"></div>
+<div><p class="ba-l">이후, 스튜디오</p><img src="/writing/redesign-skill/studio-after.webp" alt="스튜디오. 내 챗봇, 메모리, 데이터 연동이 옆 목록 하나에 모여 있고, 그 위 작은 카드에 수가 적혀 있다. 옆에는 챗봇 두 개가 있다" loading="lazy" width="1440" height="580" data-spot="246 60 572 340"></div>
 <figcaption>테스트 계정 화면이다. 수는 이제 작은 카드 하나에 한 번만 나온다. 채팅 제목과 챗봇 이름 하나는 흐리게 가렸다.</figcaption>
 </figure>
 

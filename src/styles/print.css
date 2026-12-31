@@ -53,8 +53,6 @@
   :is(figure, .figbox, .glance, pre, .todo, .slot, .towrite, .rows > li, .hlist, .wb){ break-inside:avoid; }
   .prose :is(p, li):has(> .sn){ break-inside:avoid; }   /* a note stays on the page of the line it belongs to */
   figcaption{ break-before:avoid; }
-  /* printed from a phone, a picture is its tall phone cut. As wide as the paper it would be taller than a page, and split over two */
-  .zoom picture:has(> source[data-crop]:not([media="all"])) > img{ width:auto; max-width:100%; height:auto; max-height:150mm; }
 
   /* the hand: a note sits above its picture. Its arrow is drawn for the window's layout, so it stays on the screen */
   svg.arrows{ display:none; }

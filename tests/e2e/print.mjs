@@ -26,7 +26,7 @@ export default async () => {
       ok(`print ${path}: figures end on the page's right edge`, !wide.length, JSON.stringify(wide)); }
     if (format === 'letter') ok(`print ${path}: whose page it is and how to write back, no menu`, pages[0].words.some((w) => w[4] === 'seanpark.page') && all.includes('@gmail.com') && !/한국어|English/.test(pages[0].words.slice(0, 12).map((w) => w[4]).join(' ')), pages[0].words.slice(0, 12).map((w) => w[4]).join(' '));
     await p.close(); }
-  // from a phone the home's picture is its tall phone cut, once taller than a page: it left one blank, ran over two and covered its caption
+  // from a phone: a picture taller than a page once left one blank, ran over two and covered its caption
   for (const path of ['/', '/ko/']) { const p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + path, { waitUntil: 'networkidle0' });
     await p.evaluate(async () => { const im = [...document.querySelectorAll('main img')]; im.forEach((i) => (i.loading = 'eager')); await Promise.race([Promise.all(im.map((i) => i.decode().catch(() => 0))), new Promise((r) => setTimeout(r, 5000))]); });
     const pages = words(await p.pdf({ format: 'letter', printBackground: false })), hit = pages.flatMap((x) => clash(x.words)), thin = pages.slice(1, -1).filter((x) => x.words.length < 4).length;

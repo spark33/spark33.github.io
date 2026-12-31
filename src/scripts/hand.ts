@@ -118,14 +118,11 @@ function box(r: DOMRect, dark = 1): Spot {
   const p = viewer!.querySelector('.vscroll')!.getBoundingClientRect(), pc = (n: number, of: number) => +(Math.max(0, n) / of * 100).toFixed(3) + '%';
   return { left: r.left, top: r.top, width: r.width, clip: `inset(${pc(p.top - r.top, r.height)} ${pc(r.right - p.right, r.width)} ${pc(r.bottom - p.bottom, r.height)} ${pc(p.left - r.left, r.width)} round 0px)`, dark };
 }
-// the part of the capture a phone figure shows (Zoom.astro, phone), as fractions: x, y, width, height
-const cropOf = (a: Element) => [...a.querySelectorAll<HTMLSourceElement>('source[data-crop]')].find((s) => matchMedia(s.media).matches)?.dataset.crop!.split(' ').map(Number);
 function inFigure(a: Element, full: DOMRect): Spot {
-  const im = a.querySelector('img')!, t = im.getBoundingClientRect(), crop = cropOf(a), [x, y, w, h] = crop || [0, 0, 1, 1], width = t.width / w;
+  const im = a.querySelector('img')!, t = im.getBoundingClientRect();
   // a capture with its own corners is cut to them already; any other gets the figure's radius, at the size it's drawn there
-  const r = crop || !im.style.getPropertyValue('--cx') ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r-figure')) * full.width / width : 0;
-  const pc = (n: number) => +(n * 100).toFixed(3) + '%';
-  return { left: t.left - x * width, top: t.top - y * t.height / h, width, clip: `inset(${pc(y)} ${pc(1 - x - w)} ${pc(1 - y - h)} ${pc(x)} round ${r.toFixed(1)}px)`, dark: 0 };
+  const r = !im.style.getPropertyValue('--cx') ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r-figure')) * full.width / t.width : 0;
+  return { left: t.left, top: t.top, width: t.width, clip: `inset(0% 0% 0% 0% round ${r.toFixed(1)}px)`, dark: 0 };
 }
 function midway(): Spot | null {
   if (!fly) return null;
@@ -156,7 +153,7 @@ const fileOf = (a: Element) => a.getAttribute('href') || (a as HTMLElement).data
 function offer(a: HTMLElement) {
   const im = a.querySelector('img')!, own = +im.getAttribute('width')!, drawn = im.getBoundingClientRect().width;
   if (!drawn || !own) return;
-  const more = !!cropOf(a) || Math.min(own, matchMedia(WIDE).matches ? own : 2 * innerWidth) >= drawn * MORE;
+  const more = Math.min(own, matchMedia(WIDE).matches ? own : 2 * innerWidth) >= drawn * MORE;
   if (more === a.hasAttribute('href')) return;
   if (more) { a.setAttribute('href', a.dataset.file!); a.setAttribute('aria-haspopup', 'dialog'); delete a.dataset.file; }
   else { a.dataset.file = a.getAttribute('href')!; a.removeAttribute('href'); a.removeAttribute('aria-haspopup'); }
@@ -203,10 +200,11 @@ function openViewer(a: HTMLAnchorElement, at?: { clientX: number; clientY: numbe
   img.style.cssText = src.style.cssText; // its corners
   const [nw, nh] = [+(src.getAttribute('width') || src.naturalWidth), +(src.getAttribute('height') || src.naturalHeight)];
   viewer.style.setProperty('--nw', String(nw)); viewer.style.setProperty('--ar', String(nh / nw));
-  // what the figure shows (a part of the capture, or a smaller copy) holds its place until the whole of it has loaded
-  const crop = cropOf(a);
-  if (crop || src.currentSrc !== img.src) { const [x, y, w, h] = crop || [0, 0, 1, 1], pos = (o: number, s: number) => (s < 1 ? o / (1 - s) * 100 : 0) + '%'; img.style.background = `url("${src.currentSrc}") ${pos(x, w)} ${pos(y, h)} / ${w * 100}% ${h * 100}% no-repeat`;
-    img.style.setProperty('--as-cut', src.getBoundingClientRect().width / w + 'px'); } // never smaller here than it was in the figure (v2.css)
+  // a smaller copy, when that's what the figure shows, holds its place until the file has loaded
+  if (src.currentSrc !== img.src) img.style.background = `url("${src.currentSrc}") 0 0 / 100% 100% no-repeat`;
+  // on a phone the figure is the whole capture, too small to read: a tap opens it on its spot (data-spot, figures.ts), as wide as the figure
+  const spot = matchMedia(WIDE).matches ? undefined : src.dataset.spot?.split(' ').map(Number);
+  if (spot) img.style.setProperty('--as-spot', src.getBoundingClientRect().width / spot[2] + 'px'); // v2.css
   // the caption without its links (they would leave the page from inside the viewer)
   const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
   const note = a.closest('figure')?.querySelector('.sw-note:not([hidden])')?.textContent || ''; // its words are translated: say so here too
@@ -214,9 +212,9 @@ function openViewer(a: HTMLAnchorElement, at?: { clientX: number; clientY: numbe
   viewer.setAttribute('aria-label', words ? note + words : src.alt); // named by its caption: the picture says its own alt
   from = a; root.classList.add('viewing');
   viewer.showModal();
-  // where it starts: on the figure's part, with all of it in view; or with the spot you clicked still under the pointer; or at the left edge, unless the picture's point is at its right one (data-start)
+  // where it starts: on its spot, with all of that in view; or with the spot you clicked still under the pointer; or at the left edge, unless the picture's point is at its right one (data-start)
   const sc = pane(), { width: W, height: H } = img.getBoundingClientRect(); viewer.scrollTop = 0;
-  if (crop) sc.scrollTo(crop[0] * W, (crop[1] + crop[3]) * H - sc.clientHeight);
+  if (spot) sc.scrollTo(spot[0] * W, (spot[1] + spot[3]) * H - sc.clientHeight);
   else if (at && matchMedia(WIDE).matches) { const t = src.getBoundingClientRect(), p = sc.getBoundingClientRect(); sc.scrollTo((at.clientX - t.left) / t.width * W - at.clientX + p.left, (at.clientY - t.top) / t.height * H - at.clientY + p.top); }
   else sc.scrollTo(src.dataset.start === 'right' ? W : 0, 0);
   pans();
