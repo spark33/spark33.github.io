@@ -63,10 +63,10 @@ export const size = async (u) => {
   return 'no size';
 };
 
-// what the picture on a card shows in words or colors that is no longer on the page
+// what the picture on a card says that is no longer on the page
 export const gone = (card, p) => p.evaluate((shows) => {
-  const flat = (s) => s.replace(/[\s\u2060]+/g, ''), m = document.querySelector('main'), t = flat(m.textContent), h = m.innerHTML;
-  return shows.filter((s) => !t.includes(flat(s)) && !h.includes('--c:' + s));
+  const flat = (s) => s.replace(/[\s\u2060]+/g, ''), t = flat(document.querySelector('main').textContent);
+  return shows.filter((s) => !t.includes(flat(s)));
 }, card.shows || []);
 
 // in the page: everything that sticks out of the window sideways

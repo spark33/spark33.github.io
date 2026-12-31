@@ -1,7 +1,8 @@
 import fs from 'node:fs';
-import { B, ROOT, sleep, ok, mk, launch } from '../helpers.mjs';
-import { NOTED, WIDE, PHONE } from '../../src/data/noted.ts';
-import { fileOf, pick } from '../../src/lib/noted.ts';
+import { createHash } from 'node:crypto';
+import { B, CARDS, ROOT, sleep, ok, mk, launch } from '../helpers.mjs';
+import { NOTED, WIDE, PHONE, CARD } from '../../src/data/noted.ts';
+import { fileOf, noted, pick } from '../../src/lib/noted.ts';
 const PEN = JSON.parse(fs.readFileSync(ROOT + 'src/data/strip-pen.json', 'utf8'));
 
 // The home's strip: the pictures have no blue around them, the screens in them are the piece's own files with pen notes that cover nothing on them, one you click travels to its story, a mouse can drag the row, and nothing
@@ -49,6 +50,11 @@ export default async () => {
     ok(`strip ${w} ${l}: a screen's alt says all the pen says, and a phone gets its own cut`, got.every((g) => NOTED[g.id] ? NOTED[g.id].wide.pen.every((x) => !x.say || g.alt.includes(pick(x.say, l).join(' '))) && g.src === `/strip/${g.id}-${l}${w < 768 ? '-phone' : ''}.webp` : g.alt === ''), JSON.stringify(got));
     await p.close(); }
 
+  // a piece's share card: drawn from what noted.ts says now (og.mjs leaves a sum of it), with notes big enough for a chat preview
+  for (const [s, n] of Object.entries(NOTED)) for (const l of ['en', 'ko']) {
+    const small = n.card.pen.filter((q) => q.say && pick(q.size, l) < 43), sum = createHash('sha1').update(`<div class="noted" data-on="blue">${noted(n.card, l, CARD)}</div>`).digest('hex');
+    ok(`share card ${s} ${l}: drawn from noted.ts as it is now, its notes 43px or more`, !small.length && CARDS[`/og/${l === 'ko' ? 'ko/' : ''}${s}.jpg`].pen === sum, JSON.stringify(small));
+  }
   // a click: the page jumps at once, the copy starts on the picture and ends on its figure, then it's gone
   for (const [w, h, mobile] of [[1440, 900, false], [820, 1180, false], [390, 844, true]]) for (const L of ['', '/ko']) {
     const p = await mk({ w, h, mobile });
