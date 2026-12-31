@@ -1034,7 +1034,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 /* the one picture whose point is too small whole: a phone shows its spot, the same file moved behind the frame (data-part, src/lib/figures.ts) */
 @media screen and (max-width:35em){
   .expand a.zoom[data-part]{ display:flow-root; position:relative; overflow:clip; aspect-ratio:var(--ar); }
-  .expand a.zoom[data-part] img{ width:calc(var(--w) * 100%); max-width:none; margin:calc(var(--y) * -100%) 0 0 calc(var(--x) * -100%); border-radius:0; outline:0; }
+  .expand a.zoom[data-part] img{ width:calc(var(--w) * 100%); max-width:none; margin:calc(var(--y) * -100%) 0 0 calc(var(--x) * -100%); outline:0; }
   .expand a.zoom[data-part]::after{ content:""; position:absolute; inset:0; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; }
 }
 /* a recording at rest: its poster and one play button in the middle; the whole picture is the target (src/lib/figures.ts) */
