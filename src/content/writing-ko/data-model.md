@@ -10,7 +10,7 @@ glance: [["방법", "CRRUD: CRUD에서 조회를 목록과 상세로 나눠, 엔
 해마다 12월이면 수백만 명이 데이터베이스 쿼리 결과를 캡처해서 올린다. 스포티파이 랩드(Wrapped)는 1년 치 재생 기록을 곡과 아티스트별로 묶어 순위를 매긴 것이다.
 
 <figure>
-<img src="/writing/data-model/wrapped.webp" alt="2026년 스포티파이 랩드의 휴대폰 화면 다섯 개. 저마다 1월 1일부터 11월 15일까지의 순위 목록이고 재생 횟수 칸이 있다. 곡은 배드 버니의 EoO 74회, ADÉLA의 Ain’t in LA 73회, 영 마이애미의 Spend Dat 65회 순이다. 나머지는 플레이리스트, 앨범, 팟캐스트, 아티스트다" loading="lazy" width="1458" height="633" data-phone="24 281 287 328">
+<img src="/writing/data-model/wrapped.webp" alt="2026년 스포티파이 랩드의 휴대폰 화면 다섯 개. 저마다 1월 1일부터 11월 15일까지의 순위 목록이고 재생 횟수 칸이 있다. 곡은 배드 버니의 EoO 74회, ADÉLA의 Ain’t in LA 73회, 영 마이애미의 Spend Dat 65회 순이다. 나머지는 플레이리스트, 앨범, 팟캐스트, 아티스트다" loading="lazy" width="1458" height="633" data-spot="24 281 287 328">
 <figcaption>2026년 랩드 순위 뒤에 있는 숫자들(Listening Receipts). 곡과 플레이리스트는 재생 횟수순이고 나머지 셋은 저마다 다른 기준으로 순위를 매긴다. <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">2026년 12월, 스포티파이의 설명 글에서.</a></figcaption>
 </figure>
 

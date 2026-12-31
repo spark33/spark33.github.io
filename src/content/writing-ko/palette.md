@@ -113,13 +113,13 @@ BAZE의 코드는 원래 챗봇을 만드는 콘솔에서 출발했다. 색은 �
 9월 말부터 하고 있는 일이다. 알약 모양 버튼, 빈 상태 화면, 그라데이션 카드를 평평하게 만들었다. 그라데이션과 색 카드가 있던 자리에는 이제 콜라주 일러스트 서른세 점이 들어간다. 로그인 배너, 요금제 카드, 크레딧 구매 코인 같은 곳이다.
 
 <figure>
-<video data-clip src="/writing/palette/screens.mp4" width="1600" height="900" data-phone="0 0 960 540" data-small aria-label="흰색과 파란색이던 7월의 스토어가 크림색 바탕에 흑백 산 콜라주가 있는 11월의 스토어로 바뀐다. 이어서 앱 화면 아홉 개가 파란색에서 먹색과 크림색으로 차례차례 바뀐다"></video>
+<video data-clip src="/writing/palette/screens.mp4" width="1600" height="900" data-small aria-label="흰색과 파란색이던 7월의 스토어가 크림색 바탕에 흑백 산 콜라주가 있는 11월의 스토어로 바뀐다. 이어서 앱 화면 아홉 개가 파란색에서 먹색과 크림색으로 차례차례 바뀐다"></video>
 <figcaption>2026년 7월과 11월의 스토어. 이어서 앱 화면 아홉 개가 차례로 바뀐다. 학교와 사람, 숫자는 지어냈다. 일러스트는 우리 팀 디자이너가 작업했다.</figcaption>
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">파랑, 7월</p><img src="/writing/palette/studio-jul.webp" alt="7월의 챗봇 목록. 한 줄에 카드가 네 장씩 있고, 카드마다 위쪽에 연한 초록 그라데이션과 넓은 파란색 채팅하기 버튼이 있다. 그 위에 파란색 새 챗봇 버튼이 있다" loading="lazy" width="1333" height="770" data-phone="11 156 500 480"></div>
-<div><p class="ba-l">먹색과 크림색, 11월</p><img src="/writing/palette/studio-nov.webp" alt="11월의 같은 목록. 크림색 바탕에 카드가 두 장씩 있고, 흰 카드에 가는 테두리와 테두리만 있는 작은 채팅하기 버튼이 있다. 그 위에 검은색 새 챗봇 버튼 하나가 있다" loading="lazy" width="1333" height="770" data-phone="316 185 500 480"></div>
+<div><p class="ba-l">파랑, 7월</p><img src="/writing/palette/studio-jul.webp" alt="7월의 챗봇 목록. 한 줄에 카드가 네 장씩 있고, 카드마다 위쪽에 연한 초록 그라데이션과 넓은 파란색 채팅하기 버튼이 있다. 그 위에 파란색 새 챗봇 버튼이 있다" loading="lazy" width="1333" height="770" data-spot="11 156 500 480"></div>
+<div><p class="ba-l">먹색과 크림색, 11월</p><img src="/writing/palette/studio-nov.webp" alt="11월의 같은 목록. 크림색 바탕에 카드가 두 장씩 있고, 흰 카드에 가는 테두리와 테두리만 있는 작은 채팅하기 버튼이 있다. 그 위에 검은색 새 챗봇 버튼 하나가 있다" loading="lazy" width="1333" height="770" data-spot="316 185 500 480"></div>
 <figcaption>스튜디오의 내 챗봇 목록, 2026년 7월과 11월. 초록 그라데이션과 파란 버튼을 없앴고, 검은 버튼은 새 챗봇 하나뿐이다. 학교와 챗봇, 날짜는 지어냈다.</figcaption>
 </figure>
 

@@ -52,7 +52,7 @@ export const parts = (lang: Lang): [string, Part[]][] => {
       { id: 'end', name: 'End of a piece', use: 'Tonight’s moon after the last line, a way to write back, then what to read next. The case study ends on three rows too.', src: ['KeepReading'], samples: [{ sel: '.prose > p:last-child', from: '/work/the-sheet/', whole: true }, { sel: '.pfoot' }, { sel: '.keep .sec-head' }], phone: 300 },
     ]],
     ['Pictures', [
-      { id: 'picture', name: 'Picture', use: 'A real screen, big. A click opens it at full size; a phone gets a cut it can read.', src: ['Zoom'], samples: [{ sel: '.fig.expand', from: '/work/baze/' }], phone: 700 },
+      { id: 'picture', name: 'Picture', use: 'A real screen, big. A click opens it at full size; on a phone a tap opens it on the part to read.', src: ['Zoom'], samples: [{ sel: '.fig.expand', from: '/work/baze/' }], phone: 700 },
       { id: 'strip', name: 'Strip', use: 'The home page only. One picture per piece: a real screen with pen notes, or its message. It runs off the right edge; a picture you click travels to its story, and a mouse can drag the row. Each picture has one small motion, one picture after another, and a button under the row stops it. The case study and the product are under it.', samples: [{ sel: '.strip', from: '/', take: 2, states: press('li:first-child a') }], phone: 320 },
       { id: 'lead', name: 'Lead picture', use: 'Opens a piece, across the page. Its hand note sits over it.', src: ['LeadSplit'], samples: [{ sel: '.pbody > .lead', from: '/work/the-sheet/' }], phone: 720 },
       { id: 'noted', name: 'Picture with a hand note', use: 'When one spot is the point. The note hangs in the margin and never sits on the picture.', samples: [{ sel: '.prose figure:has(.mnote)' }], phone: 780 },

@@ -13,7 +13,7 @@ glance: [["Method", "CRRUD: CRUD with Read split into list and details, asked of
 Every December, millions of people post a screenshot of a database query. Spotify Wrapped is a year of your plays, grouped by song and artist and ranked.
 
 <figure>
-<img src="/writing/data-model/wrapped.webp" alt="Five phone screens from Spotify Wrapped 2026, each a ranked list for January 1 to November 15 with a Streams column. Top songs starts with EoO by Bad Bunny at 74, Ain’t in LA by ADÉLA at 73 and Spend Dat by Yung Miami at 65. The others are playlists, albums, podcasts and artists" loading="lazy" width="1458" height="633" data-phone="24 281 287 328">
+<img src="/writing/data-model/wrapped.webp" alt="Five phone screens from Spotify Wrapped 2026, each a ranked list for January 1 to November 15 with a Streams column. Top songs starts with EoO by Bad Bunny at 74, Ain’t in LA by ADÉLA at 73 and Spend Dat by Yung Miami at 65. The others are playlists, albums, podcasts and artists" loading="lazy" width="1458" height="633" data-spot="24 281 287 328">
 <figcaption>Listening Receipts, the numbers behind the 2026 Wrapped. Songs and playlists are ranked by streams; the other three have formulas of their own. <a href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/">From Spotify’s explainer, December 2026.</a></figcaption>
 </figure>
 

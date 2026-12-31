@@ -47,8 +47,7 @@ const blocks = ([['tldr', v.tldr, BAZE.tldr], ['bet', t.bet, BAZE.bet], ['call',
     {/* the product itself, as wide as the page: the model picker */}
     <section class="wrap screen">
       <figure class="fig expand">
-        <Zoom src="/work/baze/picker.webp" width={2283} height={1323} alt={v.picker.alt} lang={lang} en={lang === 'en'} corner={40}
-          phone={{ src: '/work/baze/picker-phone.webp', x: 435, y: 0, width: 786, height: 1122 }} />
+        <Zoom src="/work/baze/picker.webp" width={2283} height={1323} alt={v.picker.alt} lang={lang} en={lang === 'en'} corner={40} spot={[435, 0, 786, 1122]} />
         {lang === 'en' && <div class="swap"><span class="sw-note">{v.swap.note} </span><a class="link" href="/work/baze/picker.webp" role="button" data-label={v.swap.show} data-astro-reload>{v.swap.hide}</a></div>}
         <figcaption>{v.picker.cap}</figcaption>
       </figure>

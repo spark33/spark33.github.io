@@ -117,13 +117,13 @@ A white send arrow on coral is below the 3:1 that WCAG asks of icons. The guide 
 We've been at it since late September. We flattened pills, empty states and gradient cards. Thirty-three collage illustrations now fill the places gradients and colored cards used to: the login banner, the plan cards, the credit-purchase coin.
 
 <figure>
-<video data-clip="wait" data-en src="/writing/palette/screens.mp4" width="1600" height="900" data-phone="0 0 960 540" data-small aria-label="The app’s Store in July, white and blue with a centered title, turns into the Store in November, cream with a black and white collage of a mountain. Then nine pages of the app turn from blue to ink and cream one after another"></video>
+<video data-clip="wait" data-en src="/writing/palette/screens.mp4" width="1600" height="900" data-small aria-label="The app’s Store in July, white and blue with a centered title, turns into the Store in November, cream with a black and white collage of a mountain. Then nine pages of the app turn from blue to ink and cream one after another"></video>
 <figcaption>The Store in July and in November 2026, then nine of the app’s pages changing over. The still is translated; the film is in Korean. The school, the people and the numbers are made up. Illustrations by our designer.</figcaption>
 </figure>
 
 <figure class="ba wide">
-<div><p class="ba-l">Blue, July</p><img src="/writing/palette/studio-jul.webp" data-en alt="A page of eight chatbots in July: four cards to a row, each with a pale green gradient across its top and a wide blue Chat button, and a blue New button above them" loading="lazy" width="1333" height="770" data-phone="11 156 500 480"></div>
-<div><p class="ba-l">Ink and cream, November</p><img src="/writing/palette/studio-nov.webp" data-en alt="The same chatbots in November on a cream page: two cards to a row, white with a thin outline and a small outlined Chat button, and one black New button above them" loading="lazy" width="1333" height="770" data-phone="316 185 500 480"></div>
+<div><p class="ba-l">Blue, July</p><img src="/writing/palette/studio-jul.webp" data-en alt="A page of eight chatbots in July: four cards to a row, each with a pale green gradient across its top and a wide blue Chat button, and a blue New button above them" loading="lazy" width="1333" height="770" data-spot="11 156 500 480"></div>
+<div><p class="ba-l">Ink and cream, November</p><img src="/writing/palette/studio-nov.webp" data-en alt="The same chatbots in November on a cream page: two cards to a row, white with a thin outline and a small outlined Chat button, and one black New button above them" loading="lazy" width="1333" height="770" data-spot="316 185 500 480"></div>
 <figcaption>Your chatbots in Studio, July and November 2026. The green gradients and the blue buttons are gone, and New is the one black button. The school, the chatbots and the dates are made up.</figcaption>
 </figure>
 

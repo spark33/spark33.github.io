@@ -17,8 +17,8 @@ links: [["BAZE 케이스 스터디", "/work/baze/"], ["에이전트가 리디자
 
 계획은 구글 시트 한 장에 있었다. 누가 언제 무엇을 하는지 한눈에 보였다.
 
-<figure data-note="전부 손으로 적어 넣었다" data-target="12.6 21.4 7.6 2.8" data-target-phone="28.4 21.4 6.6 2.8">
-<img src="/writing/the-sheet/old-sheet.jpg" alt="예전 계획 시트의 2026년 9월 탭. 위쪽에 9/1부터 9/18까지 주가 이어지고, 그 아래 주요 날짜 줄과 ‘R21 Dev + QA; R22 Dev’, ‘R22 배포’ 같은 릴리스 단계 줄이 있다. 그 밑으로 사람마다 색이 다른 몇 줄이 있고, 작업은 합친 칸 하나씩이며 제목 아래에 FTC-2055 같은 Jira 키가 적혀 있다" loading="lazy" width="1310" height="824" data-phone="0 0 515 683">
+<figure data-note="전부 손으로 적어 넣었다" data-target="12.6 21.4 7.6 2.8" data-target-phone="58.2 21.4 7.6 2.8">
+<img src="/writing/the-sheet/old-sheet.jpg" alt="예전 계획 시트의 2026년 9월 탭. 위쪽에 9/1부터 9/18까지 주가 이어지고, 그 아래 주요 날짜 줄과 ‘R21 Dev + QA; R22 Dev’, ‘R22 배포’ 같은 릴리스 단계 줄이 있다. 그 밑으로 사람마다 색이 다른 몇 줄이 있고, 작업은 합친 칸 하나씩이며 제목 아래에 FTC-2055 같은 Jira 키가 적혀 있다" loading="lazy" width="1310" height="824" data-spot="0 0 515 683">
 <figcaption>예전 시트, 2026년 9월. 사람마다 몇 줄씩 쓰고 위에는 주를 늘어놓았다. 작업 칸은 걸린 날짜만큼 합쳤다. 맨 위 줄에는 그 주의 주요 날짜와 릴리스 단계를 적었고, Jira 키는 전부 손으로 적어 넣었다. 이름은 가렸다.</figcaption>
 </figure>
 
@@ -28,8 +28,8 @@ links: [["BAZE 케이스 스터디", "/work/baze/"], ["에이전트가 리디자
 
 그래서 시트 모양을 그대로 살려, 셋으로 나눠 하던 일을 한곳에서 하는 도구를 만들었다.
 
-<figure data-note="릴리스는 따로 한 줄" data-target="17.6 11.2 3.2 2.6" data-target-phone="17.6 11.2 3.2 2.6">
-<img src="/writing/the-sheet/board.webp" alt="11월의 3주를 보여 주는 도구의 타임라인. 위쪽에 날짜가 이어지고, 그 아래 릴리스 줄에 QA 기간과 출시일이 표시돼 있다. 밑으로 네 사람이 한 줄씩 있고, 작업 카드가 걸린 날짜만큼 늘어서 있다. 카드마다 ‘R12 · 11/27 ships’처럼 릴리스와 출시일이 붙어 있다" loading="lazy" width="2880" height="1395" data-small="1200" data-phone="0 0 826 1104">
+<figure data-note="릴리스는 따로 한 줄" data-target="17.6 11.2 3.2 2.6" data-target-phone="74.6 11.2 3.2 2.6">
+<img src="/writing/the-sheet/board.webp" alt="11월의 3주를 보여 주는 도구의 타임라인. 위쪽에 날짜가 이어지고, 그 아래 릴리스 줄에 QA 기간과 출시일이 표시돼 있다. 밑으로 네 사람이 한 줄씩 있고, 작업 카드가 걸린 날짜만큼 늘어서 있다. 카드마다 ‘R12 · 11/27 ships’처럼 릴리스와 출시일이 붙어 있다" loading="lazy" width="2880" height="1395" data-small="1200" data-spot="0 0 826 1104">
 <figcaption>시트 모양 그대로 만든 도구 화면. 사람마다 한 줄이고 위에는 여전히 주가 이어진다. 릴리스는 따로 한 줄을 차지하고, 작업은 걸린 날짜만큼 카드로 이어진다. 나 말고는 사람도 작업도 지어냈고, 화면 속 글자는 영어로 옮긴 것이다.</figcaption>
 </figure>
 
@@ -58,7 +58,7 @@ links: [["BAZE 케이스 스터디", "/work/baze/"], ["에이전트가 리디자
 </figure>
 
 <figure>
-<img src="/writing/the-sheet/warnings.jpg" alt="작업 상세 패널을 연 타임라인. R32의 뉴스레터 기능 카드에 경고 삼각형이 있고, 패널에서도 BE 탭과 BE 담당자 줄에 같은 삼각형이 붙어 있다. 옆에는 스펙과 미결 질문이 보인다" loading="lazy" width="1600" height="1139" data-phone="580 513 560 626">
+<img src="/writing/the-sheet/warnings.jpg" alt="작업 상세 패널을 연 타임라인. R32의 뉴스레터 기능 카드에 경고 삼각형이 있고, 패널에서도 BE 탭과 BE 담당자 줄에 같은 삼각형이 붙어 있다. 옆에는 스펙과 미결 질문이 보인다" loading="lazy" width="1600" height="1139" data-spot="580 513 560 626">
 <figcaption>타임라인의 계획 점검. R32 뉴스레터 기능의 BE가 FE보다 늦게 끝나게 잡혀 있어서 카드와 상세의 BE 탭에 경고가 붙었다. 이름은 가렸다.</figcaption>
 </figure>
 
@@ -105,7 +105,7 @@ links: [["BAZE 케이스 스터디", "/work/baze/"], ["에이전트가 리디자
 브랜치 이름에 작업 키를 넣어 두면, PR을 열고 머지할 때 작업도 위의 상태를 따라 옮겨 간다. 슬랙 스레드에서 에이전트에게 부탁하면 스레드를 FE와 BE로 나뉜 작업으로 바꿔 준다. 작업마다 에이전트가 검토한 내용이 들어가고, 출처로 그 스레드가 붙는다. 무엇을 만들지, 어떻게 되면 끝난 건지, 지금까지 뭘 정했는지도 작업에 적혀 있다. 인용과 회의 녹취는 한 번 더 눌러야 나오고, 계약이나 가격 얘기는 넣지 않는다.
 
 <figure>
-<video data-clip="wide" src="/writing/the-sheet/request.mp4" width="1600" height="900" data-phone="0 0 656 850" data-play="58.5" aria-label="채팅 채널에 올라온 요청 하나. 에이전트가 비슷한 예전 요청 두 건을 찾아내고, ‘Owner-paid chatbots’라는 작업이 두 사람의 줄에 올라간다. 작업 상세가 열리고, PR이 머지되자 상태가 Planning에서 Merged to dev로 바뀐다"></video>
+<video data-clip="wide" src="/writing/the-sheet/request.mp4" width="1600" height="900" data-play="58.5" aria-label="채팅 채널에 올라온 요청 하나. 에이전트가 비슷한 예전 요청 두 건을 찾아내고, ‘Owner-paid chatbots’라는 작업이 두 사람의 줄에 올라간다. 작업 상세가 열리고, PR이 머지되자 상태가 Planning에서 Merged to dev로 바뀐다"></video>
 <figcaption>요청 하나가 보드에 오르기까지. 에이전트가 비슷한 예전 요청 두 건을 찾아내고, 작업이 두 사람의 줄에 올라간다. PR을 머지하면 상태도 따라 바뀐다. 사람과 학교, 작업은 지어냈고 화면 속 글자는 영어로 옮겼다. 채팅과 검색 장면은 이해를 돕는 그림이다.</figcaption>
 </figure>
 
@@ -148,7 +148,7 @@ links: [["BAZE 케이스 스터디", "/work/baze/"], ["에이전트가 리디자
 지금은 이번 릴리스에서 바뀐 것들이 왼쪽에 테스트 목록으로 뜬다. 오른쪽에 발견한 걸 적고, 스크린샷을 붙이고, 담당자를 정한 다음 엔터를 누르면 바로 작업이 된다. 메모만큼 빨라야 한다. 안 그러면 다들 다시 메모로 돌아간다.
 
 <figure>
-<img src="/writing/the-sheet/testing-round.webp" alt="도구의 테스트 화면. 왼쪽에는 이번 릴리스에서 테스트할 변경 사항이 영역별로 있고, 오른쪽에는 입력란과 발견한 것 열 개 중 다섯 개가 보이는 표가 있다. 줄마다 보고한 사람과 담당자, 상태가 있고 스크린샷이 붙은 것도 많다" loading="lazy" width="1920" height="688" data-phone="480 133 580 555">
+<img src="/writing/the-sheet/testing-round.webp" alt="도구의 테스트 화면. 왼쪽에는 이번 릴리스에서 테스트할 변경 사항이 영역별로 있고, 오른쪽에는 입력란과 발견한 것 열 개 중 다섯 개가 보이는 표가 있다. 줄마다 보고한 사람과 담당자, 상태가 있고 스크린샷이 붙은 것도 많다" loading="lazy" width="1920" height="688" data-spot="480 133 580 555">
 <figcaption>릴리스 하나를 테스트하는 화면. 사람과 작업, 숫자는 지어냈고, 화면 속 글자는 영어로 옮긴 것이다.</figcaption>
 </figure>
 

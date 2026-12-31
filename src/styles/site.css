@@ -1029,8 +1029,7 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 
 /* ============ 9. Pictures that open or play ============ */
 
-.zoom picture{ display:contents; }
-/* a phone cut shows a part of the capture, so a note's target has its place in the cut (inline, src/lib/figures.ts) */
+/* on a phone the note stands over its picture and points at another place in it (data-target-phone, src/lib/figures.ts) */
 @media (max-width:35em){ .target[style*="--pl"]{ left:var(--pl) !important; top:var(--pt) !important; width:var(--pw) !important; height:var(--ph) !important; } }
 /* a recording at rest: its poster and one play button in the middle; the whole picture is the target (src/lib/figures.ts) */
 .vplay{ position:absolute; inset:0; display:grid; place-items:center; border-radius:var(--r-figure); }
@@ -1041,7 +1040,6 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 .vplay[style]{ place-items:start center; }   /* a poster with words in its middle says how far down the button goes (data-play) */
 .vplay[style] svg{ position:relative; top:var(--play); translate:0 -50%; }
 /* a clip: a picture with a short silent film laid over it once it plays, and a small button in the corner to stop it or see it again */
-.clip picture{ display:contents; }
 :is(.prose, .pbody > .lead) .clip video{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; opacity:0; pointer-events:none; }
 :is(.prose, .pbody > .lead) .clip.on video{ opacity:1; pointer-events:auto; }
 .clip-b{ position:absolute; right:var(--s3); bottom:var(--s3); display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; }
