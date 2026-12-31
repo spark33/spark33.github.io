@@ -23,6 +23,10 @@ export default async () => {
     ok('strip: no border, a hairline of ink at 6%, on the card gray', css.every((c) => /^0px rgba\(17, 17, 17, 0\.06\) 0px 0px 0px 1px inset rgb\(243, 243, 243\) 20px$/.test(c)), css[0]);
 
     // the screen is the file the piece shows, only cut and sized: the same cut drawn here is the same picture everywhere the pen didn't go. Four px off and it isn't
+    for (const [s, n] of Object.entries(NOTED)) for (const l of ['en', 'ko']) { // the piece's share card says the same in pen, big enough for a chat preview
+      const said = (x) => x.pen.filter((q) => q.say).map((q) => pick(q.say, l).join(' ').replace(/\s+/g, ' ')).sort().join('|');
+      ok(`share card ${s} ${l}: the same notes as its picture on the home, 43px or more`, said(n.card) === said(n.wide) && n.card.pen.every((q) => !q.say || pick(q.size, l) >= 43), said(n.card));
+    }
     for (const [s, n] of Object.entries(NOTED)) for (const l of ['en', 'ko']) for (const [side, [W, H], end] of [['wide', WIDE, ''], ['phone', PHONE, '-phone']]) {
       const { screen, pen: steps } = n[side], screens = [screen], pen = PEN[`${s}-${l}${end}`], boxes = pen.filter((q) => q.w > 8).map((q) => { const [x0, y, x1] = q.d.match(/[\d.]+/g).map(Number); return [x0, y - q.w / 2, x1, y + q.w / 2]; }), [r, bare] = await p.evaluate(async (screens, pen, boxes, W, H, still, bare) => {
         const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; }, a = await load(still), k = a.naturalWidth / W, a_w = a.naturalWidth, a_h = a.naturalHeight, out = [];

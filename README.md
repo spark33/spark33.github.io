@@ -72,3 +72,4 @@ A live build leaves out the workbench (`/lab/`, `/v6-preview/`: `src/lib/workben
   caption, translate it for the English page (`node scripts/translate-shots.mjs case-picker`), then remake the share cards.
 - Share cards come from one template, `scripts/og-card.html`, filled in by `node scripts/og.mjs`. Rerun it when a title, a dek or a figure a card
   shows changes; the e2e suite fails when a card is missing or out of date. Only pictures with nothing private go on a card.
+  Four pieces show the same marked-up screen there as on the home: `card` in `src/data/noted.ts`.

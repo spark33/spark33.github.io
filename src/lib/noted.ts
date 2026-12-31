@@ -12,14 +12,15 @@ export function noted({ screen, pen, by }: Side, lang: Lang, [W, H]: readonly [n
     + (by ? `<span class="by" style="right:${px(by.at[0])};top:${px(by.at[1])};font-size:${px(by.size)}">${by.lines[lang].join('<br>')}</span>` : '');
   if (bare) return shown;
   const X = (n: number) => l + (n - x) / scale, Y = (n: number) => t + (n - y) / scale, end = (id: string, p: number, q: number) => `<i class="spot" id="${id}" style="${box(p, q, 1, 1)}"></i>`;
+  const on = W > 600 && !screen.dark ? ' on' : ''; // what the pen puts on the screen itself, on a card
   return shown + pen.map((s, i) => {
     const id = `to-${i}`;
     if ('ring' in s) { // the kit's oval stands 1.2em high and .27em out at each side, so the ring that's wanted gives the size of the type
       const [rx, ry, rw, rh] = pick(s.ring, lang), em = rh / scale / 1.2;
-      return `<i class="spot" data-pen="circle-${s.open ? 3 : 2}" style="font-size:${px(em)};${box(X(rx) + .27 * em, Y(ry + rh / 2) - .35 * em, rw / scale - .54 * em, .7 * em)}"></i>`;
+      return `<i class="spot${on}" data-pen="circle-${s.open ? 3 : 2}" style="font-size:${px(em)};${box(X(rx) + .27 * em, Y(ry + rh / 2) - .35 * em, rw / scale - .54 * em, .7 * em)}"></i>`;
     }
-    if ('line' in s) { const [[p, q], [p2, q2]] = s.line; return end(id, X(p2), Y(q2)) + `<i class="spot" data-pen="connector-3" data-to="#${id}" data-from="right" data-at="left" data-flip style="font-size:${px(W < 400 ? 18 : 25)};${box(X(p), Y(q), 1, 1)}"></i>`; }
-    const [p, q] = pick(s.at, lang);
-    return (s.arrow ? end(id, ...s.arrow[1]) : '') + `<span class="n" data-pen="note-1${s.arrow ? ` arrow-1" data-to="#${id}" data-from="${s.arrow[0]}` : ''}" style="left:${px(p)};top:${px(q)};font-size:${px(pick(s.size, lang))}">${pick(s.say, lang).join('<br>')}</span>`;
+    if ('line' in s) { const [[p, q], [p2, q2]] = s.line; return end(id, X(p2), Y(q2)) + `<i class="spot${on}" data-pen="connector-3" data-to="#${id}" data-from="right" data-at="left" data-flip style="font-size:${px(W < 400 ? 18 : 25)};${box(X(p), Y(q), 1, 1)}"></i>`; }
+    const [p, q] = pick(s.at, lang), over = p > l && p < l + w && q > t && q < t + h;
+    return (s.arrow ? end(id, ...s.arrow[1]) : '') + `<span class="n${over ? on : ''}" data-pen="note-1${s.arrow ? ` arrow-1" data-to="#${id}" data-from="${s.arrow[0]}` : ''}" style="left:${px(p)};top:${px(q)};font-size:${px(pick(s.size, lang))}">${pick(s.say, lang).join('<br>')}</span>`;
   }).join('');
 }

@@ -29,15 +29,8 @@
  "/og/palette.jpg": {
   "title": "Rebranding FactChat as Baze: colors in one place, hierarchy screen by screen",
   "shows": [
-   "#45EC88",
-   "#343543",
-   "#1751D0",
-   "#9117D0",
-   "#F5EDE0",
-   "#252525",
-   "#FF8680",
-   "#DA483E",
-   "#48607A"
+   "using blue to show people where to look first",
+   "The green gradients and the blue buttons are gone"
   ]
  },
  "/strip/palette-en.webp": {
@@ -50,8 +43,7 @@
  "/og/redesign-skill.jpg": {
   "title": "Teaching an AI agent to research before it redesigns a UI",
   "shows": [
-   "287px of header",
-   "104px at most"
+   "a title, a month picker and a legend above the first day"
   ]
  },
  "/strip/redesign-skill-en.webp": {
@@ -81,18 +73,7 @@
  "/og/the-sheet.jpg": {
   "title": "We replaced Jira with a board that updates itself",
   "shows": [
-   "Planning",
-   "기획 중",
-   "Ready",
-   "개발 준비 완료",
-   "PR opened",
-   "진행 중",
-   "Merged to dev",
-   "dev 머지",
-   "On staging",
-   "staging 머지",
-   "On main",
-   "완료"
+   "tell from either one alone what had shipped"
   ]
  },
  "/strip/the-sheet-en.webp": {
@@ -135,15 +116,8 @@
  "/og/ko/palette.jpg": {
   "title": "팩트챗이 BAZE가 되기까지: 색은 한곳에서, 위계는 화면마다",
   "shows": [
-   "#45EC88",
-   "#343543",
-   "#1751D0",
-   "#9117D0",
-   "#F5EDE0",
-   "#252525",
-   "#FF8680",
-   "#DA483E",
-   "#48607A"
+   "어디부터 봐야 하는지를 파란색으로 보여 주고 있었는데",
+   "초록 그라데이션과 파란 버튼을 없앴고"
   ]
  },
  "/strip/palette-ko.webp": {
@@ -156,8 +130,7 @@
  "/og/ko/redesign-skill.jpg": {
   "title": "AI 에이전트가 리디자인 전에 먼저 조사하게 만들기",
   "shows": [
-   "헤더 287px",
-   "104px 이하"
+   "첫 날짜가 나오기 전에 제목과 월 선택, 범례가 있었다"
   ]
  },
  "/strip/redesign-skill-ko.webp": {
@@ -187,18 +160,7 @@
  "/og/ko/the-sheet.jpg": {
   "title": "Jira를 걷어 내고 알아서 갱신되는 보드를 만들었다",
   "shows": [
-   "기획 중",
-   "스펙을 정하는 단계",
-   "개발 준비 완료",
-   "개발 시작 전",
-   "진행 중",
-   "PR을 열면",
-   "dev 머지",
-   "dev에 머지되면",
-   "staging 머지",
-   "스테이징",
-   "완료",
-   "main에 들어가면"
+   "뭐가 나갔는지는 어느 한쪽만 봐서는 알 수 없었다"
   ]
  },
  "/strip/the-sheet-ko.webp": {

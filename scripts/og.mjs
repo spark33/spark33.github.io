@@ -32,15 +32,14 @@ const front = (md) => {
 const shot = (file, w, x, y) => `<div class="shot" style="background-image:url(${file});background-size:${w}px auto;background-position:${-x}px ${-y}px"></div>`;
 const all = (md, re, n) => { const m = [...md.matchAll(re)]; if (m.length !== n) throw new Error(`${re} found ${m.length}, not ${n}: the piece changed, look at its card again`); return m; };
 const ART = {
-  home: () => [shot('/work/baze/picker.webp', 1800, 345, 0)],
+  home: (lang) => [shot(`/work/baze/picker${lang === 'en' ? '-en' : ''}.webp`, 1800, 345, 0)],
   baze: () => ['<div class="full" style="background-image:url(/work/baze/decks.webp)"></div>'],
-  'the-sheet': (_, md) => { const m = all(md.match(/<figure class="flow">[\s\S]*?<\/figure>/)[0], /<li( class="gh")?>([^<]+)<small[^>]*>([^<]+)<\/small><\/li>/g, 6); return [`<div class="flow">${m.map(([, gh, b, s]) => `<div${gh || ''}><b>${b}</b><span>${s}</span></div>`).join('')}</div>`, m.flatMap((x) => [x[2], x[3]])]; },
-  palette: (_, md) => { const m = all(md, /<li style="--c:(#[0-9A-F]{6})">/g, 9); return [`<div class="paints">${m.map((x) => `<i style="background:${x[1]}"></i>`).join('')}</div>`, m.map((x) => x[1])]; },
-  'data-model': (lang) => [`<div class="noted" data-on="blue">${noted(NOTED['data-model'].card, lang, CARD)}</div>`, NOTED['data-model'].from[lang]],
-  'redesign-skill': (_, md) => { const m = all(md, /--h:(\d+)px"><span>([^<]+)</g, 2); return [`<div class="screens">${m.map((x) => `<div><b style="height:${x[1] * .8}px">${x[2]}</b><i></i></div>`).join('')}</div>`, m.map((x) => x[2])]; },
   sola: (lang) => { const l = forLang(lang).SOLA_DAY.find((x) => x.t === '09:17'), [ask] = all(l.m, lang === 'ko' ? /밀린 일:.*?\?/g : /Overdue:.*?\?/g, 1)[0]; return [`<div class="msg"><time>${l.t}</time><div><span>${l.who.split(' · ')[0]}</span><q>${esc(ask)}</q></div></div>`, [l.t, ask]]; },
   resume: (r) => { const m = r.experience.map((j) => [j.org, j.role.replace(/ \(.*/, ''), j.when]); return [`<div class="jobs">${m.map(([o, ...x]) => `<div><b>${esc(o)}</b>${x.map((y) => `<span>${esc(y)}</span>`).join('')}</div>`).join('')}</div>`, m.flat()]; },
 };
+
+// a piece with a screen marked up in pen shows that, the same thought as its picture on the home (noted.ts)
+for (const [slug, { card, from }] of Object.entries(NOTED)) ART[slug] = (lang) => [`<div class="noted" data-on="blue">${noted(card, lang, CARD)}</div>`, from[lang]];
 
 // The home's strip shows its pictures at 325 to 576px wide, so what's in them is big. sola's is its message, set in ink on the card gray; the
 // other four are real screens with pen notes, drawn at the size they're shown: the pen's line doesn't grow with the type.
@@ -49,7 +48,7 @@ const STRIP = { sola: ART.sola };
 const cards = [];
 for (const lang of ['en', 'ko']) {
   const ko = lang === 'ko', dir = ko ? 'public/og/ko/' : 'public/og/', src = ko ? 'src/content/writing-ko/' : 'src/content/writing/';
-  cards.push({ out: ko ? 'public/og-ko.png' : 'public/og.png', lang, title: UI[lang].v2.claim, art: ART.home()[0] });
+  cards.push({ out: ko ? 'public/og-ko.png' : 'public/og.png', lang, title: UI[lang].v2.claim, lines: true, art: ART.home(lang)[0] });
   const { BAZE } = forLang(lang);
   cards.push({ out: dir + 'baze.jpg', lang, title: BAZE.title, dek: BAZE.blurb.split(/(?<=\.)\s/)[0], art: ART.baze()[0] });
   for (const f of fs.readdirSync(path.join(root, src)).filter((f) => f.endsWith('.md')).sort()) {
@@ -110,7 +109,7 @@ async function trace() {
   return { lines, fits };
 }
 for (const c of cards) {
-  const put = { pen: c.size || c.art?.includes('class="noted"') ? kit : '', fonts, lang: c.lang, name: UI[c.lang].name, cls: c.size ? 'strip noted' : c.strip ? 'strip' : c.art ? '' : 'plain', title: esc(c.title), dek: c.dek ? `<p class="dek">${esc(c.dek)}</p>` : '', art: c.art || '' };
+  const put = { pen: c.size || c.art?.includes('class="noted"') ? kit : '', fonts, lang: c.lang, name: UI[c.lang].name, cls: c.size ? 'strip noted' : c.strip ? 'strip' : c.art ? '' : 'plain', title: c.lines ? esc(c.title).replace(/\. /, '.<br>') : esc(c.title), dek: c.dek ? `<p class="dek">${esc(c.dek)}</p>` : '', art: c.art || '' };
   card = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => put[k]);
   const [w, h] = c.size ?? [1200, c.strip ? 750 : 630], dpr = c.size ? Math.min(3, 1200 / w) : 1;
   await page.setViewport({ width: w, height: h, deviceScaleFactor: dpr });
@@ -122,7 +121,7 @@ for (const c of cards) {
     let s = parseFloat(getComputedStyle(h).fontSize);
     if (last !== h && !document.body.matches('.plain')) for (let d = 32; d > 24 && last.getBoundingClientRect().right > 1136; ) last.style.fontSize = (d -= 1) + 'px';
     while (!strip && s > 40 && (last.getBoundingClientRect().bottom > room || h.getBoundingClientRect().height > s * 2.6)) h.style.fontSize = (s -= 2) + 'px';
-    const art = document.querySelector('.msg, .jobs, .flow');
+    const art = document.querySelector('.msg, .jobs');
     return { s, ok: (strip || (last.getBoundingClientRect().bottom <= room && last.getBoundingClientRect().right <= 1137)) && document.documentElement.scrollWidth <= innerWidth && (!art || (art.getBoundingClientRect().bottom <= f.bottom - 20 && [...art.querySelectorAll('*')].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === 'inline'))) };
   });
   if (!fit.ok) { bad++; console.error('does not fit', c.out); }
