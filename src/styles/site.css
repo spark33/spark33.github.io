@@ -1031,6 +1031,12 @@ html:not(.still, .been) [data-page=home] .strip li{ animation:strip-in var(--t-r
 
 /* on a phone the note stands over its picture and points at another place in it (data-target-phone, src/lib/figures.ts) */
 @media (max-width:35em){ .target[style*="--pl"]{ left:var(--pl) !important; top:var(--pt) !important; width:var(--pw) !important; height:var(--ph) !important; } }
+/* the one picture whose point is too small whole: a phone shows its spot, the same file moved behind the frame (data-part, src/lib/figures.ts) */
+@media screen and (max-width:35em){
+  .expand a.zoom[data-part]{ display:flow-root; position:relative; overflow:clip; aspect-ratio:var(--ar); }
+  .expand a.zoom[data-part] img{ width:calc(var(--w) * 100%); max-width:none; margin:calc(var(--y) * -100%) 0 0 calc(var(--x) * -100%); outline:0; }
+  .expand a.zoom[data-part]::after{ content:""; position:absolute; inset:0; border-radius:var(--r-figure); outline:1px solid var(--line); outline-offset:-1px; }
+}
 /* a recording at rest: its poster and one play button in the middle; the whole picture is the target (src/lib/figures.ts) */
 .vplay{ position:absolute; inset:0; display:grid; place-items:center; border-radius:var(--r-figure); }
 .vplay svg{ width:64px; height:64px; fill:var(--ink); transition:transform var(--dur-feedback) var(--ease-out); }

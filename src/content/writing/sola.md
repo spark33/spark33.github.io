@@ -12,7 +12,7 @@ glance: [["Built", "A Slack assistant on Claude Code for my mail, calendar and s
 figure: ["4 → 1", "morning reminders at most, before and after October\u00a013,\u00a02026"]
 ---
 
-sola runs on Claude Code, and I talk to it in Slack. It reads my calendar and Gmail, writes email drafts but never sends them, keeps the expense sheet I share with my partner, and remembers things in a git repo of markdown files.[^1]
+sola runs on Claude Code, and I talk to it in Slack. It reads my calendar and Gmail, writes email drafts and sends one only after I've approved it, keeps the expense sheet I share with my partner, and remembers things in a git repo of markdown files.[^1]
 
 ## One message a morning
 

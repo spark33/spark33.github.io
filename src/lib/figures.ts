@@ -9,6 +9,8 @@
 // A figure shows the whole capture at every width, a phone too. data-spot is the part a tap opens on there, big enough to read:
 //   <img src="/writing/the-sheet/board.webp" width="2880" height="1395" data-spot="0 0 826 1104">
 // in px of the capture: left, top, width, height. Without one a tap opens the left edge.
+// data-part beside it is the one exception (Sean, 2026-12-31): the picture's point is too small to see when it's whole, so a phone shows only
+// the spot. It's the same file, moved behind its frame (site.css, 9).
 // data-small="1200" is for a big capture a phone can show whole: a copy that many px wide, <file>-1200.webp, which the browser takes when it's
 // all the figure needs. The viewer still opens the file itself.
 // A capture in Korean, on an English page, shows with its words translated, and a line under it brings the original back
@@ -20,7 +22,7 @@ const MIN = 480; // px: narrower captures don't open
 const SIZES = '(max-width:47.99em) calc(100vw - 40px), (max-width:88em) calc(100vw - 96px), 82rem'; // a figure is never wider than this
 const EN = / data-en(="")?(?=[\s/>])/; // the Markdown pass writes it as data-en=""
 const attr = (tag: string, k: string) => tag.match(new RegExp(` ${k}="([^"]*)"`))?.[1];
-const n1 = (x: number) => String(Math.round(x * 10) / 10);
+const n1 = (x: number) => String(Math.round(x * 10) / 10), n3 = (x: number) => String(+x.toFixed(5));
 const nums = (s: string) => s.split(' ').map(Number);
 /** The part of a capture a tap opens on, as fractions (x y width height), for the viewer (hand.ts). */
 export const spotAttr = (w: number, h: number, [x, y, cw, ch]: number[]) => [x / w, y / h, cw / w, ch / h].map((n) => +n.toFixed(5)).join(' ');
@@ -35,7 +37,7 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
       const file = attr(img, 'src')!; original ||= file;
       return img.replace(EN, ` data-other="${file}"`).replace(` src="${file}"`, ` src="${file.replace(/\.\w+$/, '-en.webp')}"`);
     }
-    const spot = attr(img, 'data-spot');
+    const spot = attr(img, 'data-spot'), part = / data-part/.test(img) ? nums(spot!) : null;
     zoomed = true;
     let before = '', after = '', layer = '';
     if (note && !used) {
@@ -47,9 +49,9 @@ export const expand = (html: string, open: string, swap: { show: string; hide: s
       after = `<span class="target" id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%${phone}" aria-hidden="true"></span>`;
     }
     const file = attr(img, 'src')!, en = EN.test(img), src = en ? file.replace(/\.\w+$/, '-en.webp') : file, small = attr(img, 'data-small'),
-      pic = img.replace(/ data-spot="[^"]*"/, spot ? ` data-spot="${spotAttr(W, H, nums(spot))}"` : '').replace(/ data-small="[^"]*"/, small ? ` srcset="${src.replace(/\.\w+$/, `-${small}.webp`)} ${small}w, ${src} ${W}w" sizes="${SIZES}"` : '').replace(EN, '').replace(file, src);
+      pic = img.replace(/ data-part(="")?/, '').replace(/ data-spot="[^"]*"/, spot ? ` data-spot="${spotAttr(W, H, nums(spot))}"` : '').replace(/ data-small="[^"]*"/, small ? ` srcset="${src.replace(/\.\w+$/, `-${small}.webp`)} ${small}w, ${src} ${W}w" sizes="${SIZES}"` : '').replace(EN, '').replace(file, src);
     if (en) original ||= file;
-    return `<div class="figbox${layer}">${before}<a class="zoom" href="${src}"${en ? ` data-other="${file}"` : ''} aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>`;
+    return `<div class="figbox${layer}">${before}<a class="zoom"${part ? ` data-part style="--w:${n3(W / part[2])};--x:${n3(part[0] / part[2])};--y:${n3(part[1] / part[2])};--ar:${part[2]}/${part[3]}"` : ''} href="${src}"${en ? ` data-other="${file}"` : ''} aria-haspopup="dialog" data-astro-reload><span class="sr-only">${open}</span>${pic}</a>${after}</div>`;
   }).replace(/(?=<figcaption)/, () => original && `<div class="swap"><span class="sw-note">${swap.note} </span><a class="link" href="${original}" role="button" data-label="${swap.show}" data-astro-reload>${swap.hide}</a></div>\n`);
   if (!zoomed) return tag + body;
   const clean = tag.replace(/ data-(note|target|target-phone)="[^"]*"/g, '');

@@ -63,7 +63,7 @@ Then I added what the sheet couldn't do: one spec for both halves of a feature, 
 </figure>
 
 <figure>
-<img src="/writing/the-sheet/warnings.jpg" data-en alt="The timeline with a task’s detail panel open. A card for a newsletter feature in R32 has a warning triangle, and in the panel the BE tab and the backend assignee row carry the same triangle, beside the spec and its open questions" loading="lazy" width="1600" height="1139" data-spot="580 513 560 626">
+<img src="/writing/the-sheet/warnings.jpg" data-en alt="The timeline with a task’s detail panel open. A card for a newsletter feature in R32 has a warning triangle, and in the panel the BE tab and the backend assignee row carry the same triangle, beside the spec and its open questions" loading="lazy" width="1600" height="1139" data-spot="580 513 560 626" data-part>
 <figcaption>A plan check on the timeline. The backend half of a newsletter feature in R32 is scheduled to finish after its frontend, so its card and the BE tab in its details both carry a warning. Names blurred.</figcaption>
 </figure>
 

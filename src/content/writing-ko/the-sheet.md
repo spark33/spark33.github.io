@@ -58,7 +58,7 @@ links: [["BAZE 케이스 스터디", "/work/baze/"], ["에이전트가 리디자
 </figure>
 
 <figure>
-<img src="/writing/the-sheet/warnings.jpg" alt="작업 상세 패널을 연 타임라인. R32의 뉴스레터 기능 카드에 경고 삼각형이 있고, 패널에서도 BE 탭과 BE 담당자 줄에 같은 삼각형이 붙어 있다. 옆에는 스펙과 미결 질문이 보인다" loading="lazy" width="1600" height="1139" data-spot="580 513 560 626">
+<img src="/writing/the-sheet/warnings.jpg" alt="작업 상세 패널을 연 타임라인. R32의 뉴스레터 기능 카드에 경고 삼각형이 있고, 패널에서도 BE 탭과 BE 담당자 줄에 같은 삼각형이 붙어 있다. 옆에는 스펙과 미결 질문이 보인다" loading="lazy" width="1600" height="1139" data-spot="580 513 560 626" data-part>
 <figcaption>타임라인의 계획 점검. R32 뉴스레터 기능의 BE가 FE보다 늦게 끝나게 잡혀 있어서 카드와 상세의 BE 탭에 경고가 붙었다. 이름은 가렸다.</figcaption>
 </figure>
 

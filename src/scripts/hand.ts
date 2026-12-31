@@ -118,11 +118,13 @@ function box(r: DOMRect, dark = 1): Spot {
   const p = viewer!.querySelector('.vscroll')!.getBoundingClientRect(), pc = (n: number, of: number) => +(Math.max(0, n) / of * 100).toFixed(3) + '%';
   return { left: r.left, top: r.top, width: r.width, clip: `inset(${pc(p.top - r.top, r.height)} ${pc(r.right - p.right, r.width)} ${pc(r.bottom - p.bottom, r.height)} ${pc(p.left - r.left, r.width)} round 0px)`, dark };
 }
+// how wide the figure is drawn: its picture, or its frame when that shows a part of it (data-part, figures.ts)
+const shown = (a: Element) => Math.min(a.getBoundingClientRect().width, a.querySelector('img')!.getBoundingClientRect().width);
 function inFigure(a: Element, full: DOMRect): Spot {
-  const im = a.querySelector('img')!, t = im.getBoundingClientRect();
+  const im = a.querySelector('img')!, t = im.getBoundingClientRect(), f = (a as HTMLElement).dataset.part === undefined ? t : a.getBoundingClientRect(), pc = (n: number, of: number) => +(Math.max(0, n) / of * 100).toFixed(3) + '%';
   // a capture with its own corners is cut to them already; any other gets the figure's radius, at the size it's drawn there
   const r = !im.style.getPropertyValue('--cx') ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r-figure')) * full.width / t.width : 0;
-  return { left: t.left, top: t.top, width: t.width, clip: `inset(0% 0% 0% 0% round ${r.toFixed(1)}px)`, dark: 0 };
+  return { left: t.left, top: t.top, width: t.width, clip: `inset(${pc(f.top - t.top, t.height)} ${pc(t.right - f.right, t.width)} ${pc(t.bottom - f.bottom, t.height)} ${pc(f.left - t.left, t.width)} round ${r.toFixed(1)}px)`, dark: 0 };
 }
 function midway(): Spot | null {
   if (!fly) return null;
@@ -151,7 +153,7 @@ function leaveViewer() {
 const WIDE = '(min-width:48em)', MORE = 1.2;
 const fileOf = (a: Element) => a.getAttribute('href') || (a as HTMLElement).dataset.file!;
 function offer(a: HTMLElement) {
-  const im = a.querySelector('img')!, own = +im.getAttribute('width')!, drawn = im.getBoundingClientRect().width;
+  const im = a.querySelector('img')!, own = +im.getAttribute('width')!, drawn = shown(a);
   if (!drawn || !own) return;
   const more = Math.min(own, matchMedia(WIDE).matches ? own : 2 * innerWidth) >= drawn * MORE;
   if (more === a.hasAttribute('href')) return;
@@ -204,7 +206,7 @@ function openViewer(a: HTMLAnchorElement, at?: { clientX: number; clientY: numbe
   if (src.currentSrc !== img.src) img.style.background = `url("${src.currentSrc}") 0 0 / 100% 100% no-repeat`;
   // on a phone the figure is the whole capture, too small to read: a tap opens it on its spot (data-spot, figures.ts), as wide as the figure
   const spot = matchMedia(WIDE).matches ? undefined : src.dataset.spot?.split(' ').map(Number);
-  if (spot) img.style.setProperty('--as-spot', src.getBoundingClientRect().width / spot[2] + 'px'); // v2.css
+  if (spot) img.style.setProperty('--as-spot', shown(a) / spot[2] + 'px'); // v2.css
   // the caption without its links (they would leave the page from inside the viewer)
   const words = cap ? [...cap.childNodes].filter((n) => (n as HTMLElement).tagName !== 'A').map((n) => n.textContent).join('').trim() : '';
   const note = a.closest('figure')?.querySelector('.sw-note:not([hidden])')?.textContent || ''; // its words are translated: say so here too
