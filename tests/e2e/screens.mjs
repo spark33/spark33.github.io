@@ -56,13 +56,13 @@ export default async () => {
     const ko = (s) => /[가-힣]/.test(s);
     ok(`ko meta ${path}: description, og, twitter, image alt and JSON-LD are Korean; Korean card`, [k.d, k.og, k.tw, k.alt, k.twAlt, k.ld].every(ko) && /\/og-ko\.png$|\/og\/ko\/baze\.jpg$/.test(k.img), JSON.stringify(k));
   }
-  // the Store's pictures have no phone cut (2026-12-31; "swap" checks which file shows), so a tap has to open each one on its search box: at the right in the old Store, at the left in the new one
+  // the case study's screens have no phone cut (2026-12-31; "swap" checks which file shows), so a tap has to open each one on its point: the search box at the right in the old Store and at the left in the new one, and where the page starts in Studio
   for (const L of ['', '/ko']) {
     const p = await mk({ w: 390, h: 844, mobile: true }); await p.goto(B + L + '/work/baze/', { waitUntil: 'networkidle0' });
-    for (const [f, x0, x1] of [['store-before', 912, 1172], ['search-before', 912, 1172], ['store-after', 28, 560], ['search-after', 28, 560]]) {
+    for (const [f, x0, x1] of [['store-before', 912, 1172], ['search-before', 912, 1172], ['store-after', 28, 560], ['search-after', 28, 560], ['studio-a', 28, 560], ['studio-b', 28, 560], ['studio-c', 36, 560]]) {
       const v = await p.evaluate(async (f, x0, x1) => { const a = document.querySelector(`.case .screens a.zoom[href*="${f}"]`); a.scrollIntoView({ block: 'center', behavior: 'instant' }); a.click(); const i = document.querySelector('.viewer img'); await i.decode();
         const b = i.getBoundingClientRect(), k = b.width / 1200; document.querySelector('.vclose').click(); return { w: Math.round(b.width), l: Math.round(b.left + x0 * k), r: Math.round(b.left + x1 * k), W: innerWidth }; }, f, x0, x1); await sleep(300);
-      ok(`screens 390 ${L || '/en'}: a tap opens ${f} at least twice the screen's width, with its search box in view`, v.w >= 2 * v.W - 1 && v.l >= 0 && v.r <= v.W, JSON.stringify(v)); }
+      ok(`screens 390 ${L || '/en'}: a tap opens ${f} at least twice the screen's width, with its point in view`, v.w >= 2 * v.W - 1 && v.l >= 0 && v.r <= v.W, JSON.stringify(v)); }
     await p.close();
   }
   for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {

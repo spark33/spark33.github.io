@@ -133,7 +133,7 @@
     [338,721,160,18,"Last saved Nov 20, 2025",{"s":12}], [735,720,50,20,"Chat",{"b":600}], [892,602,250,27,"English practice partner",{"s":18,"b":700}], [919,634,41,18,"Private",{"s":12}],
     [842,666,440,22,"Practice conversations in English, with corrections.",{"s":15}], [842,721,160,18,"Last saved Nov 20, 2025",{"s":12}], [1239,720,50,20,"Chat",{"b":600}]
   ] },
-  "case-studio-a": { "file": "work/baze/studio-a.webp", "phone": [0, 0, 600, 482], "font": "Pretendard", "size": 14, "boxes": [
+  "case-studio-a": { "file": "work/baze/studio-a.webp", "font": "Pretendard", "size": 14, "boxes": [
     [26,20,95,30,"Studio",{"s":24,"b":700}], [147,25,60,18,"Chatbots",{"s":12.5,"b":700,"a":"center"}], [210,25,54,18,"Memory",{"s":12.5,"b":600,"a":"center"}], [272,25,40,18,"Skills",{"s":12.5,"b":600,"a":"center"}],
     [325,25,82,18,"Connections",{"s":12.5,"b":600}], [1113,25,46,18,"New",{"s":14.5,"b":600}], [58,92,160,24,"My chatbots 6",{"s":18,"b":700}], [54,159,18,20,"F",{"s":16,"b":700,"a":"center"}],
     [92,150,210,18,"Financial ratios coach",{"s":14.5,"b":700}], [100,176,46,16,"School",{"s":12,"b":600,"a":"center"}], [41,206,335,18,"Explains ROE and debt ratio from your statements.",{"s":14}], [41,264,170,17,"214 chats · edited Oct 21",{"s":12}],
@@ -147,7 +147,7 @@
     [187,631,800,18,"Marketing team project (4P, STP): on a team of four, doing the research · presents in the second week of November",{"s":14}], [1130,457,29,12,"+4",{"s":12,"b":600,"a":"right"}], [1125,501,34,12,"+12",{"s":12,"b":600,"a":"right"}], [1130,545,29,12,"+6",{"s":12,"b":600,"a":"right"}],
     [1130,589,29,12,"+9",{"s":12,"b":600,"a":"right"}], [1130,633,29,12,"+8",{"s":12,"b":600,"a":"right"}]
   ] },
-  "case-studio-b": { "file": "work/baze/studio-b.webp", "phone": [0, 0, 600, 482], "font": "Pretendard", "size": 14, "boxes": [
+  "case-studio-b": { "file": "work/baze/studio-b.webp", "font": "Pretendard", "size": 14, "boxes": [
     [26,20,95,30,"Studio",{"s":24,"b":700}], [1113,25,46,18,"New",{"s":14.5,"b":600}], [69,71,65,18,"Chatbots 6",{"s":11.2,"b":700}], [163,71,84,18,"Memory 49",{"s":13.5,"b":600}],
     [279,71,62,18,"Skills 6",{"s":13.5,"b":600}], [375,71,130,18,"Connections 10",{"s":13.5,"b":600}], [66,124,150,18,"Search my chatbots",{"s":13.5}], [305,124,30,18,"All",{"s":13.5,"b":700,"a":"center"}],
     [362,124,70,18,"School 3",{"s":13.5,"b":600}], [462,124,68,18,"Private 3",{"s":13.5,"b":600}], [42,170,45,17,"Name",{"s":11.5,"b":600}], [688,170,60,17,"Visibility",{"s":11.5,"b":600}],
@@ -162,7 +162,7 @@
     [51,496,18,18,"A",{"s":14,"b":700,"a":"center"}], [85,487,260,18,"Cost accounting drills",{"s":14,"b":700}], [85,507,330,16,"Sets practice problems and grades your answers.",{"s":12}], [709,496,46,16,"Private",{"s":12,"b":600}],
     [896,497,60,16,"Sep 22",{"s":12}], [1069,496,48,18,"Chat",{"s":13.5,"b":600}]
   ] },
-  "case-studio-c": { "file": "work/baze/studio-c.webp", "phone": [0, 0, 600, 482], "font": "Pretendard", "size": 14, "boxes": [
+  "case-studio-c": { "file": "work/baze/studio-c.webp", "font": "Pretendard", "size": 14, "boxes": [
     [335,29,150,25,"My chatbots",{"s":18,"b":700}], [1113,32,46,18,"New",{"s":14.5,"b":600}], [61,54,21,24,"M",{"s":21,"b":700,"a":"center"}], [108,46,130,20,"Minji Kim",{"s":16,"b":700}],
     [108,70,190,16,"Hanbit University · Business, year 3",{"s":11}], [41,128,120,19,"Use memory",{"s":14,"b":700}], [42,185,60,18,"Chats",{"s":14}], [41,224,85,18,"Memories",{"s":14}],
     [42,262,100,18,"Connections",{"s":14}], [72,326,120,18,"My chatbots",{"s":14,"b":700}], [71,367,90,18,"Memory",{"s":14,"b":600}], [71,409,130,18,"Installed skills",{"s":14,"b":600}],
