@@ -17,5 +17,10 @@ export default async () => {
   await p.goto(B + '/?preview=off', { waitUntil: 'networkidle0' }); await sleep(300);
   ok('gate: ?preview=off forgets', p.url().endsWith('/under-construction/'));
   for (const path of ['/work/', '/about/', '/ko/about/', '/writing/', '/ko/writing/sola/']) { await p.goto(B + path).catch(() => {}); await sleep(1200); ok(`gate: ${path} is gated too`, p.url().endsWith('/under-construction/'), p.url()); }
-  await p.close();
+  // the page is built at the last deploy, but its year and moon are the visitor's now, in Seoul (2027-01-01: it said 2026 on New Year's Day)
+  const q = await ctx2.newPage(); await q.evaluateOnNewDocument((t) => { const D = Date; window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(t); } static now() { return t; } }; }, Date.UTC(2030, 11, 31, 15, 30));
+  const at = () => q.evaluate(() => [document.querySelector('footer').textContent.trim(), document.querySelector('.moon path').getAttribute('d')]);
+  await q.goto(B + '/under-construction/', { waitUntil: 'networkidle0' }); const now = await at(); await q.setJavaScriptEnabled(false); await q.reload({ waitUntil: 'load' }); const built = await at();
+  ok('gate: the year on the holding page is the one it is in Seoul, and the moon tonight’s', now[0] === 'Seoul, 2031' && now[1] !== built[1] && /^Seoul, 20\d\d$/.test(built[0]), JSON.stringify([now, built]));
+  await q.close(); await p.close();
 };

@@ -14,7 +14,7 @@ import { holdingLd, OG_IMAGE } from '../lib/seo';
 import { phaseNow, moonPath } from '../lib/moon';
 const moonD = moonPath(Math.min(Math.max(phaseNow(), .001), .999), 7.25, 9);
 const v = UI.en.v2, [user, host] = EMAIL.split('@'), said = (({ copied, picked, mailCopied, mailPicked }) => ({ copied, picked, mailCopied, mailPicked }))(CLIENT.en);
-const year = new Date().getFullYear();
+const year = new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul', year: 'numeric' });
 const home = new URL(import.meta.env.BASE_URL, Astro.site).href;
 const self = new URL('/under-construction/', Astro.site).href;
 const description = 'Sean Park leads product and frontend for Baze at Mindlogic in Seoul. A new site, with writing about building AI products, is on the way.';
@@ -92,9 +92,13 @@ const description = 'Sean Park leads product and frontend for Baze at Mindlogic 
         <div class="mail"><a id="mail" href={`mailto:${EMAIL}`}>{user}<wbr />@{host}</a><button type="button" aria-label={v.copy[1]} hidden>{v.copy[0]}</button><span class="sr-only" role="status"></span></div>
       </div>
     </main>
-    <footer class="meta">Seoul, {year}</footer>
+    <footer class="meta">Seoul, <span class="year">{year}</span></footer>
     <script>
       import { annotate } from '../annotate/annotate';
+      import { phaseNow, moonPath } from '../lib/moon';
+      // the page is as old as the last deploy; the moon and the year are tonight's in Seoul (without script, the deploy's)
+      document.querySelector('.moon path')!.setAttribute('d', moonPath(Math.min(Math.max(phaseNow(), .001), .999), 7.25, 9));
+      document.querySelector('.year')!.textContent = new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul', year: 'numeric' });
       // each block by itself: the body is always as tall as the window, so it wouldn't say when the text gets bigger
       document.querySelectorAll<HTMLElement>('h1, main > div').forEach((e) => annotate(e));
     </script>
