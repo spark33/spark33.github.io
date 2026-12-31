@@ -15,7 +15,7 @@ const sharpness = async () => {
   }
 };
 
-// Whole at every width (Sean, 2026-12-31): a figure shows all of its capture on a phone too, never a part and never another file, and a note's
+// Whole at every width (Sean, 2026-12-31): a figure shows all of its capture on a phone too, never a part (but one, below) and never another file, and a note's
 // arrow lands on its spot in it. A tap opens the capture on the part you can read (data-spot), that part as wide as the figure was
 const PIECES = ['the-sheet', 'redesign-skill', 'palette', 'data-model'];
 const whole = async () => {
@@ -30,10 +30,16 @@ const whole = async () => {
       ok(`pictures ${w} ${L}${path}: every capture is whole, and a note points inside its picture`, full(c) && (w > 390 || c.every((x) => x.arrow && (x.reach === null || x.reach >= 32))), JSON.stringify(c)); await p.close(); }
     let p = await mk({ w: 390, h: 844, mobile: true });
     for (const [path, n] of [['/work/baze/', 1], ['/work/the-sheet/', 4], ['/work/redesign-skill/', 4], ['/work/palette/', 2], ['/work/data-model/', 1]]) { await p.goto(B + L + path + '?still=1', { waitUntil: 'networkidle0' });
-      const v = await p.evaluate(async () => { const o = []; for (const s of document.querySelectorAll('main a.zoom img[data-spot]')) { s.scrollIntoView({ block: 'center', behavior: 'instant' }); s.loading = 'eager'; await s.decode(); const f = s.getBoundingClientRect(), a = s.closest('a'); a.click(); const i = document.querySelector('.viewer img'); await i.decode();
+      const v = await p.evaluate(async () => { const o = []; for (const s of document.querySelectorAll('main a.zoom img[data-spot]')) { s.scrollIntoView({ block: 'center', behavior: 'instant' }); s.loading = 'eager'; await s.decode(); const a = s.closest('a'), f = (a.dataset.part === undefined ? s : a).getBoundingClientRect(); a.click(); const i = document.querySelector('.viewer img'); await i.decode();
           const [x, y, w, h] = s.dataset.spot.split(' ').map(Number), v = i.getBoundingClientRect(), sc = document.querySelector('.viewer .vscroll').getBoundingClientRect(), top = v.top + y * v.height, end = top + h * v.height;
           o.push({ file: new URL(i.src).pathname === a.getAttribute('href') && i.naturalWidth === +i.getAttribute('width'), size: Math.abs(v.width - Math.min(i.naturalWidth, f.width / w)) <= 1, left: Math.abs(v.left + x * v.width - f.left) <= 1 || v.left + v.width <= innerWidth + 1, seen: end <= sc.bottom + 1 && (top >= sc.top - 1 || end - top > sc.height), px: +(v.width / i.naturalWidth).toFixed(2) }); document.querySelector('.vclose').click(); await new Promise((r) => setTimeout(r, 350)); } return o; });
       ok(`pictures 390 ${L}${path}: a tap opens the capture on its spot, as wide as the figure or at its own size, never under .4 of its pixels`, v.length === n && v.every((x) => x.file && x.size && x.left && x.seen && x.px >= .4), JSON.stringify(v)); }
+    // the one exception: the plan check's two warning triangles (at 976,539 and 763,1120 of its 1600x1139) are too small whole, so a phone shows its spot
+    for (const [w, part] of [[320, true], [390, true], [560, true], [561, false], [1440, false]]) { await p.setViewport({ width: w, height: 844, isMobile: w < 768, hasTouch: w < 768, deviceScaleFactor: 1 }); await p.goto(B + L + '/work/the-sheet/?still=1', { waitUntil: 'networkidle0' });
+      const v = await p.evaluate(async () => { const all = [...document.querySelectorAll('a.zoom[data-part]')], a = all[0], i = a.querySelector('img'); i.loading = 'eager'; a.scrollIntoView({ block: 'center', behavior: 'instant' }); await i.decode(); const f = a.getBoundingClientRect(), r = i.getBoundingClientRect(), k = r.width / 1600, near = (x, y) => Math.abs(x - y) <= 1;
+        return { n: all.length, open: a.hasAttribute('href'), spot: near(r.left + 580 * k, f.left) && near(r.top + 513 * k, f.top) && near(560 * k, f.width) && near(626 * k, f.height), whole: near(r.width, f.width) && near(r.height, f.height), signs: [[976, 539], [763, 1120]].every(([x, y]) => { const X = r.left + x * k, Y = r.top + y * k; return X > f.left && X < f.right && Y > f.top && Y < f.bottom; }), over: document.documentElement.scrollWidth - innerWidth }; });
+      ok(`pictures ${w} ${L || '/en'}: the plan check shows ${part ? 'its spot, both triangles in it' : 'the whole capture'}`, v.n === 1 && v.open && v.signs && v.over <= 0 && (part ? v.spot && !v.whole : v.whole), JSON.stringify(v)); }
+    await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
     // turned on its side and back, and reached by a link instead of a load (the page swap)
     await p.goto(B + L + '/work/the-sheet/?still=1', { waitUntil: 'networkidle0' });
     const where = () => p.evaluate(() => [...document.querySelectorAll('.post a.zoom')].map((a) => { const i = a.querySelector('img').getBoundingClientRect(), t = a.closest('.figbox').querySelector('.target')?.getBoundingClientRect(), g = a.closest('.figbox').querySelector('.mnote svg.pen path')?.getAttribute('d'); return [Math.round(i.height), t ? Math.round(t.left - i.left) : null, g || null]; }));
