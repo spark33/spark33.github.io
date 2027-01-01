@@ -8,7 +8,10 @@
 // else in the box is stronger, strike a line through the words, hl [top, height, r, g, b] a marker line behind the words, as long as they are. pad px cleared around the box too, for the faint noise a JPEG leaves around letters.
 // it: slanted. **Words** between double stars are set bold, one line to a box.
 // v: the ground fades from top to bottom, so the box is filled with a fade between the colors of its first and last rows.
+// h: the ground fades at a slant, so each column of the box is filled with a fade between its own top and bottom, which have to be clear of words.
+// runs: the same words cut into pieces, [words, color, weight], for a line in more than one color; [from, to] is a color that fades along its piece.
 // On a capture: small also writes <file>-en-<small>.webp (data-small),
+// q is the quality, when .88 makes a file much bigger than the original;
 // lossless is for one so small that compression would show. The run fails when words don't fit their box.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -25,7 +28,7 @@ for (const name of names) {
   await page.setContent(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=JetBrains+Mono:wght@700&display=block"><body style="margin:0"><canvas></canvas>`, { waitUntil: 'networkidle0' });
   const res = await page.evaluate(async (src, shot) => {
-    const q = shot.lossless ? 1 : .88, im = new Image(); im.src = src; await im.decode();
+    const q = shot.lossless ? 1 : shot.q || .88, im = new Image(); im.src = src; await im.decode();
     const c = document.querySelector('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = im.naturalWidth; c.height = im.naturalHeight; x.drawImage(im, 0, 0);
     const family = { Pretendard: '"Pretendard Variable"', Lexend: 'Lexend' }[shot.font], fails = [];
     await Promise.all([400, 600, 700].flatMap((w) => [family, '"JetBrains Mono"'].map((f) => document.fonts.load(`${w} 14px ${f}`, 'Aa1·→⇧“'))));
@@ -39,6 +42,8 @@ for (const name of names) {
       far.sort((p, q) => q[0] - p[0]); const best = far.slice(0, Math.max(4, far.length * .003 | 0)), ink = [0, 1, 2].map((j) => Math.round(best.reduce((s, [, i]) => s + d[i + j], 0) / best.length));
       x.fillStyle = `rgb(${ground})`; const p = o.pad || 0; x.fillRect(bx - p, by - p, w + 2 * p, h + 2 * p);
       if (o.v) { const row = (j) => [0, 1, 2].map((c) => { let n = 0; for (let k = 0; k < w; k++) n += d[(j * w + k) * 4 + c]; return Math.round(n / w); }), g = x.createLinearGradient(0, by, 0, by + h); g.addColorStop(0, `rgb(${row(0)})`); g.addColorStop(1, `rgb(${row(h - 1)})`); x.fillStyle = g; x.fillRect(bx, by, w, h); }
+      if (o.h) { const near = (k, j) => [0, 1, 2].map((c) => { let n = 0, m = 0; for (let q = Math.max(0, k - 4); q <= Math.min(w - 1, k + 4); q++) for (const r of [j, j + 1]) { n += d[(r * w + q) * 4 + c]; m++; } return Math.round(n / m); });
+        for (let k = 0; k < w; k++) { const g = x.createLinearGradient(0, by, 0, by + h); g.addColorStop(0, `rgb(${near(k, 0)})`); g.addColorStop(1, `rgb(${near(k, h - 2)})`); x.fillStyle = g; x.fillRect(bx + k, by, 1, h); } }
       x.save(); x.beginPath(); x.rect(bx, by, w, h); x.clip();
       const size = o.s || (tag ? 11 : shot.size), align = o.a || (tag ? 'center' : shot.align || 'left'), lines = words.split('\n');
       const face = (b) => `${o.it ? 'italic ' : ''}${b} ${size}px ${family}`; // **words** are set bold; it: slanted
@@ -47,6 +52,11 @@ for (const name of names) {
       if (o.strike) { x.fillStyle = `rgb(${o.c || ink})`; x.fillRect(bx + 2, by + (h >> 1), x.measureText(words).width, 1); }
       if (o.hl) { x.fillStyle = `rgb(${o.hl.slice(2)})`; x.fillRect(bx + 2, o.hl[0], x.measureText(words).width, o.hl[1]); }
       x.fillStyle = `rgb(${o.c || ink})`;
+      if (o.runs) { let at = bx + 2;
+        for (const [t, c, b] of o.runs) { x.font = face(b || o.b || 400); const tw = x.measureText(t).width; let f = `rgb(${c || o.c || ink})`;
+          if (Array.isArray(c?.[0])) { f = x.createLinearGradient(at, 0, at + tw, 0); c.forEach((q, i) => f.addColorStop(i, `rgb(${q})`)); }
+          x.fillStyle = f; x.fillText(t, at, by + (h + cap) / 2); at += tw; }
+        if (at > bx + w) fails.push(`${words}: ${Math.round(at - bx)} in ${w}`); x.restore(); continue; }
       lines.forEach((t, i) => {
         if (t.includes('**')) {
           const runs = t.split('**').map((s, k) => [s, face(k % 2 ? 700 : 400)]); let at = bx + 2;

@@ -77,9 +77,9 @@ By September 1 we had tried coral where the blue had been, and dropped it. A mai
 What got us through was the brand's other two colors, an azure and a mint. They worked in the same places the blue and violet had, so the old layouts held up while we rebuilt what was underneath. That's the version that went live in September.
 
 <figure class="ba wide">
-<div><p class="ba-l">Blue and violet, July</p><img src="/writing/palette/personalize-blue.webp" alt="The Personalize page in blue: a banner that runs from navy to violet, with a glowing blue ball, and two cards under it" loading="lazy" width="1280" height="784"></div>
-<div><p class="ba-l">Azure and mint, September</p><img src="/writing/palette/personalize-azure.webp" alt="The same page: the banner now runs from dark teal to green, and the layout is the same" loading="lazy" width="1280" height="784"></div>
-<figcaption>Personalize, a page about what the AI remembers, in the builds of July and September 2026. The screens are in Korean, with made-up data.</figcaption>
+<div><p class="ba-l">Blue and violet, July</p><img src="/writing/palette/personalize-blue.webp" data-en alt="The Personalize page in blue: a banner that runs from navy to violet, with a glowing blue ball, and two cards under it" loading="lazy" width="1280" height="784"></div>
+<div><p class="ba-l">Azure and mint, September</p><img src="/writing/palette/personalize-azure.webp" data-en alt="The same page: the banner now runs from dark teal to green, and the layout is the same" loading="lazy" width="1280" height="784"></div>
+<figcaption>Personalize, a page about what the AI remembers, in the builds of July and September 2026, with made-up data.</figcaption>
 </figure>
 
 ## Each color got one job
