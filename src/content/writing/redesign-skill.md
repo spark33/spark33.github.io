@@ -121,11 +121,9 @@ One reason was that the agent had drawn letters in place of the connector logos 
 
 None of them shipped as its own page. My call was to merge it into Studio, where people already make their chatbots. The overview mostly counted what was on the other tabs, so it went. Old links still land in the right place.
 
-<figure class="mo mo-join" data-a="Two pages" data-b="One page">
-<div class="mo-s">
-<div class="pg"><b class="gone">Personalize</b><span class="gone">Overview</span><span data-f>Memory</span><span data-f>Data connections</span></div>
-<div class="pg st"><b data-f>Studio</b><span data-f>My chatbots</span></div>
-</div>
+<figure class="ba join">
+<div><p class="ba-l">Before <span>Two pages</span></p><div class="pgs"><div class="pg"><b>Personalize</b><ul role="list"><li><del>Overview</del></li><li>Memory</li><li>Data connections</li></ul></div><div class="pg"><b>Studio</b><ul role="list"><li>My chatbots</li></ul></div></div></div>
+<div><p class="ba-l">After <span>One page</span></p><div class="pgs"><div class="pg"><b>Studio</b><ul role="list"><li>My chatbots</li><li>Memory</li><li>Data connections</li></ul></div></div></div>
 <figcaption>A drawing of what moved.</figcaption>
 </figure>
 
@@ -141,15 +139,9 @@ A professor had built a question bank and wanted advice on its UX. The menu had 
 
 The agent looked at how Canvas and Blackboard organize the same work. There, a course is something you're *in*, and everything you open belongs to it. We regrouped the menu around what a professor sits down to do.
 
-<figure class="mo mo-nav" data-a="By feature" data-b="By job">
-<div class="mo-s">
-<div class="g"><b>Home</b><div class="i"><span data-f style="--o:1">Overview</span></div></div>
-<div class="g"><b>Questions</b><div class="i"><span data-f style="--o:3">Question library</span><span data-f style="--o:4">AI questions</span><span data-f style="--o:5">Review</span><span data-f style="--o:8">Oral questions</span></div></div>
-<div class="g"><b>Exams</b><div class="i"><span data-f style="--o:6">Exam blueprint</span><span data-f style="--o:7">Interview exams</span></div></div>
-<div class="g"><b>Results</b><div class="i"><span data-f style="--o:9">Results</span></div></div>
-<div class="g"><b>Course setup</b><div class="i"><span data-f style="--o:2">Courses</span><span data-f style="--o:10">Export</span></div></div>
-<div class="g"><b>Help</b><div class="i"><span data-f style="--o:11">Guide</span></div></div>
-</div>
+<figure class="ba menu">
+<div><p class="ba-l">Before <span>By feature</span></p><div class="nv"><ul role="list"><li>Overview</li><li>Courses</li><li>Question library</li><li>AI questions</li><li>Review</li><li>Exam blueprint</li><li>Interview exams</li><li>Oral questions</li><li>Results</li><li>Export</li><li>Guide</li></ul></div></div>
+<div><p class="ba-l">After <span>By job</span></p><div class="nv by"><div><b>Home</b><ul role="list"><li>Overview</li></ul></div><div><b>Questions</b><ul role="list"><li>Question library</li><li>AI questions</li><li>Review</li><li>Oral questions</li></ul></div><div><b>Exams</b><ul role="list"><li>Exam blueprint</li><li>Interview exams</li></ul></div><div><b>Results</b><ul role="list"><li>Results</li></ul></div><div><b>Course setup</b><ul role="list"><li>Courses</li><li>Export</li></ul></div><div><b>Help</b><ul role="list"><li>Guide</li></ul></div></div></div>
 <figcaption>A drawing of the menu, with its labels translated. Everything is still there. The guide sits apart, under the five jobs.</figcaption>
 </figure>
 
@@ -165,11 +157,11 @@ The agent's first full version fixed the structure, then filled it to the edges.
 
 > Some of the designs have resulted in some very dense and verbose pages.
 
-<figure class="mo mo-bars" data-a="Its version" data-b="After my note">
-<div class="mo-s">
-<div class="bar"><span>New exam</span><i style="--a:68;--b:41"></i><em class="only-a">68</em><em class="only-b">41</em></div>
-<div class="bar"><span>Course setup</span><i style="--a:108;--b:31"></i><em class="only-a">108</em><em class="only-b">31</em></div>
-</div>
+<figure class="drop">
+<dl>
+<div><dt>New exam</dt><dd class="was" style="--n:68"><span>Its version</span><i></i><b>68</b></dd><dd style="--n:41"><span>After my note</span><i></i><b>41</b></dd></div>
+<div><dt>Course setup</dt><dd class="was" style="--n:108"><span>Its version</span><i></i><b>108</b></dd><dd style="--n:31"><span>After my note</span><i></i><b>31</b></dd></div>
+</dl>
 <figcaption>Buttons, fields and menus on the screen at 1920×1080. New exam went from 68 to 41, and Course setup from 108 to 31.</figcaption>
 </figure>
 

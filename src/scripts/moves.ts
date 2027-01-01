@@ -1,5 +1,5 @@
-// The redesign piece's drawings that change once (.mo; src/styles/site.css). The HTML is the after, so without script and on paper the
-// drawing is complete. Here each one goes back to its before, waits until it's on the screen, gives you time to read it, and moves once.
+// The redesign piece's drawing that changes once (.mo; src/styles/site.css). The HTML is the after, so without script and on paper the
+// drawing is complete. Here it goes back to its before, waits until it's on the screen, gives you time to read it, and moves once.
 // The two buttons over it switch by hand, and using them (or pointing at the drawing) cancels the automatic move.
 import { everyPage } from './site';
 const MS = 500, READ = 2400, // the time a part takes to move; how long the before stays up first
@@ -17,21 +17,17 @@ everyPage(() => document.querySelectorAll<HTMLElement>('.prose figure.mo').forEa
   const box = document.createElement('div'); stage.before(bar, box); box.append(stage);
 
   const all = (q: string) => [...stage.querySelectorAll<HTMLElement>(q)];
-  const parts = all('[data-f]'), made = all('[data-from]'), late = all('.flag, .g > b');
-  const go = (e: HTMLElement, a: DOMRect, delay: number, size = false) => {
+  const made = all('[data-from]'), late = all('.flag');
+  const go = (e: HTMLElement, a: DOMRect) => {
     const b = e.getBoundingClientRect(); if (!seen(a) || !seen(b)) return;
-    const s = size ? ` scale(${a.width / b.width}, ${a.height / b.height})` : '';
-    e.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)${s}`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: MS, delay, easing: EASE, fill: 'backwards' });
+    e.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: MS, easing: EASE, fill: 'backwards' });
   };
   const set = (before: boolean, move = true) => {
     if (move && fig.classList.contains('is-a') === before) return;
-    const from = parts.map((e) => e.getBoundingClientRect());
     fig.classList.toggle('is-a', before);
     btn.forEach((b, i) => b.setAttribute('aria-pressed', String(before === (i === 0))));
-    if (!move || still()) return;
-    parts.forEach((e, i) => go(e, from[i], i * 35));
-    if (before) return;
-    made.forEach((e) => { const src = stage.querySelector(e.dataset.from!); if (src) go(e, src.getBoundingClientRect(), 0, true); });
+    if (!move || still() || before) return;
+    made.forEach((e) => { const src = stage.querySelector(e.dataset.from!); if (src) go(e, src.getBoundingClientRect()); });
     late.forEach((e, i) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: MS * .8 + i * 100, fill: 'backwards' }));
   };
   const hold = () => {

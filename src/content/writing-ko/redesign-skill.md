@@ -126,11 +126,9 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 
 그중 따로 한 페이지로 나간 건 하나도 없다. Personalize를 챗봇을 만드는 스튜디오에 합쳤다. 개요 탭은 다른 탭에 있는 걸 세어 보여 주는 게 거의 전부라 뺐다. 예전 링크로 들어와도 맞는 자리로 간다.
 
-<figure class="mo mo-join" data-a="두 페이지" data-b="한 페이지">
-<div class="mo-s">
-<div class="pg"><b class="gone">Personalize</b><span class="gone">개요</span><span data-f>메모리</span><span data-f>데이터 연동</span></div>
-<div class="pg st"><b data-f>스튜디오</b><span data-f>내 챗봇</span></div>
-</div>
+<figure class="ba join">
+<div><p class="ba-l">이전 <span>두 페이지</span></p><div class="pgs"><div class="pg"><b>Personalize</b><ul role="list"><li><del>개요</del></li><li>메모리</li><li>데이터 연동</li></ul></div><div class="pg"><b>스튜디오</b><ul role="list"><li>내 챗봇</li></ul></div></div></div>
+<div><p class="ba-l">이후 <span>한 페이지</span></p><div class="pgs"><div class="pg"><b>스튜디오</b><ul role="list"><li>내 챗봇</li><li>메모리</li><li>데이터 연동</li></ul></div></div></div>
 <figcaption>무엇이 어디로 옮겨 갔는지 간단히 그렸다.</figcaption>
 </figure>
 
@@ -146,15 +144,9 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 
 에이전트는 Canvas와 Blackboard가 같은 일을 어떻게 정리해 뒀는지 봤다. 거기서는 강좌 *안으로* 들어가고, 여는 화면은 전부 그 강좌에 딸려 있다. 우리도 메뉴를 교수가 하려는 일을 기준으로 다시 묶었다.
 
-<figure class="mo mo-nav" data-a="기능별" data-b="할 일별">
-<div class="mo-s">
-<div class="g"><b>홈</b><div class="i"><span data-f style="--o:1">개요</span></div></div>
-<div class="g"><b>문항</b><div class="i"><span data-f style="--o:3">문항 목록</span><span data-f style="--o:4">AI 문항</span><span data-f style="--o:5">검토</span><span data-f style="--o:8">구술 문항</span></div></div>
-<div class="g"><b>시험</b><div class="i"><span data-f style="--o:6">시험 설계</span><span data-f style="--o:7">면접 시험</span></div></div>
-<div class="g"><b>결과</b><div class="i"><span data-f style="--o:9">결과</span></div></div>
-<div class="g"><b>강좌 설정</b><div class="i"><span data-f style="--o:2">강좌</span><span data-f style="--o:10">내보내기</span></div></div>
-<div class="g"><b>도움말</b><div class="i"><span data-f style="--o:11">사용법</span></div></div>
-</div>
+<figure class="ba menu">
+<div><p class="ba-l">이전 <span>기능별</span></p><div class="nv"><ul role="list"><li>개요</li><li>강좌</li><li>문항 목록</li><li>AI 문항</li><li>검토</li><li>시험 설계</li><li>면접 시험</li><li>구술 문항</li><li>결과</li><li>내보내기</li><li>사용법</li></ul></div></div>
+<div><p class="ba-l">이후 <span>할 일별</span></p><div class="nv by"><div><b>홈</b><ul role="list"><li>개요</li></ul></div><div><b>문항</b><ul role="list"><li>문항 목록</li><li>AI 문항</li><li>검토</li><li>구술 문항</li></ul></div><div><b>시험</b><ul role="list"><li>시험 설계</li><li>면접 시험</li></ul></div><div><b>결과</b><ul role="list"><li>결과</li></ul></div><div><b>강좌 설정</b><ul role="list"><li>강좌</li><li>내보내기</li></ul></div><div><b>도움말</b><ul role="list"><li>사용법</li></ul></div></div></div>
 <figcaption>메뉴를 간단히 그렸다. 빠진 항목은 없고, 사용법은 다섯 가지 아래에 따로 뒀다.</figcaption>
 </figure>
 
@@ -172,11 +164,11 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 >
 > (몇몇 시안은 화면이 너무 빽빽하고 말이 많아졌어.)
 
-<figure class="mo mo-bars" data-a="에이전트 버전" data-b="내 말을 듣고 나서">
-<div class="mo-s">
-<div class="bar"><span>새 시험</span><i style="--a:68;--b:41"></i><em class="only-a">68</em><em class="only-b">41</em></div>
-<div class="bar"><span>강좌 설정</span><i style="--a:108;--b:31"></i><em class="only-a">108</em><em class="only-b">31</em></div>
-</div>
+<figure class="drop">
+<dl>
+<div><dt>새 시험</dt><dd class="was" style="--n:68"><span>에이전트 버전</span><i></i><b>68</b></dd><dd style="--n:41"><span>내 말을 듣고 나서</span><i></i><b>41</b></dd></div>
+<div><dt>강좌 설정</dt><dd class="was" style="--n:108"><span>에이전트 버전</span><i></i><b>108</b></dd><dd style="--n:31"><span>내 말을 듣고 나서</span><i></i><b>31</b></dd></div>
+</dl>
 <figcaption>1920×1080 화면에 보이는 버튼, 입력란, 메뉴의 수. 새 시험은 68개에서 41개로, 강좌 설정은 108개에서 31개로 줄었다.</figcaption>
 </figure>
 
