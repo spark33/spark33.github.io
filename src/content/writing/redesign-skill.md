@@ -124,7 +124,7 @@ None of them shipped as its own page. My call was to merge it into Studio, where
 <figure class="ba join">
 <div><p class="ba-l">Before <span>Two pages</span></p><div class="pgs"><div class="pg"><b>Personalize</b><ul role="list"><li><del>Overview</del></li><li>Memory</li><li>Data connections</li></ul></div><div class="pg"><b>Studio</b><ul role="list"><li>My chatbots</li></ul></div></div></div>
 <div><p class="ba-l">After <span>One page</span></p><div class="pgs"><div class="pg"><b>Studio</b><ul role="list"><li>My chatbots</li><li>Memory</li><li>Data connections</li></ul></div></div></div>
-<figcaption>A drawing of what moved.</figcaption>
+<figcaption>A drawing of what moved. The overview was dropped.</figcaption>
 </figure>
 
 <figure class="ba wide">
@@ -141,7 +141,7 @@ The agent looked at how Canvas and Blackboard organize the same work. There, a c
 
 <figure class="ba menu">
 <div><p class="ba-l">Before <span>By feature</span></p><div class="nv"><ul role="list"><li>Overview</li><li>Courses</li><li>Question library</li><li>AI questions</li><li>Review</li><li>Exam blueprint</li><li>Interview exams</li><li>Oral questions</li><li>Results</li><li>Export</li><li>Guide</li></ul></div></div>
-<div><p class="ba-l">After <span>By job</span></p><div class="nv by"><div><b>Home</b><ul role="list"><li>Overview</li></ul></div><div><b>Questions</b><ul role="list"><li>Question library</li><li>AI questions</li><li>Review</li><li>Oral questions</li></ul></div><div><b>Exams</b><ul role="list"><li>Exam blueprint</li><li>Interview exams</li></ul></div><div><b>Results</b><ul role="list"><li>Results</li></ul></div><div><b>Course setup</b><ul role="list"><li>Courses</li><li>Export</li></ul></div><div><b>Help</b><ul role="list"><li>Guide</li></ul></div></div></div>
+<div><p class="ba-l">After <span>By job</span></p><dl class="nv by"><div><dt>Home</dt><dd><ul role="list"><li>Overview</li></ul></dd></div><div><dt>Questions</dt><dd><ul role="list"><li>Question library</li><li>AI questions</li><li>Review</li><li>Oral questions</li></ul></dd></div><div><dt>Exams</dt><dd><ul role="list"><li>Exam blueprint</li><li>Interview exams</li></ul></dd></div><div><dt>Results</dt><dd><ul role="list"><li>Results</li></ul></dd></div><div><dt>Course setup</dt><dd><ul role="list"><li>Courses</li><li>Export</li></ul></dd></div><div><dt>Help</dt><dd><ul role="list"><li>Guide</li></ul></dd></div></dl></div>
 <figcaption>A drawing of the menu, with its labels translated. Everything is still there. The guide sits apart, under the five jobs.</figcaption>
 </figure>
 

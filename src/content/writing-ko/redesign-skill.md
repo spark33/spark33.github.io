@@ -129,7 +129,7 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 <figure class="ba join">
 <div><p class="ba-l">이전 <span>두 페이지</span></p><div class="pgs"><div class="pg"><b>Personalize</b><ul role="list"><li><del>개요</del></li><li>메모리</li><li>데이터 연동</li></ul></div><div class="pg"><b>스튜디오</b><ul role="list"><li>내 챗봇</li></ul></div></div></div>
 <div><p class="ba-l">이후 <span>한 페이지</span></p><div class="pgs"><div class="pg"><b>스튜디오</b><ul role="list"><li>내 챗봇</li><li>메모리</li><li>데이터 연동</li></ul></div></div></div>
-<figcaption>무엇이 어디로 옮겨 갔는지 간단히 그렸다.</figcaption>
+<figcaption>무엇이 어디로 옮겨 갔는지 간단히 그렸다. 개요는 뺐다.</figcaption>
 </figure>
 
 <figure class="ba wide">
@@ -146,7 +146,7 @@ BAZE에는 Personalize라는 페이지가 있었다. AI가 나에 대해 기억�
 
 <figure class="ba menu">
 <div><p class="ba-l">이전 <span>기능별</span></p><div class="nv"><ul role="list"><li>개요</li><li>강좌</li><li>문항 목록</li><li>AI 문항</li><li>검토</li><li>시험 설계</li><li>면접 시험</li><li>구술 문항</li><li>결과</li><li>내보내기</li><li>사용법</li></ul></div></div>
-<div><p class="ba-l">이후 <span>할 일별</span></p><div class="nv by"><div><b>홈</b><ul role="list"><li>개요</li></ul></div><div><b>문항</b><ul role="list"><li>문항 목록</li><li>AI 문항</li><li>검토</li><li>구술 문항</li></ul></div><div><b>시험</b><ul role="list"><li>시험 설계</li><li>면접 시험</li></ul></div><div><b>결과</b><ul role="list"><li>결과</li></ul></div><div><b>강좌 설정</b><ul role="list"><li>강좌</li><li>내보내기</li></ul></div><div><b>도움말</b><ul role="list"><li>사용법</li></ul></div></div></div>
+<div><p class="ba-l">이후 <span>할 일별</span></p><dl class="nv by"><div><dt>홈</dt><dd><ul role="list"><li>개요</li></ul></dd></div><div><dt>문항</dt><dd><ul role="list"><li>문항 목록</li><li>AI 문항</li><li>검토</li><li>구술 문항</li></ul></dd></div><div><dt>시험</dt><dd><ul role="list"><li>시험 설계</li><li>면접 시험</li></ul></dd></div><div><dt>결과</dt><dd><ul role="list"><li>결과</li></ul></dd></div><div><dt>강좌 설정</dt><dd><ul role="list"><li>강좌</li><li>내보내기</li></ul></dd></div><div><dt>도움말</dt><dd><ul role="list"><li>사용법</li></ul></dd></div></dl></div>
 <figcaption>메뉴를 간단히 그렸다. 빠진 항목은 없고, 사용법은 다섯 가지 아래에 따로 뒀다.</figcaption>
 </figure>
 
