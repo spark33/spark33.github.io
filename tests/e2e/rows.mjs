@@ -48,14 +48,14 @@ const gaps = async () => {
   }
 };
 
-// On a screen wider than the page, every section keeps the page's two edges, Keep reading included
+// On a screen wider than the page (1440), every section stays centered at that width, Keep reading included
 const edges = async () => {
   const p = await mk({ w: 1920, h: 1080 });
   for (const w of [1920, 2560]) { await p.setViewport({ width: w, height: 1080 });
     for (const path of PAGES) { setPhase(`edges ${w} ${path}`); await p.goto(B + path, { waitUntil: 'domcontentloaded' });
       const at = await p.evaluate(() => [...document.querySelectorAll('.wrap')].filter((e) => e.offsetWidth && !e.parentElement.closest('.wrap')).map((e) => { const r = e.getBoundingClientRect(); return [`${Math.round(r.left)} to ${Math.round(r.right)}`, e.className]; }));
-      const odd = at.filter(([x]) => x !== at[0][0]);
-      ok(`${w} ${path}: every section keeps the page's edges`, at.length > 1 && !odd.length, JSON.stringify(odd.length ? { page: at[0], odd } : at[0][0])); } }
+      const want = `${(w - 1440) / 2} to ${(w + 1440) / 2}`, odd = at.filter(([x]) => x !== want);
+      ok(`${w} ${path}: every section keeps the page's edges`, at.length > 1 && !odd.length, JSON.stringify(odd.length ? { want, odd } : want)); } }
   await p.close();
 };
 
