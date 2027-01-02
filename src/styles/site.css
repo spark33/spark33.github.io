@@ -122,7 +122,6 @@ header.wrap{ position:relative; z-index:2; }
 .block .col-body > :is(p + .cv, .cv + .links){ margin-top:var(--gap-group); }   /* the home's places: the same slip, over and under them */
 [data-page=home] .block .col-body > p + .cv{ margin-top:var(--s7); }
 [data-page=home] .block .col-body > .cv + .links{ margin-top:var(--s6); }
-.keep{ max-width:none; margin-left:0; }
 @media (min-width:48em) and (max-width:83.99em){   /* up to small laptops: Keep reading goes above its line */
   .keep .sec-head .col-head{ grid-column:1 / -1; }
   .keep .sec-head .dek{ margin-top:var(--gap-in); }
