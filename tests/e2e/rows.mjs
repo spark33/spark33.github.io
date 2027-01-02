@@ -1,4 +1,4 @@
-import { B, LISTED, sleep, ok, setPhase, mk } from '../helpers.mjs';
+import { B, LISTED, PAGES, sleep, ok, setPhase, mk } from '../helpers.mjs';
 
 // The rows never move: every row's box is the same before and while you point at or focus any row, at 1440 and
 // 1024, on Work and a piece's Keep reading; pointing underlines the title and nothing else
@@ -48,6 +48,17 @@ const gaps = async () => {
   }
 };
 
+// On a screen wider than the page, every section keeps the page's two edges, Keep reading included
+const edges = async () => {
+  const p = await mk({ w: 1920, h: 1080 });
+  for (const w of [1920, 2560]) { await p.setViewport({ width: w, height: 1080 });
+    for (const path of PAGES) { setPhase(`edges ${w} ${path}`); await p.goto(B + path, { waitUntil: 'domcontentloaded' });
+      const at = await p.evaluate(() => [...document.querySelectorAll('.wrap')].filter((e) => e.offsetWidth && !e.parentElement.closest('.wrap')).map((e) => { const r = e.getBoundingClientRect(); return [`${Math.round(r.left)} to ${Math.round(r.right)}`, e.className]; }));
+      const odd = at.filter(([x]) => x !== at[0][0]);
+      ok(`${w} ${path}: every section keeps the page's edges`, at.length > 1 && !odd.length, JSON.stringify(odd.length ? { page: at[0], odd } : at[0][0])); } }
+  await p.close();
+};
+
 // The case study and every piece end on three things to read and All work: the case study first, then the next two in order
 const ends = async () => {
   const p = await mk({ w: 1440, h: 900 });
@@ -64,4 +75,5 @@ export default async () => {
   await still();
   await gaps();
   await ends();
+  await edges();
 };
